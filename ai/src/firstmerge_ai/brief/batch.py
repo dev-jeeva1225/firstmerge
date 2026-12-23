@@ -52,12 +52,17 @@ MAX_ATTEMPTS = 2  # failed briefs are retried once, a day later, unless somethin
 RETRY_AFTER = timedelta(days=1)
 MAX_BODY_CHARS = 4000  # same cap as the eval set, so evals measure what production sends
 MAX_LLM_FAILURES = 2  # provider failures in a row before the run stops early
+MAX_PRUNE_SHARE = 0.5  # a catalogue that drops more than this share of briefs is suspect
 
 # Work order: briefs that may now point at the wrong code come first, new briefs next,
 # then rebuilds for a new prompt version, then retries of failed briefs. Issue edits are
 # not a trigger: `updatedAt` also moves on every comment ("can I take this?"), and
 # rebuilding on each one would spend the quota on briefs that did not change.
 KIND_ORDER = {"code changed": 0, "new": 1, "prompt": 2, "retry": 3}
+
+
+class SuspectCatalogue(Exception):
+    """The catalogue looks broken: the run stops before it deletes anything."""
 
 
 @dataclass(frozen=True)
@@ -128,6 +133,10 @@ def prune(index: Index, listed: set[str], store: Store | None) -> list[str]:
     With no store (a dry run) only the in-memory index changes.
     """
     gone = [k for k in index.briefs if k not in listed]
+    if len(index.briefs) >= 10 and len(gone) > MAX_PRUNE_SHARE * len(index.briefs):
+        # An empty or cut-off catalogue would otherwise delete days of briefs, and the
+        # quota to rebuild them. Real churn is a few closed issues per sync.
+        raise SuspectCatalogue(f"it would delete {len(gone)} of {len(index.briefs)} briefs")
     for k in gone:
         entry = index.briefs.pop(k)
         if entry.path and store is not None:
@@ -443,20 +452,25 @@ def main() -> None:
 
     load_local_env()
     catalog = json.loads(args.catalog.read_text())
+    if not catalog.get("repos"):
+        sys.exit("The catalogue lists no repos; refusing to run on it.")
     llm = LlmClient()
     if not llm.chain and not args.dry_run:
         sys.exit("No LLM provider is configured. Set GROQ_API_KEY or GEMINI_API_KEY.")
     with client("firstmerge-briefs", timeout=120) as http:
-        report = run(
-            llm,
-            GitHubSource(http),
-            Store(args.store),
-            catalog,
-            args.max_new,
-            args.per_repo,
-            time.monotonic() + args.max_minutes * 60,
-            args.dry_run,
-        )
+        try:
+            report = run(
+                llm,
+                GitHubSource(http),
+                Store(args.store),
+                catalog,
+                args.max_new,
+                args.per_repo,
+                time.monotonic() + args.max_minutes * 60,
+                args.dry_run,
+            )
+        except SuspectCatalogue as error:
+            sys.exit(f"Stopped before changing the store: the catalogue looks broken ({error}).")
     summary = os.environ.get("GITHUB_STEP_SUMMARY")
     if summary:
         with open(summary, "a") as handle:

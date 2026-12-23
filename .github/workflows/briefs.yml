@@ -8,6 +8,7 @@ on:
   workflow_run:
     workflows: [Sync]
     types: [completed]
+    branches: [main]
   workflow_dispatch:
     inputs:
       max_new:
@@ -60,10 +61,16 @@ jobs:
       - name: Check out the brief store
         run: |
           url="https://github.com/${GITHUB_REPOSITORY}.git"
-          if git ls-remote --exit-code --heads "$url" data >/dev/null; then
+          # Exit code 2 means the branch does not exist yet; any other failure stops the job,
+          # so a network error never starts an empty store.
+          status=0
+          git ls-remote --exit-code --heads "$url" data >/dev/null || status=$?
+          if [ "$status" -eq 0 ]; then
             git clone --quiet --depth 1 --branch data "$url" "$RUNNER_TEMP/store"
-          else
+          elif [ "$status" -eq 2 ]; then
             git init --quiet -b data "$RUNNER_TEMP/store"
+          else
+            exit "$status"
           fi
 
       - name: Build briefs
@@ -84,9 +91,11 @@ jobs:
           --max-minutes 45
           $DRY_RUN
 
-      # A failed run above leaves the last good briefs live: nothing is pushed.
+      # Every brief and the index are written atomically and saved one by one, so even a
+      # run that failed half-way leaves a consistent store: push what it finished. A run
+      # stopped for a broken catalogue changed nothing, so there is nothing to push.
       - name: Commit briefs to the data branch
-        if: ${{ !inputs.dry_run }}
+        if: ${{ !cancelled() && !inputs.dry_run }}
         working-directory: ${{ runner.temp }}/store
         env:
           GH_TOKEN: ${{ github.token }}

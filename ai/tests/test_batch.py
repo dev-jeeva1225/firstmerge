@@ -238,3 +238,13 @@ class TestRun:
         report = run(llm, source, store, cat, 5, 3, later(), dry_run=True, now=NOW)
         assert calls == [] and not (tmp_path / "store").exists()
         assert "would build a/b#7 (new)" in report.lines[-1]
+
+
+def test_a_catalogue_that_drops_most_briefs_is_refused(tmp_path):
+    from firstmerge_ai.brief.batch import SuspectCatalogue, prune
+
+    index = Index(briefs={f"a/b#{n}": entry() for n in range(10)})
+    with pytest.raises(SuspectCatalogue):
+        prune(index, {"a/b#1", "a/b#2"}, None)
+    assert len(index.briefs) == 10  # nothing removed
+    assert prune(index, {f"a/b#{n}" for n in range(1, 10)}, None) == ["a/b#0"]
