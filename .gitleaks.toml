@@ -1,0 +1,11 @@
+title = "FirstMerge gitleaks config"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Test fixtures and example env files"
+paths = [
+  '''\.env\.example$''',
+  '''ai/tests/fixtures/''',
+]

@@ -1,0 +1,24 @@
+# api/ (Spring Boot platform)
+
+Owns the product data: curated repos, GitHub sync, repo health, claim detection, the issues API, GitHub OAuth and PR tracking.
+
+## Stack
+
+Java 21, Spring Boot 4.2 (MVC, virtual threads), `JdbcClient` (no JPA), Flyway, Postgres 16. Tests: JUnit 5, Testcontainers (`postgres:16-alpine`), WireMock for GitHub (from Phase 1).
+
+## Rules
+
+- **Migrations:** new schema = new file `src/main/resources/db/migration/V<n>__<name>.sql`. Never edit a migration that is on `origin/main` (a hook blocks it). Use the `new-migration` skill.
+- **SQL:** explicit SQL through `JdbcClient`, named parameters, no string concatenation of user input.
+- **GitHub API:** one client class, GraphQL for bulk reads, conditional requests (ETag) for REST, back off on `403/429` with `Retry-After`, log remaining rate limit. Never log tokens or response bodies.
+- **Newcomer metric:** computed from `pr_history` (an author's first PR in the repo). Never use `authorAssociation` for it: it reflects current status (spike in `DECISIONS.md` D6).
+- **Errors:** `/api/**` returns RFC 9457 `ProblemDetail` with fixed, safe messages.
+- **Memory:** must run in Render free (512 MB total). Reuse the JVM flags from Prahari's Dockerfile; measure startup memory when adding heavy dependencies.
+- `/livez` never touches the database. Readiness is `/actuator/health/readiness`.
+
+## Commands
+
+```bash
+./mvnw -B verify                    # all tests, Docker required
+./mvnw -B -Dtest='ClassName' test   # one test class
+```
