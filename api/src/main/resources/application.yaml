@@ -10,6 +10,9 @@ spring:
     password: ${SPRING_DATASOURCE_PASSWORD:firstmerge}
     hikari:
       maximum-pool-size: ${DB_POOL_SIZE:5}
+      data-source-properties:
+        # One round trip per batch instead of one per row: matters with a remote database.
+        reWriteBatchedInserts: true
   flyway:
     locations: classpath:db/migration
 
@@ -26,3 +29,9 @@ management:
     health:
       probes:
         enabled: true
+
+firstmerge:
+  github:
+    token: ${GITHUB_TOKEN:}
+  sync:
+    repos-file: ${FIRSTMERGE_REPOS_FILE:../data/repos.json}

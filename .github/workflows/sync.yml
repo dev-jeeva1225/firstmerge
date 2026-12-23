@@ -1,0 +1,48 @@
+name: Sync
+
+# Every 4 hours: sync curated repos, issues, claims, PR history and health into Neon.
+# Runs the API jar in job mode, so syncing never uses Render hours (DECISIONS D13).
+# Off until the repository variable SYNC_ENABLED is "true" and the secrets below exist.
+
+on:
+  schedule:
+    - cron: "17 */4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    name: Sync GitHub data
+    if: ${{ vars.SYNC_ENABLED == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+      - name: Build API jar
+        working-directory: api
+        run: ./mvnw -B -q package -DskipTests
+      - name: Run sync job
+        working-directory: api
+        env:
+          # Fine-grained personal access token, public repositories read-only (5,000 GraphQL points/hour).
+          GITHUB_TOKEN: ${{ secrets.FIRSTMERGE_GH_TOKEN }}
+          SPRING_DATASOURCE_URL: ${{ secrets.NEON_JDBC_URL }}
+          SPRING_DATASOURCE_USERNAME: ${{ secrets.NEON_USERNAME }}
+          SPRING_DATASOURCE_PASSWORD: ${{ secrets.NEON_PASSWORD }}
+          FIRSTMERGE_REPOS_FILE: ${{ github.workspace }}/data/repos.json
+          JAVA_TOOL_OPTIONS: -Xmx512m
+        run: >
+          java -jar target/firstmerge-api-*.jar
+          --firstmerge.job=sync
+          --spring.main.web-application-type=none

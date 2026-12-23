@@ -7,6 +7,9 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 public class FirstMergeApplication {
 
     public static void main(String[] args) {
-        SpringApplication.run(FirstMergeApplication.class, args);
+        var context = SpringApplication.run(FirstMergeApplication.class, args);
+        if ("sync".equals(context.getEnvironment().getProperty("firstmerge.job"))) {
+            System.exit(SpringApplication.exit(context));
+        }
     }
 }

@@ -10,7 +10,7 @@ Beginner issues exist, but most newcomers never get a PR merged. They pick repos
 
 FirstMerge **explains; it never writes your patch.** Maintainers reject AI-written drive-by PRs, and the learning should be yours.
 
-> Status: Phase 0 (foundations). See [PLAN.md](PLAN.md) for scope and phases, and [DECISIONS.md](DECISIONS.md) for the reasoning behind each choice.
+> Status: Phase 1 (data platform): GitHub sync, repo health, claim detection and the catalogue API. See [PLAN.md](PLAN.md) for scope and phases, and [DECISIONS.md](DECISIONS.md) for the reasoning behind each choice.
 
 ## How it works
 
