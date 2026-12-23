@@ -15,6 +15,7 @@ import json
 import sys
 import tarfile
 import zlib
+from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from datetime import UTC, datetime
 from pathlib import Path
@@ -22,6 +23,7 @@ from pathlib import Path
 import httpx
 
 from firstmerge_ai import github
+from firstmerge_ai.brief.pipeline import make_brief
 from firstmerge_ai.evals.bm25 import Bm25
 from firstmerge_ai.evals.dataset import (
     EvalCase,
@@ -33,6 +35,8 @@ from firstmerge_ai.evals.dataset import (
 )
 from firstmerge_ai.evals.metrics import hit_at, summarise
 from firstmerge_ai.evals.source import checkout, read_sources
+from firstmerge_ai.llm import LlmClient, load_local_env
+from firstmerge_ai.prompts import PROMPT_VERSION
 
 EVALS = Path(__file__).resolve().parents[4] / "evals"
 
@@ -74,8 +78,13 @@ def build(args: argparse.Namespace) -> None:
 
 
 def run(args: argparse.Namespace) -> None:
-    if args.system != "bm25":
-        sys.exit("Only the bm25 baseline exists so far; the brief pipeline arrives in Phase 3b.")
+    if args.system == "brief" and args.split == "holdout" and not args.final:
+        sys.exit("Scoring the LLM on holdout is for final numbers only. Pass --final to confirm.")
+    if args.system == "brief":
+        load_local_env()
+    llm = LlmClient() if args.system == "brief" else None
+    if llm is not None and not llm.chain:
+        sys.exit("No LLM provider is configured. Set GROQ_API_KEY or GEMINI_API_KEY.")
     cases = read_jsonl(EVALS / args.suite / f"{args.split}.jsonl")
     if args.limit:
         cases = cases[: args.limit]
@@ -87,17 +96,51 @@ def run(args: argparse.Namespace) -> None:
         # One bad archive must not sink the run: record it and keep going.
         except (httpx.HTTPError, tarfile.TarError, zlib.error, EOFError, OSError) as error:
             return {"case": case, "error": type(error).__name__}
-        ranked = Bm25(files).rank(f"{case.title}\n{case.body}", k=10)
         reachable = any(g in files for g in case.gold_files)
-        return {"case": case, "ranked": ranked, "reachable": reachable, "files": len(files)}
+        row = {"case": case, "reachable": reachable, "files": len(files)}
+        if llm is None:
+            row["ranked"] = Bm25(files).rank(f"{case.title}\n{case.body}", k=10)
+            return row
+        result = make_brief(llm, case.title, case.body, files)
+        row["ranked"] = result.ranked
+        row["brief_error"] = result.error
+        row["candidate_hit"] = hit_at(result.context.candidates, case.gold_files, 99)
+        if result.llm:
+            row["llm"] = result.llm
+        return row
 
     with ThreadPoolExecutor(max_workers=args.workers) as pool:
         rows = list(pool.map(one, cases))
     for row in rows:
         hit = "error" not in row and hit_at(row["ranked"], row["case"].gold_files, 3)
-        status = row.get("error") or ("hit" if hit else "miss")
+        status = row.get("error") or row.get("brief_error") or ("hit" if hit else "miss")
         print(f"{row['case'].id}: {status}")
     write_report(args, rows)
+
+
+def system_lines(args: argparse.Namespace, scored: list[dict]) -> list[str]:
+    if args.system == "bm25":
+        return [
+            "- System: `bm25` (no LLM, no prompt; this is the baseline to beat)",
+            "- Cost: 0 LLM calls, 0 tokens.",
+        ]
+    calls = [r["llm"] for r in scored if "llm" in r]
+    dropped = [r for r in scored if r.get("brief_error")]
+    reasons = Counter(r["brief_error"].split(":")[0] for r in dropped)
+    providers = Counter(f"{c.provider} ({c.model})" for c in calls)
+    in_candidates = sum(r.get("candidate_hit", False) for r in scored)
+    return [
+        f"- System: `brief`, prompt `{PROMPT_VERSION}`",
+        "- Ranking: the brief's files in its order, then the other BM25 candidates. A dropped",
+        "  brief shows a newcomer nothing, so it counts as a miss.",
+        f"- Models used: {', '.join(f'{k} x{v}' for k, v in providers.items()) or 'none'}",
+        f"- Briefs dropped: {len(dropped)} of {len(scored)} "
+        f"({', '.join(f'{k} {v}' for k, v in reasons.items()) or 'none'})",
+        f"- A gold file was among the candidates shown to the model: {in_candidates} of "
+        f"{len(scored)}",
+        f"- Cost: {len(calls)} LLM calls, {sum(c.input_tokens for c in calls)} input and "
+        f"{sum(c.output_tokens for c in calls)} output tokens, on free tiers.",
+    ]
 
 
 def write_report(args: argparse.Namespace, rows: list[dict]) -> None:
@@ -121,13 +164,12 @@ def write_report(args: argparse.Namespace, rows: list[dict]) -> None:
         f"# Brief eval: {args.system} on {args.suite}/{args.split}",
         "",
         f"- Date: {today}",
-        f"- System: `{args.system}` (no LLM, no prompt; this is the baseline to beat)",
+        *system_lines(args, scored),
         f"- Cases scored: {len(scored)} of {len(rows)} ({len(failed)} failed to download)",
         "- Query: issue title + body.",
         "- Candidates: non-test source files at the fix PR's base commit.",
         f"- Gold file missing from the snapshot (too big or in a skipped folder): {unreachable} "
         "cases. They stay in the denominator.",
-        "- Cost: 0 LLM calls, 0 tokens.",
         "",
         'A case "names a gold file" when the issue text contains a gold file\'s name, or its',
         "name without the extension as a whole identifier (generic names such as `index` or",
@@ -175,7 +217,8 @@ def main() -> None:
     r = sub.add_parser("run", help="score a retriever and write a results file")
     r.add_argument("--suite", default="briefs")
     r.add_argument("--split", choices=["dev", "holdout"], default="dev")
-    r.add_argument("--system", default="bm25")
+    r.add_argument("--system", choices=["bm25", "brief"], default="bm25")
+    r.add_argument("--final", action="store_true", help="allow the LLM on the holdout split")
     r.add_argument("--limit", type=int, default=0)
     r.add_argument("--workers", type=int, default=4)
     args = parser.parse_args()
