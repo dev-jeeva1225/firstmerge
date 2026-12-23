@@ -157,3 +157,23 @@ Each entry: what we chose, why, what else we considered, and how to say it in an
 - **Alternatives:** see D14 and D15.
 - **Interview:** "Phase 2 turned the data into one decision: which issue to open first. The map is the hook, but the list, the URL and the tests make it trustworthy."
 - **Known issue:** in the 60-repo sample sync, one very busy repo (`layer5io/layer5`) failed with GitHub's HTTP 499, which means GitHub cut a heavy query short. The run isolated it and finished as PARTIAL, as designed. The fix is adaptive page size on timeouts (smaller PR pages for that repo); it is planned for Phase 5 hardening.
+
+## D16. The brief eval set: real fixed beginner issues, judged before any LLM exists
+- **Chose:** build the eval set first, from closed beginner issues in the curated repos that exactly one merged PR fixed. Each case stores the issue text, the fix PR's base commit, and the non-test source files the fix changed (the "gold" files). A retriever passes a case when one of its top 3 files is a gold file (recall@3). Plain BM25 over paths and contents is the baseline every later system must beat.
+- **Why:**
+  - Without a number from day one, prompt changes are judged by eye, and a nice-sounding brief that points at the wrong file looks like progress.
+  - Real merged fixes are ground truth nobody has to label by hand.
+  - A cheap, untuned baseline keeps the LLM honest: if it does not beat BM25, the LLM is not worth the quota.
+- **Leakage rules:**
+  - The snapshot is the PR's `baseRefOid`, not the merge commit's parent. For a rebase merge, the merge commit's parent already holds part of the fix.
+  - Only files that existed at the snapshot are gold. Files the fix added, renamed or copied are left out (GitHub reports those under their new path). A case with no gold file left is dropped.
+  - An issue linked to more PRs than the query returned is dropped, so "exactly one merged fix" is really checked.
+  - Issues are created between 2025-01-01 and 2026-12-23, newest first, so most are newer than the models' training data and later activity on an issue cannot change the selection. `manifest.json` records the window.
+  - The split is by repository (35% holdout, by a stable hash), so dev and holdout never share a codebase. A hook blocks agent edits to holdout files, and `build` refuses to overwrite one without an explicit flag.
+- **Source download:** GitHub's tarball endpoint, read as a stream that keeps only candidate source files. Nothing from a stranger's repo is ever run: no git hooks, no submodules, no LFS filters. Paths with `..`, absolute paths and symlinks are skipped, and names that differ only in letter case are kept once. Each snapshot is extracted into a temp folder and moved into the cache only after the gzip stream ends properly, so a cut-off download or a parallel worker never leaves a partial snapshot behind.
+- **Considered:**
+  - SWE-bench-style test execution (too heavy for free runners, and running strangers' builds breaks the "data only" rule).
+  - Hand-labelled cases (slow and biased toward what I expect).
+  - Shallow `git clone` (works, but runs more of git's machinery on untrusted input and downloads every blob).
+- **First numbers (dev, 102 of 105 cases scored, `evals/results/briefs-bm25-dev-2026-12-23.md`):** BM25 recall@3 is 0.53 overall, 0.67 when the issue names a changed file and 0.33 when it does not. Three cases could not be scored: two snapshots timed out on a slow home connection, and one base commit no longer exists on GitHub. The second slice is where a guided tour has to earn its keep.
+- **Interview:** "Before writing a prompt I built the yardstick: real beginner issues, the code as it was before the fix, and the files the fix touched. The first number on the board is a dumb BM25 baseline, and the LLM has to beat it."

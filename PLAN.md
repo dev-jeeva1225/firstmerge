@@ -3,7 +3,7 @@
 > From "I want to contribute" to your first merged PR.
 > FirstMerge finds beginner issues in repos whose maintainers actually reply, gives a guided tour of the exact code to change, and follows the PR until it is merged. It explains; the contributor writes the code.
 
-Status (2026-12-23): Phase 0 done, Phase 1 (data platform) in review, Phase 2 (Pick screen) in review. UI direction comes from `prototype/index.html` (v2); final UI review at the end of Phase 4.
+Status (2026-12-23): Phases 0–2 done (data platform, Pick screen). Phase 3 in progress: 3a eval set and BM25 baseline in review. UI direction comes from `prototype/index.html` (v2); final UI review at the end of Phase 4.
 
 ---
 
