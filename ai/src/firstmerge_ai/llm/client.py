@@ -57,6 +57,7 @@ class Provider:
     key_env: str | None  # None for a local model that needs no key
     daily_calls: int
     timeout: float = 60.0
+    extra: tuple[tuple[str, str], ...] = ()  # provider-specific request fields
 
     def key(self) -> str | None:
         return os.environ.get(self.key_env) if self.key_env else None
@@ -88,6 +89,7 @@ def default_chain() -> list[Provider]:
             env("FIRSTMERGE_GROQ_MODEL", "openai/gpt-oss-120b"),
             "GROQ_API_KEY",
             int(env("FIRSTMERGE_GROQ_DAILY", "90")),
+            extra=(("reasoning_effort", env("FIRSTMERGE_GROQ_REASONING", "low")),),
         ),
         Provider(
             "gemini",
@@ -95,6 +97,7 @@ def default_chain() -> list[Provider]:
             env("FIRSTMERGE_GEMINI_MODEL", "gemini-flash-latest"),
             "GEMINI_API_KEY",
             int(env("FIRSTMERGE_GEMINI_DAILY", "200")),
+            extra=(("reasoning_effort", env("FIRSTMERGE_GEMINI_REASONING", "low")),),
         ),
         Provider(
             "github-models",
@@ -160,7 +163,7 @@ class LlmClient:
         self.retry_wait = retry_wait
 
     def complete(
-        self, system: str, user: str, max_tokens: int = 1500, temperature: float = 0.1
+        self, system: str, user: str, max_tokens: int = 4000, temperature: float = 0.1
     ) -> LlmResult:
         """Returns the first JSON reply any provider gives. Raises LlmError if none can."""
         if not self.chain:
@@ -192,6 +195,7 @@ class LlmClient:
             "max_tokens": max_tokens,
             "temperature": temperature,
             "response_format": {"type": "json_object"},
+            **dict(provider.extra),
         }
         url = provider.base_url.rstrip("/") + "/chat/completions"
         with httpx.Client(timeout=provider.timeout, transport=self.transport) as http:
@@ -229,9 +233,14 @@ def _short_retry_after(response: httpx.Response, limit: float = 30.0) -> float |
 def _parse(provider: Provider, response: httpx.Response) -> LlmResult:
     try:
         data = response.json()
-        text = data["choices"][0]["message"]["content"] or ""
+        choice = data["choices"][0]
+        text = choice["message"]["content"] or ""
     except (ValueError, KeyError, IndexError, TypeError):
         raise _MoveOn("unreadable reply") from None
+    if choice.get("finish_reason") == "length":
+        raise _MoveOn("reply cut off at the token limit")
+    if not text.strip():
+        raise _MoveOn("empty reply")
     usage = data.get("usage") or {}
     return LlmResult(
         text=text,

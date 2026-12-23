@@ -20,6 +20,11 @@ MAX_RANGE = 200
 # A +/- line that carries code characters. Plain "- Open the file" bullets stay allowed.
 DIFF_LINE = re.compile(r"^\s*[+-]\s?\S[^\n]*[;{}=]", re.MULTILINE)
 CODE_CHARS = re.compile(r"[;{}]|=>|:=|\)\s*\{")
+INLINE = re.compile(r"`([^`\n]+)`")
+# A name, a call or a path: `UploadQueue.next()`, `items.get(0)`, `src/app.ts`, `Foo#bar`.
+NAME = re.compile(r"[\w.:/#$@<>\[\]-]+(\([\w., ]{0,40}\))?")
+INLINE_NAME = re.compile(r"`[\w.:/#$@<>\[\]-]+(?:\([\w., ]{0,40}\))?`")
+STATEMENT = re.compile(r"[;{}]|\breturn\b|\bif\s*\(|[^=!<>]=[^=]|=>")
 FENCE = re.compile(r"```|~~~|^\s*@@ |diff --git", re.MULTILINE)
 
 
@@ -49,11 +54,16 @@ def check_citations(brief: Brief, context: Context) -> None:
             raise InvalidBrief(f"line {f.end_line} is past the end of {f.path}")
         if f.end_line - f.start_line > MAX_RANGE:
             raise InvalidBrief(f"line range too wide in {f.path}")
+        if not any(f.start_line <= n <= f.end_line for n in view.shown):
+            raise InvalidBrief(f"cites lines it was not shown in {f.path}")
 
 
 def check_no_patch(brief: Brief) -> None:
     texts = [brief.summary, *brief.flow, *brief.steps, *(f.why for f in brief.files)]
     for text in texts:
+        for span in INLINE.findall(text):
+            if not NAME.fullmatch(span) and STATEMENT.search(span):
+                raise InvalidBrief("contains code to paste inside backticks")
         plain = _without_inline_code(text)
         if FENCE.search(text) or DIFF_LINE.search(plain):
             raise InvalidBrief("contains a code block or a diff")
@@ -76,5 +86,5 @@ def _strip_wrapper(text: str) -> str:
 
 
 def _without_inline_code(text: str) -> str:
-    """Inline `names` are fine to mention; only count code characters outside them."""
-    return re.sub(r"`[^`\n]{1,80}`", "", text)
+    """Inline `names` are fine to mention; only names are removed before counting code."""
+    return INLINE_NAME.sub("", text)

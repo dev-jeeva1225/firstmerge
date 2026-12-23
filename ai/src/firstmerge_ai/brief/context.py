@@ -88,14 +88,15 @@ def issue_block(title: str, body: str) -> str:
     return f"<issue>\nTitle: {_escape(title)}\n\n{_escape(body)}\n</issue>"
 
 
+DELIMITER = re.compile(r"<\s*/?\s*(?:issue|file)\b", re.IGNORECASE)
+
+
 def _escape(text: str) -> str:
-    """Stops untrusted text from closing our delimiters (AI rule 6)."""
-    return (
-        text.replace("</issue>", "&lt;/issue>")
-        .replace("</file>", "&lt;/file>")
-        .replace("<issue>", "&lt;issue>")
-        .replace("<file", "&lt;file")
-    )
+    """Stops untrusted text from opening or closing our delimiters (AI rule 6).
+
+    Any `<issue`, `</ISSUE`, `< / file` and so on, in any letter case, loses its `<`.
+    """
+    return DELIMITER.sub(lambda m: "&lt;" + m.group(0)[1:], text)
 
 
 def _attr(text: str) -> str:

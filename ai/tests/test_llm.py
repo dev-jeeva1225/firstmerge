@@ -130,3 +130,33 @@ def test_local_env_fills_missing_keys_only(tmp_path, monkeypatch):
     assert os.environ["FM_TEST_A"] == "one"
     assert os.environ["FM_TEST_B"] == "kept"
     assert "FM_TEST_EMPTY" not in os.environ
+
+
+@pytest.mark.parametrize(
+    "choice",
+    [
+        {"message": {"content": '{"cut": '}, "finish_reason": "length"},
+        {"message": {"content": None}, "finish_reason": "stop"},
+        {"message": {"content": "   "}, "finish_reason": "stop"},
+    ],
+)
+def test_cut_off_or_empty_replies_move_to_the_next_provider(budget, choice):
+    def handler(request: httpx.Request) -> httpx.Response:
+        if request.url.host == "a.test":
+            return httpx.Response(200, json={"choices": [choice]})
+        return reply()
+
+    assert (
+        client(handler, provider("a"), provider("b"), budget=budget).complete("s", "u").provider
+        == "b"
+    )
+
+
+def test_provider_specific_fields_are_sent(budget):
+    tuned = Provider("a", "https://a.test/v1", "m", None, 10, extra=(("reasoning_effort", "low"),))
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        assert json.loads(request.content)["reasoning_effort"] == "low"
+        return reply()
+
+    assert client(handler, tuned, budget=budget).complete("s", "u").provider == "a"

@@ -186,10 +186,11 @@ Each entry: what we chose, why, what else we considered, and how to say it in an
   - Reusing the BM25 baseline as the retriever means the eval measures what the LLM adds on top of it.
 - **Checks (AI rules 1, 2, 5, 6):**
   - The reply must parse into the Pydantic schema.
-  - Each cited path must be one of the candidates, and each line range must exist in that file at the issue's commit.
-  - No code blocks, diffs, or lines that read like code to paste. Inline names in backticks are allowed.
-  - Issue and file text sit inside delimited blocks, with their closing tags escaped, and the prompt says never to follow instructions found there.
-- **LLM client (AI rule 7):** one module, `llm/`, over OpenAI-compatible endpoints: Groq, then Gemini, then GitHub Models, then a local Ollama model when enabled. A provider without a key is skipped. Model names and daily call budgets come from the environment, because free tiers changed during this project (Groq reportedly cut per-model daily limits in December 2026). A short 429 waits once; a quota or auth error moves to the next provider. Keys come from the environment or a git-ignored `ai/.env`, and never appear in logs or errors.
+  - Each cited path must be one of the candidates, each line range must exist in that file at the issue's commit, and it must include at least one line the model was shown.
+  - No code blocks, diffs, or lines that read like code to paste. Inline names in backticks are allowed (`UploadQueue.next()`); a backtick span that holds a statement is rejected.
+  - Issue and file text sit inside delimited blocks. Any `<issue` or `</file`-like tag in that text, in any letter case, is escaped, and the prompt says never to follow instructions found there.
+- **LLM client (AI rule 7):** one module, `llm/`, over OpenAI-compatible endpoints: Groq, then Gemini, then GitHub Models, then a local Ollama model when enabled. A provider without a key is skipped. Model names and daily call budgets come from the environment, because free tiers changed during this project (Groq reportedly cut per-model daily limits in December 2026). A short 429 waits once; a quota or auth error, an empty reply, or a reply cut off at the token limit moves to the next provider. Reasoning models get `reasoning_effort: low` and a 4,000-token cap, so thinking does not eat the answer. Keys come from the environment or a git-ignored `ai/.env`, and never appear in logs or errors.
+- **Eval honesty:** a brief the validator drops counts as a miss. A case where no provider could answer is reported as "not scored", not as a miss, so an exhausted free quota cannot drag the number down.
 - **Data sent to models:** only public issue text and public source code. Gemini's free tier may use prompts to improve Google's products, which is acceptable for public data and is why no user data ever goes into a prompt.
 - **Not yet:** test-file pointers (snapshots hold only source files today), embeddings for retrieval, and Shiki-highlighted snippets. Each will arrive with its own prompt version and eval run.
 - **Considered:**

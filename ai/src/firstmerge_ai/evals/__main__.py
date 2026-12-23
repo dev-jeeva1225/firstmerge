@@ -102,6 +102,9 @@ def run(args: argparse.Namespace) -> None:
             row["ranked"] = Bm25(files).rank(f"{case.title}\n{case.body}", k=10)
             return row
         result = make_brief(llm, case.title, case.body, files)
+        if result.error and not result.error.startswith("invalid"):
+            # Provider outages and empty repos say nothing about the model: not scored.
+            return {"case": case, "error": result.error}
         row["ranked"] = result.ranked
         row["brief_error"] = result.error
         row["candidate_hit"] = hit_at(result.context.candidates, case.gold_files, 99)
@@ -165,7 +168,7 @@ def write_report(args: argparse.Namespace, rows: list[dict]) -> None:
         "",
         f"- Date: {today}",
         *system_lines(args, scored),
-        f"- Cases scored: {len(scored)} of {len(rows)} ({len(failed)} failed to download)",
+        f"- Cases scored: {len(scored)} of {len(rows)} ({len(failed)} could not be scored)",
         "- Query: issue title + body.",
         "- Candidates: non-test source files at the fix PR's base commit.",
         f"- Gold file missing from the snapshot (too big or in a skipped folder): {unreachable} "
@@ -195,7 +198,7 @@ def write_report(args: argparse.Namespace, rows: list[dict]) -> None:
             gold = ", ".join(f"`{p}`" for p in case.gold_files)
             lines.append(f"| [{case.id}]({case.issue_url}) | {gold} | {top} |")
     if failed:
-        lines += ["", "## Failed downloads", ""]
+        lines += ["", "## Not scored (download or provider failures)", ""]
         lines += [f"- {r['case'].id}: {r['error']}" for r in failed]
     out = EVALS / "results" / f"{args.suite}-{args.system}-{args.split}-{today}.md"
     out.parent.mkdir(parents=True, exist_ok=True)
