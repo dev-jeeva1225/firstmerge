@@ -78,6 +78,10 @@ async function getHighlighter(): Promise<HighlighterCore> {
     // The JavaScript regex engine avoids a 600 kB WebAssembly download.
     return createHighlighterCore({ themes: [THEME], langs: [], engine: createJavaScriptRegexEngine() })
   })()
+  // A failed chunk download (flaky network) must not disable colours until a reload.
+  highlighter.catch(() => {
+    highlighter = undefined
+  })
   return highlighter
 }
 

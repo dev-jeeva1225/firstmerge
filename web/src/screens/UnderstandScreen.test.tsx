@@ -36,6 +36,7 @@ describe('UnderstandScreen', () => {
     expect(within(code).getByText('src/main/java/acme/UploadQueue.java')).toBeInTheDocument()
     expect(code).toHaveTextContent('6 public Item next() {')
     expect(screen.getByText('Stop 1 of 2')).toBeInTheDocument()
+    expect(screen.getByText('Stop 1 of 2: src/main/java/acme/UploadQueue.java')).toHaveAttribute('aria-live', 'polite')
     expect(screen.getByRole('link', { name: /UploadQueue\.java L6–8/ })).toHaveAttribute(
       'href',
       `https://github.com/acme/fast-java/blob/${'a'.repeat(40)}/src/main/java/acme/UploadQueue.java#L6-L8`,
@@ -70,6 +71,16 @@ describe('UnderstandScreen', () => {
     const { container } = renderTour()
     expect(await screen.findByText('<img src=x onerror=alert(1)> summary')).toBeInTheDocument()
     expect(container.querySelector('img')).toBeNull()
+  })
+
+  it('names the tab after the issue and restores the old title on leave', async () => {
+    serve(200, briefJson())
+    document.title = 'Before'
+    const view = renderTour()
+    await screen.findByRole('heading', { level: 1 })
+    expect(document.title).toBe('#11 acme/fast-java · Understand · FirstMerge')
+    view.unmount()
+    expect(document.title).toBe('Before')
   })
 
   it('says plainly when an issue has no tour yet', async () => {

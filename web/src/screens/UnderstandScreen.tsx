@@ -19,9 +19,10 @@ export function UnderstandScreen({ repo, issue }: Props) {
   })
 
   useEffect(() => {
+    const previous = document.title
     document.title = `#${issue} ${repo} · Understand · FirstMerge`
     return () => {
-      document.title = 'FirstMerge'
+      document.title = previous
     }
   }, [repo, issue])
 
@@ -161,8 +162,13 @@ function Tour({ brief }: { brief: Brief }) {
               />
             ))}
           </div>
+          {/* A live region must exist before its text changes to be read out, so it sits
+              outside the block that re-mounts (for the entrance animation) on every stop. */}
+          <p aria-live="polite" className="sr-only">
+            Stop {stop + 1} of {brief.files.length}: {file.path}
+          </p>
           <div key={stop} className="stop-in">
-            <p aria-live="polite" className="text-xs font-bold tracking-[0.12em] text-mint uppercase">
+            <p aria-hidden className="text-xs font-bold tracking-[0.12em] text-mint uppercase">
               Stop {stop + 1} of {brief.files.length}
             </p>
             <h2 className="mt-1.5 text-lg leading-snug font-bold tracking-tight">
