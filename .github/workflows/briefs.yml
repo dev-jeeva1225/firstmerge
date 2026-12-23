@@ -1,0 +1,111 @@
+name: Briefs
+
+# After each successful sync: build briefs for free beginner issues and keep them fresh.
+# Briefs are static JSON on the `data` branch, so reading one never wakes a server (D19).
+# Off until the repository variable BRIEFS_ENABLED is "true" and an LLM key secret exists.
+
+on:
+  workflow_run:
+    workflows: [Sync]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      max_new:
+        description: Briefs to build in this run
+        default: "15"
+      dry_run:
+        description: Plan only (no LLM calls, no commit)
+        type: boolean
+        default: false
+
+permissions:
+  contents: write # push to the data branch; main stays protected
+  actions: read # download the catalogue artifact from the sync run
+
+concurrency:
+  group: briefs
+  cancel-in-progress: false
+
+jobs:
+  briefs:
+    name: Build briefs
+    if: >-
+      vars.BRIEFS_ENABLED == 'true' &&
+      (github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success')
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - run: uv sync --locked
+        working-directory: ai
+
+      - name: Get the catalogue from the sync run
+        if: github.event_name == 'workflow_run'
+        uses: actions/download-artifact@v8
+        with:
+          name: catalog
+          run-id: ${{ github.event.workflow_run.id }}
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/catalog
+      - name: Use the committed catalogue for a manual run
+        if: github.event_name != 'workflow_run'
+        run: |
+          mkdir -p "$RUNNER_TEMP/catalog"
+          cp web/public/data/catalog.json "$RUNNER_TEMP/catalog/catalog.json"
+
+      - name: Check out the brief store
+        run: |
+          url="https://github.com/${GITHUB_REPOSITORY}.git"
+          # Exit code 2 means the branch does not exist yet; any other failure stops the job,
+          # so a network error never starts an empty store.
+          status=0
+          git ls-remote --exit-code --heads "$url" data >/dev/null || status=$?
+          if [ "$status" -eq 0 ]; then
+            git clone --quiet --depth 1 --branch data "$url" "$RUNNER_TEMP/store"
+          elif [ "$status" -eq 2 ]; then
+            git init --quiet -b data "$RUNNER_TEMP/store"
+          else
+            exit "$status"
+          fi
+
+      - name: Build briefs
+        working-directory: ai
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GITHUB_MODELS_TOKEN: ${{ secrets.GITHUB_MODELS_TOKEN }}
+          FIRSTMERGE_CACHE: ${{ runner.temp }}/cache
+          MAX_NEW: ${{ inputs.max_new || '15' }}
+          DRY_RUN: ${{ inputs.dry_run && '--dry-run' || '' }}
+        run: >
+          uv run python -m firstmerge_ai.brief.batch
+          --catalog "$RUNNER_TEMP/catalog/catalog.json"
+          --store "$RUNNER_TEMP/store/briefs"
+          --max-new "$MAX_NEW"
+          --max-minutes 45
+          $DRY_RUN
+
+      # Every brief and the index are written atomically and saved one by one, so even a
+      # run that failed half-way leaves a consistent store: push what it finished. A run
+      # stopped for a broken catalogue changed nothing, so there is nothing to push.
+      - name: Commit briefs to the data branch
+        if: ${{ !cancelled() && !inputs.dry_run }}
+        working-directory: ${{ runner.temp }}/store
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No brief changed."
+            exit 0
+          fi
+          git -c user.name="github-actions[bot]" \
+              -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+              commit --quiet -m "data: briefs from run ${GITHUB_RUN_ID}"
+          git push --quiet "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:data
