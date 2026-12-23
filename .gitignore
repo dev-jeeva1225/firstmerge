@@ -1,0 +1,19 @@
+# secrets
+.env
+.env.*
+!.env.example
+*.pem
+
+# build output
+api/target/
+web/node_modules/
+web/dist/
+ai/.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+
+# OS / editors
+.DS_Store
+.idea/
+.vscode/

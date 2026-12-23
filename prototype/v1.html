@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FirstMerge · UI prototype</title>
+<style>
+  :root{
+    --bg:#0b1020; --bg2:#111831; --card:#141c38; --line:#243056; --ink:#e7ecff; --soft:#9aa6cc; --mute:#6c789f;
+    --mint:#3ddc97; --merge:#a371f7; --amber:#f5b445; --red:#ff6b6b; --blue:#58a6ff;
+    --r:14px; --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:radial-gradient(1200px 600px at 80% -10%,#1d2a5c 0%,transparent 60%),radial-gradient(900px 500px at -10% 20%,#0f3b34 0%,transparent 55%),var(--bg);color:var(--ink);min-height:100vh;font-size:15px;line-height:1.5}
+  a{color:var(--blue);text-decoration:none}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+  /* nav */
+  nav{position:sticky;top:0;z-index:10;backdrop-filter:blur(10px);background:#0b1020cc;border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;align-items:center;gap:28px;height:62px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.3px;font-size:18px}
+  .logo .mark{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--mint),var(--merge));display:grid;place-items:center;color:#0b1020;font-size:16px}
+  .tabs{display:flex;gap:4px;margin-left:auto}
+  .tab{padding:8px 14px;border-radius:10px;color:var(--soft);cursor:pointer;font-weight:600;font-size:14px;border:1px solid transparent}
+  .tab.on{color:var(--ink);background:var(--card);border-color:var(--line)}
+  .proto{font-size:11px;color:var(--amber);border:1px solid #f5b44555;padding:3px 8px;border-radius:99px}
+  section.view{display:none;padding:36px 0 80px}
+  section.view.on{display:block}
+  /* landing */
+  .hero{text-align:center;padding:60px 0 30px}
+  .pill{display:inline-flex;gap:8px;align-items:center;border:1px solid var(--line);background:var(--bg2);padding:6px 14px;border-radius:99px;color:var(--soft);font-size:13px}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--mint);box-shadow:0 0 10px var(--mint)}
+  h1{font-size:54px;line-height:1.05;letter-spacing:-1.6px;margin:22px auto 16px;max-width:860px}
+  h1 .g{background:linear-gradient(90deg,var(--mint),var(--merge));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .sub{color:var(--soft);font-size:18px;max-width:640px;margin:0 auto}
+  .picker{margin:36px auto 0;max-width:760px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;text-align:left}
+  .picker label{font-size:13px;color:var(--mute);font-weight:600;text-transform:uppercase;letter-spacing:.6px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 18px}
+  .chip{padding:7px 13px;border-radius:99px;border:1px solid var(--line);color:var(--soft);cursor:pointer;font-size:14px;user-select:none;background:var(--bg2)}
+  .chip.on{border-color:var(--mint);color:var(--ink);background:#3ddc9718}
+  .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .btn{border:0;cursor:pointer;font-weight:700;border-radius:12px;padding:12px 18px;font-size:15px;color:#0b1020;background:linear-gradient(135deg,var(--mint),#7cf0c0)}
+  .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+  .btn.merge{background:linear-gradient(135deg,var(--merge),#c9a7ff);color:#140b2e}
+  .btn.sm{padding:8px 12px;font-size:13px;border-radius:10px}
+  .how{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:46px}
+  .how div{background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+  .how b{display:block;margin:6px 0 4px}
+  .how span{color:var(--soft);font-size:14px}
+  .num{font-family:var(--mono);color:var(--mint);font-size:13px}
+  .stats{display:flex;justify-content:center;gap:46px;margin-top:40px;color:var(--soft);font-size:13px}
+  .stats strong{display:block;color:var(--ink);font-size:26px}
+  /* feed */
+  .feedgrid{display:grid;grid-template-columns:250px 1fr;gap:24px}
+  .side{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;height:fit-content;position:sticky;top:86px}
+  .side h4{font-size:12px;color:var(--mute);text-transform:uppercase;letter-spacing:.6px;margin:14px 0 8px}
+  .side h4:first-child{margin-top:0}
+  .opt{display:flex;align-items:center;gap:8px;color:var(--soft);font-size:14px;padding:3px 0;cursor:pointer}
+  .opt input{accent-color:var(--mint)}
+  .h2row{display:flex;align-items:end;justify-content:space-between;margin-bottom:14px}
+  h2{font-size:26px;letter-spacing:-.6px}
+  .muted{color:var(--mute);font-size:13px}
+  .issue{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;margin-bottom:12px;display:grid;grid-template-columns:1fr auto;gap:14px;transition:.15s}
+  .issue:hover{border-color:#3a4a80;transform:translateY(-1px)}
+  .repo{font-family:var(--mono);font-size:13px;color:var(--soft)}
+  .issue h3{font-size:17px;margin:4px 0 8px;letter-spacing:-.2px}
+  .tags{display:flex;gap:6px;flex-wrap:wrap}
+  .tag{font-size:12px;padding:2px 9px;border-radius:99px;border:1px solid var(--line);color:var(--soft)}
+  .tag.gfi{color:#7ee2b8;border-color:#3ddc9755}
+  .tag.easy{color:#7ee2b8}.tag.med{color:var(--amber);border-color:#f5b44555}
+  .health{display:grid;gap:6px;min-width:210px;font-size:13px;color:var(--soft)}
+  .meter{display:flex;align-items:center;gap:8px}
+  .bar{flex:1;height:6px;border-radius:9px;background:#243056;overflow:hidden}
+  .bar i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,var(--mint),#7cf0c0)}
+  .score{font-family:var(--mono);font-weight:700;color:var(--ink)}
+  /* brief */
+  .briefgrid{display:grid;grid-template-columns:1fr 320px;gap:24px}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px;margin-bottom:16px}
+  .panel h3{font-size:14px;color:var(--mute);text-transform:uppercase;letter-spacing:.6px;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+  .crumb{color:var(--soft);font-size:14px;margin-bottom:10px;cursor:pointer}
+  .file{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:start;padding:12px;border:1px solid var(--line);border-radius:12px;margin-bottom:8px;background:var(--bg2)}
+  .file code{font-family:var(--mono);font-size:13px;color:var(--blue)}
+  .file p{color:var(--soft);font-size:14px;margin-top:3px}
+  .conf{font-family:var(--mono);font-size:12px;padding:2px 8px;border-radius:99px;background:#3ddc9718;color:var(--mint);white-space:nowrap}
+  .conf.mid{background:#f5b44518;color:var(--amber)}
+  .flow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:6px 0 4px}
+  .node{padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);font-family:var(--mono);font-size:13px}
+  .node.hot{border-color:var(--mint);box-shadow:0 0 0 3px #3ddc9722}
+  .arrow{color:var(--mute)}
+  pre{font-family:var(--mono);font-size:13px;background:#070b17;border:1px solid var(--line);border-radius:12px;padding:14px;overflow:auto;color:#cfe0ff}
+  .steps{list-style:none;display:grid;gap:8px}
+  .steps li{display:flex;gap:10px;align-items:flex-start;color:var(--soft)}
+  .steps input{margin-top:4px;accent-color:var(--mint);width:16px;height:16px}
+  .steps li.done span{text-decoration:line-through;color:var(--mute)}
+  .cite{font-family:var(--mono);font-size:12px;color:var(--blue)}
+  .note{border:1px dashed #a371f766;background:#a371f710;border-radius:12px;padding:12px 14px;color:#d6c3ff;font-size:14px}
+  .kv{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #1e2850;font-size:14px;color:var(--soft)}
+  .kv b{color:var(--ink);font-family:var(--mono)}
+  .people{display:flex;gap:10px;align-items:center;margin-top:6px}
+  .av{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:13px;color:#0b1020}
+  .typing::after{content:"▍";animation:blink 1s steps(1) infinite;color:var(--mint)}
+  @keyframes blink{50%{opacity:0}}
+  .gen{opacity:0;transform:translateY(6px);transition:.4s}
+  .gen.in{opacity:1;transform:none}
+  /* tracker */
+  .track{display:grid;grid-template-columns:1fr 340px;gap:24px}
+  .timeline{position:relative;padding-left:30px}
+  .timeline::before{content:"";position:absolute;left:10px;top:6px;bottom:6px;width:2px;background:var(--line)}
+  .ev{position:relative;padding:0 0 22px}
+  .ev::before{content:"";position:absolute;left:-26px;top:4px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:2px solid var(--line)}
+  .ev.ok::before{background:var(--mint);border-color:var(--mint)}
+  .ev.rev::before{background:var(--amber);border-color:var(--amber)}
+  .ev.merged::before{background:var(--merge);border-color:var(--merge);box-shadow:0 0 14px var(--merge)}
+  .ev .t{font-weight:700}
+  .ev .d{color:var(--soft);font-size:14px}
+  .ev .w{color:var(--mute);font-size:12px;font-family:var(--mono)}
+  .explain{margin-top:10px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .explain div{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:12px;font-size:14px}
+  .explain small{display:block;color:var(--mute);font-size:11px;text-transform:uppercase;letter-spacing:.6px;margin-bottom:4px}
+  .badge{display:flex;align-items:center;gap:14px;padding:18px;border-radius:var(--r);background:linear-gradient(135deg,#a371f725,#3ddc9718);border:1px solid #a371f755}
+  .badge .big{font-size:40px}
+  .heat{display:grid;grid-template-columns:repeat(18,1fr);gap:4px;margin-top:10px}
+  .heat i{aspect-ratio:1;border-radius:3px;background:#1a2346}
+  .heat i.l1{background:#3ddc9740}.heat i.l2{background:#3ddc9780}.heat i.l3{background:var(--mint)}
+  .confetti{position:fixed;inset:0;pointer-events:none;z-index:50}
+  @media (max-width:900px){.feedgrid,.briefgrid,.track{grid-template-columns:1fr}.side{position:static}.how{grid-template-columns:1fr}h1{font-size:38px}.issue{grid-template-columns:1fr}.tabs{display:none}}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <div class="logo"><div class="mark">↑</div>FirstMerge</div>
+  <span class="proto">UI prototype · sample data</span>
+  <div class="tabs">
+    <div class="tab on" data-v="landing">1 · Start</div>
+    <div class="tab" data-v="feed">2 · Issues</div>
+    <div class="tab" data-v="brief">3 · Brief</div>
+    <div class="tab" data-v="track">4 · My PR</div>
+  </div>
+</div></nav>
+
+<!-- 1. LANDING -->
+<section class="view on" id="landing"><div class="wrap">
+  <div class="hero">
+    <span class="pill"><span class="dot"></span>412 beginner issues open right now in maintainer-responsive repos</span>
+    <h1>From “I want to contribute” to <span class="g">your first merged PR</span>.</h1>
+    <p class="sub">FirstMerge finds issues where maintainers actually reply, explains exactly where in the code to start, and stays with you until it’s merged. It guides you. You write the code.</p>
+  </div>
+  <div class="picker">
+    <label>What do you know?</label>
+    <div class="chips" id="skills">
+      <span class="chip on">Java</span><span class="chip on">Spring Boot</span><span class="chip">Python</span><span class="chip">FastAPI</span><span class="chip on">React</span><span class="chip">TypeScript</span><span class="chip">Go</span><span class="chip">Docs</span><span class="chip">Tests</span>
+    </div>
+    <label>How much time do you have?</label>
+    <div class="chips" id="time"><span class="chip">An evening</span><span class="chip on">A weekend</span><span class="chip">A week</span></div>
+    <div class="row"><button class="btn" onclick="go('feed')">Find my first issue →</button><span class="muted">No sign-up needed to browse · GitHub login to track a PR</span></div>
+  </div>
+  <div class="how">
+    <div><span class="num">01</span><b>Issues that won’t ghost you</b><span>Ranked by how fast maintainers reply and how often they merge newcomer PRs.</span></div>
+    <div><span class="num">02</span><b>A brief for that exact issue</b><span>Which files to open, how the module works, how to run its tests. Every claim links to a real line.</span></div>
+    <div><span class="num">03</span><b>Company until merge</b><span>Review comments explained in plain words. You stay the author.</span></div>
+  </div>
+  <div class="stats">
+    <div><strong>148</strong>healthy repos tracked</div>
+    <div><strong>~6 h</strong>median first reply</div>
+    <div><strong>81%</strong>briefs pointed to the files the real fix changed*</div>
+  </div>
+  <p class="muted" style="text-align:center;margin-top:10px">*Measured on 100 past closed issues. Sample numbers in this prototype.</p>
+</div></section>
+
+<!-- 2. FEED -->
+<section class="view" id="feed"><div class="wrap">
+  <div class="feedgrid">
+    <aside class="side">
+      <h4>Stack</h4>
+      <label class="opt"><input type="checkbox" checked> Java / Spring</label>
+      <label class="opt"><input type="checkbox" checked> React / TS</label>
+      <label class="opt"><input type="checkbox"> Python</label>
+      <h4>Difficulty</h4>
+      <label class="opt"><input type="checkbox" checked> Easy</label>
+      <label class="opt"><input type="checkbox" checked> Medium</label>
+      <h4>Maintainers</h4>
+      <label class="opt"><input type="checkbox" checked> Reply within 24 h</label>
+      <label class="opt"><input type="checkbox"> Merge rate above 70%</label>
+      <h4>Type</h4>
+      <label class="opt"><input type="checkbox" checked> Code</label>
+      <label class="opt"><input type="checkbox" checked> Tests</label>
+      <label class="opt"><input type="checkbox"> Docs</label>
+      <h4>Hide</h4>
+      <label class="opt"><input type="checkbox" checked> Already claimed</label>
+    </aside>
+    <div>
+      <div class="h2row"><div><h2>Issues for you</h2><span class="muted">Java · Spring Boot · React · a weekend · sorted by “likely to get merged”</span></div><span class="muted">23 results</span></div>
+      <div id="issues"></div>
+    </div>
+  </div>
+</div></section>
+
+<!-- 3. BRIEF -->
+<section class="view" id="brief"><div class="wrap">
+  <div class="crumb" onclick="go('feed')">← Back to issues</div>
+  <div class="briefgrid">
+    <div>
+      <div class="panel">
+        <div class="repo">brewkit-dev/brewkit-api · #482</div>
+        <h2 style="margin:6px 0 10px">Return 400 instead of 500 when <code style="font-family:var(--mono);font-size:22px">quantity</code> is negative</h2>
+        <div class="tags"><span class="tag gfi">good first issue</span><span class="tag easy">Easy · ~3 h</span><span class="tag">Java 21</span><span class="tag">Spring Boot 3</span><span class="tag">opened 2 days ago</span></div>
+      </div>
+
+      <div class="panel gen" data-i="0">
+        <h3>🧭 What’s being asked</h3>
+        <p class="typing" id="ask"></p>
+      </div>
+
+      <div class="panel gen" data-i="1">
+        <h3>📂 Files you’ll touch</h3>
+        <div class="file"><span>①</span><div><code>src/main/java/dev/brewkit/order/CreateOrderRequest.java</code><p>The request DTO. <code>quantity</code> has no validation annotation, so negative values reach the service.</p></div><span class="conf">high</span></div>
+        <div class="file"><span>②</span><div><code>src/main/java/dev/brewkit/common/ApiExceptionHandler.java <span class="cite">L41–58</span></code><p>Already maps <code>MethodArgumentNotValidException</code> to a 400 with field errors. You can reuse it, no new handler needed.</p></div><span class="conf">high</span></div>
+        <div class="file"><span>③</span><div><code>src/test/java/dev/brewkit/order/OrderControllerTest.java</code><p>Add a test here. Copy the pattern from <code>rejectsBlankCustomerName()</code> at <span class="cite">L87</span>.</p></div><span class="conf mid">medium</span></div>
+      </div>
+
+      <div class="panel gen" data-i="2">
+        <h3>🧩 How this part works</h3>
+        <div class="flow"><span class="node">POST /orders</span><span class="arrow">→</span><span class="node hot">@Valid CreateOrderRequest</span><span class="arrow">→</span><span class="node">OrderService.create()</span><span class="arrow">→</span><span class="node">OrderRepository</span></div>
+        <p class="muted" style="margin-top:10px">Validation happens at the highlighted step. Today it passes, so the database constraint fails later and returns a 500.</p>
+      </div>
+
+      <div class="panel gen" data-i="3">
+        <h3>▶️ Run it locally</h3>
+<pre>git clone https://github.com/&lt;you&gt;/brewkit-api && cd brewkit-api
+./mvnw test -Dtest=OrderControllerTest      # from CONTRIBUTING.md, section 2
+./mvnw spring-boot:run                       # needs Docker for Postgres (compose.yaml)</pre>
+      </div>
+
+      <div class="panel gen" data-i="4">
+        <h3>✅ Suggested steps <span class="muted" style="text-transform:none;letter-spacing:0">you write the code</span></h3>
+        <ul class="steps" id="steps">
+          <li><input type="checkbox"><span>Comment on the issue to claim it (draft below)</span></li>
+          <li><input type="checkbox"><span>Reproduce: send <code>quantity: -1</code> and see the 500</span></li>
+          <li><input type="checkbox"><span>Add a validation rule on <code>quantity</code> in file ①</span></li>
+          <li><input type="checkbox"><span>Write a failing test in file ③, then make it pass</span></li>
+          <li><input type="checkbox"><span>Open a PR that says <code>Fixes #482</code></span></li>
+        </ul>
+      </div>
+
+      <div class="note gen" data-i="5">🤝 FirstMerge explains and points; it never writes your patch. Maintainers reject AI-written drive-by PRs. This way the PR, and what you learn, are yours.</div>
+    </div>
+
+    <aside>
+      <div class="panel">
+        <h3>Repo health</h3>
+        <div class="kv">Median first reply <b>5 h</b></div>
+        <div class="kv">Newcomer PRs merged <b>78%</b></div>
+        <div class="kv">Last commit <b>yesterday</b></div>
+        <div class="kv">CI time <b>~4 min</b></div>
+        <div class="kv" style="border:0">Has CONTRIBUTING.md <b>yes</b></div>
+      </div>
+      <div class="panel">
+        <h3>Who to ask</h3>
+        <div class="people"><div class="av" style="background:#3ddc97">AK</div><div><b>@akhil-k</b><div class="muted">reviewed 31 newcomer PRs</div></div></div>
+        <div class="people" style="margin-top:10px"><div class="av" style="background:#a371f7">SR</div><div><b>@sara-r</b><div class="muted">owns the order module</div></div></div>
+      </div>
+      <div class="panel">
+        <h3>Claim comment (draft)</h3>
+        <pre style="white-space:pre-wrap">Hi! I'd like to work on this. Plan: add validation on quantity and a controller test for -1. OK to proceed?</pre>
+        <div class="row" style="margin-top:12px"><button class="btn sm">Copy</button><button class="btn sm merge" onclick="go('track')">I opened my PR →</button></div>
+      </div>
+      <p class="muted">Brief generated in 4.2 s · 2 LLM calls · cached for everyone</p>
+    </aside>
+  </div>
+</div></section>
+
+<!-- 4. TRACKER -->
+<section class="view" id="track"><div class="wrap">
+  <div class="track">
+    <div>
+      <h2 style="margin-bottom:4px">Your PR: <span style="color:var(--soft)">brewkit-api #491</span></h2>
+      <p class="muted" style="margin-bottom:22px">Synced from GitHub every 10 minutes</p>
+      <div class="panel">
+        <div class="timeline">
+          <div class="ev ok"><div class="t">Claimed issue #482</div><div class="d">@akhil-k replied “go for it 👍”</div><div class="w">Sat 10:12 · 2 h after your comment</div></div>
+          <div class="ev ok"><div class="t">PR opened</div><div class="d">Add @Positive validation on quantity, plus a test</div><div class="w">Sat 16:40 · CI passed in 3 m 51 s</div></div>
+          <div class="ev rev"><div class="t">Review: changes requested</div><div class="d">@sara-r: “We cap one order at 100 cups. Please use @Min(1) and @Max(100), and keep the message consistent with the other fields.”</div>
+            <div class="explain">
+              <div><small>In plain words</small>Your check stops negative numbers, but the API also has an upper limit of 100 per order. <code>@Min</code> and <code>@Max</code> express both limits in one place. She also wants the error text to match the other fields.</div>
+              <div><small>Where to look</small>Other messages live in <code class="cite">messages.properties L12–20</code>. Follow their wording.</div>
+            </div>
+          </div>
+          <div class="ev ok"><div class="t">You pushed a fix</div><div class="d">Switched to @Min(1) and @Max(100), matched the message format</div><div class="w">Sun 11:05</div></div>
+          <div class="ev merged" id="mergedEv" style="display:none"><div class="t">Merged 🎉</div><div class="d">Merged by @sara-r into main. You’re now a brewkit contributor.</div><div class="w">Sun 15:22</div></div>
+        </div>
+        <button class="btn merge" id="simMerge" onclick="merge()">Simulate merge (demo)</button>
+      </div>
+    </div>
+    <aside>
+      <div class="badge"><span class="big">🏅</span><div><b id="mcount">0 merged PRs</b><div class="muted">2 open · 3 repos</div></div></div>
+      <div class="panel" style="margin-top:16px">
+        <h3>Contribution streak</h3>
+        <div class="heat" id="heat"></div>
+      </div>
+      <div class="panel">
+        <h3>Next good fit</h3>
+        <div class="repo">tiffin-ui/tiffin · #77</div>
+        <b>Add loading skeleton to MenuGrid</b>
+        <p class="muted" style="margin:4px 0 10px">React · Easy · replies in ~3 h</p>
+        <button class="btn sm ghost" onclick="go('brief')">See brief</button>
+      </div>
+      <div class="panel">
+        <h3>Share</h3>
+        <p class="muted">Public profile: <a href="#">firstmerge.dev/u/jeevan</a>. Your merged PRs, linked to GitHub as proof.</p>
+      </div>
+    </aside>
+  </div>
+</div></section>
+
+<canvas class="confetti" id="cf"></canvas>
+
+<script>
+const ISSUES=[
+ {repo:'brewkit-dev/brewkit-api',n:482,t:'Return 400 instead of 500 when quantity is negative',tags:['Java','Spring Boot'],d:'Easy',h:'~3 h',reply:'5 h',merge:78,score:92,age:'2d'},
+ {repo:'tiffin-ui/tiffin',n:77,t:'Add loading skeleton to MenuGrid while data loads',tags:['React','TypeScript'],d:'Easy',h:'~2 h',reply:'3 h',merge:84,score:89,age:'1d'},
+ {repo:'ledgerline/ledgerline',n:1203,t:'Flyway migration: add index on transactions(account_id, created_at)',tags:['Java','PostgreSQL'],d:'Medium',h:'~5 h',reply:'9 h',merge:71,score:81,age:'4d'},
+ {repo:'paperstack/paperstack-web',n:318,t:'Keyboard shortcut “/” should focus the search box',tags:['React','a11y'],d:'Easy',h:'~2 h',reply:'14 h',merge:69,score:76,age:'6d'},
+ {repo:'brewkit-dev/brewkit-api',n:476,t:'Document rate-limit headers in the OpenAPI spec',tags:['Docs','Spring Boot'],d:'Easy',h:'~1 h',reply:'5 h',merge:78,score:74,age:'8d'},
+ {repo:'gatewise/gatewise',n:59,t:'Retry with jitter in WebhookSender (currently fixed 1 s delay)',tags:['Java','Resilience'],d:'Medium',h:'~6 h',reply:'20 h',merge:62,score:68,age:'3d'},
+];
+const el=document.getElementById('issues');
+el.innerHTML=ISSUES.map(i=>`
+ <div class="issue">
+  <div>
+   <div class="repo">${i.repo} · #${i.n} · ${i.age} ago</div>
+   <h3>${i.t}</h3>
+   <div class="tags"><span class="tag gfi">good first issue</span><span class="tag ${i.d==='Easy'?'easy':'med'}">${i.d} · ${i.h}</span>${i.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
+  </div>
+  <div class="health">
+   <div class="meter">Merge-likely <div class="bar"><i style="width:${i.score}%"></i></div><span class="score">${i.score}</span></div>
+   <div>Replies in <b style="color:var(--ink)">~${i.reply}</b> · merges <b style="color:var(--ink)">${i.merge}%</b> of newcomer PRs</div>
+   <div class="row" style="margin-top:4px"><button class="btn sm" onclick="go('brief')">Get brief</button><button class="btn sm ghost">Save</button></div>
+  </div>
+ </div>`).join('');
+
+// tabs
+function go(v){
+  document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id===v));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.dataset.v===v));
+  scrollTo(0,0);
+  if(v==='brief') genBrief();
+}
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>go(t.dataset.v));
+document.querySelectorAll('.chips .chip').forEach(c=>c.onclick=()=>{
+  if(c.parentElement.id==='time') c.parentElement.querySelectorAll('.chip').forEach(x=>x.classList.remove('on'));
+  c.classList.toggle('on');
+});
+
+// brief "generation"
+let briefDone=false;
+function genBrief(){
+  if(briefDone) return; briefDone=true;
+  const text='Right now, sending a negative quantity crashes deep in the database and returns 500 Internal Server Error. The maintainer wants it rejected early with 400 Bad Request and a clear field error, like the other validated fields.';
+  const ask=document.getElementById('ask'); let k=0;
+  const tick=setInterval(()=>{ask.textContent=text.slice(0,k+=3); if(k>=text.length){clearInterval(tick);ask.classList.remove('typing');reveal();}},18);
+}
+function reveal(){
+  document.querySelectorAll('.gen').forEach(p=>{const i=+p.dataset.i; setTimeout(()=>p.classList.add('in'),i===0?0:i*350);});
+}
+document.querySelector('.gen[data-i="0"]').classList.add('in');
+document.querySelectorAll('#steps input').forEach(c=>c.onchange=()=>c.parentElement.classList.toggle('done',c.checked));
+
+// heatmap
+const heat=document.getElementById('heat');
+heat.innerHTML=Array.from({length:54},(_,i)=>{const r=Math.random();return `<i class="${i>40?(r>.5?'l2':r>.2?'l1':''):(r>.85?'l1':'')}"></i>`}).join('');
+
+// merge + confetti
+function merge(){
+  document.getElementById('mergedEv').style.display='block';
+  document.getElementById('simMerge').style.display='none';
+  document.getElementById('mcount').textContent='1 merged PR';
+  const last=heat.lastElementChild; last.className='l3';
+  confetti();
+}
+function confetti(){
+  const c=document.getElementById('cf'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;
+  const cols=['#3ddc97','#a371f7','#58a6ff','#f5b445'];
+  const P=Array.from({length:160},()=>({x:innerWidth/2,y:innerHeight/3,vx:(Math.random()-.5)*14,vy:Math.random()*-12-2,s:Math.random()*6+3,c:cols[Math.random()*4|0],r:Math.random()*6}));
+  let f=0;(function draw(){x.clearRect(0,0,c.width,c.height);P.forEach(p=>{p.vy+=.35;p.x+=p.vx;p.y+=p.vy;p.r+=.1;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/2,p.s,p.s*.6);x.restore()});if(++f<150)requestAnimationFrame(draw);else x.clearRect(0,0,c.width,c.height)})();
+}
+// deep links: index.html#feed, #brief, #track
+if(['feed','brief','track'].includes(location.hash.slice(1))) go(location.hash.slice(1));
+</script>
+</body>
+</html>

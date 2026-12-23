@@ -1,0 +1,28 @@
+spring:
+  application:
+    name: firstmerge-api
+  threads:
+    virtual:
+      enabled: true
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/firstmerge}
+    username: ${SPRING_DATASOURCE_USERNAME:firstmerge}
+    password: ${SPRING_DATASOURCE_PASSWORD:firstmerge}
+    hikari:
+      maximum-pool-size: ${DB_POOL_SIZE:5}
+  flyway:
+    locations: classpath:db/migration
+
+server:
+  port: ${PORT:8080}
+  shutdown: graceful
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      probes:
+        enabled: true

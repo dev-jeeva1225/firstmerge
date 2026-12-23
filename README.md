@@ -1,0 +1,46 @@
+# FirstMerge
+
+**From "I want to contribute" to your first merged pull request.**
+
+Beginner issues exist, but most newcomers never get a PR merged. They pick repos where nobody replies, issues someone already claimed, or code they cannot find their way into. FirstMerge fixes those three failure points:
+
+1. **Pick:** beginner issues ranked by how fast maintainers actually reply and how often they merge outside contributors' PRs. Claimed issues and repos closed to outsiders are hidden.
+2. **Understand:** a guided tour of the exact files and lines to change, the request flow, and the existing test to copy. Every pointer is a real, checked line citation.
+3. **Build and merge:** claim first, then write the fix yourself. FirstMerge tracks the PR and explains review comments in plain words.
+
+FirstMerge **explains; it never writes your patch.** Maintainers reject AI-written drive-by PRs, and the learning should be yours.
+
+> Status: Phase 0 (foundations). See [PLAN.md](PLAN.md) for scope and phases, and [DECISIONS.md](DECISIONS.md) for the reasoning behind each choice.
+
+## How it works
+
+```
+GitHub Actions (every 4 h): sync repos, issues, PR history → score health → build briefs → export JSON
+Vercel: React app + static JSON  ← anonymous visitors (no login, no cold start)
+Render: Spring Boot API (GitHub login, PR tracking) · FastAPI (review explainer)
+Neon: Postgres
+```
+
+Everything runs on free plans with no card and no subscription.
+
+## Repo health, measured
+
+A repo is listed only if, over the last 120 days:
+- it had pushes in the last 45 days,
+- at least 4 different outside contributors opened PRs, and at least one was merged,
+- the median first reply from a maintainer was under 7 days (bot comments do not count),
+- it has at least 2 unassigned beginner issues, 500+ stars, and is over a year old.
+
+Curation code: [`ai/src/firstmerge_ai/curation.py`](ai/src/firstmerge_ai/curation.py). Latest results: [`data/curation-report.md`](data/curation-report.md).
+
+## Run locally
+
+```bash
+cd api && ./mvnw -B verify                 # Java 21 + Docker
+cd ai && uv sync && uv run pytest -q       # Python 3.12 + uv
+cd web && npm ci && npm run dev            # Node 22
+```
+
+## License
+
+MIT

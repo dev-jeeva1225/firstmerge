@@ -1,0 +1,191 @@
+# FirstMerge: build plan
+
+> From "I want to contribute" to your first merged PR.
+> FirstMerge finds beginner issues in repos whose maintainers actually reply, gives a guided tour of the exact code to change, and follows the PR until it is merged. It explains; the contributor writes the code.
+
+Status: plan agreed 2026-12-22. UI direction comes from `prototype/index.html` (v2), and the final UI review happens at the end of Phase 4.
+
+---
+
+## 1. Problem (research-backed)
+
+Beginner issues exist, but most newcomers never get a PR merged. They fail at three points:
+
+1. **Picking:** they choose dead repos, issues already claimed, or issues that are too big.
+2. **Understanding:** they cannot find where to start in an unfamiliar codebase.
+3. **Review:** terse review comments make them give up halfway.
+
+Evidence:
+- Steinmacher et al. list finding a task, understanding the code and getting a community response as the top newcomer barriers.
+- Tan et al. (FSE 2020) found that many good first issues are not resolved by newcomers, and that the labelled issues are often not beginner-friendly. (Add exact figures and links in Phase 0.)
+- A 2026 study found 37% fewer new good-first-issue labels per repo since generative AI, while newcomer participation went up.
+- In 2026 maintainers push back on AI-written "slop" PRs: tldraw auto-closes outside PRs, Ghostty restricts them, and GitHub added PR restrictions.
+
+FirstMerge is the **anti-slop on-ramp**. It sends people only to welcoming repos and unclaimed issues, asks them to claim before coding, and never writes their patch.
+
+## 2. v1 scope
+
+| In v1 | Later |
+|---|---|
+| ~150 curated repos (Java/Spring, Python/FastAPI, React/TS), refreshed every 3–6 h | Any repo on request |
+| Repo health: median first reply, newcomer merge rate, last activity, closed-to-outsiders detection | Maintainer-side dashboard |
+| Claim detection (assignee + "can I take this" comments) | Claim reservations |
+| Issue brief + guided code tour (files, lines, flow, tests, steps) | Multi-language tours beyond Java/Python/TS |
+| GitHub login, PR tracking, review comments in plain words | Notifications by email/Telegram |
+| Public profile + "first merged PR" share card | Leaderboards |
+
+**No login to browse or read briefs.** GitHub login only for PR tracking and the profile.
+
+## 3. Architecture
+
+```
+React app (Vercel)
+   │  /api/*
+   ▼
+Spring Boot API (Render)  ── GitHub GraphQL/REST (PR tracking, OAuth)
+   │        │
+   │        └── Postgres + pgvector (Neon)
+   ▼
+FastAPI AI service (Render)  ── review explainer, on-demand brief fallback
+   └── LLM calls through Prahari (PII masking, cache, budgets, failover) → Gemini / Groq
+
+GitHub Actions cron (every 3–6 h)
+   ├── trigger Spring Boot sync endpoint (repos, issues, PR history, health)
+   └── run Python brief pipeline for new unclaimed issues → writes briefs to Neon
+```
+
+- **Spring Boot (Java 21)** owns the product: the curated repo list, sync jobs, health scoring, claim detection, issues API, GitHub OAuth, PR tracking, rate limits (Bucket4j), and Flyway migrations.
+- **FastAPI (Python)** owns the AI work:
+  - brief generation: shallow clone at a pinned commit → file and symbol index (tree-sitter) → candidate files by BM25 + embeddings on the issue text → LLM → validated JSON with line citations
+  - review-comment explainer (on demand)
+  - the eval harness
+- **Briefs are precomputed, not generated on click.** A GitHub Actions cron job (free on public repos) runs the Python pipeline after each sync, for new unclaimed issues only. Reasons: cloning a repo takes too long for a click, Render free has 512 MB RAM and an ephemeral disk, and batch runs keep LLM usage inside free quotas. On-demand generation stays as a fallback with a per-IP limit.
+- **Brief freshness:** each brief stores the commit SHA it was built from. A brief is rebuilt when the cited files change on the default branch.
+- **Why two services:** each language is used where its ecosystem is strongest. Java handles a long-running, scheduled, stateful platform; Python handles parsing, embeddings and LLM tooling. They talk over plain HTTP + JSON.
+
+## 4. UI stack (open source, proven)
+
+| Need | Library | Why |
+|---|---|---|
+| App shell | React 19 + Vite + TypeScript + Tailwind v4 | Fast and familiar (Prahari uses it) |
+| Base components | **shadcn/ui** (Radix) | Accessible; we own the code, so it can be restyled freely |
+| Motion | **Motion** (formerly Framer Motion) | Page transitions, stepper, layout animations |
+| Signature effects | **Magic UI**: Animated Beam (request flow), Border Beam (best-match card), Number Ticker (stats), Terminal (test output), Confetti | Ready-made polish, MIT |
+| Repo constellation | **d3-force** for layout, rendered as React SVG | Full control; fewer than 200 nodes, so SVG is fine; list view fallback on mobile and for screen readers |
+| Code tour | **Shiki**, run in the pipeline: tokens are stored with the brief, so the browser gets ready HTML | Accurate VS Code highlighting with no highlighter in the client bundle (Monaco is ~2 MB) |
+| Command palette | **cmdk** (shadcn Command) | ⌘K to jump to a repo or issue |
+| Toasts | **Sonner** | |
+| Small charts | shadcn charts (Recharts) | Repo-health sparklines |
+| Data fetching | TanStack Query | Caching and retries |
+| Icons, fonts | lucide-react; Geist + Geist Mono | |
+| Share image | **Satori / @vercel/og** on Vercel | LinkedIn preview image of the "first merged PR" card, free |
+
+Rules: respect `prefers-reduced-motion`, full keyboard navigation, WCAG AA contrast, one primary action per screen, and the 4-step journey always visible.
+
+## 5. Data model (first cut)
+
+- `repo`: id, full_name, stack[], stars, has_contributing, closed_to_outsiders, last_activity_at
+- `repo_health`: repo_id, median_first_reply_h, newcomer_merge_rate, sample_size, computed_at
+- `pr_history`: repo_id, number, author, created_at, merged_at, first_maintainer_reply_at (raw data behind repo_health)
+- `issue`: id, repo_id, number, title, labels[], state, assignee, claimed (bool + by + evidence), difficulty_est, updated_at
+- `brief`: issue_id, commit_sha, json (files, flow, stops, steps, highlighted snippets), model, prompt_version, created_at
+- `app_user`: github_id, login, skills[]
+- `tracked_pr`: user_id, repo, number, issue_id, state, events jsonb, last_synced_at
+
+## 6. Quality: evals with honest numbers
+
+1. **Brief file recall@3:** on 100 historical closed good-first issues, did the brief's top 3 files include a file the merged fix actually changed?
+   - Ground truth: the PR linked as closing the issue (GraphQL `closedByPullRequestsReferences`), using only its non-test source files.
+   - **No leakage:** build each brief from the parent commit of the fix, so the answer is not in the code. Prefer issues created after the model's training cutoff.
+   - Baseline to beat: plain BM25 on file paths and contents.
+2. **Citation validity:** every cited file and line range must exist at that commit. A validator enforces this before saving, with a target of 100%.
+3. **Claim detection:** precision and recall on 100 hand-labelled issue comments.
+4. **Health score usefulness:** do high-score repos actually merge newcomer PRs more often? Checked on held-out data.
+
+Results go in `evals/results/` and the README, the same habit as Prahari.
+
+## 7. Phases (about 3.5 weeks, hard stop at day 24)
+
+If time runs short, cut in this order: ⌘K palette, share image, review explainer. Never cut evals or the citation validator.
+
+Each phase ends with a short what / why / alternatives / interview-answer note in `DECISIONS.md`.
+
+| Phase | Days | Deliverable |
+|---|---|---|
+| **0. Foundations** | 0–1 | PLAN, DECISIONS, monorepo skeleton (`api/`, `ai/`, `web/`), CI, curated-repo criteria and first seed list |
+| **1. Data platform** | 1–5 | Day-1 spike: confirm whether `authorAssociation` on old PRs is a snapshot or current. Then Spring Boot sync over GitHub GraphQL, schema + Flyway, health scoring, claim detection v0, `/issues` + `/repos` APIs, tests with Testcontainers + WireMock |
+| **2. Pick screen** | 5–8 | shadcn shell, journey stepper, constellation on real data, best-match card, list fallback |
+| **3. Brief + tour** | 8–13 | Python brief pipeline + GitHub Actions batch job, citation validator, Shiki code tour, Animated Beam flow. Start with the eval set so quality is measured from day one. |
+| **4. Build + merge** | 13–16 | GitHub OAuth, PR tracking sync, review explainer, Terminal, profile, share card. **Final UI review with you here.** |
+| **5. Evals + hardening** | 16–19 | Final eval numbers, rate limits, quotas, error states, a11y pass, load test |
+| **6. Launch** | 19–24 | Deploy (Vercel + Render + HF Spaces + Neon), README with diagrams, demo video, **your own 2–3 merged PRs via FirstMerge**, LinkedIn post |
+
+## 8. Production at ₹0 (no card, no subscription)
+
+Principle: **the anonymous path never touches a sleeping server.** A visitor who picks skills and reads a brief is served static JSON from Vercel's CDN. Spring Boot is woken only by logged-in actions.
+
+```
+GitHub Actions (cron, every 4 h)            Vercel Hobby (CDN)
+  1. sync  ──► Neon Postgres                  web app + /data/*.json (repos, issues, briefs)
+  2. score + claims                              ▲ anonymous visitors read only this
+  3. briefs (Python, local embeddings,           │
+     LLM via provider chain)                     │
+  4. export JSON ──► commit to `data` branch ──► Vercel deploy hook
+Render free: Spring Boot API (login, PR tracking, profile)  · FastAPI (review explainer)
+```
+
+| Layer | Service (free plan) | Limits that matter | How we stay inside |
+|---|---|---|---|
+| Web + static data | Vercel Hobby | Personal, non-commercial use only; 100 GB transfer/month | Portfolio, no ads; JSON gzip, a few MB |
+| OG share images | `@vercel/og` on Vercel | Function invocations count | Cache images by URL |
+| API | Render free web service | 512 MB RAM, sleeps after 15 min, 750 h/month shared with Prahari | No keep-alive; JVM flags from Prahari's Dockerfile; "waking up" UI |
+| AI service | Render free web service | Same pool | Sleeps; only review explainer + fallback brief |
+| Database | Neon free (separate project from Prahari) | 1 GB storage, 100 CU-hours/month, scales to zero after 5 min | Only Actions jobs and logged-in users wake it; no code embeddings stored |
+| Jobs | GitHub Actions | Free on **public** repos; 6 h per job | Repo stays public; sync + briefs ≈ 10–20 min per run |
+| GitHub data | GitHub App installation token | 5,000 REST req/h; GraphQL 5,000 points/h | GraphQL batching, ETags, incremental sync (`updatedAt`) |
+| Login | GitHub OAuth App | Free | Scope `read:user` only |
+| Embeddings | `all-MiniLM-L6-v2` run inside Actions | CPU only | No embedding API needed |
+| LLM | Provider chain through Prahari's routing: Groq → Gemini → GitHub Models → **local Ollama in Actions** | Free daily quotas are small and change without notice (Gemini Flash reports range 20–1,500/day) | Precompute; daily brief budget; local small model as the last fallback so a quota cut never stops the pipeline |
+| Errors | Sentry Developer (free) | 5k errors/month | Sample, scrub PII |
+| Backups | Nightly `pg_dump` as an Actions artifact | 90-day retention | Small DB |
+| Domain | `firstmerge.vercel.app` | — | No paid domain |
+
+Production checklist (Phase 5):
+- Secrets only in GitHub/Render/Vercel settings; GitHub App private key never in the repo; OAuth tokens encrypted at rest (AES-GCM) or not stored at all (prefer storing only the GitHub user id).
+- Rate limits per IP on every public endpoint (Bucket4j); CORS locked to the Vercel origin; CSP + security headers on Vercel.
+- Health endpoint, structured logs, Sentry; a daily Actions job checks the live URLs and opens an issue on failure.
+- Data job is idempotent and resumable; a failed run keeps the last good JSON live.
+- Privacy page: what we store (GitHub id, login, tracked PRs) and how to delete it; maintainer opt-out.
+- Load test the static path and the API cold start; record numbers in `loadtest/results/`.
+
+Known trade-off: Render free docs say "not for production". We accept it because only logged-in actions hit Render, and the cold start is shown honestly in the UI.
+
+## 9. Zero-cost budget (old notes)
+
+- **GitHub API:** 5,000 REST requests/hour, plus 30 search requests/minute with a token. Sync of about 150 repos every 3–6 h uses a small fraction of that.
+- **LLM:** briefs are generated once per issue and cached for everyone. Each brief takes about 2 LLM calls. A daily cap per IP applies to anonymous users.
+- **Render free:** 750 instance hours per workspace per month, **shared by all free services** (Prahari included). Services sleep after 15 minutes idle and wake in about a minute. So: no keep-alive pings for FirstMerge, sync and brief jobs run in GitHub Actions, and the UI shows a friendly "waking up" state on cold starts.
+- **Hugging Face Spaces:** 2026 forum reports say free CPU Spaces may now be limited or need PRO. Do not depend on it. FastAPI also deploys on Render (it sleeps when idle, so it uses few hours).
+- **GitHub Actions:** free for public repos; runs sync and brief batches.
+- **Neon free storage:** about 150 repos and a few thousand issues and briefs is far below the limit.
+
+## 10. Risks and answers
+
+| Risk | Answer |
+|---|---|
+| Fewer good first issues (−37%) | Also include `help wanted` + small-diff heuristics; curate repos that keep labelling |
+| Repos closing to outsiders | Detect from PR history and CONTRIBUTING; hide them; re-check weekly |
+| Many users pile onto one issue | Hide claimed issues; show "N people viewing"; claim-first flow |
+| Wrong briefs | Citation validator; recall@3 measured and shown; "report a wrong pointer" button |
+| Large repos are too complex | v1 limited to small and medium repos (file count cap) |
+| Free-tier limits | Precomputed briefs, quotas, provider failover through Prahari, no keep-alive pings |
+| `authorAssociation` reflects today, not PR time | Compute "newcomer" ourselves from `pr_history`: an author's first merged PR in that repo |
+| Maintainers object to being listed | Public opt-out: a maintainer can remove a repo with one issue or form; we never post on GitHub for users |
+
+## 11. Definition of done
+
+- A stranger opens the link, picks skills, reads a brief and tour **without logging in**, in under 60 seconds.
+- A logged-in user's real PR is tracked through to merge.
+- Eval numbers are published in the README.
+- 2–3 real merged PRs by Jeevan, made through FirstMerge.
+- Demo video recorded and LinkedIn post published.
