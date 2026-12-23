@@ -12,19 +12,23 @@ type Props = { repo?: Repo; stacks: ReadonlySet<Stack> }
 /** The side panel: one best issue for the chosen repo, why it is a good fit, and the rest. */
 export function BestMatch({ repo, stacks }: Props) {
   return (
-    <aside aria-label="Best match" className="card flex max-h-[480px] min-w-0 flex-col gap-3.5 p-5">
-      <AnimatePresence mode="wait" initial={false}>
-        <m.div
-          key={repo?.fullName ?? 'none'}
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -6 }}
-          transition={{ duration: 0.25, ease: [0.2, 0.8, 0.2, 1] }}
-          className="flex min-h-0 flex-col gap-3.5"
-        >
-          {repo ? <Panel repo={repo} stacks={stacks} /> : <Empty />}
-        </m.div>
-      </AnimatePresence>
+    // On wide screens the panel takes the map's height and scrolls inside itself, so the list below the
+    // best match is never cut off. On narrow screens it grows with its content.
+    <aside aria-label="Best match" className="card relative min-w-0">
+      <div className="panel-scroll flex flex-col gap-3.5 p-5 lg:absolute lg:inset-0 lg:overflow-y-auto">
+        <AnimatePresence mode="wait" initial={false}>
+          <m.div
+            key={repo?.fullName ?? 'none'}
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -6 }}
+            transition={{ duration: 0.25, ease: [0.2, 0.8, 0.2, 1] }}
+            className="flex flex-col gap-3.5"
+          >
+            {repo ? <Panel repo={repo} stacks={stacks} /> : <Empty />}
+          </m.div>
+        </AnimatePresence>
+      </div>
       {/* A short announcement instead of a live region over the whole panel. */}
       <p role="status" className="sr-only">
         {announcement(repo)}
@@ -102,7 +106,7 @@ function Panel({ repo, stacks }: { repo: Repo; stacks: ReadonlySet<Stack> }) {
       {others.length > 0 && (
         <>
           <p className="text-[13px] text-mute">More in this repo</p>
-          <ul className="grid min-h-0 gap-2 overflow-auto pr-1">
+          <ul className="grid gap-2">
             {others.map((issue) => (
               <li key={issue.number}>
                 <a

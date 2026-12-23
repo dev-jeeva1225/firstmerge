@@ -51,6 +51,17 @@ body::before {
   border-radius: 18px;
 }
 
+.panel-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-line2) transparent;
+}
+
+@media (width >= 64rem) {
+  .panel-scroll {
+    mask-image: linear-gradient(to bottom, black calc(100% - 28px), transparent);
+  }
+}
+
 .text-gradient {
   background: linear-gradient(90deg, var(--color-mint), var(--color-sky) 55%, var(--color-merge));
   -webkit-background-clip: text;
