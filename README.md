@@ -10,7 +10,7 @@ Beginner issues exist, but most newcomers never get a PR merged. They pick repos
 
 FirstMerge **explains; it never writes your patch.** Maintainers reject AI-written drive-by PRs, and the learning should be yours.
 
-> Status: Phase 1 (data platform): GitHub sync, repo health, claim detection and the catalogue API. See [PLAN.md](PLAN.md) for scope and phases, and [DECISIONS.md](DECISIONS.md) for the reasoning behind each choice.
+> Status: Phase 2 (Pick screen): a map of repos ranked by how they treat newcomers, with a best-match issue for your stack, on top of Phase 1 (GitHub sync, repo health, claim detection, catalogue API). See [PLAN.md](PLAN.md) for scope and phases, and [DECISIONS.md](DECISIONS.md) for the reasoning behind each choice.
 
 ## How it works
 
