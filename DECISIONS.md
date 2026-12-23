@@ -198,3 +198,46 @@ Each entry: what we chose, why, what else we considered, and how to say it in an
   - Two calls (pick files, then explain): cleaner, but it doubles quota use for an unproven gain. It's worth trying once v1 has a number.
   - Provider SDKs: one more dependency per provider for features we do not use.
 - **Interview:** "The LLM never sees a whole repo. BM25 narrows it to ten files, the model gets outlines with line numbers, and a validator throws away any brief that cites a line it wasn't shown or starts writing the fix."
+
+## D18. First AI numbers: brief-1.1.0 beats BM25, mostly on the hard cases
+- **What:** the first scored runs of the brief pipeline on the dev set, and one prompt iteration.
+- **brief-v1 (20 cases, `evals/results/briefs-brief-brief-v1-dev-n20-2026-12-23.md`):**
+  - recall@3 was 0.47, against BM25's 0.50 on the same cases. It did not beat the baseline.
+  - The failures pointed at retrieval, not the model. A changed file was among the 10 candidates in only 11 of 19 cases, and when it was, the model picked it about 9 times out of 11.
+  - Two briefs that had picked the right file were dropped for citing lines next to (not on) a line they were shown. One more returned an empty file list.
+- **brief-1.1.0 (the change):**
+  - 20 candidates with shorter outlines instead of 10. A changed file is among them for 82% of dev cases instead of 71%, at about the same tokens.
+  - The prompt now says a range must include a shown line, never to return an empty list, and never to repeat a path.
+  - The citation validator was **not** relaxed (prompt-change rule: never weaken it).
+- **Results (dev, 104 of 105 cases, `evals/results/briefs-brief-brief-1.1.0-dev-2026-12-23.md`):**
+
+  | Slice | BM25 recall@3 | brief-1.1.0 recall@3 |
+  |---|---|---|
+  | All (104) | 0.52 | **0.73** |
+  | Issue names a changed file (60) | 0.67 | 0.82 |
+  | Issue names no changed file (44) | 0.32 | **0.61** |
+
+  - 7 of 104 briefs were dropped by the validator (6.7%). Every brief that would be shown cites only files and lines the model was shown, and contains no patch.
+  - On the same 17 cases scored by both, brief-v1 hit 8 and brief-1.1.0 hit 9. Most of the gain shows on the full set, where retrieval coverage matters more.
+- **Holdout, run once (`evals/results/briefs-*-holdout-2026-12-23.md`):**
+
+  | Slice | BM25 recall@3 | brief-1.1.0 recall@3 |
+  |---|---|---|
+  | All | 0.60 (53 cases) | **0.69** (54 cases) |
+  | Issue names a changed file (30) | 0.77 | 0.87 |
+  | Issue names no changed file | 0.39 | **0.46** |
+  | recall@1, all | 0.32 | **0.63** |
+
+  - The gain is smaller than on dev (+9 points at recall@3 instead of +21), which is the honest number to quote. The biggest gain is the first suggestion: it is right about twice as often as BM25's.
+  - BM25 scored 53 cases because one large archive (`cpinitiative/usaco-guide`) timed out in its run and downloaded later in the brief run.
+  - 5 of 54 briefs were dropped by the validator.
+  - The run first stopped at the self-imposed Gemini cap of 200 calls a day; the remaining 17 cases were finished with `--resume` and a one-off cap of 260. No prompt or setting was changed between the two parts.
+- **Cost:** the first full run made 92 calls with about 589k input and 31k output tokens (about 6.4k input tokens per brief), plus 12 more calls to finish the cases that hit provider errors. All on free tiers: Gemini Flash-Lite answered 99 cases and Groq 5.
+- **Provider lessons:**
+  - Groq's free tier allows 100 requests a day and 8,000 tokens a minute (confirmed from its response headers). At about 6k tokens per brief, that is one brief a minute and about 100 a day.
+  - `gemini-flash-latest` returned "high demand" 503s all day, and `gemini-2.5-flash` is closed to new users. The default is now `gemini-flash-lite-latest`.
+  - 429s are no longer counted against the daily budget, and a 429 without Retry-After waits one minute once.
+- **Honest caveats:**
+  - The model may have seen some of these public repos and issues in training. Issues start in 2025 to limit this, but it cannot be ruled out for a model with a 2025 cutoff.
+  - Most answers came from one model (Flash-Lite), so the numbers describe that model with this prompt.
+- **Interview:** "The first prompt lost to a keyword baseline. The logs showed the model was fine and retrieval was starving it, so I widened the candidate pool instead of loosening the validator. On the hard cases, where the issue doesn't name the file, it went from 32% with BM25 to 61%."
