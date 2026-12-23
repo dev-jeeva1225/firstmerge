@@ -20,7 +20,11 @@ def reply(text: str = '{"ok": true}') -> httpx.Response:
 
 def client(handler, *providers: Provider, budget: Budget) -> LlmClient:
     return LlmClient(
-        list(providers), budget=budget, transport=httpx.MockTransport(handler), retry_wait=0
+        list(providers),
+        budget=budget,
+        transport=httpx.MockTransport(handler),
+        retry_wait=0,
+        rate_wait=0,
     )
 
 
@@ -160,3 +164,27 @@ def test_provider_specific_fields_are_sent(budget):
         return reply()
 
     assert client(handler, tuned, budget=budget).complete("s", "u").provider == "a"
+
+
+def test_a_429_without_retry_after_waits_once_and_is_not_counted(budget):
+    calls = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        calls.append(1)
+        return httpx.Response(429) if len(calls) == 1 else reply()
+
+    assert client(handler, provider("a"), budget=budget).complete("s", "u").provider == "a"
+    assert len(calls) == 2
+    assert budget.used("a") == 1  # only the answered call counts
+
+
+def test_a_long_retry_after_means_a_daily_cap_and_moves_on(budget):
+    def handler(request: httpx.Request) -> httpx.Response:
+        if request.url.host == "a.test":
+            return httpx.Response(429, headers={"retry-after": "3600"})
+        return reply()
+
+    assert (
+        client(handler, provider("a"), provider("b"), budget=budget).complete("s", "u").provider
+        == "b"
+    )
