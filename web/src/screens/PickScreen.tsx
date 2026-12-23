@@ -1,0 +1,121 @@
+import { List, Sparkles } from 'lucide-react'
+import { type ReactNode, useEffect, useMemo, useState } from 'react'
+import { BestMatch } from '@/components/BestMatch'
+import { Constellation } from '@/components/Constellation'
+import { NumberTicker } from '@/components/NumberTicker'
+import { RepoList } from '@/components/RepoList'
+import { StackChips } from '@/components/StackChips'
+import type { Catalog, Repo, Stack } from '@/lib/catalog'
+import { defaultRepo, matchesStacks, openIssues, rankRepos, tier } from '@/lib/health'
+import { layoutSky } from '@/lib/layout'
+import { readRepo, readStacks, writeState } from '@/lib/urlState'
+import { cn } from '@/lib/utils'
+
+type View = 'map' | 'list'
+
+export function PickScreen({ catalog }: { catalog: Catalog }) {
+  const [stacks, setStacks] = useState<Set<Stack>>(() => readStacks())
+  const [selectedName, setSelectedName] = useState<string | undefined>(() => readRepo())
+  const [view, setView] = useState<View>(() =>
+    typeof window.matchMedia === 'function' && window.matchMedia('(max-width: 767px)').matches ? 'list' : 'map',
+  )
+
+  const placed = useMemo(() => layoutSky(catalog.repos), [catalog.repos])
+  const visible = useMemo(
+    () => rankRepos(catalog.repos.filter((r) => matchesStacks(r, stacks))),
+    [catalog.repos, stacks],
+  )
+  const selected: Repo | undefined =
+    visible.find((r) => r.fullName === selectedName) ?? defaultRepo(catalog.repos, stacks)
+
+  // Only a repo the page actually shows goes into the URL.
+  const shownName = selectedName && visible.some((r) => r.fullName === selectedName) ? selectedName : undefined
+  useEffect(() => writeState(stacks, shownName), [stacks, shownName])
+
+  const stats = useMemo(
+    () => ({
+      repos: catalog.repos.length,
+      issues: catalog.repos.reduce((n, r) => n + (r.closedToOutsiders ? 0 : openIssues(r).length), 0),
+      welcoming: catalog.repos.filter((r) => tier(r) === 'welcoming').length,
+    }),
+    [catalog.repos],
+  )
+
+  function toggle(s: Stack) {
+    const next = new Set(stacks)
+    if (next.has(s)) next.delete(s)
+    else next.add(s)
+    setStacks(next)
+    // A selection hidden by the new filter is dropped, so it cannot jump back later.
+    const current = catalog.repos.find((r) => r.fullName === selectedName)
+    if (current && !matchesStacks(current, next)) setSelectedName(undefined)
+  }
+
+  return (
+    <section aria-labelledby="pick-title">
+      <p className="font-mono text-xs tracking-[1.5px] text-mint uppercase">Step 1 · Pick</p>
+      <h1 id="pick-title" className="mt-2 mb-1.5 text-3xl leading-[1.08] font-bold tracking-tight md:text-[40px]">
+        Find an issue where <span className="text-gradient">someone will actually reply.</span>
+      </h1>
+      <p className="max-w-[680px] text-base text-soft">
+        Every dot is an open-source repo. Brighter means maintainers reply fast and merge newcomers’ PRs, measured from
+        their last 90 days on GitHub. Tell us what you know and the sky rearranges around you.
+      </p>
+
+      <dl className="mt-5 flex flex-wrap gap-x-8 gap-y-2 text-sm text-soft">
+        <Stat label="repos tracked" value={stats.repos} />
+        <Stat label="free beginner issues" value={stats.issues} />
+        <Stat label="welcoming repos" value={stats.welcoming} />
+      </dl>
+
+      <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
+        <StackChips selected={stacks} onToggle={toggle} />
+        <div role="group" aria-label="View" className="inline-flex rounded-[11px] border border-line bg-bg2 p-[3px]">
+          <ViewButton on={view === 'map'} onClick={() => setView('map')} icon={<Sparkles className="size-4" />}>
+            Map
+          </ViewButton>
+          <ViewButton on={view === 'list'} onClick={() => setView('list')} icon={<List className="size-4" />}>
+            List
+          </ViewButton>
+        </div>
+      </div>
+
+      <div className="mt-5 grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1fr)_400px]">
+        {view === 'map' ? (
+          <Constellation placed={placed} visible={visible} selected={selected} onSelect={(r) => setSelectedName(r.fullName)} />
+        ) : (
+          <RepoList repos={visible} selected={selected} onSelect={(r) => setSelectedName(r.fullName)} />
+        )}
+        <BestMatch repo={selected} stacks={stacks} />
+      </div>
+    </section>
+  )
+}
+
+function Stat({ label, value }: { label: string; value: number }) {
+  return (
+    <div className="flex items-baseline gap-2">
+      <dt className="order-2">{label}</dt>
+      <dd className="order-1 text-xl font-extrabold text-ink">
+        <NumberTicker value={value} />
+      </dd>
+    </div>
+  )
+}
+
+function ViewButton({ on, onClick, icon, children }: { on: boolean; onClick: () => void; icon: ReactNode; children: string }) {
+  return (
+    <button
+      type="button"
+      aria-pressed={on}
+      onClick={onClick}
+      className={cn(
+        'flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-[13px] font-semibold transition focus-visible:outline-2 focus-visible:outline-mint',
+        on ? 'bg-card2 text-ink' : 'text-soft hover:text-ink',
+      )}
+    >
+      <span aria-hidden>{icon}</span>
+      {children}
+    </button>
+  )
+}

@@ -1,0 +1,63 @@
+import { Check } from 'lucide-react'
+import { cn } from '@/lib/utils'
+
+const STEPS = [
+  { name: 'Pick', ready: true },
+  { name: 'Understand', ready: false },
+  { name: 'Build', ready: false },
+  { name: 'Merge', ready: false },
+] as const
+
+/** The four-step journey, always visible. Only Pick is live in this release. */
+export function Header({ updatedAgo }: { updatedAgo?: string }) {
+  return (
+    <header className="sticky top-0 z-20 border-b border-line bg-bg/85 backdrop-blur-md">
+      <div className="mx-auto flex h-[68px] max-w-[1240px] items-center gap-3 px-4 sm:gap-6 sm:px-6">
+        <a href="/" className="flex items-center gap-2.5 text-lg font-extrabold tracking-tight whitespace-nowrap">
+          <span
+            aria-hidden
+            className="grid size-[30px] place-items-center rounded-[9px] text-[#06101f]"
+            style={{ background: 'conic-gradient(from 200deg, #3ddc97, #6cb6ff, #a371f7, #3ddc97)' }}
+          >
+            ↑
+          </span>
+          <span className="hidden sm:inline">FirstMerge</span>
+        </a>
+        <nav aria-label="Your journey" className="flex min-w-0 flex-1 justify-center">
+          <ol className="flex items-center">
+            {STEPS.map((step, i) => (
+              <li key={step.name} className="flex items-center">
+                {i > 0 && <span aria-hidden className="h-0.5 w-3 rounded bg-line sm:w-8" />}
+                <span
+                  aria-current={i === 0 ? 'step' : undefined}
+                  title={step.ready ? undefined : 'Coming in the next release'}
+                  className={cn(
+                    'flex items-center gap-2.5 rounded-full p-1 text-sm font-semibold md:py-[7px] md:pr-3.5 md:pl-2',
+                    i === 0 ? 'bg-card text-ink' : 'text-mute',
+                  )}
+                >
+                  <span
+                    className={cn(
+                      'grid size-[26px] place-items-center rounded-full border-[1.5px] text-xs',
+                      i === 0 ? 'border-mint bg-mint text-[#06101f] shadow-[0_0_0_5px_#3ddc9722]' : 'border-line2',
+                    )}
+                  >
+                    {i + 1}
+                  </span>
+                  <span className="hidden md:inline">{step.name}</span>
+                  {!step.ready && <span className="sr-only">(coming soon)</span>}
+                </span>
+              </li>
+            ))}
+          </ol>
+        </nav>
+        {updatedAgo && (
+          <p className="hidden items-center gap-1.5 text-xs text-mute lg:flex">
+            <Check aria-hidden className="size-3.5 text-mint" />
+            Data updated {updatedAgo}
+          </p>
+        )}
+      </div>
+    </header>
+  )
+}
