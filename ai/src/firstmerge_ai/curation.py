@@ -21,16 +21,15 @@ from __future__ import annotations
 
 import argparse
 import json
-import os
 import statistics
-import subprocess
-import sys
 import time
 from dataclasses import asdict, dataclass, field
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 import httpx
+
+from firstmerge_ai.github import github_token
 
 GRAPHQL_URL = "https://api.github.com/graphql"
 BEGINNER_LABELS = ["good first issue", "good-first-issue", "help wanted", "beginner", "easy"]
@@ -109,16 +108,6 @@ class RepoScore:
     created_at: str | None = None
     median_first_reply_h: float | None = None
     score: float = 0.0
-
-
-def github_token() -> str:
-    token = os.environ.get("GITHUB_TOKEN")
-    if token:
-        return token
-    result = subprocess.run(["gh", "auth", "token"], capture_output=True, text=True, check=False)
-    if result.returncode != 0 or not result.stdout.strip():
-        sys.exit("Set GITHUB_TOKEN or log in with `gh auth login`.")
-    return result.stdout.strip()
 
 
 def parse_time(value: str | None) -> datetime | None:

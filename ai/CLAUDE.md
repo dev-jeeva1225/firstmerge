@@ -15,7 +15,8 @@ src/firstmerge_ai/
   llm/               the only LLM client: provider chain, budget, retries, local fallback
   prompts/           versioned prompt files + PROMPT_VERSION
   brief/             clone, index, retrieve, generate, validate (citations, no-patch check)
-  evals/             dataset builders and scorers
+  github.py          GitHub token + GraphQL helper (token never printed)
+  evals/             brief eval: dataset builder, tarball source fetch, BM25 baseline, metrics
 ```
 
 ## Rules
@@ -23,7 +24,7 @@ src/firstmerge_ai/
 - Follow the AI product rules in the root `CLAUDE.md`. In short: no patches, verified citations, prompts versioned, schema-validated output, untrusted text delimited.
 - Type hints everywhere; Pydantic models for every LLM input and output.
 - Network calls: explicit timeouts, retries with backoff, and no secrets in logs or exceptions.
-- Run untrusted repos as data only: never run their build, scripts or hooks. Clone with `--depth 1 --filter=blob:none` and disable git hooks.
+- Run untrusted repos as data only: never run their build, scripts or hooks. Fetch source through `evals/source.py` (GitHub tarball, candidate files only, unsafe paths and links skipped). If a clone is ever needed: `--depth 1`, hooks disabled, no submodules.
 - Tests never call real LLMs or GitHub. Use recorded fixtures; live checks go behind an env flag.
 - Prompt or retrieval changes: use the `prompt-change` skill. Never tune against `evals/**/holdout*`.
 
@@ -33,4 +34,5 @@ src/firstmerge_ai/
 uv sync
 uv run ruff check . && uv run ruff format --check . && uv run pytest -q
 uv run uvicorn firstmerge_ai.main:app --reload --port 8000
+uv run python -m firstmerge_ai.evals run --suite briefs --split dev --system bm25
 ```
