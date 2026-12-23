@@ -63,10 +63,102 @@ body::before {
 }
 
 .text-gradient {
-  background: linear-gradient(90deg, var(--color-mint), var(--color-sky) 55%, var(--color-merge));
+  background: linear-gradient(90deg, var(--color-mint), var(--color-sky) 30%, var(--color-merge) 50%, var(--color-sky) 70%, var(--color-mint));
+  background-size: 200% 100%;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+  animation: gradient-drift 9s ease-in-out infinite alternate;
+}
+
+@keyframes gradient-drift {
+  to { background-position: 100% 0; }
+}
+
+/* Page entrance: each block rises in after the one before it. Set --d for the delay. */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(14px); filter: blur(4px); }
+}
+
+.rise {
+  animation: rise 0.7s var(--ease-out-soft) both;
+  animation-delay: var(--d, 0ms);
+}
+
+/* A soft light that follows the pointer across a card. trackPointer() sets --mx and --my. */
+.spotlight {
+  position: relative;
+}
+
+.spotlight::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), #3ddc970f, transparent 60%);
+  transition: opacity 0.4s;
+}
+
+.spotlight:hover::after {
+  opacity: 1;
+}
+
+/* A sheen that sweeps across the primary button on hover. */
+.shine {
+  position: relative;
+  overflow: hidden;
+}
+
+.shine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 35%, #ffffff80 50%, transparent 65%);
+  transform: translateX(-120%);
+  pointer-events: none;
+}
+
+.shine:hover::after {
+  transform: translateX(120%);
+  transition: transform 0.75s var(--ease-out-soft);
+}
+
+@keyframes tip-in {
+  from { opacity: 0; transform: translateY(4px) scale(0.97); }
+}
+
+.tip-in {
+  animation: tip-in 0.18s var(--ease-out-soft);
+}
+
+@keyframes star {
+  0%, 100% { opacity: 0.15; }
+  50% { opacity: 0.6; }
+}
+
+.star {
+  opacity: 0.35;
+  animation: star 4s ease-in-out infinite;
+}
+
+@keyframes breathe {
+  0%, 100% { box-shadow: 0 0 0 5px #3ddc9722; }
+  50% { box-shadow: 0 0 0 7px #3ddc9714; }
+}
+
+.breathe {
+  animation: breathe 3s ease-in-out infinite;
+}
+
+@keyframes row-in {
+  from { opacity: 0; transform: translateX(-6px); }
+}
+
+.row-in {
+  animation: row-in 0.4s var(--ease-out-soft) both;
+  animation-delay: var(--d, 0ms);
 }
 
 /* Border beam (after Magic UI's BorderBeam, MIT): a light that travels around the card edge. */
@@ -124,6 +216,7 @@ body::before {
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }

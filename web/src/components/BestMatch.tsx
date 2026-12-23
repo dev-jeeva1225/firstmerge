@@ -1,11 +1,11 @@
-import { ArrowUpRight, Clock, MessageCircle, Puzzle } from 'lucide-react'
+import { ArrowUpRight, ChevronRight, Clock, MessageCircle, Puzzle } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { AnimatePresence } from 'motion/react'
 import * as m from 'motion/react-m'
 import { buttonVariants } from '@/components/ui/button-variants'
 import { issueUrl, type Repo, type Stack } from '@/lib/catalog'
 import { bestIssue, formatAgo, formatHours, formatRate } from '@/lib/health'
-import { cn } from '@/lib/utils'
+import { cn, trackPointer } from '@/lib/utils'
 
 type Props = { repo?: Repo; stacks: ReadonlySet<Stack> }
 
@@ -14,7 +14,7 @@ export function BestMatch({ repo, stacks }: Props) {
   return (
     // On wide screens the panel takes the map's height and scrolls inside itself, so the list below the
     // best match is never cut off. On narrow screens it grows with its content.
-    <aside aria-label="Best match" className="card relative min-w-0">
+    <aside aria-label="Best match" className="card spotlight relative min-w-0" onPointerMove={trackPointer}>
       <div className="panel-scroll flex flex-col gap-3.5 p-5 lg:absolute lg:inset-0 lg:overflow-y-auto">
         <AnimatePresence mode="wait" initial={false}>
           <m.div
@@ -72,21 +72,25 @@ function Panel({ repo, stacks }: { repo: Repo; stacks: ReadonlySet<Stack> }) {
           </p>
           <h2 className="mt-1 mb-2.5 text-base leading-snug font-bold break-words">{best.title}</h2>
           <ul className="mb-3.5 grid gap-1.5 text-[13px] text-soft">
-            <Why icon={<Puzzle className="size-4" />}>
+            <Why i={0} icon={<Puzzle className="size-4" />}>
               {matched.length > 0 ? `Matches your ${matched.join(' + ')}` : `Uses ${repo.stack.join(', ')}`}
             </Why>
-            <Why icon={<MessageCircle className="size-4" />}>
+            <Why i={1} icon={<MessageCircle className="size-4" />}>
               {repo.score === null
                 ? `Too few newcomer PRs (${repo.newcomerPrCount}) to judge reply speed yet`
                 : `Maintainers reply in ${formatHours(repo.medianFirstReplyHours)}, merge ${formatRate(repo.newcomerMergeRate)} of newcomer PRs`}
             </Why>
-            <Why icon={<Clock className="size-4" />}>
+            <Why i={2} icon={<Clock className="size-4" />}>
               Nobody has claimed it · {best.commentCount} comment{best.commentCount === 1 ? '' : 's'} · updated{' '}
               {formatAgo(best.updatedAt)}
             </Why>
           </ul>
-          <a href={issueUrl(repo, best)} target="_blank" rel="noopener noreferrer" className={buttonVariants()}>
-            Open the issue on GitHub <ArrowUpRight aria-hidden className="size-4" />
+          <a href={issueUrl(repo, best)} target="_blank" rel="noopener noreferrer" className={cn(buttonVariants(), 'shine group')}>
+            Open the issue on GitHub{' '}
+            <ArrowUpRight
+              aria-hidden
+              className="size-4 transition-transform duration-300 ease-out-soft group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+            />
           </a>
           <p className="mt-2.5 text-xs text-mute">Guided code tours for each issue arrive in the next release.</p>
         </Card>
@@ -107,14 +111,23 @@ function Panel({ repo, stacks }: { repo: Repo; stacks: ReadonlySet<Stack> }) {
         <>
           <p className="text-[13px] text-mute">More in this repo</p>
           <ul className="grid gap-2">
-            {others.map((issue) => (
-              <li key={issue.number}>
+            {others.map((issue, i) => (
+              <m.li
+                key={issue.number}
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.35, delay: Math.min(0.2 + i * 0.05, 0.6), ease: [0.2, 0.8, 0.2, 1] }}
+              >
                 <a
                   href={issueUrl(repo, issue)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="grid gap-0.5 rounded-xl border border-line bg-bg2 px-3 py-[11px] transition hover:border-line2 hover:bg-card2 focus-visible:outline-2 focus-visible:outline-mint"
+                  className="group relative grid gap-0.5 rounded-xl border border-line bg-bg2 py-[11px] pr-8 pl-3 transition duration-200 ease-out-soft hover:-translate-y-0.5 hover:border-line2 hover:bg-card2 hover:shadow-[0_10px_24px_-14px_#000] focus-visible:outline-2 focus-visible:outline-mint"
                 >
+                  <ChevronRight
+                    aria-hidden
+                    className="absolute top-1/2 right-2.5 size-4 -translate-x-1 -translate-y-1/2 text-mute opacity-0 transition duration-200 group-hover:translate-x-0 group-hover:opacity-100"
+                  />
                   <span className={cn('text-sm font-semibold break-words', issue.claimed ? 'text-mute' : 'text-ink')}>
                     {issue.title}
                   </span>
@@ -127,7 +140,7 @@ function Panel({ repo, stacks }: { repo: Repo; stacks: ReadonlySet<Stack> }) {
                     )}
                   </span>
                 </a>
-              </li>
+              </m.li>
             ))}
           </ul>
         </>
@@ -157,13 +170,18 @@ function Card({ ribbon, muted, children }: { ribbon: string; muted?: boolean; ch
   )
 }
 
-function Why({ icon, children }: { icon: ReactNode; children: ReactNode }) {
+function Why({ i, icon, children }: { i: number; icon: ReactNode; children: ReactNode }) {
   return (
-    <li className="flex items-start gap-2">
+    <m.li
+      className="flex items-start gap-2"
+      initial={{ opacity: 0, x: -6 }}
+      animate={{ opacity: 1, x: 0 }}
+      transition={{ duration: 0.35, delay: 0.12 + i * 0.07, ease: [0.2, 0.8, 0.2, 1] }}
+    >
       <span aria-hidden className="mt-0.5 text-mint">
         {icon}
       </span>
       <span>{children}</span>
-    </li>
+    </m.li>
   )
 }

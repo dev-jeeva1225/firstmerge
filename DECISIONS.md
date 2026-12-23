@@ -128,6 +128,8 @@ Each entry: what we chose, why, what else we considered, and how to say it in an
 - **Bundle budget:** Motion through `LazyMotion` and `m.*`, and `zod/mini` instead of `zod`, took the main chunk from 170 kB to 144 kB gzip.
 - **Considered:** canvas (faster for thousands of nodes, but no DOM for focus or tests; we have about 300), react-force-graph (heavier, runs the simulation live).
 - **Interview:** "The fancy view and the accessible view are the same data and the same selection. The map is a precomputed layout, so it costs nothing at runtime and it's deterministic in tests."
+- **Motion pass (after first review):** the page felt static, so motion now carries meaning instead of decoration. Blocks rise in once on load, in reading order. Choosing a repo draws faint lines to its three nearest neighbours, which ties the "constellation" idea to the data. Cards follow the pointer with a soft light, list rows and issues lift on hover, the chosen stack chip grows a tick, and the Map/List pill slides. Almost all of it is CSS (transform and opacity only, so it stays on the compositor); Motion is used only where React mounts and unmounts things. Cost: about 1 kB gzip. Reduced motion removes every animation and every delay.
+- **Considered for motion:** a live particle background and parallax on scroll. Both were dropped: they cost frames on low-end laptops and say nothing about the data.
 
 ## Phase 2 summary (2026-12-23)
 - **What:**

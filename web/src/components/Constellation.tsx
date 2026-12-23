@@ -3,6 +3,7 @@ import { type KeyboardEvent, useMemo, useState } from 'react'
 import type { Repo } from '@/lib/catalog'
 import { TIER_COLOR } from '@/lib/colors'
 import { formatHours, formatRate, openIssues, tier, TIERS } from '@/lib/health'
+import { trackPointer } from '@/lib/utils'
 import { FAMILY_LABEL, type PlacedRepo, placeLabels, SKY_HEIGHT, SKY_WIDTH } from '@/lib/layout'
 
 type Props = {
@@ -28,6 +29,18 @@ export function Constellation({ placed, visible, selected, onSelect }: Props) {
     return placeLabels(placed, [...new Set(wanted)])
   }, [placed, visible, selected])
 
+  // Faint lines from the chosen repo to its three nearest visible neighbours, drawn in like a constellation.
+  const links = useMemo(() => {
+    const from = selected && placed.find((p) => p.repo.fullName === selected.fullName)
+    if (!from) return []
+    return placed
+      .filter((p) => p !== from && visibleSet.has(p.repo.fullName))
+      .map((p) => ({ to: p, d: Math.hypot(p.x - from.x, p.y - from.y) }))
+      .sort((a, b) => a.d - b.d)
+      .slice(0, 3)
+      .map(({ to }) => ({ from, to }))
+  }, [placed, selected, visibleSet])
+
   function onKeyDown(e: KeyboardEvent<SVGSVGElement>) {
     if (visible.length === 0) return
     const step = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? -1 : 0
@@ -38,7 +51,7 @@ export function Constellation({ placed, visible, selected, onSelect }: Props) {
   }
 
   return (
-    <div className="card flex min-w-0 flex-col overflow-hidden">
+    <div className="card spotlight flex min-w-0 flex-col overflow-hidden" onPointerMove={trackPointer}>
       <div className="relative aspect-[900/520] w-full">
       <svg
         viewBox={`0 0 ${SKY_WIDTH} ${SKY_HEIGHT}`}
@@ -57,13 +70,39 @@ export function Constellation({ placed, visible, selected, onSelect }: Props) {
           </radialGradient>
         </defs>
         {STARS.map((s, i) => (
-          <circle key={i} cx={s.x} cy={s.y} r={s.r} fill="#6b78a3" opacity={0.35} />
+          <circle
+            key={i}
+            cx={s.x}
+            cy={s.y}
+            r={s.r}
+            fill="#6b78a3"
+            className={i % 4 === 0 ? 'star' : undefined}
+            opacity={0.35}
+            style={i % 4 === 0 ? { animationDelay: `${(i % 9) * 0.45}s` } : undefined}
+          />
         ))}
         {Object.entries(FAMILY_LABEL).map(([key, f]) => (
           <text key={key} x={f.x} y={f.y} textAnchor="middle" className="fill-mute font-mono text-[11px] tracking-[2px] uppercase">
             {f.label}
           </text>
         ))}
+        <g aria-hidden>
+          {links.map(({ from, to }, i) => (
+            <m.line
+              key={`${from.repo.fullName}>${to.repo.fullName}`}
+              x1={from.x}
+              y1={from.y}
+              x2={to.x}
+              y2={to.y}
+              stroke={TIER_COLOR[tier(from.repo)]}
+              strokeWidth={1.25}
+              strokeLinecap="round"
+              initial={{ pathLength: 0, opacity: 0 }}
+              animate={{ pathLength: 1, opacity: 0.55 }}
+              transition={{ duration: 0.7, delay: 0.1 + i * 0.09, ease: [0.2, 0.8, 0.2, 1] }}
+            />
+          ))}
+        </g>
         {placed.map((p, i) => {
           const on = visibleSet.has(p.repo.fullName)
           const sel = selected?.fullName === p.repo.fullName
@@ -74,6 +113,7 @@ export function Constellation({ placed, visible, selected, onSelect }: Props) {
               key={p.repo.fullName}
               initial={{ opacity: 0, scale: 0.4 }}
               animate={{ opacity: on ? 1 : 0.1, scale: 1 }}
+              whileHover={on ? { scale: 1.18 } : undefined}
               transition={{ duration: 0.5, delay: Math.min(i * 0.006, 0.6), ease: [0.2, 0.8, 0.2, 1] }}
               style={{ x: p.x, y: p.y, cursor: on ? 'pointer' : 'default', pointerEvents: on ? 'auto' : 'none' }}
               onPointerEnter={(e) => e.pointerType === 'mouse' && setHover(p)}
@@ -103,7 +143,9 @@ export function Constellation({ placed, visible, selected, onSelect }: Props) {
             textAnchor="middle"
             pointerEvents="none"
             className={
-              l.fullName === selected?.fullName ? 'fill-ink font-mono text-[11px] font-bold' : 'fill-soft font-mono text-[11px]'
+              l.fullName === selected?.fullName || l.fullName === hover?.repo.fullName
+                ? 'fill-ink font-mono text-[11px] font-bold'
+                : 'fill-soft font-mono text-[11px]'
             }
             style={{ paintOrder: 'stroke', stroke: '#070b18', strokeWidth: 3 }}
           >
@@ -111,7 +153,7 @@ export function Constellation({ placed, visible, selected, onSelect }: Props) {
           </text>
         ))}
       </svg>
-      {hover && <Tip p={hover} />}
+      {hover && <Tip key={hover.repo.fullName} p={hover} />}
       </div>
       <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5 border-t border-line px-4 py-2.5">
       <ul aria-label="Colours" className="flex flex-wrap gap-x-3.5 gap-y-1 text-xs text-soft">
@@ -143,7 +185,7 @@ function Tip({ p }: { p: PlacedRepo }) {
   return (
     <div
       role="tooltip"
-      className="pointer-events-none absolute z-10 w-[250px] rounded-xl border border-line2 bg-[#0a1022f2] px-3 py-2.5 text-[13px]"
+      className="tip-in pointer-events-none absolute z-10 w-[250px] rounded-xl border border-line2 bg-[#0a1022f2] px-3 py-2.5 text-[13px] shadow-[0_12px_32px_-12px_#000]"
       style={{ left, top }}
     >
       <b className="font-mono break-all">{r.fullName}</b>

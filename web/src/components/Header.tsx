@@ -13,21 +13,29 @@ export function Header({ updatedAgo }: { updatedAgo?: string }) {
   return (
     <header className="sticky top-0 z-20 border-b border-line bg-bg/85 backdrop-blur-md">
       <div className="mx-auto flex h-[68px] max-w-[1240px] items-center gap-3 px-4 sm:gap-6 sm:px-6">
-        <a href="/" className="flex items-center gap-2.5 text-lg font-extrabold tracking-tight whitespace-nowrap">
+        <a href="/" className="group flex items-center gap-2.5 text-lg font-extrabold tracking-tight whitespace-nowrap">
           <span
             aria-hidden
-            className="grid size-[30px] place-items-center rounded-[9px] text-[#06101f]"
+            className="grid size-[30px] place-items-center rounded-[9px] text-[#06101f] transition-transform duration-500 ease-out-soft group-hover:-rotate-12 group-hover:scale-110"
             style={{ background: 'conic-gradient(from 200deg, #3ddc97, #6cb6ff, #a371f7, #3ddc97)' }}
           >
             ↑
           </span>
-          <span className="hidden sm:inline">FirstMerge</span>
+          <span className="hidden transition-colors group-hover:text-mint2 sm:inline">FirstMerge</span>
         </a>
         <nav aria-label="Your journey" className="flex min-w-0 flex-1 justify-center">
           <ol className="flex items-center">
             {STEPS.map((step, i) => (
               <li key={step.name} className="flex items-center">
-                {i > 0 && <span aria-hidden className="h-0.5 w-3 rounded bg-line sm:w-8" />}
+                {i > 0 && (
+                  <span
+                    aria-hidden
+                    className={cn(
+                      'h-0.5 w-3 rounded sm:w-8',
+                      i === 1 ? 'bg-gradient-to-r from-mint/60 to-line' : 'bg-line',
+                    )}
+                  />
+                )}
                 <span
                   aria-current={i === 0 ? 'step' : undefined}
                   title={step.ready ? undefined : 'Coming in the next release'}
@@ -39,7 +47,7 @@ export function Header({ updatedAgo }: { updatedAgo?: string }) {
                   <span
                     className={cn(
                       'grid size-[26px] place-items-center rounded-full border-[1.5px] text-xs',
-                      i === 0 ? 'border-mint bg-mint text-[#06101f] shadow-[0_0_0_5px_#3ddc9722]' : 'border-line2',
+                      i === 0 ? 'breathe border-mint bg-mint text-[#06101f]' : 'border-line2',
                     )}
                   >
                     {i + 1}
