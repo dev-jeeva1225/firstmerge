@@ -5,7 +5,7 @@ description: Run FirstMerge's evals (brief file recall@3 vs BM25 baseline, citat
 
 # Run and record evals
 
-The brief retrieval eval exists (Phase 3a); only the `bm25` system runs so far. Never invent numbers for a system that has not run.
+The brief retrieval eval exists (Phase 3a); the `bm25` baseline and the `brief` pipeline (Phase 3b) both run. `brief` needs an LLM key in `ai/.env`. Never invent numbers for a system that has not run.
 
 1. Datasets live in `evals/<suite>/dev.jsonl` and `evals/<suite>/holdout.jsonl`. Holdout is read-only (a hook blocks edits).
 2. Leakage rules for brief evals:
