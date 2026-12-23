@@ -17,3 +17,6 @@ __pycache__/
 .DS_Store
 .idea/
 .vscode/
+
+# Local brief store from trial runs of the batch job (the real one lives on the data branch)
+.briefs/

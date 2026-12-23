@@ -241,3 +241,38 @@ Each entry: what we chose, why, what else we considered, and how to say it in an
   - The model may have seen some of these public repos and issues in training. Issues start in 2025 to limit this, but it cannot be ruled out for a model with a 2025 cutoff.
   - Most answers came from one model (Flash-Lite), so the numbers describe that model with this prompt.
 - **Interview:** "The first prompt lost to a keyword baseline. The logs showed the model was fine and retrieval was starving it, so I widened the candidate pool instead of loosening the validator. On the hard cases, where the issue doesn't name the file, it went from 32% with BM25 to 61%."
+
+## D19. Briefs are built in a batch job and stored as static JSON on a `data` branch
+- **What:** Phase 3c. A GitHub Actions job (`.github/workflows/briefs.yml`) runs after each successful sync. It runs `python -m firstmerge_ai.brief.batch`, which builds briefs for free beginner issues and commits them to the `data` branch:
+  - `briefs/index.json` has one entry per issue: built, or failed with a reason and an attempt count.
+  - `briefs/<owner>__<repo>/<number>.json` has one built brief, including the commit it was built at, the prompt version, the model, and the cited lines themselves (at most 80 per file).
+- **Why a batch job, not on click:** a repo download takes 10–60 s, Render free has 512 MB RAM and an ephemeral disk, and a batch keeps LLM use inside free quotas (PLAN §3).
+- **Why a git branch, not Neon (a change from PLAN §3):**
+  - A brief is read-only JSON that anonymous visitors read. Serving it as a static file means reading never wakes a database or a server, and no Neon compute hours are spent.
+  - Git gives history and diffs for free, so a bad run can be seen and reverted.
+  - The web app can read the files at build time, or Phase 6 can publish them to Vercel with the catalogue (D11).
+  - `main` stays protected; the job's token can only push to `data`.
+- **What gets built, in order:**
+  1. Briefs whose cited code changed. Each stored brief keeps the git blob id of every cited file. One GraphQL query per repo asks for the current blob ids at `HEAD`. A different id means the lines may have moved, so the brief is rebuilt. Blob ids are computed locally from the tarball, so this needs no clone.
+  2. New briefs, welcoming repos first, then by score and recent activity.
+  3. Rebuilds after a prompt version change.
+  4. One retry, a day later, for a brief the validator dropped.
+  - At most 15 per run and 3 per repo per run, so one busy repo cannot take the whole budget. At 6 syncs a day that is about 90 briefs a day, close to Groq's free 100 requests a day. The 945 free issues are covered in about 10 days, best repos first.
+- **Failure rules:**
+  - A dropped brief (failed citations or no-patch check) is recorded as failed and never stored. A good older brief stays shown until a new one replaces it.
+  - A provider outage records nothing, so the issue is tried again next run. Two outages in a row stop the run early, so a dead quota does not burn 45 minutes.
+  - Briefs for issues that leave the catalogue (closed, or the repo dropped) are deleted. Claimed issues keep theirs, since a claim can lapse.
+  - The index is saved after every brief, so a killed run keeps its work. A failed run pushes nothing.
+- **Not a trigger:** issue edits. `updatedAt` also moves on every comment ("can I take this?"), so rebuilding on it would spend the quota on unchanged briefs.
+- **Security:**
+  - The job only runs on `workflow_run` from Sync or manual dispatch, never on pull requests, so secrets never meet untrusted code.
+  - Repo code is read as data from the tarball and never run.
+  - GraphQL paths go in as variables, not query text.
+  - Inputs reach the shell through env, not `${{ }}` inside scripts.
+- **Alternatives:**
+  - Neon: wakes compute on every read path, and adds a schema for data that is never queried.
+  - Vercel KV or Blob: limited free tiers, and needs a deploy-time token.
+  - Commit to `main`: blocked by branch protection, and would mix data noise into code history.
+  - Generate on first click: slow, needs a server awake, and is open to quota abuse.
+- **Not yet:** Ollama in Actions as the last fallback (PLAN §8), and Shiki tokens for the snippets (Phase 3d renders them).
+- **Interview:** "Briefs are a build artifact, not a request. A cron job builds them, checks them against the code with git blob ids, and commits static JSON, so a stranger reading a brief never wakes a server."
