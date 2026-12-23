@@ -79,7 +79,7 @@ class TestContext:
         assert tag not in block
 
     def test_prompt_is_versioned(self):
-        assert PROMPT_VERSION == "brief-v1"
+        assert PROMPT_VERSION == "brief-1.1.0"
         assert "Never write the fix" in load()
 
 
@@ -156,7 +156,7 @@ class TestPipeline:
         result = make_brief(llm, TITLE, BODY, FILES)
         assert result.error is None and result.brief is not None
         assert result.ranked[0] == "src/acme/UploadQueue.java"
-        assert result.prompt_version == "brief-v1"
+        assert result.prompt_version == "brief-1.1.0"
 
     def test_an_invalid_brief_is_dropped_and_ranks_nothing(self, tmp_path):
         bad = good_brief(steps=["```java\nreturn null;\n```"])
@@ -181,3 +181,30 @@ class TestPipeline:
         context = build_context(FILES, TITLE)
         message = user_message(TITLE, BODY, context)
         assert message.index("CANDIDATE FILES") < message.index("<issue>")
+
+
+def test_old_prompt_versions_stay_loadable_with_their_own_settings():
+    from firstmerge_ai.prompts import VERSIONS, spec
+
+    assert spec("brief-v1").max_files == 10
+    assert spec("brief-1.1.0").max_files == 20
+    for version in VERSIONS:
+        assert "Never write the fix" in load(version)
+    assert "at least one line number shown" in load("brief-1.1.0")
+
+
+def test_a_cached_reply_is_validated_again_without_calling_the_model(tmp_path):
+    from firstmerge_ai.llm import LlmResult
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        raise AssertionError("the model must not be called")
+
+    llm = LlmClient(
+        [Provider("fake", "https://fake.test/v1", "m", None, 10)],
+        budget=Budget(tmp_path / "b.json"),
+        transport=httpx.MockTransport(handler),
+    )
+    good = LlmResult(json.dumps(good_brief()), "fake", "m", 10, 5)
+    assert make_brief(llm, TITLE, BODY, FILES, cached=good).brief is not None
+    bad = LlmResult(json.dumps(good_brief(steps=["```\nx\n```"])), "fake", "m", 10, 5)
+    assert make_brief(llm, TITLE, BODY, FILES, cached=bad).brief is None

@@ -15,6 +15,7 @@ import json
 import os
 import threading
 import time
+from collections import Counter
 from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
@@ -88,13 +89,13 @@ def default_chain() -> list[Provider]:
             "https://api.groq.com/openai/v1",
             env("FIRSTMERGE_GROQ_MODEL", "openai/gpt-oss-120b"),
             "GROQ_API_KEY",
-            int(env("FIRSTMERGE_GROQ_DAILY", "90")),
+            int(env("FIRSTMERGE_GROQ_DAILY", "95")),
             extra=(("reasoning_effort", env("FIRSTMERGE_GROQ_REASONING", "low")),),
         ),
         Provider(
             "gemini",
             "https://generativelanguage.googleapis.com/v1beta/openai",
-            env("FIRSTMERGE_GEMINI_MODEL", "gemini-flash-latest"),
+            env("FIRSTMERGE_GEMINI_MODEL", "gemini-flash-lite-latest"),
             "GEMINI_API_KEY",
             int(env("FIRSTMERGE_GEMINI_DAILY", "200")),
             extra=(("reasoning_effort", env("FIRSTMERGE_GEMINI_REASONING", "low")),),
@@ -149,18 +150,27 @@ class Budget:
             self.path.write_text(json.dumps(data))
 
 
+# Calls in a row that end in a 429 before a provider is skipped for the rest of the run.
+MAX_LIMITED = 2
+
+
 class LlmClient:
     def __init__(
         self,
         chain: list[Provider] | None = None,
         budget: Budget | None = None,
         transport: httpx.BaseTransport | None = None,
-        retry_wait: float = 2.0,
+        retry_wait: float = 8.0,
+        rate_wait: float = 60.0,
     ):
         self.chain = default_chain() if chain is None else chain
         self.budget = budget or Budget()
         self.transport = transport
         self.retry_wait = retry_wait
+        self.rate_wait = rate_wait
+        # Calls in a row that still got a 429 after waiting. A per-minute limit clears after
+        # one wait; when it does not, it is a daily cap, and this client skips the provider.
+        self.limited: Counter[str] = Counter()
 
     def complete(
         self, system: str, user: str, max_tokens: int = 4000, temperature: float = 0.1
@@ -172,6 +182,9 @@ class LlmClient:
         for provider in self.chain:
             if self.budget.used(provider.name) >= provider.daily_calls:
                 problems.append(f"{provider.name}: daily budget used")
+                continue
+            if self.limited[provider.name] >= MAX_LIMITED:
+                problems.append(f"{provider.name}: rate limited, skipped")
                 continue
             try:
                 return self._call(provider, system, user, max_tokens, temperature)
@@ -207,27 +220,40 @@ class LlmClient:
                         time.sleep(self.retry_wait)
                         continue
                     raise _MoveOn(type(error).__name__) from None
-                self.budget.spend(provider.name)  # a call that reached the provider counts
+                if response.status_code != 429:  # a refused request does not use the quota
+                    self.budget.spend(provider.name)
                 if response.status_code in TRANSIENT and attempt == 0:
                     time.sleep(self.retry_wait)
                     continue
-                wait = _short_retry_after(response)
+                wait = _short_retry_after(response, self.rate_wait)
                 if response.status_code == 429 and attempt == 0 and wait is not None:
-                    time.sleep(wait)  # a per-minute limit: worth waiting for, not a daily cap
+                    # A per-minute limit: worth one wait. The extra second covers rounding.
+                    time.sleep(wait + (1 if wait else 0))
                     continue
+                if response.status_code == 429:
+                    self.limited[provider.name] += 1
                 if response.status_code in MOVE_ON or response.status_code >= 400:
                     raise _MoveOn(f"HTTP {response.status_code}")
+                self.limited[provider.name] = 0
                 return _parse(provider, response)
         raise _MoveOn("no answer")
 
 
-def _short_retry_after(response: httpx.Response, limit: float = 30.0) -> float | None:
+def _short_retry_after(
+    response: httpx.Response, default: float, limit: float = 65.0
+) -> float | None:
+    """Seconds to wait on a 429 that looks like a per-minute limit, or None for a daily cap.
+
+    No Retry-After header: assume a per-minute window and wait `default` seconds once.
+    """
     value = response.headers.get("retry-after")
+    if value is None:
+        return default
     try:
-        seconds = float(value) if value is not None else None
+        seconds = float(value)
     except ValueError:
         return None
-    return seconds if seconds is not None and 0 <= seconds <= limit else None
+    return seconds if 0 <= seconds <= limit else None
 
 
 def _parse(provider: Provider, response: httpx.Response) -> LlmResult:

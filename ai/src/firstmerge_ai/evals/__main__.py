@@ -34,9 +34,9 @@ from firstmerge_ai.evals.dataset import (
     write_jsonl,
 )
 from firstmerge_ai.evals.metrics import hit_at, summarise
-from firstmerge_ai.evals.source import checkout, read_sources
-from firstmerge_ai.llm import LlmClient, load_local_env
-from firstmerge_ai.prompts import PROMPT_VERSION
+from firstmerge_ai.evals.source import CACHE, checkout, read_sources
+from firstmerge_ai.llm import LlmClient, LlmResult, load_local_env
+from firstmerge_ai.prompts import PROMPT_VERSION, VERSIONS
 
 EVALS = Path(__file__).resolve().parents[4] / "evals"
 
@@ -101,11 +101,15 @@ def run(args: argparse.Namespace) -> None:
         if llm is None:
             row["ranked"] = Bm25(files).rank(f"{case.title}\n{case.body}", k=10)
             return row
-        result = make_brief(llm, case.title, case.body, files)
+        cached = load_reply(case, args.prompt) if args.resume else None
+        result = make_brief(llm, case.title, case.body, files, args.prompt, cached)
+        if cached is None:
+            save_reply(case, result)
         if result.error and not result.error.startswith("invalid"):
             # Provider outages and empty repos say nothing about the model: not scored.
             return {"case": case, "error": result.error}
         row["ranked"] = result.ranked
+        row["replayed"] = cached is not None
         row["brief_error"] = result.error
         row["candidate_hit"] = hit_at(result.context.candidates, case.gold_files, 99)
         if result.llm:
@@ -121,6 +125,56 @@ def run(args: argparse.Namespace) -> None:
     write_report(args, rows)
 
 
+REPLIES = CACHE.parent / "replies"
+
+
+def reply_path(case: EvalCase, prompt: str) -> Path:
+    """One saved reply per case and prompt version, so versions never overwrite each other."""
+    return REPLIES / prompt / (case.id.replace("/", "__").replace("#", "-") + ".json")
+
+
+def save_reply(case: EvalCase, result) -> None:
+    """Keeps the raw model reply in the local cache (never committed) to study drops."""
+    if result.llm is None:
+        return
+    path = reply_path(case, result.prompt_version)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    record = {
+        "case": case.id,
+        "prompt_version": result.prompt_version,
+        "provider": result.llm.provider,
+        "model": result.llm.model,
+        "error": result.error,
+        "input_tokens": result.llm.input_tokens,
+        "output_tokens": result.llm.output_tokens,
+        "reply": result.llm.text,
+    }
+    path.write_text(json.dumps(record, indent=2))
+
+
+def load_reply(case: EvalCase, prompt: str) -> LlmResult | None:
+    """An earlier reply for this case and prompt version, if one was saved."""
+    path = reply_path(case, prompt)
+    try:
+        record = json.loads(path.read_text())
+    except (OSError, ValueError):
+        return None
+    if record.get("prompt_version") != prompt:
+        return None
+    return LlmResult(
+        text=record["reply"],
+        provider=record["provider"],
+        model=record["model"],
+        # Replies saved before token counts were recorded have none: -1 marks them.
+        input_tokens=int(record.get("input_tokens", -1)),
+        output_tokens=int(record.get("output_tokens", -1)),
+    )
+
+
+def tokens(calls: list[LlmResult], field: str) -> int:
+    return sum(getattr(c, field) for c in calls)
+
+
 def system_lines(args: argparse.Namespace, scored: list[dict]) -> list[str]:
     if args.system == "bm25":
         return [
@@ -128,12 +182,14 @@ def system_lines(args: argparse.Namespace, scored: list[dict]) -> list[str]:
             "- Cost: 0 LLM calls, 0 tokens.",
         ]
     calls = [r["llm"] for r in scored if "llm" in r]
+    new = [r["llm"] for r in scored if "llm" in r and not r.get("replayed")]
+    known = [c for c in calls if c.input_tokens >= 0]
     dropped = [r for r in scored if r.get("brief_error")]
     reasons = Counter(r["brief_error"].split(":")[0] for r in dropped)
     providers = Counter(f"{c.provider} ({c.model})" for c in calls)
     in_candidates = sum(r.get("candidate_hit", False) for r in scored)
     return [
-        f"- System: `brief`, prompt `{PROMPT_VERSION}`",
+        f"- System: `brief`, prompt `{args.prompt}`",
         "- Ranking: the brief's files in its order, then the other BM25 candidates. A dropped",
         "  brief shows a newcomer nothing, so it counts as a miss.",
         f"- Models used: {', '.join(f'{k} x{v}' for k, v in providers.items()) or 'none'}",
@@ -141,8 +197,15 @@ def system_lines(args: argparse.Namespace, scored: list[dict]) -> list[str]:
         f"({', '.join(f'{k} {v}' for k, v in reasons.items()) or 'none'})",
         f"- A gold file was among the candidates shown to the model: {in_candidates} of "
         f"{len(scored)}",
-        f"- Cost: {len(calls)} LLM calls, {sum(c.input_tokens for c in calls)} input and "
-        f"{sum(c.output_tokens for c in calls)} output tokens, on free tiers.",
+        f"- Cost of the replies scored: {len(calls)} LLM calls, {tokens(known, 'input_tokens')} "
+        f"input and {tokens(known, 'output_tokens')} output tokens, on free tiers"
+        + (
+            f" ({len(calls) - len(known)} replies saved without token counts)."
+            if len(known) < len(calls)
+            else "."
+        ),
+        f"- This run: {len(new)} new calls; {len(calls) - len(new)} replies replayed from the "
+        "local cache and validated again.",
     ]
 
 
@@ -200,7 +263,9 @@ def write_report(args: argparse.Namespace, rows: list[dict]) -> None:
     if failed:
         lines += ["", "## Not scored (download or provider failures)", ""]
         lines += [f"- {r['case'].id}: {r['error']}" for r in failed]
-    out = EVALS / "results" / f"{args.suite}-{args.system}-{args.split}-{today}.md"
+    name = args.system if args.system == "bm25" else f"{args.system}-{args.prompt}"
+    size = f"-n{len(rows)}" if args.limit else ""
+    out = EVALS / "results" / f"{args.suite}-{name}-{args.split}{size}-{today}.md"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text("\n".join(lines) + "\n")
     print(json.dumps(metrics, indent=2))
@@ -222,6 +287,12 @@ def main() -> None:
     r.add_argument("--split", choices=["dev", "holdout"], default="dev")
     r.add_argument("--system", choices=["bm25", "brief"], default="bm25")
     r.add_argument("--final", action="store_true", help="allow the LLM on the holdout split")
+    r.add_argument("--prompt", choices=sorted(VERSIONS), default=PROMPT_VERSION)
+    r.add_argument(
+        "--resume",
+        action="store_true",
+        help="reuse saved replies for this prompt version; call the model only for the rest",
+    )
     r.add_argument("--limit", type=int, default=0)
     r.add_argument("--workers", type=int, default=4)
     args = parser.parse_args()
