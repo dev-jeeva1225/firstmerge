@@ -15,6 +15,7 @@ import json
 import os
 import threading
 import time
+from collections import Counter
 from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
@@ -149,6 +150,10 @@ class Budget:
             self.path.write_text(json.dumps(data))
 
 
+# Calls in a row that end in a 429 before a provider is skipped for the rest of the run.
+MAX_LIMITED = 2
+
+
 class LlmClient:
     def __init__(
         self,
@@ -163,6 +168,9 @@ class LlmClient:
         self.transport = transport
         self.retry_wait = retry_wait
         self.rate_wait = rate_wait
+        # Calls in a row that still got a 429 after waiting. A per-minute limit clears after
+        # one wait; when it does not, it is a daily cap, and this client skips the provider.
+        self.limited: Counter[str] = Counter()
 
     def complete(
         self, system: str, user: str, max_tokens: int = 4000, temperature: float = 0.1
@@ -174,6 +182,9 @@ class LlmClient:
         for provider in self.chain:
             if self.budget.used(provider.name) >= provider.daily_calls:
                 problems.append(f"{provider.name}: daily budget used")
+                continue
+            if self.limited[provider.name] >= MAX_LIMITED:
+                problems.append(f"{provider.name}: rate limited, skipped")
                 continue
             try:
                 return self._call(provider, system, user, max_tokens, temperature)
@@ -216,12 +227,14 @@ class LlmClient:
                     continue
                 wait = _short_retry_after(response, self.rate_wait)
                 if response.status_code == 429 and attempt == 0 and wait is not None:
-                    time.sleep(
-                        wait + (1 if wait else 0)
-                    )  # a per-minute limit: worth waiting for, not a daily cap
+                    # A per-minute limit: worth one wait. The extra second covers rounding.
+                    time.sleep(wait + (1 if wait else 0))
                     continue
+                if response.status_code == 429:
+                    self.limited[provider.name] += 1
                 if response.status_code in MOVE_ON or response.status_code >= 400:
                     raise _MoveOn(f"HTTP {response.status_code}")
+                self.limited[provider.name] = 0
                 return _parse(provider, response)
         raise _MoveOn("no answer")
 

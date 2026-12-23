@@ -1,4 +1,5 @@
 import json
+from collections import Counter
 
 import httpx
 import pytest
@@ -188,3 +189,16 @@ def test_a_long_retry_after_means_a_daily_cap_and_moves_on(budget):
         client(handler, provider("a"), provider("b"), budget=budget).complete("s", "u").provider
         == "b"
     )
+
+
+def test_a_provider_that_stays_rate_limited_is_skipped_after_two_calls(budget):
+    hits = Counter()
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        hits[request.url.host] += 1
+        return httpx.Response(429) if request.url.host == "a.test" else reply()
+
+    llm = client(handler, provider("a"), provider("b"), budget=budget)
+    for _ in range(4):
+        assert llm.complete("s", "u").provider == "b"
+    assert hits["a.test"] == 4  # two calls, each with one wait and retry, then skipped

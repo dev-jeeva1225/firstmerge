@@ -7,8 +7,8 @@
 - Models used: groq (openai/gpt-oss-120b) x5, gemini (gemini-flash-lite-latest) x99
 - Briefs dropped: 7 of 104 (invalid 7)
 - A gold file was among the candidates shown to the model: 85 of 104
-- Replies replayed from cache (validated again, no new call): 104. Tokens below count only replies that recorded them.
-- Cost of this run: 0 new LLM calls, 0 input and 0 output tokens, on free tiers.
+- Cost of the replies scored: 104 LLM calls, 60099 input and 2926 output tokens, on free tiers (95 replies saved without token counts).
+- This run: 0 new calls; 104 replies replayed from the local cache and validated again.
 - Cases scored: 104 of 105 (1 could not be scored)
 - Query: issue title + body.
 - Candidates: non-test source files at the fix PR's base commit.

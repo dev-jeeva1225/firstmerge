@@ -128,12 +128,17 @@ def run(args: argparse.Namespace) -> None:
 REPLIES = CACHE.parent / "replies"
 
 
+def reply_path(case: EvalCase, prompt: str) -> Path:
+    """One saved reply per case and prompt version, so versions never overwrite each other."""
+    return REPLIES / prompt / (case.id.replace("/", "__").replace("#", "-") + ".json")
+
+
 def save_reply(case: EvalCase, result) -> None:
     """Keeps the raw model reply in the local cache (never committed) to study drops."""
     if result.llm is None:
         return
-    REPLIES.mkdir(parents=True, exist_ok=True)
-    name = case.id.replace("/", "__").replace("#", "-") + ".json"
+    path = reply_path(case, result.prompt_version)
+    path.parent.mkdir(parents=True, exist_ok=True)
     record = {
         "case": case.id,
         "prompt_version": result.prompt_version,
@@ -144,12 +149,12 @@ def save_reply(case: EvalCase, result) -> None:
         "output_tokens": result.llm.output_tokens,
         "reply": result.llm.text,
     }
-    (REPLIES / name).write_text(json.dumps(record, indent=2))
+    path.write_text(json.dumps(record, indent=2))
 
 
 def load_reply(case: EvalCase, prompt: str) -> LlmResult | None:
     """An earlier reply for this case and prompt version, if one was saved."""
-    path = REPLIES / (case.id.replace("/", "__").replace("#", "-") + ".json")
+    path = reply_path(case, prompt)
     try:
         record = json.loads(path.read_text())
     except (OSError, ValueError):
@@ -160,9 +165,14 @@ def load_reply(case: EvalCase, prompt: str) -> LlmResult | None:
         text=record["reply"],
         provider=record["provider"],
         model=record["model"],
-        input_tokens=int(record.get("input_tokens", 0)),
-        output_tokens=int(record.get("output_tokens", 0)),
+        # Replies saved before token counts were recorded have none: -1 marks them.
+        input_tokens=int(record.get("input_tokens", -1)),
+        output_tokens=int(record.get("output_tokens", -1)),
     )
+
+
+def tokens(calls: list[LlmResult], field: str) -> int:
+    return sum(getattr(c, field) for c in calls)
 
 
 def system_lines(args: argparse.Namespace, scored: list[dict]) -> list[str]:
@@ -173,6 +183,7 @@ def system_lines(args: argparse.Namespace, scored: list[dict]) -> list[str]:
         ]
     calls = [r["llm"] for r in scored if "llm" in r]
     new = [r["llm"] for r in scored if "llm" in r and not r.get("replayed")]
+    known = [c for c in calls if c.input_tokens >= 0]
     dropped = [r for r in scored if r.get("brief_error")]
     reasons = Counter(r["brief_error"].split(":")[0] for r in dropped)
     providers = Counter(f"{c.provider} ({c.model})" for c in calls)
@@ -186,11 +197,15 @@ def system_lines(args: argparse.Namespace, scored: list[dict]) -> list[str]:
         f"({', '.join(f'{k} {v}' for k, v in reasons.items()) or 'none'})",
         f"- A gold file was among the candidates shown to the model: {in_candidates} of "
         f"{len(scored)}",
-        f"- Replies replayed from cache (validated again, no new call): "
-        f"{sum(r.get('replayed', False) for r in scored)}. Tokens below count only replies that "
-        "recorded them.",
-        f"- Cost of this run: {len(new)} new LLM calls, {sum(c.input_tokens for c in new)} input "
-        f"and {sum(c.output_tokens for c in new)} output tokens, on free tiers.",
+        f"- Cost of the replies scored: {len(calls)} LLM calls, {tokens(known, 'input_tokens')} "
+        f"input and {tokens(known, 'output_tokens')} output tokens, on free tiers"
+        + (
+            f" ({len(calls) - len(known)} replies saved without token counts)."
+            if len(known) < len(calls)
+            else "."
+        ),
+        f"- This run: {len(new)} new calls; {len(calls) - len(new)} replies replayed from the "
+        "local cache and validated again.",
     ]
 
 
