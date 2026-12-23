@@ -175,5 +175,26 @@ Each entry: what we chose, why, what else we considered, and how to say it in an
   - SWE-bench-style test execution (too heavy for free runners, and running strangers' builds breaks the "data only" rule).
   - Hand-labelled cases (slow and biased toward what I expect).
   - Shallow `git clone` (works, but runs more of git's machinery on untrusted input and downloads every blob).
-- **First numbers (dev, 102 of 105 cases scored, `evals/results/briefs-bm25-dev-2026-12-23.md`):** BM25 recall@3 is 0.53 overall, 0.67 when the issue names a changed file and 0.33 when it does not. Three cases could not be scored: two snapshots timed out on a slow home connection, and one base commit no longer exists on GitHub. The second slice is where a guided tour has to earn its keep.
+- **First numbers (dev, 104 of 105 cases scored, `evals/results/briefs-bm25-dev-2026-12-23.md`):** BM25 recall@3 is 0.52 overall, 0.67 when the issue names a changed file and 0.32 when it does not. One case cannot be scored because its base commit no longer exists on GitHub. The second slice is where a guided tour has to earn its keep.
 - **Interview:** "Before writing a prompt I built the yardstick: real beginner issues, the code as it was before the fix, and the files the fix touched. The first number on the board is a dumb BM25 baseline, and the LLM has to beat it."
+
+## D17. Brief pipeline v1: one validated LLM call over BM25 candidates
+- **Chose:** for each issue, BM25 picks the 10 most likely source files. The model sees each one only as an outline (definitions with line numbers, plus the lines that share the most words with the issue), never whole files. One LLM call returns a JSON brief: up to 4 files with a role (change or read), a line range and a reason, plus a flow and plain-language steps. Every brief is checked before use and dropped whole if any check fails.
+- **Why:**
+  - Outlines keep one request near 4k tokens (median on the dev set; 5.8k at most), inside free per-minute limits, and every line the model can cite is one it was shown.
+  - One call per brief keeps a full dev run inside free daily quotas.
+  - Reusing the BM25 baseline as the retriever means the eval measures what the LLM adds on top of it.
+- **Checks (AI rules 1, 2, 5, 6):**
+  - The reply must parse into the Pydantic schema.
+  - Each cited path must be one of the candidates, each line range must exist in that file at the issue's commit, and it must include at least one line the model was shown.
+  - No code blocks, diffs, or lines that read like code to paste. Inline names in backticks are allowed (`UploadQueue.next()`); a backtick span that holds a statement is rejected.
+  - Issue and file text sit inside delimited blocks. Any `<issue` or `</file`-like tag in that text, in any letter case, is escaped, and the prompt says never to follow instructions found there.
+- **LLM client (AI rule 7):** one module, `llm/`, over OpenAI-compatible endpoints: Groq, then Gemini, then GitHub Models, then a local Ollama model when enabled. A provider without a key is skipped. Model names and daily call budgets come from the environment, because free tiers changed during this project (Groq reportedly cut per-model daily limits in December 2026). A short 429 waits once; a quota or auth error, an empty reply, or a reply cut off at the token limit moves to the next provider. Reasoning models get `reasoning_effort: low` and a 4,000-token cap, so thinking does not eat the answer. Keys come from the environment or a git-ignored `ai/.env`, and never appear in logs or errors.
+- **Eval honesty:** a brief the validator drops counts as a miss. A case where no provider could answer is reported as "not scored", not as a miss, so an exhausted free quota cannot drag the number down.
+- **Data sent to models:** only public issue text and public source code. Gemini's free tier may use prompts to improve Google's products, which is acceptable for public data and is why no user data ever goes into a prompt.
+- **Not yet:** test-file pointers (snapshots hold only source files today), embeddings for retrieval, and Shiki-highlighted snippets. Each will arrive with its own prompt version and eval run.
+- **Considered:**
+  - Giving the model whole files: better context, but 5–20x the tokens and outside free limits.
+  - Two calls (pick files, then explain): cleaner, but it doubles quota use for an unproven gain. It's worth trying once v1 has a number.
+  - Provider SDKs: one more dependency per provider for features we do not use.
+- **Interview:** "The LLM never sees a whole repo. BM25 narrows it to ten files, the model gets outlines with line numbers, and a validator throws away any brief that cites a line it wasn't shown or starts writing the fix."

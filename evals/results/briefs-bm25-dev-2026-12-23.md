@@ -2,7 +2,7 @@
 
 - Date: 2026-12-23
 - System: `bm25` (no LLM, no prompt; this is the baseline to beat)
-- Cases scored: 102 of 105 (3 failed to download)
+- Cases scored: 104 of 105 (1 failed to download)
 - Query: issue title + body.
 - Candidates: non-test source files at the fix PR's base commit.
 - Gold file missing from the snapshot (too big or in a skipped folder): 2 cases. They stay in the denominator.
@@ -15,9 +15,9 @@ where a tour helps most.
 
 | Slice | recall@1 | recall@3 | recall@5 | recall@10 | mrr |
 |---|---|---|---|---|---|
-| all (102) | 0.343 | 0.529 | 0.608 | 0.725 | 0.462 |
+| all (104) | 0.337 | 0.519 | 0.596 | 0.712 | 0.454 |
 | issue names a gold file (60) | 0.433 | 0.667 | 0.750 | 0.850 | 0.572 |
-| issue names no gold file (42) | 0.214 | 0.333 | 0.405 | 0.548 | 0.305 |
+| issue names no gold file (44) | 0.205 | 0.318 | 0.386 | 0.523 | 0.292 |
 
 ## Misses at 3
 
@@ -29,11 +29,13 @@ where a tour helps most.
 | [IntellectualSites/FastAsyncWorldEdit#3264](https://github.com/IntellectualSites/FastAsyncWorldEdit/issues/3264) | `worldedit-core/src/main/java/com/sk89q/worldedit/EditSessionBuilder.java` | `worldedit-core/src/main/java/com/fastasyncworldedit/core/configuration/Settings.java`, `worldedit-core/src/main/java/com/fastasyncworldedit/core/util/UpdateNotification.java`, `worldedit-core/src/main/java/com/sk89q/worldedit/extent/clipboard/Clipboard.java` |
 | [Kozea/WeasyPrint#2816](https://github.com/Kozea/WeasyPrint/issues/2816) | `weasyprint/pdf/tags.py` | `weasyprint/html.py`, `weasyprint/__init__.py`, `weasyprint/pdf/metadata.py` |
 | [KusionStack/karpor#817](https://github.com/KusionStack/karpor/issues/817) | `pkg/syncer/reconciler.go`, `pkg/syncer/single_cluster_sync_manager.go` | `pkg/kubernetes/apis/search/types.go`, `pkg/kubernetes/apis/search/v1beta1/types.go`, `pkg/core/manager/ai/prompt.go` |
+| [RPTools/maptool#5348](https://github.com/RPTools/maptool/issues/5348) | `src/main/java/net/rptools/maptool/client/functions/DrawingSetterFunctions.java` | `src/main/java/net/rptools/maptool/client/functions/DrawingMiscFunctions.java`, `src/main/java/net/rptools/maptool/client/functions/DrawingGetterFunctions.java`, `src/main/java/net/rptools/maptool/client/ui/drawpanel/DrawPanelPopupMenu.java` |
 | [SkriptLang/Skript#8462](https://github.com/SkriptLang/Skript/issues/8462) | `src/main/java/ch/njol/skript/expressions/ExprInventoryCloseReason.java` | `src/main/java/ch/njol/skript/SkriptCommand.java`, `src/main/java/ch/njol/skript/Skript.java`, `src/main/java/ch/njol/skript/effects/EffBlockUpdate.java` |
 | [activist-org/activist#2529](https://github.com/activist-org/activist/issues/2529) | `frontend/app/components/grid/GridGitHubShields.vue` | `utils/dependency_update_check/compare_backend_versions.py`, `frontend/nuxt.config.ts`, `backend/core/settings.py` |
 | [aegra/aegra#671](https://github.com/aegra/aegra/issues/671) | `examples/react_agent/utils.py` | `libs/aegra-cli/src/aegra_cli/templates/__init__.py`, `examples/react_agent/graph.py`, `libs/aegra-api/src/aegra_api/settings.py` |
 | [antvis/G6#7168](https://github.com/antvis/G6/issues/7168) | `packages/g6/src/transforms/process-parallel-edges.ts` | `packages/site/examples/behavior/combo/demo/collapse-expand.js`, `packages/site/examples/scene-case/default/demo/performance-diagnosis-flowchart.js`, `packages/g6/src/themes/base.ts` |
 | [apache/hertzbeat#4532](https://github.com/apache/hertzbeat/issues/4532) | `hertzbeat-common-core/src/main/java/org/apache/hertzbeat/common/util/JexlExpressionRunner.java` | `hertzbeat-alerter/src/main/java/org/apache/hertzbeat/alert/calculate/JexlExprCalculator.java`, `hertzbeat-alerter/src/main/java/org/apache/hertzbeat/alert/calculate/realtime/MetricsRealTimeAlertCalculator.java`, `hertzbeat-collector/hertzbeat-collector-collector/src/main/java/org/apache/hertzbeat/collector/dispatch/MetricsCollect.java` |
+| [apache/pinot#18226](https://github.com/apache/pinot/issues/18226) | `pinot-common/src/main/java/org/apache/pinot/common/function/scalar/StringFunctions.java`, `pinot-common/src/main/java/org/apache/pinot/common/function/scalar/regexp/RegexpReplaceConstFunctions.java` | `pinot-plugins/pinot-minion-tasks/pinot-minion-builtin-tasks/src/main/java/org/apache/pinot/plugin/minion/tasks/refreshsegment/RefreshSegmentTaskExecutor.java`, `pinot-plugins/pinot-minion-tasks/pinot-minion-builtin-tasks/src/main/java/org/apache/pinot/plugin/minion/tasks/refreshsegment/RefreshSegmentTaskExecutorFactory.java`, `pinot-plugins/pinot-minion-tasks/pinot-minion-builtin-tasks/src/main/java/org/apache/pinot/plugin/minion/tasks/refreshsegment/RefreshSegmentTaskGenerator.java` |
 | [apple/servicetalk#3732](https://github.com/apple/servicetalk/issues/3732) | `servicetalk-http-api/src/main/java/io/servicetalk/http/api/FormUrlEncodedHttpDeserializer.java`, `servicetalk-http-api/src/main/java/io/servicetalk/http/api/FormUrlEncodedSerializer.java` | `servicetalk-serializer-api/src/main/java/io/servicetalk/serializer/api/Deserializer.java`, `servicetalk-serializer-utils/src/main/java/io/servicetalk/serializer/utils/VarIntLengthStreamingSerializer.java`, `servicetalk-http-api/src/main/java/io/servicetalk/http/api/HttpSerializationProviders.java` |
 | [authorjapps/zerocode#811](https://github.com/authorjapps/zerocode/issues/811) | `core/src/main/java/org/jsmart/zerocode/core/logbuilder/ZerocodeCorrelationshipLogger.java`, `core/src/main/java/org/jsmart/zerocode/core/report/ZeroCodeReportGeneratorImpl.java` | `core/src/main/java/org/jsmart/zerocode/core/runner/ZeroCodeUnitRunner.java`, `core/src/main/java/org/jsmart/zerocode/core/runner/ZeroCodeMultiStepsScenarioRunnerImpl.java`, `core/src/main/java/org/jsmart/zerocode/core/utils/RunnerUtils.java` |
 | [beekeeper-studio/beekeeper-studio#4150](https://github.com/beekeeper-studio/beekeeper-studio/issues/4150) | `apps/studio/src/components/sidebar/core/ConnectionButton.vue` | `apps/studio/src/components/upsell/UpgradePanel.vue`, `apps/ui-kit/examples/react/src/App.tsx`, `apps/studio/src/components/editor/QueryEditorStatusBar.vue` |
@@ -74,6 +76,4 @@ where a tour helps most.
 
 ## Failed downloads
 
-- RPTools/maptool#5348: ReadTimeout
-- apache/pinot#18226: ReadTimeout
 - zaproxy/zaproxy#9291: HTTPStatusError

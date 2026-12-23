@@ -12,9 +12,9 @@ Python 3.12, uv, FastAPI, Pydantic v2, httpx, pytest, ruff. Later: tree-sitter, 
 src/firstmerge_ai/
   main.py            FastAPI app (review explainer, rate-limited brief fallback)
   curation.py        repo scoring and gates
-  llm/               the only LLM client: provider chain, budget, retries, local fallback
-  prompts/           versioned prompt files + PROMPT_VERSION
-  brief/             clone, index, retrieve, generate, validate (citations, no-patch check)
+  llm/               the only LLM client: Groq -> Gemini -> GitHub Models -> Ollama, daily budget, retries
+  prompts/           versioned prompt files + PROMPT_VERSION (brief_v1.md)
+  brief/             context (BM25 + outlines), schema, validate (citations, no-patch), pipeline
   github.py          GitHub token + GraphQL helper (token never printed)
   evals/             brief eval: dataset builder, tarball source fetch, BM25 baseline, metrics
 ```
@@ -35,4 +35,7 @@ uv sync
 uv run ruff check . && uv run ruff format --check . && uv run pytest -q
 uv run uvicorn firstmerge_ai.main:app --reload --port 8000
 uv run python -m firstmerge_ai.evals run --suite briefs --split dev --system bm25
+uv run python -m firstmerge_ai.evals run --suite briefs --split dev --system brief --workers 1 --limit 20
 ```
+
+LLM keys go in `ai/.env` (copy `ai/.env.example`; git-ignored). Never read, print or commit it.
