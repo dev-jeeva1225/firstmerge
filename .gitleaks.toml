@@ -8,4 +8,8 @@ description = "Test fixtures and example env files"
 paths = [
   '''\.env\.example$''',
   '''ai/tests/fixtures/''',
+  # Git blob ids (40 hex characters) of public files, keyed by file path. A path such as
+  # "UserOauth2Settings.vue" made the generic-api-key rule read one as a key. Only the
+  # batch job's index has these; the file is no longer in web/public but stays in history.
+  '''^web/public/data/briefs/index\.json$''',
 ]

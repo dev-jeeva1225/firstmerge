@@ -15,7 +15,7 @@ React 19, Vite 8, TypeScript (strict), Tailwind v4 with tokens in `src/index.css
 - Show honest states: loading, empty, error, and "waking up the server" for cold starts.
 - Use `@/` imports. Zero lint warnings.
 - Data contract: `public/data/catalog.json`, written by the API's `--firstmerge.job=export`. `SCHEMA_VERSION` in `src/lib/catalog.ts` must match `ExportJob.SCHEMA_VERSION`. The committed file is a real snapshot for local work; production regenerates it every sync.
-- Briefs: `public/data/briefs/` (`ready.json` plus one file per brief), written by `ai/.../brief/batch.py`. `BRIEF_SCHEMA_VERSION` in `src/lib/brief.ts` must match `SCHEMA_VERSION` in `store.py`. The committed files are 7 real briefs for local work; production takes them from the `data` branch.
+- Briefs: `public/data/briefs/` (`ready.json` plus one file per brief), written by `ai/.../brief/batch.py`. `BRIEF_SCHEMA_VERSION` in `src/lib/brief.ts` must match `SCHEMA_VERSION` in `store.py`. The committed files are 7 real briefs for local work (without the batch job's `index.json`, which the web app never reads); production takes them from the `data` branch.
 - Routes: `/` (Pick) and `/understand/<owner>/<repo>/<n>` (`src/lib/route.ts`, no router library). `vercel.json` sends every `/understand/*` path to `index.html`.
 - Bundle budget: main chunk under 150 kB gzip. Import Motion components from `motion/react-m`, not `motion/react`'s `motion.*`, and Zod from `zod/mini`.
 - Shared state that a link should reproduce (stacks, selected repo) lives in the URL query.
