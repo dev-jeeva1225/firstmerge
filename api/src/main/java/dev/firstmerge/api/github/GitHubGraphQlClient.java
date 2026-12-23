@@ -32,6 +32,8 @@ public class GitHubGraphQlClient {
     private final RestClient http;
     private final FirstMergeProperties.GitHub props;
     private final Sleeper sleeper;
+    private static final Duration SECONDARY_LIMIT_WAIT = Duration.ofSeconds(60);
+
     private final AtomicInteger lastRemaining = new AtomicInteger(-1);
 
     public GitHubGraphQlClient(RestClient.Builder builder, FirstMergeProperties properties, Sleeper sleeper) {
@@ -67,6 +69,7 @@ public class GitHubGraphQlClient {
         var body = Map.of("query", query, "variables", variables);
         GitHubException last = null;
         for (int attempt = 1; attempt <= props.maxAttempts(); attempt++) {
+            Duration wait;
             try {
                 JsonNode response = http.post()
                         .uri("/graphql")
@@ -77,15 +80,26 @@ public class GitHubGraphQlClient {
                         .body(JsonNode.class);
                 return handle(response);
             } catch (RestClientResponseException e) {
-                HttpStatusCode status = e.getStatusCode();
-                if (!retryable(status)) {
-                    throw new GitHubException("GitHub GraphQL returned HTTP " + status.value());
+                int code = e.getStatusCode().value();
+                var headers = e.getResponseHeaders();
+                if ((code == 403 || code == 429) && headers != null
+                        && "0".equals(headers.getFirst("x-ratelimit-remaining"))) {
+                    throw new RateLimitLowException(0); // primary limit used up: stop the run
                 }
-                last = new GitHubException("GitHub GraphQL returned HTTP " + status.value());
-                pause(retryAfter(e).orElse(props.retryBackoff().multipliedBy(attempt)));
+                if (!retryable(e.getStatusCode())) {
+                    throw new GitHubException("GitHub GraphQL returned HTTP " + code);
+                }
+                last = new GitHubException("GitHub GraphQL returned HTTP " + code);
+                // Secondary rate limits: GitHub asks for Retry-After, else at least a minute.
+                wait = code == 403 || code == 429
+                        ? retryAfter(e).orElse(SECONDARY_LIMIT_WAIT)
+                        : props.retryBackoff().multipliedBy(attempt);
             } catch (RestClientException e) {
                 last = new GitHubException("GitHub GraphQL request failed: " + e.getClass().getSimpleName(), e);
-                pause(props.retryBackoff().multipliedBy(attempt));
+                wait = props.retryBackoff().multipliedBy(attempt);
+            }
+            if (attempt < props.maxAttempts()) {
+                pause(wait);
             }
         }
         throw last;
@@ -97,9 +111,18 @@ public class GitHubGraphQlClient {
         }
         JsonNode errors = response.path("errors");
         JsonNode data = response.path("data");
-        if (errors.isArray() && !errors.isEmpty() && (data.isMissingNode() || data.isNull())) {
-            String type = errors.get(0).path("type").asString("UNKNOWN");
-            throw new GitHubException("GitHub GraphQL error: " + type);
+        if (errors.isArray() && !errors.isEmpty()) {
+            for (JsonNode error : errors) {
+                if ("RATE_LIMITED".equals(error.path("type").asString())) {
+                    throw new RateLimitLowException(0);
+                }
+            }
+            if (data.isMissingNode() || data.isNull()) {
+                throw new GitHubException("GitHub GraphQL error: " + errors.get(0).path("type").asString("UNKNOWN"));
+            }
+            // Partial result: fields that failed are null in data; callers must check them.
+            log.warn("GitHub GraphQL returned {} partial error(s), first type {}", errors.size(),
+                    errors.get(0).path("type").asString("UNKNOWN"));
         }
         JsonNode rate = data.path("rateLimit");
         if (rate.has("remaining")) {
@@ -124,7 +147,7 @@ public class GitHubGraphQlClient {
             return java.util.Optional.empty();
         }
         try {
-            long seconds = Math.min(Long.parseLong(value.trim()), 120);
+            long seconds = Math.max(1, Math.min(Long.parseLong(value.trim()), 300));
             return java.util.Optional.of(Duration.ofSeconds(seconds));
         } catch (NumberFormatException ignored) {
             return java.util.Optional.empty();

@@ -26,6 +26,7 @@ public final class Records {
             int stars,
             String defaultBranch,
             boolean hasContributing,
+            boolean archived,
             Instant lastActivityAt) {}
 
     public record Comment(String url, Instant createdAt, String body, String author, boolean insider, boolean bot) {}

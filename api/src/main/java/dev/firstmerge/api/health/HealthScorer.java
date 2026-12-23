@@ -21,7 +21,8 @@ import java.util.Map;
  *   <li>Newcomer merge rate: merged / decided newcomer PRs opened in the window, smoothed with
  *       one virtual merged and one virtual rejected PR (Laplace), so 1 of 1 is not 100%.
  *   <li>Median first reply: hours from opening to the first human maintainer comment or review,
- *       over newcomer PRs in the window that got one.
+ *       over newcomer PRs in the window. A PR that never got a reply counts with the time it has
+ *       waited (until closed, or until now), so ignoring most PRs cannot look fast.
  *   <li>Closed to outsiders: enough decided outside PRs in the window and none merged.
  *   <li>Score 0–100: 60 × smoothed merge rate + 40 × reply speed, where a reply in one day gives
  *       0.5 of the speed points. Null when there are too few newcomer PRs to judge.
@@ -88,9 +89,10 @@ public final class HealthScorer {
                     newcomerMerged++;
                 }
             }
-            if (pr.firstMaintainerReplyAt() != null) {
-                replyHours.add(Duration.between(pr.createdAt(), pr.firstMaintainerReplyAt()).toMinutes() / 60.0);
-            }
+            Instant replyOrWait = pr.firstMaintainerReplyAt() != null
+                    ? pr.firstMaintainerReplyAt()
+                    : (pr.closedAt() != null ? pr.closedAt() : now);
+            replyHours.add(Duration.between(pr.createdAt(), replyOrWait).toMinutes() / 60.0);
         }
 
         Double rate = newcomerDecided == 0 ? null : round((newcomerMerged + 1.0) / (newcomerDecided + 2.0), 3);

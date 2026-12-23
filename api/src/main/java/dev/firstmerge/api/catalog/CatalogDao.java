@@ -37,9 +37,9 @@ public class CatalogDao {
     public void upsertRepo(Repo repo) {
         jdbc.sql("""
                 INSERT INTO repo (id, full_name, stack, description, stars, default_branch,
-                                  has_contributing, last_activity_at, synced_at)
+                                  has_contributing, last_activity_at, active, synced_at)
                 VALUES (:id, :fullName, :stack, :description, :stars, :defaultBranch,
-                        :hasContributing, :lastActivityAt, now())
+                        :hasContributing, :lastActivityAt, :active, now())
                 ON CONFLICT (id) DO UPDATE SET
                     full_name = EXCLUDED.full_name,
                     stack = EXCLUDED.stack,
@@ -48,6 +48,7 @@ public class CatalogDao {
                     default_branch = EXCLUDED.default_branch,
                     has_contributing = EXCLUDED.has_contributing,
                     last_activity_at = EXCLUDED.last_activity_at,
+                    active = EXCLUDED.active,
                     synced_at = now()
                 """)
                 .param("id", repo.id())
@@ -58,12 +59,23 @@ public class CatalogDao {
                 .param("defaultBranch", repo.defaultBranch())
                 .param("hasContributing", repo.hasContributing())
                 .param("lastActivityAt", ts(repo.lastActivityAt()))
+                .param("active", !repo.archived())
                 .update();
     }
 
-    /** Upserts the open beginner issues and closes the repo's other stored issues. */
+    /** Marks repos that are no longer in the curated list as inactive. */
+    public void deactivateReposNotIn(List<String> fullNames) {
+        jdbc.sql("UPDATE repo SET active = FALSE WHERE active AND NOT (full_name = ANY(:names))")
+                .param("names", fullNames.toArray(String[]::new))
+                .update();
+    }
+
+    /**
+     * Upserts the open beginner issues. With {@code closeMissing}, the repo's other stored open
+     * issues are closed; pass false when the page cap stopped the fetch before the last page.
+     */
     @Transactional
-    public void replaceOpenIssues(long repoId, Collection<Issue> issues) {
+    public void replaceOpenIssues(long repoId, Collection<Issue> issues, boolean closeMissing) {
         var rows = issues.stream().map(issue -> new MapSqlParameterSource()
                 .addValue("id", issue.id())
                 .addValue("repoId", repoId)
@@ -96,6 +108,9 @@ public class CatalogDao {
                         comment_count = EXCLUDED.comment_count,
                         updated_at = EXCLUDED.updated_at
                     """, rows);
+        if (!closeMissing) {
+            return;
+        }
         Long[] keep = issues.stream().map(Issue::id).toArray(Long[]::new);
         jdbc.sql("""
                 UPDATE issue SET state = 'CLOSED'
@@ -213,19 +228,28 @@ public class CatalogDao {
                 .optional();
     }
 
-    /** Outside authors with PRs since {@code since} whose prior history was never checked. */
-    public List<String> uncheckedOutsideAuthors(long repoId, Instant since) {
-        return jdbc.sql("""
-                SELECT DISTINCT p.author FROM pr_history p
-                WHERE p.repo_id = :repoId AND NOT p.author_is_insider AND p.created_at >= :since
+    /**
+     * Outside authors with a PR since {@code since} whose earlier history was never checked,
+     * each with the creation time of their first PR we have stored.
+     */
+    public java.util.Map<String, Instant> uncheckedOutsideAuthors(long repoId, Instant since) {
+        var result = new java.util.LinkedHashMap<String, Instant>();
+        jdbc.sql("""
+                SELECT p.author, min(p.created_at) AS first_pr
+                FROM pr_history p
+                WHERE p.repo_id = :repoId AND NOT p.author_is_insider
                   AND NOT EXISTS (SELECT 1 FROM prior_contributor c
                                   WHERE c.repo_id = p.repo_id AND c.author = p.author)
+                GROUP BY p.author
+                HAVING max(p.created_at) >= :since
                 ORDER BY p.author
                 """)
                 .param("repoId", repoId)
                 .param("since", ts(since))
-                .query(String.class)
-                .list();
+                .query((rs, i) -> java.util.Map.entry(rs.getString("author"), instant(rs, "first_pr")))
+                .list()
+                .forEach(e -> result.put(e.getKey(), e.getValue()));
+        return result;
     }
 
     public java.util.Set<String> priorContributors(long repoId) {
@@ -276,7 +300,7 @@ public class CatalogDao {
                         WHERE i.repo_id = r.id AND i.state = 'OPEN' AND NOT i.claimed) AS open_issues
                 FROM repo r
                 LEFT JOIN repo_health h ON h.repo_id = r.id
-                WHERE NOT r.opted_out AND NOT r.closed_to_outsiders
+                WHERE r.active AND NOT r.opted_out AND NOT r.closed_to_outsiders
                 ORDER BY h.score DESC NULLS LAST, r.stars DESC
                 """)
                 .query((rs, i) -> new RepoRow(
@@ -313,7 +337,7 @@ public class CatalogDao {
                 JOIN repo r ON r.id = i.repo_id
                 LEFT JOIN repo_health h ON h.repo_id = r.id
                 WHERE i.state = 'OPEN' AND NOT i.claimed
-                  AND NOT r.opted_out AND NOT r.closed_to_outsiders
+                  AND r.active AND NOT r.opted_out AND NOT r.closed_to_outsiders
                   AND (CAST(:stack AS TEXT) IS NULL OR :stack = ANY(r.stack))
                 ORDER BY h.score DESC NULLS LAST, i.updated_at DESC
                 LIMIT :limit

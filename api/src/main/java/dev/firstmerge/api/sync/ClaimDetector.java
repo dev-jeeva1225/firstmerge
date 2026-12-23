@@ -18,16 +18,26 @@ import java.util.regex.Pattern;
  */
 public final class ClaimDetector {
 
+    /**
+     * Verbs that mean taking the issue. "take a look" and a bare "try" do not count: they are
+     * how people ask questions or debug, not how they claim work.
+     */
+    private static final String ACTION = "(?:work on|pick (?:up )?(?:this|it)|tackle|take (?:this|it|on)(?! a look)"
+            + "|try (?:to fix|fixing|this|it)(?! (?:with|on|out|again))|fix (?:this|it))";
+
     static final Pattern CLAIM = Pattern.compile(
-            "(?i)(\\bi(?:'|’)?d (?:like|love) to (?:work on|take|pick|try|tackle)"
-                    + "|\\b(?:can|could|may) i (?:work on|take|pick|try|tackle|be assigned)"
-                    + "|\\bassign (?:this|it) to me"
+            "(?i)(\\bi(?:'|’)?d (?:like|love) to " + ACTION
+                    + "|\\bi would (?:like|love) to " + ACTION
+                    + "|\\bi want to " + ACTION
+                    + "|\\b(?:can|could|may) i (?:please )?" + ACTION
+                    + "|\\b(?:can|could) (?:i|you) (?:please )?(?:be assigned|assign (?:this|it|me))"
+                    + "|\\bassign (?:this|it|this issue) to me"
                     + "|\\bplease assign me"
-                    + "|\\bi(?:'|’)?ll (?:work on|take|pick up|tackle)"
+                    + "|\\bi(?:'|’)?ll " + ACTION
                     + "|\\bi(?:'|’)?m (?:currently )?working on (?:this|it)"
                     + "|\\bi am (?:currently )?working on (?:this|it)"
-                    + "|\\bi will (?:work on|take|pick up)"
-                    + "|\\blet me (?:work on|take|try)"
+                    + "|\\bi will " + ACTION
+                    + "|\\blet me " + ACTION
                     + "|\\binterested in working on"
                     + "|^\\s*/(?:assign|take)\\b)",
             Pattern.MULTILINE);

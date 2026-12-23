@@ -82,4 +82,15 @@ class HealthScorerTest {
         var h = scorer.score(1, List.of(pr("veteran", false, 5, true, 1.0)), java.util.Set.of("veteran"), NOW);
         assertThat(h.newcomerPrCount()).isZero();
     }
+
+    @Test
+    void unansweredPrsCountWithTheirWaitingTime() {
+        var history = new ArrayList<PullRequest>();
+        history.add(pr("fast", false, 30, true, 1.0));
+        for (int i = 0; i < 9; i++) {
+            history.add(pr("ignored" + i, false, 20 + i, false, null)); // closed after 1 day, no reply
+        }
+        var h = scorer.score(1, history, NOW);
+        assertThat(h.medianFirstReplyHours()).isEqualTo(24.0);
+    }
 }

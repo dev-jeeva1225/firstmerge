@@ -3,6 +3,9 @@
 -- Newest PR updatedAt already stored, so the next run only fetches newer changes.
 ALTER TABLE repo ADD COLUMN prs_synced_until TIMESTAMPTZ;
 
+-- False when the repo is archived or no longer in the curated list: its issues stop being served.
+ALTER TABLE repo ADD COLUMN active BOOLEAN NOT NULL DEFAULT TRUE;
+
 -- Maintainers (owner, member, collaborator) are excluded from newcomer metrics.
 -- GitHub's association reflects current status, which is right for maintainers.
 ALTER TABLE pr_history ADD COLUMN author_is_insider BOOLEAN NOT NULL DEFAULT FALSE;

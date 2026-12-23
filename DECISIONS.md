@@ -85,3 +85,21 @@ Each entry: what we chose, why, what else we considered, and how to say it in an
   - Spring Boot 4 moved `RestClient.Builder` into its own starter, and the JDK client's h2c upgrade breaks plain-HTTP mocks; both are fixed and noted in code.
 - **Curated list:** 315 of 730 candidates pass the gates. Stack detection now reads build files, which raised Spring Boot repos from 1 to 13 and FastAPI from 5 to 17.
 - **Interview:** "The health score had to be honest about small samples and about history we cannot see. Smoothing fixed the first; a cached, batched prior-merge check fixed the second, and I found that bug by checking our numbers against GitHub by hand."
+- **Independent review before the PR (2026-12-23):** a separate reviewer read the diff without my reasoning and found 3 blockers, 2 majors and 9 minors. All are fixed, each with a test (55 API tests now):
+  - **Blockers:**
+    - An unexpected exception could abort the run and leave `sync_run` stuck at RUNNING. Each repo is now isolated, and the run is closed in `finally`.
+    - The PR cursor could jump past PRs that a page cap left unfetched. It now advances only after a complete pass, or on the first backfill.
+    - The prior-merge check used one global date, which missed history gaps. It now checks each author against the date of their own first stored PR.
+  - **Majors:**
+    - Claim phrases had gaps ("I would like to work on this") and false hits ("I'll take a look").
+    - The median reply time ignored unanswered PRs, so a repo that ignores 9 of 10 PRs looked fast. Unanswered PRs now count with their waiting time.
+  - **Minors:**
+    - Archived repos and repos removed from the curated list are hidden.
+    - The issue page cap no longer closes unseen issues.
+    - Primary and `RATE_LIMITED` rate limits stop the run cleanly; secondary limits wait at least 60 seconds.
+    - The client no longer sleeps after its last attempt.
+    - Failed search aliases are not cached.
+    - Reply detection reads 20 comments and reviews instead of 5.
+    - Every API error is ProblemDetail.
+  - **Effect on live data:** testcontainers' median wait rose from 113 h to 450 h, and Infisical's newcomer merge rate fell from 62% to 29%. The numbers are less flattering and more true, which is the point of the product.
+- **Measured after fixes:** a first sync of 3 big repos takes 70 s; the next run takes 11 s, JVM start included.

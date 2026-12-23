@@ -84,6 +84,37 @@ class GitHubGraphQlClientTest {
     }
 
     @Test
+    void primaryRateLimitStopsTheRunWithoutRetrying() {
+        gh.stubFor(post(urlEqualTo("/graphql")).willReturn(aResponse().withStatus(403)
+                .withHeader("x-ratelimit-remaining", "0")));
+        assertThatThrownBy(() -> client("t", 100).query("q", Map.of())).isInstanceOf(RateLimitLowException.class);
+        gh.verify(1, postRequestedFor(urlEqualTo("/graphql")));
+    }
+
+    @Test
+    void rateLimitedGraphQlErrorStopsTheRun() {
+        gh.stubFor(post(urlEqualTo("/graphql")).willReturn(aResponse().withHeader("Content-Type", "application/json")
+                .withBody("{\"errors\": [{\"type\": \"RATE_LIMITED\", \"message\": \"x\"}]}")));
+        assertThatThrownBy(() -> client("t", 100).query("q", Map.of())).isInstanceOf(RateLimitLowException.class);
+    }
+
+    @Test
+    void doesNotSleepAfterTheLastAttempt() {
+        gh.stubFor(post(urlEqualTo("/graphql")).willReturn(aResponse().withStatus(502)));
+        var sleeps = new java.util.concurrent.atomic.AtomicInteger();
+        var props = new FirstMergeProperties(
+                new FirstMergeProperties.GitHub(gh.baseUrl(), "t", Duration.ofSeconds(2), Duration.ofSeconds(2), 3,
+                        Duration.ofMillis(1), 100),
+                new FirstMergeProperties.Sync("x", List.of("good first issue"), Duration.ofDays(365), 10, 4,
+                        Duration.ofDays(21)),
+                new FirstMergeProperties.Health(Duration.ofDays(90), 3, 5));
+        var c = new GitHubGraphQlClient(RestClient.builder(), props, d -> sleeps.incrementAndGet());
+        assertThatThrownBy(() -> c.query("q", Map.of())).isInstanceOf(GitHubException.class);
+        gh.verify(3, postRequestedFor(urlEqualTo("/graphql")));
+        assertThat(sleeps.get()).isEqualTo(2);
+    }
+
+    @Test
     void refusesToRunWithoutToken() {
         assertThatThrownBy(() -> client("", 100).query("q", Map.of())).hasMessageContaining("GITHUB_TOKEN");
     }

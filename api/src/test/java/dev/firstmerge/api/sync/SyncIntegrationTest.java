@@ -39,6 +39,12 @@ class SyncIntegrationTest {
     static void github(DynamicPropertyRegistry registry) {
         registry.add("firstmerge.github.base-url", gh::baseUrl);
         registry.add("firstmerge.github.token", () -> "test-token");
+        registry.add("firstmerge.sync.max-pr-pages", () -> "1");
+    }
+
+    @org.junit.jupiter.api.BeforeEach
+    void cleanDatabase() {
+        jdbc.sql("TRUNCATE repo, sync_run CASCADE").update();
     }
 
     @Autowired
@@ -158,6 +164,88 @@ class SyncIntegrationTest {
         sync.syncAll(List.of(SHOP));
         assertThat(jdbc.sql("SELECT count(*) FROM issue").query(Long.class).single()).isEqualTo(4L);
         assertThat(jdbc.sql("SELECT count(*) FROM pr_history").query(Long.class).single()).isEqualTo(5L);
+    }
+
+    static String json(String body) {
+        return body;
+    }
+
+    void stub(String operation, String body) {
+        gh.stubFor(post(urlEqualTo("/graphql")).withRequestBody(matchingJsonPath("$.query", containing(operation)))
+                .willReturn(aResponse().withHeader("Content-Type", "application/json").withBody(body)));
+    }
+
+    @Test
+    void issuesThatDisappearAreClosedAndDroppedReposStopBeingServed() throws Exception {
+        stubGitHub();
+        sync.syncAll(List.of(SHOP));
+        // Second run: GitHub no longer lists any beginner issue for the repo.
+        // The first "nodes": [ in ISSUES is the issue list; cut it to an empty list.
+        stub("RepoIssues", ISSUES.substring(0, ISSUES.indexOf("\"nodes\": [")) + "\"nodes\": []}}}}");
+        sync.syncAll(List.of(SHOP));
+        assertThat(jdbc.sql("SELECT count(*) FROM issue WHERE state = 'OPEN'").query(Long.class).single()).isZero();
+
+        // Third run: the repo was removed from the curated list.
+        sync.syncAll(List.of());
+        assertThat(jdbc.sql("SELECT active FROM repo").query(Boolean.class).single()).isFalse();
+        mvc.perform(get("/api/v1/repos")).andExpect(jsonPath("$.length()").value(0));
+    }
+
+    @Test
+    void pageCapAdvancesTheCursorOnlyOnTheFirstRun() {
+        var capped = PRS.replace("\"hasNextPage\": false", "\"hasNextPage\": true")
+                .replace("\"endCursor\": null", "\"endCursor\": \"c1\"");
+        stubGitHub();
+        stub("RepoPullRequests", capped);
+        sync.syncAll(List.of(SHOP));
+        var first = jdbc.sql("SELECT prs_synced_until FROM repo").query(java.time.OffsetDateTime.class).single();
+        assertThat(first).as("first run: backfill depth is capped, cursor still set").isNotNull();
+
+        // Incremental run with newer PRs that is also capped: the cursor must not move past the gap.
+        stub("RepoPullRequests", capped.replace("2026-11-", "2026-12-"));
+        sync.syncAll(List.of(SHOP));
+        var second = jdbc.sql("SELECT prs_synced_until FROM repo").query(java.time.OffsetDateTime.class).single();
+        assertThat(second).isEqualTo(first);
+
+        // A complete incremental pass advances it.
+        stub("RepoPullRequests", PRS.replace("2026-11-", "2026-12-"));
+        sync.syncAll(List.of(SHOP));
+        var third = jdbc.sql("SELECT prs_synced_until FROM repo").query(java.time.OffsetDateTime.class).single();
+        assertThat(third).isAfter(first);
+    }
+
+    @Test
+    void lowBudgetStopsCleanlyAsPartial() {
+        stub("RepoIssues", "{\"data\": {\"rateLimit\": {\"remaining\": 10}}}");
+        var result = sync.syncAll(List.of(SHOP, new SeedRepo("acme/other", List.of("Java"))));
+        assertThat(result.status()).isEqualTo("PARTIAL");
+        assertThat(jdbc.sql("SELECT status FROM sync_run").query(String.class).single()).isEqualTo("PARTIAL");
+        gh.verify(1, com.github.tomakehurst.wiremock.client.WireMock.postRequestedFor(urlEqualTo("/graphql")));
+    }
+
+    @Test
+    void unexpectedErrorInOneRepoIsIsolatedAndTheRunIsClosed() {
+        stubGitHub();
+        stub("RepoIssues", ISSUES.replace("\"pushedAt\": \"2026-12-22T00:00:00Z\"", "\"pushedAt\": \"not-a-date\""));
+        var result = sync.syncAll(List.of(SHOP));
+        assertThat(result.status()).isEqualTo("FAILED");
+        assertThat(jdbc.sql("SELECT status FROM sync_run").query(String.class).single()).isEqualTo("FAILED");
+    }
+
+    @Test
+    void archivedReposAreHidden() throws Exception {
+        stubGitHub();
+        stub("RepoIssues", ISSUES.replace("\"isArchived\": false", "\"isArchived\": true"));
+        sync.syncAll(List.of(SHOP));
+        mvc.perform(get("/api/v1/issues")).andExpect(jsonPath("$.length()").value(0));
+    }
+
+    @Test
+    void malformedParametersGetProblemDetail() throws Exception {
+        mvc.perform(get("/api/v1/issues").param("limit", "abc"))
+                .andExpect(status().isBadRequest())
+                .andExpect(org.springframework.test.web.servlet.result.MockMvcResultMatchers.content()
+                        .contentTypeCompatibleWith("application/problem+json"));
     }
 
     @Test

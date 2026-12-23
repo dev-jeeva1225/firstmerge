@@ -35,6 +35,7 @@ final class GitHubMapper {
                 r.path("stargazerCount").asInt(),
                 r.path("defaultBranchRef").path("name").asString("main"),
                 contributing,
+                r.path("isArchived").asBoolean(false),
                 time(r, "pushedAt"));
     }
 

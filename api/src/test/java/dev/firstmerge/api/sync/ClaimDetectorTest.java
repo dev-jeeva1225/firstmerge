@@ -38,7 +38,13 @@ class ClaimDetectorTest {
         "I'll pick up this one tonight",
         "I'm working on this, PR soon",
         "/assign",
-        "Hey, I am interested in working on this."
+        "Hey, I am interested in working on this.",
+        "I would like to work on this",
+        "I want to work on this issue",
+        "Can I be assigned this?",
+        "Could you assign this to me?",
+        "May I please work on it?",
+        "I'd like to try to fix this"
     })
     void recentClaimCommentsClaim(String body) {
         var claim = detector.detect(null, List.of(by("carol", body, 2)), NOW);
@@ -51,7 +57,12 @@ class ClaimDetectorTest {
         "Is this still relevant?",
         "This also happens on Windows.",
         "Thanks for the report!",
-        "Someone can work on this if they want."
+        "Someone can work on this if they want.",
+        "Can I take a look at the logs?",
+        "I'll take a look tomorrow",
+        "Let me try with the latest version",
+        "Could I try a different config as a workaround?",
+        "Let me try it again on main"
     })
     void ordinaryCommentsDoNotClaim(String body) {
         assertThat(detector.detect(null, List.of(by("carol", body, 2)), NOW).claimed()).as(body).isFalse();

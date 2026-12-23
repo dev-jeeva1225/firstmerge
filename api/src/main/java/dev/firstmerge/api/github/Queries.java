@@ -55,8 +55,8 @@ public final class Queries {
                     closedAt
                     authorAssociation
                     author { login __typename }
-                    comments(first: 5) { nodes { createdAt authorAssociation author { login __typename } } }
-                    reviews(first: 5) { nodes { createdAt authorAssociation author { login __typename } } }
+                    comments(first: 20) { nodes { createdAt authorAssociation author { login __typename } } }
+                    reviews(first: 20) { nodes { createdAt authorAssociation author { login __typename } } }
                   }
                 }
               }
@@ -64,14 +64,16 @@ public final class Queries {
             """;
 
     /**
-     * Batched check: for each author, merged PRs in the repo before a date. Built per call with
-     * aliases a0..aN; logins are validated before they reach the query string.
+     * Batched check: for each author, merged PRs in the repo before that author's own date
+     * (yyyy-MM-dd). Built per call with aliases a0..aN in map order. Logins are validated by the
+     * caller and the repo name comes from GitHub, so nothing untrusted reaches the query string.
      */
-    public static String priorMerges(String repo, java.util.List<String> logins, String beforeDate) {
+    public static String priorMerges(String repo, java.util.Map<String, String> beforeByLogin) {
         var sb = new StringBuilder("query PriorMerges {\n  rateLimit { remaining resetAt }\n");
-        for (int i = 0; i < logins.size(); i++) {
-            sb.append("  a").append(i).append(": search(type: ISSUE, first: 0, query: \"repo:").append(repo)
-                    .append(" is:pr is:merged author:").append(logins.get(i)).append(" merged:<").append(beforeDate)
+        int i = 0;
+        for (var e : beforeByLogin.entrySet()) {
+            sb.append("  a").append(i++).append(": search(type: ISSUE, first: 0, query: \"repo:").append(repo)
+                    .append(" is:pr is:merged author:").append(e.getKey()).append(" merged:<").append(e.getValue())
                     .append("\") { issueCount }\n");
         }
         return sb.append("}\n").toString();
