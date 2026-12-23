@@ -13,9 +13,11 @@ from __future__ import annotations
 import argparse
 import json
 import sys
+import tarfile
+import zlib
 from concurrent.futures import ThreadPoolExecutor
 from datetime import UTC, datetime
-from pathlib import Path, PurePosixPath
+from pathlib import Path
 
 import httpx
 
@@ -24,6 +26,7 @@ from firstmerge_ai.evals.bm25 import Bm25
 from firstmerge_ai.evals.dataset import (
     EvalCase,
     cases_for_repo,
+    names_a_gold_file,
     read_jsonl,
     split_of,
     write_jsonl,
@@ -36,12 +39,19 @@ EVALS = Path(__file__).resolve().parents[4] / "evals"
 
 def build(args: argparse.Namespace) -> None:
     repos = json.loads(args.repos.read_text())
+    holdout_path = args.out / "holdout.jsonl"
+    if holdout_path.exists() and not args.rewrite_holdout:
+        sys.exit(
+            f"{holdout_path} exists. Holdout cases are fixed once scored; pass "
+            "--rewrite-holdout only if it has never been used for a reported number."
+        )
     since = datetime.fromisoformat(args.since).replace(tzinfo=UTC)
+    until = datetime.fromisoformat(args.until).replace(tzinfo=UTC) if args.until else None
     cases: list[EvalCase] = []
     with github.client("firstmerge-evals") as http:
         for i, repo in enumerate(repos, 1):
             try:
-                found = cases_for_repo(http, repo, since, args.per_repo)
+                found = cases_for_repo(http, repo, since, until, args.per_repo)
             except httpx.HTTPError as error:
                 print(f"[{i}/{len(repos)}] {repo['full_name']}: failed ({type(error).__name__})")
                 continue
@@ -50,7 +60,17 @@ def build(args: argparse.Namespace) -> None:
     dev = [c for c in cases if split_of(c.repo) == "dev"]
     holdout = [c for c in cases if split_of(c.repo) == "holdout"]
     print(f"dev: {write_jsonl(args.out / 'dev.jsonl', dev)} cases")
-    print(f"holdout: {write_jsonl(args.out / 'holdout.jsonl', holdout)} cases")
+    print(f"holdout: {write_jsonl(holdout_path, holdout)} cases")
+    manifest = {
+        "built_at": datetime.now(UTC).isoformat(timespec="seconds"),
+        "repos": str(args.repos),
+        "since": args.since,
+        "until": args.until,
+        "per_repo": args.per_repo,
+        "dev": len(dev),
+        "holdout": len(holdout),
+    }
+    (args.out / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
 
 
 def run(args: argparse.Namespace) -> None:
@@ -64,7 +84,8 @@ def run(args: argparse.Namespace) -> None:
         try:
             with github.client("firstmerge-evals", timeout=300) as http:
                 files = read_sources(checkout(http, case.repo, case.base_sha))
-        except httpx.HTTPError as error:
+        # One bad archive must not sink the run: record it and keep going.
+        except (httpx.HTTPError, tarfile.TarError, zlib.error, EOFError, OSError) as error:
             return {"case": case, "error": type(error).__name__}
         ranked = Bm25(files).rank(f"{case.title}\n{case.body}", k=10)
         reachable = any(g in files for g in case.gold_files)
@@ -77,11 +98,6 @@ def run(args: argparse.Namespace) -> None:
         status = row.get("error") or ("hit" if hit else "miss")
         print(f"{row['case'].id}: {status}")
     write_report(args, rows)
-
-
-def names_a_gold_file(case: EvalCase) -> bool:
-    text = f"{case.title}\n{case.body}"
-    return any(PurePosixPath(path).stem in text for path in case.gold_files)
 
 
 def write_report(args: argparse.Namespace, rows: list[dict]) -> None:
@@ -113,8 +129,10 @@ def write_report(args: argparse.Namespace, rows: list[dict]) -> None:
         "cases. They stay in the denominator.",
         "- Cost: 0 LLM calls, 0 tokens.",
         "",
-        'A case "names a gold file" when the issue text contains a gold file\'s name without',
-        "its extension. Those are the easy cases; the other slice is where a tour helps most.",
+        'A case "names a gold file" when the issue text contains a gold file\'s name, or its',
+        "name without the extension as a whole identifier (generic names such as `index` or",
+        "`utils` count only with the extension). Those are the easy cases; the other slice is",
+        "where a tour helps most.",
         "",
         "| Slice | " + " | ".join(metrics) + " |",
         "|---|" + "---|" * len(metrics),
@@ -151,7 +169,9 @@ def main() -> None:
     b.add_argument("--repos", type=Path, default=Path("../data/repos.json"))
     b.add_argument("--out", type=Path, default=EVALS / "briefs")
     b.add_argument("--since", default="2025-01-01", help="oldest issue creation date to use")
+    b.add_argument("--until", default=None, help="first issue creation date to leave out")
     b.add_argument("--per-repo", type=int, default=1)
+    b.add_argument("--rewrite-holdout", action="store_true", help="replace an unused holdout")
     r = sub.add_parser("run", help="score a retriever and write a results file")
     r.add_argument("--suite", default="briefs")
     r.add_argument("--split", choices=["dev", "holdout"], default="dev")

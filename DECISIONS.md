@@ -166,13 +166,14 @@ Each entry: what we chose, why, what else we considered, and how to say it in an
   - A cheap, untuned baseline keeps the LLM honest: if it does not beat BM25, the LLM is not worth the quota.
 - **Leakage rules:**
   - The snapshot is the PR's `baseRefOid`, not the merge commit's parent. For a rebase merge, the merge commit's parent already holds part of the fix.
-  - Files the fix added are not gold, because they cannot be found in the snapshot. A case with no other gold file is dropped.
-  - Issues start from 2025-01-01, so most are newer than the models' training data.
-  - The split is by repository (35% holdout, by a stable hash), so dev and holdout never share a codebase. A hook blocks edits to holdout files.
-- **Source download:** GitHub's tarball endpoint, read as a stream that keeps only candidate source files. Nothing from a stranger's repo is ever run: no git hooks, no submodules, no LFS filters. Paths with `..`, absolute paths and symlinks are skipped.
+  - Only files that existed at the snapshot are gold. Files the fix added, renamed or copied are left out (GitHub reports those under their new path). A case with no gold file left is dropped.
+  - An issue linked to more PRs than the query returned is dropped, so "exactly one merged fix" is really checked.
+  - Issues are created between 2025-01-01 and 2026-12-23, newest first, so most are newer than the models' training data and later activity on an issue cannot change the selection. `manifest.json` records the window.
+  - The split is by repository (35% holdout, by a stable hash), so dev and holdout never share a codebase. A hook blocks agent edits to holdout files, and `build` refuses to overwrite one without an explicit flag.
+- **Source download:** GitHub's tarball endpoint, read as a stream that keeps only candidate source files. Nothing from a stranger's repo is ever run: no git hooks, no submodules, no LFS filters. Paths with `..`, absolute paths and symlinks are skipped, and names that differ only in letter case are kept once. Each snapshot is extracted into a temp folder and moved into the cache only after the gzip stream ends properly, so a cut-off download or a parallel worker never leaves a partial snapshot behind.
 - **Considered:**
   - SWE-bench-style test execution (too heavy for free runners, and running strangers' builds breaks the "data only" rule).
   - Hand-labelled cases (slow and biased toward what I expect).
   - Shallow `git clone` (works, but runs more of git's machinery on untrusted input and downloads every blob).
-- **First numbers (dev, 102 cases, `evals/results/briefs-bm25-dev-2026-12-23.md`):** BM25 recall@3 is 0.49 overall, 0.63 when the issue names a changed file and 0.30 when it does not. The second slice is where a guided tour has to earn its keep.
+- **First numbers (dev, 102 of 105 cases scored, `evals/results/briefs-bm25-dev-2026-12-23.md`):** BM25 recall@3 is 0.53 overall, 0.67 when the issue names a changed file and 0.33 when it does not. Three cases could not be scored: two snapshots timed out on a slow home connection, and one base commit no longer exists on GitHub. The second slice is where a guided tour has to earn its keep.
 - **Interview:** "Before writing a prompt I built the yardstick: real beginner issues, the code as it was before the fix, and the files the fix touched. The first number on the board is a dumb BM25 baseline, and the LLM has to beat it."

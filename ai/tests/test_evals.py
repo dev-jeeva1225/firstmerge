@@ -2,11 +2,19 @@ import io
 import tarfile
 from datetime import UTC, datetime
 
+import pytest
+
 from firstmerge_ai.evals.bm25 import Bm25, tokens
-from firstmerge_ai.evals.dataset import case_from_issue, split_of
+from firstmerge_ai.evals.dataset import EvalCase, case_from_issue, names_a_gold_file, split_of
 from firstmerge_ai.evals.files import is_candidate, is_test
 from firstmerge_ai.evals.metrics import hit_at, reciprocal_rank, summarise
-from firstmerge_ai.evals.source import _Reader, extract_sources, safe_relative
+from firstmerge_ai.evals.source import (
+    Gunzip,
+    TruncatedArchive,
+    _publish,
+    extract_sources,
+    safe_relative,
+)
 
 SINCE = datetime(2025, 1, 1, tzinfo=UTC)
 
@@ -54,6 +62,13 @@ class TestFiles:
             "lib/__tests__/x.js",
             "conftest.py",
             "core/src/linting/one_to_one_tests.rs",
+            "src/FooTest.php",
+            "lib/foo_test.rb",
+            "absl/strings/str_cat_test.cc",
+            "lib/foo_test.dart",
+            "Sources/App/FooTests.swift",
+            "src/FooSpec.kt",
+            "src/main/java/a/RegistryIT.java",
         ]:
             assert is_test(path), path
             assert not is_candidate(path), path
@@ -61,6 +76,7 @@ class TestFiles:
     def test_source_files_are_candidates(self):
         assert is_candidate("src/main/java/a/Latest.java")  # "test" inside a word is fine
         assert is_candidate("pkg/contest.py")
+        assert is_candidate("src/main/java/a/GIT.java")  # "IT" only counts after a lowercase letter
         assert is_candidate("web/src/App.tsx")
 
     def test_vendored_generated_and_non_code_are_not(self):
@@ -102,6 +118,30 @@ class TestCases:
         refs = {"nodes": [only_new]}
         assert case_from_issue("a/b", [], issue(closedByPullRequestsReferences=refs), SINCE) is None
 
+    def test_renamed_files_are_not_gold(self):
+        pr = issue()["closedByPullRequestsReferences"]["nodes"][0]
+        renamed = {
+            **pr,
+            "changedFiles": 2,
+            "files": {
+                "nodes": [
+                    {"path": "src/New.java", "changeType": "RENAMED"},
+                    {"path": "src/Kept.java", "changeType": "MODIFIED"},
+                ]
+            },
+        }
+        refs = {"nodes": [renamed]}
+        case = case_from_issue("a/b", [], issue(closedByPullRequestsReferences=refs), SINCE)
+        assert case is not None and case.gold_files == ["src/Kept.java"]
+
+    def test_rejects_issues_with_more_linked_prs_than_returned(self):
+        refs = {**issue()["closedByPullRequestsReferences"], "totalCount": 6}
+        assert case_from_issue("a/b", [], issue(closedByPullRequestsReferences=refs), SINCE) is None
+
+    def test_until_leaves_out_newer_issues(self):
+        until = datetime(2026, 2, 1, tzinfo=UTC)
+        assert case_from_issue("a/b", [], issue(), SINCE, until) is None
+
     def test_rejects_a_truncated_file_list(self):
         pr = issue()["closedByPullRequestsReferences"]["nodes"][0]
         refs = {"nodes": [{**pr, "changedFiles": 5}]}  # GitHub returned fewer files than changed
@@ -112,6 +152,24 @@ class TestCases:
         names = [f"org/repo{i}" for i in range(400)]
         share = sum(split_of(n) == "holdout" for n in names) / len(names)
         assert 0.25 < share < 0.45
+
+
+class TestNamesAGoldFile:
+    def case(self, text: str, gold: list[str]) -> EvalCase:
+        made = case_from_issue("a/b", [], issue(body=text + " " + "x" * 40), SINCE)
+        assert made is not None
+        return made.model_copy(update={"gold_files": gold})
+
+    def test_specific_names_count_as_whole_identifiers(self):
+        assert names_a_gold_file(self.case("UploadQueue drops items", ["src/UploadQueue.java"]))
+        assert not names_a_gold_file(
+            self.case("MyUploadQueueX drops items", ["src/UploadQueue.java"])
+        )
+
+    def test_generic_names_need_the_extension(self):
+        assert not names_a_gold_file(self.case("the application crashes", ["src/app.ts"]))
+        assert not names_a_gold_file(self.case("the index page is blank", ["web/index.tsx"]))
+        assert names_a_gold_file(self.case("see index.tsx line 4", ["web/index.tsx"]))
 
 
 class TestBm25:
@@ -152,29 +210,69 @@ class TestSource:
         assert safe_relative("acme-app-abc123/../../etc/passwd") is None
         assert safe_relative("acme-app-abc123") is None
 
-    def test_extract_keeps_only_safe_candidate_files(self, tmp_path):
+    @staticmethod
+    def tarball(members: list[tuple[str, bytes, bytes]]) -> bytes:
         buffer = io.BytesIO()
         with tarfile.open(fileobj=buffer, mode="w:gz") as archive:
-
-            def add(name: str, data: bytes = b"x", kind: bytes = tarfile.REGTYPE) -> None:
+            for name, data, kind in members:
                 info = tarfile.TarInfo(name)
                 info.type = kind
                 info.size = len(data) if kind == tarfile.REGTYPE else 0
                 if kind == tarfile.SYMTYPE:
                     info.linkname = "/etc/passwd"
                 archive.addfile(info, io.BytesIO(data) if kind == tarfile.REGTYPE else None)
+        return buffer.getvalue()
 
-            add("top/src/App.java", b"class App {}")
-            add("top/src/AppTest.java")
-            add("top/README.md")
-            add("top/../evil.py")
-            add("top/src/link.py", kind=tarfile.SYMTYPE)
-        buffer.seek(0)
-        chunks = iter([buffer.getvalue()[i : i + 7] for i in range(0, len(buffer.getvalue()), 7)])
-        count = extract_sources(_Reader(chunks), tmp_path)
+    @staticmethod
+    def chunks(data: bytes, size: int = 7):
+        return iter([data[i : i + size] for i in range(0, len(data), size)])
+
+    def test_extract_keeps_only_safe_candidate_files(self, tmp_path):
+        reg, sym = tarfile.REGTYPE, tarfile.SYMTYPE
+        data = self.tarball(
+            [
+                ("top/src/App.java", b"class App {}", reg),
+                ("top/src/AppTest.java", b"x", reg),
+                ("top/README.md", b"x", reg),
+                ("top/../evil.py", b"x", reg),
+                ("top/src/link.py", b"", sym),
+                ("top/src/app.java", b"class app {}", reg),  # differs only in case: first one wins
+            ]
+        )
+        reader = Gunzip(self.chunks(data))
+        count = extract_sources(reader, tmp_path)
+        reader.finish()
         written = sorted(
             p.relative_to(tmp_path).as_posix() for p in tmp_path.rglob("*") if p.is_file()
         )
         assert count == 1
         assert written == ["src/App.java"]
+        assert (tmp_path / "src/App.java").read_bytes() == b"class App {}"
         assert not (tmp_path.parent / "evil.py").exists()
+
+    def test_a_cut_off_download_is_detected(self, tmp_path):
+        data = self.tarball([("top/src/App.java", b"class App {}" * 50, tarfile.REGTYPE)])
+        reader = Gunzip(self.chunks(data[:-8]))  # drop the gzip trailer
+        with pytest.raises((TruncatedArchive, tarfile.TarError, EOFError)):
+            extract_sources(reader, tmp_path)
+            reader.finish()
+
+    def test_publish_keeps_a_snapshot_another_worker_finished(self, tmp_path):
+        dest = tmp_path / "dest"
+        dest.mkdir()
+        (dest / ".complete").touch()
+        (dest / "A.java").write_text("theirs")
+        work = tmp_path / "work"
+        work.mkdir()
+        (work / "A.java").write_text("mine")
+        _publish(work, dest)
+        assert (dest / "A.java").read_text() == "theirs"
+        assert not work.exists()
+
+    def test_publish_moves_a_finished_snapshot_into_place(self, tmp_path):
+        work = tmp_path / "work"
+        work.mkdir()
+        (work / ".complete").touch()
+        dest = tmp_path / "dest"
+        _publish(work, dest)
+        assert (dest / ".complete").exists()

@@ -21,10 +21,11 @@ CODE_EXTENSIONS = frozenset(
 
 TEST_PATH = re.compile(
     r"(^|/)(tests?|__tests__|__mocks__|specs?|testing|androidTest|testFixtures|e2e)(/|$)"
-    r"|(^|/)test_[^/]*\.py$|_test\.(py|go)$|_tests?\.rs$|(^|/)conftest\.py$"
+    r"|(^|/)test_[^/]*\.py$|(^|/)conftest\.py$"
+    r"|_tests?\.(py|go|rs|rb|dart|c|cc|cpp|php)$|_spec\.rb$"
     r"|\.(test|spec)\.[cm]?[jt]sx?$"
     # Case-sensitive, so FooTest.java is a test and Latest.java is not.
-    r"|(?-i:Tests?)\.(java|kt|scala|cs|groovy)$|_spec\.rb$",
+    r"|(?-i:Tests?|Spec|(?<=[a-z])IT)\.(java|kt|scala|cs|groovy|php|swift)$",
     re.IGNORECASE,
 )
 
