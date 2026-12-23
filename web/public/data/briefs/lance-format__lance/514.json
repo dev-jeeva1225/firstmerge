@@ -1,0 +1,117 @@
+{
+ "schemaVersion": 1,
+ "repo": "lance-format/lance",
+ "issue": 514,
+ "title": "Support version metadata when writing a dataset",
+ "commitSha": "2f6b5fdc3bb59e608ecd52d53dea6188e535e101",
+ "promptVersion": "brief-1.1.0",
+ "provider": "gemini",
+ "model": "gemini-flash-lite-latest",
+ "createdAt": "2026-12-23T18:53:41.950510Z",
+ "issueUpdatedAt": "2026-12-03T01:48:36Z",
+ "summary": "The issue requests adding support for version metadata when writing and reading a dataset, which involves updating manifest formatting, reading version auxiliary data, and exposing it to Python via a new Version struct.",
+ "files": [
+  {
+   "path": "rust/lance-table/src/format/manifest.rs",
+   "role": "change",
+   "startLine": 43,
+   "endLine": 65,
+   "why": "This file contains the Manifest struct and format definitions where version metadata or VersionAuxData fields and conversions should be integrated.",
+   "blobOid": "d23b2cf87477333772f80fd9e7d4ac15253238c1",
+   "snippet": [
+    "pub struct Manifest {",
+    "    /// Dataset schema.",
+    "    pub schema: Schema,",
+    "",
+    "    /// Optional persistent identity shared by all versions and branches.",
+    "    pub table_uuid: Option<Uuid>,",
+    "",
+    "    /// Dataset version",
+    "    pub version: u64,",
+    "",
+    "    /// Branch name, None if the dataset is the main branch.",
+    "    pub branch: Option<String>,",
+    "",
+    "    /// Version of the writer library that wrote this manifest.",
+    "    pub writer_version: Option<WriterVersion>,",
+    "",
+    "    /// Fragments, the pieces to build the dataset.",
+    "    ///",
+    "    /// This list is stored in order, sorted by fragment id.  However, the fragment id",
+    "    /// sequence may have gaps.",
+    "    pub fragments: Arc<Vec<Fragment>>,",
+    "",
+    "    /// The file position of the version aux data."
+   ]
+  },
+  {
+   "path": "rust/lance-table/src/io/manifest.rs",
+   "role": "change",
+   "startLine": 59,
+   "endLine": 69,
+   "why": "Functions for reading and writing manifest prototypes live here and need to be updated to handle the version metadata/aux data parameters.",
+   "blobOid": "6bf1b132e9f5a1665bcb49f783b62d2c2be4c66b",
+   "snippet": [
+    "pub async fn read_manifest_proto(",
+    "    object_store: &ObjectStore,",
+    "    path: &Path,",
+    "    known_size: Option<u64>,",
+    ") -> Result<pb::Manifest> {",
+    "    read_encoded_manifest(object_store, path, known_size)",
+    "        .await?",
+    "        .decode_proto()",
+    "}",
+    "",
+    "async fn read_manifest_tail("
+   ]
+  },
+  {
+   "path": "rust/lance-table/src/format/index.rs",
+   "role": "read",
+   "startLine": 850,
+   "endLine": 860,
+   "why": "Serves as a reference for how auxiliary metadata structures like index metadata are mapped to manifest protos.",
+   "blobOid": "461961b2cd7ff1787838717730f7ff2f9dd577dd",
+   "snippet": [
+    "    pub fn to_manifest_proto(&self, contract: CoveringContract) -> Result<pb::IndexMetadata> {",
+    "        let suffix_key_count = match contract {",
+    "            CoveringContract::Suffix => {",
+    "                self.validate_suffix_contract()?;",
+    "                None",
+    "            }",
+    "            CoveringContract::Independent => {",
+    "                self.validate_covering_fields()?;",
+    "                suffix_layout_key_count(&self.fields, &self.covering_fields)",
+    "            }",
+    "        };"
+   ]
+  },
+  {
+   "path": "python/src/lib.rs",
+   "role": "read",
+   "startLine": 500,
+   "endLine": 506,
+   "why": "Shows error handling patterns and dataset metadata reading routines exposed to the Python bindings.",
+   "blobOid": "7ef158eba225a147a04241ace805d21932b48ca0",
+   "snippet": [
+    "    let indices = rt()",
+    "        .block_on(Some(py), dataset_ref.load_indices())?",
+    "        .map_err(|err| PyIOError::new_err(format!(\"Could not read dataset metadata: {}\", err)))?;",
+    "    let (manifest, _) = rt()",
+    "        .block_on(Some(py), dataset_ref.latest_manifest())?",
+    "        .map_err(|err| PyIOError::new_err(format!(\"Could not read dataset metadata: {}\", err)))?;",
+    "    Ok(::lance::io::commit::manifest_needs_migration("
+   ]
+  }
+ ],
+ "flow": [
+  "Define the VersionAuxData struct and implement protobuf conversion traits in manifest formatting code.",
+  "Update the manifest reading and writing logic to correctly record and read the version aux data file position.",
+  "Expose a new Python-compatible Version struct that can lazily read and cache the version aux data."
+ ],
+ "steps": [
+  "Locate the Manifest struct in rust/lance-table/src/format/manifest.rs and add definitions for VersionAuxData along with its conversion traits.",
+  "Modify manifest read and write functions in rust/lance-table/src/io/manifest.rs to properly pass and store version auxiliary data.",
+  "Create a new PyO3 struct for Version in the Python bindings to wrap version information and provide a method for reading aux data."
+ ]
+}

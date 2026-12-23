@@ -223,6 +223,55 @@ g:hover > .dot {
   animation: twinkle 3.6s ease-in-out infinite;
 }
 
+/* Flow beam (after Magic UI's AnimatedBeam, MIT): a light runs down the line that joins the
+   flow steps, so the order reads as movement. Reduced motion leaves the plain line. */
+.flow-line {
+  position: absolute;
+  top: 14px;
+  bottom: 14px;
+  left: 13px;
+  width: 2px;
+  border-radius: 2px;
+  background: var(--color-line);
+  overflow: hidden;
+}
+
+.flow-line::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 38%;
+  background: linear-gradient(to bottom, transparent, var(--color-mint), var(--color-sky), transparent);
+  animation: flow-beam 3.2s var(--ease-out-soft) infinite;
+}
+
+@keyframes flow-beam {
+  from { transform: translateY(-100%); }
+  to { transform: translateY(270%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flow-line::after { display: none; }
+}
+
+/* A cited line lights up under the pointer, like a reading finger. */
+.code-line {
+  transition: background-color 0.15s;
+}
+
+.code-line:hover {
+  background: linear-gradient(90deg, #3ddc971a, transparent 80%);
+}
+
+@keyframes stop-in {
+  from { opacity: 0; transform: translateY(6px); }
+}
+
+.stop-in {
+  animation: stop-in 0.35s var(--ease-out-soft);
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;

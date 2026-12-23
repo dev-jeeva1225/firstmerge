@@ -182,6 +182,8 @@ class TestRun:
         assert cited["snippet"][0].strip() == "public Item next() {"
         assert cited["blobOid"] == blob_oid(FILES["src/acme/UploadQueue.java"].encode())
         assert stored["blobs"] == {"src/acme/UploadQueue.java": cited["blobOid"]}
+        ready = json.loads((tmp_path / "store/ready.json").read_text())
+        assert ready["briefs"] == ["a/b#7"]
 
     def test_a_second_run_with_nothing_changed_makes_no_calls(self, tmp_path, source):
         store = Store(tmp_path / "store")

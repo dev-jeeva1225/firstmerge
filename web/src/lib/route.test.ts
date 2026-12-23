@@ -1,0 +1,21 @@
+import { describe, expect, it } from 'vitest'
+import { navigate, parseRoute, pickPath, understandPath } from '@/lib/route'
+
+describe('route', () => {
+  it('reads the tour path', () => {
+    expect(parseRoute('/understand/acme/fast-java/11')).toEqual({ name: 'understand', repo: 'acme/fast-java', issue: 11 })
+    expect(parseRoute(understandPath('a-b/c.d', 7))).toEqual({ name: 'understand', repo: 'a-b/c.d', issue: 7 })
+  })
+
+  it.each(['/', '/understand/acme/fast-java', '/understand/acme/fast-java/0', '/understand/../x/1', '/other'])(
+    'treats %s as the Pick screen',
+    (path) => expect(parseRoute(path)).toEqual({ name: 'pick' }),
+  )
+
+  it('remembers the Pick screen state for the way back', () => {
+    window.history.replaceState(null, '', '/?stacks=Java&repo=acme/fast-java')
+    navigate('/understand/acme/fast-java/11')
+    expect(window.location.pathname).toBe('/understand/acme/fast-java/11')
+    expect(pickPath()).toBe('/?stacks=Java&repo=acme/fast-java')
+  })
+})

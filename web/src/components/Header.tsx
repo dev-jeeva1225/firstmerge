@@ -3,13 +3,13 @@ import { cn } from '@/lib/utils'
 
 const STEPS = [
   { name: 'Pick', ready: true },
-  { name: 'Understand', ready: false },
+  { name: 'Understand', ready: true },
   { name: 'Build', ready: false },
   { name: 'Merge', ready: false },
 ] as const
 
-/** The four-step journey, always visible. Only Pick is live in this release. */
-export function Header({ updatedAgo }: { updatedAgo?: string }) {
+/** The four-step journey, always visible. Pick and Understand are live in this release. */
+export function Header({ updatedAgo, current = 0 }: { updatedAgo?: string; current?: number }) {
   return (
     <header className="sticky top-0 z-20 border-b border-line bg-bg/85 backdrop-blur-md">
       <div className="mx-auto flex h-[68px] max-w-[1240px] items-center gap-3 px-4 sm:gap-6 sm:px-6">
@@ -32,25 +32,29 @@ export function Header({ updatedAgo }: { updatedAgo?: string }) {
                     aria-hidden
                     className={cn(
                       'h-0.5 w-3 rounded sm:w-8',
-                      i === 1 ? 'bg-gradient-to-r from-mint/60 to-line' : 'bg-line',
+                      i <= current ? 'bg-mint/60' : i === current + 1 ? 'bg-gradient-to-r from-mint/60 to-line' : 'bg-line',
                     )}
                   />
                 )}
                 <span
-                  aria-current={i === 0 ? 'step' : undefined}
+                  aria-current={i === current ? 'step' : undefined}
                   title={step.ready ? undefined : 'Coming in the next release'}
                   className={cn(
                     'flex items-center gap-2.5 rounded-full p-1 text-sm font-semibold md:py-[7px] md:pr-3.5 md:pl-2',
-                    i === 0 ? 'bg-card text-ink' : 'text-mute',
+                    i === current ? 'bg-card text-ink' : i < current ? 'text-soft' : 'text-mute',
                   )}
                 >
                   <span
                     className={cn(
                       'grid size-[26px] place-items-center rounded-full border-[1.5px] text-xs',
-                      i === 0 ? 'breathe border-mint bg-mint text-[#06101f]' : 'border-line2',
+                      i === current
+                        ? 'breathe border-mint bg-mint text-[#06101f]'
+                        : i < current
+                          ? 'border-mint text-mint'
+                          : 'border-line2',
                     )}
                   >
-                    {i + 1}
+                    {i < current ? <Check aria-hidden className="size-3.5" /> : i + 1}
                   </span>
                   <span className="hidden md:inline">{step.name}</span>
                   {!step.ready && <span className="sr-only">(coming soon)</span>}

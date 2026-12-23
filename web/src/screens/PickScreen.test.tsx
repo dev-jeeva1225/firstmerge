@@ -102,4 +102,15 @@ describe('PickScreen', () => {
     await waitFor(() => expect(panel).toHaveTextContent('acme/slow-java'))
     expect(scroller.scrollTop).toBe(0)
   })
+
+  it('offers the guided tour when the best issue has one', () => {
+    window.history.replaceState(null, '', '/?stacks=Java')
+    render(<PickScreen catalog={catalog} tours={new Set(['acme/fast-java#11'])} />)
+    const panel = screen.getByRole('complementary', { name: 'Best match' })
+    expect(within(panel).getByRole('link', { name: /understand this issue/i })).toHaveAttribute(
+      'href',
+      '/understand/acme/fast-java/11',
+    )
+    expect(within(panel).getByRole('link', { name: /or open it on github/i })).toBeInTheDocument()
+  })
 })

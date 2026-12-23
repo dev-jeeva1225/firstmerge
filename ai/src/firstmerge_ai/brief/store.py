@@ -2,6 +2,7 @@
 
 Layout under the store folder:
     index.json                   one entry per issue (built, or failed with a reason)
+    ready.json                   just the issues that have a brief, for the web app
     <owner>__<repo>/<number>.json  one built brief
 
 Everything in here came from strangers' repos and an LLM. It is validated before it is
@@ -105,6 +106,17 @@ class Store:
 
     def save_index(self, index: Index) -> None:
         self._write("index.json", index.model_dump(mode="json", by_alias=True))
+        # The Pick screen only needs to know which issues have a tour. The full index (blob
+        # ids, failures) is for the batch job and would cost every visitor ~10x the bytes.
+        ready = sorted(k for k, e in index.briefs.items() if e.path)
+        self._write(
+            "ready.json",
+            {
+                "schemaVersion": SCHEMA_VERSION,
+                "generatedAt": index.generated_at.isoformat() if index.generated_at else None,
+                "briefs": ready,
+            },
+        )
 
     def save_brief(self, brief: StoredBrief) -> str:
         relative = brief_path(brief.repo, brief.issue)

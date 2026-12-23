@@ -1,0 +1,95 @@
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
+import { render, screen, within } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
+import { afterEach, describe, expect, it, vi } from 'vitest'
+import { UnderstandScreen } from '@/screens/UnderstandScreen'
+import { briefJson } from '@/test/fixtures'
+
+// Colours are covered in highlight.test.ts; here the plain text is enough.
+vi.mock('@/lib/highlight', () => ({ tokenize: async (lines: string[]) => lines.map((content) => [{ content }]) }))
+
+function serve(status: number, body?: unknown) {
+  vi.stubGlobal(
+    'fetch',
+    vi.fn(async () => new Response(body === undefined ? null : JSON.stringify(body), { status })),
+  )
+}
+
+function renderTour() {
+  const client = new QueryClient({ defaultOptions: { queries: { retry: false } } })
+  return render(
+    <QueryClientProvider client={client}>
+      <UnderstandScreen repo="acme/fast-java" issue={11} />
+    </QueryClientProvider>,
+  )
+}
+
+afterEach(() => vi.unstubAllGlobals())
+
+describe('UnderstandScreen', () => {
+  it('walks through the cited files with real line numbers', async () => {
+    serve(200, briefJson())
+    const user = userEvent.setup()
+    renderTour()
+    expect(await screen.findByRole('heading', { level: 1, name: 'Quiet issue' })).toBeInTheDocument()
+    const code = screen.getByRole('region', { name: 'Code' })
+    expect(within(code).getByText('src/main/java/acme/UploadQueue.java')).toBeInTheDocument()
+    expect(code).toHaveTextContent('6 public Item next() {')
+    expect(screen.getByText('Stop 1 of 2')).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: /UploadQueue\.java L6–8/ })).toHaveAttribute(
+      'href',
+      `https://github.com/acme/fast-java/blob/${'a'.repeat(40)}/src/main/java/acme/UploadQueue.java#L6-L8`,
+    )
+
+    await user.click(screen.getByRole('button', { name: /next stop/i }))
+    expect(screen.getByText('Stop 2 of 2')).toBeInTheDocument()
+    expect(code).toHaveTextContent('21 show(queue.next());')
+    expect(screen.queryByRole('button', { name: /next stop/i })).not.toBeInTheDocument()
+
+    await user.keyboard('{ArrowLeft}')
+    expect(screen.getByText('Stop 1 of 2')).toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: /UploadScreen\.java/ }))
+    expect(screen.getByText('Stop 2 of 2')).toBeInTheDocument()
+  })
+
+  it('shows the flow, the plan and one way to claim the issue', async () => {
+    serve(200, briefJson())
+    renderTour()
+    const flow = await screen.findByRole('region', { name: 'How the code flows' })
+    expect(within(flow).getAllByRole('listitem')).toHaveLength(2)
+    const plan = screen.getByRole('region', { name: 'Your plan' })
+    expect(within(plan).getAllByRole('listitem')).toHaveLength(3)
+    expect(within(plan).getByRole('link', { name: /claim the issue on github/i })).toHaveAttribute(
+      'href',
+      'https://github.com/acme/fast-java/issues/11',
+    )
+  })
+
+  it('renders text from the brief as text, never as HTML', async () => {
+    serve(200, briefJson({ summary: '<img src=x onerror=alert(1)> summary' }))
+    const { container } = renderTour()
+    expect(await screen.findByText('<img src=x onerror=alert(1)> summary')).toBeInTheDocument()
+    expect(container.querySelector('img')).toBeNull()
+  })
+
+  it('says plainly when an issue has no tour yet', async () => {
+    serve(404)
+    renderTour()
+    expect(await screen.findByRole('heading', { name: 'No tour for this issue yet' })).toBeInTheDocument()
+  })
+
+  it('treats an HTML answer for a missing file as "no tour", like a dev server gives', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () => new Response('<!doctype html>', { status: 200, headers: { 'content-type': 'text/html' } })),
+    )
+    renderTour()
+    expect(await screen.findByRole('heading', { name: 'No tour for this issue yet' })).toBeInTheDocument()
+  })
+
+  it('refuses a tour that does not belong to this issue', async () => {
+    serve(200, briefJson({ issue: 12 }))
+    renderTour()
+    expect(await screen.findByRole('alert')).toHaveTextContent('Could not load this tour')
+  })
+})

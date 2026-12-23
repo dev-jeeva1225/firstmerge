@@ -15,7 +15,10 @@ import { cn } from '@/lib/utils'
 
 type View = 'map' | 'list'
 
-export function PickScreen({ catalog }: { catalog: Catalog }) {
+const NO_TOURS: ReadonlySet<string> = new Set()
+
+/** `tours` holds the keys (`owner/repo#n`) of issues that have a guided tour. */
+export function PickScreen({ catalog, tours = NO_TOURS }: { catalog: Catalog; tours?: ReadonlySet<string> }) {
   const [stacks, setStacks] = useState<Set<Stack>>(() => readStacks())
   const [selectedName, setSelectedName] = useState<string | undefined>(() => readRepo())
   const [view, setView] = useState<View>(() =>
@@ -105,7 +108,7 @@ export function PickScreen({ catalog }: { catalog: Catalog }) {
             )}
           </m.div>
         </AnimatePresence>
-        <BestMatch repo={selected} stacks={stacks} />
+        <BestMatch repo={selected} stacks={stacks} tours={tours} />
       </div>
     </section>
   )

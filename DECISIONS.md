@@ -276,3 +276,46 @@ Each entry: what we chose, why, what else we considered, and how to say it in an
   - Generate on first click: slow, needs a server awake, and is open to quota abuse.
 - **Not yet:** Ollama in Actions as the last fallback (PLAN §8), and Shiki tokens for the snippets (Phase 3d renders them).
 - **Interview:** "Briefs are a build artifact, not a request. A cron job builds them, checks them against the code with git blob ids, and commits static JSON, so a stranger reading a brief never wakes a server."
+
+## D20. The Understand tour: Shiki in the browser as tokens, never HTML
+- **What:** Phase 3d. A new screen at `/understand/<owner>/<repo>/<n>` shows one brief as a guided tour:
+  - a list of stops (one per cited file, "change" files tagged);
+  - the cited lines with real line numbers and syntax colours;
+  - a guide per stop with the model's reason and a permalink to those lines at the brief's commit;
+  - "How the code flows" as a timeline with a moving beam, "Your plan" as numbered steps, and one primary action: claim the issue on GitHub.
+  - The Pick screen's best match now says "Understand this issue" when a tour exists, and other issues with a tour carry a "guided tour" tag.
+- **Why Shiki in the browser (a change from PLAN §4, which said the pipeline would store highlighted HTML):**
+  - Highlighted HTML in the data would mean trusting markup from a branch that a CI job writes from strangers' code and an LLM. One bug in that job would become XSS for every visitor.
+  - Instead Shiki returns tokens (text + colour) and React renders them as text nodes. Nothing from a brief or from Shiki is ever injected as HTML. The `web/CLAUDE.md` rule is now simply "never `dangerouslySetInnerHTML`".
+  - The cost stays off the main page: Shiki uses its JavaScript regex engine (no 600 kB WebAssembly), lives in a lazy chunk with the tour screen, and loads each language only when a snippet needs it (Rust 3 kB gzip, Vue 18 kB). The main chunk is 149 kB gzip, under the 150 kB budget.
+  - Plain text shows at once, and colours arrive a moment later. Highlighting failures fall back to plain text.
+- **Why a tiny router instead of a library:** two screens and one path shape. `useSyncExternalStore` over `popstate` is 40 lines and costs nothing in the bundle. Ctrl/cmd-click still opens a new tab, and "All issues" returns to the Pick screen with the visitor's stacks and repo.
+- **Why `ready.json`:** the Pick screen only needs to know which issues have a tour. The full index (blob ids, failures) is for the batch job and would cost every visitor about ten times the bytes.
+- **Safety and honesty:**
+  - Briefs are parsed with Zod: paths cannot be absolute or contain `..`, the commit must be a sha, a brief must match the issue it was asked for, and the tour list keeps only well-formed keys.
+  - GitHub links are built from validated parts, with path segments encoded.
+  - The page says in plain words that an AI wrote the tour, when, that every pointer was checked, and that it never writes the fix. A "Report a wrong pointer" link opens a prefilled issue.
+- **Fixed during the browser check:**
+  - Long paths pushed the "change" tag out of the stops list (a grid item without `min-w-0`).
+  - A Vue snippet from inside `<script>` stayed uncoloured, because the Vue grammar starts in template mode. Such slices are now coloured as TypeScript.
+- **Alternatives:**
+  - Pre-highlighted HTML from the pipeline: no client cost, but trusts markup from data (above).
+  - highlight.js or Prism: smaller, but weaker grammars than VS Code's TextMate ones, and they also return HTML strings.
+  - Monaco: about 2 MB, far over budget for a read-only view.
+  - React Router or TanStack Router: worth it from about five screens; not yet.
+- **Interview:** "The tour colours code in the browser with Shiki, but as tokens rendered by React, so no HTML from strangers' code or from an LLM ever reaches the DOM. It's a lazy chunk, so the main page didn't grow past budget."
+
+## Phase 3 summary (2026-12-24)
+- **What:** the AI half of FirstMerge, end to end.
+  - An eval set of 159 real beginner issues and their fixes, and a BM25 baseline (3a, D16).
+  - A brief pipeline: BM25 candidates, file outlines, one LLM call, and a validator that checks every cited line and rejects ready-to-paste code (3b, D17).
+  - A prompt iteration measured on dev and confirmed once on holdout (D18).
+  - A batch job that keeps briefs fresh as static JSON on a `data` branch (3c, D19).
+  - The Understand screen (3d, D20).
+- **Why this way:** quality was measured before any LLM call was written, and every brief that reaches a visitor is a static file that has passed the same validator the evals use.
+- **Alternatives considered:** see D16 to D20.
+- **What we learned:**
+  - The first prompt lost to keyword search. The logs showed retrieval, not the model, was the bottleneck, and widening the candidate pool fixed it: holdout recall@3 0.60 (BM25) to 0.69, and recall@1 0.32 to 0.63.
+  - Free tiers move: `gemini-flash-latest` was overloaded all day, and Groq's free tier is 100 requests and 8,000 tokens a minute. The pipeline treats both as normal weather.
+  - Results must state their real cost; a resumed run once reported "0 tokens" until the review caught it.
+- **Interview:** "I built the evaluation before the AI, so when my first prompt lost to a keyword baseline I could see why and fix the real cause. What visitors see is a static, validated tour that never writes the fix."
