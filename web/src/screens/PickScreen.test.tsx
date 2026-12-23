@@ -1,0 +1,105 @@
+import { render, screen, waitFor, within } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
+import { describe, expect, it, vi } from 'vitest'
+import { PickScreen } from '@/screens/PickScreen'
+import { CATALOG_REPOS } from '@/test/fixtures'
+
+const catalog = { generatedAt: '2026-12-23T00:00:00Z', repos: CATALOG_REPOS, dropped: 0 }
+
+describe('PickScreen', () => {
+  it('suggests the best issue of the best repo, with a link to GitHub', () => {
+    window.history.replaceState(null, '', '/?stacks=Java')
+    render(<PickScreen catalog={catalog} />)
+    const panel = screen.getByRole('complementary', { name: 'Best match' })
+    expect(within(panel).getByRole('heading', { name: 'Quiet issue' })).toBeInTheDocument()
+    expect(within(panel).getByRole('link', { name: /open the issue on github/i })).toHaveAttribute(
+      'href',
+      'https://github.com/acme/fast-java/issues/11',
+    )
+    expect(within(panel).getByText('claimed')).toBeInTheDocument()
+  })
+
+  it('filters by stack and keeps the choice in the URL', async () => {
+    const user = userEvent.setup()
+    render(<PickScreen catalog={catalog} />)
+    await user.click(screen.getByRole('button', { name: 'List' }))
+    expect(screen.getAllByRole('row')).toHaveLength(CATALOG_REPOS.length + 1)
+
+    await user.click(screen.getByRole('button', { name: 'Python' }))
+    expect(screen.getByRole('button', { name: 'Python' })).toHaveAttribute('aria-pressed', 'true')
+    expect(screen.getAllByRole('row')).toHaveLength(2)
+    expect(window.location.search).toContain('stacks=Python')
+  })
+
+  it('explains why a closed repo has no suggestions', async () => {
+    const user = userEvent.setup()
+    render(<PickScreen catalog={catalog} />)
+    await user.click(screen.getByRole('button', { name: 'List' }))
+    await user.click(screen.getByRole('button', { name: /bigcorp\/engine/ }))
+    // The panel swaps with an exit animation, so the new content arrives a moment later.
+    expect(await screen.findByText(/only accepts PRs from its own team/i)).toBeInTheDocument()
+    expect(window.location.search).toContain('repo=bigcorp%2Fengine')
+  })
+
+  it('drops a selection that the new filter hides, so it does not jump back', async () => {
+    const user = userEvent.setup()
+    window.history.replaceState(null, '', '/?repo=acme%2Fpy-tool')
+    render(<PickScreen catalog={catalog} />)
+    await user.click(screen.getByRole('button', { name: 'Java' }))
+    expect(window.location.search).not.toContain('py-tool')
+    await user.click(screen.getByRole('button', { name: 'Java' }))
+    await waitFor(() =>
+      expect(screen.getByRole('complementary', { name: 'Best match' })).toHaveTextContent('acme/web-ui'),
+    )
+  })
+
+  it('a shared link wins over the stacks saved from an earlier visit', () => {
+    window.localStorage.setItem('fm.stacks', 'Python')
+    window.history.replaceState(null, '', '/?repo=acme%2Fslow-java')
+    render(<PickScreen catalog={catalog} />)
+    expect(screen.getByRole('complementary', { name: 'Best match' })).toHaveTextContent('acme/slow-java')
+  })
+
+  it('still works when the browser refuses to save preferences', async () => {
+    const user = userEvent.setup()
+    const setItem = vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
+      throw new DOMException('full', 'QuotaExceededError')
+    })
+    render(<PickScreen catalog={catalog} />)
+    await user.click(screen.getByRole('button', { name: 'Python' }))
+    expect(screen.getByRole('button', { name: 'Python' })).toHaveAttribute('aria-pressed', 'true')
+    expect(window.location.search).toContain('stacks=Python')
+    setItem.mockRestore()
+  })
+
+  it('says so when a repo has no beginner issues at all', () => {
+    const empty = { ...catalog, repos: [{ ...CATALOG_REPOS[0], fullName: 'acme/empty', issues: [] }] }
+    window.history.replaceState(null, '', '/?repo=acme%2Fempty')
+    render(<PickScreen catalog={empty} />)
+    expect(screen.getByText('No open beginner issues right now.')).toBeInTheDocument()
+  })
+
+  it('moves through repos with the arrow keys on the map', async () => {
+    const user = userEvent.setup()
+    window.history.replaceState(null, '', '/?stacks=Java')
+    render(<PickScreen catalog={catalog} />)
+    screen.getByRole('application').focus()
+    await user.keyboard('{ArrowRight}')
+    await waitFor(() =>
+      expect(screen.getByRole('complementary', { name: 'Best match' })).toHaveTextContent('acme/slow-java'),
+    )
+  })
+
+  it('opens a newly chosen repo at the top of the panel', async () => {
+    const user = userEvent.setup()
+    window.history.replaceState(null, '', '/?stacks=Java')
+    render(<PickScreen catalog={catalog} />)
+    const panel = screen.getByRole('complementary', { name: 'Best match' })
+    const scroller = panel.firstElementChild as HTMLElement
+    scroller.scrollTop = 300
+    screen.getByRole('application').focus()
+    await user.keyboard('{ArrowRight}')
+    await waitFor(() => expect(panel).toHaveTextContent('acme/slow-java'))
+    expect(scroller.scrollTop).toBe(0)
+  })
+})

@@ -377,4 +377,77 @@ public class CatalogDao {
     private static List<String> strings(Array array) throws SQLException {
         return array == null ? List.of() : Arrays.asList((String[]) array.getArray());
     }
+
+    // ---- Static export (DECISIONS D11) ----
+
+    public record ExportIssue(
+            int number,
+            String title,
+            List<String> labels,
+            int commentCount,
+            boolean claimed,
+            Instant createdAt,
+            Instant updatedAt) {}
+
+    public record ExportRepo(
+            String fullName,
+            List<String> stack,
+            String description,
+            int stars,
+            boolean closedToOutsiders,
+            Double medianFirstReplyHours,
+            Double newcomerMergeRate,
+            int newcomerPrCount,
+            Double score,
+            Instant lastActivityAt,
+            List<ExportIssue> issues) {}
+
+    /**
+     * Every active repo with its open beginner issues, claimed ones included and flagged, so the
+     * UI can show why they are not suggested. Repos closed to outsiders are kept (shown dimmed)
+     * but carry no issues. No logins of claimers are exported.
+     */
+    public List<ExportRepo> exportCatalog() {
+        var issuesByRepo = new java.util.HashMap<Long, List<ExportIssue>>();
+        jdbc.sql("""
+                SELECT repo_id, number, title, labels, comment_count, claimed, created_at, updated_at
+                FROM issue WHERE state = 'OPEN'
+                ORDER BY claimed, updated_at DESC
+                """)
+                .query((rs, i) -> java.util.Map.entry(rs.getLong("repo_id"), new ExportIssue(
+                        rs.getInt("number"),
+                        rs.getString("title"),
+                        strings(rs.getArray("labels")),
+                        rs.getInt("comment_count"),
+                        rs.getBoolean("claimed"),
+                        instant(rs, "created_at"),
+                        instant(rs, "updated_at"))))
+                .list()
+                .forEach(e -> issuesByRepo.computeIfAbsent(e.getKey(), k -> new java.util.ArrayList<>()).add(e.getValue()));
+        return jdbc.sql("""
+                SELECT r.id, r.full_name, r.stack, r.description, r.stars, r.closed_to_outsiders,
+                       r.last_activity_at, h.median_first_reply_h, h.newcomer_merge_rate,
+                       COALESCE(h.newcomer_pr_count, 0) AS newcomers, h.score
+                FROM repo r
+                LEFT JOIN repo_health h ON h.repo_id = r.id
+                WHERE r.active AND NOT r.opted_out
+                ORDER BY r.full_name
+                """)
+                .query((rs, i) -> {
+                    boolean closed = rs.getBoolean("closed_to_outsiders");
+                    return new ExportRepo(
+                            rs.getString("full_name"),
+                            strings(rs.getArray("stack")),
+                            rs.getString("description"),
+                            rs.getInt("stars"),
+                            closed,
+                            nullableDouble(rs, "median_first_reply_h"),
+                            nullableDouble(rs, "newcomer_merge_rate"),
+                            rs.getInt("newcomers"),
+                            nullableDouble(rs, "score"),
+                            instant(rs, "last_activity_at"),
+                            closed ? List.of() : issuesByRepo.getOrDefault(rs.getLong("id"), List.of()));
+                })
+                .list();
+    }
 }

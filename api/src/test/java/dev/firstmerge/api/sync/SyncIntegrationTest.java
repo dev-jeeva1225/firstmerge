@@ -248,6 +248,56 @@ class SyncIntegrationTest {
                         .contentTypeCompatibleWith("application/problem+json"));
     }
 
+    @Autowired
+    dev.firstmerge.api.catalog.CatalogDao dao;
+
+    @Autowired
+    tools.jackson.databind.json.JsonMapper json;
+
+    @Test
+    void exportWritesTheStaticCatalogWithClaimedIssuesFlagged(@org.junit.jupiter.api.io.TempDir java.nio.file.Path dir)
+            throws Exception {
+        stubGitHub();
+        sync.syncAll(List.of(SHOP));
+        new dev.firstmerge.api.catalog.ExportJob(dao, json, java.time.Clock.systemUTC(), dir).run(null);
+
+        var root = json.readTree(dir.resolve("catalog.json").toFile());
+        assertThat(root.path("schemaVersion").asInt()).isEqualTo(1);
+        var repo = root.path("repos").get(0);
+        assertThat(repo.path("fullName").asString()).isEqualTo("acme/shop");
+        assertThat(repo.path("newcomerMergeRate").asDouble()).isEqualTo(0.8);
+        var issues = repo.path("issues");
+        assertThat(issues.size()).isEqualTo(4);
+        long claimed = 0;
+        for (var issue : issues) {
+            claimed += issue.path("claimed").asBoolean() ? 1 : 0;
+            assertThat(issue.has("claimedBy")).as("no claimer logins in public files").isFalse();
+        }
+        assertThat(claimed).isEqualTo(2);
+        assertThat(issues.get(0).path("claimed").asBoolean()).as("unclaimed first").isFalse();
+        try (var files = java.nio.file.Files.list(dir)) {
+            assertThat(files.map(f -> f.getFileName().toString()).toList()).containsExactly("catalog.json");
+        }
+        // Dates must stay ISO strings: the web schema rejects the whole file otherwise.
+        var iso = "\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?Z";
+        assertThat(root.path("generatedAt").isString()).isTrue();
+        assertThat(root.path("generatedAt").asString()).matches(iso);
+        assertThat(issues.get(0).path("createdAt").asString()).matches(iso);
+        assertThat(repo.path("lastActivityAt").asString()).matches(iso);
+
+        // Closed to outsiders: kept on the map, but no issues are suggested.
+        jdbc.sql("UPDATE repo SET closed_to_outsiders = TRUE").update();
+        new dev.firstmerge.api.catalog.ExportJob(dao, json, java.time.Clock.systemUTC(), dir).run(null);
+        var closed = json.readTree(dir.resolve("catalog.json").toFile()).path("repos").get(0);
+        assertThat(closed.path("closedToOutsiders").asBoolean()).isTrue();
+        assertThat(closed.path("issues").size()).isZero();
+
+        // Opted out: not exported at all.
+        jdbc.sql("UPDATE repo SET opted_out = TRUE").update();
+        new dev.firstmerge.api.catalog.ExportJob(dao, json, java.time.Clock.systemUTC(), dir).run(null);
+        assertThat(json.readTree(dir.resolve("catalog.json").toFile()).path("repos").size()).isZero();
+    }
+
     @Test
     void rejectsBadQueryParameters() throws Exception {
         mvc.perform(get("/api/v1/issues").param("stack", "Cobol"))

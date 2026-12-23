@@ -103,3 +103,57 @@ Each entry: what we chose, why, what else we considered, and how to say it in an
     - Every API error is ProblemDetail.
   - **Effect on live data:** testcontainers' median wait rose from 113 h to 450 h, and Infisical's newcomer merge rate fell from 62% to 29%. The numbers are less flattering and more true, which is the point of the product.
 - **Measured after fixes:** a first sync of 3 big repos takes 70 s; the next run takes 11 s, JVM start included.
+
+## D14. One static catalogue file, written by an export job
+- **Chose:** `--firstmerge.job=export` writes a single `catalog.json` (every active repo with its open beginner issues and health numbers). The sync workflow runs it after each sync. The web app reads only this file; it never calls the API to browse.
+- **Why one file:** the whole catalogue is small (about 300 repos and a few thousand issue titles, a few hundred kB before gzip). One request, cached by the CDN, gives instant filtering on the client with no server.
+- **Details that matter:**
+  - The file has a `schemaVersion`. The client rejects other versions, so an old cached app never misreads a new file.
+  - It is written to a temp file and moved into place, so a reader never sees half a file.
+  - Claimed issues are included and flagged, so the UI can say "claimed" instead of hiding them. Claimers' logins are not exported: a public file should not list strangers' names.
+  - Repos closed to outsiders are included with no issues, so the map can show them dimmed with the reason.
+  - The client validates the envelope strictly and each repo separately. One malformed repo is dropped; the page still works.
+- **Considered:** one file per stack (smaller first load, but filtering across stacks needs several requests); calling the API (cold starts, see D11).
+- **For now:** a real snapshot of 60 repos is committed in `web/public/data/` for local work and the preview. Phase 6 publishes the file from the sync workflow to Vercel; until then the workflow keeps it as an artifact.
+- **Interview:** "The read path is a build artifact. A job turns the database into a versioned JSON file, the CDN serves it, and the client validates it like any untrusted input."
+
+## D15. The Pick screen: a precomputed force layout, with a list as the accessible path
+- **Chose:** d3-force computes the map layout once per catalogue (320 ticks, no animation loop). Repos cluster by ecosystem; welcoming repos are pulled harder to their cluster's core, so the brightest dots sit in the middle. React renders plain SVG; Motion only fades and scales dots.
+- **Why:**
+  - A live simulation would keep the CPU busy and make dots drift while someone tries to click them.
+  - d3-force seeds its own random source, so the same data always gives the same map, which makes it testable.
+  - Dot size is the number of free beginner issues, not stars: it shows where there is work for a newcomer.
+- **Accessibility:** the map is one tab stop; arrow keys move through repos in rank order and the side panel announces the change. The list view shows the same repos as a real table and is the default on small screens.
+- **Suggestion rule:** the best issue is the unclaimed one with the fewest comments, then the most recently updated. Few comments usually means nobody is half-way through it.
+- **Bundle budget:** Motion through `LazyMotion` and `m.*`, and `zod/mini` instead of `zod`, took the main chunk from 170 kB to 144 kB gzip.
+- **Considered:** canvas (faster for thousands of nodes, but no DOM for focus or tests; we have about 300), react-force-graph (heavier, runs the simulation live).
+- **Interview:** "The fancy view and the accessible view are the same data and the same selection. The map is a precomputed layout, so it costs nothing at runtime and it's deterministic in tests."
+- **Motion pass (after first review):** the page felt static, so motion now carries meaning instead of decoration. Blocks rise in once on load, in reading order. Choosing a repo draws faint lines to its three nearest neighbours, which ties the "constellation" idea to the data. Cards follow the pointer with a soft light, list rows and issues lift on hover, the chosen stack chip grows a tick, and the Map/List pill slides. Almost all of it is CSS (transform and opacity only, so it stays on the compositor); Motion is used only where React mounts and unmounts things. Cost: about 1 kB gzip. Reduced motion removes every animation and every delay.
+- **Considered for motion:** a live particle background and parallax on scroll. Both were dropped: they cost frames on low-end laptops and say nothing about the data.
+
+## Phase 2 summary (2026-12-23)
+- **What:**
+  - Pick screen built on real data: a deterministic d3-force map of repos clustered by ecosystem and coloured by newcomer record, a best-match issue for the chosen stacks, and a list view with the same selection.
+  - The export job writes `catalog.json` (D14), and the sync workflow now runs it.
+  - Shareable state lives in the URL. Vitest + Testing Library run in CI.
+- **Independent review before the PR:** a separate reviewer found 6 majors and 9 minors. All are fixed, each with a test where one fits:
+  - **Majors:**
+    - Reduced motion turned every halo into a solid disc.
+    - Tier names claimed a cause the blended score cannot show ("Slow to reply" for a repo that replies in 8 h). They are now Welcoming / Mixed record / Weak record.
+    - The map's focus ring was clipped away.
+    - A live region read the whole side panel on every arrow key.
+    - A hidden selection stayed in the URL and jumped back later.
+    - A shared link was overridden by the recipient's saved stacks.
+  - **Minors:**
+    - Repos with no issues were labelled "all claimed".
+    - Tooltips drifted from their dots at some widths.
+    - Long labels were clipped at the edges.
+    - The default pick preferred a proven weak repo over an unknown one.
+    - The export temp file could be left behind and was owner-only.
+    - The export test missed date format, closed and opted-out repos.
+    - The loading state was silent to screen readers.
+    - Dropped repos were never mentioned.
+    - Export mode did not exit explicitly.
+- **Alternatives:** see D14 and D15.
+- **Interview:** "Phase 2 turned the data into one decision: which issue to open first. The map is the hook, but the list, the URL and the tests make it trustworthy."
+- **Known issue:** in the 60-repo sample sync, one very busy repo (`layer5io/layer5`) failed with GitHub's HTTP 499, which means GitHub cut a heavy query short. The run isolated it and finished as PARTIAL, as designed. The fix is adaptive page size on timeouts (smaller PR pages for that repo); it is planned for Phase 5 hardening.

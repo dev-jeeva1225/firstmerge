@@ -18,7 +18,7 @@ Run from the repo root. Docker must be running (API tests use Testcontainers). R
    ```
 3. Web:
    ```bash
-   cd web && npm ci && npm run lint && npm run build
+   cd web && npm ci && npm run lint && npm test && npm run build
    ```
    Lint must report zero warnings.
 4. Secret scan over full history:

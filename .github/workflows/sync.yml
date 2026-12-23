@@ -46,3 +46,22 @@ jobs:
           java -jar target/firstmerge-api-*.jar
           --firstmerge.job=sync
           --spring.main.web-application-type=none
+      - name: Export static catalogue
+        working-directory: api
+        env:
+          SPRING_DATASOURCE_URL: ${{ secrets.NEON_JDBC_URL }}
+          SPRING_DATASOURCE_USERNAME: ${{ secrets.NEON_USERNAME }}
+          SPRING_DATASOURCE_PASSWORD: ${{ secrets.NEON_PASSWORD }}
+          FIRSTMERGE_EXPORT_DIR: ${{ runner.temp }}/export
+          JAVA_TOOL_OPTIONS: -Xmx512m
+        run: >
+          java -jar target/firstmerge-api-*.jar
+          --firstmerge.job=export
+          --spring.main.web-application-type=none
+      # Phase 6 publishes this file to Vercel (DECISIONS D11). Until then it is kept as an artifact.
+      - name: Keep catalogue as artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: catalog
+          path: ${{ runner.temp }}/export/catalog.json
+          retention-days: 7

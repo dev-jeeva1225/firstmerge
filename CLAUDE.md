@@ -42,7 +42,7 @@ Read `PLAN.md` (scope, architecture, phases, production at ₹0) and `DECISIONS.
 cd api && ./mvnw -B verify                          # Docker must run (Testcontainers)
 cd ai && uv run ruff check . && uv run ruff format --check . && uv run pytest -q
 cd ai && uv run python -m firstmerge_ai.curation ../data/candidates.txt --out ../data
-cd web && npm run lint && npm run build
+cd web && npm run lint && npm test && npm run build
 ```
 
 ## How to work here

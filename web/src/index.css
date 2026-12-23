@@ -10,14 +10,17 @@
   --color-line2: #2e3f74;
   --color-ink: #eaf0ff;
   --color-soft: #a3afd6;
-  --color-mute: #6b78a3;
+  --color-mute: #8390bb;
   --color-mint: #3ddc97;
+  --color-mint2: #9af5cd;
   --color-merge: #a371f7;
   --color-amber: #f5b445;
   --color-danger: #ff6b81;
   --color-sky: #6cb6ff;
+  --color-closed: #56628f;
   --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --ease-out-soft: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 html {
@@ -26,11 +29,205 @@ html {
 
 body {
   @apply bg-bg text-ink font-sans antialiased;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(900px 500px at 85% -5%, #1e2c66 0%, transparent 60%),
+    radial-gradient(700px 500px at -5% 30%, #0c3d33 0%, transparent 55%),
+    radial-gradient(600px 400px at 60% 110%, #2a1650 0%, transparent 60%),
+    var(--color-bg);
+}
+
+.card {
+  background: linear-gradient(180deg, var(--color-card), var(--color-bg2));
+  border: 1px solid var(--color-line);
+  border-radius: 18px;
+}
+
+.panel-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-line2) transparent;
+}
+
+@media (width >= 64rem) {
+  .panel-scroll {
+    mask-image: linear-gradient(to bottom, black calc(100% - 28px), transparent);
+  }
+}
+
+.text-gradient {
+  background: linear-gradient(90deg, var(--color-mint), var(--color-sky) 30%, var(--color-merge) 50%, var(--color-sky) 70%, var(--color-mint));
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gradient-drift 9s ease-in-out infinite alternate;
+}
+
+@keyframes gradient-drift {
+  to { background-position: 100% 0; }
+}
+
+/* Page entrance: each block rises in after the one before it. Set --d for the delay. */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(14px); filter: blur(4px); }
+}
+
+.rise {
+  animation: rise 0.7s var(--ease-out-soft) both;
+  animation-delay: var(--d, 0ms);
+}
+
+/* A soft light that follows the pointer across a card. trackPointer() sets --mx and --my. */
+.spotlight {
+  position: relative;
+}
+
+.spotlight::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), #3ddc970f, transparent 60%);
+  transition: opacity 0.4s;
+}
+
+.spotlight:hover::after {
+  opacity: 1;
+}
+
+/* A sheen that sweeps across the primary button on hover. */
+.shine {
+  position: relative;
+  overflow: hidden;
+}
+
+.shine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 35%, #ffffff80 50%, transparent 65%);
+  transform: translateX(-120%);
+  pointer-events: none;
+}
+
+.shine:hover::after {
+  transform: translateX(120%);
+  transition: transform 0.75s var(--ease-out-soft);
+}
+
+.dot {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: scale 0.2s var(--ease-out-soft);
+}
+
+g:hover > .dot {
+  scale: 1.18;
+}
+
+@keyframes tip-in {
+  from { opacity: 0; transform: translateY(4px) scale(0.97); }
+}
+
+.tip-in {
+  animation: tip-in 0.18s var(--ease-out-soft);
+}
+
+@keyframes star {
+  0%, 100% { opacity: 0.15; }
+  50% { opacity: 0.6; }
+}
+
+.star {
+  opacity: 0.35;
+  animation: star 4s ease-in-out infinite;
+}
+
+@keyframes breathe {
+  0%, 100% { box-shadow: 0 0 0 5px #3ddc9722; }
+  50% { box-shadow: 0 0 0 7px #3ddc9714; }
+}
+
+.breathe {
+  animation: breathe 3s ease-in-out infinite;
+}
+
+@keyframes row-in {
+  from { opacity: 0; transform: translateX(-6px); }
+}
+
+.row-in {
+  animation: row-in 0.4s var(--ease-out-soft) both;
+  animation-delay: var(--d, 0ms);
+}
+
+/* Border beam (after Magic UI's BorderBeam, MIT): a light that travels around the card edge. */
+@property --beam-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+.border-beam {
+  position: relative;
+  isolation: isolate;
+}
+
+.border-beam::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: conic-gradient(from var(--beam-angle), transparent 0deg 300deg, var(--color-mint) 330deg, var(--color-sky) 350deg, transparent 360deg);
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  animation: beam 5s linear infinite;
+  pointer-events: none;
+  z-index: -1;
+}
+
+@keyframes beam {
+  to {
+    --beam-angle: 360deg;
+  }
+}
+
+@keyframes pulse-ring {
+  0%, 100% { transform: scale(1); opacity: 0.9; }
+  50% { transform: scale(1.25); opacity: 0.35; }
+}
+
+.pulse-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pulse-ring 2.4s ease-in-out infinite;
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.08; }
+  50% { opacity: 0.22; }
+}
+
+.halo {
+  opacity: 0.15; /* also the resting state when reduced motion stops the animation */
+  animation: twinkle 3.6s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
 }

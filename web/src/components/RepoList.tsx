@@ -1,0 +1,59 @@
+import type { CSSProperties } from 'react'
+import type { Repo } from '@/lib/catalog'
+import { TIER_COLOR } from '@/lib/colors'
+import { formatHours, formatRate, openIssues, tier, TIERS } from '@/lib/health'
+import { cn, trackPointer } from '@/lib/utils'
+
+/** The accessible, mobile-friendly view of the same repos as the map. */
+export function RepoList({ repos, selected, onSelect }: { repos: Repo[]; selected?: Repo; onSelect: (r: Repo) => void }) {
+  return (
+    <div className="card spotlight panel-scroll max-h-[480px] min-w-0 overflow-auto" onPointerMove={trackPointer}>
+      <table className="w-full text-left text-sm">
+        <caption className="sr-only">Repos ranked by how they treat newcomers</caption>
+        <thead className="sticky top-0 bg-card text-xs text-mute">
+          <tr>
+            <th scope="col" className="px-4 py-3 font-medium">Repo</th>
+            <th scope="col" className="px-3 py-3 font-medium">First reply</th>
+            <th scope="col" className="px-3 py-3 font-medium">Newcomer PRs merged</th>
+            <th scope="col" className="hidden px-4 py-3 text-right font-medium sm:table-cell">Free issues</th>
+          </tr>
+        </thead>
+        <tbody>
+          {repos.map((r, i) => {
+            const t = tier(r)
+            const sel = selected?.fullName === r.fullName
+            return (
+              <tr
+                key={r.fullName}
+                style={{ '--d': `${Math.min(i * 25, 400)}ms` } as CSSProperties}
+                className={cn('row-in border-t border-line transition-colors hover:bg-card2/60', sel && 'bg-mint/8 hover:bg-mint/10')}
+              >
+                <th scope="row" className="px-4 py-2.5 font-normal">
+                  <button
+                    type="button"
+                    aria-pressed={sel}
+                    onClick={() => onSelect(r)}
+                    className="group flex items-center gap-2.5 text-left font-mono text-[13px] transition-colors hover:text-mint focus-visible:outline-2 focus-visible:outline-mint"
+                  >
+                    <span
+                      aria-hidden
+                      className="size-2.5 shrink-0 rounded-full transition-transform duration-300 group-hover:scale-125"
+                      style={{ background: TIER_COLOR[t], boxShadow: `0 0 10px -2px ${TIER_COLOR[t]}` }}
+                    />
+                    <span className="break-all">{r.fullName}</span>
+                    <span className="sr-only">, {TIERS.find((x) => x.tier === t)?.label}</span>
+                  </button>
+                </th>
+                <td className="px-3 py-2.5 text-soft">{r.closedToOutsiders ? '—' : formatHours(r.medianFirstReplyHours)}</td>
+                <td className="px-3 py-2.5 text-soft">
+                  {r.closedToOutsiders ? 'closed to outsiders' : r.score === null ? 'too few PRs to judge' : formatRate(r.newcomerMergeRate)}
+                </td>
+                <td className="hidden px-4 py-2.5 text-right text-soft sm:table-cell">{r.closedToOutsiders ? '—' : openIssues(r).length}</td>
+              </tr>
+            )
+          })}
+        </tbody>
+      </table>
+    </div>
+  )
+}
