@@ -1,5 +1,5 @@
 import { ArrowUpRight, ChevronRight, Clock, MessageCircle, Puzzle } from 'lucide-react'
-import type { ReactNode } from 'react'
+import { type ReactNode, useEffect, useRef } from 'react'
 import { AnimatePresence } from 'motion/react'
 import * as m from 'motion/react-m'
 import { buttonVariants } from '@/components/ui/button-variants'
@@ -11,11 +11,17 @@ type Props = { repo?: Repo; stacks: ReadonlySet<Stack> }
 
 /** The side panel: one best issue for the chosen repo, why it is a good fit, and the rest. */
 export function BestMatch({ repo, stacks }: Props) {
+  const scroller = useRef<HTMLDivElement>(null)
+  // A new repo starts at the top, so its best match is never hidden above the fold.
+  useEffect(() => {
+    if (scroller.current) scroller.current.scrollTop = 0
+  }, [repo?.fullName])
+
   return (
-    // On wide screens the panel takes the map's height and scrolls inside itself, so the list below the
-    // best match is never cut off. On narrow screens it grows with its content.
-    <aside aria-label="Best match" className="card spotlight relative min-w-0" onPointerMove={trackPointer}>
-      <div className="panel-scroll flex flex-col gap-3.5 p-5 lg:absolute lg:inset-0 lg:overflow-y-auto">
+    // On wide screens the panel takes the map's height (at least 480 px, so a short list view cannot squeeze it)
+    // and scrolls inside itself. On narrow screens it grows with its content.
+    <aside aria-label="Best match" className="card spotlight relative min-w-0 lg:min-h-[480px]" onPointerMove={trackPointer}>
+      <div ref={scroller} className="panel-scroll flex flex-col gap-3.5 p-5 lg:absolute lg:inset-0 lg:overflow-y-auto">
         <AnimatePresence mode="wait" initial={false}>
           <m.div
             key={repo?.fullName ?? 'none'}

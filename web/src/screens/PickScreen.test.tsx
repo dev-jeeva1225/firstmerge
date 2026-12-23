@@ -89,4 +89,17 @@ describe('PickScreen', () => {
       expect(screen.getByRole('complementary', { name: 'Best match' })).toHaveTextContent('acme/slow-java'),
     )
   })
+
+  it('opens a newly chosen repo at the top of the panel', async () => {
+    const user = userEvent.setup()
+    window.history.replaceState(null, '', '/?stacks=Java')
+    render(<PickScreen catalog={catalog} />)
+    const panel = screen.getByRole('complementary', { name: 'Best match' })
+    const scroller = panel.firstElementChild as HTMLElement
+    scroller.scrollTop = 300
+    screen.getByRole('application').focus()
+    await user.keyboard('{ArrowRight}')
+    await waitFor(() => expect(panel).toHaveTextContent('acme/slow-java'))
+    expect(scroller.scrollTop).toBe(0)
+  })
 })

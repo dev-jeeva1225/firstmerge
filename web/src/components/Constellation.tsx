@@ -113,25 +113,27 @@ export function Constellation({ placed, visible, selected, onSelect }: Props) {
               key={p.repo.fullName}
               initial={{ opacity: 0, scale: 0.4 }}
               animate={{ opacity: on ? 1 : 0.1, scale: 1 }}
-              whileHover={on ? { scale: 1.18 } : undefined}
               transition={{ duration: 0.5, delay: Math.min(i * 0.006, 0.6), ease: [0.2, 0.8, 0.2, 1] }}
               style={{ x: p.x, y: p.y, cursor: on ? 'pointer' : 'default', pointerEvents: on ? 'auto' : 'none' }}
               onPointerEnter={(e) => e.pointerType === 'mouse' && setHover(p)}
               onPointerLeave={() => setHover((h) => (h === p ? undefined : h))}
               onClick={() => onSelect(p.repo)}
             >
-              {!hollow && tier(p.repo) !== 'closed' && (
-                <circle r={p.r * 1.7} fill={color} className="halo" style={{ animationDelay: `${(i % 7) * 0.5}s` }} />
-              )}
-              {sel && <circle r={p.r + 7} fill="none" stroke={color} strokeWidth={1.5} className="pulse-ring" />}
-              <circle
-                r={p.r * (sel ? 0.8 : 0.6)}
-                fill={hollow ? 'transparent' : color}
-                stroke={color}
-                strokeWidth={hollow ? 1.5 : 0}
-                style={{ transition: 'r 0.3s' }}
-              />
-              {!hollow && <circle r={p.r * 0.6} fill="url(#core-glow)" opacity={0.4} />}
+              {/* Hover growth is CSS, not Motion: Motion's transition carries the entrance stagger delay. */}
+              <g className={on ? 'dot' : undefined}>
+                {!hollow && tier(p.repo) !== 'closed' && (
+                  <circle r={p.r * 1.7} fill={color} className="halo" style={{ animationDelay: `${(i % 7) * 0.5}s` }} />
+                )}
+                {sel && <circle r={p.r + 7} fill="none" stroke={color} strokeWidth={1.5} className="pulse-ring" />}
+                <circle
+                  r={p.r * (sel ? 0.8 : 0.6)}
+                  fill={hollow ? 'transparent' : color}
+                  stroke={color}
+                  strokeWidth={hollow ? 1.5 : 0}
+                  style={{ transition: 'r 0.3s' }}
+                />
+                {!hollow && <circle r={p.r * 0.6} fill="url(#core-glow)" opacity={0.4} />}
+              </g>
             </m.g>
           )
         })}
