@@ -58,14 +58,18 @@ class SecurityConfig {
 
     private static final Duration SESSION = Duration.ofDays(30);
 
-    /** The session cookie, set explicitly: HttpOnly, SameSite=Lax, Secure in production. */
+    /**
+     * The session cookie, set explicitly: HttpOnly, SameSite=Lax and always Secure. Browsers
+     * accept Secure cookies on http://localhost (Chrome 89+, Firefox 75+), so local dev needs
+     * no switch, and production can never ship without the flag by mistake.
+     */
     @Bean
     CookieSerializer sessionCookie(FirstMergeProperties props) {
         var cookie = new DefaultCookieSerializer();
         cookie.setCookieName(SESSION_COOKIE);
         cookie.setUseHttpOnlyCookie(true);
         cookie.setSameSite("Lax");
-        cookie.setUseSecureCookie(props.auth().secureCookies());
+        cookie.setUseSecureCookie(true);
         cookie.setCookiePath("/");
         // Without a Max-Age the browser drops the cookie on close, and the 30-day session with it.
         cookie.setCookieMaxAge((int) SESSION.toSeconds());
@@ -110,7 +114,7 @@ class SecurityConfig {
                             SessionUser user = toSessionUser((OAuth2User) authentication.getPrincipal());
                             users.upsert(user);
                             signIn(user, request, response, contexts);
-                            response.addCookie(hint((int) SESSION.toSeconds(), auth.secureCookies()));
+                            response.addCookie(hint((int) SESSION.toSeconds()));
                             response.sendRedirect(auth.publicUrl() + "/");
                         })
                         .failureHandler((request, response, e) -> {
@@ -122,7 +126,7 @@ class SecurityConfig {
                         .logoutSuccessHandler(new HttpStatusReturningLogoutSuccessHandler(HttpStatus.NO_CONTENT))
                         .deleteCookies(SESSION_COOKIE)
                         .addLogoutHandler((request, response, a) ->
-                                response.addCookie(hint(0, auth.secureCookies()))))
+                                response.addCookie(hint(0))))
                 // The SPA reads XSRF-TOKEN and sends it back as X-XSRF-TOKEN on every POST.
                 .csrf(c -> c.spa())
                 .exceptionHandling(e -> e.defaultAuthenticationEntryPointFor(
@@ -160,11 +164,11 @@ class SecurityConfig {
         contexts.saveContext(context, request, response);
     }
 
-    private static Cookie hint(int maxAgeSeconds, boolean secure) {
+    private static Cookie hint(int maxAgeSeconds) {
         Cookie cookie = new Cookie(HINT_COOKIE, "1");
         cookie.setPath("/");
         cookie.setMaxAge(maxAgeSeconds);
-        cookie.setSecure(secure);
+        cookie.setSecure(true);
         cookie.setAttribute("SameSite", "Lax");
         return cookie;
     }

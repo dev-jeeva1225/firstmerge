@@ -349,6 +349,7 @@ Each entry: what we chose, why, what else we considered, and how to say it in an
 - **What (4a):**
   - Spring Security OAuth2 login with a GitHub OAuth App, asking for **no scope**: GitHub then shares only the public profile.
   - After login the session keeps one small `SessionUser` (GitHub id, login, name, avatar). The user's OAuth token is used once by Spring to read the profile and is never saved: a no-op `OAuth2AuthorizedClientRepository` replaces the default one, and a test checks the stored session bytes for the token.
+  - Both cookies are always `Secure`, with no switch to forget in production. Browsers accept Secure cookies on `http://localhost` (Chrome 89+, Firefox 75+), so local dev still works; Safari may not, so use Chrome or Firefox to test sign-in locally.
   - `app_user` keeps the same public fields. Sessions are Spring Session JDBC (Flyway V3), 30 days.
   - Only `/api/me/**` needs a session. Every POST needs the CSRF token (Spring's SPA mode: `XSRF-TOKEN` cookie, `X-XSRF-TOKEN` header).
   - The web app reaches the API on its own origin: the Vite proxy locally, a Vercel rewrite in production (Phase 6). So the cookies are first-party and `SameSite=Lax` works.

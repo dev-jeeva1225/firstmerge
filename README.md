@@ -41,7 +41,7 @@ cd ai && uv sync && uv run pytest -q       # Python 3.12 + uv
 cd web && npm ci && npm run dev            # Node 22
 ```
 
-GitHub sign-in (optional, for PR tracking): create a GitHub OAuth App (Settings → Developer settings → OAuth Apps) with homepage `http://localhost:5173` and callback `http://localhost:5173/login/oauth2/code/github`. Export `GITHUB_CLIENT_ID` and `GITHUB_CLIENT_SECRET` in your shell, start Postgres and run `cd api && ./mvnw spring-boot:run`. The Vite dev server forwards `/api`, `/oauth2` and `/login/oauth2` to the API, so the session cookie stays on one origin.
+GitHub sign-in (optional, for PR tracking): create a GitHub OAuth App (Settings → Developer settings → OAuth Apps) with homepage `http://localhost:5173` and callback `http://localhost:5173/login/oauth2/code/github`. Export `GITHUB_CLIENT_ID` and `GITHUB_CLIENT_SECRET` in your shell, start Postgres and run `cd api && ./mvnw spring-boot:run`. The Vite dev server forwards `/api`, `/oauth2` and `/login/oauth2` to the API, so the session cookie stays on one origin. The cookies are always `Secure`; Chrome and Firefox accept that on `http://localhost`, Safari may not, so test sign-in in Chrome or Firefox.
 
 ## License
 

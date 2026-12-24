@@ -168,6 +168,8 @@ class AuthIntegrationTest {
         assertThat(session.isHttpOnly()).isTrue();
         assertThat(session.getMaxAge()).isEqualTo(30 * 24 * 3600); // survives a browser restart
         assertThat(hint.getMaxAge()).isEqualTo(session.getMaxAge());
+        assertThat(session.getSecure()).isTrue();
+        assertThat(hint.getSecure()).isTrue();
         assertThat(session.getValue()).isNotEqualTo(loginSession.getValue()); // new id after login
         return session;
     }

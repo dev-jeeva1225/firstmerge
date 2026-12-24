@@ -49,6 +49,5 @@ firstmerge:
     public-url: ${FIRSTMERGE_PUBLIC_URL:http://localhost:5173}
     client-id: ${GITHUB_CLIENT_ID:}
     client-secret: ${GITHUB_CLIENT_SECRET:}
-    secure-cookies: ${FIRSTMERGE_COOKIE_SECURE:false}
   sync:
     repos-file: ${FIRSTMERGE_REPOS_FILE:../data/repos.json}

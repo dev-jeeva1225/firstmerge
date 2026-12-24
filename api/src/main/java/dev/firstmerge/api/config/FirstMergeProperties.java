@@ -17,8 +17,7 @@ public record FirstMergeProperties(
             @DefaultValue("http://localhost:5173") String publicUrl,
             @DefaultValue("") String clientId,
             @DefaultValue("") String clientSecret,
-            @DefaultValue("https://github.com") String webUrl,
-            @DefaultValue("false") boolean secureCookies) {
+            @DefaultValue("https://github.com") String webUrl) {
 
         public boolean configured() {
             return !clientId.isBlank() && !clientSecret.isBlank();
