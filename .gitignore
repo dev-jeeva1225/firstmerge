@@ -20,3 +20,6 @@ __pycache__/
 
 # Local brief store from trial runs of the batch job (the real one lives on the data branch)
 .briefs/
+
+# The batch job index (blob ids, failures) is for the job only; the web app reads ready.json
+web/public/data/briefs/index.json

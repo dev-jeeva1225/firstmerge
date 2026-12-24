@@ -3,6 +3,7 @@ import { AnimatePresence } from 'motion/react'
 import * as m from 'motion/react-m'
 import { type CSSProperties, type ReactNode, useEffect, useMemo, useState } from 'react'
 import { BestMatch } from '@/components/BestMatch'
+import { NO_TOURS, type Tours } from '@/lib/brief'
 import { Constellation } from '@/components/Constellation'
 import { NumberTicker } from '@/components/NumberTicker'
 import { RepoList } from '@/components/RepoList'
@@ -15,10 +16,8 @@ import { cn } from '@/lib/utils'
 
 type View = 'map' | 'list'
 
-const NO_TOURS: ReadonlySet<string> = new Set()
-
-/** `tours` holds the keys (`owner/repo#n`) of issues that have a guided tour. */
-export function PickScreen({ catalog, tours = NO_TOURS }: { catalog: Catalog; tours?: ReadonlySet<string> }) {
+/** `tours` says which issues have a full guided tour and which have a keyword page. */
+export function PickScreen({ catalog, tours = NO_TOURS }: { catalog: Catalog; tours?: Tours }) {
   const [stacks, setStacks] = useState<Set<Stack>>(() => readStacks())
   const [selectedName, setSelectedName] = useState<string | undefined>(() => readRepo())
   const [view, setView] = useState<View>(() =>

@@ -1,11 +1,11 @@
 import { useQuery } from '@tanstack/react-query'
-import type { BriefFile } from '@/lib/brief'
+import type { CitedLines } from '@/lib/brief'
 
 /**
  * One cited snippet with real line numbers. Plain text shows at once; colours arrive when
  * the highlighter chunk has loaded. Every token is a text node, never HTML.
  */
-export function CodeView({ file, cacheKey }: { file: BriefFile; cacheKey: string }) {
+export function CodeView({ file, cacheKey }: { file: CitedLines; cacheKey: string }) {
   const tokens = useQuery({
     queryKey: ['tokens', cacheKey, file.path, file.startLine],
     queryFn: async () => (await import('@/lib/highlight')).tokenize(file.snippet, file.path),

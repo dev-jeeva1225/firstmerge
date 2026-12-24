@@ -319,3 +319,23 @@ Each entry: what we chose, why, what else we considered, and how to say it in an
   - Free tiers move: `gemini-flash-latest` was overloaded all day, and Groq's free tier is 100 requests and 8,000 tokens a minute. The pipeline treats both as normal weather.
   - Results must state their real cost; a resumed run once reported "0 tokens" until the review caught it.
 - **Interview:** "I built the evaluation before the AI, so when my first prompt lost to a keyword baseline I could see why and fix the real cause. What visitors see is a static, validated tour that never writes the fix."
+
+## D21. Every issue gets an Understand page: tour-first best match, keyword pages, no on-demand tours
+- **Problem (found in review of Phase 3d):** the header promises Pick → Understand → Build → Merge, but only issues with a full AI tour had an Understand step. With 7 tours and 945 issues, almost every best match led straight to GitHub.
+- **What:**
+  1. **Tour-first best match.** Within a repo, an unclaimed issue with a full tour is suggested before the usual rule (fewest comments, then most recent). Repos are still ranked by how they treat newcomers; a tour never makes a cold repo look warm.
+  2. **Keyword pages.** The batch job writes a page for every free issue without a full tour: the top 3 BM25 files at the default branch head, a 24-line window around the line that shares most words with the issue, and the words it matched. No LLM is used, so all 945 pages cost a repo download each and nothing else.
+     - The page says plainly that no AI was used, that on past fixes one of the top three files was right about 6 times in 10 (BM25 holdout recall@3, D18), and to confirm before planning.
+     - It has no "flow" and no model-written plan; "Before you start" lists generic steps that are true for any issue.
+     - Pages are kept fresh with the same blob-id check as tours, and a full tour replaces the page when it is built.
+     - They are written after the LLM jobs, with the time left, for at most 20 repos per run, and they still run when every LLM provider is down.
+  3. **No on-demand tours.** The plan's "generate on click" fallback is removed.
+- **Why, with zero cost as a hard rule:**
+  - Cost here grows with the number of issues, never with the number of visitors: visitors only read static files from a CDN. On-demand generation was the only part that broke this, adding LLM quota per visitor, a sleeping server (about a minute's wait), and an abuse surface.
+  - Free LLM tiers change without notice (D18). Keyword pages are the part of Understand that does not depend on them, so the step keeps working even if every free tier disappears.
+- **Trade-off:** a keyword page is wrong about 4 times in 10. It is labelled, it shows real lines at a real commit, and it is replaced by a tour; a dead step was worse.
+- **Alternatives:**
+  - Hide the Understand step when there is no tour: honest, but the journey breaks for most issues for days.
+  - Show only issues that have tours: hides good issues behind our own backlog.
+  - Generate on click: see above.
+- **Interview:** "The site costs the same for ten visitors or ten thousand, because everything a visitor reads is precomputed. So instead of an on-demand AI fallback, the fallback is a no-AI keyword page with an honest accuracy label, and the AI tour replaces it when it's ready."

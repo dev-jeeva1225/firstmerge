@@ -28,8 +28,14 @@ describe('brief', () => {
     expect(blobUrl(brief, { ...file, endLine: 6 })).toMatch(/#L6$/)
   })
 
-  it('keeps only well-formed keys from the tour list', () => {
-    const ready = parseReady({ schemaVersion: 1, briefs: ['acme/fast-java#11', 'javascript:alert(1)', 'a/b#0'] })
-    expect([...ready]).toEqual(['acme/fast-java#11'])
+  it('keeps only well-formed keys from the tour list, and a full tour wins over a keyword page', () => {
+    const ready = parseReady({
+      schemaVersion: 1,
+      briefs: ['acme/fast-java#11', 'javascript:alert(1)', 'a/b#0'],
+      keyword: ['acme/fast-java#11', 'acme/fast-java#12'],
+    })
+    expect([...ready.full]).toEqual(['acme/fast-java#11'])
+    expect([...ready.keyword]).toEqual(['acme/fast-java#12'])
+    expect(parseReady({ schemaVersion: 1, briefs: [] }).keyword.size).toBe(0) // older stores
   })
 })

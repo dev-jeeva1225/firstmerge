@@ -46,7 +46,7 @@ Spring Boot API (Render)  ── GitHub GraphQL/REST (PR tracking, OAuth)
    │        │
    │        └── Postgres + pgvector (Neon)
    ▼
-FastAPI AI service (Render)  ── review explainer, on-demand brief fallback
+FastAPI AI service (Render)  ── review explainer
    └── LLM calls through Prahari (PII masking, cache, budgets, failover) → Gemini / Groq
 
 GitHub Actions cron (every 3–6 h)
@@ -59,7 +59,7 @@ GitHub Actions cron (every 3–6 h)
   - brief generation: shallow clone at a pinned commit → file and symbol index (tree-sitter) → candidate files by BM25 + embeddings on the issue text → LLM → validated JSON with line citations
   - review-comment explainer (on demand)
   - the eval harness
-- **Briefs are precomputed, not generated on click.** A GitHub Actions cron job (free on public repos) runs the Python pipeline after each sync, for new unclaimed issues only. Reasons: cloning a repo takes too long for a click, Render free has 512 MB RAM and an ephemeral disk, and batch runs keep LLM usage inside free quotas. On-demand generation stays as a fallback with a per-IP limit.
+- **Briefs are precomputed, not generated on click.** A GitHub Actions cron job (free on public repos) runs the Python pipeline after each sync, for new unclaimed issues only. Reasons: cloning a repo takes too long for a click, Render free has 512 MB RAM and an ephemeral disk, and batch runs keep LLM usage inside free quotas. There is no on-demand generation: until a full tour exists, an issue gets a keyword page built without an LLM (D21).
 - **Brief freshness:** each brief stores the commit SHA it was built from. A brief is rebuilt when the cited files change on the default branch.
 - **Why two services:** each language is used where its ecosystem is strongest. Java handles a long-running, scheduled, stateful platform; Python handles parsing, embeddings and LLM tooling. They talk over plain HTTP + JSON.
 
@@ -139,7 +139,7 @@ Render free: Spring Boot API (login, PR tracking, profile)  · FastAPI (review e
 | Web + static data | Vercel Hobby | Personal, non-commercial use only; 100 GB transfer/month | Portfolio, no ads; JSON gzip, a few MB |
 | OG share images | `@vercel/og` on Vercel | Function invocations count | Cache images by URL |
 | API | Render free web service | 512 MB RAM, sleeps after 15 min, 750 h/month shared with Prahari | No keep-alive; JVM flags from Prahari's Dockerfile; "waking up" UI |
-| AI service | Render free web service | Same pool | Sleeps; only review explainer + fallback brief |
+| AI service | Render free web service | Same pool | Sleeps; only the review explainer |
 | Database | Neon free (separate project from Prahari) | 1 GB storage, 100 CU-hours/month, scales to zero after 5 min | Only Actions jobs and logged-in users wake it; no code embeddings stored |
 | Jobs | GitHub Actions | Free on **public** repos; 6 h per job | Repo stays public; sync + briefs ≈ 10–20 min per run |
 | GitHub data | GitHub App installation token | 5,000 REST req/h; GraphQL 5,000 points/h | GraphQL batching, ETags, incremental sync (`updatedAt`) |

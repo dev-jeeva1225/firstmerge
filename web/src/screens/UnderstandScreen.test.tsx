@@ -3,15 +3,19 @@ import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { UnderstandScreen } from '@/screens/UnderstandScreen'
-import { briefJson } from '@/test/fixtures'
+import { briefJson, keywordJson } from '@/test/fixtures'
 
 // Colours are covered in highlight.test.ts; here the plain text is enough.
 vi.mock('@/lib/highlight', () => ({ tokenize: async (lines: string[]) => lines.map((content) => [{ content }]) }))
 
-function serve(status: number, body?: unknown) {
+function serve(status: number, body?: unknown, keyword?: unknown) {
   vi.stubGlobal(
     'fetch',
-    vi.fn(async () => new Response(body === undefined ? null : JSON.stringify(body), { status })),
+    vi.fn(async (url: string) => {
+      if (url.includes('/keyword/'))
+        return keyword === undefined ? new Response(null, { status: 404 }) : new Response(JSON.stringify(keyword))
+      return new Response(body === undefined ? null : JSON.stringify(body), { status })
+    }),
   )
 }
 
@@ -87,6 +91,18 @@ describe('UnderstandScreen', () => {
     serve(404)
     renderTour()
     expect(await screen.findByRole('heading', { name: 'No tour for this issue yet' })).toBeInTheDocument()
+  })
+
+  it('falls back to an honest keyword page when there is no AI tour', async () => {
+    serve(404, undefined, keywordJson({ issue: 11 }))
+    renderTour()
+    expect(await screen.findByText(/no ai tour for this issue yet/i)).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'The closest keyword match' })).toBeInTheDocument()
+    expect(screen.getByText('upload')).toBeInTheDocument()
+    expect(screen.getByRole('region', { name: 'Code' })).toHaveTextContent(/L3–5.*public class UploadQueue \{/)
+    expect(screen.queryByRole('region', { name: 'How the code flows' })).not.toBeInTheDocument()
+    expect(screen.getByRole('region', { name: 'Before you start' })).toBeInTheDocument()
+    expect(screen.getByText(/no ai was used for this page/i)).toBeInTheDocument()
   })
 
   it('treats an HTML answer for a missing file as "no tour", like a dev server gives', async () => {

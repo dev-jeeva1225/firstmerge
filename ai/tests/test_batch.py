@@ -239,7 +239,7 @@ class TestRun:
         cat = catalog(repo("a/b", 70, issue(7)))
         report = run(llm, source, store, cat, 5, 3, later(), dry_run=True, now=NOW)
         assert calls == [] and not (tmp_path / "store").exists()
-        assert "would build a/b#7 (new)" in report.lines[-1]
+        assert "would build a/b#7 (new)" in "\n".join(report.lines)
 
 
 def test_a_catalogue_that_drops_most_briefs_is_refused(tmp_path):
@@ -250,3 +250,42 @@ def test_a_catalogue_that_drops_most_briefs_is_refused(tmp_path):
         prune(index, {"a/b#1", "a/b#2"}, None)
     assert len(index.briefs) == 10  # nothing removed
     assert prune(index, {f"a/b#{n}" for n in range(1, 10)}, None) == ["a/b#0"]
+
+
+class TestKeywordPages:
+    def test_picks_files_that_share_the_issues_words_with_a_window_around_them(self):
+        from firstmerge_ai.brief.keyword import keyword_picks
+
+        picks = keyword_picks(FILES, f"{TITLE}\n{BODY}")
+        assert picks[0].path == "src/acme/UploadQueue.java"
+        assert {"upload", "queue"} <= set(picks[0].terms)
+        assert picks[0].start_line <= 7 <= picks[0].end_line  # the line that crashes
+
+    def test_every_free_issue_gets_a_page_and_a_full_tour_replaces_it(self, tmp_path, source):
+        store = Store(tmp_path / "store")
+        llm, calls = llm_replying(tmp_path, "500")  # providers down: keyword pages still work
+        cat = catalog(repo("a/b", 70, issue(7), issue(8)))
+        report = run(llm, source, store, cat, 5, 3, later(), now=NOW, keyword_repos=5)
+        assert report.keyword == 2
+        page = json.loads((tmp_path / "store/keyword/a__b/7.json").read_text())
+        assert page["kind"] == "keyword" and page["files"][0]["path"] == "src/acme/UploadQueue.java"
+        assert page["files"][0]["blobOid"] == blob_oid(FILES["src/acme/UploadQueue.java"].encode())
+        ready = json.loads((tmp_path / "store/ready.json").read_text())
+        assert ready["briefs"] == [] and ready["keyword"] == ["a/b#7", "a/b#8"]
+
+        llm, _ = llm_replying(tmp_path, json.dumps(good_brief()))
+        run(llm, source, store, catalog(repo("a/b", 70, issue(7))), 1, 3, later(), now=NOW)
+        ready = json.loads((tmp_path / "store/ready.json").read_text())
+        assert ready == {**ready, "briefs": ["a/b#7"], "keyword": []}  # #8 left the catalogue
+        assert not (tmp_path / "store/keyword/a__b/7.json").exists()
+
+    def test_a_page_is_rewritten_only_when_its_code_changes(self, tmp_path, source):
+        store = Store(tmp_path / "store")
+        llm, _ = llm_replying(tmp_path, "500")
+        cat = catalog(repo("a/b", 70, issue(7)))
+        run(llm, source, store, cat, 0, 3, later(), now=NOW, keyword_repos=5)
+        blobs = {p: blob_oid(t.encode()) for p, t in FILES.items()}
+        source.sha, source.blobs = "c" * 40, blobs
+        assert run(llm, source, store, cat, 0, 3, later(), now=NOW, keyword_repos=5).keyword == 0
+        source.blobs = {p: "changed" for p in FILES}
+        assert run(llm, source, store, cat, 0, 3, later(), now=NOW, keyword_repos=5).keyword == 1

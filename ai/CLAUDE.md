@@ -10,12 +10,13 @@ Python 3.12, uv, FastAPI, Pydantic v2, httpx, pytest, ruff. Later: tree-sitter, 
 
 ```
 src/firstmerge_ai/
-  main.py            FastAPI app (review explainer, rate-limited brief fallback)
+  main.py            FastAPI app (review explainer)
   curation.py        repo scoring and gates
   llm/               the only LLM client: Groq -> Gemini -> GitHub Models -> Ollama, daily budget, retries
   prompts/           versioned prompt files + PROMPT_VERSION (brief_v1.md)
   brief/             context (BM25 + outlines), schema, validate (citations, no-patch), pipeline,
-                     store (static JSON on the `data` branch), batch (the Actions job)
+                     store (static JSON on the `data` branch), batch (the Actions job),
+                     keyword (likely files without an LLM, D21)
   github.py          GitHub token + GraphQL helper (token never printed)
   evals/             brief eval: dataset builder, tarball source fetch, BM25 baseline, metrics
 ```

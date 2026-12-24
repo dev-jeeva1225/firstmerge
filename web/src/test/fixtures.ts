@@ -85,3 +85,27 @@ export function briefJson(over: Record<string, unknown> = {}) {
     ...over,
   }
 }
+
+/** A keyword page as the batch job writes it (no LLM, DECISIONS D21). */
+export function keywordJson(over: Record<string, unknown> = {}) {
+  return {
+    schemaVersion: 1,
+    kind: 'keyword',
+    repo: 'acme/fast-java',
+    issue: 12,
+    title: 'Upload queue crash',
+    commitSha: 'd'.repeat(40),
+    createdAt: '2026-12-24T01:00:00Z',
+    files: [
+      {
+        path: 'src/main/java/acme/UploadQueue.java',
+        startLine: 3,
+        endLine: 5,
+        terms: ['upload', 'queue'],
+        blobOid: 'e'.repeat(40),
+        snippet: ['public class UploadQueue {', '    private final List<Item> items;', ''],
+      },
+    ],
+    ...over,
+  }
+}

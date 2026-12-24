@@ -2,8 +2,9 @@
 
 Layout under the store folder:
     index.json                   one entry per issue (built, or failed with a reason)
-    ready.json                   just the issues that have a brief, for the web app
-    <owner>__<repo>/<number>.json  one built brief
+    ready.json                   which issues have a full tour or a keyword page, for the web app
+    <owner>__<repo>/<number>.json  one built brief (a full AI tour)
+    keyword/<owner>__<repo>/<number>.json  one keyword page, for issues with no tour yet (D21)
 
 Everything in here came from strangers' repos and an LLM. It is validated before it is
 written, and the web app escapes it again before rendering (AI rule 5).
@@ -43,6 +44,7 @@ class StoredFile(_Model):
 
 class StoredBrief(_Model):
     schema_version: int = SCHEMA_VERSION
+    kind: Literal["full"] = "full"
     repo: str
     issue: int
     title: str
@@ -70,10 +72,40 @@ class Entry(_Model):
     blobs: dict[str, str] = Field(default_factory=dict)  # cited path -> blob id, ok only
 
 
+class KeywordFile(_Model):
+    path: str
+    start_line: int
+    end_line: int
+    terms: list[str]  # words from the issue that this file contains, rarest first
+    blob_oid: str
+    snippet: list[str]
+
+
+class StoredKeyword(_Model):
+    """Likely files from BM25, no LLM. Shown only while an issue has no full tour."""
+
+    schema_version: int = SCHEMA_VERSION
+    kind: Literal["keyword"] = "keyword"
+    repo: str
+    issue: int
+    title: str
+    commit_sha: str
+    created_at: datetime
+    files: list[KeywordFile]
+
+
+class KeywordEntry(_Model):
+    path: str
+    commit_sha: str
+    created_at: datetime
+    blobs: dict[str, str] = Field(default_factory=dict)
+
+
 class Index(_Model):
     schema_version: int = SCHEMA_VERSION
     generated_at: datetime | None = None
     briefs: dict[str, Entry] = Field(default_factory=dict)
+    keyword: dict[str, KeywordEntry] = Field(default_factory=dict)
 
 
 def key(repo: str, number: int) -> str:
@@ -82,6 +114,10 @@ def key(repo: str, number: int) -> str:
 
 def brief_path(repo: str, number: int) -> str:
     return f"{repo.replace('/', '__')}/{number}.json"
+
+
+def keyword_path(repo: str, number: int) -> str:
+    return f"keyword/{brief_path(repo, number)}"
 
 
 def blob_oid(data: bytes) -> str:
@@ -109,14 +145,21 @@ class Store:
         # The Pick screen only needs to know which issues have a tour. The full index (blob
         # ids, failures) is for the batch job and would cost every visitor ~10x the bytes.
         ready = sorted(k for k, e in index.briefs.items() if e.path)
+        shown = set(ready)
         self._write(
             "ready.json",
             {
                 "schemaVersion": SCHEMA_VERSION,
                 "generatedAt": index.generated_at.isoformat() if index.generated_at else None,
                 "briefs": ready,
+                "keyword": sorted(k for k in index.keyword if k not in shown),
             },
         )
+
+    def save_keyword(self, page: StoredKeyword) -> str:
+        relative = keyword_path(page.repo, page.issue)
+        self._write(relative, page.model_dump(mode="json", by_alias=True))
+        return relative
 
     def save_brief(self, brief: StoredBrief) -> str:
         relative = brief_path(brief.repo, brief.issue)
