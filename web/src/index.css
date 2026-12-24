@@ -59,6 +59,8 @@ body::before {
 @media (width >= 64rem) {
   .panel-scroll {
     mask-image: linear-gradient(to bottom, black calc(100% - 28px), transparent);
+    /* Room for the fade: at the end of the scroll it covers empty space, not the last row. */
+    padding-bottom: 28px;
   }
 }
 
