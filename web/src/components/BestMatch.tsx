@@ -1,9 +1,8 @@
-import { ArrowRight, ArrowUpRight, ChevronRight, Clock, MessageCircle, Puzzle } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight, Clock, MessageCircle, Puzzle } from 'lucide-react'
 import { type ReactNode, useEffect, useId, useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
 import { AnimatePresence } from 'motion/react'
 import * as m from 'motion/react-m'
-import { Button } from '@/components/ui/button'
 import { buttonVariants } from '@/components/ui/button-variants'
 import { briefKey, type Tours } from '@/lib/brief'
 import { type Issue, issueUrl, type Repo, type Stack } from '@/lib/catalog'
@@ -171,6 +170,9 @@ function Panel({ repo, stacks, tours }: Props & { repo: Repo }) {
 }
 
 const PAGE_SIZE = 5
+const PAGER =
+  'grid size-8 place-items-center rounded-lg border border-line2 text-soft transition-colors hover:bg-card2 hover:text-ink focus-visible:outline-2 focus-visible:outline-mint disabled:cursor-default disabled:opacity-35 disabled:hover:bg-transparent'
+
 
 type MoreProps = { repo: Repo; issues: Issue[]; tourFor: (issue: Issue) => 'full' | 'keyword' | null }
 
@@ -197,9 +199,43 @@ function MoreIssues({ repo, issues, tourFor }: MoreProps) {
 
   return (
     <section aria-labelledby={headingId} className="flex flex-col gap-3.5">
-      <p id={headingId} className="text-[13px] text-mute">
-        More in this repo
-      </p>
+      {/* The controls sit next to the heading, not under the list: the panel scrolls inside the
+          page, and controls below five cards would be out of sight. */}
+      <div className="flex items-center justify-between gap-2">
+        <p id={headingId} className="text-[13px] text-mute">
+          More in this repo
+        </p>
+        {pages > 1 && (
+          <nav aria-label="More issues pages" className="flex items-center gap-1">
+            <span aria-hidden className="mr-1 text-xs text-mute tabular-nums">
+              {first + 1}–{last} of {issues.length}
+            </span>
+            <button
+              ref={prev}
+              type="button"
+              onClick={() => go(page - 1)}
+              disabled={page === 0}
+              className={PAGER}
+            >
+              <ChevronLeft aria-hidden className="size-4" />
+              <span className="sr-only">Previous</span>
+            </button>
+            <button
+              ref={next}
+              type="button"
+              onClick={() => go(page + 1)}
+              disabled={page === pages - 1}
+              className={PAGER}
+            >
+              <ChevronRight aria-hidden className="size-4" />
+              <span className="sr-only">Next</span>
+            </button>
+            <p aria-live="polite" className="sr-only">
+              Showing issues {first + 1} to {last} of {issues.length}
+            </p>
+          </nav>
+        )}
+      </div>
       <ul className="grid gap-2">
         {shown.map((issue, i) => (
           <m.li
@@ -236,22 +272,6 @@ function MoreIssues({ repo, issues, tourFor }: MoreProps) {
           </m.li>
         ))}
       </ul>
-      {pages > 1 && (
-        <nav aria-label="More issues pages" className="flex items-center justify-between gap-2">
-          <Button ref={prev} variant="ghost" size="sm" onClick={() => go(page - 1)} disabled={page === 0}>
-            Previous
-          </Button>
-          <span aria-hidden className="text-xs text-mute tabular-nums">
-            {first + 1}–{last} of {issues.length}
-          </span>
-          <Button ref={next} variant="ghost" size="sm" onClick={() => go(page + 1)} disabled={page === pages - 1}>
-            Next
-          </Button>
-          <p aria-live="polite" className="sr-only">
-            Showing issues {first + 1} to {last} of {issues.length}
-          </p>
-        </nav>
-      )}
     </section>
   )
 }
