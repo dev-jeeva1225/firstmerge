@@ -15,10 +15,18 @@ spring:
         reWriteBatchedInserts: true
   flyway:
     locations: classpath:db/migration
+  session:
+    timeout: 30d
+    jdbc:
+      initialize-schema: never  # Flyway V3 owns the tables
+      # The default runs every minute and would keep Neon awake while the API is up.
+      cleanup-cron: "0 17 * * * *"
 
 server:
   port: ${PORT:8080}
   shutdown: graceful
+  # Behind the Vercel rewrite in production: trust X-Forwarded-* for scheme and host.
+  forward-headers-strategy: framework
 
 management:
   endpoints:
@@ -36,5 +44,10 @@ firstmerge:
     dir: ${FIRSTMERGE_EXPORT_DIR:../web/public/data}
   github:
     token: ${GITHUB_TOKEN:}
+  auth:
+    # The web app's origin. Login redirects come back here (through the /api rewrite).
+    public-url: ${FIRSTMERGE_PUBLIC_URL:http://localhost:5173}
+    client-id: ${GITHUB_CLIENT_ID:}
+    client-secret: ${GITHUB_CLIENT_SECRET:}
   sync:
     repos-file: ${FIRSTMERGE_REPOS_FILE:../data/repos.json}

@@ -339,3 +339,31 @@ Each entry: what we chose, why, what else we considered, and how to say it in an
   - Show only issues that have tours: hides good issues behind our own backlog.
   - Generate on click: see above.
 - **Interview:** "The site costs the same for ten visitors or ten thousand, because everything a visitor reads is precomputed. So instead of an on-demand AI fallback, the fallback is a no-AI keyword page with an honest accuracy label, and the AI tour replaces it when it's ready."
+
+## D22. GitHub login: no scope, no stored token, sessions in Postgres (Phase 4a)
+- **Plan for Phase 4**, split like Phase 3:
+  - 4a: GitHub login.
+  - 4b: Build and Merge screens, with PR tracking.
+  - 4c: the review explainer, run as a batch job in Actions (see below).
+  - 4d: profile and share card, then the final UI review.
+- **What (4a):**
+  - Spring Security OAuth2 login with a GitHub OAuth App, asking for **no scope**: GitHub then shares only the public profile.
+  - After login the session keeps one small `SessionUser` (GitHub id, login, name, avatar). The user's OAuth token is used once by Spring to read the profile and is never saved: a no-op `OAuth2AuthorizedClientRepository` replaces the default one, and a test checks the stored session bytes for the token.
+  - Both cookies are always `Secure`, with no switch to forget in production. Browsers accept Secure cookies on `http://localhost` (Chrome 89+, Firefox 75+), so local dev still works; Safari may not, so use Chrome or Firefox to test sign-in locally.
+  - `app_user` keeps the same public fields. Sessions are Spring Session JDBC (Flyway V3), 30 days.
+  - Only `/api/me/**` needs a session. Every POST needs the CSRF token (Spring's SPA mode: `XSRF-TOKEN` cookie, `X-XSRF-TOKEN` header).
+  - The web app reaches the API on its own origin: the Vite proxy locally, a Vercel rewrite in production (Phase 6). So the cookies are first-party and `SameSite=Lax` works.
+  - A readable `fm_signed_in` hint cookie (no secret) tells the web app a session may exist. Without it the app never calls the API, so anonymous visitors never wake the sleeping server (D11). The account widget is a lazy chunk for the same reason.
+- **Why:**
+  - PR data on public repos is public. The app's own token reads it, so there is no reason to hold a user token, and nothing to leak.
+  - Render free sleeps and restarts. In-memory sessions would sign everyone out after 15 idle minutes; Postgres sessions survive. The cleanup job runs hourly, not every minute, so it does not keep Neon awake.
+  - Same origin avoids third-party cookie blocking, which would break a cross-site session on `*.onrender.com`.
+- **Review explainer runs in Actions, not on click (decided with the user):** it explains new review comments on tracked PRs every few hours. No AI server on Render, and cost grows with tracked PRs, not visitors (same reasoning as D21). The cost is latency: an explanation can arrive hours after the review.
+- **Measured:** with Prahari's JVM flags and a 230 MB heap, the API starts in 1.7 s and holds 218 MB RSS after a few requests, inside Render's 512 MB. A real redirect to GitHub carries no `scope` and uses PKCE.
+- **Also in this change:** Motion's animation features now load after first paint (`LazyMotion` with an async `features`). The main chunk drops from 150.1 kB to 124 kB gzip, so new features have room inside the 150 kB budget.
+- **Alternatives:**
+  - A stateless signed cookie (JWT): no session table, but logout cannot revoke it, and it is more custom security code.
+  - The `read:user` scope (GitHub's default in Spring): more access than needed.
+  - Storing the token to read private data: not needed for public PRs.
+  - Spring's default in-memory sessions: users signed out whenever Render sleeps.
+- **Interview:** "Login asks GitHub for nothing but who you are. I never store your token, because everything I track is public and my own token can read it. A test checks the session table doesn't contain the token. Sessions live in Postgres because the free server sleeps, and the front end only calls the API if a hint cookie says you might be signed in, so visitors who aren't logged in never wake it up."
