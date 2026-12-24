@@ -67,6 +67,8 @@ class SecurityConfig {
         cookie.setSameSite("Lax");
         cookie.setUseSecureCookie(props.auth().secureCookies());
         cookie.setCookiePath("/");
+        // Without a Max-Age the browser drops the cookie on close, and the 30-day session with it.
+        cookie.setCookieMaxAge((int) SESSION.toSeconds());
         return cookie;
     }
 

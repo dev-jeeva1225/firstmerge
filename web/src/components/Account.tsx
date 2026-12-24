@@ -18,6 +18,7 @@ export default function Account() {
     staleTime: 5 * 60_000,
   })
   const [leaving, setLeaving] = useState(false)
+  const [failed, setFailed] = useState(false)
 
   if (me.isPending || (me.isError && me.failureReason instanceof ServerAsleep && me.isFetching)) {
     return (
@@ -31,15 +32,23 @@ export default function Account() {
 
   const leave = async () => {
     setLeaving(true)
+    setFailed(false)
     try {
       await signOut()
       client.setQueryData(['me'], null)
+    } catch {
+      setFailed(true) // still signed in; say so instead of failing silently
     } finally {
       setLeaving(false)
     }
   }
   return (
     <div className="flex items-center gap-2">
+      {failed && (
+        <p role="alert" className="text-xs text-amber">
+          Sign-out failed. Try again.
+        </p>
+      )}
       {me.data.avatarUrl && (
         <img src={me.data.avatarUrl} alt="" width={26} height={26} className="size-[26px] rounded-full border border-line2" />
       )}

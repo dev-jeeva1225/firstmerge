@@ -166,6 +166,8 @@ class AuthIntegrationTest {
         Cookie session = callback.getResponse().getCookie("fm_session");
         assertThat(session).isNotNull();
         assertThat(session.isHttpOnly()).isTrue();
+        assertThat(session.getMaxAge()).isEqualTo(30 * 24 * 3600); // survives a browser restart
+        assertThat(hint.getMaxAge()).isEqualTo(session.getMaxAge());
         assertThat(session.getValue()).isNotEqualTo(loginSession.getValue()); // new id after login
         return session;
     }
