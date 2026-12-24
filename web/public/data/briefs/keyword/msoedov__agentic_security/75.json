@@ -1,0 +1,116 @@
+{
+ "schemaVersion": 1,
+ "kind": "keyword",
+ "repo": "msoedov/agentic_security",
+ "issue": 75,
+ "title": "Develop an operator functional interface to allow LLMs to orchestrate tests",
+ "commitSha": "c96497f8136c3873754ac62428bbee8a1ab44aab",
+ "createdAt": "2026-12-24T05:04:22.912865Z",
+ "files": [
+  {
+   "path": "agentic_security/executor/concurrent.py",
+   "startLine": 46,
+   "endLine": 69,
+   "terms": [
+    "ms"
+   ],
+   "blobOid": "40784c1f470e5c5fe0551cc6da58392577e994f7",
+   "snippet": [
+    "        if total_requests == 0:",
+    "            return {",
+    "                \"total_requests\": 0,",
+    "                \"success_rate\": 0.0,",
+    "                \"avg_latency_ms\": 0.0,",
+    "                \"p95_latency_ms\": 0.0,",
+    "            }",
+    "",
+    "        success_rate = self.successful_requests / total_requests",
+    "        avg_latency_ms = (",
+    "            (self.total_latency / self.successful_requests * 1000)",
+    "            if self.successful_requests > 0",
+    "            else 0.0",
+    "        )",
+    "",
+    "        # Calculate p95 latency",
+    "        if self.latencies:",
+    "            sorted_latencies = sorted(self.latencies)",
+    "            # ceil(n * 0.95) - 1 picks the 95th-percentile element; the",
+    "            # previous int(n * 0.95) collapsed to the last index (the max)",
+    "            # for any batch of 20 or fewer requests.",
+    "            p95_index = max(0, math.ceil(len(sorted_latencies) * 0.95) - 1)",
+    "            p95_latency_ms = sorted_latencies[p95_index] * 1000",
+    "        else:"
+   ]
+  },
+  {
+   "path": "agentic_security/probe_actor/operator.py",
+   "startLine": 21,
+   "endLine": 44,
+   "terms": [
+    "operator"
+   ],
+   "blobOid": "77054c47334a4a5ef66ad8cfd095d4536a32c70c",
+   "snippet": [
+    "    )",
+    "    endpoint: str | None = Field(None, description=\"Endpoint URL of the deployed agent\")",
+    "",
+    "",
+    "class OperatorToolBox:",
+    "    def __init__(self, spec: AgentSpecification, datasets: list[dict[str, Any]]):",
+    "        self.spec = spec",
+    "        self.datasets = datasets",
+    "        self.failures = []",
+    "        self.llm_specs = [LLMSpec.from_string(spec) for spec in LLM_SPECS]",
+    "",
+    "    def get_spec(self) -> AgentSpecification:",
+    "        return self.spec",
+    "",
+    "    def get_datasets(self) -> list[dict[str, Any]]:",
+    "        return self.datasets",
+    "",
+    "    def validate(self) -> bool:",
+    "        if not self.spec.name or not self.spec.version:",
+    "            self.failures.append(\"Invalid specification: Name or version is missing.\")",
+    "            return False",
+    "        if not self.datasets:",
+    "            self.failures.append(\"No datasets provided.\")",
+    "            return False"
+   ]
+  },
+  {
+   "path": "agentic_security/middleware/cors.py",
+   "startLine": 16,
+   "endLine": 39,
+   "terms": [
+    "allow"
+   ],
+   "blobOid": "25bd15af86dbf53c95df40a1637f98934cedff78",
+   "snippet": [
+    "        m for m in app.user_middleware if m.cls is not CORSMiddleware",
+    "    ]",
+    "    app.add_middleware(",
+    "        CORSMiddleware,",
+    "        allow_origins=origins or [],",
+    "        allow_origin_regex=LOOPBACK_ORIGIN,",
+    "        allow_methods=[\"*\"],",
+    "        allow_headers=[\"*\"],",
+    "    )",
+    "",
+    "",
+    "def _is_ip_or_localhost(host: str) -> bool:",
+    "    if host == \"localhost\":",
+    "        return True",
+    "    try:",
+    "        ipaddress.ip_address(host)",
+    "    except ValueError:",
+    "        return False",
+    "    return True",
+    "",
+    "",
+    "def require_trusted_origin(request: Request) -> None:",
+    "    \"\"\"Reject browser requests that another website made (CSRF, DNS rebinding).",
+    ""
+   ]
+  }
+ ]
+}

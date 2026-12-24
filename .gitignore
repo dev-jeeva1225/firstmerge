@@ -23,3 +23,10 @@ __pycache__/
 
 # The batch job index (blob ids, failures) is for the job only; the web app reads ready.json
 web/public/data/briefs/index.json
+# Keyword pages live on the data branch; main keeps a small sample for local work.
+web/public/data/briefs/keyword/*
+!web/public/data/briefs/keyword/StarTrail-org__LEANN/
+!web/public/data/briefs/keyword/msoedov__agentic_security/
+!web/public/data/briefs/keyword/lance-format__lance/
+!web/public/data/briefs/keyword/dreamhunter2333__cloudflare_temp_email/
+!web/public/data/briefs/keyword/commons-app__apps-android-commons/

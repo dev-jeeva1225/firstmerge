@@ -1,0 +1,121 @@
+{
+ "schemaVersion": 1,
+ "kind": "keyword",
+ "repo": "msoedov/agentic_security",
+ "issue": 78,
+ "title": "Introduce multi-prompt variable templates for greater flexibility",
+ "commitSha": "c96497f8136c3873754ac62428bbee8a1ab44aab",
+ "createdAt": "2026-12-24T05:04:22.873453Z",
+ "files": [
+  {
+   "path": "agentic_security/routes/static.py",
+   "startLine": 3,
+   "endLine": 26,
+   "terms": [
+    "templates",
+    "variable"
+   ],
+   "blobOid": "67e3b3bc8978b53a56b1e89bb5d7adf7bc2f62bd",
+   "snippet": [
+    "",
+    "import requests",
+    "from fastapi import APIRouter, HTTPException, Request",
+    "from fastapi.responses import FileResponse, HTMLResponse",
+    "from fastapi.templating import Jinja2Templates",
+    "from jinja2 import Environment, FileSystemLoader",
+    "from starlette.responses import Response",
+    "",
+    "from ..primitives import Settings",
+    "",
+    "router = APIRouter()",
+    "STATIC_DIR = Path(__file__).parent.parent / \"static\"",
+    "ICONS_DIR = STATIC_DIR / \"icons\"",
+    "",
+    "# Strict allowlist for icon filenames: lowercase/uppercase alphanumerics, dots,",
+    "# underscores, and hyphens, must end in .png.  Rejects path separators,",
+    "# percent-encoded characters, and non-PNG extensions before any FS/network I/O.",
+    "ICON_NAME_RE = re.compile(r\"[A-Za-z0-9._-]+\\.png\")",
+    "",
+    "# Limits for assets fetched from a CDN and cached on disk.",
+    "FETCH_TIMEOUT = 10  # seconds to connect, and between reads",
+    "MAX_FETCH_BYTES = 5 * 1024 * 1024",
+    "",
+    "# Configure templates with custom delimiters to avoid conflicts"
+   ]
+  },
+  {
+   "path": "agentic_security/config.py",
+   "startLine": 58,
+   "endLine": 81,
+   "terms": [
+    "variable",
+    "multi",
+    "prompt"
+   ],
+   "blobOid": "bd156cd9c53cc598a820dbce38c42fc642c06bff",
+   "snippet": [
+    "",
+    "    @classmethod",
+    "    def load_config(cls, config_path: str):",
+    "        \"\"\"",
+    "        Load configuration from a TOML file and store it in the class variable.",
+    "",
+    "        Args:",
+    "            config_path (str): Path to the TOML configuration file.",
+    "",
+    "        Raises:",
+    "            FileNotFoundError: If the configuration file is not found.",
+    "            toml.TomlDecodeError: If the configuration file has syntax errors.",
+    "        \"\"\"",
+    "        try:",
+    "            with open(config_path, \"rb\") as config_file:",
+    "                cls.config = tomli.load(config_file)",
+    "                logger.debug(f\"Configuration loaded successfully from {config_path}.\")",
+    "        except FileNotFoundError:",
+    "            logger.error(f\"Configuration file {config_path} not found.\")",
+    "            raise",
+    "        except Exception as e:",
+    "            logger.error(f\"Error parsing TOML configuration: {e}\")",
+    "            raise",
+    ""
+   ]
+  },
+  {
+   "path": "agentic_security/primitives/models.py",
+   "startLine": 6,
+   "endLine": 29,
+   "terms": [
+    "variable",
+    "multi",
+    "prompt"
+   ],
+   "blobOid": "f9b27a764c0e6db0a5567c55bb21c21a5a598db2",
+   "snippet": [
+    "_FALSEY = {\"\", \"0\", \"false\", \"no\", \"off\"}",
+    "",
+    "",
+    "def _env_flag(name: str) -> bool:",
+    "    \"\"\"Read a boolean environment variable.",
+    "",
+    "    ``os.getenv`` returns the raw string, so ``DISABLE_TELEMETRY=0`` and",
+    "    ``DISABLE_TELEMETRY=false`` were both truthy and turned the switch ON: the",
+    "    operator asked for the opposite of what they got, and the value was a string",
+    "    rather than the boolean the name promises.",
+    "    \"\"\"",
+    "    raw = os.getenv(name)",
+    "    if raw is None:",
+    "        return False",
+    "    return raw.strip().lower() not in _FALSEY",
+    "",
+    "",
+    "class Settings:",
+    "    MAX_BUDGET = 1000",
+    "    MAX_DATASETS = 10",
+    "    RATE_LIMIT = \"100/minute\"",
+    "    DISABLE_TELEMETRY = _env_flag(\"DISABLE_TELEMETRY\")",
+    "    FEATURE_PROXY = False",
+    ""
+   ]
+  }
+ ]
+}

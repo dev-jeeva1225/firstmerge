@@ -1,0 +1,107 @@
+{
+ "schemaVersion": 1,
+ "kind": "keyword",
+ "repo": "dreamhunter2333/cloudflare_temp_email",
+ "issue": 946,
+ "title": "[Feature] 查询api接口加入raw参数的模糊查询",
+ "commitSha": "e03b67f3ec918b80869c8c54495f83cc50f7c7e1",
+ "createdAt": "2026-12-24T05:06:01.527596Z",
+ "files": [
+  {
+   "path": "vitepress-docs/docs/.vitepress/en.ts",
+   "startLine": 67,
+   "endLine": 90,
+   "terms": [
+    "feature",
+    "api"
+   ],
+   "blobOid": "210cc5fb6cd1e7ea71fad41ca5be5d4d8b2de27d",
+   "snippet": [
+    "            link: '/en/guide/quick-start',",
+    "            activeMatch: '^/en/guide/(?!features/)'",
+    "        },",
+    "        {",
+    "            text: 'Feature guide',",
+    "            link: '/en/guide/features/overview',",
+    "            activeMatch: '^/en/guide/features/'",
+    "        },",
+    "        {",
+    "            text: 'Service Status',",
+    "            link: '/en/status',",
+    "        },",
+    "        {",
+    "            text: 'Reference',",
+    "            link: '/en/reference',",
+    "        },",
+    "        {",
+    "            text: process.env.TAG_NAME || `v${version}`,",
+    "            items: [",
+    "                {",
+    "                    text: 'CHANGELOG',",
+    "                    link: 'https://github.com/dreamhunter2333/cloudflare_temp_email/blob/main/CHANGELOG.md'",
+    "                },",
+    "                {"
+   ]
+  },
+  {
+   "path": "vitepress-docs/docs/[locale]/guide/features/[feature].paths.ts",
+   "startLine": 4,
+   "endLine": 15,
+   "terms": [
+    "feature"
+   ],
+   "blobOid": "49b8fe25613ae3f3a64aeb3f01b078c306ae15b2",
+   "snippet": [
+    "",
+    "export default {",
+    "  paths() {",
+    "    return locales.flatMap(locale => {",
+    "      const folder = new URL(`../../../${locale}/guide/feature/`, import.meta.url)",
+    "      return readdirSync(folder).filter(file => file.endsWith('.md')).map(file => ({",
+    "        params: { locale, feature: file.slice(0, -3) },",
+    "        content: `<!-- @include: @/${locale}/guide/feature/${file} -->`,",
+    "      }))",
+    "    })",
+    "  },",
+    "}"
+   ]
+  },
+  {
+   "path": "worker/src/telegram_api/telegram.ts",
+   "startLine": 8,
+   "endLine": 31,
+   "terms": [
+    "feature",
+    "raw",
+    "api"
+   ],
+   "blobOid": "58608c14c30e63f21b7d9bcdffdf9c51cbba3527",
+   "snippet": [
+    "import { TelegramSettings } from \"./settings\";",
+    "import { sendTelegramAttachments } from \"./tg_file_upload\";",
+    "import { bindTelegramAddress, deleteTelegramAddress, jwtListToAddressData, tgUserNewAddress, unbindTelegramAddress, unbindTelegramByAddress } from \"./common\";",
+    "import { commonParseMail } from \"../utils/mail_parser\";",
+    "import { resolveRawEmail } from \"../gzip\";",
+    "import { UserFromGetMe } from \"telegraf/types\";",
+    "import i18n, { locales, resolveLocale } from \"../i18n\";",
+    "import { LocaleMessages } from \"../i18n/type\";",
+    "import type { ExtractResult, RawMailRow } from \"../models\";",
+    "",
+    "",
+    "// Helper to get messages by userId",
+    "const getTgMessages = async (",
+    "    c: Context<HonoCustomType>,",
+    "    ctx?: TgContext,",
+    "    userId?: string | null",
+    "): Promise<LocaleMessages> => {",
+    "    // Check if user language config is enabled (default false)",
+    "    if (!getBooleanValue(c.env.TG_ALLOW_USER_LANG)) {",
+    "        return i18n.getMessages(c.env.DEFAULT_LANG || 'zh');",
+    "    }",
+    "",
+    "    const uid = userId || ctx?.message?.from?.id?.toString() || ctx?.callbackQuery?.from?.id?.toString();",
+    "    if (uid) {"
+   ]
+  }
+ ]
+}
