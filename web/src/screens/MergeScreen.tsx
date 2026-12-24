@@ -7,13 +7,15 @@ import {
   GitPullRequest,
   MessageSquare,
   RefreshCw,
+  Share2,
   Sparkles,
   X,
 } from 'lucide-react'
 import { type ReactNode, useEffect, useState } from 'react'
+import { ShareDialog } from '@/components/ShareCard'
 import { TrackForm } from '@/components/TrackForm'
 import { Button } from '@/components/ui/button'
-import { ApiError, hasSessionHint, ServerAsleep } from '@/lib/auth'
+import { ApiError, fetchMe, hasSessionHint, ServerAsleep } from '@/lib/auth'
 import { formatAgo } from '@/lib/health'
 import { onLinkClick, pickPath } from '@/lib/route'
 import { type Explanation, fetchTracked, refreshPr, type Review, stopTracking, type TrackedPr } from '@/lib/track'
@@ -31,6 +33,10 @@ export function MergeScreen() {
     staleTime: 60_000,
   })
   const [adding, setAdding] = useState(false)
+  // The earliest merge is the "first merged PR" on the share card.
+  const firstMerge = prs.data
+    ?.filter((p) => p.state === 'MERGED' && p.mergedAt)
+    .sort((a, b) => Date.parse(a.mergedAt!) - Date.parse(b.mergedAt!))[0]?.id
 
   useEffect(() => {
     const previous = document.title
@@ -93,7 +99,7 @@ export function MergeScreen() {
           </section>
         )}
         {prs.data?.map((pr) => (
-          <PrCard key={pr.id} pr={pr} />
+          <PrCard key={pr.id} pr={pr} firstMerge={pr.id === firstMerge} />
         ))}
         {prs.data && prs.data.length > 0 && (
           <div>
@@ -113,8 +119,10 @@ export function MergeScreen() {
   )
 }
 
-function PrCard({ pr }: { pr: TrackedPr }) {
+function PrCard({ pr, firstMerge }: { pr: TrackedPr; firstMerge: boolean }) {
   const client = useQueryClient()
+  const me = useQuery({ queryKey: ['me'], queryFn: ({ signal }) => fetchMe(signal) })
+  const [sharing, setSharing] = useState(false)
   const update = (next: TrackedPr) =>
     client.setQueryData<TrackedPr[]>(['prs'], (all) => all?.map((p) => (p.id === next.id ? next : p)))
   const refresh = useMutation({
@@ -179,6 +187,12 @@ function PrCard({ pr }: { pr: TrackedPr }) {
             Refresh
           </Button>
         )}
+        {pr.state === 'MERGED' && pr.mergedAt && me.data && (
+          <Button size="sm" onClick={() => setSharing(true)}>
+            <Share2 aria-hidden className="size-3.5" />
+            Share your merge
+          </Button>
+        )}
         <Button variant="ghost" size="sm" onClick={() => stop.mutate()} disabled={stop.isPending}>
           Stop tracking
         </Button>
@@ -188,6 +202,15 @@ function PrCard({ pr }: { pr: TrackedPr }) {
           </span>
         )}
       </footer>
+      {sharing && me.data && pr.mergedAt && (
+        <ShareDialog
+          name={me.data.name || me.data.login}
+          login={me.data.login}
+          pr={{ ...pr, mergedAt: pr.mergedAt, reviews: pr.reviews.length }}
+          first={firstMerge}
+          onClose={() => setSharing(false)}
+        />
+      )}
     </article>
   )
 }

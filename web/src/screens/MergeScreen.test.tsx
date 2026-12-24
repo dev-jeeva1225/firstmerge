@@ -94,6 +94,27 @@ describe('MergeScreen', () => {
     expect(screen.queryByRole('region', { name: 'The review in plain words' })).toBeNull()
   })
 
+  it('opens the share card for a merged PR', async () => {
+    document.cookie = 'fm_signed_in=1; Path=/'
+    const merged = trackedPrJson({ state: 'MERGED', mergedAt: '2026-12-23T10:00:00Z', mergedBy: 'sara' })
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async (url: string) =>
+        url === '/api/me'
+          ? Response.json({ login: 'new-dev', name: null, avatarUrl: null })
+          : url === '/api/me/profile'
+            ? Response.json({ isPublic: true, profile: { schemaVersion: 1, login: 'new-dev', name: null, avatarUrl: null, firstMergedAt: null, merged: [] } })
+            : Response.json([merged]),
+      ),
+    )
+    renderMerge()
+    await userEvent.click(await screen.findByRole('button', { name: 'Share your merge' }))
+    const dialog = await screen.findByRole('dialog', { name: 'Share your merged PR' })
+    expect(within(dialog).getByRole('heading', { name: /new-dev got their first pr merged into fast-java/i })).toBeInTheDocument()
+    expect(within(dialog).getByText('1 review')).toBeInTheDocument()
+    expect(await within(dialog).findByRole('link', { name: /share on linkedin/i })).toBeInTheDocument()
+  })
+
   it('celebrates a merge and lets the user stop tracking', async () => {
     document.cookie = 'fm_signed_in=1; Path=/'
     document.cookie = 'XSRF-TOKEN=tok; Path=/'

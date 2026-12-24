@@ -153,3 +153,41 @@ export function trackedPrJson(over: Record<string, unknown> = {}) {
     ...over,
   }
 }
+
+/** A public profile as the export job writes it (D25). */
+export function profileJson(over: Record<string, unknown> = {}) {
+  return {
+    schemaVersion: 1,
+    login: 'New-Dev',
+    name: 'New Dev',
+    avatarUrl: 'https://avatars.githubusercontent.com/u/1',
+    firstMergedAt: '2026-12-20T10:00:00Z',
+    merged: [
+      {
+        repo: 'acme/fast-java',
+        number: 91,
+        title: 'Return 400 for a negative quantity',
+        url: 'https://github.com/acme/fast-java/pull/91',
+        createdAt: '2026-12-18T09:00:00Z',
+        mergedAt: '2026-12-20T10:00:00Z',
+        additions: 42,
+        deletions: 3,
+        changedFiles: 3,
+        reviews: 1,
+      },
+      {
+        repo: 'acme/shop',
+        number: 7,
+        title: 'Fix the cart total <script>alert(1)</script>',
+        url: 'https://github.com/acme/shop/pull/7',
+        createdAt: '2026-12-22T09:00:00Z',
+        mergedAt: '2026-12-22T15:00:00Z',
+        additions: 5,
+        deletions: 1,
+        changedFiles: 1,
+        reviews: 0,
+      },
+    ],
+    ...over,
+  }
+}

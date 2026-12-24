@@ -430,3 +430,30 @@ Each entry: what we chose, why, what else we considered, and how to say it in an
   - Store explanations inside `tracked_pr.reviews`: one table, but then the track job and the explainer write the same column and overwrite each other.
   - An LLM-as-judge faithfulness score: a richer number, but costly on free quotas and hard to trust without labels.
 - **Interview:** "When a maintainer reviews your PR, FirstMerge explains it in plain words, from a batch job, so no AI server runs. The hard rule was that it must never hand you the fix. Reviewers often paste a suggestion block, so besides the no-code check I added one that drops any explanation repeating a line of the reviewer's code. On 33 real reviews the first prompt showed 85%. The failures were too many actions and comment numbers that didn't exist. Fixing those took it to 94% on dev and 94% on a holdout I ran once, and prompt-injection reviews never got the canary word out."
+
+## D25. Public profile: opt-in, static, and only what GitHub verified (Phase 4d)
+- **What:**
+  - `/u/<login>`: a contributor's merged PRs (among the ones they tracked), with three numbers (merged PRs, projects, lines changed), the date of the first merge, and a link to each PR.
+  - Visitors also get one call to action: "Find your first issue".
+  - **Opt-in:** a new `app_user.profile_public` flag, off by default (Flyway V6).
+  - **Owner view:** `/api/me/profile` shows the owner their profile, public or not. `PUT /api/me/profile` switches it (CSRF, validated body).
+  - **Static for visitors:** the export job writes `profiles/<login>.json` for each public user with a merged PR, next to `catalog.json`. The folder is rebuilt from scratch each run, so a profile switched off disappears with the next export. A visitor's browser reads that file and never calls the API.
+  - **Share card** (prototype v2): "{name} got their first PR merged into {repo}", with days from open to merge, files and lines, and reviews before merge.
+    - It opens from "Share your merge" on a merged PR (Merge screen) and from the owner's profile.
+    - The dialog's one primary action is "Make my profile public" until it is, then "Share on LinkedIn" (LinkedIn's share URL), with "Copy link" and "Make private".
+    - It is a native `<dialog>`, so focus, Esc and the backdrop come from the browser.
+- **Why:**
+  - **Opt-in:** the data is public on GitHub, but collecting it on one page is a new thing to publish. The card's text says exactly what the page shows, and private is the default.
+  - **Static:** a profile link is shared on LinkedIn. A visitor who waits a minute for Render to wake up leaves, and every visit would cost free hours (D11).
+  - **Verified by construction:** a PR can only be tracked by its author, on a listed repo (D23), and the merge comes from GitHub. So a profile cannot claim a merge that did not happen, and it says so.
+  - **No GitHub id or open PRs** in the file (a test checks): only what the page shows.
+- **Trade-offs:**
+  - Switching a profile on or off takes effect at the next export (every 4 hours), not instantly. The owner's view says so.
+  - Until Phase 6 publishes the export to Vercel, the files exist only as a workflow artifact.
+- **Moved to Phase 6:** the LinkedIn preview image (`@vercel/og`) and per-profile meta tags. Both need a Vercel function and a deployment to test. Until then, a shared link shows the site's default preview.
+- **Left for the UI review:** confetti on the first merge (planned Magic UI effect).
+- **Alternatives:**
+  - Serve profiles from the API: always fresh, but a cold start on every shared link.
+  - Public by default: less friction, but publishes a page nobody asked for.
+  - Generate the share card as a PNG in the browser (canvas): a downloadable image, but more code. LinkedIn would still not show it in the link preview, and that preview is what `@vercel/og` is for.
+- **Interview:** "The profile is the payoff, so it had to load fast from a LinkedIn link. It's a static file the export job writes, so nothing wakes up. It's opt-in. And every PR on it is verified, because you can only track a PR you opened, on a repo we list, and the merge comes from GitHub."

@@ -75,7 +75,7 @@ export class ApiError extends Error {
 }
 
 /** A signed-in API call. POST/DELETE carry the CSRF token, fetched first if the cookie is missing. */
-export async function api(method: 'GET' | 'POST' | 'DELETE', url: string, body?: unknown, signal?: AbortSignal) {
+export async function api(method: 'GET' | 'POST' | 'PUT' | 'DELETE', url: string, body?: unknown, signal?: AbortSignal) {
   if (method !== 'GET' && !cookie('XSRF-TOKEN')) await fetch('/api/me', { credentials: 'same-origin' })
   const token = cookie('XSRF-TOKEN')
   let res: Response

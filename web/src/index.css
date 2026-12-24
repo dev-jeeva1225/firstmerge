@@ -45,6 +45,14 @@ body::before {
     var(--color-bg);
 }
 
+/* The "first merged PR" card (prototype v2 .share). */
+.share-card {
+  background:
+    radial-gradient(400px 200px at 90% 0%, #a371f744, transparent),
+    radial-gradient(400px 220px at 0% 100%, #3ddc9733, transparent),
+    #0c1228;
+}
+
 .card {
   background: linear-gradient(180deg, var(--color-card), var(--color-bg2));
   border: 1px solid var(--color-line);
