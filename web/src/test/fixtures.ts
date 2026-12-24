@@ -109,3 +109,10 @@ export function keywordJson(over: Record<string, unknown> = {}) {
     ...over,
   }
 }
+
+/** A repo with 12 unclaimed issues: one best match and 11 more, so the "More in this repo" list has three pages. */
+export const BUSY_REPO: Repo = repo('acme/busy', {
+  stack: ['Go'],
+  score: 95,
+  issues: Array.from({ length: 12 }, (_, i) => issue(100 + i, { title: `Busy ${100 + i}`, commentCount: i })),
+})
