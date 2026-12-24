@@ -78,4 +78,42 @@ public final class Queries {
         }
         return sb.append("}\n").toString();
     }
+
+    /** One pull request, for PR tracking (Phase 4b). Reviews keep their text for the timeline. */
+    public static final String PULL_REQUEST = """
+            query PullRequest($owner: String!, $name: String!, $number: Int!) {
+              rateLimit { remaining resetAt }
+              repository(owner: $owner, name: $name) {
+                nameWithOwner
+                pullRequest(number: $number) {
+                  number
+                  title
+                  url
+                  state
+                  isDraft
+                  createdAt
+                  mergedAt
+                  closedAt
+                  additions
+                  deletions
+                  changedFiles
+                  reviewDecision
+                  author { login }
+                  mergedBy { login }
+                  closingIssuesReferences(first: 1) { nodes { number } }
+                  commits(last: 1) { nodes { commit { statusCheckRollup { state } } } }
+                  reviews(last: 20) {
+                    nodes {
+                      state
+                      submittedAt
+                      body
+                      url
+                      author { login }
+                      comments(first: 10) { nodes { path line body url } }
+                    }
+                  }
+                }
+              }
+            }
+            """;
 }

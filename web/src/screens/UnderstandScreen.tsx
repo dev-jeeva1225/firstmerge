@@ -6,7 +6,7 @@ import { Button } from '@/components/ui/button'
 import { buttonVariants } from '@/components/ui/button-variants'
 import { blobUrl, briefIssueUrl, type CitedLines, fetchTour, type Tour as TourData } from '@/lib/brief'
 import { formatAgo } from '@/lib/health'
-import { onLinkClick, pickPath } from '@/lib/route'
+import { buildPath, onLinkClick, pickPath } from '@/lib/route'
 import { cn } from '@/lib/utils'
 
 type Props = { repo: string; issue: number }
@@ -335,19 +335,26 @@ function Tour({ view }: { view: View }) {
           </ol>
           <div className="mt-auto pt-5">
             <a
-              href={briefIssueUrl(view)}
-              target="_blank"
-              rel="noopener noreferrer"
+              href={buildPath(view.repo, view.issue)}
+              onClick={onLinkClick}
               className={cn(buttonVariants(), 'shine group')}
             >
-              Claim the issue on GitHub{' '}
-              <ArrowUpRight
+              Next: claim it and build{' '}
+              <ArrowRight
                 aria-hidden
-                className="size-4 transition-transform duration-300 ease-out-soft group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                className="size-4 transition-transform duration-300 ease-out-soft group-hover:translate-x-0.5"
               />
             </a>
             <p className="mt-2.5 text-xs text-mute">
-              Comment that you would like to work on it and wait for a maintainer to agree before you write code.
+              Claim it first: comment that you would like to work on it and wait for a maintainer to agree.{' '}
+              <a
+                href={briefIssueUrl(view)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-soft underline-offset-2 hover:underline"
+              >
+                Open the issue on GitHub
+              </a>
             </p>
           </div>
         </section>

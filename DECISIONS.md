@@ -367,3 +367,30 @@ Each entry: what we chose, why, what else we considered, and how to say it in an
   - Storing the token to read private data: not needed for public PRs.
   - Spring's default in-memory sessions: users signed out whenever Render sleeps.
 - **Interview:** "Login asks GitHub for nothing but who you are. I never store your token, because everything I track is public and my own token can read it. A test checks the session table doesn't contain the token. Sessions live in Postgres because the free server sleeps, and the front end only calls the API if a hint cookie says you might be signed in, so visitors who aren't logged in never wake it up."
+
+## D23. Build and Merge: the user writes the fix, FirstMerge follows the PR (Phase 4b)
+- **What:**
+  - **Build screen** (`/build/<repo>/<n>`), reached from the Understand page's primary button:
+    - A claim comment to copy. Its plan line is left as "[one sentence in your own words]".
+    - A six-step checklist, ticked in the browser only.
+    - "Paste your PR link". Signed out, the one primary action is signing in, and the user comes back to the same page after GitHub.
+  - **Tracking:**
+    - `POST /api/me/prs` with a PR link. The API accepts it only if:
+      - it is a `github.com/<owner>/<repo>/pull/<n>` link (checked before any GitHub call);
+      - the repo is one FirstMerge lists;
+      - the PR exists and the signed-in user opened it;
+      - the user tracks fewer than 10 PRs.
+    - The PR is read with the app's token: state, draft, checks, review decision, linked issue, size, and up to 20 reviews by others with their text and inline comments, capped at 4,000 characters each.
+    - A user can refresh a PR at most once every 2 minutes. The `track` job in the 4-hourly sync workflow refreshes open PRs not synced in the last hour.
+  - **Merge screen** (`/merge`): one timeline per PR (opened, checks, each review with the maintainer's words, merged or closed), with Refresh and Stop tracking.
+- **Why:**
+  - **The plan line is the user's.** The product rule is "explain, never write the patch". Writing the user's approach into their claim comment would be the first step towards that, and maintainers can tell.
+  - **Only your own PRs, only on listed repos.** Without this, anyone could fill the database with any PR on GitHub, and spend the app's GitHub quota on it.
+  - **Polling, not webhooks.** Webhooks would need a GitHub App installed on repos we do not own, and a server awake to receive them. The cron already runs every 4 hours; a manual refresh covers the moment a user wants news.
+  - **Review text is stored now** because 4c explains it in plain words from the same job, without another GitHub read.
+  - **Plain text.** Review comments are strangers' markdown. They are shown as plain text, so no HTML or link from a review is ever rendered.
+- **Alternatives:**
+  - Auto-discover the user's PRs with a GitHub search: no paste, but it needs a search call per user per refresh, and it picks up PRs they did not mean to track.
+  - Store a webhook-free event log (timeline items): richer, but several times the GraphQL cost for the same timeline.
+  - Let the user write the plan inside FirstMerge: more UI, and the comment belongs on GitHub anyway.
+- **Interview:** "After you understand the issue, FirstMerge gives you a claim comment with the plan left blank, because the approach has to be yours. Then you paste your PR link. The API checks it's your PR on a repo we list, and a cron job follows it to the merge. Review comments are shown as plain text, never rendered as HTML, because they come from strangers."

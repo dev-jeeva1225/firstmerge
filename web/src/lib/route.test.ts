@@ -7,7 +7,12 @@ describe('route', () => {
     expect(parseRoute(understandPath('a-b/c.d', 7))).toEqual({ name: 'understand', repo: 'a-b/c.d', issue: 7 })
   })
 
-  it.each(['/', '/understand/acme/fast-java', '/understand/acme/fast-java/0', '/understand/../x/1', '/other'])(
+  it('reads the Build and Merge paths', () => {
+    expect(parseRoute('/build/acme/fast-java/11')).toEqual({ name: 'build', repo: 'acme/fast-java', issue: 11 })
+    expect(parseRoute('/merge')).toEqual({ name: 'merge' })
+  })
+
+  it.each(['/', '/build/../x/1', '/merge/extra', '/understand/acme/fast-java', '/understand/acme/fast-java/0', '/understand/../x/1', '/other'])(
     'treats %s as the Pick screen',
     (path) => expect(parseRoute(path)).toEqual({ name: 'pick' }),
   )

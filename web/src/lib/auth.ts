@@ -50,6 +50,75 @@ export async function fetchMe(signal?: AbortSignal): Promise<Me | null> {
   return MeSchema.parse(await res.json())
 }
 
+const RETURN = 'fm_return'
+
+/** Before leaving for GitHub: remember where to come back to (login always lands on /). */
+export function rememberReturn() {
+  const here = window.location.pathname + window.location.search
+  if (here !== '/') sessionStorage.setItem(RETURN, here)
+}
+
+/** After login: the path to go back to, once. Only same-app paths are accepted. */
+export function takeReturn(): string | null {
+  const path = sessionStorage.getItem(RETURN)
+  sessionStorage.removeItem(RETURN)
+  return path && /^\/[A-Za-z0-9/._?=&%-]*$/.test(path) && !path.startsWith('//') ? path : null
+}
+
+/** A refusal from the API, with its safe, user-facing message. */
+export class ApiError extends Error {
+  readonly status: number
+  constructor(status: number, message: string) {
+    super(message)
+    this.status = status
+  }
+}
+
+/** A signed-in API call. POST/DELETE carry the CSRF token, fetched first if the cookie is missing. */
+export async function api(method: 'GET' | 'POST' | 'DELETE', url: string, body?: unknown, signal?: AbortSignal) {
+  if (method !== 'GET' && !cookie('XSRF-TOKEN')) await fetch('/api/me', { credentials: 'same-origin' })
+  const token = cookie('XSRF-TOKEN')
+  let res: Response
+  try {
+    res = await fetch(url, {
+      method,
+      signal,
+      credentials: 'same-origin',
+      headers: {
+        Accept: 'application/json',
+        ...(body === undefined ? {} : { 'Content-Type': 'application/json' }),
+        ...(method !== 'GET' && token ? { 'X-XSRF-TOKEN': decodeURIComponent(token) } : {}),
+      },
+      body: body === undefined ? undefined : JSON.stringify(body),
+    })
+  } catch (error) {
+    if (signal?.aborted) throw error
+    throw new ServerAsleep('The server did not answer')
+  }
+  if (res.status === 502 || res.status === 503 || res.status === 504) {
+    // Our own 502 carries a ProblemDetail (GitHub did not answer); a sleeping gateway's does not.
+    const problem = await problemOf(res)
+    throw problem ? new ApiError(res.status, problem) : new ServerAsleep(`HTTP ${res.status}`)
+  }
+  if (res.status === 401) {
+    clearHint()
+    throw new ApiError(401, 'Your session ended. Sign in again.')
+  }
+  if (!res.ok) throw new ApiError(res.status, (await problemOf(res)) ?? `Request failed with HTTP ${res.status}`)
+  return res.status === 204 ? null : res.json()
+}
+
+async function problemOf(res: Response): Promise<string | null> {
+  if (!res.headers.get('content-type')?.includes('json')) return null
+  try {
+    const body: unknown = await res.json()
+    const detail = (body as { detail?: unknown }).detail
+    return typeof detail === 'string' ? detail.slice(0, 300) : null
+  } catch {
+    return null
+  }
+}
+
 export async function signOut(): Promise<void> {
   const token = cookie('XSRF-TOKEN')
   const res = await fetch('/api/logout', {

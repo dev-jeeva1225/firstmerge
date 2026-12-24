@@ -15,6 +15,7 @@ Java 21, Spring Boot 4.2 (MVC, virtual threads), `JdbcClient` (no JPA), Flyway, 
 - **Errors:** `/api/**` returns RFC 9457 `ProblemDetail` with fixed, safe messages.
 - **Memory:** must run in Render free (512 MB total). Reuse the JVM flags from Prahari's Dockerfile; measure startup memory when adding heavy dependencies.
 - **Login (D22):** GitHub OAuth with no scope. Keep only the GitHub id and public profile (`app_user`); never store the user's OAuth token (`NotStored` in `auth/SecurityConfig`). Sessions are Spring Session JDBC. Everything is public except `/api/me/**`; POSTs need the CSRF header (`X-XSRF-TOKEN`).
+- **PR tracking (D23):** a user tracks only PRs they authored, on listed repos, at most 10. GitHub is read with the app's token (`track/PrFetcher`), text is capped, and the `track` job refreshes open PRs from the Actions cron.
 - `/livez` never touches the database. Readiness is `/actuator/health/readiness`.
 
 ## Commands

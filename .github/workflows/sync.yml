@@ -46,6 +46,20 @@ jobs:
           java -jar target/firstmerge-api-*.jar
           --firstmerge.job=sync
           --spring.main.web-application-type=none
+      - name: Refresh tracked pull requests
+        working-directory: api
+        env:
+          GITHUB_TOKEN: ${{ secrets.FIRSTMERGE_GH_TOKEN }}
+          SPRING_DATASOURCE_URL: ${{ secrets.NEON_JDBC_URL }}
+          SPRING_DATASOURCE_USERNAME: ${{ secrets.NEON_USERNAME }}
+          SPRING_DATASOURCE_PASSWORD: ${{ secrets.NEON_PASSWORD }}
+          JAVA_TOOL_OPTIONS: -Xmx512m
+        # Open PRs that users track (D23). Runs even if the sync above failed part way.
+        if: ${{ !cancelled() }}
+        run: >
+          java -jar target/firstmerge-api-*.jar
+          --firstmerge.job=track
+          --spring.main.web-application-type=none
       - name: Export static catalogue
         working-directory: api
         env:
