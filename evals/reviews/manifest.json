@@ -1,0 +1,10 @@
+{
+  "built_at": "2026-12-24T10:24:31+00:00",
+  "catalog": "web/public/data/catalog.json",
+  "since": "2025-01-01",
+  "until": "2026-12-24",
+  "dev": 33,
+  "holdout": 19,
+  "dev_with_code": 21,
+  "holdout_with_code": 9
+}

@@ -31,6 +31,16 @@ VERSIONS: dict[str, PromptSpec] = {
 }
 PROMPT_VERSION = "brief-1.1.0"
 
+# The review explainer's prompts (D24). Same rules: a change is a new file and a new version,
+# then an eval run (`python -m firstmerge_ai.evals.reviews run`) with results committed.
+REVIEW_VERSIONS: dict[str, str] = {
+    "review-1.0.0": "review-1.0.0.md",
+    # At most 5 actions (group the rest), and no comment numbers when there are no inline
+    # comments: the two ways 1.0.0 replies were dropped on dev.
+    "review-1.1.0": "review-1.1.0.md",
+}
+REVIEW_PROMPT_VERSION = "review-1.1.0"
+
 
 def spec(version: str = PROMPT_VERSION) -> PromptSpec:
     return VERSIONS[version]
@@ -39,3 +49,8 @@ def spec(version: str = PROMPT_VERSION) -> PromptSpec:
 @cache
 def load(version: str = PROMPT_VERSION) -> str:
     return (_DIR / VERSIONS[version].file).read_text()
+
+
+@cache
+def load_review(version: str = REVIEW_PROMPT_VERSION) -> str:
+    return (_DIR / REVIEW_VERSIONS[version]).read_text()

@@ -1,0 +1,63 @@
+name: Review explanations
+
+# After each successful sync (which refreshes tracked PRs and their reviews): explain new
+# review comments in plain words and store them for the Merge screen (D24). Runs in Actions,
+# so no AI server is needed and cost grows with tracked PRs, not visitors (D22).
+# Off until the repository variable REVIEWS_ENABLED is "true", the Neon secrets exist and an
+# LLM key secret exists.
+
+on:
+  workflow_run:
+    workflows: [Sync]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      max_new:
+        description: Reviews to explain in this run
+        default: "20"
+      dry_run:
+        description: Plan only (no LLM calls, no writes)
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: reviews
+  cancel-in-progress: false
+
+jobs:
+  explain:
+    name: Explain reviews
+    if: >-
+      vars.REVIEWS_ENABLED == 'true' &&
+      (github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success')
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - run: uv sync --locked
+        working-directory: ai
+      - name: Explain new reviews
+        working-directory: ai
+        env:
+          NEON_JDBC_URL: ${{ secrets.NEON_JDBC_URL }}
+          NEON_USERNAME: ${{ secrets.NEON_USERNAME }}
+          NEON_PASSWORD: ${{ secrets.NEON_PASSWORD }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GITHUB_MODELS_TOKEN: ${{ secrets.GITHUB_MODELS_TOKEN }}
+          FIRSTMERGE_CACHE: ${{ runner.temp }}/cache
+          MAX_NEW: ${{ inputs.max_new || '20' }}
+          DRY_RUN: ${{ inputs.dry_run && '--dry-run' || '' }}
+        run: >
+          uv run python -m firstmerge_ai.review.batch
+          --max-new "$MAX_NEW"
+          --max-minutes 20
+          $DRY_RUN

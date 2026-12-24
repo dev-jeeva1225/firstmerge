@@ -46,9 +46,52 @@ describe('MergeScreen', () => {
     expect(within(card).getByText(/\+42 −3 in 3 files · closes #11/)).toBeInTheDocument()
     expect(within(card).getByText('Checks passed')).toBeInTheDocument()
     expect(within(card).getByText('@maint asked for changes')).toBeInTheDocument()
-    expect(within(card).getByText('src/Order.java:12')).toBeInTheDocument()
+    expect(within(card).getByText('Comment 1 · src/Order.java:12')).toBeInTheDocument()
     expect(within(card).getByText(/please add a test\. <img src=x onerror=alert\(1\)>/i)).toBeInTheDocument()
     expect(container.querySelector('img')).toBeNull()
+  })
+
+  it('shows the plain-words explanation above the review, as text', async () => {
+    document.cookie = 'fm_signed_in=1; Path=/'
+    const pr = trackedPrJson()
+    pr.reviews[0] = {
+      ...pr.reviews[0],
+      explanation: {
+        summary: 'Maint wants a test before merging. <b>bold</b>',
+        actions: [
+          { text: 'Add `@Min(0)` to the quantity field.', comment: 1 },
+          { text: 'Add a test for a negative quantity.', comment: null },
+          { text: 'Rename the field as comment 1 says.', comment: 1 },
+        ],
+      },
+    } as (typeof pr.reviews)[0]
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () => Response.json([pr])),
+    )
+    const { container } = renderMerge()
+    const plain = await screen.findByRole('region', { name: 'The review in plain words' })
+    expect(within(plain).getByText(/maint wants a test before merging\. <b>bold<\/b>/i)).toBeInTheDocument()
+    expect(container.querySelector('b')).toBeNull()
+    const items = within(plain).getAllByRole('listitem')
+    expect(items).toHaveLength(3)
+    expect(within(items[0]).getByText('@Min(0)').tagName).toBe('CODE')
+    expect(items[0]).toHaveTextContent('(comment 1 · src/Order.java:12)')
+    expect(items[2]).toHaveTextContent(/says\.\s*\(src\/Order\.java:12\)$/)
+    expect(within(plain).getByText(/written by ai/i)).toBeInTheDocument()
+  })
+
+  it('drops a malformed explanation but still shows the PR', async () => {
+    document.cookie = 'fm_signed_in=1; Path=/'
+    const pr = trackedPrJson()
+    pr.reviews[0] = { ...pr.reviews[0], explanation: { summary: '', actions: 'nope' } } as (typeof pr.reviews)[0]
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () => Response.json([pr])),
+    )
+    renderMerge()
+    expect(await screen.findByRole('article', { name: /return 400/i })).toBeInTheDocument()
+    expect(screen.queryByRole('region', { name: 'The review in plain words' })).toBeNull()
   })
 
   it('celebrates a merge and lets the user stop tracking', async () => {

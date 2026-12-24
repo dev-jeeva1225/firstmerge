@@ -1,12 +1,22 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { ArrowUpRight, Check, CircleDot, GitMerge, GitPullRequest, MessageSquare, RefreshCw, X } from 'lucide-react'
+import {
+  ArrowUpRight,
+  Check,
+  CircleDot,
+  GitMerge,
+  GitPullRequest,
+  MessageSquare,
+  RefreshCw,
+  Sparkles,
+  X,
+} from 'lucide-react'
 import { type ReactNode, useEffect, useState } from 'react'
 import { TrackForm } from '@/components/TrackForm'
 import { Button } from '@/components/ui/button'
 import { ApiError, hasSessionHint, ServerAsleep } from '@/lib/auth'
 import { formatAgo } from '@/lib/health'
 import { onLinkClick, pickPath } from '@/lib/route'
-import { fetchTracked, refreshPr, type Review, stopTracking, type TrackedPr } from '@/lib/track'
+import { type Explanation, fetchTracked, refreshPr, type Review, stopTracking, type TrackedPr } from '@/lib/track'
 import { cn } from '@/lib/utils'
 
 /** Step 4: every tracked PR as a timeline, from opened to merged. */
@@ -262,16 +272,19 @@ function ReviewEvent({ review }: { review: Review }) {
   const said = [review.body, ...review.comments.map((c) => c.body)].some((t) => t && t.trim())
   return (
     <Event icon={<MessageSquare className="size-3.5" />} tone={tone} at={review.at} title={title}>
+      {review.explanation && <PlainWords explanation={review.explanation} review={review} />}
       {said && (
         <div className="mt-2 grid gap-2">
           {review.body?.trim() && <Said>{review.body}</Said>}
-          {review.comments
-            .filter((c) => c.body?.trim())
-            .map((c, i) => (
-              <Said key={c.url ?? i} where={c.path ? `${c.path}${c.line ? `:${c.line}` : ''}` : undefined}>
-                {c.body}
-              </Said>
-            ))}
+          {/* Numbered as the explainer numbers them ("see comment 2"), blank ones included. */}
+          {review.comments.map(
+            (c, i) =>
+              c.body?.trim() && (
+                <Said key={c.url ?? i} where={`Comment ${i + 1}${c.path ? ` · ${c.path}${c.line ? `:${c.line}` : ''}` : ''}`}>
+                  {c.body}
+                </Said>
+              ),
+          )}
         </div>
       )}
       {review.url && (
@@ -285,6 +298,54 @@ function ReviewEvent({ review }: { review: Review }) {
         </a>
       )}
     </Event>
+  )
+}
+
+/**
+ * The review explainer's version (D24), above the maintainer's own words. It is LLM output, so it says so, and it is
+ * shown as text: `names` in backticks become code-styled text nodes, nothing else is interpreted.
+ */
+function PlainWords({ explanation, review }: { explanation: Explanation; review: Review }) {
+  return (
+    <section aria-label="The review in plain words" className="mt-2 rounded-lg border border-mint/30 bg-mint/5 px-3 py-2.5">
+      <p className="flex items-center gap-1.5 text-[11.5px] font-medium text-mint">
+        <Sparkles aria-hidden className="size-3.5" />
+        In plain words
+      </p>
+      <p className="mt-1 text-[13px] text-ink">
+        <WithNames text={explanation.summary} />
+      </p>
+      {explanation.actions.length > 0 && (
+        <ol className="mt-2 grid list-decimal gap-1 pl-5 text-[13px] text-soft marker:text-mute">
+          {explanation.actions.map((a, i) => {
+            const c = a.comment ? review.comments[a.comment - 1] : undefined
+            // The text often says "comment 2" already; then only the place is added.
+            const named = a.comment !== null && new RegExp(`comments? ${a.comment}\\b`, 'i').test(a.text)
+            const where = c?.path ? `${c.path}${c.line ? `:${c.line}` : ''}` : ''
+            const label = named ? where : [`comment ${a.comment}`, where].filter(Boolean).join(' · ')
+            return (
+              <li key={i}>
+                <WithNames text={a.text} />
+                {c && label && <span className="ml-1 text-[11.5px] text-mute">({label})</span>}
+              </li>
+            )
+          })}
+        </ol>
+      )}
+      <p className="mt-2 text-[11px] text-mute">Written by AI from the review. If they differ, the review wins.</p>
+    </section>
+  )
+}
+
+function WithNames({ text }: { text: string }) {
+  return text.split('`').map((part, i) =>
+    i % 2 ? (
+      <code key={i} className="rounded bg-bg2 px-1 font-mono text-[12px] text-ink">
+        {part}
+      </code>
+    ) : (
+      part
+    ),
   )
 }
 

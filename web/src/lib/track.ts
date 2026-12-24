@@ -13,6 +13,14 @@ const CommentSchema = z.object({
   url: z.nullable(URL_),
 })
 
+// The review explainer's plain-words version (D24): LLM output, checked by the job, still
+// parsed here and shown as text. `comment` is the 1-based number of an inline comment.
+const PlainText = z.string().check(z.minLength(1), z.maxLength(400))
+const ExplanationSchema = z.object({
+  summary: PlainText,
+  actions: z.array(z.object({ text: PlainText, comment: z.nullable(z.int().check(z.positive())) })).check(z.maxLength(5)),
+})
+
 const ReviewSchema = z.object({
   author: z.string().check(z.maxLength(39)),
   state: z.nullable(z.string()),
@@ -20,6 +28,8 @@ const ReviewSchema = z.object({
   body: z.nullable(z.string().check(z.maxLength(4100))),
   url: z.nullable(URL_),
   comments: z.array(CommentSchema).check(z.maxLength(20)),
+  // A bad explanation is dropped alone; it never fails the whole list.
+  explanation: z.optional(z.catch(z.optional(ExplanationSchema), undefined)),
 })
 
 const TrackedPrSchema = z.object({
@@ -46,6 +56,7 @@ const TrackedPrSchema = z.object({
 
 export type TrackedPr = z.infer<typeof TrackedPrSchema>
 export type Review = z.infer<typeof ReviewSchema>
+export type Explanation = z.infer<typeof ExplanationSchema>
 
 export async function fetchTracked(signal?: AbortSignal): Promise<TrackedPr[]> {
   return z.array(TrackedPrSchema).parse(await api('GET', '/api/me/prs', undefined, signal))

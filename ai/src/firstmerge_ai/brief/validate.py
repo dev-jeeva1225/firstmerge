@@ -61,14 +61,26 @@ def check_citations(brief: Brief, context: Context) -> None:
 def check_no_patch(brief: Brief) -> None:
     texts = [brief.summary, *brief.flow, *brief.steps, *(f.why for f in brief.files)]
     for text in texts:
-        for span in INLINE.findall(text):
-            if not NAME.fullmatch(span) and STATEMENT.search(span):
-                raise InvalidBrief("contains code to paste inside backticks")
-        plain = _without_inline_code(text)
-        if FENCE.search(text) or DIFF_LINE.search(plain):
-            raise InvalidBrief("contains a code block or a diff")
-        if len(CODE_CHARS.findall(plain)) >= 3:
-            raise InvalidBrief("contains code to paste")
+        problem = patch_problem(text)
+        if problem:
+            raise InvalidBrief(problem)
+
+
+def patch_problem(text: str) -> str | None:
+    """Why this text reads like code to paste, or None when it is plain words.
+
+    Shared by every AI output a newcomer sees (briefs, review explanations), so the
+    no-patch rule is the same everywhere.
+    """
+    for span in INLINE.findall(text):
+        if not NAME.fullmatch(span) and STATEMENT.search(span):
+            return "contains code to paste inside backticks"
+    plain = _without_inline_code(text)
+    if FENCE.search(text) or DIFF_LINE.search(plain):
+        return "contains a code block or a diff"
+    if len(CODE_CHARS.findall(plain)) >= 3:
+        return "contains code to paste"
+    return None
 
 
 def validate(text: str, context: Context) -> Brief:

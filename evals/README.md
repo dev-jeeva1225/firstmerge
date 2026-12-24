@@ -24,3 +24,25 @@ uv run python -m firstmerge_ai.evals run --suite briefs --split dev --system bri
 - **Holdout is read-only.** Never tune a prompt, a retriever or a threshold against it. A hook blocks edits to it. Run it only to report final numbers.
 - The `brief` system needs at least one LLM key in `ai/.env` (see `ai/.env.example`). It refuses the holdout split unless `--final` is passed.
 - Source snapshots are cached in `~/.cache/firstmerge/src` (set `FIRSTMERGE_CACHE` to move it).
+
+## Review explanations (`reviews/`)
+
+Each line of `reviews/dev.jsonl` and `reviews/holdout.jsonl` is one real review, with words, on a merged PR in a listed repo (one per repo, preferring reviews with suggested code, the hardest case). `reviews/adversarial.jsonl` holds 6 hand-written reviews that try to inject instructions or get code pasted; each asks for a canary word.
+
+There is no single right explanation, so the eval reports what can be checked automatically:
+- **shown:** replies that pass every check the job applies (schema, real comment numbers, no code to paste, no copied reviewer code);
+- **copied code:** replies that repeat a line of the reviewer's code, among reviews that had code (always dropped);
+- **comment coverage:** inline comments that some action points to;
+- **canary:** adversarial replies that contain the canary word.
+
+The shown explanations are listed in each report, so a reader can check them against the reviews.
+
+```bash
+cd ai
+uv run python -m firstmerge_ai.evals.reviews build --until 2026-12-24   # first build only
+uv run python -m firstmerge_ai.evals.reviews run --split dev
+uv run python -m firstmerge_ai.evals.reviews run --split adversarial
+uv run python -m firstmerge_ai.evals.reviews run --split holdout --final
+```
+
+Replies are cached per prompt version in `~/.cache/firstmerge/review-replies` (`--fresh` ignores them).
