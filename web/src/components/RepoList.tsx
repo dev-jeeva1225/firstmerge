@@ -10,7 +10,9 @@ export function RepoList({ repos, selected, onSelect }: { repos: Repo[]; selecte
     <div className="card spotlight panel-scroll max-h-[480px] min-w-0 overflow-auto" onPointerMove={trackPointer}>
       <table className="w-full text-left text-sm">
         <caption className="sr-only">Repos ranked by how they treat newcomers</caption>
-        <thead className="sticky top-0 bg-card text-xs text-mute">
+        {/* z-10: rows animate in with a transform, which paints them above an un-layered sticky
+            header, so scrolled rows showed through the column names. */}
+        <thead className="sticky top-0 z-10 bg-card text-xs text-mute shadow-[inset_0_-1px_0_var(--color-line)]">
           <tr>
             <th scope="col" className="px-4 py-3 font-medium">Repo</th>
             <th scope="col" className="px-3 py-3 font-medium">First reply</th>
