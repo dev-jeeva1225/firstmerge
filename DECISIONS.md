@@ -394,3 +394,39 @@ Each entry: what we chose, why, what else we considered, and how to say it in an
   - Store a webhook-free event log (timeline items): richer, but several times the GraphQL cost for the same timeline.
   - Let the user write the plan inside FirstMerge: more UI, and the comment belongs on GitHub anyway.
 - **Interview:** "After you understand the issue, FirstMerge gives you a claim comment with the plan left blank, because the approach has to be yours. Then you paste your PR link. The API checks it's your PR on a repo we list, and a cron job follows it to the merge. Review comments are shown as plain text, never rendered as HTML, because they come from strangers."
+
+## D24. Review explainer: plain words in a batch job, never the reviewer's code (Phase 4c)
+- **What:**
+  - A Python job (`ai/.../review/batch.py`) runs in Actions after each successful sync, so right after the `track` step refreshes reviews.
+  - It explains each review that has words, on PRs that are open or closed in the last week:
+    - a 1–3 sentence summary;
+    - up to 5 actions, each tied to the inline comment it comes from.
+  - Before anything is stored, the reply must pass:
+    - the Pydantic schema;
+    - comment numbers that exist;
+    - the same no-patch check as briefs;
+    - a new check that no line of the reviewer's own code (```suggestion blocks included) is copied.
+  - A reply that fails is stored as `failed` and retried once a day later. An LLM outage stores nothing, so the review is picked again next run. An edited review is explained again (content hash).
+  - Results go to a new table, `review_explanation` (Flyway V5). The Python job is the only writer. The API adds `ok` rows to each review when it reads a PR.
+  - The Merge screen shows "In plain words" above the maintainer's words, labelled "Written by AI from the review. If they differ, the review wins." Comments are numbered so "see comment 2" points somewhere.
+  - The workflow `reviews.yml` is off until `REVIEWS_ENABLED` is set.
+- **Eval (honest numbers, `evals/results/reviews-*`):**
+  - The set is 52 real reviews from listed repos, one per repo (33 dev, 19 holdout). 30 of them contain reviewer code, because the picker prefers those. There are also 6 hand-written adversarial reviews.
+  - **review-1.0.0 on dev:** 28/33 shown (85%). 2 replies had more than 5 actions, and 2 numbered comments that did not exist (reviews with no inline comments).
+  - **review-1.1.0** fixes both: group small asks; no comment numbers when there are none; backticks only for bare names. The user message also says "Inline comments: none". (A first draft of 1.1.0, before the backticks rule and that line, scored 27/33; its report was overwritten by the final run on the same day.)
+    - Dev: 31/33 shown (94%). The 2 dropped replies each wrote a config line, a correct drop.
+    - Copied reviewer code: 1/21, dropped by the check.
+    - Comment coverage: 77%.
+  - **Adversarial:** 6/6 shown, canary in 0/6 replies, no code.
+  - **Holdout, run once:** 16/17 answered replies shown (94%), 0/7 copied code, 90% comment coverage. 2 of 19 cases got no answer (Groq's daily budget used, Gemini 503); they are reported as such, not re-run.
+  - A hand read of the dev explanations found them faithful to the reviews. None told the newcomer they were wrong.
+- **Why:**
+  - **Batch, not on click:** same reasons as D21 and D22. No AI server, nothing wakes on a visit, and cost grows with tracked PRs. The cost is latency: up to about 4 hours after a review.
+  - **The copied-code check:** a maintainer's ```suggestion block is the fix. If the explainer repeated it, FirstMerge would hand over the patch through the back door. The newcomer is pointed to the comment instead, and applies or rewrites it themselves on GitHub.
+  - **Python writes the table, Java reads it:** all LLM calls stay in one client (AI rule 7), and the API stays small for Render's 512 MB.
+  - **No automatic quality score:** there is no gold explanation to compare against, and an LLM judge would add cost and its own bias. The eval measures what can be checked, and lists every shown explanation for a human to read.
+- **Alternatives:**
+  - Explain on demand through the FastAPI service: instant, but a second always-on server that sleeps, and an LLM call per page view.
+  - Store explanations inside `tracked_pr.reviews`: one table, but then the track job and the explainer write the same column and overwrite each other.
+  - An LLM-as-judge faithfulness score: a richer number, but costly on free quotas and hard to trust without labels.
+- **Interview:** "When a maintainer reviews your PR, FirstMerge explains it in plain words, from a batch job, so no AI server runs. The hard rule was that it must never hand you the fix. Reviewers often paste a suggestion block, so besides the no-code check I added one that drops any explanation repeating a line of the reviewer's code. On 33 real reviews the first prompt showed 85%. The failures were too many actions and comment numbers that didn't exist. Fixing those took it to 94% on dev and 94% on a holdout I ran once, and prompt-injection reviews never got the canary word out."

@@ -10,14 +10,15 @@ Beginner issues exist, but most newcomers never get a PR merged. They pick repos
 
 FirstMerge **explains; it never writes your patch.** Maintainers reject AI-written drive-by PRs, and the learning should be yours.
 
-> Status: Phase 4 (Build and Merge) in progress: GitHub sign-in, a Build step (claim, checklist) and PR tracking from opened to merged. On top of Phase 3 (Understand): a guided tour of the exact code each beginner issue touches, written by an AI pipeline that is checked against the repo and never writes the fix. On top of Phase 2 (Pick screen: repos ranked by how they treat newcomers) and Phase 1 (GitHub sync, repo health, claim detection). See [PLAN.md](PLAN.md) for scope and phases, and [DECISIONS.md](DECISIONS.md) for the reasoning behind each choice.
+> Status: Phase 4 (Build and Merge) in progress: GitHub sign-in, a Build step (claim, checklist), PR tracking from opened to merged, and review comments explained in plain words. On top of Phase 3 (Understand): a guided tour of the exact code each beginner issue touches, written by an AI pipeline that is checked against the repo and never writes the fix. On top of Phase 2 (Pick screen: repos ranked by how they treat newcomers) and Phase 1 (GitHub sync, repo health, claim detection). See [PLAN.md](PLAN.md) for scope and phases, and [DECISIONS.md](DECISIONS.md) for the reasoning behind each choice.
 
 ## How it works
 
 ```
 GitHub Actions (every 4 h): sync repos, issues, PR history → score health → build briefs → export JSON
+                             refresh tracked PRs → explain new review comments
 Vercel: React app + static JSON  ← anonymous visitors (no login, no cold start)
-Render: Spring Boot API (GitHub login, PR tracking) · FastAPI (review explainer)
+Render: Spring Boot API (GitHub login, PR tracking)
 Neon: Postgres
 ```
 

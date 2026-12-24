@@ -1,5 +1,6 @@
 package dev.firstmerge.api.track;
 
+import dev.firstmerge.api.track.TrackedPr.Explanation;
 import dev.firstmerge.api.track.TrackedPr.Review;
 import java.sql.ResultSet;
 import java.sql.SQLException;
@@ -7,16 +8,22 @@ import java.sql.Timestamp;
 import java.time.Instant;
 import java.time.OffsetDateTime;
 import java.time.ZoneOffset;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.stereotype.Repository;
+import tools.jackson.core.JacksonException;
 import tools.jackson.core.type.TypeReference;
 import tools.jackson.databind.json.JsonMapper;
 
 @Repository
 class TrackedPrDao {
 
+    private static final Logger log = LoggerFactory.getLogger(TrackedPrDao.class);
     private static final TypeReference<List<Review>> REVIEWS = new TypeReference<>() {};
     private static final String COLUMNS = """
             id, repo, number, title, url, state, draft, review_decision, checks, issue_number, additions,
@@ -32,10 +39,10 @@ class TrackedPrDao {
     }
 
     List<TrackedPr> forUser(long userId) {
-        return jdbc.sql("SELECT " + COLUMNS + " FROM tracked_pr WHERE user_id = :u ORDER BY added_at DESC")
+        return withExplanations(jdbc.sql("SELECT " + COLUMNS + " FROM tracked_pr WHERE user_id = :u ORDER BY added_at DESC")
                 .param("u", userId)
                 .query(this::row)
-                .list();
+                .list());
     }
 
     Optional<TrackedPr> find(long userId, long id) {
@@ -43,7 +50,43 @@ class TrackedPrDao {
                 .param("u", userId)
                 .param("id", id)
                 .query(this::row)
-                .optional();
+                .optional()
+                .map(pr -> withExplanations(List.of(pr)).getFirst());
+    }
+
+    /**
+     * Adds each review's stored explanation (D24). One that does not parse is left out and logged, so a bad row never
+     * breaks the Merge screen.
+     */
+    private List<TrackedPr> withExplanations(List<TrackedPr> prs) {
+        if (prs.isEmpty()) {
+            return prs;
+        }
+        Map<Long, Map<String, Explanation>> found = new HashMap<>();
+        jdbc.sql("""
+                SELECT tracked_pr_id, review_url, explanation FROM review_explanation
+                WHERE tracked_pr_id IN (:ids) AND status = 'ok'
+                """)
+                .param("ids", prs.stream().map(TrackedPr::id).toList())
+                .query(rs -> {
+                    try {
+                        Explanation e = json.readValue(rs.getString("explanation"), Explanation.class);
+                        found.computeIfAbsent(rs.getLong("tracked_pr_id"), k -> new HashMap<>())
+                                .put(rs.getString("review_url"), e);
+                    } catch (JacksonException e) {
+                        log.warn("Skipped an unreadable review explanation for tracked PR {}", rs.getLong("tracked_pr_id"));
+                    }
+                });
+        return prs.stream()
+                .map(pr -> {
+                    Map<String, Explanation> mine = found.getOrDefault(pr.id(), Map.of());
+                    return mine.isEmpty()
+                            ? pr
+                            : pr.withReviews(pr.reviews().stream()
+                                    .map(r -> r.withExplanation(mine.get(r.url())))
+                                    .toList());
+                })
+                .toList();
     }
 
     int count(long userId) {

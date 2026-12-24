@@ -13,3 +13,10 @@ paths = [
   # batch job's index has these; the file is no longer in web/public but stays in history.
   '''^web/public/data/briefs/index\.json$''',
 ]
+# A dummy value quoted from a public code review (agentic_security PR #552, about its
+# redaction tests) in the review-explainer eval set. Allowed by exact value, not by file,
+# so a real key added to the eval files is still caught.
+regexTarget = "match"
+regexes = [
+  '''api_key=abcdef123456789''',
+]

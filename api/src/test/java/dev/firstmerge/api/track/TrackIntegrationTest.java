@@ -221,4 +221,38 @@ class TrackIntegrationTest {
         assertThat(track.refreshOpen(10)).isZero();
         gh.verify(1, postRequestedFor(urlEqualTo("/graphql"))); // stopped after the first refusal
     }
+
+    @Test
+    void reviewsCarryTheirStoredExplanation() throws Exception {
+        add("https://github.com/acme/shop/pull/91", DEV, 201);
+        long id = jdbc.sql("SELECT id FROM tracked_pr").query(Long.class).single();
+        String reviewUrl = "https://github.com/acme/Shop/pull/91#pullrequestreview-1";
+        jdbc.sql("""
+                INSERT INTO review_explanation (tracked_pr_id, review_url, content_hash, prompt_version, status,
+                    explanation)
+                VALUES (:id, :url, 'h', 'review-1.0.0', 'ok', CAST(:e AS jsonb))
+                """)
+                .param("id", id)
+                .param("url", reviewUrl)
+                .param("e", """
+                        {"summary": "They want a test.", "actions": [{"text": "Add a test.", "comment": 1}]}
+                        """)
+                .update();
+
+        mvc.perform(get("/api/me/prs").with(as(DEV)))
+                .andExpect(jsonPath("$[0].reviews[0].explanation.summary").value("They want a test."))
+                .andExpect(jsonPath("$[0].reviews[0].explanation.actions[0].comment").value(1));
+
+        // A failed attempt is never shown, and the explanation is not written into the stored review.
+        jdbc.sql("UPDATE review_explanation SET status = 'failed', explanation = NULL").update();
+        mvc.perform(get("/api/me/prs").with(as(DEV)))
+                .andExpect(jsonPath("$[0].reviews[0].body").value("Please add a test."))
+                .andExpect(jsonPath("$[0].reviews[0].explanation").doesNotExist());
+        assertThat(jdbc.sql("SELECT reviews::text FROM tracked_pr").query(String.class).single())
+                .doesNotContain("explanation");
+
+        // Stopping tracking removes the explanations too.
+        mvc.perform(delete("/api/me/prs/" + id).with(as(DEV)).with(csrf())).andExpect(status().isNoContent());
+        assertThat(jdbc.sql("SELECT count(*) FROM review_explanation").query(Integer.class).single()).isZero();
+    }
 }
