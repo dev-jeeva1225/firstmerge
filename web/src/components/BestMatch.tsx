@@ -1,7 +1,9 @@
 import { ArrowRight, ArrowUpRight, ChevronRight, Clock, MessageCircle, Puzzle } from 'lucide-react'
-import { type ReactNode, useEffect, useRef } from 'react'
+import { type ReactNode, useEffect, useId, useRef, useState } from 'react'
+import { flushSync } from 'react-dom'
 import { AnimatePresence } from 'motion/react'
 import * as m from 'motion/react-m'
+import { Button } from '@/components/ui/button'
 import { buttonVariants } from '@/components/ui/button-variants'
 import { briefKey, type Tours } from '@/lib/brief'
 import { type Issue, issueUrl, type Repo, type Stack } from '@/lib/catalog'
@@ -163,48 +165,94 @@ function Panel({ repo, stacks, tours }: Props & { repo: Repo }) {
           <p className="mt-2 text-[13px] text-mute">Claims expire after 21 days without activity. Try another repo.</p>
         </Card>
       )}
-      {others.length > 0 && (
-        <>
-          <p className="text-[13px] text-mute">More in this repo</p>
-          <ul className="grid gap-2">
-            {others.map((issue, i) => (
-              <m.li
-                key={issue.number}
-                initial={{ opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.35, delay: Math.min(0.2 + i * 0.05, 0.6), ease: [0.2, 0.8, 0.2, 1] }}
-              >
-                <a
-                  {...(tourFor(issue)
-                    ? { href: understandPath(repo.fullName, issue.number), onClick: onLinkClick }
-                    : { href: issueUrl(repo, issue), target: '_blank', rel: 'noopener noreferrer' })}
-                  className="group relative grid gap-0.5 rounded-xl border border-line bg-bg2 py-[11px] pr-8 pl-3 transition duration-200 ease-out-soft hover:-translate-y-0.5 hover:border-line2 hover:bg-card2 hover:shadow-[0_10px_24px_-14px_#000] focus-visible:outline-2 focus-visible:outline-mint"
-                >
-                  <ChevronRight
-                    aria-hidden
-                    className="absolute top-1/2 right-2.5 size-4 -translate-x-1 -translate-y-1/2 text-mute opacity-0 transition duration-200 group-hover:translate-x-0 group-hover:opacity-100"
-                  />
-                  <span className={cn('text-sm font-semibold break-words', issue.claimed ? 'text-mute' : 'text-ink')}>
-                    {issue.title}
-                  </span>
-                  <span className="mt-1 flex flex-wrap gap-1.5 text-[11.5px]">
-                    <span className="rounded-full border border-line px-2 py-0.5 text-soft">#{issue.number}</span>
-                    {issue.claimed ? (
-                      <span className="rounded-full border border-line px-2 py-0.5 text-mute line-through">claimed</span>
-                    ) : (
-                      <span className="rounded-full border border-mint/35 px-2 py-0.5 text-mint">unclaimed</span>
-                    )}
-                    {tourFor(issue) === 'full' && (
-                      <span className="rounded-full border border-sky/40 px-2 py-0.5 text-sky">guided tour</span>
-                    )}
-                  </span>
-                </a>
-              </m.li>
-            ))}
-          </ul>
-        </>
-      )}
+      {others.length > 0 && <MoreIssues key={repo.fullName} repo={repo} issues={others} tourFor={tourFor} />}
     </>
+  )
+}
+
+const PAGE_SIZE = 5
+
+type MoreProps = { repo: Repo; issues: Issue[]; tourFor: (issue: Issue) => 'full' | 'keyword' | null }
+
+/**
+ * The rest of the repo's issues, five at a time, so a repo with 40 issues does not turn the panel into a long scroll.
+ * The page is local state, not in the URL: it is keyed by repo, so a new repo starts again at page 1.
+ */
+function MoreIssues({ repo, issues, tourFor }: MoreProps) {
+  const [page, setPage] = useState(0)
+  const headingId = useId()
+  const prev = useRef<HTMLButtonElement>(null)
+  const next = useRef<HTMLButtonElement>(null)
+  const pages = Math.ceil(issues.length / PAGE_SIZE)
+  const first = page * PAGE_SIZE
+  const shown = issues.slice(first, first + PAGE_SIZE)
+  const last = first + shown.length
+
+  // Focus stays on the button pressed. At either end that button turns disabled, so focus moves to the other one.
+  function go(to: number) {
+    flushSync(() => setPage(to))
+    if (to === 0) next.current?.focus()
+    else if (to === pages - 1) prev.current?.focus()
+  }
+
+  return (
+    <section aria-labelledby={headingId} className="flex flex-col gap-3.5">
+      <p id={headingId} className="text-[13px] text-mute">
+        More in this repo
+      </p>
+      <ul className="grid gap-2">
+        {shown.map((issue, i) => (
+          <m.li
+            key={issue.number}
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.35, delay: Math.min(0.2 + i * 0.05, 0.6), ease: [0.2, 0.8, 0.2, 1] }}
+          >
+            <a
+              {...(tourFor(issue)
+                ? { href: understandPath(repo.fullName, issue.number), onClick: onLinkClick }
+                : { href: issueUrl(repo, issue), target: '_blank', rel: 'noopener noreferrer' })}
+              className="group relative grid gap-0.5 rounded-xl border border-line bg-bg2 py-[11px] pr-8 pl-3 transition duration-200 ease-out-soft hover:-translate-y-0.5 hover:border-line2 hover:bg-card2 hover:shadow-[0_10px_24px_-14px_#000] focus-visible:outline-2 focus-visible:outline-mint"
+            >
+              <ChevronRight
+                aria-hidden
+                className="absolute top-1/2 right-2.5 size-4 -translate-x-1 -translate-y-1/2 text-mute opacity-0 transition duration-200 group-hover:translate-x-0 group-hover:opacity-100"
+              />
+              <span className={cn('text-sm font-semibold break-words', issue.claimed ? 'text-mute' : 'text-ink')}>
+                {issue.title}
+              </span>
+              <span className="mt-1 flex flex-wrap gap-1.5 text-[11.5px]">
+                <span className="rounded-full border border-line px-2 py-0.5 text-soft">#{issue.number}</span>
+                {issue.claimed ? (
+                  <span className="rounded-full border border-line px-2 py-0.5 text-mute line-through">claimed</span>
+                ) : (
+                  <span className="rounded-full border border-mint/35 px-2 py-0.5 text-mint">unclaimed</span>
+                )}
+                {tourFor(issue) === 'full' && (
+                  <span className="rounded-full border border-sky/40 px-2 py-0.5 text-sky">guided tour</span>
+                )}
+              </span>
+            </a>
+          </m.li>
+        ))}
+      </ul>
+      {pages > 1 && (
+        <nav aria-label="More issues pages" className="flex items-center justify-between gap-2">
+          <Button ref={prev} variant="ghost" size="sm" onClick={() => go(page - 1)} disabled={page === 0}>
+            Previous
+          </Button>
+          <span aria-hidden className="text-xs text-mute tabular-nums">
+            {first + 1}–{last} of {issues.length}
+          </span>
+          <Button ref={next} variant="ghost" size="sm" onClick={() => go(page + 1)} disabled={page === pages - 1}>
+            Next
+          </Button>
+          <p aria-live="polite" className="sr-only">
+            Showing issues {first + 1} to {last} of {issues.length}
+          </p>
+        </nav>
+      )}
+    </section>
   )
 }
 
