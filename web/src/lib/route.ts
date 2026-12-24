@@ -1,23 +1,32 @@
 import { useSyncExternalStore } from 'react'
 
 /**
- * Two screens, so no router library: the path says which one.
+ * Four screens, so no router library: the path says which one.
  *   /                                  Pick
  *   /understand/<owner>/<repo>/<n>     Understand (a tour of one issue)
+ *   /build/<owner>/<repo>/<n>          Build (claim, checklist, track the PR)
+ *   /merge                             Merge (the user's tracked PRs)
  * The host serves index.html for every path (web/vercel.json, Vite in dev).
  */
-export type Route = { name: 'pick' } | { name: 'understand'; repo: string; issue: number }
+export type Route =
+  | { name: 'pick' }
+  | { name: 'understand' | 'build'; repo: string; issue: number }
+  | { name: 'merge' }
 
-const UNDERSTAND = /^\/understand\/([A-Za-z0-9][A-Za-z0-9-]{0,38})\/([A-Za-z0-9._-]{1,100})\/([1-9][0-9]{0,8})\/?$/
+const ISSUE_PATH = /^\/(understand|build)\/([A-Za-z0-9][A-Za-z0-9-]{0,38})\/([A-Za-z0-9._-]{1,100})\/([1-9][0-9]{0,8})\/?$/
 const CHANGE = 'fm:navigate'
 
 export function parseRoute(pathname: string): Route {
-  const match = UNDERSTAND.exec(pathname)
-  if (match) return { name: 'understand', repo: `${match[1]}/${match[2]}`, issue: Number(match[3]) }
+  const match = ISSUE_PATH.exec(pathname)
+  if (match && match[3] !== '.' && match[3] !== '..')
+    return { name: match[1] as 'understand' | 'build', repo: `${match[2]}/${match[3]}`, issue: Number(match[4]) }
+  if (pathname === '/merge' || pathname === '/merge/') return { name: 'merge' }
   return { name: 'pick' }
 }
 
 export const understandPath = (repo: string, issue: number) => `/understand/${repo}/${issue}`
+export const buildPath = (repo: string, issue: number) => `/build/${repo}/${issue}`
+export const MERGE_PATH = '/merge'
 
 let pickSearch = ''
 

@@ -116,3 +116,40 @@ export const BUSY_REPO: Repo = repo('acme/busy', {
   score: 95,
   issues: Array.from({ length: 12 }, (_, i) => issue(100 + i, { title: `Busy ${100 + i}`, commentCount: i })),
 })
+
+/** A tracked PR as GET /api/me/prs returns it. Review text is a stranger's: it may hold HTML. */
+export function trackedPrJson(over: Record<string, unknown> = {}) {
+  return {
+    id: 1,
+    repo: 'acme/fast-java',
+    number: 91,
+    title: 'Return 400 for a negative quantity',
+    url: 'https://github.com/acme/fast-java/pull/91',
+    state: 'OPEN',
+    draft: false,
+    reviewDecision: 'CHANGES_REQUESTED',
+    checks: 'SUCCESS',
+    issueNumber: 11,
+    additions: 42,
+    deletions: 3,
+    changedFiles: 3,
+    createdAt: '2026-12-21T09:00:00Z',
+    mergedAt: null,
+    closedAt: null,
+    mergedBy: null,
+    reviews: [
+      {
+        author: 'maint',
+        state: 'CHANGES_REQUESTED',
+        at: '2026-12-22T10:00:00Z',
+        body: 'Please add a test. <img src=x onerror=alert(1)>',
+        url: 'https://github.com/acme/fast-java/pull/91#pullrequestreview-1',
+        comments: [
+          { path: 'src/Order.java', line: 12, body: 'Use @Min here.', url: 'https://github.com/acme/fast-java/pull/91#r1' },
+        ],
+      },
+    ],
+    lastSyncedAt: '2026-12-24T08:00:00Z',
+    ...over,
+  }
+}

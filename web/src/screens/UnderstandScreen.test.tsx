@@ -57,14 +57,18 @@ describe('UnderstandScreen', () => {
     expect(screen.getByText('Stop 2 of 2')).toBeInTheDocument()
   })
 
-  it('shows the flow, the plan and one way to claim the issue', async () => {
+  it('shows the flow, the plan, and leads on to the Build step', async () => {
     serve(200, briefJson())
     renderTour()
     const flow = await screen.findByRole('region', { name: 'How the code flows' })
     expect(within(flow).getAllByRole('listitem')).toHaveLength(2)
     const plan = screen.getByRole('region', { name: 'Your plan' })
     expect(within(plan).getAllByRole('listitem')).toHaveLength(3)
-    expect(within(plan).getByRole('link', { name: /claim the issue on github/i })).toHaveAttribute(
+    expect(within(plan).getByRole('link', { name: /next: claim it and build/i })).toHaveAttribute(
+      'href',
+      '/build/acme/fast-java/11',
+    )
+    expect(within(plan).getByRole('link', { name: /open the issue on github/i })).toHaveAttribute(
       'href',
       'https://github.com/acme/fast-java/issues/11',
     )

@@ -1,0 +1,155 @@
+package dev.firstmerge.api.track;
+
+import dev.firstmerge.api.track.TrackedPr.Review;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.sql.Timestamp;
+import java.time.Instant;
+import java.time.OffsetDateTime;
+import java.time.ZoneOffset;
+import java.util.List;
+import java.util.Optional;
+import org.springframework.jdbc.core.simple.JdbcClient;
+import org.springframework.stereotype.Repository;
+import tools.jackson.core.type.TypeReference;
+import tools.jackson.databind.json.JsonMapper;
+
+@Repository
+class TrackedPrDao {
+
+    private static final TypeReference<List<Review>> REVIEWS = new TypeReference<>() {};
+    private static final String COLUMNS = """
+            id, repo, number, title, url, state, draft, review_decision, checks, issue_number, additions,
+            deletions, changed_files, created_at, merged_at, closed_at, merged_by, reviews, last_synced_at
+            """;
+
+    private final JdbcClient jdbc;
+    private final JsonMapper json;
+
+    TrackedPrDao(JdbcClient jdbc, JsonMapper json) {
+        this.jdbc = jdbc;
+        this.json = json;
+    }
+
+    List<TrackedPr> forUser(long userId) {
+        return jdbc.sql("SELECT " + COLUMNS + " FROM tracked_pr WHERE user_id = :u ORDER BY added_at DESC")
+                .param("u", userId)
+                .query(this::row)
+                .list();
+    }
+
+    Optional<TrackedPr> find(long userId, long id) {
+        return jdbc.sql("SELECT " + COLUMNS + " FROM tracked_pr WHERE user_id = :u AND id = :id")
+                .param("u", userId)
+                .param("id", id)
+                .query(this::row)
+                .optional();
+    }
+
+    int count(long userId) {
+        return jdbc.sql("SELECT count(*) FROM tracked_pr WHERE user_id = :u").param("u", userId).query(Integer.class).single();
+    }
+
+    /** Open PRs not refreshed since {@code before}, oldest first, for the track job. */
+    List<Long> staleOpen(Instant before, int limit) {
+        return jdbc.sql("""
+                SELECT id FROM tracked_pr WHERE state = 'OPEN' AND last_synced_at < :before
+                ORDER BY last_synced_at LIMIT :limit
+                """)
+                .param("before", at(before))
+                .param("limit", limit)
+                .query(Long.class)
+                .list();
+    }
+
+    Optional<Long> owner(long id) {
+        return jdbc.sql("SELECT user_id FROM tracked_pr WHERE id = :id").param("id", id).query(Long.class).optional();
+    }
+
+    Optional<PrRef> ref(long id) {
+        return jdbc.sql("SELECT repo, number FROM tracked_pr WHERE id = :id")
+                .param("id", id)
+                .query((rs, n) -> {
+                    String[] parts = rs.getString("repo").split("/", 2);
+                    return new PrRef(parts[0], parts[1], rs.getInt("number"));
+                })
+                .optional();
+    }
+
+    /** Inserts or refreshes the user's row for this PR and returns its id. */
+    long save(long userId, PrSnapshot pr, Instant now) {
+        return jdbc.sql("""
+                INSERT INTO tracked_pr (user_id, repo, number, title, url, state, draft, review_decision, checks,
+                    issue_number, additions, deletions, changed_files, created_at, merged_at, closed_at, merged_by,
+                    reviews, added_at, last_synced_at)
+                VALUES (:u, :repo, :number, :title, :url, :state, :draft, :decision, :checks, :issue, :add, :del,
+                    :files, :created, :merged, :closed, :mergedBy, CAST(:reviews AS jsonb), :now, :now)
+                ON CONFLICT (user_id, repo, number) DO UPDATE SET
+                    title = EXCLUDED.title, url = EXCLUDED.url, state = EXCLUDED.state, draft = EXCLUDED.draft,
+                    review_decision = EXCLUDED.review_decision, checks = EXCLUDED.checks,
+                    issue_number = EXCLUDED.issue_number, additions = EXCLUDED.additions,
+                    deletions = EXCLUDED.deletions, changed_files = EXCLUDED.changed_files,
+                    merged_at = EXCLUDED.merged_at, closed_at = EXCLUDED.closed_at, merged_by = EXCLUDED.merged_by,
+                    reviews = EXCLUDED.reviews, last_synced_at = EXCLUDED.last_synced_at
+                RETURNING id
+                """)
+                .param("u", userId)
+                .param("repo", pr.repo())
+                .param("number", pr.number())
+                .param("title", pr.title())
+                .param("url", pr.url())
+                .param("state", pr.state())
+                .param("draft", pr.draft())
+                .param("decision", pr.reviewDecision())
+                .param("checks", pr.checks())
+                .param("issue", pr.issueNumber())
+                .param("add", pr.additions())
+                .param("del", pr.deletions())
+                .param("files", pr.changedFiles())
+                .param("created", at(pr.createdAt()))
+                .param("merged", at(pr.mergedAt()))
+                .param("closed", at(pr.closedAt()))
+                .param("mergedBy", pr.mergedBy())
+                .param("reviews", json.writeValueAsString(pr.reviews()))
+                .param("now", at(now))
+                .query(Long.class)
+                .single();
+    }
+
+    boolean delete(long userId, long id) {
+        return jdbc.sql("DELETE FROM tracked_pr WHERE user_id = :u AND id = :id").param("u", userId).param("id", id).update()
+                == 1;
+    }
+
+    private TrackedPr row(ResultSet rs, int n) throws SQLException {
+        return new TrackedPr(
+                rs.getLong("id"),
+                rs.getString("repo"),
+                rs.getInt("number"),
+                rs.getString("title"),
+                rs.getString("url"),
+                rs.getString("state"),
+                rs.getBoolean("draft"),
+                rs.getString("review_decision"),
+                rs.getString("checks"),
+                rs.getObject("issue_number", Integer.class),
+                rs.getInt("additions"),
+                rs.getInt("deletions"),
+                rs.getInt("changed_files"),
+                instant(rs, "created_at"),
+                instant(rs, "merged_at"),
+                instant(rs, "closed_at"),
+                rs.getString("merged_by"),
+                json.readValue(rs.getString("reviews"), REVIEWS),
+                instant(rs, "last_synced_at"));
+    }
+
+    private static Instant instant(ResultSet rs, String column) throws SQLException {
+        Timestamp t = rs.getTimestamp(column);
+        return t == null ? null : t.toInstant();
+    }
+
+    private static OffsetDateTime at(Instant instant) {
+        return instant == null ? null : instant.atOffset(ZoneOffset.UTC);
+    }
+}

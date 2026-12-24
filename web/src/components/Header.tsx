@@ -9,11 +9,11 @@ const Account = lazy(() => import('./Account'))
 const STEPS = [
   { name: 'Pick', ready: true },
   { name: 'Understand', ready: true },
-  { name: 'Build', ready: false },
-  { name: 'Merge', ready: false },
+  { name: 'Build', ready: true },
+  { name: 'Merge', ready: true },
 ] as const
 
-/** The four-step journey, always visible. Pick and Understand are live in this release. */
+/** The four-step journey, always visible. */
 export function Header({ updatedAgo, current = 0 }: { updatedAgo?: string; current?: number }) {
   return (
     <header className="sticky top-0 z-20 border-b border-line bg-bg/85 backdrop-blur-md">

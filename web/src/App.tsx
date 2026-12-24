@@ -1,4 +1,4 @@
-import { lazy, Suspense } from 'react'
+import { lazy, Suspense, useEffect } from 'react'
 import { LazyMotion, MotionConfig } from 'motion/react'
 import { QueryClient, QueryClientProvider, useQuery } from '@tanstack/react-query'
 import { Header } from '@/components/Header'
@@ -6,13 +6,18 @@ import { Button } from '@/components/ui/button'
 import { fetchReady } from '@/lib/brief'
 import { fetchCatalog } from '@/lib/catalog'
 import { formatAgo } from '@/lib/health'
-import { useRoute } from '@/lib/route'
+import { hasSessionHint, takeReturn } from '@/lib/auth'
+import { navigate, useRoute } from '@/lib/route'
 import { PickScreen } from '@/screens/PickScreen'
 
 // The tour screen is its own chunk: a visitor who only picks never downloads it.
 const loadMotionFeatures = () => import('@/lib/motion-features').then((m) => m.default)
 
 const UnderstandScreen = lazy(() => import('@/screens/UnderstandScreen').then((m) => ({ default: m.UnderstandScreen })))
+const BuildScreen = lazy(() => import('@/screens/BuildScreen').then((m) => ({ default: m.BuildScreen })))
+const MergeScreen = lazy(() => import('@/screens/MergeScreen').then((m) => ({ default: m.MergeScreen })))
+
+const STEP = { pick: 0, understand: 1, build: 2, merge: 3 } as const
 
 const queryClient = new QueryClient({
   defaultOptions: { queries: { staleTime: 10 * 60_000, retry: 2, refetchOnWindowFocus: false } },
@@ -33,6 +38,12 @@ export default function App() {
 
 function Shell() {
   const route = useRoute()
+  // Back from GitHub sign-in (which always lands on /): return to where the user was.
+  useEffect(() => {
+    if (!hasSessionHint()) return
+    const back = takeReturn()
+    if (back) navigate(back)
+  }, [])
   const catalog = useCatalog()
   return (
     <>
@@ -44,16 +55,22 @@ function Shell() {
       </a>
       <Header
         updatedAgo={catalog.data ? formatAgo(catalog.data.generatedAt) : undefined}
-        current={route.name === 'understand' ? 1 : 0}
+        current={STEP[route.name]}
       />
       <main id="main" className="mx-auto max-w-[1240px] px-4 pt-7 pb-24 sm:px-6">
         {/* A tour needs only its own file, so it never waits for the catalogue. */}
-        {route.name === 'understand' ? (
-          <Suspense fallback={<p role="status" className="sr-only">Loading the tour…</p>}>
-            <UnderstandScreen key={`${route.repo}#${route.issue}`} repo={route.repo} issue={route.issue} />
-          </Suspense>
-        ) : (
+        {route.name === 'pick' ? (
           <Pick catalog={catalog} />
+        ) : (
+          <Suspense fallback={<p role="status" className="sr-only">Loading…</p>}>
+            {route.name === 'understand' && (
+              <UnderstandScreen key={`${route.repo}#${route.issue}`} repo={route.repo} issue={route.issue} />
+            )}
+            {route.name === 'build' && (
+              <BuildScreen key={`${route.repo}#${route.issue}`} repo={route.repo} issue={route.issue} />
+            )}
+            {route.name === 'merge' && <MergeScreen />}
+          </Suspense>
         )}
       </main>
     </>

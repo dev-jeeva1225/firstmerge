@@ -2,6 +2,7 @@ import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { LoaderCircle, LogOut } from 'lucide-react'
 import { useState } from 'react'
 import { fetchMe, ServerAsleep, signOut } from '@/lib/auth'
+import { MERGE_PATH, onLinkClick } from '@/lib/route'
 import { SignInLink } from './SignInLink'
 
 /**
@@ -53,6 +54,13 @@ export default function Account() {
         <img src={me.data.avatarUrl} alt="" width={26} height={26} className="size-[26px] rounded-full border border-line2" />
       )}
       <span className="hidden max-w-[120px] truncate text-sm font-semibold sm:inline">{me.data.login}</span>
+      <a
+        href={MERGE_PATH}
+        onClick={onLinkClick}
+        className="rounded-lg px-2 py-1 text-sm text-soft transition-colors hover:bg-card hover:text-ink focus-visible:outline-2 focus-visible:outline-mint"
+      >
+        My PRs
+      </a>
       <button
         type="button"
         onClick={leave}
