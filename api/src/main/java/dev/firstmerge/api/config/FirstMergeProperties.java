@@ -6,7 +6,24 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.boot.context.properties.bind.DefaultValue;
 
 @ConfigurationProperties("firstmerge")
-public record FirstMergeProperties(@DefaultValue GitHub github, @DefaultValue Sync sync, @DefaultValue Health health) {
+public record FirstMergeProperties(
+        @DefaultValue GitHub github, @DefaultValue Sync sync, @DefaultValue Health health, @DefaultValue Auth auth) {
+
+    /**
+     * GitHub login (D22). {@code webUrl} is github.com (the authorize and token pages); the
+     * user's profile comes from {@code github.baseUrl}. Both are overridable for tests.
+     */
+    public record Auth(
+            @DefaultValue("http://localhost:5173") String publicUrl,
+            @DefaultValue("") String clientId,
+            @DefaultValue("") String clientSecret,
+            @DefaultValue("https://github.com") String webUrl,
+            @DefaultValue("false") boolean secureCookies) {
+
+        public boolean configured() {
+            return !clientId.isBlank() && !clientSecret.isBlank();
+        }
+    }
 
     public record GitHub(
             @DefaultValue("https://api.github.com") String baseUrl,

@@ -34,7 +34,8 @@ class GitHubGraphQlClientTest {
                         Duration.ofMillis(1), minRemaining),
                 new FirstMergeProperties.Sync("x", List.of("good first issue"), Duration.ofDays(365), 10, 4,
                         Duration.ofDays(21)),
-                new FirstMergeProperties.Health(Duration.ofDays(90), 3, 5));
+                new FirstMergeProperties.Health(Duration.ofDays(90), 3, 5),
+                new FirstMergeProperties.Auth("http://localhost", "", "", "https://github.com", false));
         return new GitHubGraphQlClient(RestClient.builder(), props, d -> {});
     }
 
@@ -107,7 +108,8 @@ class GitHubGraphQlClientTest {
                         Duration.ofMillis(1), 100),
                 new FirstMergeProperties.Sync("x", List.of("good first issue"), Duration.ofDays(365), 10, 4,
                         Duration.ofDays(21)),
-                new FirstMergeProperties.Health(Duration.ofDays(90), 3, 5));
+                new FirstMergeProperties.Health(Duration.ofDays(90), 3, 5),
+                new FirstMergeProperties.Auth("http://localhost", "", "", "https://github.com", false));
         var c = new GitHubGraphQlClient(RestClient.builder(), props, d -> sleeps.incrementAndGet());
         assertThatThrownBy(() -> c.query("q", Map.of())).isInstanceOf(GitHubException.class);
         gh.verify(3, postRequestedFor(urlEqualTo("/graphql")));

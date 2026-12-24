@@ -1,5 +1,10 @@
 import { Check } from 'lucide-react'
+import { lazy, Suspense } from 'react'
+import { hasSessionHint } from '@/lib/auth'
 import { cn } from '@/lib/utils'
+import { SignInLink } from './SignInLink'
+
+const Account = lazy(() => import('./Account'))
 
 const STEPS = [
   { name: 'Pick', ready: true },
@@ -68,6 +73,13 @@ export function Header({ updatedAgo, current = 0 }: { updatedAgo?: string; curre
             <Check aria-hidden className="size-3.5 text-mint" />
             Data updated {updatedAgo}
           </p>
+        )}
+        {hasSessionHint() ? (
+          <Suspense fallback={null}>
+            <Account />
+          </Suspense>
+        ) : (
+          <SignInLink failed={new URLSearchParams(window.location.search).get('login') === 'failed'} />
         )}
       </div>
     </header>

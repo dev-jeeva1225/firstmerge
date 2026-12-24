@@ -1,5 +1,5 @@
 import { lazy, Suspense } from 'react'
-import { domAnimation, LazyMotion, MotionConfig } from 'motion/react'
+import { LazyMotion, MotionConfig } from 'motion/react'
 import { QueryClient, QueryClientProvider, useQuery } from '@tanstack/react-query'
 import { Header } from '@/components/Header'
 import { Button } from '@/components/ui/button'
@@ -10,6 +10,8 @@ import { useRoute } from '@/lib/route'
 import { PickScreen } from '@/screens/PickScreen'
 
 // The tour screen is its own chunk: a visitor who only picks never downloads it.
+const loadMotionFeatures = () => import('@/lib/motion-features').then((m) => m.default)
+
 const UnderstandScreen = lazy(() => import('@/screens/UnderstandScreen').then((m) => ({ default: m.UnderstandScreen })))
 
 const queryClient = new QueryClient({
@@ -20,7 +22,7 @@ export default function App() {
   return (
     <QueryClientProvider client={queryClient}>
       {/* Only the DOM animation features are loaded (smaller bundle); reducedMotion follows the OS setting. */}
-      <LazyMotion features={domAnimation} strict>
+      <LazyMotion features={loadMotionFeatures} strict>
         <MotionConfig reducedMotion="user">
           <Shell />
         </MotionConfig>
