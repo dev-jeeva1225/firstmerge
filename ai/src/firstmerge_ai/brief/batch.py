@@ -513,8 +513,9 @@ query($owner: String!, $name: String!) {
 class GitHubSource:
     """Reads GitHub with the job's token. Paths go in as variables, never into query text."""
 
-    def __init__(self, http: httpx.Client):
+    def __init__(self, http: httpx.Client, max_download_seconds: float = 180):
         self.http = http
+        self.max_download_seconds = max_download_seconds
 
     def _query(self, query: str, variables: dict) -> dict:
         data = graphql(self.http, query, variables)
@@ -554,7 +555,7 @@ class GitHubSource:
         return texts
 
     def checkout(self, repo: str, sha: str) -> Path:
-        return checkout(self.http, repo, sha)
+        return checkout(self.http, repo, sha, self.max_download_seconds)
 
 
 def main() -> None:
