@@ -1,0 +1,111 @@
+{
+ "schemaVersion": 1,
+ "kind": "keyword",
+ "repo": "commons-app/apps-android-commons",
+ "issue": 171,
+ "title": "Fix Lint errors/warnings",
+ "commitSha": "c3441576ae2e8a624ba1873dbf2ee5a7e726babb",
+ "createdAt": "2026-12-24T05:06:30.116309Z",
+ "files": [
+  {
+   "path": "app/src/main/java/fr/free/nrw/commons/upload/worker/UploadErrors.kt",
+   "startLine": 11,
+   "endLine": 34,
+   "terms": [
+    "fix",
+    "errors",
+    "there",
+    "them"
+   ],
+   "blobOid": "99d2fd8e925f1038d5431e9103bcf9f2b526fe89",
+   "snippet": [
+    "import java.util.concurrent.TimeUnit",
+    "",
+    "/**",
+    " * Returns the error code of a failed upload,",
+    " * or the exception message if there is no code.",
+    " *",
+    " * UploadClient throws an IOException containing the server error code,",
+    " * which may be wrapped in a RuntimeException by blockingSingle().",
+    " */",
+    "internal fun Throwable.uploadErrorCode(): String? {",
+    "    val cause = cause",
+    "    return if (this !is IOException && cause is IOException) cause.message else message",
+    "}",
+    "",
+    "/**",
+    " * Server error codes that retrying the same file with the same name can never fix.",
+    " * Most of them come from UploadBase::convertVerifyErrorToStatus() in MediaWiki.",
+    " * verification-error is left out, because a chunk damaged during the upload can cause it,",
+    " * and uploading the file again can then succeed.",
+    " */",
+    "private val permanentUploadErrors =",
+    "    setOf(",
+    "        \"filename-tooshort\",",
+    "        \"illegal-filename\","
+   ]
+  },
+  {
+   "path": "app/src/main/java/fr/free/nrw/commons/actions/CaptchaSolver.kt",
+   "startLine": 1,
+   "endLine": 13,
+   "terms": [
+    "solve",
+    "there"
+   ],
+   "blobOid": "936659b9756774406d30b3f9f6314d2589b0b7d9",
+   "snippet": [
+    "package fr.free.nrw.commons.actions",
+    "",
+    "/**",
+    " * Asks the user to solve a CAPTCHA that the wiki wants before it accepts an edit.",
+    " */",
+    "fun interface CaptchaSolver {",
+    "    /**",
+    "     * Blocks until the user solved or closed the CAPTCHA.",
+    "     * @param siteKey hCaptcha site key from the refused edit",
+    "     * @return the token to send as captchaword, or null when there is none",
+    "     */",
+    "    fun solve(siteKey: String): String?",
+    "}"
+   ]
+  },
+  {
+   "path": "app/src/main/java/fr/free/nrw/commons/upload/conversion/EncoderOutput.kt",
+   "startLine": 20,
+   "endLine": 43,
+   "terms": [
+    "little",
+    "would",
+    "there"
+   ],
+   "blobOid": "9bdb39484a5dc13204e8d0aecb4f91da30da58b6",
+   "snippet": [
+    "    info: MediaCodec.BufferInfo,",
+    "    onFormat: (MediaFormat) -> Unit,",
+    "    onSample: (ByteBuffer, MediaCodec.BufferInfo) -> Unit,",
+    "): Boolean {",
+    "    // Wait a little for the first piece only, then take what is already there",
+    "    var waitUs = CODEC_WAIT_US",
+    "    while (true) {",
+    "        val index = encoder.dequeueOutputBuffer(info, waitUs)",
+    "        waitUs = 0",
+    "        when {",
+    "            index == MediaCodec.INFO_TRY_AGAIN_LATER -> return false",
+    "            index == MediaCodec.INFO_OUTPUT_FORMAT_CHANGED -> onFormat(encoder.outputFormat)",
+    "            index >= 0 -> {",
+    "                val isConfig = info.flags and MediaCodec.BUFFER_FLAG_CODEC_CONFIG != 0",
+    "                if (!isConfig && info.size > 0) {",
+    "                    onSample(checkNotNull(encoder.getOutputBuffer(index)), info)",
+    "                }",
+    "                val last = info.flags and MediaCodec.BUFFER_FLAG_END_OF_STREAM != 0",
+    "                encoder.releaseOutputBuffer(index, false)",
+    "                if (last) {",
+    "                    return true",
+    "                }",
+    "            }",
+    "            // Other values, such as the old \"output buffers changed\", need nothing: keep going"
+   ]
+  }
+ ]
+}

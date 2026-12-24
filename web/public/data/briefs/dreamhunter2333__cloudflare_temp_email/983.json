@@ -1,0 +1,45 @@
+{
+ "schemaVersion": 1,
+ "repo": "dreamhunter2333/cloudflare_temp_email",
+ "issue": 983,
+ "title": "[Feature] 账号设置邮件黑名单垃圾箱",
+ "commitSha": "e03b67f3ec918b80869c8c54495f83cc50f7c7e1",
+ "promptVersion": "brief-1.1.0",
+ "provider": "gemini",
+ "model": "gemini-flash-lite-latest",
+ "createdAt": "2026-12-23T18:54:11.864845Z",
+ "issueUpdatedAt": "2026-04-15T17:21:11Z",
+ "summary": "The user is requesting a feature to add a spam/trash bin for blacklisted email addresses in account settings rather than completely dropping them. The relevant frontend view files and backend code handle user settings and mail filtering.",
+ "files": [
+  {
+   "path": "frontend/src/views/admin/UserOauth2Settings.vue",
+   "role": "read",
+   "startLine": 33,
+   "endLine": 42,
+   "why": "Shows how user settings and configurations are fetched and saved in settings views.",
+   "blobOid": "6826118ca04ea6fe7c03b6e512431202b3c55e07",
+   "snippet": [
+    "const fetchData = async () => {",
+    "    try {",
+    "        const res = await api.fetch(`/admin/user_oauth2_settings`)",
+    "        Object.assign(userOauth2Settings.value, res)",
+    "    } catch (error) {",
+    "        message.error((error as Error).message || \"error\");",
+    "    }",
+    "}",
+    "",
+    "const save = async () => {"
+   ]
+  }
+ ],
+ "flow": [
+  "User navigates to settings view",
+  "Frontend fetches current settings via API",
+  "User updates blacklist or blocking rules"
+ ],
+ "steps": [
+  "Locate the user settings views in the frontend codebase",
+  "Identify where email blacklist and keyword settings are handled",
+  "Propose a new spam or trash bin option for blocked emails"
+ ]
+}

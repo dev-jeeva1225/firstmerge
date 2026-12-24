@@ -21,6 +21,9 @@ class StubIntersectionObserver {
 }
 globalThis.IntersectionObserver ??= StubIntersectionObserver as unknown as typeof IntersectionObserver
 
+// jsdom logs "not implemented" for scrollTo; the app only uses it to reset the page.
+window.scrollTo = () => {}
+
 afterEach(() => {
   cleanup()
   window.localStorage.clear()

@@ -102,4 +102,28 @@ describe('PickScreen', () => {
     await waitFor(() => expect(panel).toHaveTextContent('acme/slow-java'))
     expect(scroller.scrollTop).toBe(0)
   })
+
+  it('offers the guided tour when the best issue has one', () => {
+    window.history.replaceState(null, '', '/?stacks=Java')
+    render(<PickScreen catalog={catalog} tours={{ full: new Set(['acme/fast-java#11']), keyword: new Set() }} />)
+    const panel = screen.getByRole('complementary', { name: 'Best match' })
+    expect(within(panel).getByRole('link', { name: /understand this issue/i })).toHaveAttribute(
+      'href',
+      '/understand/acme/fast-java/11',
+    )
+    expect(within(panel).getByRole('link', { name: /or open it on github/i })).toBeInTheDocument()
+  })
+
+  it('prefers an issue with a full tour, and sends others with a page to it', () => {
+    window.history.replaceState(null, '', '/?stacks=Java')
+    // #11 is the usual best match (fewest comments); #10 has the only full tour, so it wins.
+    const tours = { full: new Set(['acme/fast-java#10']), keyword: new Set(['acme/fast-java#11']) }
+    render(<PickScreen catalog={catalog} tours={tours} />)
+    const panel = screen.getByRole('complementary', { name: 'Best match' })
+    expect(within(panel).getByRole('link', { name: /understand this issue/i })).toHaveAttribute(
+      'href',
+      '/understand/acme/fast-java/10',
+    )
+    expect(within(panel).getByRole('link', { name: /quiet issue/i })).toHaveAttribute('href', '/understand/acme/fast-java/11')
+  })
 })

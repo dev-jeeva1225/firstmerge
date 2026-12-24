@@ -1,0 +1,80 @@
+{
+ "schemaVersion": 1,
+ "repo": "lance-format/lance",
+ "issue": 1211,
+ "title": "Merge with more than a single column for `left_on` possible?",
+ "commitSha": "2f6b5fdc3bb59e608ecd52d53dea6188e535e101",
+ "promptVersion": "brief-1.1.0",
+ "provider": "gemini",
+ "model": "gemini-flash-lite-latest",
+ "createdAt": "2026-12-23T18:53:47.388518Z",
+ "issueUpdatedAt": "2026-12-03T01:48:08Z",
+ "summary": "The issue discusses supporting multiple columns for `left_on` and `right_on` during merge/merge-insert operations. The relevant logic for schema validation, merging, and route planning for merge inserts lives in rust/lance/src/dataset/write/merge_insert.rs and related modules.",
+ "files": [
+  {
+   "path": "rust/lance/src/dataset/write/merge_insert.rs",
+   "role": "read",
+   "startLine": 16,
+   "endLine": 25,
+   "why": "Explains the key column assumptions and requirements for merge inserts.",
+   "blobOid": "a5d8e1ed59f094328b251df2e08e131c72df4d3a",
+   "snippet": [
+    "//! key columns are identical in both the source and the target.  This means that you will need some kind of",
+    "//! meaningful key column to be able to perform a merge insert.",
+    "//!",
+    "//! On stable-row-id V2 tables that opt into `lance.row_lineage.spill`, the V2",
+    "//! row-rewrite plan spills carried row ids and creation versions above the",
+    "//! table's inline budget. Updated and inserted rows are written to separate",
+    "//! fragments so inserts retain commit-assigned lineage through conflict retries.",
+    "//! Spilling is disabled by default and does not rewrite existing fragments.",
+    "",
+    "// Internal column name for the merge action. Using \"__action\" to avoid collisions with user columns."
+   ]
+  },
+  {
+   "path": "rust/lance/src/dataset/write/merge_insert/route.rs",
+   "role": "read",
+   "startLine": 56,
+   "endLine": 81,
+   "why": "Handles routing and classification of merge insert keys and schemas.",
+   "blobOid": "75147c49fc1930611973ca929bcfbec72567275f",
+   "snippet": [
+    "    /// Carries every join key, but other columns do not match the dataset.",
+    "    /// Enough for a merge that neither updates nor inserts, which reads only",
+    "    /// the keys.",
+    "    KeysUsable,",
+    "    /// None of the above, e.g. a partially supplied struct. Only the legacy",
+    "    /// engine takes it, which validates it on its own terms.",
+    "    Unplannable,",
+    "}",
+    "",
+    "/// A merge the legacy engine cannot express. Only reachable for a",
+    "/// [`SourceShape::Unplannable`] source; the plan engine runs these merges for",
+    "/// the other shapes.",
+    "///",
+    "/// Kept as a value, not an error from [`resolve_route`], so each entry point",
+    "/// keeps its own error: `explain_plan` and `analyze_plan` reject any legacy",
+    "/// route themselves, and the structured report records this one as a failed",
+    "/// execution.",
+    "#[derive(Debug, Clone, Copy, PartialEq, Eq)]",
+    "pub(super) enum Rejection {",
+    "    /// `when_matched(Delete)` with inserts from a partial-schema source.",
+    "    PartialDeleteWithInsert,",
+    "    /// Deleting unmatched target rows while patching a partial-schema source.",
+    "    PartialDeleteBySource,",
+    "}",
+    "",
+    "impl Rejection {"
+   ]
+  }
+ ],
+ "flow": [
+  "Check the merge insert documentation and schema checks to understand how join keys are parsed.",
+  "Inspect the route and merger logic to see where single vs multiple key columns are assumed or restricted."
+ ],
+ "steps": [
+  "Open the merge_insert files to locate where `left_on` or key columns are checked or validated.",
+  "Review how schema fields and columns are matched between source and target datasets.",
+  "Determine how extending single key column logic to a list or vector of columns would fit into the current builder and router structures."
+ ]
+}

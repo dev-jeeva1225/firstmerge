@@ -257,6 +257,13 @@ class TestSource:
             extract_sources(reader, tmp_path)
             reader.finish()
 
+    def test_a_download_past_its_time_limit_stops(self):
+        from firstmerge_ai.evals.source import DownloadTooSlow, _deadline
+
+        with pytest.raises(DownloadTooSlow):
+            list(_deadline(iter([b"a", b"b"]), max_seconds=-1))
+        assert list(_deadline(iter([b"a", b"b"]), max_seconds=None)) == [b"a", b"b"]
+
     def test_publish_keeps_a_snapshot_another_worker_finished(self, tmp_path):
         dest = tmp_path / "dest"
         dest.mkdir()

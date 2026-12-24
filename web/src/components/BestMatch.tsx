@@ -1,16 +1,27 @@
-import { ArrowUpRight, ChevronRight, Clock, MessageCircle, Puzzle } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, ChevronRight, Clock, MessageCircle, Puzzle } from 'lucide-react'
 import { type ReactNode, useEffect, useRef } from 'react'
 import { AnimatePresence } from 'motion/react'
 import * as m from 'motion/react-m'
 import { buttonVariants } from '@/components/ui/button-variants'
-import { issueUrl, type Repo, type Stack } from '@/lib/catalog'
+import { briefKey, type Tours } from '@/lib/brief'
+import { type Issue, issueUrl, type Repo, type Stack } from '@/lib/catalog'
 import { bestIssue, formatAgo, formatHours, formatRate } from '@/lib/health'
+import { onLinkClick, understandPath } from '@/lib/route'
 import { cn, trackPointer } from '@/lib/utils'
 
-type Props = { repo?: Repo; stacks: ReadonlySet<Stack> }
+type Props = { repo?: Repo; stacks: ReadonlySet<Stack>; tours: Tours }
+
+/** Which Understand page an unclaimed issue has: a full AI tour, a keyword page, or none. */
+function tourOf(tours: Tours, repo: Repo, issue: Issue): 'full' | 'keyword' | null {
+  if (issue.claimed) return null
+  const key = briefKey(repo.fullName, issue.number)
+  return tours.full.has(key) ? 'full' : tours.keyword.has(key) ? 'keyword' : null
+}
+
+const bestFor = (repo: Repo, tours: Tours) => bestIssue(repo, (i) => tourOf(tours, repo, i) === 'full')
 
 /** The side panel: one best issue for the chosen repo, why it is a good fit, and the rest. */
-export function BestMatch({ repo, stacks }: Props) {
+export function BestMatch({ repo, stacks, tours }: Props) {
   const scroller = useRef<HTMLDivElement>(null)
   // A new repo starts at the top, so its best match is never hidden above the fold.
   useEffect(() => {
@@ -31,22 +42,22 @@ export function BestMatch({ repo, stacks }: Props) {
             transition={{ duration: 0.25, ease: [0.2, 0.8, 0.2, 1] }}
             className="flex flex-col gap-3.5"
           >
-            {repo ? <Panel repo={repo} stacks={stacks} /> : <Empty />}
+            {repo ? <Panel repo={repo} stacks={stacks} tours={tours} /> : <Empty />}
           </m.div>
         </AnimatePresence>
       </div>
       {/* A short announcement instead of a live region over the whole panel. */}
       <p role="status" className="sr-only">
-        {announcement(repo)}
+        {announcement(tours, repo)}
       </p>
     </aside>
   )
 }
 
-function announcement(repo?: Repo): string {
+function announcement(tours: Tours, repo?: Repo): string {
   if (!repo) return 'No repo matches these skills.'
   if (repo.closedToOutsiders) return `${repo.fullName}: closed to outsiders.`
-  const best = bestIssue(repo)
+  const best = bestFor(repo, tours)
   return best ? `${repo.fullName}: best issue #${best.number}, ${best.title}` : `${repo.fullName}: no free beginner issues.`
 }
 
@@ -54,7 +65,8 @@ function Empty() {
   return <p className="text-soft">No repo matches these skills yet. Pick another stack.</p>
 }
 
-function Panel({ repo, stacks }: { repo: Repo; stacks: ReadonlySet<Stack> }) {
+function Panel({ repo, stacks, tours }: Props & { repo: Repo }) {
+  const tourFor = (issue: Issue) => tourOf(tours, repo, issue)
   if (repo.closedToOutsiders) {
     return (
       <Card ribbon="HIDDEN" muted>
@@ -66,7 +78,7 @@ function Panel({ repo, stacks }: { repo: Repo; stacks: ReadonlySet<Stack> }) {
       </Card>
     )
   }
-  const best = bestIssue(repo)
+  const best = bestFor(repo, tours)
   const others = repo.issues.filter((i) => i !== best)
   const matched = repo.stack.filter((s) => stacks.has(s as Stack))
   return (
@@ -91,14 +103,52 @@ function Panel({ repo, stacks }: { repo: Repo; stacks: ReadonlySet<Stack> }) {
               {formatAgo(best.updatedAt)}
             </Why>
           </ul>
-          <a href={issueUrl(repo, best)} target="_blank" rel="noopener noreferrer" className={cn(buttonVariants(), 'shine group')}>
-            Open the issue on GitHub{' '}
-            <ArrowUpRight
-              aria-hidden
-              className="size-4 transition-transform duration-300 ease-out-soft group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-            />
-          </a>
-          <p className="mt-2.5 text-xs text-mute">Guided code tours for each issue arrive in the next release.</p>
+          {tourFor(best) ? (
+            <>
+              <a
+                href={understandPath(repo.fullName, best.number)}
+                onClick={onLinkClick}
+                className={cn(buttonVariants(), 'shine group')}
+              >
+                Understand this issue{' '}
+                <ArrowRight
+                  aria-hidden
+                  className="size-4 transition-transform duration-300 ease-out-soft group-hover:translate-x-0.5"
+                />
+              </a>
+              <p className="mt-2.5 text-xs text-mute">
+                {tourFor(best) === 'full'
+                  ? 'A guided tour of the exact code, about three minutes.'
+                  : 'No AI tour yet: the files most likely involved, from a keyword match.'}{' '}
+                <a
+                  href={issueUrl(repo, best)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-soft underline-offset-2 hover:underline"
+                >
+                  Or open it on GitHub
+                </a>
+              </p>
+            </>
+          ) : (
+            <>
+              <a
+                href={issueUrl(repo, best)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={cn(buttonVariants(), 'shine group')}
+              >
+                Open the issue on GitHub{' '}
+                <ArrowUpRight
+                  aria-hidden
+                  className="size-4 transition-transform duration-300 ease-out-soft group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                />
+              </a>
+              <p className="mt-2.5 text-xs text-mute">
+                The Understand page for this issue is not built yet. Pages are built every few hours.
+              </p>
+            </>
+          )}
         </Card>
       ) : repo.issues.length === 0 ? (
         <Card ribbon="NO ISSUES" muted>
@@ -125,9 +175,9 @@ function Panel({ repo, stacks }: { repo: Repo; stacks: ReadonlySet<Stack> }) {
                 transition={{ duration: 0.35, delay: Math.min(0.2 + i * 0.05, 0.6), ease: [0.2, 0.8, 0.2, 1] }}
               >
                 <a
-                  href={issueUrl(repo, issue)}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  {...(tourFor(issue)
+                    ? { href: understandPath(repo.fullName, issue.number), onClick: onLinkClick }
+                    : { href: issueUrl(repo, issue), target: '_blank', rel: 'noopener noreferrer' })}
                   className="group relative grid gap-0.5 rounded-xl border border-line bg-bg2 py-[11px] pr-8 pl-3 transition duration-200 ease-out-soft hover:-translate-y-0.5 hover:border-line2 hover:bg-card2 hover:shadow-[0_10px_24px_-14px_#000] focus-visible:outline-2 focus-visible:outline-mint"
                 >
                   <ChevronRight
@@ -143,6 +193,9 @@ function Panel({ repo, stacks }: { repo: Repo; stacks: ReadonlySet<Stack> }) {
                       <span className="rounded-full border border-line px-2 py-0.5 text-mute line-through">claimed</span>
                     ) : (
                       <span className="rounded-full border border-mint/35 px-2 py-0.5 text-mint">unclaimed</span>
+                    )}
+                    {tourFor(issue) === 'full' && (
+                      <span className="rounded-full border border-sky/40 px-2 py-0.5 text-sky">guided tour</span>
                     )}
                   </span>
                 </a>

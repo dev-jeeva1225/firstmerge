@@ -74,8 +74,15 @@ export function defaultRepo(repos: Repo[], stacks: ReadonlySet<Stack>): Repo | u
  * The issue to suggest: unclaimed, least discussed (fewer comments usually means nobody is
  * half-way through it), then most recently updated.
  */
-export function bestIssue(repo: Repo): Issue | undefined {
+/**
+ * The issue to suggest first: one with a full guided tour when the repo has any (D21), then
+ * the fewest comments, then the most recently updated.
+ */
+export function bestIssue(repo: Repo, hasFullTour: (issue: Issue) => boolean = () => false): Issue | undefined {
   return [...openIssues(repo)].sort(
-    (a, b) => a.commentCount - b.commentCount || Date.parse(b.updatedAt) - Date.parse(a.updatedAt),
+    (a, b) =>
+      Number(hasFullTour(b)) - Number(hasFullTour(a)) ||
+      a.commentCount - b.commentCount ||
+      Date.parse(b.updatedAt) - Date.parse(a.updatedAt),
   )[0]
 }

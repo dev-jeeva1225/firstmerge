@@ -1,0 +1,104 @@
+{
+ "schemaVersion": 1,
+ "kind": "keyword",
+ "repo": "dreamhunter2333/cloudflare_temp_email",
+ "issue": 790,
+ "title": "[Feature]支持配置发送邮件的模板功能",
+ "commitSha": "e03b67f3ec918b80869c8c54495f83cc50f7c7e1",
+ "createdAt": "2026-12-24T05:06:01.835572Z",
+ "files": [
+  {
+   "path": "vitepress-docs/docs/[locale]/guide/features/[feature].paths.ts",
+   "startLine": 4,
+   "endLine": 15,
+   "terms": [
+    "feature"
+   ],
+   "blobOid": "49b8fe25613ae3f3a64aeb3f01b078c306ae15b2",
+   "snippet": [
+    "",
+    "export default {",
+    "  paths() {",
+    "    return locales.flatMap(locale => {",
+    "      const folder = new URL(`../../../${locale}/guide/feature/`, import.meta.url)",
+    "      return readdirSync(folder).filter(file => file.endsWith('.md')).map(file => ({",
+    "        params: { locale, feature: file.slice(0, -3) },",
+    "        content: `<!-- @include: @/${locale}/guide/feature/${file} -->`,",
+    "      }))",
+    "    })",
+    "  },",
+    "}"
+   ]
+  },
+  {
+   "path": "vitepress-docs/docs/.vitepress/en.ts",
+   "startLine": 67,
+   "endLine": 90,
+   "terms": [
+    "feature"
+   ],
+   "blobOid": "210cc5fb6cd1e7ea71fad41ca5be5d4d8b2de27d",
+   "snippet": [
+    "            link: '/en/guide/quick-start',",
+    "            activeMatch: '^/en/guide/(?!features/)'",
+    "        },",
+    "        {",
+    "            text: 'Feature guide',",
+    "            link: '/en/guide/features/overview',",
+    "            activeMatch: '^/en/guide/features/'",
+    "        },",
+    "        {",
+    "            text: 'Service Status',",
+    "            link: '/en/status',",
+    "        },",
+    "        {",
+    "            text: 'Reference',",
+    "            link: '/en/reference',",
+    "        },",
+    "        {",
+    "            text: process.env.TAG_NAME || `v${version}`,",
+    "            items: [",
+    "                {",
+    "                    text: 'CHANGELOG',",
+    "                    link: 'https://github.com/dreamhunter2333/cloudflare_temp_email/blob/main/CHANGELOG.md'",
+    "                },",
+    "                {"
+   ]
+  },
+  {
+   "path": "vitepress-docs/docs/.vitepress/config.ts",
+   "startLine": 45,
+   "endLine": 68,
+   "terms": [
+    "feature"
+   ],
+   "blobOid": "2a304e5b9b1579d0a99dbaf222f806641eeacdb6",
+   "snippet": [
+    "    ['meta', { name: 'twitter:image', content: 'https://temp-mail-docs.awsl.uk/logo.png' }],",
+    "  ],",
+    "  transformPageData(pageData) {",
+    "    if (pageData.relativePath.includes('/guide/features/')) {",
+    "      return { filePath: pageData.relativePath.replace('/guide/features/', '/guide/feature/') }",
+    "    }",
+    "  },",
+    "  transformHead({ pageData, siteData }) {",
+    "    const [lang, ...parts] = pageData.relativePath.replace('/guide/features/', '/guide/feature/').split('/')",
+    "    const isRoot = pageData.relativePath === 'index.md'",
+    "    if (!isRoot && !(lang in locales)) return []",
+    "    const path = parts.join('/').replace(/(^|\\/)index\\.md$/, '$1').replace(/\\.md$/, '')",
+    "    const canonical = siteUrl + '/' + (isRoot ? 'zh' : lang) + '/' + path",
+    "    const title = pageData.title ? pageData.title + ' | ' + siteData.title : siteData.title",
+    "    const description = pageData.description || (isRoot && zh.description) || siteData.description",
+    "    const alternate = (language: string, href: string): HeadConfig =>",
+    "      ['link', { rel: 'alternate', hreflang: language, href }]",
+    "    return [",
+    "      ['link', { rel: 'canonical', href: canonical }],",
+    "      ['meta', { property: 'og:title', content: title }],",
+    "      ['meta', { property: 'og:url', content: canonical }],",
+    "      ['meta', { name: 'twitter:title', content: title }],",
+    "      ['meta', { name: 'twitter:description', content: description }],",
+    "      ...(isRoot ? (zh.head ?? []) : []),"
+   ]
+  }
+ ]
+}

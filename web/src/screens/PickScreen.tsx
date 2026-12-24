@@ -3,6 +3,7 @@ import { AnimatePresence } from 'motion/react'
 import * as m from 'motion/react-m'
 import { type CSSProperties, type ReactNode, useEffect, useMemo, useState } from 'react'
 import { BestMatch } from '@/components/BestMatch'
+import { NO_TOURS, type Tours } from '@/lib/brief'
 import { Constellation } from '@/components/Constellation'
 import { NumberTicker } from '@/components/NumberTicker'
 import { RepoList } from '@/components/RepoList'
@@ -15,7 +16,8 @@ import { cn } from '@/lib/utils'
 
 type View = 'map' | 'list'
 
-export function PickScreen({ catalog }: { catalog: Catalog }) {
+/** `tours` says which issues have a full guided tour and which have a keyword page. */
+export function PickScreen({ catalog, tours = NO_TOURS }: { catalog: Catalog; tours?: Tours }) {
   const [stacks, setStacks] = useState<Set<Stack>>(() => readStacks())
   const [selectedName, setSelectedName] = useState<string | undefined>(() => readRepo())
   const [view, setView] = useState<View>(() =>
@@ -105,7 +107,7 @@ export function PickScreen({ catalog }: { catalog: Catalog }) {
             )}
           </m.div>
         </AnimatePresence>
-        <BestMatch repo={selected} stacks={stacks} />
+        <BestMatch repo={selected} stacks={stacks} tours={tours} />
       </div>
     </section>
   )

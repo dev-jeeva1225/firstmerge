@@ -1,10 +1,16 @@
+import { lazy, Suspense } from 'react'
 import { domAnimation, LazyMotion, MotionConfig } from 'motion/react'
 import { QueryClient, QueryClientProvider, useQuery } from '@tanstack/react-query'
 import { Header } from '@/components/Header'
 import { Button } from '@/components/ui/button'
+import { fetchReady } from '@/lib/brief'
 import { fetchCatalog } from '@/lib/catalog'
 import { formatAgo } from '@/lib/health'
+import { useRoute } from '@/lib/route'
 import { PickScreen } from '@/screens/PickScreen'
+
+// The tour screen is its own chunk: a visitor who only picks never downloads it.
+const UnderstandScreen = lazy(() => import('@/screens/UnderstandScreen').then((m) => ({ default: m.UnderstandScreen })))
 
 const queryClient = new QueryClient({
   defaultOptions: { queries: { staleTime: 10 * 60_000, retry: 2, refetchOnWindowFocus: false } },
@@ -24,7 +30,8 @@ export default function App() {
 }
 
 function Shell() {
-  const catalog = useQuery({ queryKey: ['catalog'], queryFn: ({ signal }) => fetchCatalog(signal) })
+  const route = useRoute()
+  const catalog = useCatalog()
   return (
     <>
       <a
@@ -33,8 +40,29 @@ function Shell() {
       >
         Skip to content
       </a>
-      <Header updatedAgo={catalog.data ? formatAgo(catalog.data.generatedAt) : undefined} />
+      <Header
+        updatedAgo={catalog.data ? formatAgo(catalog.data.generatedAt) : undefined}
+        current={route.name === 'understand' ? 1 : 0}
+      />
       <main id="main" className="mx-auto max-w-[1240px] px-4 pt-7 pb-24 sm:px-6">
+        {/* A tour needs only its own file, so it never waits for the catalogue. */}
+        {route.name === 'understand' ? (
+          <Suspense fallback={<p role="status" className="sr-only">Loading the tour…</p>}>
+            <UnderstandScreen key={`${route.repo}#${route.issue}`} repo={route.repo} issue={route.issue} />
+          </Suspense>
+        ) : (
+          <Pick catalog={catalog} />
+        )}
+      </main>
+    </>
+  )
+}
+
+function Pick({ catalog }: { catalog: ReturnType<typeof useCatalog> }) {
+  // Which issues have a tour. If this small file fails, the page still works without tours.
+  const tours = useQuery({ queryKey: ['tours'], queryFn: ({ signal }) => fetchReady(signal), retry: 1 })
+  return (
+    <>
         {catalog.isPending && <Loading />}
         {catalog.isError && (
           <div role="alert" className="card mx-auto mt-16 max-w-md p-6 text-center">
@@ -51,11 +79,12 @@ function Shell() {
             not pass validation. The numbers below leave them out.
           </p>
         )}
-        {catalog.data && <PickScreen catalog={catalog.data} />}
-      </main>
+        {catalog.data && <PickScreen catalog={catalog.data} tours={tours.data} />}
     </>
   )
 }
+
+const useCatalog = () => useQuery({ queryKey: ['catalog'], queryFn: ({ signal }) => fetchCatalog(signal) })
 
 function Loading() {
   return (

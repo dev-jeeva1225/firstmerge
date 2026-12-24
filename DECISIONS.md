@@ -276,3 +276,66 @@ Each entry: what we chose, why, what else we considered, and how to say it in an
   - Generate on first click: slow, needs a server awake, and is open to quota abuse.
 - **Not yet:** Ollama in Actions as the last fallback (PLAN §8), and Shiki tokens for the snippets (Phase 3d renders them).
 - **Interview:** "Briefs are a build artifact, not a request. A cron job builds them, checks them against the code with git blob ids, and commits static JSON, so a stranger reading a brief never wakes a server."
+
+## D20. The Understand tour: Shiki in the browser as tokens, never HTML
+- **What:** Phase 3d. A new screen at `/understand/<owner>/<repo>/<n>` shows one brief as a guided tour:
+  - a list of stops (one per cited file, "change" files tagged);
+  - the cited lines with real line numbers and syntax colours;
+  - a guide per stop with the model's reason and a permalink to those lines at the brief's commit;
+  - "How the code flows" as a timeline with a moving beam, "Your plan" as numbered steps, and one primary action: claim the issue on GitHub.
+  - The Pick screen's best match now says "Understand this issue" when a tour exists, and other issues with a tour carry a "guided tour" tag.
+- **Why Shiki in the browser (a change from PLAN §4, which said the pipeline would store highlighted HTML):**
+  - Highlighted HTML in the data would mean trusting markup from a branch that a CI job writes from strangers' code and an LLM. One bug in that job would become XSS for every visitor.
+  - Instead Shiki returns tokens (text + colour) and React renders them as text nodes. Nothing from a brief or from Shiki is ever injected as HTML. The `web/CLAUDE.md` rule is now simply "never `dangerouslySetInnerHTML`".
+  - The cost stays off the main page: Shiki uses its JavaScript regex engine (no 600 kB WebAssembly), lives in a lazy chunk with the tour screen, and loads each language only when a snippet needs it (Rust 3 kB gzip, Vue 18 kB). The main chunk is 149 kB gzip, under the 150 kB budget.
+  - Plain text shows at once, and colours arrive a moment later. Highlighting failures fall back to plain text.
+- **Why a tiny router instead of a library:** two screens and one path shape. `useSyncExternalStore` over `popstate` is 40 lines and costs nothing in the bundle. Ctrl/cmd-click still opens a new tab, and "All issues" returns to the Pick screen with the visitor's stacks and repo.
+- **Why `ready.json`:** the Pick screen only needs to know which issues have a tour. The full index (blob ids, failures) is for the batch job and would cost every visitor about ten times the bytes.
+- **Safety and honesty:**
+  - Briefs are parsed with Zod: paths cannot be absolute or contain `..`, the commit must be a sha, a brief must match the issue it was asked for, and the tour list keeps only well-formed keys.
+  - GitHub links are built from validated parts, with path segments encoded.
+  - The page says in plain words that an AI wrote the tour, when, that every pointer was checked, and that it never writes the fix. A "Report a wrong pointer" link opens a prefilled issue.
+- **Fixed during the browser check:**
+  - Long paths pushed the "change" tag out of the stops list (a grid item without `min-w-0`).
+  - A Vue snippet from inside `<script>` stayed uncoloured, because the Vue grammar starts in template mode. Such slices are now coloured as TypeScript.
+- **Alternatives:**
+  - Pre-highlighted HTML from the pipeline: no client cost, but trusts markup from data (above).
+  - highlight.js or Prism: smaller, but weaker grammars than VS Code's TextMate ones, and they also return HTML strings.
+  - Monaco: about 2 MB, far over budget for a read-only view.
+  - React Router or TanStack Router: worth it from about five screens; not yet.
+- **Interview:** "The tour colours code in the browser with Shiki, but as tokens rendered by React, so no HTML from strangers' code or from an LLM ever reaches the DOM. It's a lazy chunk, so the main page didn't grow past budget."
+
+## Phase 3 summary (2026-12-24)
+- **What:** the AI half of FirstMerge, end to end.
+  - An eval set of 159 real beginner issues and their fixes, and a BM25 baseline (3a, D16).
+  - A brief pipeline: BM25 candidates, file outlines, one LLM call, and a validator that checks every cited line and rejects ready-to-paste code (3b, D17).
+  - A prompt iteration measured on dev and confirmed once on holdout (D18).
+  - A batch job that keeps briefs fresh as static JSON on a `data` branch (3c, D19).
+  - The Understand screen (3d, D20).
+- **Why this way:** quality was measured before any LLM call was written, and every brief that reaches a visitor is a static file that has passed the same validator the evals use.
+- **Alternatives considered:** see D16 to D20.
+- **What we learned:**
+  - The first prompt lost to keyword search. The logs showed retrieval, not the model, was the bottleneck, and widening the candidate pool fixed it: holdout recall@3 0.60 (BM25) to 0.69, and recall@1 0.32 to 0.63.
+  - Free tiers move: `gemini-flash-latest` was overloaded all day, and Groq's free tier is 100 requests and 8,000 tokens a minute. The pipeline treats both as normal weather.
+  - Results must state their real cost; a resumed run once reported "0 tokens" until the review caught it.
+- **Interview:** "I built the evaluation before the AI, so when my first prompt lost to a keyword baseline I could see why and fix the real cause. What visitors see is a static, validated tour that never writes the fix."
+
+## D21. Every issue gets an Understand page: tour-first best match, keyword pages, no on-demand tours
+- **Problem (found in review of Phase 3d):** the header promises Pick → Understand → Build → Merge, but only issues with a full AI tour had an Understand step. With 7 tours and 945 issues, almost every best match led straight to GitHub.
+- **What:**
+  1. **Tour-first best match.** Within a repo, an unclaimed issue with a full tour is suggested before the usual rule (fewest comments, then most recent). Repos are still ranked by how they treat newcomers; a tour never makes a cold repo look warm.
+  2. **Keyword pages.** The batch job writes a page for every free issue without a full tour: the top 3 BM25 files at the default branch head, a 24-line window around the line that shares most words with the issue, and the words it matched. No LLM is used, so all 945 pages cost a repo download each and nothing else.
+     - The page says plainly that no AI was used, that on past fixes one of the top three files was right about 6 times in 10 (BM25 holdout recall@3, D18), and to confirm before planning.
+     - It has no "flow" and no model-written plan; "Before you start" lists generic steps that are true for any issue.
+     - Pages are kept fresh with the same blob-id check as tours, and a full tour replaces the page when it is built.
+     - They are written after the LLM jobs, with the time left, for at most 20 repos per run, and they still run when every LLM provider is down.
+  3. **No on-demand tours.** The plan's "generate on click" fallback is removed.
+- **Why, with zero cost as a hard rule:**
+  - Cost here grows with the number of issues, never with the number of visitors: visitors only read static files from a CDN. On-demand generation was the only part that broke this, adding LLM quota per visitor, a sleeping server (about a minute's wait), and an abuse surface.
+  - Free LLM tiers change without notice (D18). Keyword pages are the part of Understand that does not depend on them, so the step keeps working even if every free tier disappears.
+- **Trade-off:** a keyword page is wrong about 4 times in 10. It is labelled, it shows real lines at a real commit, and it is replaced by a tour; a dead step was worse.
+- **Alternatives:**
+  - Hide the Understand step when there is no tour: honest, but the journey breaks for most issues for days.
+  - Show only issues that have tours: hides good issues behind our own backlog.
+  - Generate on click: see above.
+- **Interview:** "The site costs the same for ten visitors or ten thousand, because everything a visitor reads is precomputed. So instead of an on-demand AI fallback, the fallback is a no-AI keyword page with an honest accuracy label, and the AI tour replaces it when it's ready."

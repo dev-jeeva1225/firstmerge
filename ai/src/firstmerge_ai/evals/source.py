@@ -28,6 +28,21 @@ ATTEMPTS = 3
 CACHE = Path(os.environ.get("FIRSTMERGE_CACHE", Path.home() / ".cache" / "firstmerge")) / "src"
 
 
+class DownloadTooSlow(Exception):
+    """A download passed its time limit. Not retried: a huge archive would only fail again."""
+
+
+def _deadline(chunks: Iterator[bytes], max_seconds: float | None) -> Iterator[bytes]:
+    if max_seconds is None:
+        yield from chunks
+        return
+    end = time.monotonic() + max_seconds
+    for chunk in chunks:
+        if time.monotonic() > end:
+            raise DownloadTooSlow(f"took longer than {max_seconds:.0f} s")
+        yield chunk
+
+
 class TruncatedArchive(Exception):
     """The download ended before the end of the gzip stream."""
 
@@ -69,8 +84,11 @@ def extract_sources(stream, dest: Path) -> int:
     return count
 
 
-def checkout(http: httpx.Client, repo: str, sha: str) -> Path:
-    """Returns a folder with the repo's candidate source files at `sha`, downloading once."""
+def checkout(http: httpx.Client, repo: str, sha: str, max_seconds: float | None = None) -> Path:
+    """Returns a folder with the repo's candidate source files at `sha`, downloading once.
+
+    `max_seconds` caps one download, so a single huge repo cannot use up a batch run.
+    """
     dest = CACHE / repo.replace("/", "__") / sha
     if (dest / ".complete").exists():
         return dest
@@ -81,7 +99,7 @@ def checkout(http: httpx.Client, repo: str, sha: str) -> Path:
         try:
             with http.stream("GET", url, timeout=300) as response:
                 response.raise_for_status()
-                reader = Gunzip(response.iter_bytes())
+                reader = Gunzip(_deadline(response.iter_bytes(), max_seconds))
                 extract_sources(reader, work)
                 reader.finish()
             (work / ".complete").touch()

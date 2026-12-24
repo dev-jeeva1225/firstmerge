@@ -45,3 +45,67 @@ export const CATALOG_REPOS: Repo[] = [
   repo('acme/new-ts', { stack: ['TypeScript'], score: null, newcomerPrCount: 1, newcomerMergeRate: null }),
   repo('bigcorp/engine', { closedToOutsiders: true, score: null, issues: [] }),
 ]
+
+/** A brief as the batch job writes it (ai/src/firstmerge_ai/brief/store.py). */
+export function briefJson(over: Record<string, unknown> = {}) {
+  return {
+    schemaVersion: 1,
+    repo: 'acme/fast-java',
+    issue: 11,
+    title: 'Quiet issue',
+    commitSha: 'a'.repeat(40),
+    promptVersion: 'brief-1.1.0',
+    provider: 'gemini',
+    model: 'gemini-flash-lite-latest',
+    createdAt: '2026-12-23T18:53:41.950510Z',
+    issueUpdatedAt: '2026-12-03T01:48:36Z',
+    summary: 'The upload screen asks the queue for its next item even when it is empty.',
+    files: [
+      {
+        path: 'src/main/java/acme/UploadQueue.java',
+        role: 'change',
+        startLine: 6,
+        endLine: 8,
+        why: 'next() reads the first item without checking whether the list is empty.',
+        blobOid: 'b'.repeat(40),
+        snippet: ['    public Item next() {', '        return items.get(0);', '    }'],
+      },
+      {
+        path: 'src/main/java/acme/UploadScreen.java',
+        role: 'read',
+        startLine: 20,
+        endLine: 21,
+        why: 'The screen calls next() when it opens.',
+        blobOid: 'c'.repeat(40),
+        snippet: ['    void open() {', '        show(queue.next());'],
+      },
+    ],
+    flow: ['The screen opens.', 'It asks the queue for the next item.'],
+    steps: ['Find where next() is called.', 'Decide what an empty queue should return.', 'Add a test.'],
+    ...over,
+  }
+}
+
+/** A keyword page as the batch job writes it (no LLM, DECISIONS D21). */
+export function keywordJson(over: Record<string, unknown> = {}) {
+  return {
+    schemaVersion: 1,
+    kind: 'keyword',
+    repo: 'acme/fast-java',
+    issue: 12,
+    title: 'Upload queue crash',
+    commitSha: 'd'.repeat(40),
+    createdAt: '2026-12-24T01:00:00Z',
+    files: [
+      {
+        path: 'src/main/java/acme/UploadQueue.java',
+        startLine: 3,
+        endLine: 5,
+        terms: ['upload', 'queue'],
+        blobOid: 'e'.repeat(40),
+        snippet: ['public class UploadQueue {', '    private final List<Item> items;', ''],
+      },
+    ],
+    ...over,
+  }
+}
