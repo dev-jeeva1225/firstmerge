@@ -205,4 +205,20 @@ class TrackIntegrationTest {
         assertThat(jdbc.sql("SELECT state FROM tracked_pr").query(String.class).single()).isEqualTo("MERGED");
         assertThat(track.refreshOpen(10)).isZero(); // merged PRs are not refreshed again
     }
+
+    @Test
+    void theTrackJobStopsWhenGitHubsRateLimitIsLow() throws Exception {
+        add("https://github.com/acme/shop/pull/91", DEV, 201);
+        jdbc.sql("""
+                INSERT INTO tracked_pr (user_id, repo, number, title, url, state, draft, additions, deletions,
+                    changed_files, created_at, added_at, last_synced_at)
+                VALUES (4242, 'acme/Shop', 92, 't', 'u', 'OPEN', false, 0, 0, 0, now(), now(), now())
+                """).update();
+        jdbc.sql("UPDATE tracked_pr SET last_synced_at = last_synced_at - INTERVAL '2 hours'").update();
+        gh.resetAll();
+        githubReturns(pr("OPEN", "new-dev", "null").replace("\"remaining\": 4900", "\"remaining\": 10"));
+
+        assertThat(track.refreshOpen(10)).isZero();
+        gh.verify(1, postRequestedFor(urlEqualTo("/graphql"))); // stopped after the first refusal
+    }
 }

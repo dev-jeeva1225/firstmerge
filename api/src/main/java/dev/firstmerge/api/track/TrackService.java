@@ -2,6 +2,7 @@ package dev.firstmerge.api.track;
 
 import dev.firstmerge.api.auth.SessionUser;
 import dev.firstmerge.api.github.GitHubException;
+import dev.firstmerge.api.github.RateLimitLowException;
 import java.time.Clock;
 import java.time.Duration;
 import java.time.Instant;
@@ -83,6 +84,10 @@ public class TrackService {
                 refreshRow(id);
                 done++;
             } catch (TrackException e) {
+                if (e.status() == HttpStatus.SERVICE_UNAVAILABLE) {
+                    log.warn("Track job stopped early: GitHub rate limit is low ({} refreshed)", done);
+                    break; // every further call would fail the same way
+                }
                 log.info("Tracked PR {} skipped: {}", id, e.getMessage());
             }
         }
@@ -100,6 +105,8 @@ public class TrackService {
     private java.util.Optional<PrSnapshot> fetch(PrRef ref) {
         try {
             return github.fetch(ref);
+        } catch (RateLimitLowException e) {
+            throw new TrackException(HttpStatus.SERVICE_UNAVAILABLE, "GitHub is busy right now. Try again in an hour.");
         } catch (GitHubException e) {
             log.warn("GitHub read for a tracked PR failed: {}", e.getMessage());
             throw new TrackException(HttpStatus.BAD_GATEWAY, "GitHub did not answer. Try again in a minute.");

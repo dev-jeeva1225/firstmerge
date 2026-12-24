@@ -54,8 +54,10 @@ jobs:
           SPRING_DATASOURCE_USERNAME: ${{ secrets.NEON_USERNAME }}
           SPRING_DATASOURCE_PASSWORD: ${{ secrets.NEON_PASSWORD }}
           JAVA_TOOL_OPTIONS: -Xmx512m
-        # Open PRs that users track (D23). Runs even if the sync above failed part way.
+        # Open PRs that users track (D23). Runs even if the sync above failed part way, and a
+        # failure here must not stop the catalogue export below.
         if: ${{ !cancelled() }}
+        continue-on-error: true
         run: >
           java -jar target/firstmerge-api-*.jar
           --firstmerge.job=track
