@@ -139,15 +139,17 @@ def prune(index: Index, listed: set[str], store: Store | None) -> list[str]:
     With no store (a dry run) only the in-memory index changes.
     """
     gone = [k for k in index.briefs if k not in listed]
-    if len(index.briefs) >= 10 and len(gone) > MAX_PRUNE_SHARE * len(index.briefs):
+    gone_pages = [k for k in index.keyword if k not in listed]
+    total, dropping = len(index.briefs) + len(index.keyword), len(gone) + len(gone_pages)
+    if total >= 10 and dropping > MAX_PRUNE_SHARE * total:
         # An empty or cut-off catalogue would otherwise delete days of briefs, and the
         # quota to rebuild them. Real churn is a few closed issues per sync.
-        raise SuspectCatalogue(f"it would delete {len(gone)} of {len(index.briefs)} briefs")
+        raise SuspectCatalogue(f"it would delete {dropping} of {total} pages")
     for k in gone:
         entry = index.briefs.pop(k)
         if entry.path and store is not None:
             store.delete(entry.path)
-    for k in [k for k in index.keyword if k not in listed]:
+    for k in gone_pages:
         page = index.keyword.pop(k)
         if store is not None:
             store.delete(page.path)
@@ -276,15 +278,25 @@ def to_keyword(issue: Issue, text: IssueText, head: str, root: Path, files: dict
     )
 
 
+KEYWORD_MISS_DAYS = 7
+
+
 def keyword_plan(
-    issues: list[Issue], index: Index, stale: set[str], max_repos: int
+    issues: list[Issue], index: Index, stale: set[str], max_repos: int, now: datetime
 ) -> dict[str, list[Issue]]:
     """Free issues with no full tour whose keyword page is missing or cites changed code,
     grouped by repo, best repos first. Every such issue of a chosen repo is done at once,
-    since the repo download is the expensive part."""
+    since the repo download is the expensive part. Recent misses are left out."""
     shown = {k for k, e in index.briefs.items() if e.path}
+    cutoff = now - timedelta(days=KEYWORD_MISS_DAYS)
+    missed = {k for k, at in index.keyword_misses.items() if at > cutoff}
     needed = [
-        i for i in issues if i.key not in shown and (i.key not in index.keyword or i.key in stale)
+        i
+        for i in issues
+        if i.key not in shown
+        and i.key not in missed
+        and i.repo not in missed
+        and (i.key not in index.keyword or i.key in stale)
     ]
     needed.sort(key=lambda i: (tier_rank(i.score), -(i.score or 0), i.repo))
     grouped: dict[str, list[Issue]] = {}
@@ -354,7 +366,7 @@ def run(
     if dry_run:
         for job in jobs:
             report.log(f"  would build {job.issue.key} ({job.kind})")
-        pages = keyword_plan(issues, index, stale_keyword, keyword_repos)
+        pages = keyword_plan(issues, index, stale_keyword, keyword_repos, now)
         report.log(
             f"  would write {sum(map(len, pages.values()))} keyword pages in {len(pages)} repos"
         )
@@ -435,7 +447,7 @@ def run(
             store.save_index(index)  # after every brief, so a killed run keeps its work
     if keyword_repos and report.stopped != "time limit":
         write_keyword_pages(
-            source, store, index, issues, heads, stale_keyword, keyword_repos, deadline, report
+            source, store, index, issues, heads, stale_keyword, keyword_repos, deadline, report, now
         )
     index.generated_at = datetime.now(UTC)
     store.save_index(index)
@@ -457,9 +469,15 @@ def write_keyword_pages(
     max_repos: int,
     deadline: float,
     report: Report,
+    now: datetime,
 ) -> None:
     """Keyword pages need no LLM, so they run even when providers are down."""
-    for repo, repo_issues in keyword_plan(issues, index, stale, max_repos).items():
+    index.keyword_misses = {
+        k: at
+        for k, at in index.keyword_misses.items()
+        if at > now - timedelta(days=KEYWORD_MISS_DAYS)
+    }
+    for repo, repo_issues in keyword_plan(issues, index, stale, max_repos, now).items():
         if time.monotonic() > deadline:
             report.stopped = "time limit"
             return
@@ -468,17 +486,21 @@ def write_keyword_pages(
             head = heads.get(repo) or source.head(repo, [])[0]
             root = source.checkout(repo, head)
         except Exception as error:  # noqa: BLE001 - one bad repo must not stop the run
+            index.keyword_misses[repo] = now
             report.log(f"{repo}: keyword pages skipped, could not fetch ({type(error).__name__})")
             continue
         files = read_sources(root)
         if not files:
+            index.keyword_misses[repo] = now
             continue
+        written = 0
         for issue in repo_issues:
             text = texts.get(issue.number)
             if text is None or not text.open:
                 continue
             page = to_keyword(issue, text, head, root, files)
             if page is None:
+                index.keyword_misses[issue.key] = now
                 continue
             index.keyword[issue.key] = KeywordEntry(
                 path=store.save_keyword(page),
@@ -487,9 +509,10 @@ def write_keyword_pages(
                 blobs={f.path: f.blob_oid for f in page.files},
             )
             report.keyword += 1
+            written += 1
         index.generated_at = datetime.now(UTC)
         store.save_index(index)
-        report.log(f"{repo}: {len(repo_issues)} keyword pages")
+        report.log(f"{repo}: {written} keyword pages")
 
 
 HEAD_QUERY = """

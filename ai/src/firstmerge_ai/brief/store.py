@@ -106,6 +106,9 @@ class Index(_Model):
     generated_at: datetime | None = None
     briefs: dict[str, Entry] = Field(default_factory=dict)
     keyword: dict[str, KeywordEntry] = Field(default_factory=dict)
+    # Repos (download failed) and issues (no file matched) to leave alone for a while, so
+    # they do not take the first keyword slots, and minutes, of every run.
+    keyword_misses: dict[str, datetime] = Field(default_factory=dict)
 
 
 def key(repo: str, number: int) -> str:

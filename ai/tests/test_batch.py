@@ -289,3 +289,32 @@ class TestKeywordPages:
         assert run(llm, source, store, cat, 0, 3, later(), now=NOW, keyword_repos=5).keyword == 0
         source.blobs = {p: "changed" for p in FILES}
         assert run(llm, source, store, cat, 0, 3, later(), now=NOW, keyword_repos=5).keyword == 1
+
+    def test_the_prune_guard_counts_keyword_pages_too(self):
+        from firstmerge_ai.brief.batch import SuspectCatalogue, prune
+        from firstmerge_ai.brief.store import KeywordEntry
+
+        page = KeywordEntry(path="keyword/a__b/1.json", commit_sha=HEAD, created_at=NOW)
+        index = Index(keyword={f"a/b#{n}": page for n in range(10)})
+        with pytest.raises(SuspectCatalogue):
+            prune(index, set(), None)
+        assert len(index.keyword) == 10
+
+    def test_a_repo_that_fails_to_download_is_left_alone_for_a_week(self, tmp_path, source):
+        from datetime import timedelta
+
+        store = Store(tmp_path / "store")
+        llm, _ = llm_replying(tmp_path, "500")
+        cat = catalog(repo("a/b", 70, issue(7)))
+
+        def fail(repo, sha):
+            source.checkouts.append(repo)
+            raise TimeoutError
+
+        good, source.checkout = source.checkout, fail
+        assert run(llm, source, store, cat, 0, 3, later(), now=NOW, keyword_repos=5).keyword == 0
+        source.checkout = good
+        assert run(llm, source, store, cat, 0, 3, later(), now=NOW, keyword_repos=5).keyword == 0
+        assert source.checkouts == ["a/b"]  # not tried again the next run
+        week = NOW + timedelta(days=8)
+        assert run(llm, source, store, cat, 0, 3, later(), now=week, keyword_repos=5).keyword == 1
