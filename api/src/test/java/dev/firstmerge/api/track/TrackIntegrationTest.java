@@ -19,6 +19,7 @@ import com.github.tomakehurst.wiremock.junit5.WireMockExtension;
 import dev.firstmerge.api.TestcontainersConfig;
 import dev.firstmerge.api.auth.SessionUser;
 import dev.firstmerge.api.auth.UserDao;
+import dev.firstmerge.api.limit.RateLimiter;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.RegisterExtension;
@@ -65,6 +66,9 @@ class TrackIntegrationTest {
     @Autowired
     TrackService track;
 
+    @Autowired
+    RateLimiter limiter;
+
     @BeforeEach
     void reset() {
         jdbc.sql("TRUNCATE repo, app_user CASCADE").update();
@@ -74,6 +78,7 @@ class TrackIntegrationTest {
         users.upsert(DEV);
         users.upsert(OTHER);
         gh.resetAll();
+        limiter.clear();
         githubReturns(pr("OPEN", "new-dev", "null", review("CHANGES_REQUESTED", "maint", "Please add a test.")));
     }
 

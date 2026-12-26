@@ -150,13 +150,20 @@ Render free: Spring Boot API (login, PR tracking, profile)  · FastAPI (review e
 | Backups | Nightly `pg_dump` as an Actions artifact | 90-day retention | Small DB |
 | Domain | `firstmerge.vercel.app` | — | No paid domain |
 
-Production checklist (Phase 5):
-- Secrets only in GitHub/Render/Vercel settings; GitHub App private key never in the repo; OAuth tokens encrypted at rest (AES-GCM) or not stored at all (prefer storing only the GitHub user id).
-- Rate limits per IP on every public endpoint (Bucket4j); CORS locked to the Vercel origin; CSP + security headers on Vercel.
-- Health endpoint, structured logs, Sentry; a daily Actions job checks the live URLs and opens an issue on failure.
-- Data job is idempotent and resumable; a failed run keeps the last good JSON live.
-- Privacy page: what we store (GitHub id, login, tracked PRs) and how to delete it; maintainer opt-out.
-- Load test the static path and the API cold start; record numbers in `loadtest/results/`.
+Production checklist (Phase 5), reviewed on 2026-12-26 against the code. Four PRs:
+
+- **5a. Hardening.**
+  - Rate limits with Bucket4j, kept in memory (one instance, nothing to share).
+    - Signed-in writes are limited per GitHub user, because an IP is spoofable when Render is called directly: adding a PR, refreshing one, and switching the profile.
+    - Anonymous endpoints (`/api/v1/**`, the login start) are limited per client IP, with a global ceiling per group as the backstop when the IP is spoofed.
+    - A refusal is a 429 ProblemDetail with `Retry-After`.
+  - CORS stays off: the browser reaches the API on the same origin through the Vercel rewrite, so no cross-origin access is granted. A test keeps it that way.
+  - Security headers on Vercel (CSP, frame-ancestors, nosniff, Referrer-Policy, Permissions-Policy). `vite preview` serves the same headers from `vercel.json`, so the CSP is tested in a real browser before deploy. The API keeps Spring Security's defaults, also checked by a test.
+- **5b. Privacy.** A `/privacy` page: what is stored (GitHub id, login, name, avatar, tracked PRs, the profile switch) and how to delete it. `DELETE /api/me` removes the account and everything under it and signs the user out. Maintainers can opt a repo out through `data/opt-out.txt`, which curation and sync honour.
+- **5c. Reliability.** Structured JSON logs (Spring Boot's built-in ECS format, no dependency). A daily Actions job checks the live URLs and opens an issue on failure (gated until Phase 6 deploys). A nightly `pg_dump` artifact. A check that a failed job keeps the last good data live. **Sentry is dropped:** one more account and secret, and logs plus the daily check cover this traffic.
+- **5d. Numbers.** k6 against the API in Docker, capped at 512 MB like Render free, with results in `loadtest/results/`. Not against Vercel's CDN (their fair-use rules) and not against Render (its hours are shared with Prahari). A keyboard and screen-reader walkthrough of the whole journey. Final numbers in the README from result files.
+- **Moved to Phase 6:** the cold-start measurement, which needs the real deployment.
+- **Already done:** OAuth tokens are never stored (D22); there is no GitHub App key. Dependabot is on.
 
 Known trade-off: Render free docs say "not for production". We accept it because only logged-in actions hit Render, and the cold start is shown honestly in the UI.
 

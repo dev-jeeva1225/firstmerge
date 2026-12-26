@@ -495,3 +495,33 @@ Each entry: what we chose, why, what else we considered, and how to say it in an
   - A StrictMode double effect closed the share dialog in a real browser while jsdom tests passed. Browser checks stay part of every UI change.
   - A gitleaks false positive on a dummy key in the holdout set needed an exact-match allowlist, not a path exclusion.
 - **Interview:** "Phase 4 took a newcomer from a picked issue to a merged PR they can share. Every LLM output is checked before it is shown and labelled as AI, and nothing a visitor opens can wake the sleeping server."
+
+## D27. Rate limits, no CORS, and a strict CSP (Phase 5a)
+- **What:**
+  - **Rate limits** with Bucket4j token buckets in memory (`api/.../limit/`). A refusal is a 429 ProblemDetail with `Retry-After`; the web app already shows a ProblemDetail's message.
+    - Signed in, per GitHub user: adding a PR 10 an hour, refreshing one 30 an hour (on top of the 2-minute cooldown per PR), other writes 60 an hour, reads 120 a minute.
+    - Anonymous, per client IP: the login start and callback 20 per 10 minutes, the catalogue API 60 a minute.
+    - Global ceilings shared by everyone: login 5,000 per 10 minutes, catalogue 600 a minute, adding PRs 200 an hour, refreshes 300 an hour.
+    - HEAD counts as GET, because Spring MVC answers HEAD with the GET handler.
+    - Health checks (`/livez`, readiness) are never limited.
+    - Two filters: the IP one runs before Spring Security, because the login endpoints are answered inside its chain; the user one runs after it, because only then is the user known.
+  - **CORS stays off.** The browser reaches the API on the same origin through the Vercel rewrite, so it needs no cross-origin access, and none is granted. A test sends a preflight from another origin and checks that no `Access-Control-Allow-Origin` comes back.
+  - **Security headers** in `web/vercel.json`: a CSP with no inline or evaluated script and no inline styles (`script-src 'self'; style-src 'self'`), images only from the site and GitHub avatars, `connect-src 'self'`, `frame-ancestors 'none'`; plus nosniff, `X-Frame-Options`, Referrer-Policy, Permissions-Policy and COOP. The API keeps Spring Security's defaults (nosniff, `DENY`, `no-store`), checked by a test.
+  - `vite preview` serves the same headers, read from `vercel.json`. Every screen was opened under the CSP in Chrome with no violation.
+- **Why:**
+  - **Per user, not per IP, when signed in:** Render can be called directly, and then any client can write its own `X-Forwarded-For`. A session cannot be faked. Through Vercel the IP is trustworthy, because Vercel overwrites that header.
+  - **Global ceilings:** the backstop when the key is fake (new IP on every request) or when many accounts are made. Adding and refreshing PRs spend the app's GitHub token, which every user shares.
+  - **In memory:** one instance on Render, so nothing to share. A restart forgets the counts, which is harmless. The number of buckets is capped (20,000, least recently used dropped), so a flood of fake IPs cannot grow memory past the 512 MB limit.
+  - **A strict CSP was free:** the build has no inline script, Shiki runs on the JavaScript regex engine (no WebAssembly), and React and Motion set styles through the DOM, which `style-src` does not block.
+- **Trade-offs:**
+  - A refused request still costs the counter, even if it would have failed anyway.
+  - The IP limits are only as good as the forwarded header. Spring reads `Forwarded` or `X-Forwarded-For`, and a client calling Render directly can write either. Vercel's rewrite cannot add a secret header without a paid or edge function, so the per-user limits are what really hold.
+  - A global ceiling on a fakeable key is also a lockout lever: one script with random IPs can drain it for everyone. Login's ceiling is therefore high (it only bounds session rows), and the catalogue's 600 a minute is accepted because only scripts use that API.
+- **Found in review:** the first version had a login ceiling of 200, which one client could drain to block all sign-ins, and limited GET without HEAD.
+- **Alternatives:**
+  - Bucket4j with Redis or the database: needed with several instances, not with one; Redis would be a new service and Neon round trips on every request.
+  - A hand-written token bucket: about 40 lines, but Bucket4j is tested and well known.
+  - Rate limiting at the edge (Vercel firewall rules): limited on the free plan, and it cannot see who is signed in.
+  - `allowedOrigins` set to the Vercel URL: works, but grants access nothing needs. No CORS is the smaller surface.
+  - A CSP with `'unsafe-inline'` styles: the usual compromise, not needed here.
+- **Interview:** "Signed-in calls are limited per GitHub user, because an IP is spoofable when the backend is called directly and a session isn't. Anonymous calls are limited per IP with a global ceiling as the backstop. The buckets live in memory because there's one instance, and they're capped so fake IPs can't exhaust the 512 MB. CORS is simply off, because the API is same-origin behind the rewrite."

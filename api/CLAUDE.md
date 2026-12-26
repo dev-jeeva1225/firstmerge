@@ -18,6 +18,7 @@ Java 21, Spring Boot 4.2 (MVC, virtual threads), `JdbcClient` (no JPA), Flyway, 
 - **PR tracking (D23):** a user tracks only PRs they authored, on listed repos, at most 10. GitHub is read with the app's token (`track/PrFetcher`), text is capped, and the `track` job refreshes open PRs from the Actions cron.
 - **Review explanations (D24):** the `review_explanation` table is written only by the Python job (`ai/.../review/batch.py`). The API reads `ok` rows and adds them to each review at read time; it never stores them inside `tracked_pr.reviews`, and an unreadable row is skipped, never an error.
 - **Profiles (D25):** opt-in (`app_user.profile_public`, off by default). Visitors never call the API for a profile: the export job writes `profiles/<login>.json` for public users with a merged PR, rebuilt from scratch each run. `/api/me/profile` is only the owner's preview and switch. A profile holds public GitHub fields only, never the GitHub id.
+- **Rate limits (D27):** every new endpoint gets a rule in `limit/RateLimits.RULES`. Signed-in endpoints count per GitHub user; anonymous ones per IP with a global ceiling. Anything that spends the app's GitHub token also gets a global ceiling. Health checks stay unlimited. No CORS: the API is same-origin behind the Vercel rewrite.
 - `/livez` never touches the database. Readiness is `/actuator/health/readiness`.
 
 ## Commands
