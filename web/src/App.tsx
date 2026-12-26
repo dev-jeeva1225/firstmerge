@@ -16,8 +16,11 @@ const loadMotionFeatures = () => import('@/lib/motion-features').then((m) => m.d
 const UnderstandScreen = lazy(() => import('@/screens/UnderstandScreen').then((m) => ({ default: m.UnderstandScreen })))
 const BuildScreen = lazy(() => import('@/screens/BuildScreen').then((m) => ({ default: m.BuildScreen })))
 const MergeScreen = lazy(() => import('@/screens/MergeScreen').then((m) => ({ default: m.MergeScreen })))
+const ProfileScreen = lazy(() => import('@/screens/ProfileScreen').then((m) => ({ default: m.ProfileScreen })))
 
-const STEP = { pick: 0, understand: 1, build: 2, merge: 3 } as const
+// A profile is someone else's journey, so no step is shown as current or done (-2 matches no
+// step and no connector).
+const STEP = { pick: 0, understand: 1, build: 2, merge: 3, profile: -2 } as const
 
 const queryClient = new QueryClient({
   defaultOptions: { queries: { staleTime: 10 * 60_000, retry: 2, refetchOnWindowFocus: false } },
@@ -70,6 +73,7 @@ function Shell() {
               <BuildScreen key={`${route.repo}#${route.issue}`} repo={route.repo} issue={route.issue} />
             )}
             {route.name === 'merge' && <MergeScreen />}
+            {route.name === 'profile' && <ProfileScreen key={route.login} login={route.login} />}
           </Suspense>
         )}
       </main>

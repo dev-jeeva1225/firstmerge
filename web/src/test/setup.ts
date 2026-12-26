@@ -29,3 +29,14 @@ afterEach(() => {
   window.localStorage.clear()
   window.history.replaceState(null, '', '/')
 })
+
+// jsdom has no modal dialogs; open and close are enough for the share dialog's tests.
+if (!HTMLDialogElement.prototype.showModal) {
+  HTMLDialogElement.prototype.showModal = function (this: HTMLDialogElement) {
+    this.open = true
+  }
+  HTMLDialogElement.prototype.close = function (this: HTMLDialogElement) {
+    this.open = false
+    this.dispatchEvent(new Event('close'))
+  }
+}

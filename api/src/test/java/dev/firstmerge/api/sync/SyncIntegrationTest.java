@@ -51,6 +51,9 @@ class SyncIntegrationTest {
     SyncService sync;
 
     @Autowired
+    dev.firstmerge.api.profile.ProfileDao profileDao;
+
+    @Autowired
     JdbcClient jdbc;
 
     @Autowired
@@ -259,7 +262,7 @@ class SyncIntegrationTest {
             throws Exception {
         stubGitHub();
         sync.syncAll(List.of(SHOP));
-        new dev.firstmerge.api.catalog.ExportJob(dao, json, java.time.Clock.systemUTC(), dir).run(null);
+        new dev.firstmerge.api.catalog.ExportJob(dao, profileDao, json, java.time.Clock.systemUTC(), dir).run(null);
 
         var root = json.readTree(dir.resolve("catalog.json").toFile());
         assertThat(root.path("schemaVersion").asInt()).isEqualTo(1);
@@ -276,7 +279,8 @@ class SyncIntegrationTest {
         assertThat(claimed).isEqualTo(2);
         assertThat(issues.get(0).path("claimed").asBoolean()).as("unclaimed first").isFalse();
         try (var files = java.nio.file.Files.list(dir)) {
-            assertThat(files.map(f -> f.getFileName().toString()).toList()).containsExactly("catalog.json");
+            assertThat(files.map(f -> f.getFileName().toString()).toList())
+                    .containsExactlyInAnyOrder("catalog.json", "profiles");
         }
         // Dates must stay ISO strings: the web schema rejects the whole file otherwise.
         var iso = "\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?Z";
@@ -287,14 +291,14 @@ class SyncIntegrationTest {
 
         // Closed to outsiders: kept on the map, but no issues are suggested.
         jdbc.sql("UPDATE repo SET closed_to_outsiders = TRUE").update();
-        new dev.firstmerge.api.catalog.ExportJob(dao, json, java.time.Clock.systemUTC(), dir).run(null);
+        new dev.firstmerge.api.catalog.ExportJob(dao, profileDao, json, java.time.Clock.systemUTC(), dir).run(null);
         var closed = json.readTree(dir.resolve("catalog.json").toFile()).path("repos").get(0);
         assertThat(closed.path("closedToOutsiders").asBoolean()).isTrue();
         assertThat(closed.path("issues").size()).isZero();
 
         // Opted out: not exported at all.
         jdbc.sql("UPDATE repo SET opted_out = TRUE").update();
-        new dev.firstmerge.api.catalog.ExportJob(dao, json, java.time.Clock.systemUTC(), dir).run(null);
+        new dev.firstmerge.api.catalog.ExportJob(dao, profileDao, json, java.time.Clock.systemUTC(), dir).run(null);
         assertThat(json.readTree(dir.resolve("catalog.json").toFile()).path("repos").size()).isZero();
     }
 

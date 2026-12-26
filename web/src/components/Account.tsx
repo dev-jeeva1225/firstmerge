@@ -2,7 +2,7 @@ import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { LoaderCircle, LogOut } from 'lucide-react'
 import { useState } from 'react'
 import { fetchMe, ServerAsleep, signOut } from '@/lib/auth'
-import { MERGE_PATH, onLinkClick } from '@/lib/route'
+import { MERGE_PATH, onLinkClick, profilePath } from '@/lib/route'
 import { SignInLink } from './SignInLink'
 
 /**
@@ -60,6 +60,13 @@ export default function Account() {
         className="rounded-lg px-2 py-1 text-sm text-soft transition-colors hover:bg-card hover:text-ink focus-visible:outline-2 focus-visible:outline-mint"
       >
         My PRs
+      </a>
+      <a
+        href={profilePath(me.data.login)}
+        onClick={onLinkClick}
+        className="hidden rounded-lg px-2 py-1 text-sm text-soft transition-colors hover:bg-card hover:text-ink focus-visible:outline-2 focus-visible:outline-mint sm:inline"
+      >
+        Profile
       </a>
       <button
         type="button"

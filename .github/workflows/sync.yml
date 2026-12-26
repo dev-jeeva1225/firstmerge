@@ -74,10 +74,11 @@ jobs:
           java -jar target/firstmerge-api-*.jar
           --firstmerge.job=export
           --spring.main.web-application-type=none
-      # Phase 6 publishes this file to Vercel (DECISIONS D11). Until then it is kept as an artifact.
+      # Phase 6 publishes these files to Vercel (DECISIONS D11). Until then they are kept as an
+      # artifact: catalog.json at the top (the briefs job reads it there) and profiles/ (D25).
       - name: Keep catalogue as artifact
         uses: actions/upload-artifact@v7
         with:
           name: catalog
-          path: ${{ runner.temp }}/export/catalog.json
+          path: ${{ runner.temp }}/export/
           retention-days: 7
