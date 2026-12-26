@@ -45,7 +45,11 @@ export function RepoList({ repos, selected, onSelect }: { repos: Repo[]; selecte
                         className="size-2.5 shrink-0 rounded-full transition-transform duration-300 group-hover:scale-125"
                         style={{ background: TIER_COLOR[t], boxShadow: `0 0 10px -2px ${TIER_COLOR[t]}` }}
                       />
-                      <span className="break-all">{r.fullName}</span>
+                      {/* Prefer a break after the owner; break inside a word only when one part alone is too wide. */}
+                    <span className="[overflow-wrap:anywhere]">
+                      {r.fullName.split('/')[0]}/<wbr />
+                      {r.fullName.split('/')[1]}
+                    </span>
                       <span className="sr-only">, {TIERS.find((x) => x.tier === t)?.label}</span>
                     </button>
                   </th>

@@ -16,6 +16,7 @@ import { ShareDialog } from '@/components/ShareCard'
 import { TrackForm } from '@/components/TrackForm'
 import { Button } from '@/components/ui/button'
 import { ApiError, fetchMe, hasSessionHint, ServerAsleep } from '@/lib/auth'
+import { confetti, firstTimeMerged } from '@/lib/confetti'
 import { formatAgo } from '@/lib/health'
 import { onLinkClick, pickPath } from '@/lib/route'
 import { type Explanation, fetchTracked, refreshPr, type Review, stopTracking, type TrackedPr } from '@/lib/track'
@@ -37,6 +38,12 @@ export function MergeScreen() {
   const firstMerge = prs.data
     ?.filter((p) => p.state === 'MERGED' && p.mergedAt)
     .sort((a, b) => Date.parse(a.mergedAt!) - Date.parse(b.mergedAt!))[0]?.id
+
+  // Confetti the first time a merge shows up here, once per PR.
+  useEffect(() => {
+    const merged = prs.data?.filter((p) => p.state === 'MERGED').map((p) => p.id) ?? []
+    if (merged.length > 0 && firstTimeMerged(merged)) confetti()
+  }, [prs.data])
 
   useEffect(() => {
     const previous = document.title

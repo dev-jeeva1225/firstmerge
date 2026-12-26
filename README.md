@@ -10,7 +10,7 @@ Beginner issues exist, but most newcomers never get a PR merged. They pick repos
 
 FirstMerge **explains; it never writes your patch.** Maintainers reject AI-written drive-by PRs, and the learning should be yours.
 
-> Status: Phase 4 (Build and Merge) in progress: GitHub sign-in, a Build step (claim, checklist), PR tracking from opened to merged, review comments explained in plain words, and an opt-in public profile with a "first merged PR" card to share. On top of Phase 3 (Understand): a guided tour of the exact code each beginner issue touches, written by an AI pipeline that is checked against the repo and never writes the fix. On top of Phase 2 (Pick screen: repos ranked by how they treat newcomers) and Phase 1 (GitHub sync, repo health, claim detection). See [PLAN.md](PLAN.md) for scope and phases, and [DECISIONS.md](DECISIONS.md) for the reasoning behind each choice.
+> Status: Phases 0–4 done. Phase 4 (Build and Merge): GitHub sign-in, a Build step (claim, checklist), PR tracking from opened to merged, review comments explained in plain words, and an opt-in public profile with a "first merged PR" card to share, then a UI review at desktop and phone widths. Next: Phase 5 (hardening). On top of Phase 3 (Understand): a guided tour of the exact code each beginner issue touches, written by an AI pipeline that is checked against the repo and never writes the fix. On top of Phase 2 (Pick screen: repos ranked by how they treat newcomers) and Phase 1 (GitHub sync, repo health, claim detection). See [PLAN.md](PLAN.md) for scope and phases, and [DECISIONS.md](DECISIONS.md) for the reasoning behind each choice.
 
 ## How it works
 
