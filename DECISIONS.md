@@ -595,3 +595,60 @@ Each entry: what we chose, why, what else we considered, and how to say it in an
   - Logback with a JSON encoder library: Spring Boot 3.4+ has it built in.
   - Distributed tracing (Micrometer with OpenTelemetry): needs a collector to send to; a request id gives what one instance needs.
 - **Interview:** "Every request has an id that shows up in the JSON logs and in any error the user sees, so a bug report maps to one log line. A daily check opens and closes its own GitHub issue. Backups are encrypted because artifacts on a public repo are downloadable, and kept 14 days, because that's also how long a deleted account survives in a backup. I tested the restore, which caught a pg_dump version mismatch."
+
+## D30. Numbers: a load test under Render's limits, and an accessibility pass (Phase 5d)
+- **What:**
+  - `api/Dockerfile`, the image Render will run, with Prahari's JVM flags.
+  - `loadtest/run.sh` runs that image at 0.1 CPU and 512 MB (Render free) against Postgres 17 seeded with the real catalogue. It then runs two k6 tests:
+    - **capacity:** rate limits off, 1 to 20 users on the public catalogue endpoints;
+    - **flood:** rate limits on, one client sending 20 requests a second.
+  - The same run at 1 CPU is kept for comparison.
+  - An accessibility pass: axe on every route at two widths, a keyboard-only walkthrough, a check of the structure a screen reader reads, and reduced motion (`docs/ACCESSIBILITY.md`).
+- **Results** (`loadtest/results/2026-12-26-*`):
+  - **Memory:** peak 266 MiB at 0.1 CPU and 240 MiB at 1 CPU, with no out-of-memory kill. That leaves about half of the 512 MB free.
+  - **Start:** 99 s from container start to ready at 0.1 CPU; 4 s at 1 CPU. On Render this is the cold start after the service sleeps. It is why the web app shows "waking up the server" and why visitors never call the API (D11).
+  - **Capacity at 0.1 CPU:** 24.6 requests a second on average while ramping to 20 users, with 0 failures. Medians are about 400 ms. The p95 for catalogue queries is about 1.1 s, which crosses the 1 s target set before the run (`summary.md` lists every threshold).
+    - The latencies come in steps of 100 ms. That is the CPU quota: Docker grants 10 ms of CPU every 100 ms, so a request that needs more waits for the next slice.
+    - At 1 CPU the same mix runs at 1,351 requests a second with a 2 ms median. CPU is the limit, not memory or SQL.
+  - **Flood:** 89–90 requests passed in 30 s (the burst of 60 plus refills), and every other request got a 429 with `Retry-After`. Refusals are cheap: a 2 ms median at 1 CPU.
+    - At 0.1 CPU the refusals still use the whole CPU quota, so allowed requests waited 6.5 s (median). A per-IP limit protects the database and memory, not a 0.1 CPU core.
+  - **Accessibility:**
+    - axe found 0 violations after one fix: two in-text links told apart by colour only are now underlined.
+    - All 110 Tab stops have a visible focus ring and a name.
+    - Pick to Understand works with the keyboard only.
+- **Why:**
+  - **The cap is in Docker, not a guess:** Render's free plan is the production target, so the numbers must come from the same limits.
+  - **Two tests:** capacity says what the app can do. Flood says what the limits do, and what they cannot.
+  - **Real data:** the committed catalogue makes the queries run on production's row counts.
+  - **The rate-limit switch exists only for the capacity run, and logs a warning.** Without it the test would measure the 429 path, not the queries.
+- **Trade-offs and limits:**
+  - The database runs next to the API, so Neon's network time is not in these numbers. Phase 6 measures the real cold start.
+  - Docker's CPU quota on a Mac only approximates Render's. Treat the 0.1 CPU figures as an order of magnitude.
+  - A real flood at 0.1 CPU slows signed-in users. Phase 6 can add Vercel's firewall rules in front if a free plan allows it. Anonymous pages are unaffected either way: they are static files.
+  - No real screen reader was run. A VoiceOver pass is listed as open in `docs/ACCESSIBILITY.md`.
+- **Alternatives:**
+  - Load-testing the real Render service: shares free hours with Prahari, and can't hold limits steady between runs.
+  - Gatling or JMeter: k6 runs in a container with no install, and its scripts are short JavaScript.
+  - A faster start with Spring AOT or CDS: worth it only if the Phase 6 cold start hurts. It changes the build and adds risk late.
+  - Lighthouse for accessibility: axe is the engine inside it, and running axe directly gives every rule on every route.
+- **Found in review:**
+  - The README overstated two numbers. The throughput was an average over the ramp, not the rate at 20 users. "Fast 429s" held only at 1 CPU.
+  - `run.sh` hid crossed k6 thresholds. `summary.md` now lists each target and whether it held, and a k6 error that isn't a crossed threshold fails the run.
+  - The rate-limit switch now throws at startup unless the `loadtest` profile is active, so a stray setting can't start production without limits.
+  - The test API listens on localhost only. Volumes are removed after a run, and a readiness wait gives up after 300 s.
+- **Interview:** "I load-tested the exact image under Render's free limits, 0.1 CPU and 512 MB. Memory peaked at 266 MiB, so memory isn't the risk; CPU is. Twenty users get about a 400 ms median. The test also showed the limit of rate limiting: a flood gets 429s, but at a tenth of a core even refusals eat the CPU. That's why anonymous traffic is static files and never reaches the API."
+
+## Phase 5 summary (2026-12-26)
+- **What:**
+  - Rate limits, a strict CSP and security headers (D27).
+  - A privacy page, delete my data and a maintainer opt-out (D28).
+  - Request ids, JSON logs, a daily uptime check and encrypted backups (D29).
+  - A load test under Render's limits and an accessibility pass (D30).
+  - The eval work for briefs and reviews was done in Phases 3 and 4 (D18, D24).
+- **Why this way:** every item answers a production question: who can abuse it, what a user can delete, how a failure is noticed and undone, and what one free instance holds. Each answer runs at no cost.
+- **Dropped:** Sentry, which is one more account and secret; logs and the daily check cover this traffic.
+- **What we learned:**
+  - Testing the restore, not just the backup, found a `pg_dump` version mismatch.
+  - The security review found that streaming into `pg_restore --clean` could drop tables before gpg spotted a corrupt file.
+  - The load test showed CPU, not memory, is the limit at 0.1 CPU, and that rate limits cannot protect a core that small.
+- **Interview:** "Phase 5 hardened a working product the way a team would before launch: abuse limits, privacy and deletion, observability, backups with a tested restore, and measured capacity. All of it is free, and every number links to a result file."

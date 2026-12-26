@@ -7,7 +7,10 @@ import dev.firstmerge.api.limit.RateLimiter.Rule;
 import java.time.Duration;
 import java.util.List;
 import tools.jackson.databind.json.JsonMapper;
+import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.web.servlet.FilterRegistrationBean;
+import org.springframework.core.env.Environment;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.core.Ordered;
@@ -40,7 +43,24 @@ class RateLimits {
             Rule.of("me-read", USER, "GET", "/api/me/**", 120, MINUTE, 0));
 
     @Bean
-    RateLimiter rateLimiter() {
+    RateLimiter rateLimiter(@Value("${firstmerge.rate-limits.enabled:true}") boolean enabled, Environment env) {
+        return limiter(enabled, env.matchesProfiles("loadtest"));
+    }
+
+    /**
+     * Off only for the load test's capacity run (loadtest/run.sh), which measures what the app
+     * itself can serve; the flood run keeps the limits on. The switch is refused unless the
+     * {@code loadtest} profile is active, so a stray setting can never start production unprotected.
+     */
+    static RateLimiter limiter(boolean enabled, boolean loadtestProfile) {
+        if (!enabled) {
+            if (!loadtestProfile) {
+                throw new IllegalStateException(
+                        "firstmerge.rate-limits.enabled=false is allowed only with the loadtest profile");
+            }
+            LoggerFactory.getLogger(RateLimits.class).warn("Rate limits are OFF (firstmerge.rate-limits.enabled=false)");
+            return new RateLimiter(List.of());
+        }
         return new RateLimiter(RULES);
     }
 

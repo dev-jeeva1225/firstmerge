@@ -146,7 +146,7 @@ export function PrivacyScreen() {
       <Section title="Questions">
         <p>
           Open an issue on{' '}
-          <a href={REPO_URL} target="_blank" rel="noopener noreferrer" className="text-sky hover:underline">
+          <a href={REPO_URL} target="_blank" rel="noopener noreferrer" className="text-sky underline underline-offset-2">
             GitHub<span className="sr-only"> (opens in a new tab)</span>
           </a>
           . The code that does all of the above is there too.

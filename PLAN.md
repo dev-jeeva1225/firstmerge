@@ -3,7 +3,7 @@
 > From "I want to contribute" to your first merged PR.
 > FirstMerge finds beginner issues in repos whose maintainers actually reply, gives a guided tour of the exact code to change, and follows the PR until it is merged. It explains; the contributor writes the code.
 
-Status (2026-12-26): Phases 0–4 done (data platform, Pick screen, briefs and the Understand tour, then Build and Merge: GitHub login, PR tracking, review explainer, opt-in profile and share card, final UI review, D26). brief-1.1.0 beats BM25 on holdout (D18). Next: Phase 5 (evals and hardening). UI direction comes from `prototype/index.html` (v2).
+Status (2026-12-26): Phases 0–5 done (data platform, Pick screen, briefs and the Understand tour, Build and Merge, then hardening: rate limits and CSP, privacy and deletion, logs, uptime and backups, a load test and an accessibility pass, D27–D30). brief-1.1.0 beats BM25 on holdout (D18). Next: Phase 6 (launch). UI direction comes from `prototype/index.html` (v2).
 
 ---
 

@@ -10,7 +10,7 @@ Beginner issues exist, but most newcomers never get a PR merged. They pick repos
 
 FirstMerge **explains; it never writes your patch.** Maintainers reject AI-written drive-by PRs, and the learning should be yours.
 
-> Status: Phases 0–4 done. Phase 4 (Build and Merge): GitHub sign-in, a Build step (claim, checklist), PR tracking from opened to merged, review comments explained in plain words, and an opt-in public profile with a "first merged PR" card to share, then a UI review at desktop and phone widths. Next: Phase 5 (hardening). On top of Phase 3 (Understand): a guided tour of the exact code each beginner issue touches, written by an AI pipeline that is checked against the repo and never writes the fix. On top of Phase 2 (Pick screen: repos ranked by how they treat newcomers) and Phase 1 (GitHub sync, repo health, claim detection). See [PLAN.md](PLAN.md) for scope and phases, and [DECISIONS.md](DECISIONS.md) for the reasoning behind each choice.
+> Status: Phases 0–5 done. Phase 5 (hardening): rate limits and a strict CSP, a privacy page with delete-my-data and a maintainer opt-out, request ids and JSON logs, a daily uptime check, encrypted nightly backups with a tested restore, a load test under Render's free limits, and an accessibility pass. Next: Phase 6 (launch). Phase 4 (Build and Merge): GitHub sign-in, a Build step (claim, checklist), PR tracking from opened to merged, review comments explained in plain words, and an opt-in public profile with a "first merged PR" card to share, then a UI review at desktop and phone widths. On top of Phase 3 (Understand): a guided tour of the exact code each beginner issue touches, written by an AI pipeline that is checked against the repo and never writes the fix. On top of Phase 2 (Pick screen: repos ranked by how they treat newcomers) and Phase 1 (GitHub sync, repo health, claim detection). See [PLAN.md](PLAN.md) for scope and phases, and [DECISIONS.md](DECISIONS.md) for the reasoning behind each choice.
 
 ## How it works
 
@@ -33,6 +33,35 @@ A repo is listed only if, over the last 120 days:
 - it has at least 2 unassigned beginner issues, 500+ stars, and is over a year old.
 
 Curation code: [`ai/src/firstmerge_ai/curation.py`](ai/src/firstmerge_ai/curation.py). Latest results: [`data/curation-report.md`](data/curation-report.md).
+
+## Measured
+
+Every number links to the file it comes from.
+
+**Code tours find the right file** ([brief-1.1.0, holdout](evals/results/briefs-brief-brief-1.1.0-holdout-2026-12-23.md), [BM25 baseline](evals/results/briefs-bm25-holdout-2026-12-23.md)). On 54 real beginner issues (BM25 scored 53), scored against the files the real fix changed:
+
+| | recall@1 | recall@3 | recall@10 |
+|---|---|---|---|
+| FirstMerge tour | **0.630** | **0.685** | 0.722 |
+| BM25 search baseline | 0.321 | 0.604 | **0.755** |
+
+The tour's first file is right almost twice as often as search's. Search catches slightly more by its tenth result, but a newcomer starts at the first.
+
+**Review explanations** ([review-1.1.0, holdout](evals/results/reviews-review-1.1.0-holdout-2026-12-24.md)):
+- Shown for 16 of 17 answered reviews: each passed every check.
+- Copied the reviewer's code in 0 of 7 reviews that had code.
+- 90% of actions point to the comment they come from.
+
+**One API instance under Render free's limits** (0.1 CPU, 512 MB; [results](loadtest/results/2026-12-26-0.1cpu/summary.md), [method](loadtest/README.md)):
+- Memory: 266 MiB at peak, 0 failed requests.
+- Throughput: 24.6 requests a second on average while ramping from 5 to 20 users (catalogue queries plus `/livez`). The median is about 400 ms, and the p95 for catalogue queries is about 1.1 s, over the 1 s target.
+- Rate limiting: a flood from one client gets 429s with `Retry-After`. But at 0.1 CPU the refusals still use the CPU, so allowed requests slow to about 6.5 s. Visitors are not affected: they read static files.
+- Start: 99 s from container start to ready, which is why visitors only ever read static files.
+- The same image at 1 CPU serves 1,351 requests a second ([results](loadtest/results/2026-12-26-1cpu/summary.md)).
+
+**Accessibility** ([how it was checked](docs/ACCESSIBILITY.md)):
+- axe finds 0 violations on every screen at desktop and phone widths.
+- The whole journey works with the keyboard alone.
 
 ## Run locally
 
