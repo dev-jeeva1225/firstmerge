@@ -3,6 +3,7 @@ package dev.firstmerge.api.limit;
 import static dev.firstmerge.api.limit.RateLimiter.Scope.IP;
 import static dev.firstmerge.api.limit.RateLimiter.Scope.USER;
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import dev.firstmerge.api.limit.RateLimiter.Rule;
 import java.time.Duration;
@@ -57,6 +58,16 @@ class RateLimiterTest {
             limiter.take(rule, "ip" + i);
         }
         assertThat(limiter.size()).isEqualTo(RateLimiter.MAX_BUCKETS);
+    }
+
+    @Test
+    void theSwitchIsOnByDefaultAndOffOnlyUnderTheLoadtestProfile() {
+        assertThat(RateLimits.limiter(true, false).ruleFor(USER, "POST", "/api/me/prs")).isPresent();
+        assertThat(RateLimits.limiter(false, true).ruleFor(USER, "POST", "/api/me/prs")).isEmpty();
+        assertThat(RateLimits.limiter(false, true).ruleFor(IP, "GET", "/api/v1/repos")).isEmpty();
+        assertThatThrownBy(() -> RateLimits.limiter(false, false))
+                .isInstanceOf(IllegalStateException.class)
+                .hasMessageContaining("loadtest profile");
     }
 
     @Test

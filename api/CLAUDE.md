@@ -23,6 +23,7 @@ Java 21, Spring Boot 4.2 (MVC, virtual threads), `JdbcClient` (no JPA), Flyway, 
 - **Opt-out (D28):** `data/opt-out.txt` is read by the sync job before each run; every catalogue, export and tracking query keeps `NOT opted_out`.
 - **Logs (D29):** every request carries a `requestId` (MDC, `X-Request-Id`, and the 500 message). Production logs are ECS JSON (`application-prod.yaml`). Never log tokens, emails, IPs or request bodies; log a rule or a count instead.
 - **Export (D29):** the export refuses an empty catalogue, so a broken run never replaces the last good files.
+- **Image (D30):** `api/Dockerfile` is what Render runs and what `loadtest/run.sh` measures. Rerun the load test after a change that adds a dependency or a heavy query, and commit the result. `firstmerge.rate-limits.enabled=false` exists only for the load test's capacity run and is refused at startup unless the `loadtest` profile is active; never set either anywhere else.
 - `/livez` never touches the database. Readiness is `/actuator/health/readiness`.
 
 ## Commands

@@ -1,0 +1,13 @@
+{
+ "date": "2026-12-26 12:09 UTC",
+ "cpus": 1.0,
+ "memory_limit_mib": 512,
+ "startup_to_ready_s": 4,
+ "idle_memory_mib": 168.9,
+ "capacity_peak_memory_mib": 240.2,
+ "flood_peak_memory_mib": 178.0,
+ "oom_killed": false,
+ "host": "Darwin arm64",
+ "database": "postgres:17-alpine in Docker on the same host (no network latency to Neon)",
+ "data": "60 repos and 1,309 open issues from web/public/data/catalog.json"
+}

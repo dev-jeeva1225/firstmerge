@@ -116,7 +116,7 @@ function ProfileView({ profile, owner }: { profile: Profile; owner?: Owner }) {
       {profile.merged.length === 0 ? (
         <p className="card p-6 text-sm text-soft">
           No merged pull requests yet. Track yours on{' '}
-          <a href={MERGE_PATH} onClick={onLinkClick} className="text-sky hover:underline">
+          <a href={MERGE_PATH} onClick={onLinkClick} className="text-sky underline underline-offset-2">
             My PRs
           </a>
           ; it shows up here once it is merged.
