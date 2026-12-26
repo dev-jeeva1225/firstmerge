@@ -181,10 +181,13 @@ function Tour({ view }: { view: View }) {
       </div>
 
       <p className="rise mt-4 text-sm text-mute [--d:200ms]">
-        {view.stops.length === 1 ? 'One stop' : `${view.stops.length} stops`}. Use{' '}
-        <kbd className="rounded border border-line2 px-1.5 font-mono text-xs">←</kbd>{' '}
-        <kbd className="rounded border border-line2 px-1.5 font-mono text-xs">→</kbd> to move. Every line here is real
-        code at commit <span className="font-mono">{view.commitSha.slice(0, 7)}</span>.
+        {view.stops.length === 1 ? 'One stop' : `${view.stops.length} stops`}.{' '}
+        {/* Phones have no arrow keys. */}
+        <span className="hidden sm:inline">
+          Use <kbd className="rounded border border-line2 px-1.5 font-mono text-xs">←</kbd>{' '}
+          <kbd className="rounded border border-line2 px-1.5 font-mono text-xs">→</kbd> to move.{' '}
+        </span>
+        Every line here is real code at commit <span className="font-mono">{view.commitSha.slice(0, 7)}</span>.
       </p>
 
       <div className="rise mt-5 grid gap-4 [--d:240ms] lg:grid-cols-[240px_minmax(0,1fr)_320px]">
@@ -280,7 +283,8 @@ function Tour({ view }: { view: View }) {
               <span className="sr-only">(opens GitHub at this commit)</span>
             </a>
           </div>
-          <div className="mt-auto flex items-center gap-2 pt-5">
+          {/* Back keeps its place even when hidden, so Next never moves under the pointer. */}
+          <div className="mt-auto flex items-center justify-between gap-2 pt-5">
             <Button
               variant="ghost"
               size="sm"
@@ -304,7 +308,7 @@ function Tour({ view }: { view: View }) {
 
       <div className={cn('mt-5 grid gap-4', view.flow.length > 0 && 'lg:grid-cols-2')}>
         {view.flow.length > 0 && (
-        <section aria-labelledby="flow-title" className="card rise p-5 [--d:320ms]">
+        <section aria-labelledby="flow-title" className="card rise self-start p-5 [--d:320ms]">
           <h2 id="flow-title" className="text-base font-bold">
             How the code flows
           </h2>

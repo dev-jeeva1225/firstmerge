@@ -19,6 +19,14 @@ describe('PickScreen', () => {
     expect(within(panel).getByText('claimed')).toBeInTheDocument()
   })
 
+  it('puts the best match before the map in reading order (phones, screen readers)', () => {
+    window.history.replaceState(null, '', '/?stacks=Java')
+    render(<PickScreen catalog={catalog} />)
+    const panel = screen.getByRole('complementary', { name: 'Best match' })
+    const map = screen.getByRole('application')
+    expect(panel.compareDocumentPosition(map) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+  })
+
   it('filters by stack and keeps the choice in the URL', async () => {
     const user = userEvent.setup()
     render(<PickScreen catalog={catalog} />)

@@ -91,10 +91,13 @@ export function PickScreen({ catalog, tours = NO_TOURS }: { catalog: Catalog; to
       </div>
 
       <div style={delay(320)} className="rise mt-5 grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1fr)_400px]">
+        {/* First in the page, so phones and screen readers reach the one primary action before a
+            60-row list; on desktop the grid places it in the right column. */}
+        <BestMatch repo={selected} stacks={stacks} tours={tours} className="lg:col-start-2 lg:row-start-1" />
         <AnimatePresence mode="wait" initial={false}>
           <m.div
             key={view}
-            className="min-w-0"
+            className="min-w-0 lg:col-start-1 lg:row-start-1"
             initial={{ opacity: 0, y: 8, scale: 0.99 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -6, scale: 0.99 }}
@@ -107,7 +110,6 @@ export function PickScreen({ catalog, tours = NO_TOURS }: { catalog: Catalog; to
             )}
           </m.div>
         </AnimatePresence>
-        <BestMatch repo={selected} stacks={stacks} tours={tours} />
       </div>
     </section>
   )

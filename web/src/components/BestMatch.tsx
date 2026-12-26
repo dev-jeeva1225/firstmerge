@@ -10,7 +10,7 @@ import { bestIssue, formatAgo, formatHours, formatRate } from '@/lib/health'
 import { onLinkClick, understandPath } from '@/lib/route'
 import { cn, trackPointer } from '@/lib/utils'
 
-type Props = { repo?: Repo; stacks: ReadonlySet<Stack>; tours: Tours }
+type Props = { repo?: Repo; stacks: ReadonlySet<Stack>; tours: Tours; className?: string }
 
 /** Which Understand page an unclaimed issue has: a full AI tour, a keyword page, or none. */
 function tourOf(tours: Tours, repo: Repo, issue: Issue): 'full' | 'keyword' | null {
@@ -22,7 +22,7 @@ function tourOf(tours: Tours, repo: Repo, issue: Issue): 'full' | 'keyword' | nu
 const bestFor = (repo: Repo, tours: Tours) => bestIssue(repo, (i) => tourOf(tours, repo, i) === 'full')
 
 /** The side panel: one best issue for the chosen repo, why it is a good fit, and the rest. */
-export function BestMatch({ repo, stacks, tours }: Props) {
+export function BestMatch({ repo, stacks, tours, className }: Props) {
   const scroller = useRef<HTMLDivElement>(null)
   // A new repo starts at the top, so its best match is never hidden above the fold.
   useEffect(() => {
@@ -32,7 +32,11 @@ export function BestMatch({ repo, stacks, tours }: Props) {
   return (
     // On wide screens the panel takes the map's height (at least 480 px, so a short list view cannot squeeze it)
     // and scrolls inside itself. On narrow screens it grows with its content.
-    <aside aria-label="Best match" className="card spotlight relative min-w-0 lg:min-h-[480px]" onPointerMove={trackPointer}>
+    <aside
+      aria-label="Best match"
+      className={cn('card spotlight relative min-w-0 lg:min-h-[480px]', className)}
+      onPointerMove={trackPointer}
+    >
       <div ref={scroller} className="panel-scroll flex flex-col gap-3.5 p-5 lg:absolute lg:inset-0 lg:overflow-y-auto">
         <AnimatePresence mode="wait" initial={false}>
           <m.div

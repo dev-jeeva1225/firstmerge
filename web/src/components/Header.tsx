@@ -26,7 +26,8 @@ export function Header({ updatedAgo, current = 0 }: { updatedAgo?: string; curre
           >
             ↑
           </span>
-          <span className="hidden transition-colors group-hover:text-mint2 sm:inline">FirstMerge</span>
+          {/* Visually hidden on phones, never removed: it is the link's name. */}
+          <span className="sr-only transition-colors group-hover:text-mint2 sm:not-sr-only">FirstMerge</span>
         </a>
         <nav aria-label="Your journey" className="flex min-w-0 flex-1 justify-center">
           <ol className="flex items-center">

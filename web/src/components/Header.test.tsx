@@ -1,3 +1,4 @@
+import userEvent from '@testing-library/user-event'
 import { render, screen } from '@testing-library/react'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { afterEach, describe, expect, it, vi } from 'vitest'
@@ -29,14 +30,22 @@ describe('Header sign-in', () => {
     expect(screen.getByText('Sign-in failed.')).toBeInTheDocument()
   })
 
-  it('shows the signed-in user and a sign-out button', async () => {
+  it('shows the signed-in user with an account menu', async () => {
     document.cookie = 'fm_signed_in=1; Path=/'
     vi.stubGlobal(
       'fetch',
       vi.fn(async () => Response.json({ login: 'new-dev', name: 'New Dev', avatarUrl: null })),
     )
     wrap(<Header />)
-    expect(await screen.findByRole('button', { name: 'Sign out new-dev' })).toBeInTheDocument()
-    expect(screen.getByText('new-dev')).toBeInTheDocument()
+    const menu = await screen.findByRole('button', { name: /new-dev.*account menu/i })
+    expect(menu).toHaveAttribute('aria-expanded', 'false')
+    await userEvent.click(menu)
+    expect(menu).toHaveAttribute('aria-expanded', 'true')
+    expect(screen.getByRole('link', { name: 'My PRs' })).toHaveAttribute('href', '/merge')
+    expect(screen.getByRole('link', { name: 'Profile' })).toHaveAttribute('href', '/u/new-dev')
+    expect(screen.getByRole('button', { name: 'Sign out' })).toBeInTheDocument()
+    await userEvent.keyboard('{Escape}')
+    expect(screen.queryByRole('link', { name: 'My PRs' })).toBeNull()
+    expect(menu).toHaveFocus()
   })
 })

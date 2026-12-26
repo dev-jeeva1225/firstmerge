@@ -167,12 +167,19 @@ function Checklist({ repo, issue }: Props) {
                 done[i] ? 'text-mute line-through' : 'text-soft',
               )}
             >
-              <input
-                type="checkbox"
-                checked={done[i]}
-                onChange={() => toggle(i)}
-                className="mt-0.5 size-4 flex-none accent-[var(--color-mint)]"
-              />
+              <span className="relative mt-0.5 grid size-4 flex-none place-items-center">
+                <input
+                  type="checkbox"
+                  checked={done[i]}
+                  onChange={() => toggle(i)}
+                  className="peer size-4 cursor-pointer appearance-none rounded-[5px] border border-line2 bg-bg2 transition-colors checked:border-mint checked:bg-mint focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mint"
+                />
+                <Check
+                  aria-hidden
+                  strokeWidth={3}
+                  className="pointer-events-none absolute size-3 text-[#06101f] opacity-0 peer-checked:opacity-100"
+                />
+              </span>
               {step}
             </label>
           </li>

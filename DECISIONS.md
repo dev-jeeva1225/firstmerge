@@ -457,3 +457,41 @@ Each entry: what we chose, why, what else we considered, and how to say it in an
   - Public by default: less friction, but publishes a page nobody asked for.
   - Generate the share card as a PNG in the browser (canvas): a downloadable image, but more code. LinkedIn would still not show it in the link preview, and that preview is what `@vercel/og` is for.
 - **Interview:** "The profile is the payoff, so it had to load fast from a LinkedIn link. It's a static file the export job writes, so nothing wakes up. It's opt-in. And every PR on it is verified, because you can only track a PR you opened, on a repo we list, and the merge comes from GitHub."
+
+## D26. Phase 4 UI review: fixes from screenshots and an axe scan (Phase 4)
+- **What:** every screen captured at 1440 px and 390 px (signed-in screens with mock API data), an automated axe-core scan on each, then nine fixes:
+  1. The logo link had no accessible name on phones (its text was `display: none`). It is now visually hidden but still read out (`sr-only sm:not-sr-only`). This was the scan's only violation.
+  2. On phones the Pick screen showed a 60-row table before the best match. The best match now comes first in the page; on desktop the grid still places it in the right column.
+  3. Repo names in the list broke mid-word ("agenti c_security"). They now prefer a break after the `/` (`<wbr>` with `overflow-wrap: anywhere`, so the metric columns still fit).
+  4. The "Use ← → to move" hint is hidden on phones, which have no arrow keys.
+  5. "Next stop" sits on the right of the tour panel; "Back" keeps its place on the left even when hidden, so Next never moves under the pointer.
+  6. "How the code flows" keeps its own height instead of stretching to match "Your plan".
+  7. The Build checklist uses themed checkboxes (mint when checked, visible focus ring) instead of the browser's grey ones.
+  8. Confetti the first time a merged PR shows up on the Merge screen, once per PR per browser (`localStorage`). A small canvas script (`lib/confetti.ts`, no library), skipped under `prefers-reduced-motion`.
+  9. Signed in, the header shows one account button (avatar, login) with a small menu: My PRs, Profile, Sign out. It is a disclosure (`aria-expanded`), closes on Esc (focus returns to the button) or a click outside.
+- **Why:** the screenshots showed what tests cannot: reading order on a phone, wrapped text, an empty half-card. The scan catches what eyes miss, like a link with no name.
+- **Alternatives:**
+  - A confetti package (`canvas-confetti`, Magic UI's Confetti): about 6 kB more for an effect that plays once. Sixty lines of canvas do the same.
+  - An ARIA `menu` for the account button: needs arrow-key handling and is meant for app menus. Three links and a button in a disclosure are simpler and behave as screen-reader users expect on a website.
+  - CSS `order` to move the best match on phones: changes only what you see, not the reading order, so keyboard and screen-reader users would still meet the table first.
+- **Interview:** "I closed the phase with a screenshot review at desktop and phone widths plus an axe scan. It found real issues tests never would, like the main action sitting below a 60-row table on phones. I fixed the reading order in the DOM, not just visually, so keyboard users get it too."
+
+## Phase 4 summary (2026-12-26)
+- **What:** the second half of the journey.
+  - GitHub sign-in with no scope (D22).
+  - A Build step: a claim comment to copy and a checklist.
+  - PR tracking from opened to merged, synced by the Actions cron (D23).
+  - Review comments explained in plain words by a batch job (D24).
+  - An opt-in public profile with a "first merged PR" share card (D25).
+  - A final UI review (D26).
+- **Why this way:**
+  - Visitors still never wake the server: profiles are static files like the catalog and briefs.
+  - Sign-in exists only for what needs a person (tracking their PRs). The OAuth token is never stored.
+  - The review explainer runs in Actions on a schedule, not on request, so an LLM outage never breaks a page.
+- **Alternatives considered:** a GitHub App with webhooks (needs a public server that stays awake), explaining reviews on page load (slow, costs a call per view), public-by-default profiles (publishes pages nobody asked for).
+- **Dropped:** the "Terminal" effect for test output from the stack list (PLAN section 4). FirstMerge never sees the user's code or test runs, so any terminal output would be invented, which breaks the honest-states rule.
+- **What we learned:**
+  - review-1.1.0 is shown for 16 of 17 answered holdout reviews (94%). It copied reviewer code in 0 of 7 that had code, and 90% of its actions point to a comment (`evals/results/reviews-review-1.1.0-holdout`).
+  - A StrictMode double effect closed the share dialog in a real browser while jsdom tests passed. Browser checks stay part of every UI change.
+  - A gitleaks false positive on a dummy key in the holdout set needed an exact-match allowlist, not a path exclusion.
+- **Interview:** "Phase 4 took a newcomer from a picked issue to a merged PR they can share. Every LLM output is checked before it is shown and labelled as AI, and nothing a visitor opens can wake the sleeping server."
