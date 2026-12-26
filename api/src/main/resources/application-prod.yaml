@@ -1,0 +1,13 @@
+# The server on Render (Phase 6 sets SPRING_PROFILES_ACTIVE=prod). The Actions jobs keep plain
+# text logs, which read better in a workflow log.
+
+logging:
+  structured:
+    # One JSON object per line (Elastic Common Schema), built into Spring Boot: no dependency.
+    # MDC fields such as requestId (web/RequestIdFilter) become fields of each line (D29).
+    format:
+      console: ecs
+    ecs:
+      service:
+        name: firstmerge-api
+        environment: production
