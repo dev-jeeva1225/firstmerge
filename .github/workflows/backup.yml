@@ -1,0 +1,45 @@
+name: Backup
+
+# Every night: an encrypted pg_dump of the Neon database, kept 14 days as an artifact
+# (DECISIONS D29). Artifacts of a public repository can be downloaded by any signed-in GitHub
+# user, so the dump is encrypted with AES-256 (the BACKUP_PASSPHRASE secret) and leaves out
+# session rows. 14 days also bounds how long a deleted account survives in a backup; the
+# privacy page says so. Restore: scripts/restore.sh and docs/RUNBOOK.md.
+# Off until the repository variable BACKUP_ENABLED is "true" and the secrets below exist.
+
+on:
+  schedule:
+    - cron: "41 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: backup
+  cancel-in-progress: false
+
+jobs:
+  backup:
+    name: Back up the database
+    if: ${{ vars.BACKUP_ENABLED == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Dump and encrypt
+        env:
+          DATABASE_URL: ${{ secrets.NEON_JDBC_URL }}
+          PGUSER: ${{ secrets.NEON_USERNAME }}
+          PGPASSWORD: ${{ secrets.NEON_PASSWORD }}
+          BACKUP_PASSPHRASE: ${{ secrets.BACKUP_PASSPHRASE }}
+          PG_VERSION: ${{ vars.PG_VERSION || '17' }}
+        run: scripts/backup.sh "$RUNNER_TEMP/firstmerge-$(date -u +%Y-%m-%d).dump.gpg"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: backup
+          path: ${{ runner.temp }}/firstmerge-*.dump.gpg
+          retention-days: 14
+          if-no-files-found: error

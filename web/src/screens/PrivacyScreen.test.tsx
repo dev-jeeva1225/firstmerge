@@ -22,6 +22,7 @@ describe('PrivacyScreen', () => {
     render(<PrivacyScreen />)
     expect(screen.getByRole('heading', { level: 1, name: /what firstmerge keeps/i })).toBeInTheDocument()
     expect(screen.getByText(/never sees or keeps your github token/i)).toBeInTheDocument()
+    expect(screen.getByText(/from the backups within 14 days/i)).toBeInTheDocument()
     expect(screen.getByRole('link', { name: /remove my repo/i })).toHaveAttribute(
       'href',
       'https://github.com/dev-jeeva1225/firstmerge/issues/new?template=opt-out.yml',

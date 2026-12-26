@@ -34,6 +34,8 @@ Read `PLAN.md` (scope, architecture, phases, production at ₹0) and `DECISIONS.
 | `data/` | `candidates.txt`, curated `repos.json`, `curation-report.md` |
 | `evals/` | Datasets (`dev`, `holdout`) and `results/` reports |
 | `prototype/` | Static UI prototypes (v2 = `index.html`), the visual target |
+| `scripts/` | `backup.sh` and `restore.sh` for the nightly encrypted database backup (D29) |
+| `docs/` | `RUNBOOK.md`: what to do when the uptime check or a job fails, and how to restore |
 | `.claude/` | Agent setup: `settings.json` (permissions, hooks), `hooks/`, `skills/`, `agents/` |
 
 ## Commands

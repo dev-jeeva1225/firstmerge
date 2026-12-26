@@ -298,8 +298,15 @@ class SyncIntegrationTest {
 
         // Opted out: not exported at all.
         jdbc.sql("UPDATE repo SET opted_out = TRUE").update();
-        new dev.firstmerge.api.catalog.ExportJob(dao, profileDao, json, java.time.Clock.systemUTC(), dir).run(null);
-        assertThat(json.readTree(dir.resolve("catalog.json").toFile()).path("repos").size()).isZero();
+        assertThat(dao.exportCatalog()).isEmpty();
+
+        // An empty catalogue is refused, and the last good file stays as it was.
+        String lastGood = java.nio.file.Files.readString(dir.resolve("catalog.json"));
+        var export = new dev.firstmerge.api.catalog.ExportJob(dao, profileDao, json, java.time.Clock.systemUTC(), dir);
+        org.assertj.core.api.Assertions.assertThatThrownBy(() -> export.run(null))
+                .hasMessageContaining("empty catalogue");
+        assertThat(java.nio.file.Files.readString(dir.resolve("catalog.json"))).isEqualTo(lastGood);
+        assertThat(dir.resolve("catalog.json.tmp")).doesNotExist();
     }
 
     @Test

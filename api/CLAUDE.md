@@ -21,6 +21,8 @@ Java 21, Spring Boot 4.2 (MVC, virtual threads), `JdbcClient` (no JPA), Flyway, 
 - **Rate limits (D27):** every new endpoint gets a rule in `limit/RateLimits.RULES`. Signed-in endpoints count per GitHub user; anonymous ones per IP with a global ceiling. Anything that spends the app's GitHub token also gets a global ceiling. Health checks stay unlimited. No CORS: the API is same-origin behind the Vercel rewrite.
 - **Delete my data (D28):** `DELETE /api/me` must remove everything about a user. A new table with user data gets `ON DELETE CASCADE` from `app_user` (or an explicit delete in `UserDao.delete`) and a line in the deletion test. Sessions are found by `SessionUser.getName()` (`github:<id>`); never change that format without migrating `spring_session.principal_name`.
 - **Opt-out (D28):** `data/opt-out.txt` is read by the sync job before each run; every catalogue, export and tracking query keeps `NOT opted_out`.
+- **Logs (D29):** every request carries a `requestId` (MDC, `X-Request-Id`, and the 500 message). Production logs are ECS JSON (`application-prod.yaml`). Never log tokens, emails, IPs or request bodies; log a rule or a count instead.
+- **Export (D29):** the export refuses an empty catalogue, so a broken run never replaces the last good files.
 - `/livez` never touches the database. Readiness is `/actuator/health/readiness`.
 
 ## Commands

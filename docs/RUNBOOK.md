@@ -1,0 +1,51 @@
+# Runbook
+
+What to do when something breaks in production. The design behind each part is in [DECISIONS.md](../DECISIONS.md) (D29 for this file).
+
+## Where to look
+
+| Signal | Where |
+|---|---|
+| The daily uptime check failed | An open issue labelled `uptime`, with a table of which check failed |
+| A scheduled job failed (sync, briefs, reviews, backup) | The Actions tab. GitHub also emails the person who last changed the workflow's schedule |
+| An error a user reports | Its "Reference" code is the request id: search the Render logs for `"requestId":"<code>"` |
+| API logs | Render dashboard. In production each line is one JSON object (ECS) with the request id |
+
+## The uptime issue says…
+
+- **Catalogue data is N h old:** the sync or export job is failing. Open the latest Sync run. The site keeps serving the last good catalogue, because a failed run publishes nothing and the export refuses an empty catalogue.
+- **API ready (database) failed, API live passed:** the server runs but cannot reach Neon. Check Neon's status page and the `NEON_*` secrets.
+- **API live failed:** Render did not answer within 2 minutes. Check the Render dashboard (deploy failed, free hours used up).
+- **Security headers failed:** `web/vercel.json` lost its headers, or the deploy did not pick them up.
+- **Home or privacy page failed:** the Vercel deploy is broken. Roll back to the previous deployment in Vercel.
+
+The issue closes itself on the next passing run.
+
+## Restore the database from a backup
+
+Backups are nightly, encrypted, and kept for 14 days as artifacts of the Backup workflow. They hold everything but session rows, so after a restore everyone signs in again.
+
+A restore brings back every account deleted after the backup was taken (at most 14 days). Restore only to replace a lost or broken database, never to undo a mistake in a few rows, and tell users on the site that recent deletions may need repeating.
+
+1. Download the newest `backup` artifact from the Backup workflow and unzip it. Delete the downloaded files when you are done: the 14-day promise covers the artifacts, not copies on your laptop.
+2. Restore into a throwaway database first and check it. You need Docker and gpg.
+   ```bash
+   docker run -d --rm --name restore-check -e POSTGRES_USER=fm -e POSTGRES_PASSWORD=fm -e POSTGRES_DB=fm \
+     -p 55432:5432 postgres:17-alpine
+   export PGUSER=fm PGPASSWORD=fm BACKUP_PASSPHRASE='<the passphrase>'
+   DATABASE_URL=postgresql://host.docker.internal:55432/fm scripts/restore.sh firstmerge-YYYY-MM-DD.dump.gpg
+   docker exec restore-check psql -U fm -d fm -c 'SELECT count(*) FROM repo'
+   ```
+3. If it looks right, run the same `restore.sh` against Neon (a new Neon branch is the safest target), then point the API at it.
+
+`PG_VERSION` must match the server's major version (default 17).
+
+## The backup passphrase
+
+Anyone signed in to GitHub can download the artifacts of a public repository, so the passphrase is the only thing protecting the backups, against unlimited offline guessing. Make it random and long, never a phrase you could remember:
+
+```bash
+openssl rand -base64 32
+```
+
+Store it in the repo secret `BACKUP_PASSPHRASE` and in your own password manager. Without it the backups cannot be read. The database URL secret should carry no credentials (they come from `NEON_USERNAME` and `NEON_PASSWORD`); the scripts pass it through the environment either way.

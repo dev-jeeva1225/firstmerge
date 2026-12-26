@@ -103,6 +103,10 @@ export function PrivacyScreen() {
           The database is Postgres on Neon, the server runs on Render, the pages on Vercel, and scheduled jobs on GitHub
           Actions. Nothing is sold or shared, apart from the review text sent to the AI provider above.
         </p>
+        <p>
+          The database is backed up every night, encrypted, and each backup is deleted after 14 days. So data you delete
+          is gone from the site at once and from the backups within 14 days.
+        </p>
       </Section>
 
       <Section title="Delete your data">

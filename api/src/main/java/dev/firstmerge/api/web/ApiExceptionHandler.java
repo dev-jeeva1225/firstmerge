@@ -2,6 +2,7 @@ package dev.firstmerge.api.web;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.slf4j.MDC;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
 import org.springframework.web.bind.annotation.ExceptionHandler;
@@ -26,6 +27,13 @@ class ApiExceptionHandler extends ResponseEntityExceptionHandler {
     @ExceptionHandler(Exception.class)
     ProblemDetail unexpected(Exception e) {
         log.error("Unhandled API error", e);
-        return ProblemDetail.forStatusAndDetail(HttpStatus.INTERNAL_SERVER_ERROR, "Something went wrong. Try again later.");
+        // The request id lets a user's report be matched to this log line (D29).
+        String id = MDC.get(RequestIdFilter.MDC_KEY);
+        String detail = "Something went wrong. Try again later." + (id == null ? "" : " Reference: " + id + ".");
+        ProblemDetail problem = ProblemDetail.forStatusAndDetail(HttpStatus.INTERNAL_SERVER_ERROR, detail);
+        if (id != null) {
+            problem.setProperty("requestId", id);
+        }
+        return problem;
     }
 }

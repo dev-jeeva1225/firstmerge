@@ -67,6 +67,11 @@ public class ExportJob implements ApplicationRunner {
     @Override
     public void run(ApplicationArguments args) {
         var catalog = new Catalog(SCHEMA_VERSION, clock.instant(), dao.exportCatalog());
+        // An empty catalogue means a broken database or sync, never a real state (60 curated
+        // repos). Failing keeps the last good files live: the workflow publishes nothing (D29).
+        if (catalog.repos().isEmpty()) {
+            throw new IllegalStateException("Refusing to export an empty catalogue; the last good one stays live");
+        }
         // A sibling temp file with default permissions (createTempFile would make it owner-only,
         // and the mode survives the move), removed again if anything fails.
         Path tmp = dir.resolve("catalog.json.tmp");

@@ -1,0 +1,68 @@
+name: Uptime
+
+# Once a day: checks the live site, its data and the API (DECISIONS D29). A failure opens one
+# issue labelled "uptime"; later failures comment on it, and the first passing run closes it.
+# One request a day wakes the sleeping API once, so this is a check, not a keep-alive.
+# Off until the repository variable UPTIME_ENABLED is "true" (after the Phase 6 deploy), with
+# the variables SITE_URL and, optionally, API_URL.
+
+on:
+  schedule:
+    - cron: "23 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: uptime
+  cancel-in-progress: false
+
+jobs:
+  check:
+    name: Check the live service
+    if: ${{ vars.UPTIME_ENABLED == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - run: uv sync --locked
+        working-directory: ai
+      - name: Run the checks
+        id: check
+        working-directory: ai
+        continue-on-error: true
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
+          API_URL: ${{ vars.API_URL }}
+        run: >
+          uv run python -m firstmerge_ai.ops.uptime
+          --site "$SITE_URL"
+          ${API_URL:+--api "$API_URL"}
+          --out "$RUNNER_TEMP/uptime.md"
+      - name: Open or update the uptime issue
+        if: ${{ steps.check.outcome == 'failure' }}
+        run: |
+          REPORT="$RUNNER_TEMP/uptime.md"
+          [ -s "$REPORT" ] || echo "The uptime check could not run. See the workflow log." > "$REPORT"
+          gh label create uptime --color B60205 --description "The daily uptime check failed" --force >/dev/null
+          number=$(gh issue list --label uptime --state open --json number --jq '.[0].number // empty')
+          if [ -n "$number" ]; then
+            gh issue comment "$number" --body-file "$REPORT"
+          else
+            gh issue create --title "Uptime check failed" --label uptime --body-file "$REPORT"
+          fi
+          exit 1
+      - name: Close the uptime issue
+        if: ${{ steps.check.outcome == 'success' }}
+        run: |
+          for number in $(gh issue list --label uptime --state open --json number --jq '.[].number'); do
+            gh issue close "$number" --comment "All checks pass again."
+          done

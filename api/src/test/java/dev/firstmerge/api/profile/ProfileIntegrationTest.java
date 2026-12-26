@@ -61,6 +61,12 @@ class ProfileIntegrationTest {
     @BeforeEach
     void reset() {
         jdbc.sql("TRUNCATE app_user CASCADE").update();
+        // The export refuses an empty catalogue (D29), so one listed repo exists.
+        jdbc.sql("""
+                INSERT INTO repo (id, full_name, stack) VALUES (900001, 'acme/profile-test', '{Java}')
+                ON CONFLICT DO NOTHING
+                """).update();
+        jdbc.sql("UPDATE repo SET active = TRUE, opted_out = FALSE WHERE id = 900001").update();
         users.upsert(DEV);
         users.upsert(OTHER);
         pr(DEV, 91, "MERGED", "2026-12-20T10:00:00Z");
