@@ -63,6 +63,21 @@ public class CatalogDao {
                 .update();
     }
 
+    /**
+     * Sets {@code opted_out} on every repo from the maintainers' opt-out list, and clears it on the
+     * rest, so taking a repo off the list brings it back (D28). Returns how many are opted out.
+     */
+    public int markOptedOut(java.util.Set<String> repos, java.util.Set<String> owners) {
+        jdbc.sql("""
+                UPDATE repo SET opted_out = (lower(full_name) = ANY(:repos)
+                                             OR lower(split_part(full_name, '/', 1)) = ANY(:owners))
+                """)
+                .param("repos", repos.toArray(String[]::new))
+                .param("owners", owners.toArray(String[]::new))
+                .update();
+        return jdbc.sql("SELECT count(*) FROM repo WHERE opted_out").query(Integer.class).single();
+    }
+
     /** Marks repos that are no longer in the curated list as inactive. */
     public void deactivateReposNotIn(List<String> fullNames) {
         jdbc.sql("UPDATE repo SET active = FALSE WHERE active AND NOT (full_name = ANY(:names))")

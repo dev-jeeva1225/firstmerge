@@ -1,0 +1,8 @@
+# Repos whose maintainers asked not to be listed on FirstMerge (DECISIONS D28).
+#
+# One entry per line: owner/name for one repo, or owner/* for every repo of an owner.
+# Case does not matter. Anything after # is a comment; say where the request came from.
+# The sync job hides an opted-out repo at its next run (every 4 hours) and never fetches it
+# again, and the curation tool never adds it back. Remove the line to list the repo again.
+#
+# To ask: open an issue with the "Remove my repo" template, or send a pull request here.

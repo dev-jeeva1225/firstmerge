@@ -7,6 +7,7 @@ import { buttonVariants } from '@/components/ui/button-variants'
 import { blobUrl, briefIssueUrl, type CitedLines, fetchTour, type Tour as TourData } from '@/lib/brief'
 import { formatAgo } from '@/lib/health'
 import { buildPath, onLinkClick, pickPath } from '@/lib/route'
+import { REPO_URL } from '@/lib/site'
 import { cn } from '@/lib/utils'
 
 type Props = { repo: string; issue: number }
@@ -371,7 +372,7 @@ function Tour({ view }: { view: View }) {
 
 /** Where the tour came from, in plain words, and a way to report a wrong pointer. */
 function Honesty({ view }: { view: View }) {
-  const report = new URL('https://github.com/dev-jeeva1225/firstmerge/issues/new')
+  const report = new URL(`${REPO_URL}/issues/new`)
   report.searchParams.set('title', `Wrong pointer in the ${view.kind} page for ${view.repo}#${view.issue}`)
   report.searchParams.set(
     'body',

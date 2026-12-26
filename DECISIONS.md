@@ -525,3 +525,37 @@ Each entry: what we chose, why, what else we considered, and how to say it in an
   - `allowedOrigins` set to the Vercel URL: works, but grants access nothing needs. No CORS is the smaller surface.
   - A CSP with `'unsafe-inline'` styles: the usual compromise, not needed here.
 - **Interview:** "Signed-in calls are limited per GitHub user, because an IP is spoofable when the backend is called directly and a session isn't. Anonymous calls are limited per IP with a global ceiling as the backstop. The buckets live in memory because there's one instance, and they're capped so fake IPs can't exhaust the 512 MB. CORS is simply off, because the API is same-origin behind the rewrite."
+
+## D28. Privacy page, delete my data, maintainer opt-out (Phase 5b)
+- **What:**
+  - **`/privacy`:** a static page that says exactly what is kept.
+    - Visitors: nothing, plus a few choices kept in their own browser.
+    - Signed in: the GitHub id, login, name, avatar link and sign-in times.
+    - Tracked PRs: public GitHub data.
+    - Review text and the reviewer's login go to the AI provider; the user's account details never do.
+    - It also covers the opt-in profile, where the data lives, how to delete it, and the maintainer opt-out.
+    - A footer and the account menu link to it.
+  - **Delete my data:** `DELETE /api/me` (CSRF, rate-limited as a write) removes `app_user`. Tracked PRs and review explanations go by foreign-key cascade. Every session of the user, on every device, is deleted, and the current one is invalidated. The page asks first, with focus on Cancel, then reloads to a confirmation. A public profile file disappears with the next export, which rebuilds the folder from scratch.
+  - **Stable session principal:** `SessionUser` now implements `AuthenticatedPrincipal`, with the name `github:<id>`. Spring Session indexes sessions by that name (`spring_session.principal_name`, at most 100 characters).
+  - **Maintainer opt-out:** `data/opt-out.txt` takes `owner/name` or `owner/*` per line.
+    - The sync job sets `repo.opted_out` from it before syncing, and never fetches those repos. The column already existed, and the catalogue, export and tracking queries already respected it.
+    - The curation tool skips them, so they never re-enter `repos.json`.
+    - Removing a line lists the repo again.
+    - A "Remove my repo" issue template leads there.
+- **Why:**
+  - Signing in should never be a one-way door: deleting is one button, takes effect at once, and reaches every device.
+  - **The principal name was a real bug.** Without it Spring used `SessionUser.toString()`, the whole profile. A long name plus avatar URL passed 100 characters and would fail sign-in. The name also changed with the profile, so a delete could miss sessions made before a rename. A test signs in with a long profile.
+  - **Opt-out in a committed file:** the history shows who asked and when, the review happens in a pull request, and both the Java sync and the Python curation read one source. The flag is set before the sync, so a repo is hidden even if that run fails.
+- **Trade-offs:**
+  - A public profile page outlives the delete by up to 4 hours, until the next export. The page says so.
+  - Opting out needs a GitHub issue or PR, not a form: there is no inbox to watch, and a request in the open is easy to verify against repo membership.
+- **Found in review:**
+  - The page named only Groq and Gemini, but the LLM chain falls back to GitHub Models, and the prompt also carries comment file paths and lines. The page now says both.
+  - The track job kept refreshing PRs already tracked in an opted-out repo, so "never fetched again" was false. It now skips them, and a manual refresh returns the stored copy.
+  - The page listed two cookies; there are three (`XSRF-TOKEN`), plus the sign-in return path in session storage.
+  - The delete invalidated the session before deleting the data, so a database error would sign the user out with their data still there. The delete now comes first.
+- **Alternatives:**
+  - Soft delete (a `deleted_at` flag): keeps data the user asked to remove. No.
+  - A delete link in an email: there is no email; GitHub sign-in already proves who is asking.
+  - Opt-out as a database table edited through an admin page: needs auth for an admin and leaves no public record.
+- **Interview:** "Deleting your data is one request. Foreign-key cascades remove everything under the account, and every session goes too, on every device. Building it exposed a bug: Spring Session indexed sessions by the principal's toString, which held the whole profile, so I gave the principal a stable name. Maintainers opt out through a file in the repo that both the sync and the curation tool read."

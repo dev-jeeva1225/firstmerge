@@ -1,8 +1,8 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query'
-import { ChevronDown, GitPullRequest, LoaderCircle, LogOut, User } from 'lucide-react'
+import { ChevronDown, GitPullRequest, LoaderCircle, LogOut, ShieldCheck, User } from 'lucide-react'
 import { useEffect, useId, useRef, useState } from 'react'
 import { fetchMe, type Me, ServerAsleep, signOut } from '@/lib/auth'
-import { MERGE_PATH, onLinkClick, profilePath } from '@/lib/route'
+import { MERGE_PATH, onLinkClick, PRIVACY_PATH, profilePath } from '@/lib/route'
 import { cn } from '@/lib/utils'
 import { SignInLink } from './SignInLink'
 
@@ -130,6 +130,11 @@ function AccountMenu({ me, leaving, onSignOut }: { me: Me; leaving: boolean; onS
           <li>
             <a href={profilePath(me.login)} onClick={follow} className={item}>
               <User aria-hidden className="size-4" /> Profile
+            </a>
+          </li>
+          <li>
+            <a href={PRIVACY_PATH} onClick={follow} className={item}>
+              <ShieldCheck aria-hidden className="size-4" /> Privacy and data
             </a>
           </li>
           <li className="mt-0.5 border-t border-line pt-0.5">

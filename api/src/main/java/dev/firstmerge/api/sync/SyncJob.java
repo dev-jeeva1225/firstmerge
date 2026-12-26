@@ -1,5 +1,8 @@
 package dev.firstmerge.api.sync;
 
+import dev.firstmerge.api.catalog.CatalogDao;
+import dev.firstmerge.api.config.FirstMergeProperties;
+import java.nio.file.Path;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.boot.ApplicationArguments;
@@ -21,17 +24,24 @@ class SyncJob implements ApplicationRunner, ExitCodeGenerator {
 
     private final SyncService sync;
     private final SeedRepos seeds;
+    private final CatalogDao dao;
+    private final Path optOutFile;
     private int exitCode;
 
-    SyncJob(SyncService sync, SeedRepos seeds) {
+    SyncJob(SyncService sync, SeedRepos seeds, CatalogDao dao, FirstMergeProperties props) {
         this.sync = sync;
         this.seeds = seeds;
+        this.dao = dao;
+        this.optOutFile = Path.of(props.sync().optOutFile());
     }
 
     @Override
     public void run(ApplicationArguments args) {
-        var repos = seeds.load();
-        log.info("Sync job starting for {} repos", repos.size());
+        // Opt-outs first: an opted-out repo is hidden even if this run fails, and never fetched.
+        OptOuts optOuts = OptOuts.load(optOutFile);
+        int hidden = dao.markOptedOut(optOuts.repos(), optOuts.owners());
+        var repos = optOuts.filter(seeds.load());
+        log.info("Sync job starting for {} repos ({} opted out by maintainers)", repos.size(), hidden);
         var result = sync.syncAll(repos);
         exitCode = "FAILED".equals(result.status()) ? 1 : 0;
     }

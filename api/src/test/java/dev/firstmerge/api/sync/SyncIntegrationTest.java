@@ -303,6 +303,21 @@ class SyncIntegrationTest {
     }
 
     @Test
+    void theOptOutListHidesReposAndTakingAnEntryOffBringsThemBack() {
+        stubGitHub();
+        assertThat(sync.syncAll(List.of(SHOP)).status()).isEqualTo("OK");
+        assertThat(dao.markOptedOut(java.util.Set.of(), java.util.Set.of("acme"))).isEqualTo(1);
+        assertThat(jdbc.sql("SELECT opted_out FROM repo").query(Boolean.class).single()).isTrue();
+        assertThat(dao.listRepos()).isEmpty();
+
+        assertThat(dao.markOptedOut(java.util.Set.of(), java.util.Set.of())).isZero();
+        assertThat(jdbc.sql("SELECT opted_out FROM repo").query(Boolean.class).single()).isFalse();
+        assertThat(dao.listRepos()).hasSize(1);
+
+        assertThat(dao.markOptedOut(java.util.Set.of(SHOP.fullName().toLowerCase()), java.util.Set.of())).isEqualTo(1);
+    }
+
+    @Test
     void rejectsBadQueryParameters() throws Exception {
         mvc.perform(get("/api/v1/issues").param("stack", "Cobol"))
                 .andExpect(status().isBadRequest())

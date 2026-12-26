@@ -93,16 +93,32 @@ class TrackedPrDao {
         return jdbc.sql("SELECT count(*) FROM tracked_pr WHERE user_id = :u").param("u", userId).query(Integer.class).single();
     }
 
-    /** Open PRs not refreshed since {@code before}, oldest first, for the track job. */
+    /**
+     * Open PRs not refreshed since {@code before}, oldest first, for the track job. Repos whose
+     * maintainers opted out are never fetched again (D28), so their PRs are skipped.
+     */
     List<Long> staleOpen(Instant before, int limit) {
         return jdbc.sql("""
-                SELECT id FROM tracked_pr WHERE state = 'OPEN' AND last_synced_at < :before
-                ORDER BY last_synced_at LIMIT :limit
+                SELECT t.id FROM tracked_pr t
+                WHERE t.state = 'OPEN' AND t.last_synced_at < :before
+                  AND NOT EXISTS (SELECT 1 FROM repo r WHERE lower(r.full_name) = lower(t.repo) AND r.opted_out)
+                ORDER BY t.last_synced_at LIMIT :limit
                 """)
                 .param("before", at(before))
                 .param("limit", limit)
                 .query(Long.class)
                 .list();
+    }
+
+    /** True when the PR's repo is on the maintainers' opt-out list (D28). */
+    boolean inOptedOutRepo(long id) {
+        return jdbc.sql("""
+                SELECT EXISTS (SELECT 1 FROM tracked_pr t JOIN repo r ON lower(r.full_name) = lower(t.repo)
+                               WHERE t.id = :id AND r.opted_out)
+                """)
+                .param("id", id)
+                .query(Boolean.class)
+                .single();
     }
 
     Optional<Long> owner(long id) {

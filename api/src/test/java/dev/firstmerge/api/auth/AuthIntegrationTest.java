@@ -58,8 +58,12 @@ class AuthIntegrationTest {
     @Autowired
     JdbcClient jdbc;
 
+    @Autowired
+    dev.firstmerge.api.limit.RateLimiter limiter;
+
     @BeforeEach
     void reset() {
+        limiter.clear();
         jdbc.sql("TRUNCATE app_user, spring_session CASCADE").update();
         gh.stubFor(post(urlEqualTo("/login/oauth/access_token"))
                 .willReturn(aResponse()
@@ -129,6 +133,65 @@ class AuthIntegrationTest {
         assertThat(out.getResponse().getCookie(SecurityConfig.HINT_COOKIE).getMaxAge()).isZero();
 
         mvc.perform(MockMvcRequestBuilders.get("/api/me").cookie(session)).andExpect(status().isUnauthorized());
+    }
+
+    @Test
+    void aLongProfileStillSignsInAndTheSessionIsIndexedByGitHubId() throws Exception {
+        gh.stubFor(get(urlPathEqualTo("/user"))
+                .willReturn(aResponse()
+                        .withHeader("Content-Type", "application/json")
+                        .withBody("""
+                                {"id": 4242, "login": "new-dev", "name": "%s",
+                                 "avatar_url": "https://avatars.githubusercontent.com/u/4242?v=4&size=460&extra=%s"}
+                                """.formatted("N".repeat(120), "x".repeat(80)))));
+        Cookie session = signIn();
+
+        mvc.perform(MockMvcRequestBuilders.get("/api/me").cookie(session)).andExpect(status().isOk());
+        assertThat(jdbc.sql("SELECT principal_name FROM spring_session").query(String.class).list())
+                .containsOnly("github:4242");
+    }
+
+    @Test
+    void deleteMyDataRemovesTheAccountEverythingUnderItAndEverySession() throws Exception {
+        Cookie session = signIn();
+        Cookie secondDevice = signIn();
+        jdbc.sql("""
+                INSERT INTO tracked_pr (id, user_id, repo, number, title, url, state, draft, additions, deletions,
+                                        changed_files, created_at, added_at, last_synced_at)
+                VALUES (1, 4242, 'acme/Shop', 91, 't', 'https://github.com/acme/Shop/pull/91', 'OPEN', false,
+                        1, 1, 1, now(), now(), now())
+                """).update();
+        jdbc.sql("""
+                INSERT INTO review_explanation (tracked_pr_id, review_url, content_hash, prompt_version, status,
+                                                explanation)
+                VALUES (1, 'https://github.com/acme/Shop/pull/91#r1', 'h', 'review-1.1.0', 'ok', '{}')
+                """).update();
+        jdbc.sql("""
+                INSERT INTO spring_session (primary_id, session_id, creation_time, last_access_time,
+                                            max_inactive_interval, expiry_time, principal_name)
+                VALUES ('00000000-0000-0000-0000-000000000007', '00000000-0000-0000-0000-000000000008',
+                        0, 0, 60, 9999999999999, 'github:7')
+                """).update();
+
+        MvcResult page = mvc.perform(MockMvcRequestBuilders.get("/api/me").cookie(session)).andReturn();
+        Cookie xsrf = page.getResponse().getCookie("XSRF-TOKEN");
+        mvc.perform(MockMvcRequestBuilders.delete("/api/me").cookie(session, xsrf))
+                .andExpect(status().isForbidden());
+
+        MvcResult deleted = mvc.perform(MockMvcRequestBuilders.delete("/api/me")
+                        .cookie(session, xsrf)
+                        .header("X-XSRF-TOKEN", xsrf.getValue()))
+                .andExpect(status().isNoContent())
+                .andReturn();
+        assertThat(deleted.getResponse().getCookie(SecurityConfig.HINT_COOKIE).getMaxAge()).isZero();
+
+        assertThat(jdbc.sql("SELECT count(*) FROM app_user").query(Integer.class).single()).isZero();
+        assertThat(jdbc.sql("SELECT count(*) FROM tracked_pr").query(Integer.class).single()).isZero();
+        assertThat(jdbc.sql("SELECT count(*) FROM review_explanation").query(Integer.class).single()).isZero();
+        assertThat(jdbc.sql("SELECT principal_name FROM spring_session").query(String.class).list())
+                .containsOnly("github:7");
+        mvc.perform(MockMvcRequestBuilders.get("/api/me").cookie(session)).andExpect(status().isUnauthorized());
+        mvc.perform(MockMvcRequestBuilders.get("/api/me").cookie(secondDevice)).andExpect(status().isUnauthorized());
     }
 
     @Test
