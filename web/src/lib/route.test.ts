@@ -12,6 +12,8 @@ describe('route', () => {
     expect(parseRoute('/merge')).toEqual({ name: 'merge' })
     expect(parseRoute('/u/New-Dev')).toEqual({ name: 'profile', login: 'New-Dev' })
     expect(parseRoute('/u/New-Dev/')).toEqual({ name: 'profile', login: 'New-Dev' })
+    expect(parseRoute('/privacy')).toEqual({ name: 'privacy' })
+    expect(parseRoute('/privacy/')).toEqual({ name: 'privacy' })
   })
 
   it.each(['/', '/build/../x/1', '/merge/extra', '/u/', '/u/bad_name', '/u/a/b', '/u/../etc', '/understand/acme/fast-java', '/understand/acme/fast-java/0', '/understand/../x/1', '/other'])(

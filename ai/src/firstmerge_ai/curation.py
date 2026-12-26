@@ -21,6 +21,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import statistics
 import time
 from dataclasses import asdict, dataclass, field
@@ -289,15 +290,51 @@ def write_report(scores: list[RepoScore], out: Path) -> None:
     (out / "curation-report.md").write_text("\n".join(lines) + "\n")
 
 
+def read_opt_outs(text: str) -> tuple[set[str], set[str]]:
+    """Parse data/opt-out.txt (D28): `owner/name` or `owner/*` per line, `#` comments, any case.
+
+    The Java sync job reads the same file; both refuse a malformed line rather than guess.
+    """
+    repos: set[str] = set()
+    owners: set[str] = set()
+    for raw in text.splitlines():
+        line = raw.split("#", 1)[0].strip().lower()
+        if not line:
+            continue
+        if re.fullmatch(r"[a-z0-9][a-z0-9-]{0,38}/\*", line):
+            owners.add(line[:-2])
+        elif re.fullmatch(r"[a-z0-9][a-z0-9-]{0,38}/[a-z0-9._-]{1,100}", line):
+            repos.add(line)
+        else:
+            raise ValueError(f"Invalid line in the opt-out list: {raw.strip()}")
+    return repos, owners
+
+
+def opted_out(full_name: str, opt_outs: tuple[set[str], set[str]]) -> bool:
+    repos, owners = opt_outs
+    name = full_name.lower()
+    return name in repos or name.split("/", 1)[0] in owners
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("candidates", type=Path)
     parser.add_argument("--out", type=Path, default=Path("../data"))
+    parser.add_argument(
+        "--opt-out",
+        type=Path,
+        default=None,
+        help="Maintainers' opt-out list (default: <out>/opt-out.txt)",
+    )
     args = parser.parse_args()
 
-    names = sorted(
-        {line.strip() for line in args.candidates.read_text().splitlines() if "/" in line}
-    )
+    opt_out_file = args.opt_out or args.out / "opt-out.txt"
+    opt_outs = read_opt_outs(opt_out_file.read_text()) if opt_out_file.exists() else (set(), set())
+    candidates = {line.strip() for line in args.candidates.read_text().splitlines() if "/" in line}
+    skipped = sorted(n for n in candidates if opted_out(n, opt_outs))
+    if skipped:
+        print(f"Skipping {len(skipped)} opted-out repos: {', '.join(skipped)}")
+    names = sorted(candidates - set(skipped))
     args.out.mkdir(parents=True, exist_ok=True)
     headers = {"Authorization": f"Bearer {github_token()}", "User-Agent": "firstmerge-curation"}
     now = datetime.now(UTC)

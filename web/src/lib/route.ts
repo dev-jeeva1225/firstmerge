@@ -7,6 +7,7 @@ import { useSyncExternalStore } from 'react'
  *   /build/<owner>/<repo>/<n>          Build (claim, checklist, track the PR)
  *   /merge                             Merge (the user's tracked PRs)
  *   /u/<login>                         a contributor's public profile
+ *   /privacy                           what is stored, delete my data, maintainer opt-out
  * The host serves index.html for every path (web/vercel.json, Vite in dev).
  */
 export type Route =
@@ -14,6 +15,7 @@ export type Route =
   | { name: 'understand' | 'build'; repo: string; issue: number }
   | { name: 'merge' }
   | { name: 'profile'; login: string }
+  | { name: 'privacy' }
 
 const ISSUE_PATH = /^\/(understand|build)\/([A-Za-z0-9][A-Za-z0-9-]{0,38})\/([A-Za-z0-9._-]{1,100})\/([1-9][0-9]{0,8})\/?$/
 const PROFILE_PATH = /^\/u\/([A-Za-z0-9-]{1,39})\/?$/
@@ -24,6 +26,7 @@ export function parseRoute(pathname: string): Route {
   if (match && match[3] !== '.' && match[3] !== '..')
     return { name: match[1] as 'understand' | 'build', repo: `${match[2]}/${match[3]}`, issue: Number(match[4]) }
   if (pathname === '/merge' || pathname === '/merge/') return { name: 'merge' }
+  if (pathname === '/privacy' || pathname === '/privacy/') return { name: 'privacy' }
   const profile = PROFILE_PATH.exec(pathname)
   if (profile) return { name: 'profile', login: profile[1] }
   return { name: 'pick' }
@@ -33,6 +36,7 @@ export const understandPath = (repo: string, issue: number) => `/understand/${re
 export const buildPath = (repo: string, issue: number) => `/build/${repo}/${issue}`
 export const MERGE_PATH = '/merge'
 export const profilePath = (login: string) => `/u/${login}`
+export const PRIVACY_PATH = '/privacy'
 
 let pickSearch = ''
 

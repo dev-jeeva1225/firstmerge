@@ -5,6 +5,7 @@ import java.time.OffsetDateTime;
 import java.util.Optional;
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Transactional;
 
 @Repository
 public class UserDao {
@@ -33,6 +34,18 @@ public class UserDao {
                 .param("avatar", user.avatarUrl())
                 .param("now", now)
                 .update();
+    }
+
+    /**
+     * Deletes the user and everything under them (D28): tracked PRs and their review explanations
+     * go by foreign-key cascade, and every session of the user, on any device, is removed.
+     */
+    @Transactional
+    public void delete(long githubId) {
+        jdbc.sql("DELETE FROM spring_session WHERE principal_name = :principal")
+                .param("principal", SessionUser.principalName(githubId))
+                .update();
+        jdbc.sql("DELETE FROM app_user WHERE github_id = :id").param("id", githubId).update();
     }
 
     public Optional<SessionUser> find(long githubId) {

@@ -41,6 +41,7 @@ jobs:
           SPRING_DATASOURCE_USERNAME: ${{ secrets.NEON_USERNAME }}
           SPRING_DATASOURCE_PASSWORD: ${{ secrets.NEON_PASSWORD }}
           FIRSTMERGE_REPOS_FILE: ${{ github.workspace }}/data/repos.json
+          FIRSTMERGE_OPT_OUT_FILE: ${{ github.workspace }}/data/opt-out.txt
           JAVA_TOOL_OPTIONS: -Xmx512m
         run: >
           java -jar target/firstmerge-api-*.jar

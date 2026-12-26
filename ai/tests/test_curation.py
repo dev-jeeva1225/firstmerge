@@ -1,6 +1,9 @@
 from datetime import UTC, datetime, timedelta
+from pathlib import Path
 
-from firstmerge_ai.curation import score_repo
+import pytest
+
+from firstmerge_ai.curation import opted_out, read_opt_outs, score_repo
 
 NOW = datetime(2026, 12, 23, tzinfo=UTC)
 
@@ -108,3 +111,22 @@ def test_young_or_single_author_repo_is_rejected():
 def test_old_prs_fall_outside_the_window():
     prs = [pr(i, f"user{i}", "CONTRIBUTOR", 400) for i in range(5)]
     assert score_repo(repo(prs), NOW).outside_prs == 0
+
+
+def test_opt_out_list_matches_repos_and_owners_in_any_case():
+    opt_outs = read_opt_outs("# comment\n\nAcme/Shop  # issue 12\nbig-org/*\n")
+    assert opted_out("acme/shop", opt_outs)
+    assert opted_out("ACME/Shop", opt_outs)
+    assert opted_out("Big-Org/anything", opt_outs)
+    assert not opted_out("acme/other", opt_outs)
+    assert not opted_out("big-org-two/x", opt_outs)
+
+
+def test_opt_out_list_refuses_a_malformed_line():
+    with pytest.raises(ValueError, match="not a repo"):
+        read_opt_outs("not a repo\n")
+
+
+def test_the_committed_opt_out_list_parses():
+    path = Path(__file__).parents[2] / "data" / "opt-out.txt"
+    read_opt_outs(path.read_text())

@@ -119,6 +119,12 @@ async function problemOf(res: Response): Promise<string | null> {
   }
 }
 
+/** "Delete my data" (D28): the account, tracked PRs, explanations and every session. */
+export async function deleteMyData(): Promise<void> {
+  await api('DELETE', '/api/me')
+  clearHint()
+}
+
 export async function signOut(): Promise<void> {
   const token = cookie('XSRF-TOKEN')
   const res = await fetch('/api/logout', {

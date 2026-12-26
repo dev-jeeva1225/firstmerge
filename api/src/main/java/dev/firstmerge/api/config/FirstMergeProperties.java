@@ -40,7 +40,9 @@ public record FirstMergeProperties(
             @DefaultValue("365d") Duration prBackfill,
             @DefaultValue("10") int maxPrPages,
             @DefaultValue("4") int maxIssuePages,
-            @DefaultValue("21d") Duration claimTtl) {}
+            @DefaultValue("21d") Duration claimTtl,
+            // Repos whose maintainers asked not to be listed (D28). A missing file means none.
+            @DefaultValue("../data/opt-out.txt") String optOutFile) {}
 
     public record Health(
             @DefaultValue("90d") Duration window,

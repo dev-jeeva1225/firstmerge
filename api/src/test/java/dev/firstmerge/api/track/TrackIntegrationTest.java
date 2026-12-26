@@ -201,6 +201,19 @@ class TrackIntegrationTest {
     }
 
     @Test
+    void prsInAnOptedOutRepoAreNeverFetchedAgain() throws Exception {
+        add("https://github.com/acme/shop/pull/91", DEV, 201);
+        long id = jdbc.sql("SELECT id FROM tracked_pr").query(Long.class).single();
+        jdbc.sql("UPDATE tracked_pr SET last_synced_at = last_synced_at - INTERVAL '2 hours'").update();
+        jdbc.sql("UPDATE repo SET opted_out = TRUE").update();
+        gh.resetRequests();
+
+        assertThat(track.refreshOpen(10)).isZero();
+        mvc.perform(post("/api/me/prs/" + id + "/refresh").with(as(DEV)).with(csrf())).andExpect(status().isOk());
+        gh.verify(0, postRequestedFor(urlEqualTo("/graphql")));
+    }
+
+    @Test
     void theTrackJobRefreshesStaleOpenPrs() throws Exception {
         add("https://github.com/acme/shop/pull/91", DEV, 201);
         jdbc.sql("UPDATE tracked_pr SET last_synced_at = last_synced_at - INTERVAL '2 hours'").update();

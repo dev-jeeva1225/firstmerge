@@ -51,3 +51,5 @@ firstmerge:
     client-secret: ${GITHUB_CLIENT_SECRET:}
   sync:
     repos-file: ${FIRSTMERGE_REPOS_FILE:../data/repos.json}
+    # Maintainers who asked not to be listed (D28). A missing file means none.
+    opt-out-file: ${FIRSTMERGE_OPT_OUT_FILE:../data/opt-out.txt}

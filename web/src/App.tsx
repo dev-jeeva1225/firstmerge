@@ -7,7 +7,8 @@ import { fetchReady } from '@/lib/brief'
 import { fetchCatalog } from '@/lib/catalog'
 import { formatAgo } from '@/lib/health'
 import { hasSessionHint, takeReturn } from '@/lib/auth'
-import { navigate, useRoute } from '@/lib/route'
+import { navigate, onLinkClick, PRIVACY_PATH, useRoute } from '@/lib/route'
+import { REPO_URL } from '@/lib/site'
 import { PickScreen } from '@/screens/PickScreen'
 
 // The tour screen is its own chunk: a visitor who only picks never downloads it.
@@ -17,10 +18,11 @@ const UnderstandScreen = lazy(() => import('@/screens/UnderstandScreen').then((m
 const BuildScreen = lazy(() => import('@/screens/BuildScreen').then((m) => ({ default: m.BuildScreen })))
 const MergeScreen = lazy(() => import('@/screens/MergeScreen').then((m) => ({ default: m.MergeScreen })))
 const ProfileScreen = lazy(() => import('@/screens/ProfileScreen').then((m) => ({ default: m.ProfileScreen })))
+const PrivacyScreen = lazy(() => import('@/screens/PrivacyScreen').then((m) => ({ default: m.PrivacyScreen })))
 
 // A profile is someone else's journey, so no step is shown as current or done (-2 matches no
 // step and no connector).
-const STEP = { pick: 0, understand: 1, build: 2, merge: 3, profile: -2 } as const
+const STEP = { pick: 0, understand: 1, build: 2, merge: 3, profile: -2, privacy: -2 } as const
 
 const queryClient = new QueryClient({
   defaultOptions: { queries: { staleTime: 10 * 60_000, retry: 2, refetchOnWindowFocus: false } },
@@ -74,9 +76,11 @@ function Shell() {
             )}
             {route.name === 'merge' && <MergeScreen />}
             {route.name === 'profile' && <ProfileScreen key={route.login} login={route.login} />}
+            {route.name === 'privacy' && <PrivacyScreen />}
           </Suspense>
         )}
       </main>
+      <Footer />
     </>
   )
 }
@@ -121,5 +125,22 @@ function Loading() {
         <div className="card h-[480px]" />
       </div>
     </div>
+  )
+}
+
+function Footer() {
+  const link = 'rounded transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-mint'
+  return (
+    <footer className="mx-auto max-w-[1240px] px-4 sm:px-6">
+      <div className="flex flex-wrap gap-x-5 gap-y-2 border-t border-line py-6 text-xs text-mute">
+        <a href={PRIVACY_PATH} onClick={onLinkClick} className={link}>
+          Privacy and your data
+        </a>
+        <a href={REPO_URL} target="_blank" rel="noopener noreferrer" className={link}>
+          Source on GitHub<span className="sr-only"> (opens in a new tab)</span>
+        </a>
+        <span>Free, no ads, no tracking.</span>
+      </div>
+    </footer>
   )
 }

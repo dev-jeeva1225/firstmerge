@@ -66,6 +66,9 @@ public class TrackService {
         if (current.lastSyncedAt().plus(MIN_REFRESH).isAfter(clock.instant())) {
             return current; // just synced: nothing new to fetch
         }
+        if (dao.inOptedOutRepo(id)) {
+            return current; // the maintainers opted out: never fetched again (D28)
+        }
         refreshRow(id);
         return dao.find(user.githubId(), id).orElseThrow();
     }

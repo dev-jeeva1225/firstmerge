@@ -164,7 +164,7 @@ class SecurityConfig {
         contexts.saveContext(context, request, response);
     }
 
-    private static Cookie hint(int maxAgeSeconds) {
+    static Cookie hint(int maxAgeSeconds) {
         Cookie cookie = new Cookie(HINT_COOKIE, "1");
         cookie.setPath("/");
         cookie.setMaxAge(maxAgeSeconds);
