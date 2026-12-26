@@ -20,6 +20,7 @@ React 19, Vite 8, TypeScript (strict), Tailwind v4 with tokens in `src/index.css
 - Signed-in calls go through `api()` in `src/lib/auth.ts` (CSRF header, sleeping-server and ProblemDetail handling). Review text on the Merge screen is shown as plain text, never rendered as markdown or HTML. So is the review explainer's "In plain words" box (D24): LLM output, labelled as written by AI, with `names` in backticks as code-styled text nodes only.
 - Profiles (`/u/<login>`, D25) read `/data/profiles/<login>.json`, never the API, so a shared link opens without waking the server. Only the owner, when signed in, also calls `/api/me/profile` for the preview and the public switch. Never commit `public/data/profiles/` (real users' data; git-ignored).
 - Bundle budget: main chunk under 150 kB gzip. Import Motion components from `motion/react-m`, not `motion/react`'s `motion.*`, and Zod from `zod/mini`. Motion's animation features load after first paint (`src/lib/motion-features.ts`), which keeps about 26 kB out of the main chunk.
+- Security headers live in `vercel.json` (D27): a CSP with no inline script, no inline styles and `connect-src 'self'`. Never add `'unsafe-inline'` or `'unsafe-eval'`; set styles through React's `style` prop (DOM, allowed), not `<style>` tags or HTML strings. Check a change with `npm run build && npx vite preview`, which serves the same headers.
 - Shared state that a link should reproduce (stacks, selected repo) lives in the URL query.
 
 ## Commands
