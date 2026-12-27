@@ -1,0 +1,122 @@
+# Deploy (Phase 6)
+
+How FirstMerge goes live on free plans, with no card and no subscription. Why it is built this way: DECISIONS D31.
+
+```mermaid
+flowchart LR
+  subgraph Actions["GitHub Actions (cron)"]
+    S[Sync every 4 h] --> B[Briefs] --> D[Deploy]
+    R[Reviews]
+    K[Backup nightly]
+    U[Uptime daily]
+  end
+  S -- catalogue + profiles artifact --> D
+  B -- briefs --> DB[(data branch)] --> D
+  D -- vercel deploy --> V[Vercel: site + static JSON]
+  S & R & K --> N[(Neon Postgres)]
+  V -- "/api, /oauth2, /login/oauth2 rewrite" --> API[Render: Spring Boot API]
+  API --> N
+  Visitor((Visitor)) --> V
+```
+
+Visitors read only static files from Vercel. Only signed-in actions reach Render, through the same origin.
+
+## What you set up (once)
+
+Never paste a key or password into a chat. Enter each secret in the service's dashboard, or in your own terminal with `gh secret set NAME` (it asks for the value and hides it).
+
+### 1. Neon (database)
+
+1. Create a project `firstmerge`, Postgres 17, region **AWS Asia Pacific (Singapore)**, next to Render's region in `render.yaml`. Keep it separate from Prahari's.
+2. From the connection details, take the host, the database name, the user and the password.
+3. Add three repository secrets:
+   - `NEON_JDBC_URL`: `jdbc:postgresql://<host>/<database>?sslmode=require`. No user or password in the URL.
+   - `NEON_USERNAME`
+   - `NEON_PASSWORD`
+
+### 2. GitHub token for the jobs and the API
+
+Create a fine-grained personal access token with **public repositories, read-only**, and no other permission. Save it as the repository secret `FIRSTMERGE_GH_TOKEN`. Render needs the same value (step 4).
+
+### 3. GitHub OAuth App (production sign-in)
+
+Settings → Developer settings → OAuth Apps → New:
+
+- Homepage URL: `https://firstmerge.vercel.app`
+- Callback URL: `https://firstmerge.vercel.app/login/oauth2/code/github`
+
+Keep the client id and secret for Render only. They are not GitHub secrets.
+
+### 4. Render (API)
+
+1. New → **Blueprint** → pick this repository. Render reads `render.yaml` and creates `firstmerge-api` on the free plan.
+2. Fill in the values it asks for:
+
+   | Key | Value |
+   |---|---|
+   | `SPRING_DATASOURCE_URL` | the same JDBC URL as `NEON_JDBC_URL` |
+   | `SPRING_DATASOURCE_USERNAME`, `SPRING_DATASOURCE_PASSWORD` | Neon's user and password |
+   | `FIRSTMERGE_PUBLIC_URL` | `https://firstmerge.vercel.app` |
+   | `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET` | from step 3 |
+   | `GITHUB_TOKEN` | the token from step 2 |
+
+3. Wait for the first deploy. Then `https://<service>.onrender.com/livez` answers `{"status":"UP"}`.
+   - The server refuses to start with a missing or localhost setting, and the log names it.
+   - The first start also creates the tables (Flyway).
+
+### 5. Vercel (site)
+
+1. In your terminal:
+   ```bash
+   cd web
+   npx vercel@69.10.0 login
+   npx vercel@69.10.0 link    # create a project named firstmerge; do not connect Git
+   cat .vercel/project.json   # orgId and projectId (git-ignored)
+   ```
+2. Create a token: Account Settings → Tokens, scoped to your Hobby team, with an expiry.
+3. Add three repository secrets: `VERCEL_TOKEN`, `VERCEL_ORG_ID` (the `orgId`) and `VERCEL_PROJECT_ID` (the `projectId`).
+4. In the project, check that Settings → Deployment Protection is **Standard Protection**.
+   - The Deploy workflow deletes older deployments, since each holds a copy of the public profiles.
+   - Vercel may keep deleted deployments internally for a while; that is outside our control.
+5. If `firstmerge.vercel.app` was already taken, use the domain Vercel gave you everywhere this page says `firstmerge.vercel.app`, plus the Open Graph tags in `web/index.html`.
+
+### 6. The rest
+
+| Name | Kind | Value |
+|---|---|---|
+| `GROQ_API_KEY`, `GEMINI_API_KEY` | secret | free LLM keys for briefs and review explanations |
+| `GITHUB_MODELS_TOKEN` | secret | optional third LLM provider |
+| `BACKUP_PASSPHRASE` | secret | `openssl rand -base64 32`, also kept in your password manager (RUNBOOK) |
+| `API_ORIGIN` | variable | the Render host, such as `firstmerge-api.onrender.com` |
+| `API_URL` | variable | `https://` plus that host |
+| `SITE_URL` | variable | `https://firstmerge.vercel.app` |
+
+### 7. Protect the data branch
+
+The `data` branch feeds the live site, so only the Briefs job should write to it. Settings → Rules → New branch ruleset, target `data`:
+- restrict updates and deletions;
+- allow only "GitHub Actions" in the bypass list.
+
+## Turning it on
+
+Set each repository variable to `true`, in this order, and wait for each check.
+
+1. `SYNC_ENABLED`, then run Sync by hand (Actions → Sync → Run workflow). It takes 10–20 minutes the first time.
+2. `BRIEFS_ENABLED`. Briefs then runs after each sync.
+3. `DEPLOY_ENABLED`, then run Deploy by hand. It ends by checking the live site.
+4. `REVIEWS_ENABLED`, `BACKUP_ENABLED`, `UPTIME_ENABLED`.
+
+## Checks after the first deploy
+
+- **Headers:** `curl -sI https://firstmerge.vercel.app` shows the CSP from `web/vercel.json`.
+- **Sign-in:**
+  - It works and comes back to the site.
+  - Tracking a PR works.
+  - Delete my data signs you out and removes the account.
+- **An old deployment URL is not public:** open one from the project's Deployments list in a private window. You should get Vercel's login, or nothing at all, since the Deploy workflow removes older deployments.
+- **Cold start:** after at least 30 minutes with no traffic, from your terminal:
+  ```bash
+  cd ai && uv run python -m firstmerge_ai.ops.coldstart --api https://<service>.onrender.com \
+      --idle-minutes 30 --out ../loadtest/results/coldstart.jsonl
+  ```
+  Do it three times, at different hours, then commit the file. `--summary` prints the table for the README. Never put this on a schedule: it is a measurement, not a keep-alive.

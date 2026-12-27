@@ -82,4 +82,6 @@ jobs:
         with:
           name: catalog
           path: ${{ runner.temp }}/export/
-          retention-days: 7
+          # Holds public profiles (user data): kept only until the next runs have replaced it,
+          # so a deleted profile leaves the artifacts within 2 days (privacy page, D31).
+          retention-days: 2

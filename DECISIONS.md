@@ -652,3 +652,48 @@ Each entry: what we chose, why, what else we considered, and how to say it in an
   - The security review found that streaming into `pg_restore --clean` could drop tables before gpg spotted a corrupt file.
   - The load test showed CPU, not memory, is the limit at 0.1 CPU, and that rate limits cannot protect a core that small.
 - **Interview:** "Phase 5 hardened a working product the way a team would before launch: abuse limits, privacy and deletion, observability, backups with a tested restore, and measured capacity. All of it is free, and every number links to a result file."
+
+## D31. Deploy: the site built in Actions, the API from a Blueprint, settings checked at start (Phase 6a)
+- **What:**
+  - **`deploy.yml`** builds the site with the Vercel CLI and publishes it (`vercel build`, then `vercel deploy --prebuilt --prod`). It runs after each Briefs run, on a push to `main` that touches `web/`, and by hand. It assembles:
+    - the code from `main`;
+    - the catalogue and public profiles from the newest Sync artifact;
+    - the briefs from the `data` branch.
+
+    It then removes older production deployments and checks the live site with the uptime checker.
+  - **`web/vercel.json`** sends `/api`, `/oauth2` and `/login/oauth2` to Render. The host comes from the `API_ORIGIN` variable at deploy time; a test keeps the paths equal to the dev proxy's.
+  - **`render.yaml`**: a Blueprint for the API image (D30) on the free plan:
+    - health check `/livez`;
+    - rebuilds only for `api/**`, after CI passes;
+    - secrets entered in the dashboard, never in the file.
+  - **`config/ProductionSettings`**: under `prod`, the server refuses to start with a localhost or missing database, a localhost or plain-http public URL, or no OAuth App. The `loadtest` profile needs only a real database.
+  - **Link previews:** a static share image (`web/public/og.png`, 1200×630) and Open Graph tags.
+  - **`ops/coldstart.py`:** times `/livez` and readiness after the service slept, appends to `loadtest/results/coldstart.jsonl`, and prints the README table. It is run by hand.
+  - **Privacy page:** deleted data leaves public pages within 5 hours (sync every 4 hours, briefs up to 45 minutes, then the deploy), not "at once". The catalogue artifact, which holds public profiles, is now kept 2 days, not 7, and the page says so.
+  - **`docs/DEPLOY.md`:** the owner's setup steps, the order to turn the jobs on, and the checks after the first deploy.
+- **Why:**
+  - **The CLI from Actions, not Vercel's git integration with a deploy hook (a change from PLAN §8):** profiles are user data. Committed to a public `data` branch, they would stay in git history after "delete my data". An artifact expires; a commit does not. A build in Actions also takes the data from where it already is, with no extra branch to keep.
+  - **Removing old deployments:** each deployment keeps its own copy of the profiles at its own URL. Vercel's docs disagree on whether old production URLs are protected, so the workflow deletes them instead of relying on it.
+  - **A rewrite, not CORS:** the browser sees one origin, so the session cookie, CSRF and the CSP's `connect-src 'self'` hold as tested (D27). Vercel's proxy waits up to 120 s for the first byte, which covers a Render cold start; the web app shows "waking up" meanwhile.
+  - **Settings checked at start:** the D30 review found that missing settings fell back to localhost. A failed deploy with a named setting is better than a server that runs against nothing.
+  - **The FastAPI service is not deployed:** it is an empty stub. The review explainer runs in Actions (D24). Not deploying it saves Render hours shared with Prahari.
+  - **A static share image, not `@vercel/og`:** one fixed image serves every portfolio link with no function to run or watch.
+- **Trade-offs:**
+  - A deploy takes 2–3 minutes after each data run, about six a day. That is well inside Vercel Hobby's limits.
+  - The production domain is written in the Open Graph tags; a different domain means editing `index.html`.
+  - A public profile's share preview shows the site image, not the person's card. The share card stays a download (D25).
+- **Alternatives:**
+  - Vercel's git integration with a deploy hook (the plan): it is simpler, but it puts user data in git history.
+  - Netlify or Cloudflare Pages: about the same, but Vercel was already in the plan, and its rewrite proxy is what keeps one origin.
+  - Fly.io or Koyeb for the API: both now need a card for new accounts; Render does not.
+- **Found in review:**
+  - **The deletion step could fail silently or remove everything.** Without `pipefail`, a failed API call made jq see empty input and "remove 0". An empty deploy URL would have matched every production deployment, the new one included. Now:
+    - steps run with `pipefail`;
+    - the URL must be a `*.vercel.app` host;
+    - nothing is deleted unless the new deployment is in the list;
+    - the token goes to curl on stdin.
+  - **Secrets were set for the whole job,** within reach of `npm ci` and `uv sync` install scripts. Each secret is now set only on the step that uses it.
+  - **The catalogue could come from a Sync run on any branch.** It is now pinned to `main`. `docs/DEPLOY.md` adds a ruleset so only Actions writes the `data` branch.
+  - **The localhost check missed some forms.** It now covers multi-host JDBC URLs, a missing host (which pgjdbc reads as localhost), all of 127.0.0.0/8 and 0.0.0.0.
+  - **"Within 5 hours" was a best case.** The privacy page now says "usually", and says the owner is alerted if a data job fails.
+- **Interview:** "Anonymous traffic is static files on a CDN; only signed-in actions reach a sleeping free server, through a same-origin rewrite. I build the site in Actions instead of git-triggered builds because public profiles are user data, and git history would outlive a deletion. The server refuses to start on a localhost setting, so a missing secret is a failed deploy, not a silent bug."
