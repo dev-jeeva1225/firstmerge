@@ -3,7 +3,7 @@
 > From "I want to contribute" to your first merged PR.
 > FirstMerge finds beginner issues in repos whose maintainers actually reply, gives a guided tour of the exact code to change, and follows the PR until it is merged. It explains; the contributor writes the code.
 
-Status (2026-12-26): Phases 0–5 done (data platform, Pick screen, briefs and the Understand tour, Build and Merge, then hardening: rate limits and CSP, privacy and deletion, logs, uptime and backups, a load test and an accessibility pass, D27–D30). brief-1.1.0 beats BM25 on holdout (D18). Next: Phase 6 (launch). UI direction comes from `prototype/index.html` (v2).
+Status (2026-12-26): Phases 0–5 done (data platform, Pick screen, briefs and the Understand tour, Build and Merge, then hardening: rate limits and CSP, privacy and deletion, logs, uptime and backups, a load test and an accessibility pass, D27–D30). brief-1.1.0 beats BM25 on holdout (D18). Next: Phase 6 (launch), planned below in "Launch plan". UI direction comes from `prototype/index.html` (v2).
 
 ---
 
@@ -164,6 +164,34 @@ Production checklist (Phase 5), reviewed on 2026-12-26 against the code. Four PR
 - **5d. Numbers.** k6 against the API in Docker, capped at 512 MB like Render free, with results in `loadtest/results/`. Not against Vercel's CDN (their fair-use rules) and not against Render (its hours are shared with Prahari). A keyboard and screen-reader walkthrough of the whole journey. Final numbers in the README from result files.
 - **Moved to Phase 6:** the cold-start measurement, which needs the real deployment. In the same deploy that publishes the privacy page: turn on `BACKUP_ENABLED` (with a random `BACKUP_PASSPHRASE`) and `UPTIME_ENABLED` (with `SITE_URL`, `API_URL`), and set `SPRING_PROFILES_ACTIVE=prod` on Render (D29).
 - **Already done:** OAuth tokens are never stored (D22); there is no GitHub App key. Dependabot is on.
+
+Launch plan (Phase 6), reviewed on 2026-12-27 against the code. Three steps:
+
+- **6a. Deploy code (no accounts needed, one PR).**
+  - **One Deploy workflow builds and publishes the site with the Vercel CLI** (`vercel build` then `vercel deploy --prebuilt --prod`). It does not use Vercel's git integration with a deploy hook. It runs after each Briefs run, on a push to `main`, and by hand. It assembles:
+    - the code from `main`;
+    - the catalogue and public profiles from the newest sync artifact;
+    - the briefs from the `data` branch.
+
+    Why not the deploy hook: profiles are user data. On a public `data` branch they would stay in git history after a user deletes them. An artifact expires; a commit does not.
+  - Each deploy removes older production deployments, so a deleted profile is not left at an old deployment URL. The first deploy also checks that an old URL is not public (Vercel's docs disagree on this).
+  - `vercel.json` sends `/api`, `/oauth2`, `/login/oauth2` and `/logout` to Render. The Render origin comes from a repository variable at deploy time. Vercel's proxy waits up to 120 s for the first byte, which covers a cold start; the web app already shows "waking up".
+  - `render.yaml`: a Blueprint for the API only (Docker, free plan, health check `/livez`, secrets entered in the dashboard). **The FastAPI service is dropped:** it is an empty stub, and the review explainer runs in Actions (D24). That saves Render hours shared with Prahari.
+  - The `prod` profile refuses to start on a localhost database or public URL. The review in D30 found that a missing setting fell back to localhost.
+  - A static share image and Open Graph tags for link previews. **`@vercel/og` is dropped:** a function per preview is one more moving part, and a fixed image covers a portfolio link.
+  - A cold-start measurement: a manual workflow and `ops/coldstart.py` that time `/livez` and readiness after the service has slept. Results go in `loadtest/results/`. It is run by hand a few times, never on a schedule.
+  - The privacy page is corrected: a deleted public profile leaves the site at the next deploy (within about 4 hours), not "at once".
+  - `docs/DEPLOY.md` (the setup steps below), an architecture diagram in the README, and D31.
+- **6b. Accounts and first deploy (the owner's steps, then checks together).**
+  - Neon project, Render service from the Blueprint, Vercel project and token, and a production GitHub OAuth App.
+  - Secrets and variables, then turn on in this order: sync, briefs, deploy, reviews, backup, uptime.
+  - Check live:
+    - the CSP and headers;
+    - sign-in through the rewrite;
+    - delete-my-data;
+    - an old deployment URL is not public;
+    - the cold start, measured and committed.
+- **6c. Launch.** The owner's own 2–3 merged PRs through FirstMerge, a short demo video, and a LinkedIn post (draft provided). The README numbers stay tied to result files.
 
 Known trade-off: Render free docs say "not for production". We accept it because only logged-in actions hit Render, and the cold start is shown honestly in the UI.
 

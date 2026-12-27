@@ -1,0 +1,34 @@
+# Render Blueprint for the API (PLAN "Launch plan", D31). Free plan: 512 MB, sleeps after 15
+# minutes idle, hours shared with Prahari, so there is no keep-alive of any kind.
+# Secrets are entered in the Render dashboard (sync: false), never written here. docs/DEPLOY.md.
+services:
+  - type: web
+    name: firstmerge-api
+    runtime: docker
+    plan: free
+    region: singapore # keep it next to the Neon project's region
+    dockerContext: ./api
+    dockerfilePath: ./api/Dockerfile
+    healthCheckPath: /livez
+    # Rebuild only for API changes, and only after CI passed on main.
+    autoDeployTrigger: checksPass
+    buildFilter:
+      paths:
+        - api/**
+    envVars:
+      - key: SPRING_PROFILES_ACTIVE
+        value: prod
+      - key: SPRING_DATASOURCE_URL
+        sync: false
+      - key: SPRING_DATASOURCE_USERNAME
+        sync: false
+      - key: SPRING_DATASOURCE_PASSWORD
+        sync: false
+      - key: FIRSTMERGE_PUBLIC_URL
+        sync: false
+      - key: GITHUB_CLIENT_ID
+        sync: false
+      - key: GITHUB_CLIENT_SECRET
+        sync: false
+      - key: GITHUB_TOKEN
+        sync: false

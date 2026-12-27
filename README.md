@@ -14,15 +14,22 @@ FirstMerge **explains; it never writes your patch.** Maintainers reject AI-writt
 
 ## How it works
 
-```
-GitHub Actions (every 4 h): sync repos, issues, PR history → score health → build briefs → export JSON
-                             refresh tracked PRs → explain new review comments
-Vercel: React app + static JSON  ← anonymous visitors (no login, no cold start)
-Render: Spring Boot API (GitHub login, PR tracking)
-Neon: Postgres
+```mermaid
+flowchart LR
+  subgraph Actions["GitHub Actions (cron)"]
+    S[Sync every 4 h] --> B[Briefs] --> D[Deploy]
+    R[Review explainer]
+  end
+  S -- catalogue + profiles --> D
+  B -- briefs --> D
+  D --> V["Vercel: React app + static JSON"]
+  S & R --> N[(Neon Postgres)]
+  V -- "/api rewrite (signed-in only)" --> API["Render: Spring Boot API"]
+  API --> N
+  Visitor((Visitor)) --> V
 ```
 
-Everything runs on free plans with no card and no subscription.
+Visitors read only static files, so they never wait for a sleeping server. Signed-in actions (GitHub login, PR tracking) reach the API through the same origin. Everything runs on free plans with no card and no subscription. Setup: [docs/DEPLOY.md](docs/DEPLOY.md).
 
 ## Repo health, measured
 

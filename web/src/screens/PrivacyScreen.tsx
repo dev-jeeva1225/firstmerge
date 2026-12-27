@@ -48,7 +48,7 @@ export function PrivacyScreen() {
         >
           <ShieldCheck aria-hidden className="mt-0.5 size-4 flex-none text-mint" />
           Your data is deleted and you are signed out everywhere. A public profile page disappears with the next update,
-          within 4 hours.
+          usually within 5 hours.
         </p>
       )}
 
@@ -94,7 +94,7 @@ export function PrivacyScreen() {
         <p>
           Off unless you turn it on. When it is on, a page at{' '}
           <code className="font-mono text-[13px]">/u/your-login</code> shows your merged PRs, your GitHub name and your
-          avatar. Turn it off and the page goes away with the next update, within 4 hours.
+          avatar. Turn it off and the page goes away with the next update, usually within 5 hours.
         </p>
       </Section>
 
@@ -105,7 +105,9 @@ export function PrivacyScreen() {
         </p>
         <p>
           The database is backed up every night, encrypted, and each backup is deleted after 14 days. So data you delete
-          is gone from the site at once and from the backups within 14 days.
+          leaves the database at once, public pages usually within 5 hours, and the backups within 14 days. The
+          job that publishes public profiles keeps its own copy for 2 days. If a data job fails, the owner is alerted
+          and the next good run removes it.
         </p>
       </Section>
 
@@ -127,7 +129,7 @@ export function PrivacyScreen() {
       <Section title="For maintainers">
         <p>
           FirstMerge lists public repos that label beginner issues, and never posts on GitHub for its users. If you do
-          not want your repo listed, ask and it is hidden at the next sync, within 4 hours. From then on nothing in it
+          not want your repo listed, ask and it is hidden at the next update, usually within 5 hours. From then on nothing in it
           is fetched again, including pull requests people were already tracking.
         </p>
         <p>

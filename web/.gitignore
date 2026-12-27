@@ -22,3 +22,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# vercel link (docs/DEPLOY.md)
+.vercel

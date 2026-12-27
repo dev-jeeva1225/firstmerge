@@ -1,0 +1,177 @@
+# Builds the site with the newest data and publishes it to Vercel (PLAN "Launch plan", D31).
+#
+# The site is the code on main plus three kinds of data:
+# - catalog.json and public profiles from the newest successful Sync run's artifact;
+# - briefs from the data branch (kept by the Briefs workflow).
+# Profiles are user data, so they are never committed: an artifact expires, a commit does not.
+# Each deploy removes older production deployments, so a deleted profile is not left at an old URL.
+#
+# Off until the repository variable DEPLOY_ENABLED is 'true'. Needs secrets VERCEL_TOKEN,
+# VERCEL_ORG_ID and VERCEL_PROJECT_ID, and variables API_ORIGIN (the Render host, such as
+# firstmerge-api.onrender.com) and SITE_URL (for the check after the deploy). docs/DEPLOY.md.
+name: Deploy
+
+on:
+  workflow_run:
+    workflows: [Briefs]
+    types: [completed]
+  push:
+    branches: [main]
+    paths: ["web/**", ".github/workflows/deploy.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read # find and download the newest catalogue artifact
+
+concurrency:
+  group: deploy
+  cancel-in-progress: true # only the newest data matters
+
+jobs:
+  deploy:
+    name: Build and publish the site
+    if: ${{ vars.DEPLOY_ENABLED == 'true' && (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion != 'cancelled') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: bash # -eo pipefail: a failed curl in a pipe fails the step
+    # Secrets are given only to the steps that need them, never to npm or uv installs.
+    env:
+      VERCEL: vercel@69.10.0
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+
+      - name: Get the newest catalogue and profiles
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # Only a Sync run on main counts: a run dispatched on another branch could carry
+          # a changed workflow.
+          run_id=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow sync.yml --branch main \
+            --status success --limit 1 --json databaseId --jq '.[0].databaseId')
+          if [ -z "$run_id" ]; then
+            echo "::error::No successful Sync run with a catalogue yet. Turn on SYNC_ENABLED first."
+            exit 1
+          fi
+          gh run download "$run_id" --repo "$GITHUB_REPOSITORY" --name catalog --dir "$RUNNER_TEMP/export"
+          repos=$(jq '.repos | length' "$RUNNER_TEMP/export/catalog.json")
+          if [ "$repos" -lt 1 ]; then
+            echo "::error::The catalogue from run $run_id has no repos; the live site stays as it is."
+            exit 1
+          fi
+          echo "Catalogue from Sync run $run_id: $repos repos"
+          cp "$RUNNER_TEMP/export/catalog.json" web/public/data/catalog.json
+          if [ -d "$RUNNER_TEMP/export/profiles" ]; then
+            cp -R "$RUNNER_TEMP/export/profiles" web/public/data/profiles
+          fi
+
+      - name: Get the briefs
+        run: |
+          url="https://github.com/${GITHUB_REPOSITORY}.git"
+          # Exit code 2: no data branch yet, so the committed sample briefs stay. Anything else stops.
+          status=0
+          git ls-remote --exit-code --heads "$url" data >/dev/null || status=$?
+          if [ "$status" -eq 0 ]; then
+            git clone --quiet --depth 1 --branch data "$url" "$RUNNER_TEMP/store"
+            rm -rf web/public/data/briefs
+            cp -R "$RUNNER_TEMP/store/briefs" web/public/data/briefs
+          elif [ "$status" -ne 2 ]; then
+            exit "$status"
+          fi
+
+      - name: Point the API rewrites at Render
+        working-directory: web
+        env:
+          API_ORIGIN: ${{ vars.API_ORIGIN }}
+        run: |
+          if ! [[ "$API_ORIGIN" =~ ^[a-z0-9]([a-z0-9.-]*[a-z0-9])?$ ]]; then
+            echo "::error::Set the repository variable API_ORIGIN to the Render host, such as firstmerge-api.onrender.com"
+            exit 1
+          fi
+          sed -i "s/__API_ORIGIN__/${API_ORIGIN}/g" vercel.json
+          ! grep -q "__API_ORIGIN__" vercel.json
+
+      - name: Install
+        working-directory: web
+        run: npm ci
+      - name: Get the project settings
+        working-directory: web
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+        run: npx --yes "$VERCEL" pull --yes --environment=production --token="$VERCEL_TOKEN"
+      # The build runs dependency code (Vite and its plugins), so it gets no token: it works
+      # from the settings pulled above.
+      - name: Build
+        working-directory: web
+        env:
+          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+        run: npx --yes "$VERCEL" build --prod
+
+      - name: Publish
+        id: publish
+        working-directory: web
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+        run: |
+          url=$(npx --yes "$VERCEL" deploy --prebuilt --prod --token="$VERCEL_TOKEN")
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+          echo "Published $url"
+
+      - name: Remove older production deployments
+        env:
+          CURRENT: ${{ steps.publish.outputs.url }}
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+        run: |
+          current_host=${CURRENT#https://}
+          if ! [[ "$current_host" =~ ^[a-z0-9.-]+\.vercel\.app$ ]]; then
+            echo "::error::Unexpected deploy output '$CURRENT'; nothing removed."
+            exit 1
+          fi
+          api="https://api.vercel.com"
+          # A team id goes in the query; a personal account's id does not.
+          team=""
+          [[ "$VERCEL_ORG_ID" == team_* ]] && team="teamId=$VERCEL_ORG_ID"
+          # The token goes to curl on stdin, not as an argument.
+          vercel_api() {
+            curl -fsS -K - "$@" <<<"header = \"Authorization: Bearer $VERCEL_TOKEN\""
+          }
+          list=$(vercel_api "$api/v6/deployments?projectId=$VERCEL_PROJECT_ID&target=production&limit=100&$team")
+          # Never delete anything unless the new deployment is in the list.
+          if ! jq -e --arg current "$current_host" 'any(.deployments[]; .url == $current)' <<<"$list" >/dev/null; then
+            echo "::error::The new deployment is not in the production list; nothing removed."
+            exit 1
+          fi
+          mapfile -t ids < <(jq -r --arg current "$current_host" \
+            '.deployments[] | select(.url != $current) | .uid' <<<"$list")
+          for id in "${ids[@]}"; do
+            vercel_api -X DELETE "$api/v13/deployments/$id?$team" >/dev/null
+          done
+          echo "Removed ${#ids[@]} older deployments"
+
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        if: ${{ vars.SITE_URL != '' }}
+      - name: Check the live site
+        if: ${{ vars.SITE_URL != '' }}
+        working-directory: ai
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
+        run: |
+          uv sync --locked
+          uv run python -m firstmerge_ai.ops.uptime --site "$SITE_URL" --out "$RUNNER_TEMP/check.md"
