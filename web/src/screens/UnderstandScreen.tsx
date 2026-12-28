@@ -8,7 +8,7 @@ import { blobUrl, briefIssueUrl, type CitedLines, fetchTour, type Tour as TourDa
 import { formatAgo } from '@/lib/health'
 import { buildPath, onLinkClick, pickPath } from '@/lib/route'
 import { REPO_URL } from '@/lib/site'
-import { cn } from '@/lib/utils'
+import { cn, magnetic } from '@/lib/utils'
 
 type Props = { repo: string; issue: number }
 
@@ -342,7 +342,8 @@ function Tour({ view }: { view: View }) {
             <a
               href={buildPath(view.repo, view.issue)}
               onClick={onLinkClick}
-              className={cn(buttonVariants(), 'shine group')}
+              {...magnetic}
+              className={cn(buttonVariants(), 'shine magnetic group')}
             >
               Next: claim it and build{' '}
               <ArrowRight

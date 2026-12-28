@@ -726,6 +726,9 @@ Each entry: what we chose, why, what else we considered, and how to say it in an
   - Loading states shimmer instead of blinking, and the lazy-screen placeholder appears only after 200 ms.
   - The globe's sphere settles in, then its repos pop up best first. Every button gives a small press.
   - `main` is at least one screen tall, so the footer never floats up the page on a short screen.
+  - The page is alive at rest: three blurred aurora lights drift behind everything (26–32 s loops, transforms only), and a soft light follows the mouse across the page.
+  - The globe draws flight paths from the selected repo to its three nearest repos at least a little way off, with light pulses flowing along them. Every 2.6 s a light shoots between two distant visible repos.
+  - The Pick headline arrives word by word. The best-match card tilts a few degrees towards the mouse, and the main buttons lean towards it.
 - **Why:**
   - The four screens are one journey. A transition between them says "same place, next step"; a hard swap with a blank Suspense frame says "new page loading".
   - Waiting for the chunk and data before the transition means the new page arrives drawn. A transition into a skeleton only animates the wait.
@@ -733,7 +736,8 @@ Each entry: what we chose, why, what else we considered, and how to say it in an
 - **Trade-offs:**
   - View transitions need Chrome, Edge or Safari 18; Firefox changes the screen at once, as before.
   - A click on a slow connection waits up to 400 ms before the screen changes.
-  - Reduced motion: no transition, no shimmer, no globe entrance.
+  - Reduced motion: no transition, no shimmer, no globe entrance, no aurora drift, no tilt and no magnetic pull. Flight paths are still drawn, without the flowing light or the shooting arcs.
+  - Measured in Chrome with the 315-repo catalogue and everything running: 60 fps, no long tasks.
 - **Alternatives:**
   - Motion's `AnimatePresence` around the routes: works everywhere, but needs the layout features chunk and holds two screens in the DOM at once.
   - A router library with built-in prefetch: more than four routes need.

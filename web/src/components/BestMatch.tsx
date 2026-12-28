@@ -8,7 +8,7 @@ import { briefKey, type Tours } from '@/lib/brief'
 import { type Issue, issueUrl, type Repo, type Stack } from '@/lib/catalog'
 import { bestIssue, formatAgo, formatHours, formatRate } from '@/lib/health'
 import { onLinkClick, understandPath } from '@/lib/route'
-import { cn, trackPointer } from '@/lib/utils'
+import { cn, magnetic, tiltPointer, trackPointer, untilt } from '@/lib/utils'
 
 type Props = { repo?: Repo; stacks: ReadonlySet<Stack>; tours: Tours; className?: string }
 
@@ -113,7 +113,8 @@ function Panel({ repo, stacks, tours }: Props & { repo: Repo }) {
               <a
                 href={understandPath(repo.fullName, best.number)}
                 onClick={onLinkClick}
-                className={cn(buttonVariants(), 'shine group')}
+                {...magnetic}
+                className={cn(buttonVariants(), 'shine magnetic group')}
               >
                 Understand this issue{' '}
                 <ArrowRight
@@ -141,7 +142,8 @@ function Panel({ repo, stacks, tours }: Props & { repo: Repo }) {
                 href={issueUrl(repo, best)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={cn(buttonVariants(), 'shine group')}
+                {...magnetic}
+                className={cn(buttonVariants(), 'shine magnetic group')}
               >
                 Open the issue on GitHub{' '}
                 <ArrowUpRight
@@ -283,8 +285,11 @@ function MoreIssues({ repo, issues, tourFor }: MoreProps) {
 function Card({ ribbon, muted, children }: { ribbon: string; muted?: boolean; children: ReactNode }) {
   return (
     <div
+      onPointerMove={muted ? undefined : tiltPointer}
+      onPointerLeave={muted ? undefined : untilt}
       className={cn(
         'relative rounded-[14px] border p-4 pt-5',
+        !muted && 'tilt',
         muted ? 'border-line' : 'border-beam border-mint/40 bg-gradient-to-b from-mint/6 to-transparent',
       )}
     >

@@ -83,9 +83,32 @@ export default function App() {
   )
 }
 
+/** Feeds the mouse position to the page-wide glow (`.cursor-glow`), at most once a frame. */
+function useCursorGlow() {
+  useEffect(() => {
+    let frame = 0
+    const root = document.documentElement
+    const onMove = (e: PointerEvent) => {
+      if (e.pointerType !== 'mouse' || frame) return
+      frame = requestAnimationFrame(() => {
+        frame = 0
+        root.style.setProperty('--cx', `${e.clientX}px`)
+        root.style.setProperty('--cy', `${e.clientY}px`)
+        root.dataset.pointer = 'on'
+      })
+    }
+    window.addEventListener('pointermove', onMove, { passive: true })
+    return () => {
+      window.removeEventListener('pointermove', onMove)
+      cancelAnimationFrame(frame)
+    }
+  }, [])
+}
+
 function Shell() {
   const route = useRoute()
   usePrefetchOnIntent()
+  useCursorGlow()
   // Back from GitHub sign-in (which always lands on /): return to where the user was.
   useEffect(() => {
     if (!hasSessionHint()) return
@@ -95,6 +118,13 @@ function Shell() {
   const catalog = useCatalog()
   return (
     <>
+      {/* The living background: slow aurora light and a glow that follows the mouse. */}
+      <div aria-hidden className="aurora">
+        <span />
+        <span />
+        <span />
+      </div>
+      <div aria-hidden className="cursor-glow" />
       <a
         href="#main"
         className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-lg focus:bg-mint focus:px-3 focus:py-2 focus:text-[#06101f]"

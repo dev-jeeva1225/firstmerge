@@ -152,3 +152,55 @@ export const GRID: Vec[][] = [
   ...[-60, -30, 0, 30, 60].map((lat) => Array.from({ length: 73 }, (_, i) => fromLonLat(i * 5, lat))),
   ...Array.from({ length: 6 }, (_, m) => Array.from({ length: 37 }, (_, i) => fromLonLat(m * 30, -90 + i * 5))),
 ]
+
+/**
+ * A great-circle arc from a to b that lifts off the surface in the middle, like a flight path.
+ * Longer arcs lift higher. Points are not unit vectors: the lift is their length above 1.
+ */
+export function arcPoints(a: Vec, b: Vec, steps = 28): Vec[] {
+  const dot = Math.max(-1, Math.min(1, a.x * b.x + a.y * b.y + a.z * b.z))
+  const omega = Math.acos(dot)
+  const lift = 0.06 + 0.16 * (omega / Math.PI)
+  const s = Math.sin(omega) || 1e-9
+  return Array.from({ length: steps + 1 }, (_, i) => {
+    const t = i / steps
+    const wa = omega < 1e-6 ? 1 - t : Math.sin((1 - t) * omega) / s
+    const wb = omega < 1e-6 ? t : Math.sin(t * omega) / s
+    const h = 1 + lift * Math.sin(Math.PI * t)
+    return { x: (wa * a.x + wb * b.x) * h, y: (wa * a.y + wb * b.y) * h, z: (wa * a.z + wb * b.z) * h }
+  })
+}
+
+/**
+ * SVG path of an arc, keeping the parts the viewer can see: in front of the sphere, or lifted
+ * past its outline. Returns '' when none of it is visible.
+ */
+export function arcPath(points: Vec[], rotation: Rotation, cx: number, cy: number, radius: number): string {
+  let d = ''
+  let drawing = false
+  for (const p of points) {
+    const r = rotate(p, rotation)
+    if (r.z > 0 || Math.hypot(r.x, r.y) > 1) {
+      d += `${drawing ? 'L' : 'M'}${(cx + r.x * radius).toFixed(1)} ${(cy - r.y * radius).toFixed(1)}`
+      drawing = true
+    } else {
+      drawing = false
+    }
+  }
+  return d
+}
+
+/** Straight-line distance between two points on the unit sphere (0 to 2). */
+export const chord = (a: Vec, b: Vec) => Math.hypot(a.x - b.x, a.y - b.y, a.z - b.z)
+
+/**
+ * The `count` repos closest to `from` on the sphere, nearest first, skipping any closer than
+ * `minChord` so a flight path is long enough to see.
+ */
+export function nearest(from: GlobeRepo, all: GlobeRepo[], count = 3, minChord = 0): GlobeRepo[] {
+  const d = (g: GlobeRepo) => chord(g.at, from.at)
+  return all
+    .filter((g) => g !== from && d(g) >= minChord)
+    .sort((a, b) => d(a) - d(b))
+    .slice(0, count)
+}
