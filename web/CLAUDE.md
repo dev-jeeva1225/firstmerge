@@ -4,14 +4,14 @@ The four-step journey: Pick, Understand, Build, Merge. Visual target: `../protot
 
 ## Stack
 
-React 19, Vite 8, TypeScript (strict), Tailwind v4 with tokens in `src/index.css`, oxlint. In use since Phase 2: shadcn/ui-style components (`src/components/ui`, `components.json`), Motion through `LazyMotion` + `m.*` only, d3-force (static layout in `src/lib/layout.ts`), TanStack Query, Zod via `zod/mini`, lucide-react, Vitest + Testing Library. Shiki (lazy chunk, JavaScript regex engine) since Phase 3. Planned: Radix primitives, cmdk, Sonner.
+React 19, Vite 8, TypeScript (strict), Tailwind v4 with tokens in `src/index.css`, oxlint. In use since Phase 2: shadcn/ui-style components (`src/components/ui`, `components.json`), Motion through `LazyMotion` + `m.*` only, an SVG globe drawn from plain vector math (`src/lib/globe.ts`, D32), TanStack Query, Zod via `zod/mini`, lucide-react, Vitest + Testing Library. Shiki (lazy chunk, JavaScript regex engine) since Phase 3. Planned: Radix primitives, cmdk, Sonner.
 
 ## Rules
 
 - Anonymous pages read static JSON (`/data/*.json`), never the API. Only logged-in features call the Spring Boot API, and only when the `fm_signed_in` hint cookie is set (`src/lib/auth.ts`, D22), so a visitor never wakes the sleeping server. The API is reached on the same origin (`/api`, Vite proxy locally, a Vercel rewrite in production).
 - Parse every fetched payload with Zod before use. Data comes from strangers' repos and an LLM: never use `dangerouslySetInnerHTML`. Code is coloured in the browser by Shiki as tokens and rendered as React text nodes (`src/lib/highlight.ts`, D20).
 - One primary action per screen. The journey stepper is always visible.
-- Accessibility: keyboard reachable, visible focus, WCAG AA contrast, `prefers-reduced-motion` respected, a list view for the constellation.
+- Accessibility: keyboard reachable, visible focus, WCAG AA contrast, `prefers-reduced-motion` respected, a list view for the globe.
 - Show honest states: loading, empty, error, and "waking up the server" for cold starts.
 - Use `@/` imports. Zero lint warnings.
 - Data contract: `public/data/catalog.json`, written by the API's `--firstmerge.job=export`. `SCHEMA_VERSION` in `src/lib/catalog.ts` must match `ExportJob.SCHEMA_VERSION`. The committed file is a real snapshot for local work; production regenerates it every sync.

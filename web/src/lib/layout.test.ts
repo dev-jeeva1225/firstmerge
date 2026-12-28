@@ -1,42 +1,34 @@
 import { describe, expect, it } from 'vitest'
-import { layoutSky, placeLabels, SKY_HEIGHT, SKY_WIDTH } from '@/lib/layout'
-import { CATALOG_REPOS, repo } from '@/test/fixtures'
+import { family, type PlacedRepo, placeLabels, SKY_WIDTH } from '@/lib/layout'
+import { repo } from '@/test/fixtures'
 
-describe('layoutSky', () => {
-  const many = Array.from({ length: 90 }, (_, i) =>
-    repo(`org/r${i}`, { stack: [['Java'], ['Python'], ['React']][i % 3], score: (i * 7) % 100 }),
-  )
+const at = (name: string, x: number, y: number): PlacedRepo => {
+  const r = repo(name)
+  return { repo: r, x, y, r: 8, family: family(r) }
+}
 
-  it('is deterministic and stays inside the sky', () => {
-    const a = layoutSky(many)
-    const b = layoutSky([...many].reverse())
-    expect(a.map((p) => [p.x, p.y])).toEqual(b.map((p) => [p.x, p.y]))
-    for (const p of a) {
-      expect(p.x).toBeGreaterThanOrEqual(0)
-      expect(p.x).toBeLessThanOrEqual(SKY_WIDTH)
-      expect(p.y).toBeGreaterThanOrEqual(0)
-      expect(p.y).toBeLessThanOrEqual(SKY_HEIGHT)
-    }
+describe('family', () => {
+  it('groups repos by ecosystem', () => {
+    expect(family(repo('a/b', { stack: ['Spring Boot'] }))).toBe('jvm')
+    expect(family(repo('a/b', { stack: ['FastAPI'] }))).toBe('python')
+    expect(family(repo('a/b', { stack: ['React'] }))).toBe('web')
   })
+})
 
-  it('groups ecosystems: Java on the left, web on the right', () => {
-    const placed = layoutSky(many)
-    const meanX = (f: string) => {
-      const xs = placed.filter((p) => p.family === f).map((p) => p.x)
-      return xs.reduce((s, x) => s + x, 0) / xs.length
-    }
-    expect(meanX('jvm')).toBeLessThan(meanX('python'))
-    expect(meanX('python')).toBeLessThan(meanX('web'))
-  })
-
+describe('placeLabels', () => {
   it('keeps long labels on the canvas', () => {
-    const edge = repo('org/a-really-long-repository-name', { stack: ['Java'] })
-    const placed = layoutSky([edge]).map((p) => ({ ...p, x: 30 }))
-    const [label] = placeLabels(placed, [edge.fullName])
+    const edge = at('org/a-really-long-repository-name', 30, 200)
+    const [label] = placeLabels([edge], [edge.repo.fullName])
     expect(label.x - (label.text.length * 6.7) / 2).toBeGreaterThanOrEqual(0)
+    const right = at('org/another-really-long-repository-name', SKY_WIDTH - 20, 200)
+    const [l2] = placeLabels([right], [right.repo.fullName])
+    expect(l2.x + (l2.text.length * 6.7) / 2).toBeLessThanOrEqual(SKY_WIDTH)
   })
 
-  it('places every repo once', () => {
-    expect(layoutSky(CATALOG_REPOS)).toHaveLength(CATALOG_REPOS.length)
+  it('always labels the first wanted repo and skips labels that would overlap', () => {
+    const a = at('org/alpha', 400, 200)
+    const b = at('org/beta', 402, 202)
+    const labels = placeLabels([a, b], ['org/alpha', 'org/beta'])
+    expect(labels.map((l) => l.fullName)).toEqual(['org/alpha'])
   })
 })
