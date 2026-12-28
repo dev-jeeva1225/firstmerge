@@ -702,7 +702,7 @@ Each entry: what we chose, why, what else we considered, and how to say it in an
 
 - **What:**
   - The Pick map is now a globe you can spin (`web/src/components/Globe.tsx`, math in `web/src/lib/globe.ts`). Each ecosystem has a region; inside it, the best repo sits at the centre and the rest spiral outwards. The globe spins slowly, stops under the pointer or keyboard focus, takes drags with momentum, and turns a selected repo to the front.
-  - The globe shows at most 60 repos, taken from each ecosystem in turn (`pickForGlobe`), and says "best 60 of 315".
+  - The globe shows at most 60 repos, taken from each ecosystem in turn (`pickForGlobe`), and says "best 60 of 315". A repo selected in the list or from a link is always on it, in place of the last one picked.
   - The list view shows every matching repo, 20 a page, and opens on the page that holds the selected repo.
   - d3-force and the flat force layout are gone.
 - **Why:**
