@@ -106,7 +106,7 @@ class SyncIntegrationTest {
                "issues": {"pageInfo": {"hasNextPage": false, "endCursor": null}, "nodes": [%s, %s, %s, %s]}}}}
             """.formatted(
             issue(10, 10, "Return 400 for negative quantity", null, comment("x", "NONE", "Also on Windows", "2026-12-20T00:00:00Z")),
-            issue(11, 11, "Assigned issue", "bob", comment("x", "NONE", "ok", "2026-12-20T00:00:00Z")),
+            issue(11, 11, "Assigned\\u0000 issue", "bob", comment("x", "NONE", "ok", "2026-12-20T00:00:00Z")),
             issue(12, 12, "Claimed in a comment", null, comment("carol", "NONE", "Can I work on this?", "2026-12-21T00:00:00Z")),
             issue(13, 13, "Stale claim", null, comment("dave", "NONE", "Can I work on this?", "2026-10-01T00:00:00Z")));
 
@@ -166,6 +166,9 @@ class SyncIntegrationTest {
         // Second run is idempotent: same rows, no duplicates.
         sync.syncAll(List.of(SHOP));
         assertThat(jdbc.sql("SELECT count(*) FROM issue").query(Long.class).single()).isEqualTo(4L);
+        // A NUL in GitHub's text (first production sync, mattermost) is dropped, not a failed repo.
+        assertThat(jdbc.sql("SELECT title FROM issue WHERE number = 11").query(String.class).single())
+                .isEqualTo("Assigned issue");
         assertThat(jdbc.sql("SELECT count(*) FROM pr_history").query(Long.class).single()).isEqualTo(5L);
     }
 

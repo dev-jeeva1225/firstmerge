@@ -42,21 +42,22 @@ Create a fine-grained personal access token with **public repositories, read-onl
 
 Settings → Developer settings → OAuth Apps → New:
 
-- Homepage URL: `https://firstmerge.vercel.app`
-- Callback URL: `https://firstmerge.vercel.app/login/oauth2/code/github`
+- Homepage URL: `https://firstmerge-one.vercel.app`
+- Callback URL: `https://firstmerge-one.vercel.app/login/oauth2/code/github`
 
 Keep the client id and secret for Render only. They are not GitHub secrets.
 
 ### 4. Render (API)
 
 1. New → **Blueprint** → pick this repository. Render reads `render.yaml` and creates `firstmerge-api` on the free plan.
+   - `SPRING_DATASOURCE_URL` (like the `NEON_JDBC_URL` secret) must start exactly with `jdbc:postgresql://` and have no spaces. A plain `postgresql://` string fails at start with `'url' must start with "jdbc"`.
 2. Fill in the values it asks for:
 
    | Key | Value |
    |---|---|
    | `SPRING_DATASOURCE_URL` | the same JDBC URL as `NEON_JDBC_URL` |
    | `SPRING_DATASOURCE_USERNAME`, `SPRING_DATASOURCE_PASSWORD` | Neon's user and password |
-   | `FIRSTMERGE_PUBLIC_URL` | `https://firstmerge.vercel.app` |
+   | `FIRSTMERGE_PUBLIC_URL` | `https://firstmerge-one.vercel.app` |
    | `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET` | from step 3 |
    | `GITHUB_TOKEN` | the token from step 2 |
 
@@ -66,19 +67,16 @@ Keep the client id and secret for Render only. They are not GitHub secrets.
 
 ### 5. Vercel (site)
 
-1. In your terminal:
-   ```bash
-   cd web
-   npx vercel@69.10.0 login
-   npx vercel@69.10.0 link    # create a project named firstmerge; do not connect Git
-   cat .vercel/project.json   # orgId and projectId (git-ignored)
-   ```
+1. Create the project at https://vercel.com/new by importing this repository, with Root Directory `web`. Then, in the project's Settings:
+   - **Git → Disconnect.** Only the Deploy workflow publishes, with the real data. A build straight from Git has only the sample data and an unfilled API address.
+   - **Build and Deployment → Root Directory:** make it empty. The workflow already runs inside `web/`; otherwise the CLI looks for `web/web`.
+   - Copy the **Project ID** (Settings → General) and the **Team ID** (team Settings → General).
 2. Create a token: Account Settings → Tokens, scoped to your Hobby team, with an expiry.
-3. Add three repository secrets: `VERCEL_TOKEN`, `VERCEL_ORG_ID` (the `orgId`) and `VERCEL_PROJECT_ID` (the `projectId`).
+3. Add three repository secrets: `VERCEL_TOKEN`, `VERCEL_ORG_ID` (the Team ID) and `VERCEL_PROJECT_ID` (the Project ID).
 4. In the project, check that Settings → Deployment Protection is **Standard Protection**.
    - The Deploy workflow deletes older deployments, since each holds a copy of the public profiles.
    - Vercel may keep deleted deployments internally for a while; that is outside our control.
-5. If `firstmerge.vercel.app` was already taken, use the domain Vercel gave you everywhere this page says `firstmerge.vercel.app`, plus the Open Graph tags in `web/index.html`.
+5. The project's domain is `firstmerge-one.vercel.app` (`firstmerge.vercel.app` belongs to someone else). A different domain means changing it here, in the OAuth App, in Render's `FIRSTMERGE_PUBLIC_URL`, in `SITE_URL`, and in the Open Graph tags in `web/index.html`.
 
 ### 6. The rest
 
@@ -89,7 +87,7 @@ Keep the client id and secret for Render only. They are not GitHub secrets.
 | `BACKUP_PASSPHRASE` | secret | `openssl rand -base64 32`, also kept in your password manager (RUNBOOK) |
 | `API_ORIGIN` | variable | the Render host, such as `firstmerge-api.onrender.com` |
 | `API_URL` | variable | `https://` plus that host |
-| `SITE_URL` | variable | `https://firstmerge.vercel.app` |
+| `SITE_URL` | variable | `https://firstmerge-one.vercel.app` |
 
 ### 7. Protect the data branch
 
@@ -108,7 +106,7 @@ Set each repository variable to `true`, in this order, and wait for each check.
 
 ## Checks after the first deploy
 
-- **Headers:** `curl -sI https://firstmerge.vercel.app` shows the CSP from `web/vercel.json`.
+- **Headers:** `curl -sI https://firstmerge-one.vercel.app` shows the CSP from `web/vercel.json`.
 - **Sign-in:**
   - It works and comes back to the site.
   - Tracking a PR works.

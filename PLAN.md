@@ -148,7 +148,7 @@ Render free: Spring Boot API (login, PR tracking, profile)  · FastAPI (review e
 | LLM | Provider chain through Prahari's routing: Groq → Gemini → GitHub Models → **local Ollama in Actions** | Free daily quotas are small and change without notice (Gemini Flash reports range 20–1,500/day) | Precompute; daily brief budget; local small model as the last fallback so a quota cut never stops the pipeline |
 | Errors | Sentry Developer (free) | 5k errors/month | Sample, scrub PII |
 | Backups | Nightly `pg_dump` as an Actions artifact | 90-day retention | Small DB |
-| Domain | `firstmerge.vercel.app` | — | No paid domain |
+| Domain | `firstmerge-one.vercel.app` | — | No paid domain |
 
 Production checklist (Phase 5), reviewed on 2026-12-26 against the code. Four PRs:
 
