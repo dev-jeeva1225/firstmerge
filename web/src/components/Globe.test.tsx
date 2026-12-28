@@ -27,3 +27,10 @@ describe('Globe', () => {
     expect(screen.getByText('r2')).toBeInTheDocument()
   })
 })
+
+describe('Globe with a selection outside the best 60', () => {
+  it('still draws and names it', () => {
+    render(<Globe visible={many} selected={many[75]} onSelect={() => {}} />)
+    expect(screen.getByText('r75')).toBeInTheDocument()
+  })
+})

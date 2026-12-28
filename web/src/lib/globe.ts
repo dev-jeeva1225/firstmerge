@@ -57,9 +57,11 @@ export type GlobeRepo = { repo: Repo; family: Family; at: Vec }
 
 /**
  * The repos the globe shows: the best GLOBE_MAX, taken from each ecosystem in turn, so one
- * strong ecosystem cannot leave the others empty. Keeps the ranked order.
+ * strong ecosystem cannot leave the others empty. The selected repo is always included, in
+ * place of the last one picked, so a repo chosen in the list never vanishes from the globe.
+ * Keeps the ranked order.
  */
-export function pickForGlobe(ranked: Repo[]): Repo[] {
+export function pickForGlobe(ranked: Repo[], selected?: Repo): Repo[] {
   if (ranked.length <= GLOBE_MAX) return ranked
   const queues: Record<Family, Repo[]> = { jvm: [], python: [], web: [] }
   for (const r of ranked) queues[family(r)].push(r)
@@ -70,6 +72,12 @@ export function pickForGlobe(ranked: Repo[]): Repo[] {
       if (next && chosen.size < GLOBE_MAX) chosen.add(next)
     }
   }
+  const sel = selected && ranked.find((r) => r.fullName === selected.fullName)
+  if (sel && !chosen.has(sel)) {
+    const lastPicked = ranked.findLast((r) => chosen.has(r))
+    if (lastPicked) chosen.delete(lastPicked)
+    chosen.add(sel)
+  }
   return ranked.filter((r) => chosen.has(r))
 }
 
@@ -78,9 +86,9 @@ export function pickForGlobe(ranked: Repo[]): Repo[] {
  * repo of each ecosystem sits at its centre and the rest spiral outwards. The same input always
  * gives the same globe.
  */
-export function placeOnGlobe(ranked: Repo[]): GlobeRepo[] {
+export function placeOnGlobe(ranked: Repo[], selected?: Repo): GlobeRepo[] {
   const count: Record<Family, number> = { jvm: 0, python: 0, web: 0 }
-  return pickForGlobe(ranked).map((repo) => {
+  return pickForGlobe(ranked, selected).map((repo) => {
     const f = family(repo)
     const i = count[f]++
     const centre = fromLonLat(REGION[f].lon, REGION[f].lat)

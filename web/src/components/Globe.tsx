@@ -5,6 +5,7 @@ import {
   clampPitch,
   facing,
   fromLonLat,
+  GLOBE_MAX,
   GRID,
   gridPath,
   type GlobeRepo,
@@ -50,7 +51,12 @@ type Dot = PlacedRepo & { depth: number; front: boolean }
  * and no 3D library is loaded. Reduced motion: no idle spin, and a selection turns instantly.
  */
 export function Globe({ visible, selected, onSelect }: Props) {
-  const placed = useMemo(() => placeOnGlobe(visible), [visible])
+  // Only a selection outside the usual 60 changes which repos are drawn; any other keeps the globe as it is.
+  const outside = useMemo(() => {
+    if (!selected || visible.length <= GLOBE_MAX) return undefined
+    return placeOnGlobe(visible).some((g) => g.repo.fullName === selected.fullName) ? undefined : selected
+  }, [visible, selected])
+  const placed = useMemo(() => placeOnGlobe(visible, outside), [visible, outside])
   const shown = useMemo(() => placed.map((p) => p.repo), [placed])
   const [rotation, setRotation] = useState<Rotation>(() => {
     const first = placed.find((p) => p.repo.fullName === selected?.fullName) ?? placed[0]
@@ -61,7 +67,7 @@ export function Globe({ visible, selected, onSelect }: Props) {
   const rot = useRef(rotation)
   const target = useRef<Rotation | null>(null)
   const velocity = useRef(0)
-  const drag = useRef<{ x: number; y: number; moved: boolean; id: number } | null>(null)
+  const drag = useRef<{ x: number; y: number; moved: boolean; id: number; at: number } | null>(null)
   const paused = useRef(false) // pointer over the globe or keyboard focus on it
   const reduced = useRef(prefersReducedMotion())
 
@@ -150,7 +156,7 @@ export function Globe({ visible, selected, onSelect }: Props) {
 
   function onPointerDown(e: PointerEvent<SVGSVGElement>) {
     if (e.button !== 0) return
-    drag.current = { x: e.clientX, y: e.clientY, moved: false, id: e.pointerId }
+    drag.current = { x: e.clientX, y: e.clientY, moved: false, id: e.pointerId, at: e.timeStamp }
     target.current = null
     velocity.current = 0
   }
@@ -172,14 +178,17 @@ export function Globe({ visible, selected, onSelect }: Props) {
     velocity.current = (dx * scale) / R
     d.x = e.clientX
     d.y = e.clientY
+    d.at = e.timeStamp
     rot.current = { yaw, pitch }
     setRotation(rot.current)
   }
 
   function onPointerUp(e: PointerEvent<SVGSVGElement>) {
     if (drag.current?.id === e.pointerId) {
-      // A click (no drag) keeps its meaning; a drag keeps its momentum.
-      if (!drag.current.moved) velocity.current = 0
+      // A click (no drag) keeps its meaning. A drag keeps its momentum only if the pointer was still
+      // moving when it let go, and never under reduced motion.
+      const d = drag.current
+      if (!d.moved || e.timeStamp - d.at > 80 || reduced.current) velocity.current = 0
       setTimeout(() => (drag.current = null))
     }
   }

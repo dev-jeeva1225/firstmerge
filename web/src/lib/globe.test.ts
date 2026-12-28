@@ -107,3 +107,19 @@ describe('pickForGlobe', () => {
     expect(pickForGlobe(few)).toBe(few)
   })
 })
+
+describe('pickForGlobe with a selection', () => {
+  const ranked = Array.from({ length: 90 }, (_, i) => repo(`j/r${i}`, { stack: ['Java'] }))
+
+  it('always includes the selected repo, in place of the last one picked', () => {
+    const picked = pickForGlobe(ranked, ranked[80])
+    expect(picked).toHaveLength(GLOBE_MAX)
+    expect(picked).toContain(ranked[80])
+    expect(picked).not.toContain(ranked[GLOBE_MAX - 1])
+    expect(picked.at(-1)).toBe(ranked[80])
+  })
+
+  it('changes nothing when the selected repo is already picked', () => {
+    expect(pickForGlobe(ranked, ranked[3])).toEqual(pickForGlobe(ranked))
+  })
+})
