@@ -282,6 +282,76 @@ g:hover > .dot {
   animation: stop-in 0.35s var(--ease-out-soft);
 }
 
+/* Page changes (route.ts): the old screen fades up and out, the new one rises in. The header
+   keeps its own name, so it stays still while the page moves. */
+.vt-header { view-transition-name: site-header; }
+
+::view-transition-old(root) {
+  animation: vt-out 0.16s ease-in both;
+}
+
+::view-transition-new(root) {
+  animation: vt-in 0.34s var(--ease-out-soft) both;
+}
+
+@keyframes vt-out {
+  to { opacity: 0; transform: translateY(-6px); }
+}
+
+@keyframes vt-in {
+  from { opacity: 0; transform: translateY(12px); }
+}
+
+/* Loading placeholders: a soft light sweeps across, instead of a blink. */
+.skeleton {
+  background: linear-gradient(100deg, var(--color-card2) 40%, #27345f 50%, var(--color-card2) 60%) 0 0 / 300% 100%;
+  animation: shimmer 1.6s linear infinite;
+}
+
+@keyframes shimmer {
+  from { background-position: 100% 0; }
+  to { background-position: -50% 0; }
+}
+
+/* A loading state that appears only if the load is slow, so a fast one never flashes. */
+.fade-in-late {
+  animation: fade-in 0.3s 0.2s both;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+}
+
+/* The globe's first appearance: the sphere settles in, then the repos pop up one after another. */
+.globe-in {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: globe-in 0.9s var(--ease-out-soft) both;
+}
+
+@keyframes globe-in {
+  from { opacity: 0; transform: scale(0.92) rotate(-6deg); }
+}
+
+.pop-in {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pop-in 0.5s var(--ease-out-soft) both;
+  animation-delay: var(--d, 0ms);
+}
+
+@keyframes pop-in {
+  from { opacity: 0; scale: 0.2; }
+}
+
+/* Every button gives a small press under the finger. In the base layer, so a component's own
+   active: utility wins. */
+@layer base {
+  button:not(:disabled):active {
+    scale: 0.97;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
@@ -289,4 +359,14 @@ g:hover > .dot {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+
+  .skeleton { animation: none; }
 }

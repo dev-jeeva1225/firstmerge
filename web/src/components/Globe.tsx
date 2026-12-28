@@ -1,4 +1,4 @@
-import { type KeyboardEvent, type PointerEvent, useEffect, useMemo, useRef, useState } from 'react'
+import { type CSSProperties, type KeyboardEvent, type PointerEvent, useEffect, useMemo, useRef, useState } from 'react'
 import type { Repo } from '@/lib/catalog'
 import { TIER_COLOR } from '@/lib/colors'
 import {
@@ -58,6 +58,7 @@ export function Globe({ visible, selected, onSelect }: Props) {
   }, [visible, selected])
   const placed = useMemo(() => placeOnGlobe(visible, outside), [visible, outside])
   const shown = useMemo(() => placed.map((p) => p.repo), [placed])
+  const rank = useMemo(() => new Map(shown.map((r, i) => [r.fullName, i])), [shown])
   const [rotation, setRotation] = useState<Rotation>(() => {
     const first = placed.find((p) => p.repo.fullName === selected?.fullName) ?? placed[0]
     return first ? facing(first.at) : { yaw: 0, pitch: 0.2 }
@@ -252,7 +253,7 @@ export function Globe({ visible, selected, onSelect }: Props) {
               style={i % 4 === 0 ? { animationDelay: `${(i % 9) * 0.45}s` } : undefined}
             />
           ))}
-          <g aria-hidden>
+          <g aria-hidden className="globe-in">
             <circle cx={CX} cy={CY} r={R * 1.16} fill="url(#globe-air)" />
             <circle cx={CX} cy={CY} r={R} fill="url(#globe-body)" stroke="#2e3f74" strokeWidth={1.2} />
             {grid.map((d, i) => d && <path key={i} d={d} fill="none" stroke="#2e3f74" strokeWidth={0.8} opacity={0.55} />)}
@@ -273,6 +274,8 @@ export function Globe({ visible, selected, onSelect }: Props) {
                 onPointerLeave={() => setHover((h) => (h === d.repo.fullName ? undefined : h))}
                 onClick={() => pick(d.repo)}
               >
+                {/* Pop in once, best first, after the sphere settles; then grow on hover. */}
+                <g className="pop-in" style={{ '--d': `${300 + Math.min(rank.get(d.repo.fullName) ?? 0, 59) * 18}ms` } as CSSProperties}>
                 <g className={d.front ? 'dot' : undefined}>
                   {!hollow && t !== 'closed' && d.front && (
                     <circle r={d.r * 1.7} fill={color} className="halo" style={{ animationDelay: `${(i % 7) * 0.5}s` }} />
@@ -285,6 +288,7 @@ export function Globe({ visible, selected, onSelect }: Props) {
                     strokeWidth={hollow ? 1.5 : 0}
                   />
                   {!hollow && d.front && <circle r={d.r * 0.6} fill="url(#core-glow)" opacity={0.4} />}
+                </g>
                 </g>
               </g>
             )

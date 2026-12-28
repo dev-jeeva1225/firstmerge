@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from 'react'
+import { flushSync } from 'react-dom'
 
 /**
  * Four screens, so no router library: the path says which one.
@@ -43,22 +44,67 @@ let pickSearch = ''
 /** The Pick screen as the visitor left it (stacks, chosen repo), for "back to issues" links. */
 export const pickPath = () => `/${pickSearch}`
 
+/** Loads what a screen needs (its code chunk, its static data). App sets it; it never calls the API. */
+type Preloader = (route: Route) => Promise<unknown> | undefined
+let preloader: Preloader = () => undefined
+
+export function setPreloader(fn: Preloader) {
+  preloader = fn
+}
+
+const routeOf = (path: string) => parseRoute(new URL(path, window.location.origin).pathname)
+
+/** Starts loading a screen before it is opened, on hover or focus of a link to it. */
+export function prefetch(path: string) {
+  preloader(routeOf(path))?.catch(() => {}) // a failed prefetch is retried when the screen opens
+}
+
+/** The longest a click waits for the next screen's code and data before moving anyway. */
+const PRELOAD_WAIT_MS = 400
+
+type TransitionDocument = Document & { startViewTransition?: (update: () => Promise<void>) => unknown }
+
+/**
+ * Changes the screen inside a view transition where the browser has one: the old page fades out
+ * and the new one rises in (styles in index.css). The next screen's code and data load first, up
+ * to PRELOAD_WAIT_MS, so the new page arrives drawn, not as a skeleton. Without view transitions,
+ * or with reduced motion, the change is immediate.
+ */
+async function transition(path: string, change: () => void) {
+  const doc = document as TransitionDocument
+  const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? true
+  if (typeof doc.startViewTransition !== 'function' || reduced) return change()
+  const ready = preloader(routeOf(path))
+  if (ready) await Promise.race([ready.catch(() => {}), new Promise((r) => setTimeout(r, PRELOAD_WAIT_MS))])
+  doc.startViewTransition(async () => {
+    flushSync(change)
+    // A lazy screen renders a task after its chunk resolves. Wait briefly with a timer (frames are
+    // paused during this callback), so the new snapshot holds the screen.
+    await new Promise((r) => setTimeout(r, 40))
+  })
+}
+
 /** Moves to a path inside the app without a page load. Back and forward still work. */
 export function navigate(path: string) {
   if (path === window.location.pathname + window.location.search) return
   if (window.location.pathname === '/') pickSearch = window.location.search
-  window.history.pushState(null, '', path)
-  window.dispatchEvent(new Event(CHANGE))
-  window.scrollTo?.({ top: 0 })
+  void transition(path, () => {
+    window.history.pushState(null, '', path)
+    window.dispatchEvent(new Event(CHANGE))
+    window.scrollTo?.({ top: 0 })
+  })
+}
+
+// Back and forward: the URL has already changed; only the screen change is animated.
+if (typeof window !== 'undefined') {
+  window.addEventListener('popstate', () => {
+    void transition(window.location.pathname, () => window.dispatchEvent(new Event(CHANGE)))
+  })
 }
 
 function subscribe(onChange: () => void) {
-  window.addEventListener('popstate', onChange)
   window.addEventListener(CHANGE, onChange)
-  return () => {
-    window.removeEventListener('popstate', onChange)
-    window.removeEventListener(CHANGE, onChange)
-  }
+  return () => window.removeEventListener(CHANGE, onChange)
 }
 
 export function useRoute(): Route {
