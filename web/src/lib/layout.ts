@@ -3,7 +3,7 @@ import { openIssues } from '@/lib/health'
 
 /** The Pick globe's drawing area (viewBox units), and the label placement it uses (D32). */
 export const SKY_WIDTH = 900
-export const SKY_HEIGHT = 520
+export const SKY_HEIGHT = 640
 
 export type Family = 'jvm' | 'python' | 'web'
 

@@ -26,8 +26,8 @@ type Props = {
 }
 
 const CX = SKY_WIDTH / 2
-const CY = SKY_HEIGHT / 2 + 4
-const R = 226
+const CY = SKY_HEIGHT / 2
+const R = 292
 /** Radians per frame of the idle spin (about one turn a minute). */
 const SPIN = 0.0017
 const DRAG_SLOP = 4
@@ -118,7 +118,7 @@ export function Globe({ visible, selected, onSelect }: Props) {
         .map((g: GlobeRepo) => {
           const q = project(g.at, rotation, CX, CY, R)
           const scale = 0.5 + 0.5 * Math.max(q.depth, 0)
-          return { repo: g.repo, family: g.family, x: q.x, y: q.y, r: radius(g.repo) * 0.85 * scale, depth: q.depth, front: q.front }
+          return { repo: g.repo, family: g.family, x: q.x, y: q.y, r: radius(g.repo) * scale, depth: q.depth, front: q.front }
         })
         .sort((a, b) => a.depth - b.depth),
     [placed, rotation],
@@ -192,7 +192,7 @@ export function Globe({ visible, selected, onSelect }: Props) {
   return (
     <div className="card spotlight flex min-w-0 flex-col overflow-hidden" onPointerMove={trackPointer}>
       <div
-        className="relative aspect-[900/520] w-full"
+        className="relative aspect-[900/640] w-full"
         onPointerEnter={(e) => e.pointerType === 'mouse' && (paused.current = true)}
         onPointerLeave={() => {
           paused.current = false
