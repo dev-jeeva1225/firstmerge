@@ -1,10 +1,14 @@
 import { describe, expect, it } from 'vitest'
 import {
+  arcPath,
+  arcPoints,
+  chord,
   clampPitch,
   facing,
   fromLonLat,
   GLOBE_MAX,
   gridPath,
+  nearest,
   nearestYaw,
   PITCH_LIMIT,
   pickForGlobe,
@@ -121,5 +125,33 @@ describe('pickForGlobe with a selection', () => {
 
   it('changes nothing when the selected repo is already picked', () => {
     expect(pickForGlobe(ranked, ranked[3])).toEqual(pickForGlobe(ranked))
+  })
+})
+
+describe('arcs', () => {
+  const a = fromLonLat(0, 0)
+  const b = fromLonLat(60, 10)
+
+  it('starts and ends on the two repos and lifts off in the middle', () => {
+    const pts = arcPoints(a, b, 20)
+    close(pts[0].x, a.x)
+    close(pts[0].z, a.z)
+    close(pts[20].x, b.x)
+    close(pts[20].y, b.y)
+    expect(Math.hypot(pts[10].x, pts[10].y, pts[10].z)).toBeGreaterThan(1.05)
+  })
+
+  it('hides an arc that runs behind the sphere', () => {
+    const back = arcPoints(fromLonLat(170, 0), fromLonLat(190, 5))
+    expect(arcPath(back, { yaw: 0, pitch: 0 }, 450, 320, 290)).toBe('')
+    expect(arcPath(arcPoints(a, b), { yaw: 0, pitch: 0 }, 450, 320, 290).startsWith('M')).toBe(true)
+  })
+
+  it('finds the nearest repos', () => {
+    const placed = placeOnGlobe(Array.from({ length: 10 }, (_, i) => repo(`j/r${i}`, { stack: ['Java'] })))
+    const near = nearest(placed[0], placed, 3)
+    expect(nearest(placed[0], placed, 3, 0.3).every((g) => chord(g.at, placed[0].at) >= 0.3)).toBe(true)
+    expect(near).toHaveLength(3)
+    expect(near).not.toContain(placed[0])
   })
 })

@@ -1,5 +1,5 @@
-import { describe, expect, it } from 'vitest'
-import { navigate, parseRoute, pickPath, understandPath } from '@/lib/route'
+import { afterEach, describe, expect, it, vi } from 'vitest'
+import { navigate, parseRoute, pickPath, prefetch, setPreloader, understandPath } from '@/lib/route'
 
 describe('route', () => {
   it('reads the tour path', () => {
@@ -28,3 +28,42 @@ describe('route', () => {
     expect(pickPath()).toBe('/?stacks=Java&repo=acme/fast-java')
   })
 })
+
+describe('screen changes', () => {
+  afterEach(() => {
+    setPreloader(() => undefined)
+    vi.unstubAllGlobals()
+    delete (document as { startViewTransition?: unknown }).startViewTransition
+  })
+
+  it('prefetches the screen behind a link', () => {
+    const preload = vi.fn(() => Promise.resolve())
+    setPreloader(preload)
+    prefetch('/build/acme/fast-java/11')
+    expect(preload).toHaveBeenCalledWith({ name: 'build', repo: 'acme/fast-java', issue: 11 })
+  })
+
+  it('loads the next screen, then changes it inside a view transition', async () => {
+    window.history.replaceState(null, '', '/')
+    vi.stubGlobal('matchMedia', () => ({ matches: false }))
+    const preload = vi.fn(() => Promise.resolve())
+    setPreloader(preload)
+    const start = vi.fn((update: () => Promise<void>) => void update())
+    Object.assign(document, { startViewTransition: start })
+    navigate('/merge')
+    await vi.waitFor(() => expect(window.location.pathname).toBe('/merge'))
+    expect(preload).toHaveBeenCalledWith({ name: 'merge' })
+    expect(start).toHaveBeenCalledTimes(1)
+  })
+
+  it('changes at once, with no transition, under reduced motion', () => {
+    window.history.replaceState(null, '', '/')
+    vi.stubGlobal('matchMedia', () => ({ matches: true }))
+    const start = vi.fn()
+    Object.assign(document, { startViewTransition: start })
+    navigate('/privacy')
+    expect(window.location.pathname).toBe('/privacy')
+    expect(start).not.toHaveBeenCalled()
+  })
+})
+

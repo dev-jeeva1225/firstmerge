@@ -24,6 +24,7 @@ React 19, Vite 8, TypeScript (strict), Tailwind v4 with tokens in `src/index.css
 - Deploy (D31): `.github/workflows/deploy.yml` builds the site with the Vercel CLI and adds the data (catalogue and profiles from the Sync artifact, briefs from the `data` branch). Never commit generated data for production. `vercel.json` sends `/api`, `/oauth2` and `/login/oauth2` to `https://__API_ORIGIN__`, filled in at deploy time; keep that list equal to the Vite dev proxy (a test checks it). Link previews use `public/og.png` and the Open Graph tags in `index.html`.
 - The privacy page (`/privacy`, D28) is the contract with users: anything new that stores or sends user data (a cookie, browser storage, a field, a provider) updates that page in the same PR.
 - Shared state that a link should reproduce (stacks, selected repo) lives in the URL query.
+- Motion (D33): screen changes go through `navigate()`, which runs a view transition after `setPreloader` (in `App.tsx`) has loaded the next screen's chunk and static data; hovering a link prefetches the same. A new lazy screen goes into `chunks` in `App.tsx`. Preloading must never call the API. Every animation stops under reduced motion (`index.css`).
 
 ## Commands
 

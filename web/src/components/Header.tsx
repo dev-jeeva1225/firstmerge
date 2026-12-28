@@ -16,7 +16,7 @@ const STEPS = [
 /** The four-step journey, always visible. */
 export function Header({ updatedAgo, current = 0 }: { updatedAgo?: string; current?: number }) {
   return (
-    <header className="sticky top-0 z-20 border-b border-line bg-bg/85 backdrop-blur-md">
+    <header className="vt-header sticky top-0 z-20 border-b border-line bg-bg/85 backdrop-blur-md">
       <div className="mx-auto flex h-[68px] max-w-[1240px] items-center gap-3 px-4 sm:gap-6 sm:px-6">
         <a href="/" className="group flex items-center gap-2.5 text-lg font-extrabold tracking-tight whitespace-nowrap">
           <span

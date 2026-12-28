@@ -2,7 +2,7 @@ import { cva } from 'class-variance-authority'
 
 // shadcn/ui-style button: variants in one place, restyled to the FirstMerge tokens.
 export const buttonVariants = cva(
-  'inline-flex items-center justify-center gap-2 rounded-xl font-bold transition duration-200 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mint disabled:pointer-events-none disabled:opacity-50',
+  'inline-flex items-center justify-center gap-2 rounded-xl font-bold transition duration-200 ease-out active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mint disabled:pointer-events-none disabled:opacity-50',
   {
     variants: {
       variant: {

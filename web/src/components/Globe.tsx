@@ -1,7 +1,10 @@
-import { type KeyboardEvent, type PointerEvent, useEffect, useMemo, useRef, useState } from 'react'
+import { type CSSProperties, type KeyboardEvent, type PointerEvent, useEffect, useMemo, useRef, useState } from 'react'
 import type { Repo } from '@/lib/catalog'
 import { TIER_COLOR } from '@/lib/colors'
 import {
+  arcPath,
+  arcPoints,
+  chord,
   clampPitch,
   facing,
   fromLonLat,
@@ -9,11 +12,13 @@ import {
   GRID,
   gridPath,
   type GlobeRepo,
+  nearest,
   nearestYaw,
   placeOnGlobe,
   project,
   REGION,
   type Rotation,
+  type Vec,
 } from '@/lib/globe'
 import { formatHours, formatRate, openIssues, tier, TIERS } from '@/lib/health'
 import { type PlacedRepo, placeLabels, radius, SKY_HEIGHT, SKY_WIDTH } from '@/lib/layout'
@@ -58,11 +63,14 @@ export function Globe({ visible, selected, onSelect }: Props) {
   }, [visible, selected])
   const placed = useMemo(() => placeOnGlobe(visible, outside), [visible, outside])
   const shown = useMemo(() => placed.map((p) => p.repo), [placed])
+  const rank = useMemo(() => new Map(shown.map((r, i) => [r.fullName, i])), [shown])
   const [rotation, setRotation] = useState<Rotation>(() => {
     const first = placed.find((p) => p.repo.fullName === selected?.fullName) ?? placed[0]
     return first ? facing(first.at) : { yaw: 0, pitch: 0.2 }
   })
   const [hover, setHover] = useState<string>()
+  // A light that shoots between two visible repos every few seconds, so the globe feels alive.
+  const [shot, setShot] = useState<{ id: number; points: Vec[] }>()
 
   const rot = useRef(rotation)
   const target = useRef<Rotation | null>(null)
@@ -101,6 +109,30 @@ export function Globe({ visible, selected, onSelect }: Props) {
     frame = requestAnimationFrame(tick)
     return () => cancelAnimationFrame(frame)
   }, [])
+
+  useEffect(() => {
+    if (reduced.current || placed.length < 2) return
+    let id = 0
+    const timer = setInterval(() => {
+      const front = placed.filter((g) => project(g.at, rot.current, CX, CY, R).depth > 0.3)
+      if (front.length < 2) return
+      const a = front[Math.floor(Math.random() * front.length)]
+      // A long sweep reads as motion; two neighbours a few pixels apart do not.
+      const others = front.filter((g) => chord(g.at, a.at) > 0.5)
+      if (others.length === 0) return
+      const b = others[Math.floor(Math.random() * others.length)]
+      setShot({ id: ++id, points: arcPoints(a.at, b.at) })
+    }, 2600)
+    return () => clearInterval(timer)
+  }, [placed])
+
+  // Flight paths from the selected repo to its three nearest neighbours.
+  const links = useMemo(() => {
+    const from = placed.find((g) => g.repo.fullName === selected?.fullName)
+    if (!from) return []
+    return nearest(from, placed, 3, 0.28).map((to) => ({ key: `${from.repo.fullName}>${to.repo.fullName}`, points: arcPoints(from.at, to.at) }))
+  }, [placed, selected?.fullName])
+  const linkColor = selected ? TIER_COLOR[tier(selected)] : TIER_COLOR.welcoming
 
   // A new selection (click, keyboard, list, URL) turns the globe to bring it to the front.
   useEffect(() => {
@@ -252,10 +284,24 @@ export function Globe({ visible, selected, onSelect }: Props) {
               style={i % 4 === 0 ? { animationDelay: `${(i % 9) * 0.45}s` } : undefined}
             />
           ))}
-          <g aria-hidden>
+          <g aria-hidden className="globe-in">
             <circle cx={CX} cy={CY} r={R * 1.16} fill="url(#globe-air)" />
             <circle cx={CX} cy={CY} r={R} fill="url(#globe-body)" stroke="#2e3f74" strokeWidth={1.2} />
             {grid.map((d, i) => d && <path key={i} d={d} fill="none" stroke="#2e3f74" strokeWidth={0.8} opacity={0.55} />)}
+          </g>
+          <g aria-hidden pointerEvents="none">
+            {links.map((l, i) => {
+              const d = arcPath(l.points, rotation, CX, CY, R)
+              return (
+                d && (
+                  <g key={l.key} style={{ '--d': `${i * 120}ms`, color: linkColor } as CSSProperties}>
+                    <path d={d} pathLength={1} className="arc-base" stroke={linkColor} />
+                    <path d={d} pathLength={1} className="arc-flow" stroke={linkColor} />
+                  </g>
+                )
+              )
+            })}
+            {shot && <path key={shot.id} d={arcPath(shot.points, rotation, CX, CY, R)} pathLength={1} className="arc-shot" />}
           </g>
           {dots.map((d, i) => {
             const t = tier(d.repo)
@@ -273,6 +319,8 @@ export function Globe({ visible, selected, onSelect }: Props) {
                 onPointerLeave={() => setHover((h) => (h === d.repo.fullName ? undefined : h))}
                 onClick={() => pick(d.repo)}
               >
+                {/* Pop in once, best first, after the sphere settles; then grow on hover. */}
+                <g className="pop-in" style={{ '--d': `${300 + Math.min(rank.get(d.repo.fullName) ?? 0, 59) * 18}ms` } as CSSProperties}>
                 <g className={d.front ? 'dot' : undefined}>
                   {!hollow && t !== 'closed' && d.front && (
                     <circle r={d.r * 1.7} fill={color} className="halo" style={{ animationDelay: `${(i % 7) * 0.5}s` }} />
@@ -285,6 +333,7 @@ export function Globe({ visible, selected, onSelect }: Props) {
                     strokeWidth={hollow ? 1.5 : 0}
                   />
                   {!hollow && d.front && <circle r={d.r * 0.6} fill="url(#core-glow)" opacity={0.4} />}
+                </g>
                 </g>
               </g>
             )

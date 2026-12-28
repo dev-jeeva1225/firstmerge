@@ -56,8 +56,16 @@ export function PickScreen({ catalog, tours = NO_TOURS }: { catalog: Catalog; to
   return (
     <section aria-labelledby="pick-title">
       <p className="rise font-mono text-xs tracking-[1.5px] text-mint uppercase">Step 1 · Pick</p>
-      <h1 id="pick-title" style={delay(60)} className="rise mt-2 mb-1.5 text-3xl leading-[1.08] font-bold tracking-tight md:text-[40px]">
-        Find an issue where <span className="text-gradient">someone will actually reply.</span>
+      <h1 id="pick-title" className="mt-2 mb-1.5 text-3xl leading-[1.08] font-bold tracking-tight md:text-[40px]">
+        {/* Word by word, then the promise lands as one piece. */}
+        {['Find', 'an', 'issue', 'where'].map((w, i) => (
+          <span key={w} style={delay(40 + i * 70)} className="word-in">
+            {w}{' '}
+          </span>
+        ))}
+        <span style={delay(360)} className="word-in text-gradient">
+          someone will actually reply.
+        </span>
       </h1>
       <p style={delay(120)} className="rise max-w-[680px] text-base text-soft">
         Every dot is an open-source repo. Brighter means maintainers reply fast and merge newcomers’ PRs, measured from

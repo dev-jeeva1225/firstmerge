@@ -717,3 +717,28 @@ Each entry: what we chose, why, what else we considered, and how to say it in an
   - Keep the flat map, filtered to 60, with zoom: the smallest change, but less memorable on a portfolio site.
   - Loading the list page by page from the server: the catalogue is one static file already in the browser, so paging is only how the rows are shown.
 - **Interview:** "With real data the map went from 60 dots to 315 and stopped being readable. I replaced it with a globe in plain SVG: an orthographic projection I wrote myself, about 150 lines, so every dot is still a focusable element and nothing heavy loads. It shows the best of each ecosystem, and the paged list keeps the full ranking."
+
+## D33. Motion: page transitions, prefetch on intent, and loading that does not flash
+
+- **What:**
+  - Screen changes run inside a view transition (`web/src/lib/route.ts`): the old page fades up and out, the new one rises in, and the header stays still. Back and forward animate too.
+  - Before a click's transition, the next screen's code chunk and, for an issue, its tour file load first (`setPreloader` in `App.tsx`), for at most 400 ms. Hovering or focusing an in-app link starts the same load earlier.
+  - Loading states shimmer instead of blinking, and the lazy-screen placeholder appears only after 200 ms.
+  - The globe's sphere settles in, then its repos pop up best first. Every button gives a small press.
+  - `main` is at least one screen tall, so the footer never floats up the page on a short screen.
+  - The page is alive at rest: three blurred aurora lights drift behind everything (26–32 s loops, transforms only), and a soft light follows the mouse across the page.
+  - The globe draws flight paths from the selected repo to its three nearest repos at least a little way off, with light pulses flowing along them. Every 2.6 s a light shoots between two distant visible repos.
+  - The Pick headline arrives word by word. The best-match card tilts a few degrees towards the mouse, and the main buttons lean towards it.
+- **Why:**
+  - The four screens are one journey. A transition between them says "same place, next step"; a hard swap with a blank Suspense frame says "new page loading".
+  - Waiting for the chunk and data before the transition means the new page arrives drawn. A transition into a skeleton only animates the wait.
+  - Prefetch reads only static files and code chunks, never the API, so it cannot wake the sleeping server (D11, D22).
+- **Trade-offs:**
+  - View transitions need Chrome, Edge or Safari 18; Firefox changes the screen at once, as before.
+  - A click on a slow connection waits up to 400 ms before the screen changes.
+  - Reduced motion: no transition, no shimmer, no globe entrance, no aurora drift, no tilt and no magnetic pull. Flight paths are still drawn, without the flowing light or the shooting arcs.
+  - Measured in Chrome with the 315-repo catalogue and everything running: 60 fps, no long tasks.
+- **Alternatives:**
+  - Motion's `AnimatePresence` around the routes: works everywhere, but needs the layout features chunk and holds two screens in the DOM at once.
+  - A router library with built-in prefetch: more than four routes need.
+- **Interview:** "Screen changes use the browser's View Transitions API: no library, and a no-op where it is missing. A click first loads the next screen's chunk and its static data, capped at 400 ms, and hovering a link starts that early. So the new page fades in already drawn, not as a spinner."
