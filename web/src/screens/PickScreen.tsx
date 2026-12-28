@@ -4,13 +4,12 @@ import * as m from 'motion/react-m'
 import { type CSSProperties, type ReactNode, useEffect, useMemo, useState } from 'react'
 import { BestMatch } from '@/components/BestMatch'
 import { NO_TOURS, type Tours } from '@/lib/brief'
-import { Constellation } from '@/components/Constellation'
+import { Globe } from '@/components/Globe'
 import { NumberTicker } from '@/components/NumberTicker'
 import { RepoList } from '@/components/RepoList'
 import { StackChips } from '@/components/StackChips'
 import type { Catalog, Repo, Stack } from '@/lib/catalog'
 import { defaultRepo, matchesStacks, openIssues, rankRepos, tier } from '@/lib/health'
-import { layoutSky } from '@/lib/layout'
 import { readRepo, readStacks, writeState } from '@/lib/urlState'
 import { cn } from '@/lib/utils'
 
@@ -24,7 +23,6 @@ export function PickScreen({ catalog, tours = NO_TOURS }: { catalog: Catalog; to
     typeof window.matchMedia === 'function' && window.matchMedia('(max-width: 767px)').matches ? 'list' : 'map',
   )
 
-  const placed = useMemo(() => layoutSky(catalog.repos), [catalog.repos])
   const visible = useMemo(
     () => rankRepos(catalog.repos.filter((r) => matchesStacks(r, stacks))),
     [catalog.repos, stacks],
@@ -63,7 +61,7 @@ export function PickScreen({ catalog, tours = NO_TOURS }: { catalog: Catalog; to
       </h1>
       <p style={delay(120)} className="rise max-w-[680px] text-base text-soft">
         Every dot is an open-source repo. Brighter means maintainers reply fast and merge newcomers’ PRs, measured from
-        their last 90 days on GitHub. Tell us what you know and the sky rearranges around you.
+        their last 90 days on GitHub. Tell us what you know and the globe fills with repos that fit.
       </p>
 
       <dl style={delay(180)} className="rise mt-5 flex flex-wrap gap-x-8 gap-y-2 text-sm text-soft">
@@ -104,9 +102,9 @@ export function PickScreen({ catalog, tours = NO_TOURS }: { catalog: Catalog; to
             transition={{ duration: 0.22, ease: [0.2, 0.8, 0.2, 1] }}
           >
             {view === 'map' ? (
-              <Constellation placed={placed} visible={visible} selected={selected} onSelect={(r) => setSelectedName(r.fullName)} />
+              <Globe visible={visible} selected={selected} onSelect={(r) => setSelectedName(r.fullName)} />
             ) : (
-              <RepoList repos={visible} selected={selected} onSelect={(r) => setSelectedName(r.fullName)} />
+              <RepoList key={[...stacks].sort().join(',')} repos={visible} selected={selected} onSelect={(r) => setSelectedName(r.fullName)} />
             )}
           </m.div>
         </AnimatePresence>

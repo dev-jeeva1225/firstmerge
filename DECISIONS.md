@@ -697,3 +697,23 @@ Each entry: what we chose, why, what else we considered, and how to say it in an
   - **The localhost check missed some forms.** It now covers multi-host JDBC URLs, a missing host (which pgjdbc reads as localhost), all of 127.0.0.0/8 and 0.0.0.0.
   - **"Within 5 hours" was a best case.** The privacy page now says "usually", and says the owner is alerted if a data job fails.
 - **Interview:** "Anonymous traffic is static files on a CDN; only signed-in actions reach a sleeping free server, through a same-origin rewrite. I build the site in Actions instead of git-triggered builds because public profiles are user data, and git history would outlive a deletion. The server refuses to start on a localhost setting, so a missing secret is a failed deploy, not a silent bug."
+
+## D32. Pick: a globe in plain SVG, and a paged list (after launch)
+
+- **What:**
+  - The Pick map is now a globe you can spin (`web/src/components/Globe.tsx`, math in `web/src/lib/globe.ts`). Each ecosystem has a region; inside it, the best repo sits at the centre and the rest spiral outwards. The globe spins slowly, stops under the pointer or keyboard focus, takes drags with momentum, and turns a selected repo to the front.
+  - The globe shows at most 60 repos, taken from each ecosystem in turn (`pickForGlobe`), and says "best 60 of 315".
+  - The list view shows every matching repo, 20 a page, and opens on the page that holds the selected repo.
+  - d3-force and the flat force layout are gone.
+- **Why:**
+  - The first real sync brought 315 repos. The flat map was built and tested with 60: at 315, d3-force pushed the dots onto the edges and the map was hard to read. The globe answers it the same way a person would: show the best ones well, and keep the full ranking in the list.
+  - **Taking from each ecosystem in turn:** the top 60 by score were all Python, which left the Java and web regions empty.
+  - **SVG and vector math, not three.js:** each dot stays a real SVG element, so names, focus, the keyboard path and axe checks all work as before. Projecting 60 points a frame is a few hundred multiplications. three.js would add about 150 kB and draw to a canvas that screen readers cannot see. The main chunk went down, not up, because d3-force left: 126.1 kB to 122.6 kB gzip.
+- **Trade-offs:**
+  - Repos past the first 60 are only in the list. The footer says so, and the keyboard path stays within what is drawn.
+  - The globe redraws on each animation frame while it spins. Measured with the 315-repo catalogue: 60 fps in Chrome. With reduced motion it does not spin, and a selection turns at once.
+- **Alternatives:**
+  - three.js or react-three-fiber: real lighting, but heavier, and a canvas with no accessible dots.
+  - Keep the flat map, filtered to 60, with zoom: the smallest change, but less memorable on a portfolio site.
+  - Loading the list page by page from the server: the catalogue is one static file already in the browser, so paging is only how the rows are shown.
+- **Interview:** "With real data the map went from 60 dots to 315 and stopped being readable. I replaced it with a globe in plain SVG: an orthographic projection I wrote myself, about 150 lines, so every dot is still a focusable element and nothing heavy loads. It shows the best of each ecosystem, and the paged list keeps the full ranking."

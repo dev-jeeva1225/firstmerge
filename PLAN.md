@@ -71,7 +71,7 @@ GitHub Actions cron (every 3–6 h)
 | Base components | **shadcn/ui** (Radix) | Accessible; we own the code, so it can be restyled freely |
 | Motion | **Motion** (formerly Framer Motion) | Page transitions, stepper, layout animations |
 | Signature effects | **Magic UI**: Animated Beam (request flow), Border Beam (best-match card), Number Ticker (stats), Terminal (test output), Confetti | Ready-made polish, MIT |
-| Repo constellation | **d3-force** for layout, rendered as React SVG | Full control; fewer than 200 nodes, so SVG is fine; list view fallback on mobile and for screen readers |
+| Repo map | A globe drawn as React SVG from plain vector math (D32; d3-force until launch) | Full control; at most 60 dots, so SVG is fine; a paged list view on mobile and for screen readers |
 | Code tour | **Shiki**, run in the pipeline: tokens are stored with the brief, so the browser gets ready HTML | Accurate VS Code highlighting with no highlighter in the client bundle (Monaco is ~2 MB) |
 | Command palette | **cmdk** (shadcn Command) | ⌘K to jump to a repo or issue |
 | Toasts | **Sonner** | |
