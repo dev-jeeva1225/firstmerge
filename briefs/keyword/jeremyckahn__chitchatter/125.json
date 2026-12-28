@@ -1,0 +1,120 @@
+{
+ "schemaVersion": 1,
+ "kind": "keyword",
+ "repo": "jeremyckahn/chitchatter",
+ "issue": 125,
+ "title": "Internationalization support",
+ "commitSha": "a466014cb1fdd9100221709d23718c055d3ddc62",
+ "createdAt": "2026-12-28T18:33:10.134811Z",
+ "files": [
+  {
+   "path": "src/models/settingsLocation.ts",
+   "startLine": 39,
+   "endLine": 62,
+   "terms": [
+    "switch",
+    "like",
+    "add",
+    "interface"
+   ],
+   "blobOid": "7887cb33560971d1e7ddd6f8485fd8984dcf299a",
+   "snippet": [
+    " * The parts of a `Window` used to inspect how the app is framed. Narrow so",
+    " * tests can describe a frame tree, including cross-origin frames whose",
+    " * location cannot be read, without casting.",
+    " */",
+    "export interface FrameLike {",
+    "  readonly parent: FrameLike",
+    "  readonly location: {",
+    "    readonly origin: string",
+    "    /** Absent in browsers that do not implement it, such as Firefox. */",
+    "    readonly ancestorOrigins?: Pick<DOMStringList, 'length' | 'item'>",
+    "  }",
+    "}",
+    "",
+    "/** The origin browsers report for a sandboxed or otherwise opaque context. */",
+    "const opaqueOrigin = 'null'",
+    "",
+    "/**",
+    " * Whether every frame above `frame` is on its own origin. True when `frame`",
+    " * is not framed at all.",
+    " *",
+    " * Each ancestor is checked, not just the top: a same-origin top window does",
+    " * not help if a cross-origin page in between is the one that chose the URL.",
+    " * Reading a cross-origin frame's origin throws, which counts as a mismatch.",
+    " */"
+   ]
+  },
+  {
+   "path": "src/components/Shell/EnvironmentUnsupportedDialog.tsx",
+   "startLine": 8,
+   "endLine": 31,
+   "terms": [
+    "support"
+   ],
+   "blobOid": "ae7975719e84b27ecfb6b1e9cf6fadacc5e9e61c",
+   "snippet": [
+    "import useTheme from '@mui/material/styles/useTheme'",
+    "import Link from '@mui/material/Link'",
+    "",
+    "const { isSecureContext, RTCDataChannel } = window",
+    "const doesSupportWebRtc = RTCDataChannel !== undefined",
+    "",
+    "export const isEnvironmentSupported =",
+    "  (isSecureContext && doesSupportWebRtc) || import.meta.env.MODE === 'test'",
+    "",
+    "export const EnvironmentUnsupportedDialog = () => {",
+    "  const theme = useTheme()",
+    "",
+    "  return (",
+    "    <Dialog",
+    "      open={!isEnvironmentSupported}",
+    "      aria-labelledby=\"alert-dialog-title\"",
+    "      aria-describedby=\"alert-dialog-description\"",
+    "    >",
+    "      <DialogTitle id=\"alert-dialog-title\">",
+    "        <Box sx={{ display: 'flex', alignItems: 'center' }}>",
+    "          <ErrorIcon",
+    "            fontSize=\"medium\"",
+    "            sx={() => ({",
+    "              color: theme.palette.error.main,"
+   ]
+  },
+  {
+   "path": "src/pages/Home/EmbedCodeDialog.tsx",
+   "startLine": 14,
+   "endLine": 37,
+   "terms": [
+    "language",
+    "interface"
+   ],
+   "blobOid": "10425651fb362cda029195985f4004a3dad49c5b",
+   "snippet": [
+    "import { iframeFeatureAllowList } from 'config/iframeFeatureAllowList'",
+    "import { homepageUrl } from 'config/routes'",
+    "import { ChatEmbedAttributes } from 'models/sdk'",
+    "",
+    "interface EmbedCodeDialogProps {",
+    "  showEmbedCode: boolean",
+    "  handleEmbedCodeWindowClose: () => void",
+    "  roomName: string",
+    "}",
+    "",
+    "// NOTE: This must be \"markup\", not its alias \"html\". PrismAsyncLight only",
+    "// registers async loaders by canonical Prism language name, so an alias is",
+    "// treated as unsupported and silently falls back to unhighlighted text.",
+    "export const embedCodeLanguage = 'markup'",
+    "",
+    "const basePackageHomepage =",
+    "  import.meta.env.VITE_HOMEPAGE ?? window.location.origin",
+    "const packageHomepage = basePackageHomepage.endsWith('/')",
+    "  ? basePackageHomepage",
+    "  : `${basePackageHomepage}/`",
+    "",
+    "export const EmbedCodeDialog = ({",
+    "  showEmbedCode,",
+    "  handleEmbedCodeWindowClose,"
+   ]
+  }
+ ]
+}

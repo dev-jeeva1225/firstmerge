@@ -1,0 +1,122 @@
+{
+ "schemaVersion": 1,
+ "kind": "keyword",
+ "repo": "jeremyckahn/chitchatter",
+ "issue": 83,
+ "title": "Message sound effects don't work on Android or iOS",
+ "commitSha": "a466014cb1fdd9100221709d23718c055d3ddc62",
+ "createdAt": "2026-12-28T18:33:10.479610Z",
+ "files": [
+  {
+   "path": "src/config/soundNames.ts",
+   "startLine": 1,
+   "endLine": 24,
+   "terms": [
+    "sounds",
+    "sound",
+    "message"
+   ],
+   "blobOid": "e1ef330ceb718f534b74c92df2655763db22a6f8",
+   "snippet": [
+    "const BASE_URL = import.meta.env.BASE_URL ?? ''",
+    "",
+    "export const soundOptions = [",
+    "  { label: 'New Message', value: `${BASE_URL}sounds/new-message.aac` },",
+    "  { label: 'Chime', value: `${BASE_URL}sounds/chime.mp3` },",
+    "  { label: 'Beep', value: `${BASE_URL}sounds/beep.mp3` },",
+    "]",
+    "",
+    "export const DEFAULT_SOUND =",
+    "  soundOptions.find(sound => sound.label === 'New Message')?.value ||",
+    "  `${BASE_URL}sounds/new-message.aac`",
+    "",
+    "const getSoundFileName = (soundUrl: string): string =>",
+    "  soundUrl.slice(soundUrl.lastIndexOf('/') + 1)",
+    "",
+    "/**",
+    " * Maps a saved sound to the URL this instance serves it from.",
+    " *",
+    " * A sound is saved as a URL that includes the base path of the instance that",
+    " * saved it (`/sounds/…` or `/chitchatter/sounds/…`), so persisted settings and",
+    " * imported profiles can name a URL this instance does not serve. Such a sound",
+    " * is matched by file name; one this build does not have becomes",
+    " * {@link DEFAULT_SOUND}.",
+    " *"
+   ]
+  },
+  {
+   "path": "src/lib/Audio/sharedAudio.ts",
+   "startLine": 1,
+   "endLine": 24,
+   "terms": [
+    "sounds",
+    "sound",
+    "message"
+   ],
+   "blobOid": "9e9b28756bc4b9e2456130175915fef88d543f3a",
+   "snippet": [
+    "import { Audio } from './Audio'",
+    "",
+    "const audioBySoundUrl: Map<string, Audio> = new Map()",
+    "",
+    "/**",
+    " * The one {@link Audio} for a given sound, shared by everything that plays it.",
+    " *",
+    " * `new Audio` opens an `AudioContext` and never closes it, and browsers cap how",
+    " * many a page may hold — Chrome allows six and throws `NotSupportedError` past",
+    " * that. The app builds its room-level pieces per mount, and a direct-message",
+    " * room is mounted for every peer in the list, so constructing one per consumer",
+    " * runs the page out of contexts during normal use. Sounds are a handful of",
+    " * fixed assets and playing one has no per-caller state, so there is nothing to",
+    " * gain from a second instance.",
+    " *",
+    " * Deliberately eager about loading: the decode happens on construction, so the",
+    " * first sound to play is audible rather than silently warming the cache.",
+    " */",
+    "export const getSharedAudio = (audioDataUrl: string): Audio => {",
+    "  const existing = audioBySoundUrl.get(audioDataUrl)",
+    "",
+    "  if (existing) return existing",
+    "",
+    "  const audio = new Audio(audioDataUrl)"
+   ]
+  },
+  {
+   "path": "src/core/adapters/noop.ts",
+   "startLine": 18,
+   "endLine": 41,
+   "terms": [
+    "working",
+    "sound",
+    "message"
+   ],
+   "blobOid": "d9d3107f4e54b1c4e2291e0b99fa0e268809cb21",
+   "snippet": [
+    " */",
+    "",
+    "export const noopNotifier: NotifierAdapter = { notify: () => {} }",
+    "",
+    "export const noopSound: SoundAdapter = { playNewMessageSound: () => {} }",
+    "",
+    "/** An in-memory StorageAdapter. Persists for the lifetime of the process only. */",
+    "export const createMemoryStorage = (): StorageAdapter => {",
+    "  const store = new Map<string, unknown>()",
+    "",
+    "  return {",
+    "    getItem: async <T>(key: string) => (store.get(key) as T) ?? null,",
+    "    setItem: async <T>(key: string, value: T) => {",
+    "      store.set(key, value)",
+    "",
+    "      return value",
+    "    },",
+    "    removeItem: async (key: string) => {",
+    "      store.delete(key)",
+    "    },",
+    "  }",
+    "}",
+    "",
+    "/** Accepts offers and forgets them, so callers can run without a torrent stack. */"
+   ]
+  }
+ ]
+}

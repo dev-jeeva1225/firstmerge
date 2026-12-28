@@ -1,0 +1,119 @@
+{
+ "schemaVersion": 1,
+ "kind": "keyword",
+ "repo": "logisim-evolution/logisim-evolution",
+ "issue": 1970,
+ "title": "AppImage",
+ "commitSha": "8c6ad1bcb4e8a84c871d218990b968cdfa5163a2",
+ "createdAt": "2026-12-28T18:32:26.840352Z",
+ "files": [
+  {
+   "path": "src/main/java/com/cburch/logisim/std/io/extra/PlaRomPanel.java",
+   "startLine": 108,
+   "endLine": 131,
+   "terms": [
+    "image",
+    "app"
+   ],
+   "blobOid": "bac1c47536f057e2edbbaf6303af10bae6cfce6b",
+   "snippet": [
+    "  public Dimension getPreferredSize() {",
+    "    return new Dimension(",
+    "        AppPreferences.getScaled(",
+    "            (data.getInputs() + data.getOutputs() + 1) * 40 + (2 * IMAGE_BORDER) - 10),",
+    "        AppPreferences.getScaled((data.getAnd() + 2) * 40 + 25 + (2 * IMAGE_BORDER)));",
+    "  }",
+    "",
+    "  private int getRow(int y) {",
+    "    y -= (20 + IMAGE_BORDER);",
+    "    return y / 20;",
+    "  }",
+    "",
+    "  @Override",
+    "  public void mouseClicked(MouseEvent e) {",
+    "    // click area arownd node is 20*20",
+    "    int row = getRow(AppPreferences.getDownScaled(e.getY()));",
+    "    int column = getColumn(AppPreferences.getDownScaled(e.getX()));",
+    "    int column2 = getColumn(AppPreferences.getDownScaled(e.getX()) + 10);",
+    "    if (row % 2 == 0 && row > 0 && column > 0) {",
+    "      row = row / 2 - 1;",
+    "      if (row <= data.getAnd() - 1) {",
+    "        // is a clickable area",
+    "        if (column <= data.getInputs() * 2) { // input and area",
+    "          column -= 1;"
+   ]
+  },
+  {
+   "path": "src/main/java/com/cburch/logisim/gui/generic/GridPainter.java",
+   "startLine": 8,
+   "endLine": 31,
+   "terms": [
+    "image",
+    "app"
+   ],
+   "blobOid": "69ac4ebfa4df10e5baee07fc8c55a98563a6668d",
+   "snippet": [
+    " */",
+    "",
+    "package com.cburch.logisim.gui.generic;",
+    "",
+    "import com.cburch.logisim.prefs.AppPreferences;",
+    "import java.awt.Component;",
+    "import java.awt.Graphics;",
+    "import java.awt.Image;",
+    "import java.awt.image.MemoryImageSource;",
+    "import java.beans.PropertyChangeEvent;",
+    "import java.beans.PropertyChangeListener;",
+    "import java.beans.PropertyChangeSupport;",
+    "import java.util.Arrays;",
+    "",
+    "public class GridPainter implements PropertyChangeListener {",
+    "  public static final String ZOOM_PROPERTY = \"zoom\";",
+    "  public static final String SHOW_GRID_PROPERTY = \"showgrid\";",
+    "  private final Component destination;",
+    "  private final PropertyChangeSupport support;",
+    "  private final int gridSize = 10;",
+    "  private Listener listener;",
+    "  private ZoomModel zoomModel;",
+    "  private boolean showGrid = true;",
+    "  private double zoomFactor = 1.0;"
+   ]
+  },
+  {
+   "path": "src/main/java/com/cburch/logisim/gui/search/FuzzyMatcher.java",
+   "startLine": 12,
+   "endLine": 35,
+   "terms": [
+    "would",
+    "image"
+   ],
+   "blobOid": "4c4e9a3abf7d731e3225bf2fc36d45522722e0fd",
+   "snippet": [
+    "/**",
+    " * Sub-sequence (\"fuzzy\") matcher used to rank action-search candidates.",
+    " * <p>",
+    " * The query characters must occur in the candidate in order, but need not be",
+    " * adjacent, soc {@code \"expim\"} matches {@code \"Export Image\"}. Matches landing on",
+    " * a word boundary, or running consecutively, score much higher than matches",
+    " * scattered through the middle of words. That is what makes acronym-style queries",
+    " * ({@code \"ei\"} for {@code \"Export Image\"}) rank ahead of the coincidental matches",
+    " * they would otherwise be buried under.",
+    " * <p>",
+    " * Scoring is an exact dynamic program rather than the usual greedy walk, so the",
+    " * reported score is always the best available alignment. It runs in `O(query *",
+    " * candidate)`; both are short enough here that re-ranking the whole action list on",
+    " * every keystroke is not noticeable.",
+    " */",
+    "public final class FuzzyMatcher {",
+    "",
+    "  /**",
+    "   * Awarded when a character matches immediately after the previous match.",
+    "   */",
+    "  private static final int SEQUENTIAL_BONUS = 30;",
+    "",
+    "  /**",
+    "   * Awarded when a character matches right after a separator, e.g. a space or a"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,119 @@
+{
+ "schemaVersion": 1,
+ "kind": "keyword",
+ "repo": "jeremyckahn/chitchatter",
+ "issue": 100,
+ "title": "Request: Ability to reply to messages with reply button",
+ "commitSha": "a466014cb1fdd9100221709d23718c055d3ddc62",
+ "createdAt": "2026-12-28T18:33:10.422965Z",
+ "files": [
+  {
+   "path": "src/components/Room/RoomShowMessagesControls.tsx",
+   "startLine": 6,
+   "endLine": 29,
+   "terms": [
+    "messages",
+    "button"
+   ],
+   "blobOid": "0f4ff2e39f99d75d6c9cff3f41b09244a2a2c41b",
+   "snippet": [
+    "import { Comment, CommentsDisabled } from '@mui/icons-material'",
+    "",
+    "import { RoomContext } from 'contexts/RoomContext'",
+    "",
+    "import { MediaButton } from './MediaButton'",
+    "",
+    "export function RoomShowMessagesControls() {",
+    "  const { isShowingMessages, setIsShowingMessages, unreadMessages } =",
+    "    useContext(RoomContext)",
+    "",
+    "  return (",
+    "    <Box",
+    "      sx={{",
+    "        alignItems: 'center',",
+    "        display: 'flex',",
+    "        flexDirection: 'column',",
+    "        justifyContent: 'center',",
+    "        px: 1,",
+    "      }}",
+    "    >",
+    "      <Tooltip title={isShowingMessages ? 'Hide messages' : 'Show messages'}>",
+    "        <MediaButton",
+    "          isActive={isShowingMessages}",
+    "          aria-label=\"show messages\""
+   ]
+  },
+  {
+   "path": "src/core/config/turnConfig.ts",
+   "startLine": 18,
+   "endLine": 41,
+   "terms": [
+    "request",
+    "messages"
+   ],
+   "blobOid": "10cc342d676f6283f68640f1774f0f98a34dc5f4",
+   "snippet": [
+    "",
+    "  return true",
+    "}",
+    "",
+    "export const turnServerRequestTimeout = 10_000",
+    "",
+    "/**",
+    " * Fetches and validates TURN server configuration.",
+    " *",
+    " * Takes the URL rather than deriving it, because where the endpoint lives is a",
+    " * deployment concern the host knows about and the core does not.",
+    " *",
+    " * Error messages are prefixed `Client error:` / `Server error:` /",
+    " * `Request timeout:` so that callers can decide what is worth retrying without",
+    " * inspecting a status code they never saw.",
+    " */",
+    "export const fetchTurnServer = async (",
+    "  apiUrl: string,",
+    "  {",
+    "    logger,",
+    "    timeoutMs = turnServerRequestTimeout,",
+    "  }: { logger: LoggerAdapter; timeoutMs?: number }",
+    "): Promise<RTCIceServer> => {",
+    "  try {"
+   ]
+  },
+  {
+   "path": "src/components/Message/InlineMedia.tsx",
+   "startLine": 1,
+   "endLine": 24,
+   "terms": [
+    "messages",
+    "button"
+   ],
+   "blobOid": "2b0d65293e05c06af16ebbd79d897ad78dfd278f",
+   "snippet": [
+    "import CloseIcon from '@mui/icons-material/Close'",
+    "import Box from '@mui/material/Box'",
+    "import Button from '@mui/material/Button'",
+    "import ButtonBase from '@mui/material/ButtonBase'",
+    "import CircularProgress from '@mui/material/CircularProgress'",
+    "import Dialog from '@mui/material/Dialog'",
+    "import IconButton from '@mui/material/IconButton'",
+    "import Typography from '@mui/material/Typography'",
+    "import { useContext, useEffect, useRef, useState } from 'react'",
+    "",
+    "import { useRoomFileTransferAdapter } from 'contexts/RoomFileTransferContext'",
+    "import { SettingsContext } from 'contexts/SettingsContext'",
+    "import { DownloadRejectionReason } from 'core/adapters/types'",
+    "import {",
+    "  getInlineMediaMimeType,",
+    "  InlineMediaMimeType,",
+    "  MAX_INLINE_MEDIA_BYTES,",
+    "} from 'core/chat/inlineMediaPolicy'",
+    "import { FileReference } from 'core/models/chat'",
+    "import { useHasBeenVisible } from 'hooks/useHasBeenVisible'",
+    "",
+    "import {",
+    "  InlineMediaDownload,",
+    "  InlineMediaDownloadState,"
+   ]
+  }
+ ]
+}

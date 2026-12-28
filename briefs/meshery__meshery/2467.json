@@ -1,0 +1,66 @@
+{
+ "schemaVersion": 1,
+ "kind": "full",
+ "repo": "meshery/meshery",
+ "issue": 2467,
+ "title": "[CI] [e2e] [/settings] Test Grafana setup",
+ "commitSha": "503c023ed1f6d1ccffc31e048707b02200457c2f",
+ "promptVersion": "brief-1.1.0",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "createdAt": "2026-12-28T18:26:10.807149Z",
+ "issueUpdatedAt": "2026-12-27T10:01:15Z",
+ "summary": "The issue is about adding an end‑to‑end integration test for the Grafana metrics setup in the UI. The test will be run by Playwright, so the relevant code lives in the Playwright configuration and the test files under the UI folder.",
+ "files": [
+  {
+   "path": "ui/playwright.config.ts",
+   "role": "read",
+   "startLine": 55,
+   "endLine": 80,
+   "why": "This file defines the Playwright test runner settings, including the testMatch pattern that determines where new e2e tests should be placed and how they are executed.",
+   "blobOid": "a794c352410c352c0aaf15146560d9b08fc6fb03",
+   "snippet": [
+    "  /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */",
+    "  use: {",
+    "    /* Base URL to use in actions like `await page.goto('/')`. */",
+    "    baseURL: process.env.MESHERY_SERVER_URL || 'http://localhost:9081',",
+    "    video: {",
+    "      mode: 'retain-on-failure',",
+    "    },",
+    "    /* Keep a screenshot of the final failed state. Together with trace + video",
+    "     * (all retain-on-failure), the allure-playwright reporter attaches these to",
+    "     * each failed result, so a failure is debuggable in the Allure report",
+    "     * (e.g. the Connection Lifecycle report) instead of showing only the error. */",
+    "    screenshot: 'only-on-failure',",
+    "    /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */",
+    "    trace: 'retain-on-failure',",
+    "    provider: process.env.MESHERY_PROVIDER || 'Local',",
+    "  },",
+    "",
+    "  /* Configure projects for major browsers */",
+    "  projects: [",
+    "    // setup",
+    "    {",
+    "      name: 'local-setup',",
+    "      testMatch: 'tests/e2e/local.setup.ts',",
+    "    },",
+    "    {",
+    "      name: 'remote-setup',"
+   ]
+  }
+ ],
+ "flow": [
+  "Playwright CLI reads ui/playwright.config.ts",
+  "The config loads test files matching the pattern (e.g., tests/e2e/**/*.ts)",
+  "Each test runs in a browser context, can intercept network requests to mock backend responses",
+  "Assertions verify UI elements like the confirmation message after submitting Grafana settings"
+ ],
+ "steps": [
+  "Open ui/playwright.config.ts to see where test files are discovered (testMatch line).",
+  "Create a new test file under the matched directory (e.g., tests/e2e/settings-grafana.spec.ts).",
+  "In the test, use Playwright's page.goto to navigate to /settings, click the Metrics tab, select Grafana, fill the fake address and API key.",
+  "Add route.intercept calls to mock the backend API calls that the UI makes when submitting the Grafana config.",
+  "Submit the form and use expect(page).toHaveText(...) to assert that the success confirmation appears.",
+  "Run the test with `npm run test:e2e` (or the project's Playwright command) to ensure it passes."
+ ]
+}

@@ -1,0 +1,112 @@
+{
+ "schemaVersion": 1,
+ "kind": "keyword",
+ "repo": "jeremyckahn/chitchatter",
+ "issue": 99,
+ "title": "Request: Emoji reactions to chat messages",
+ "commitSha": "a466014cb1fdd9100221709d23718c055d3ddc62",
+ "createdAt": "2026-12-28T18:33:10.365886Z",
+ "files": [
+  {
+   "path": "sdk/sdk.ts",
+   "startLine": 76,
+   "endLine": 99,
+   "terms": [
+    "request",
+    "chat"
+   ],
+   "blobOid": "ffd6e61763e1e81778b6c11feafb781ecc120092",
+   "snippet": [
+    "    const { rootUrl } = this",
+    "    const { origin: rootUrlOrigin } = new URL(rootUrl)",
+    "",
+    "    if (rootUrlOrigin !== event.origin) return",
+    "    // NOTE: Every <chat-room> listens on window, so a request from another",
+    "    // element's iframe must not consume this element's listener.",
+    "    if (event.source !== this.iframe.contentWindow) return",
+    "    if (!isPostMessageEvent(event)) return",
+    "    if (event.data.name !== PostMessageEventName.CONFIG_REQUESTED) return",
+    "",
+    "    this.sendConfigToChat()",
+    "    this.stopListeningForConfigRequest()",
+    "  }",
+    "",
+    "  private stopListeningForConfigRequest = () => {",
+    "    window.removeEventListener('message', this.handleConfigRequestedMessage)",
+    "",
+    "    if (this.configRequestExpirationTimout !== null) {",
+    "      clearInterval(this.configRequestExpirationTimout)",
+    "      this.configRequestExpirationTimout = null",
+    "    }",
+    "  }",
+    "",
+    "  private async listenForConfigRequest() {"
+   ]
+  },
+  {
+   "path": "src/pages/About/About.tsx",
+   "startLine": 62,
+   "endLine": 77,
+   "terms": [
+    "request",
+    "messages",
+    "chat"
+   ],
+   "blobOid": "d1d557c2e56eddb0b71ec906ae25686d0373e7d7",
+   "snippet": [
+    "Conversation transcripts are erased from local memory as soon as you close the page or navigate away from the room. Conversations are only ever held in volatile memory and never persisted to any disk by Chitchatter.",
+    "",
+    "When a peer joins a **public** room with participants already in it, the new peer will automatically request the transcript of the conversation that has already taken place from the other peers. Once all peers leave the room, the conversation is completely erased. Peers joining a **private** room wi",
+    "",
+    "Chat transcript history is limited to ${messageTranscriptSizeLimitFormatted} messages for all rooms.",
+    "",
+    "#### Message Authoring",
+    "",
+    "Chat messages support [GitHub-flavored Markdown](https://github.github.com/gfm/) with code syntax highlighting.",
+    "",
+    "Press \\`Enter\\` to send a message. Press \\`Shift + Enter\\` to insert a line break. Message size is limited to ${messageCharacterSizeLimitFormatted} characters.",
+    "        `}",
+    "      </MuiMarkdown>",
+    "    </Box>",
+    "  )",
+    "}"
+   ]
+  },
+  {
+   "path": "src/core/config/turnConfig.ts",
+   "startLine": 18,
+   "endLine": 41,
+   "terms": [
+    "request",
+    "messages"
+   ],
+   "blobOid": "10cc342d676f6283f68640f1774f0f98a34dc5f4",
+   "snippet": [
+    "",
+    "  return true",
+    "}",
+    "",
+    "export const turnServerRequestTimeout = 10_000",
+    "",
+    "/**",
+    " * Fetches and validates TURN server configuration.",
+    " *",
+    " * Takes the URL rather than deriving it, because where the endpoint lives is a",
+    " * deployment concern the host knows about and the core does not.",
+    " *",
+    " * Error messages are prefixed `Client error:` / `Server error:` /",
+    " * `Request timeout:` so that callers can decide what is worth retrying without",
+    " * inspecting a status code they never saw.",
+    " */",
+    "export const fetchTurnServer = async (",
+    "  apiUrl: string,",
+    "  {",
+    "    logger,",
+    "    timeoutMs = turnServerRequestTimeout,",
+    "  }: { logger: LoggerAdapter; timeoutMs?: number }",
+    "): Promise<RTCIceServer> => {",
+    "  try {"
+   ]
+  }
+ ]
+}

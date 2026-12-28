@@ -1,0 +1,116 @@
+{
+ "schemaVersion": 1,
+ "kind": "keyword",
+ "repo": "KusionStack/karpor",
+ "issue": 459,
+ "title": "Installation: Support for windows platform",
+ "commitSha": "6c022c7040944494f4bcc519fda734eb1187883d",
+ "createdAt": "2026-12-28T18:31:54.387427Z",
+ "files": [
+  {
+   "path": "ui/playwright.config.ts",
+   "startLine": 9,
+   "endLine": 27,
+   "terms": [
+    "needed",
+    "run",
+    "base"
+   ],
+   "blobOid": "a317f256219425740f1ad33b7508b6a3b47924d8",
+   "snippet": [
+    "  retries: process.env.CI ? 1 : 0,",
+    "  workers: 1,",
+    "  reporter: process.env.CI ? [['list'], ['html', { open: 'never' }]] : 'list',",
+    "  use: {",
+    "    baseURL: `http://localhost:${PORT}`,",
+    "    trace: 'retain-on-failure',",
+    "    screenshot: 'only-on-failure',",
+    "  },",
+    "  projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],",
+    "  // Start the dev server. The tests mock every backend call, so no karpor",
+    "  // server, Elasticsearch or cluster is needed.",
+    "  webServer: {",
+    "    command: 'npm run dev',",
+    "    url: `http://localhost:${PORT}`,",
+    "    reuseExistingServer: !process.env.CI,",
+    "    timeout: 300 * 1000,",
+    "    env: { BROWSER: 'none' },",
+    "  },",
+    "})"
+   ]
+  },
+  {
+   "path": "pkg/kubernetes/registry/cluster/proxy.go",
+   "startLine": 116,
+   "endLine": 139,
+   "terms": [
+    "like",
+    "support",
+    "user"
+   ],
+   "blobOid": "c3605e92fb2cd3f8efe9ab6c813fee89b5e687d4",
+   "snippet": [
+    "\t\t\tclusterExtension.Name,",
+    "\t\t)",
+    "\t}",
+    "",
+    "\tuserAgent := request.UserAgent()",
+    "\tif userAgent != \"\" {",
+    "\t\tcfg.UserAgent = userAgent",
+    "\t}",
+    "",
+    "\ttransport, err = restclient.TransportFor(cfg)",
+    "\tif err != nil {",
+    "\t\treturn nil, nil, errors.Wrapf(err, \"failed to create round tripper from rest config\")",
+    "\t}",
+    "\treturn location, transport, nil",
+    "}",
+    "",
+    "func NewConfigFromCluster(c *cluster.Cluster) (*restclient.Config, error) {",
+    "\tcfg := &restclient.Config{}",
+    "\tcfg.Host = c.Spec.Access.Endpoint",
+    "\tcfg.CAData = c.Spec.Access.CABundle",
+    "\tif c.Spec.Access.Insecure != nil && *c.Spec.Access.Insecure {",
+    "\t\tcfg.TLSClientConfig = restclient.TLSClientConfig{Insecure: true}",
+    "\t}",
+    "\tswitch c.Spec.Access.Credential.Type {"
+   ]
+  },
+  {
+   "path": "pkg/core/manager/cluster/util.go",
+   "startLine": 100,
+   "endLine": 123,
+   "terms": [
+    "user",
+    "base"
+   ],
+   "blobOid": "f81708935697871e0bd3b793f2f6a4583ee90cfe",
+   "snippet": [
+    "\t\tif len(user.Token) > 0 || (len(user.Password) > 0 && len(user.Username) > 0) {",
+    "\t\t\t// prefer token or username/password",
+    "\t\t\treturn clientConfig, nil",
+    "\t\t}",
+    "\t\tif plain, err := base64.StdEncoding.DecodeString(user.ClientCertificateData); err != nil {",
+    "\t\t\treturn nil, fmt.Errorf(",
+    "\t\t\t\t\"invalid client-certificate-data for user %s: %v\",",
+    "\t\t\t\tconfig.Users[0].Name,",
+    "\t\t\t\terr,",
+    "\t\t\t)",
+    "\t\t} else {",
+    "\t\t\tclientConfig.CertData = plain",
+    "\t\t}",
+    "\t\tif plain, err := base64.StdEncoding.DecodeString(user.ClientKeyData); err != nil {",
+    "\t\t\treturn nil, fmt.Errorf(",
+    "\t\t\t\t\"invalid client-key-data for user %s: %v\",",
+    "\t\t\t\tconfig.Users[0].Name,",
+    "\t\t\t\terr,",
+    "\t\t\t)",
+    "\t\t} else {",
+    "\t\t\tclientConfig.KeyData = plain",
+    "\t\t}",
+    "\t}",
+    ""
+   ]
+  }
+ ]
+}

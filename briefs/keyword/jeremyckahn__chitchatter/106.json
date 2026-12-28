@@ -1,0 +1,114 @@
+{
+ "schemaVersion": 1,
+ "kind": "keyword",
+ "repo": "jeremyckahn/chitchatter",
+ "issue": 106,
+ "title": "Support for AV1 codec for images and videos",
+ "commitSha": "a466014cb1fdd9100221709d23718c055d3ddc62",
+ "createdAt": "2026-12-28T18:33:10.250937Z",
+ "files": [
+  {
+   "path": "src/core/chat/inlineMediaPolicy.ts",
+   "startLine": 26,
+   "endLine": 49,
+   "terms": [
+    "png",
+    "format",
+    "these",
+    "files",
+    "com",
+    "https"
+   ],
+   "blobOid": "7c2c74b164983caa2fa443ae4be75dad86b7a7e1",
+   "snippet": [
+    "}",
+    "",
+    "// NOTE: These filename extensions are based on render-media, the upstream",
+    "// library used to embed media files:",
+    "// https://github.com/feross/render-media/blob/a445b2ab90fcd4a248552d32027b2bc6a02600c8/index.js#L15-L72",
+    "//",
+    "// SECURITY: Keep this map restricted to inert raster image and audio MIME",
+    "// types. Files come from untrusted peers and their blob URLs live in the app's",
+    "// own origin, so a format that can carry script runs with full access to the",
+    "// app's storage when opened in its own tab. Active formats such as `.svg`",
+    "// (`image/svg+xml`), `.html`, `.xml`, and `.pdf` must stay out of this map.",
+    "export const inlineImageMimeTypes = {",
+    "  '.bmp': 'image/bmp',",
+    "  '.gif': 'image/gif',",
+    "  '.jpeg': 'image/jpeg',",
+    "  '.jpg': 'image/jpeg',",
+    "  '.png': 'image/png',",
+    "} as const satisfies Readonly<Record<`.${string}`, `image/${string}`>>",
+    "",
+    "export const inlineAudioMimeTypes = {",
+    "  '.aac': 'audio/aac',",
+    "  '.flac': 'audio/flac',",
+    "  '.oga': 'audio/ogg',",
+    "  '.ogg': 'audio/ogg',"
+   ]
+  },
+  {
+   "path": "src/pages/About/About.tsx",
+   "startLine": 66,
+   "endLine": 77,
+   "terms": [
+    "support",
+    "format",
+    "com",
+    "https",
+    "they",
+    "user"
+   ],
+   "blobOid": "d1d557c2e56eddb0b71ec906ae25686d0373e7d7",
+   "snippet": [
+    "Chat transcript history is limited to ${messageTranscriptSizeLimitFormatted} messages for all rooms.",
+    "",
+    "#### Message Authoring",
+    "",
+    "Chat messages support [GitHub-flavored Markdown](https://github.github.com/gfm/) with code syntax highlighting.",
+    "",
+    "Press \\`Enter\\` to send a message. Press \\`Shift + Enter\\` to insert a line break. Message size is limited to ${messageCharacterSizeLimitFormatted} characters.",
+    "        `}",
+    "      </MuiMarkdown>",
+    "    </Box>",
+    "  )",
+    "}"
+   ]
+  },
+  {
+   "path": "src/components/Room/inlineMediaShareNotice.ts",
+   "startLine": 19,
+   "endLine": 37,
+   "terms": [
+    "these",
+    "up",
+    "files",
+    "they",
+    "types",
+    "show"
+   ],
+   "blobOid": "f714866d0f1bc011308c91b9ec5390a77f61e280",
+   "snippet": [
+    "      return `Up to ${MAX_INLINE_MEDIA_FILES} files can be shown in the chat at once, so these are shared as a download instead.`",
+    "",
+    "    case DownloadRejectionReason.TOO_LARGE:",
+    "      return rejectedFiles.length > 1",
+    "        ? \"These files are too large to show in the chat, so they're shared as a download instead.\"",
+    "        : \"This file is too large to show in the chat, so it's shared as a download instead.\"",
+    "",
+    "    case undefined:",
+    "      break",
+    "  }",
+    "",
+    "  const [onlyUnpreviewableFile, ...otherUnpreviewableFiles] = unpreviewableFiles",
+    "",
+    "  if (!onlyUnpreviewableFile) return undefined",
+    "",
+    "  return otherUnpreviewableFiles.length > 0",
+    "    ? \"These files can't be shown in the chat, so they're shared as a download instead.\"",
+    "    : `${onlyUnpreviewableFile.name} can't be shown in the chat, so it's shared as a download instead.`",
+    "}"
+   ]
+  }
+ ]
+}

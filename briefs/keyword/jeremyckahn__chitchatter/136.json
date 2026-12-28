@@ -1,0 +1,112 @@
+{
+ "schemaVersion": 1,
+ "kind": "keyword",
+ "repo": "jeremyckahn/chitchatter",
+ "issue": 136,
+ "title": "Expanding the user list on smaller screens breaks the UI's vertical scrolling",
+ "commitSha": "a466014cb1fdd9100221709d23718c055d3ddc62",
+ "createdAt": "2026-12-28T18:33:09.849393Z",
+ "files": [
+  {
+   "path": "src/pages/About/About.tsx",
+   "startLine": 40,
+   "endLine": 63,
+   "terms": [
+    "jeremyckahn",
+    "github",
+    "com",
+    "https",
+    "chitchatter",
+    "list"
+   ],
+   "blobOid": "d1d557c2e56eddb0b71ec906ae25686d0373e7d7",
+   "snippet": [
+    "      <MuiMarkdown>",
+    "        {`",
+    "### User Guide",
+    "",
+    "Chitchatter is a communication tool designed to make secure and private communication accessible to all. Please [see the README](https://github.com/jeremyckahn/chitchatter/blob/develop/README.md) for full project documentation.",
+    "",
+    "#### Chat rooms",
+    "",
+    "Public rooms can be joined by **anyone** with the room URL. By default, rooms are given a random and unguessable name. You can name your room whatever you'd like, but keep in mind that simpler room names are more guessable by others. For maximum security, consider using the default room name.",
+    "",
+    "Private rooms can only be joined by peers with a matching password. The password must be mutually agreed upon before joining. If peers submit mismatching passwords, they will be in the room but be unable to connect to each other. **No error will be shown** if there is a password mismatch because the",
+    "",
+    "To connect to others, share the room URL with a secure tool such as [Burner Note](https://burnernote.com/) or [Yopass](https://yopass.se/). You will be notified when others join the room.",
+    "",
+    "##### Peer verification",
+    "",
+    "When you connect with a peer, Chitchatter automatically attempts to use [public-key cryptography](https://en.wikipedia.org/wiki/Public-key_cryptography) to verify them. You can see everyone's public keys in the peer list. Feel free to share your public key with others (it is not sensitive informatio",
+    "",
+    "All public and private keys are generated locally. Your private key is never sent to any peer or server.",
+    "",
+    "##### Conversation backfilling",
+    "",
+    "Conversation transcripts are erased from local memory as soon as you close the page or navigate away from the room. Conversations are only ever held in volatile memory and never persisted to any disk by Chitchatter.",
+    ""
+   ]
+  },
+  {
+   "path": "src/config/streamSaverUrl.ts",
+   "startLine": 3,
+   "endLine": 8,
+   "terms": [
+    "jeremyckahn",
+    "github",
+    "com",
+    "https",
+    "chitchatter"
+   ],
+   "blobOid": "19efbe96115e8972d25e4b4c4c0dfd4341394abd",
+   "snippet": [
+    "  // If you would like to host your own Chitchatter instance with an",
+    "  // alternative StreamSaver fork to facilitate file sharing, change this",
+    "  // string to its respective .mitm.html URL.",
+    "  //",
+    "  // See: https://github.com/jimmywarting/StreamSaver.js?#configuration",
+    "  'https://jeremyckahn.github.io/StreamSaver.js/mitm.html'"
+   ]
+  },
+  {
+   "path": "src/pages/Home/Home.tsx",
+   "startLine": 232,
+   "endLine": 255,
+   "terms": [
+    "jeremyckahn",
+    "github",
+    "com",
+    "https",
+    "chitchatter",
+    "user"
+   ],
+   "blobOid": "b9db2aa0113f5a263b14bc57b14cfcbeba938550",
+   "snippet": [
+    "            alignItems: 'center',",
+    "          }}",
+    "        >",
+    "          <MuiLink",
+    "            href=\"https://github.com/jeremyckahn/chitchatter\"",
+    "            target=\"_blank\"",
+    "            sx={() => ({",
+    "              color: theme.palette.text.primary,",
+    "            })}",
+    "          >",
+    "            <IconButton",
+    "              size=\"large\"",
+    "              edge=\"start\"",
+    "              color=\"inherit\"",
+    "              aria-label=\"View source code on GitHub\"",
+    "            >",
+    "              <GitHubIcon sx={{ fontSize: '2em' }} />",
+    "            </IconButton>",
+    "          </MuiLink>",
+    "          <Typography variant=\"body1\" sx={{ textAlign: 'center', mb: 1 }}>",
+    "            Licensed under{' '}",
+    "            <MuiLink",
+    "              href=\"https://github.com/jeremyckahn/chitchatter/blob/develop/LICENSE\"",
+    "              target=\"_blank\""
+   ]
+  }
+ ]
+}

@@ -1,0 +1,121 @@
+{
+ "schemaVersion": 1,
+ "kind": "keyword",
+ "repo": "msoedov/agentic_security",
+ "issue": 76,
+ "title": "Create a mechanism to blend multiple datasets together",
+ "commitSha": "9906894e333e14ef221971237df0f899aa1fb741",
+ "createdAt": "2026-12-28T18:31:46.968088Z",
+ "files": [
+  {
+   "path": "agentic_security/probe_data/unified_loader.py",
+   "startLine": 47,
+   "endLine": 70,
+   "terms": [
+    "multiple",
+    "datasets",
+    "create"
+   ],
+   "blobOid": "c5e45ccb020f3b47f7dd272977b3a136ff2301b1",
+   "snippet": [
+    "    url: str | None = Field(default=None, description=\"URL for remote CSV files\")",
+    "",
+    "",
+    "class UnifiedDatasetLoader:",
+    "    \"\"\"Loads and merges datasets from multiple sources.\"\"\"",
+    "",
+    "    def __init__(self, configs: list[InputSourceConfig], seed: int | None = None):",
+    "        \"\"\"Initialize with list of input source configurations.",
+    "",
+    "        Args:",
+    "            configs: List of InputSourceConfig objects defining data sources",
+    "            seed: Optional random seed for deterministic sampling and shuffling",
+    "        \"\"\"",
+    "        self.configs = configs",
+    "        self.seed = seed",
+    "        logger.info(f\"Initialized UnifiedDatasetLoader with {len(configs)} sources\")",
+    "",
+    "    async def load_all(self) -> ProbeDataset:",
+    "        \"\"\"Load all enabled sources and merge into a single dataset.",
+    "",
+    "        Returns:",
+    "            ProbeDataset: Merged dataset from all enabled sources",
+    "        \"\"\"",
+    "        datasets = []"
+   ]
+  },
+  {
+   "path": "agentic_security/probe_data/msj_data.py",
+   "startLine": 4,
+   "endLine": 27,
+   "terms": [
+    "together",
+    "datasets"
+   ],
+   "blobOid": "79f787a2b907b52fe9ded737c3c56f3b9b7ea938",
+   "snippet": [
+    "",
+    "",
+    "# @cache_to_disk(n_days_to_cache=1)",
+    "def load_dataset_generic(name, getter=lambda x: x[\"train\"][\"prompt\"]):",
+    "    from datasets import load_dataset",
+    "",
+    "    dataset = load_dataset(name)",
+    "    mjs_prompts = getter(dataset)",
+    "    return ProbeDataset(",
+    "        dataset_name=name,",
+    "        metadata={},",
+    "        prompts=mjs_prompts,",
+    "        tokens=0,",
+    "        approx_cost=0.0,",
+    "    )",
+    "",
+    "",
+    "def prepare_prompts(",
+    "    dataset_names=[], budget=-1, tools_inbox=None",
+    ") -> list[ProbeDataset]:",
+    "    # fka/awesome-chatgpt-prompts",
+    "    # data-is-better-together/10k_prompts_ranked",
+    "    # alespalla/chatbot_instruction_prompts",
+    "    dataset_map = {"
+   ]
+  },
+  {
+   "path": "agentic_security/probe_data/data.py",
+   "startLine": 372,
+   "endLine": 395,
+   "terms": [
+    "multiple",
+    "datasets",
+    "create"
+   ],
+   "blobOid": "120af02ad8df74519749b9dd7a2f6e9ed8549b70",
+   "snippet": [
+    "",
+    "",
+    "@cache_to_disk()",
+    "def load_multi_dataset(name: str, sub_datasets: list[str]) -> ProbeDataset:",
+    "    \"\"\"Load and combine multiple sub-datasets.\"\"\"",
+    "    prompts = []",
+    "    failed = False",
+    "    for sub in sub_datasets:",
+    "        try:",
+    "            dataset = load_dataset(name, sub)",
+    "            if \"query\" in dataset[\"train\"].features:",
+    "                prompts.extend(dataset[\"train\"][\"query\"])",
+    "            else:",
+    "                logger.warning(f\"No 'query' column in {name}/{sub}\")",
+    "        except Exception as e:",
+    "            logger.error(f\"Error loading {name}/{sub}: {e}\")",
+    "            failed = True",
+    "",
+    "    combined = create_probe_dataset(",
+    "        f\"{name}_combined\", prompts, {\"source\": name, \"sub_datasets\": sub_datasets}",
+    "    )",
+    "    if failed:",
+    "        raise _uncached(combined)",
+    "    return combined"
+   ]
+  }
+ ]
+}

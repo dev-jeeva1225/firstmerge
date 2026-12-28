@@ -1,0 +1,114 @@
+{
+ "schemaVersion": 1,
+ "kind": "keyword",
+ "repo": "meshery/meshery",
+ "issue": 14206,
+ "title": "[Server] Feature: Designs Exportable as Helm Charts",
+ "commitSha": "503c023ed1f6d1ccffc31e048707b02200457c2f",
+ "createdAt": "2026-12-28T18:29:41.691857Z",
+ "files": [
+  {
+   "path": "mesheryctl/internal/cli/root/design/import.go",
+   "startLine": 27,
+   "endLine": 50,
+   "terms": [
+    "gz",
+    "tar",
+    "manifest",
+    "helm",
+    "charts",
+    "release"
+   ],
+   "blobOid": "616dffcac157496772aa028726f3f37f78f3d317",
+   "snippet": [
+    "",
+    "\t\"github.com/meshery/meshery/mesheryctl/internal/cli/root/config\"",
+    "\t\"github.com/meshery/meshery/mesheryctl/pkg/utils\"",
+    "\t\"github.com/meshery/meshery/server/models\"",
+    "\tpattern \"github.com/meshery/schemas/models/v1beta3/design\"",
+    "",
+    "\t\"github.com/spf13/cobra\"",
+    "\t\"github.com/spf13/viper\"",
+    ")",
+    "",
+    "var name string",
+    "var sourceType string",
+    "",
+    "var importCmd = &cobra.Command{",
+    "\tUse:   \"import\",",
+    "\tShort: \"Import a Meshery design\",",
+    "\tLong: `",
+    "\t\tImport Helm Charts, Kubernetes Manifest, Docker Compose or Meshery designs by passing",
+    "\t\tremote URL or local file system path to the file.",
+    "\t\tWhen the server returns the saved design, component and relationship counts are printed to stderr.",
+    "",
+    "\t\tThe --source-type (-s) flag is deprecated and accepted only for backward compatibility:",
+    "\t\tits value is ignored and the source type is detected automatically. It will be removed in",
+    "\t\ta future release."
+   ]
+  },
+  {
+   "path": "server/handlers/meshery_pattern_handler.go",
+   "startLine": 1134,
+   "endLine": 1157,
+   "terms": [
+    "implementation",
+    "gz",
+    "tar",
+    "site",
+    "google",
+    "manifest"
+   ],
+   "blobOid": "f509fa0af52db315576315ebb24a0ea39bf4839c",
+   "snippet": [
+    "\th.persistAndPublish(provider, token, userID, downloadEvent)",
+    "",
+    "\terr = h.VerifyAndConvertToDesign(r.Context(), pattern, provider)",
+    "\tif err != nil {",
+    "\t\tevent := events.NewEvent().ActedUpon(*pattern.ID).FromSystem(systemID).FromOwner(userID).WithCategory(\"pattern\").WithAction(\"convert\").WithDescription(fmt.Sprintf(\"The \\\"%s\\\" is not in the design format, failed to convert and persist the original source content from \\\"%s\\\" to design file format\", ",
+    "\t\th.persistAndPublish(provider, token, userID, event)",
+    "\t\th.log.Error(err)",
+    "\t\twriteMeshkitError(rw, err, providerStatusOrInternal(err))",
+    "\t\treturn",
+    "\t}",
+    "",
+    "\t// Detect and migrate legacy v1alpha2 designs to the current schema.",
+    "\tisOldFormat, err := patternutils.IsDesignInAlpha2Format(pattern.PatternFile)",
+    "\tif err != nil {",
+    "\t\terr = ErrPatternFile(err)",
+    "\t\tevent := events.NewEvent().ActedUpon(*pattern.ID).FromSystem(systemID).FromOwner(userID).WithCategory(\"pattern\").WithAction(\"download\").WithDescription(fmt.Sprintf(\"Failed to parse design \\\"%s\\\".\", pattern.Name)).WithMetadata(map[string]interface{}{\"error\": err, \"id\": pattern.ID}).Build()",
+    "\t\th.persistAndPublish(provider, token, userID, event)",
+    "\t\th.log.Error(err)",
+    "\t\twriteMeshkitError(rw, err, http.StatusInternalServerError)",
+    "\t\treturn",
+    "\t}",
+    "",
+    "\tif isOldFormat {",
+    ""
+   ]
+  },
+  {
+   "path": "mesheryctl/internal/cli/root/design/export.go",
+   "startLine": 431,
+   "endLine": 437,
+   "terms": [
+    "gz",
+    "optionally",
+    "tar",
+    "supports",
+    "helm",
+    "download"
+   ],
+   "blobOid": "94755f16de3cdf9e460aac4188a1da64408d2513",
+   "snippet": [
+    "\texportCmd.Flags().SetNormalizeFunc(func(f *pflag.FlagSet, name string) pflag.NormalizedName {",
+    "\t\treturn pflag.NormalizedName(strings.ToLower(name))",
+    "\t})",
+    "",
+    "\texportCmd.Flags().StringVarP(&designType, \"type\", \"\", \"\", \"Type of export: current (Meshery design YAML), original (the source the design was imported from) or oci (OCI image tarball)\")",
+    "\texportCmd.Flags().StringVarP(&outputDir, \"output\", \"o\", \"\", \"Specify the output directory to save the design\")",
+    "}"
+   ]
+  }
+ ]
+}

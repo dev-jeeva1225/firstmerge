@@ -1,0 +1,120 @@
+{
+ "schemaVersion": 1,
+ "kind": "keyword",
+ "repo": "logisim-evolution/logisim-evolution",
+ "issue": 1454,
+ "title": "Request for adding iCore fpga by Gingko.",
+ "commitSha": "8c6ad1bcb4e8a84c871d218990b968cdfa5163a2",
+ "createdAt": "2026-12-28T18:32:36.296421Z",
+ "files": [
+  {
+   "path": "src/main/java/com/cburch/logisim/proj/ProjectEvent.java",
+   "startLine": 28,
+   "endLine": 51,
+   "terms": [
+    "adding",
+    "request"
+   ],
+   "blobOid": "43487cb549231eef115eefeb89c528362e867424",
+   "snippet": [
+    "  public static final int ACTION_MERGE = 7; // one action has been appended to",
+    "  // another",
+    "  public static final int UNDO_START = 8; // undo about to start",
+    "  public static final int UNDO_COMPLETE = 9; // undo has completed",
+    "  public static final int REPAINT_REQUEST = 10; // canvas should be repainted",
+    "  public static final int REDO_START = 11;",
+    "  public static final int REDO_COMPLETE = 12;",
+    "",
+    "  public ProjectEvent(int action, Project project) {",
+    "    this(action, project, null, null);",
+    "  }",
+    "",
+    "  public ProjectEvent(int action, Project project, Object data) {",
+    "    // FIXME: I'd move oldData to the end of argument list, so all the constructors",
+    "    // would retain the same argument order, just adding new fields at the end.",
+    "    this(action, project, null, data);",
+    "  }",
+    "",
+    "  // convenience methods",
+    "  public LogisimFile getLogisimFile() {",
+    "    return getProject.getLogisimFile();",
+    "  }",
+    "",
+    "  public Circuit getCircuit() {"
+   ]
+  },
+  {
+   "path": "src/main/java/com/cburch/logisim/gui/prefs/HotkeyOptions.java",
+   "startLine": 40,
+   "endLine": 63,
+   "terms": [
+    "adding",
+    "help",
+    "else"
+   ],
+   "blobOid": "48759f5354d0a7384d7d357b9b531a1a909b7388",
+   "snippet": [
+    "   * It allows users to select which hotkey to bind to the specific function.",
+    "   *",
+    "   * To add your own bindings from your code, you need some operations as follows.",
+    "   * First, add your configurations to AppPreferences and set up their strings in resources.",
+    "   * Then, fill the resetHotkeys method in AppPreferences, adding the reset code for your hotkeys,",
+    "   * Set up the in your code by accessing AppPreferences.HOTKEY_ADD_BY_YOU.",
+    "   * Do not forget to sync with the user's settings.",
+    "   * You also need to modify hotkeySync in AppPreferences, adding your codes there.",
+    "   *",
+    "   * Now, the options don't involve all the bindings in Logisim.",
+    "   * The hotkeys chosen by the user might be in conflict with",
+    "   * some build-in key bindings until all key bindings can be set in this tab.",
+    "   *",
+    "   */",
+    "  protected static List<PrefMonitor<KeyStroke>> hotkeys = new ArrayList<>();",
+    "  private final List<JHotkeyInput> keyInputList;",
+    "  private final List<JLabel> keyLabels;",
+    "  private final JLabel menuKeyHeaderLabel;",
+    "  private final JLabel normalKeyHeaderLabel;",
+    "  private JHotkeyInput northBtn;",
+    "  private JHotkeyInput southBtn;",
+    "  private JHotkeyInput eastBtn;",
+    "  private JHotkeyInput westBtn;",
+    "  private final JButton resetBtn;"
+   ]
+  },
+  {
+   "path": "src/main/java/com/cburch/logisim/fpga/file/BoardWriterClass.java",
+   "startLine": 6,
+   "endLine": 29,
+   "terms": [
+    "got",
+    "fpga"
+   ],
+   "blobOid": "380fe11f04b65c00eb08bcea3cfc3b27cd56b2a7",
+   "snippet": [
+    " *",
+    " * This is free software released under GNU GPLv3 license",
+    " */",
+    "",
+    "package com.cburch.logisim.fpga.file;",
+    "",
+    "import com.cburch.logisim.fpga.data.BoardInformation;",
+    "import com.cburch.logisim.fpga.data.IoStandards;",
+    "import com.cburch.logisim.fpga.data.PullBehaviors;",
+    "import com.cburch.logisim.fpga.settings.VendorSoftware;",
+    "import com.cburch.logisim.util.XmlUtil;",
+    "import java.awt.Image;",
+    "import java.io.File;",
+    "import java.io.StringWriter;",
+    "import java.util.Locale;",
+    "import javax.xml.parsers.DocumentBuilder;",
+    "import javax.xml.parsers.DocumentBuilderFactory;",
+    "import javax.xml.transform.OutputKeys;",
+    "import javax.xml.transform.TransformerFactory;",
+    "import javax.xml.transform.dom.DOMSource;",
+    "import javax.xml.transform.stream.StreamResult;",
+    "import org.slf4j.Logger;",
+    "import org.slf4j.LoggerFactory;",
+    "import org.w3c.dom.Document;"
+   ]
+  }
+ ]
+}

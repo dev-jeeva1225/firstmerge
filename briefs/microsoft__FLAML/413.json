@@ -1,0 +1,79 @@
+{
+ "schemaVersion": 1,
+ "kind": "full",
+ "repo": "microsoft/FLAML",
+ "issue": 413,
+ "title": "support anomaly detection",
+ "commitSha": "b507392ba6f316171f435c0a14c488fa0d702011",
+ "promptVersion": "brief-1.1.0",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "createdAt": "2026-12-28T18:29:11.103218Z",
+ "issueUpdatedAt": "2026-07-01T14:22:30Z",
+ "summary": "The issue wants a new task type 'anomaly_detection' and a learner. Task types are defined in flaml/automl/task/task.py, and learner registration occurs in task-specific modules like generic_task.py.",
+ "files": [
+  {
+   "path": "flaml/automl/task/task.py",
+   "role": "read",
+   "startLine": 52,
+   "endLine": 74,
+   "why": "This file defines the Task class and contains the logic for recognizing task names; adding a new constant and validation here is required.",
+   "blobOid": "87ff2a6f2477c720fe9298bdb1632eedc3afad16",
+   "snippet": [
+    "def get_classification_objective(num_labels: int) -> str:",
+    "    if num_labels == 2:",
+    "        objective_name = \"binary\"",
+    "    else:",
+    "        objective_name = \"multiclass\"",
+    "    return objective_name",
+    "",
+    "",
+    "class Task(ABC):",
+    "    \"\"\"",
+    "    Abstract base class for a machine learning task.",
+    "",
+    "    Class definitions should implement abstract methods and provide a non-empty dictionary of estimator classes.",
+    "    A Task can be suitable to be used for multiple machine-learning tasks (e.g. classification or regression) or be",
+    "    implemented specifically for a single one depending on the generality of data validation and model evaluation methods",
+    "    implemented. The implementation of a Task may optionally use the training data and labels to determine data and task",
+    "    specific details, such as in determining if a problem is single-label or multi-label.",
+    "",
+    "    FLAML evaluates at runtime how to behave exactly, relying on the task instance to provide implementations of",
+    "    operations which vary between tasks.",
+    "    \"\"\"",
+    "",
+    "    def __init__("
+   ]
+  },
+  {
+   "path": "flaml/automl/task/generic_task.py",
+   "role": "read",
+   "startLine": 79,
+   "endLine": 85,
+   "why": "GenericTask lists available estimators for each task; a new learner for anomaly_detection would be added to its estimators mapping.",
+   "blobOid": "92c8ea2a9c5aba5a1eae6f5d39b488a09746c823",
+   "snippet": [
+    "class GenericTask(Task):",
+    "    @property",
+    "    def estimators(self):",
+    "        if self._estimators is None:",
+    "            # put this into a function to avoid circular dependency",
+    "            from flaml.automl.contrib.histgb import HistGradientBoostingEstimator",
+    "            from flaml.automl.model import ("
+   ]
+  }
+ ],
+ "flow": [
+  "User calls suggest_learner or suggest_hyperparams with a task name.",
+  "The task name is validated/converted in Task.__init__ (task.py).",
+  "The appropriate Task subclass (e.g., GenericTask) is instantiated.",
+  "GenericTask.estimators() returns the dict of learners for the given task."
+ ],
+ "steps": [
+  "Open flaml/automl/task/task.py and locate the section where task names are validated (e.g., in __init__ or helper functions).",
+  "Add a new entry for 'anomaly_detection' following the pattern of existing tasks like 'classification' or 'regression'.",
+  "Open flaml/automl/task/generic_task.py and find the estimators() method.",
+  "Add a new learner class (or placeholder) to the estimators dict under the 'anomaly_detection' key.",
+  "Run the library's test suite or a quick example to ensure the new task is recognized and the learner can be retrieved."
+ ]
+}

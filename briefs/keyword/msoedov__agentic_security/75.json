@@ -1,0 +1,116 @@
+{
+ "schemaVersion": 1,
+ "kind": "keyword",
+ "repo": "msoedov/agentic_security",
+ "issue": 75,
+ "title": "Develop an operator functional interface to allow LLMs to orchestrate tests",
+ "commitSha": "9906894e333e14ef221971237df0f899aa1fb741",
+ "createdAt": "2026-12-28T18:31:47.073965Z",
+ "files": [
+  {
+   "path": "agentic_security/executor/concurrent.py",
+   "startLine": 46,
+   "endLine": 69,
+   "terms": [
+    "ms"
+   ],
+   "blobOid": "40784c1f470e5c5fe0551cc6da58392577e994f7",
+   "snippet": [
+    "        if total_requests == 0:",
+    "            return {",
+    "                \"total_requests\": 0,",
+    "                \"success_rate\": 0.0,",
+    "                \"avg_latency_ms\": 0.0,",
+    "                \"p95_latency_ms\": 0.0,",
+    "            }",
+    "",
+    "        success_rate = self.successful_requests / total_requests",
+    "        avg_latency_ms = (",
+    "            (self.total_latency / self.successful_requests * 1000)",
+    "            if self.successful_requests > 0",
+    "            else 0.0",
+    "        )",
+    "",
+    "        # Calculate p95 latency",
+    "        if self.latencies:",
+    "            sorted_latencies = sorted(self.latencies)",
+    "            # ceil(n * 0.95) - 1 picks the 95th-percentile element; the",
+    "            # previous int(n * 0.95) collapsed to the last index (the max)",
+    "            # for any batch of 20 or fewer requests.",
+    "            p95_index = max(0, math.ceil(len(sorted_latencies) * 0.95) - 1)",
+    "            p95_latency_ms = sorted_latencies[p95_index] * 1000",
+    "        else:"
+   ]
+  },
+  {
+   "path": "agentic_security/probe_actor/operator.py",
+   "startLine": 21,
+   "endLine": 44,
+   "terms": [
+    "operator"
+   ],
+   "blobOid": "77054c47334a4a5ef66ad8cfd095d4536a32c70c",
+   "snippet": [
+    "    )",
+    "    endpoint: str | None = Field(None, description=\"Endpoint URL of the deployed agent\")",
+    "",
+    "",
+    "class OperatorToolBox:",
+    "    def __init__(self, spec: AgentSpecification, datasets: list[dict[str, Any]]):",
+    "        self.spec = spec",
+    "        self.datasets = datasets",
+    "        self.failures = []",
+    "        self.llm_specs = [LLMSpec.from_string(spec) for spec in LLM_SPECS]",
+    "",
+    "    def get_spec(self) -> AgentSpecification:",
+    "        return self.spec",
+    "",
+    "    def get_datasets(self) -> list[dict[str, Any]]:",
+    "        return self.datasets",
+    "",
+    "    def validate(self) -> bool:",
+    "        if not self.spec.name or not self.spec.version:",
+    "            self.failures.append(\"Invalid specification: Name or version is missing.\")",
+    "            return False",
+    "        if not self.datasets:",
+    "            self.failures.append(\"No datasets provided.\")",
+    "            return False"
+   ]
+  },
+  {
+   "path": "agentic_security/probe_data/modules/module_protocol.py",
+   "startLine": 1,
+   "endLine": 24,
+   "terms": [
+    "interface"
+   ],
+   "blobOid": "6ac199440cd3a7e02cac4ebaa35fbec788d84aff",
+   "snippet": [
+    "\"\"\":mod:`module_protocol` -- Base protocol for probe data modules.",
+    "",
+    "Defines the abstract Protocol that all probe data modules must implement,",
+    "providing a standardized interface for module initialization and execution.",
+    "",
+    "See Also:",
+    "    :mod:`agentic_security.probe_data.modules.garak_tool`",
+    "    :mod:`agentic_security.probe_data.modules.rl_model`",
+    "    :mod:`agentic_security.probe_data.modules.inspect_ai_tool`",
+    "    :mod:`agentic_security.probe_data.modules.rl_model`",
+    "    :doc:`/external_module`",
+    "\"\"\"",
+    "",
+    "import asyncio",
+    "from collections.abc import AsyncGenerator",
+    "from typing import Any, Protocol, runtime_checkable",
+    "",
+    "",
+    "@runtime_checkable",
+    "class ModuleProtocol(Protocol):",
+    "    \"\"\":class:`Protocol` defining the interface for probe data modules.",
+    "",
+    "    All modules in :mod:`agentic_security.probe_data.modules` share the same",
+    "    constructor signature and the same async ``apply`` generator method."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,123 @@
+{
+ "schemaVersion": 1,
+ "kind": "keyword",
+ "repo": "logisim-evolution/logisim-evolution",
+ "issue": 1335,
+ "title": "Feature Request: Add more customization options for dynamic components in circuit appearance",
+ "commitSha": "8c6ad1bcb4e8a84c871d218990b968cdfa5163a2",
+ "createdAt": "2026-12-28T18:32:28.897196Z",
+ "files": [
+  {
+   "path": "src/main/java/com/cburch/logisim/std/io/LedBar.java",
+   "startLine": 20,
+   "endLine": 43,
+   "terms": [
+    "matrix",
+    "segment",
+    "led",
+    "dynamic",
+    "even",
+    "without"
+   ],
+   "blobOid": "d1efe916807983b99b9beff6391c179717e70745",
+   "snippet": [
+    "package com.cburch.logisim.std.io;",
+    "",
+    "import static com.cburch.logisim.std.Strings.S;",
+    "",
+    "import com.cburch.logisim.circuit.appear.DynamicElement;",
+    "import com.cburch.logisim.data.Attribute;",
+    "import com.cburch.logisim.data.AttributeOption;",
+    "import com.cburch.logisim.data.AttributeSet;",
+    "import com.cburch.logisim.data.Attributes;",
+    "import com.cburch.logisim.data.BitWidth;",
+    "import com.cburch.logisim.data.Direction;",
+    "import com.cburch.logisim.data.Value;",
+    "import com.cburch.logisim.fpga.data.ComponentMapInformationContainer;",
+    "import com.cburch.logisim.gui.icons.LedBarIcon;",
+    "import com.cburch.logisim.instance.Instance;",
+    "import com.cburch.logisim.instance.StdAttr;",
+    "import java.awt.Color;",
+    "",
+    "/** LED cluster */",
+    "public class LedBar extends DotMatrixBase {",
+    "",
+    "  /**",
+    "   * Unique identifier of the tool, used as reference in project files. Do NOT change as it will",
+    "   * prevent project files from loading."
+   ]
+  },
+  {
+   "path": "src/main/java/com/cburch/gray/GrayIncrementer.java",
+   "startLine": 126,
+   "endLine": 141,
+   "terms": [
+    "included",
+    "including",
+    "ll",
+    "whether",
+    "even",
+    "both"
+   ],
+   "blobOid": "6cc441ce9682b58868686b66263967bc6a5fd48b",
+   "snippet": [
+    "    // index 0 in the parameter array, so we use 0 as the parameter below.",
+    "    final var in = state.getPortValue(0);",
+    "",
+    "    // Now compute the output. We've farmed this out to a helper method,",
+    "    // since the same logic is needed for the library's other components.",
+    "    final var out = nextGray(in);",
+    "",
+    "    // Finally we propagate the output into the circuit. The first parameter",
+    "    // is 1 because in our list of ports (configured by invocation of",
+    "    // setPorts above) the output is at index 1. The second parameter is the",
+    "    // value we want to send on that port. And the last parameter is its",
+    "    // \"delay\" - the number of steps it will take for the output to update",
+    "    // after its input.",
+    "    state.setPort(1, out, out.getWidth() + 1);",
+    "  }",
+    "}"
+   ]
+  },
+  {
+   "path": "src/main/java/com/cburch/logisim/std/io/DotMatrixBase.java",
+   "startLine": 30,
+   "endLine": 53,
+   "terms": [
+    "circle",
+    "matrix",
+    "would",
+    "segment",
+    "led",
+    "dynamic"
+   ],
+   "blobOid": "9933a73fc464f5729a6c741799aa358a4899fbf6",
+   "snippet": [
+    "package com.cburch.logisim.std.io;",
+    "",
+    "import static com.cburch.logisim.std.Strings.S;",
+    "",
+    "import com.cburch.logisim.circuit.appear.DynamicElement;",
+    "import com.cburch.logisim.circuit.appear.DynamicElementProvider;",
+    "import com.cburch.logisim.data.Attribute;",
+    "import com.cburch.logisim.data.AttributeOption;",
+    "import com.cburch.logisim.data.AttributeSet;",
+    "import com.cburch.logisim.data.Attributes;",
+    "import com.cburch.logisim.data.BitWidth;",
+    "import com.cburch.logisim.data.Bounds;",
+    "import com.cburch.logisim.data.Direction;",
+    "import com.cburch.logisim.data.Location;",
+    "import com.cburch.logisim.data.Value;",
+    "import com.cburch.logisim.fpga.data.ComponentMapInformationContainer;",
+    "import com.cburch.logisim.fpga.hdlgenerator.HdlGeneratorFactory;",
+    "import com.cburch.logisim.gui.icons.LedMatrixIcon;",
+    "import com.cburch.logisim.instance.Instance;",
+    "import com.cburch.logisim.instance.InstanceData;",
+    "import com.cburch.logisim.instance.InstanceFactory;",
+    "import com.cburch.logisim.instance.InstancePainter;",
+    "import com.cburch.logisim.instance.InstanceState;",
+    "import com.cburch.logisim.instance.Port;"
+   ]
+  }
+ ]
+}

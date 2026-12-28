@@ -1,0 +1,86 @@
+{
+ "schemaVersion": 1,
+ "kind": "full",
+ "repo": "thu-ml/tianshou",
+ "issue": 1096,
+ "title": "Don't pass envpool envs where vectorenvs are needed",
+ "commitSha": "f9c21f47a05c641b194cfdc6e757dbc2695741a6",
+ "promptVersion": "brief-1.1.0",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "createdAt": "2026-12-28T18:20:55.748274Z",
+ "issueUpdatedAt": "2024-04-03T14:15:35Z",
+ "summary": "The issue is that Collector.reset_env assumes a VectorEnv but receives an envpool env that returns a dict of arrays, causing mismatched info format. The fix should adjust the Collector reset handling for envpool envs.",
+ "files": [
+  {
+   "path": "tianshou/data/collector.py",
+   "role": "change",
+   "startLine": 470,
+   "endLine": 490,
+   "why": "Lines 477-483 contain the reset_env method with a TODO comment that wraps envpool envs; this is where the mismatched info format is handled and needs proper conversion.",
+   "blobOid": "c2ba7e85e71da75921ee61158286e8eb3910ed1c",
+   "snippet": [
+    "        \"\"\"Reset the data buffer.\"\"\"",
+    "        self.buffer.reset(keep_statistics=keep_statistics)",
+    "",
+    "    def reset_env(",
+    "        self,",
+    "        gym_reset_kwargs: dict[str, Any] | None = None,",
+    "    ) -> tuple[np.ndarray, np.ndarray]:",
+    "        \"\"\"Reset the environments and the initial obs, info, and hidden state of the collector.\"\"\"",
+    "        gym_reset_kwargs = gym_reset_kwargs or {}",
+    "        obs_NO, info_N = self.env.reset(**gym_reset_kwargs)",
+    "        # TODO: hack, wrap envpool envs such that they don't return a dict",
+    "        if isinstance(info_N, dict):  # type: ignore[unreachable]",
+    "            # this can happen if the env is an envpool env. Then the thing returned by reset is a dict",
+    "            # with array entries instead of an array of dicts",
+    "            # We use Batch to turn it into an array of dicts",
+    "            info_N = _dict_of_arr_to_arr_of_dicts(info_N)  # type: ignore[unreachable]",
+    "        return obs_NO, info_N",
+    "",
+    "    @abstractmethod",
+    "    def _collect(",
+    "        self,"
+   ]
+  },
+  {
+   "path": "tianshou/env/venv_wrappers.py",
+   "role": "read",
+   "startLine": 45,
+   "endLine": 60,
+   "why": "The VectorEnvWrapper.reset method defines the expected return type (array of dicts) for VectorEnvs, showing the interface Collector expects.",
+   "blobOid": "548ca76e09f065e95c41c07bbf5798f26a87e91a",
+   "snippet": [
+    "    def reset(",
+    "        self,",
+    "        env_id: int | list[int] | np.ndarray | None = None,",
+    "        **kwargs: Any,",
+    "    ) -> tuple[np.ndarray, np.ndarray]:",
+    "        return self.venv.reset(env_id, **kwargs)",
+    "",
+    "    def step(",
+    "        self,",
+    "        action: np.ndarray | torch.Tensor | None,",
+    "        id: int | list[int] | np.ndarray | None = None,",
+    "    ) -> gym_new_venv_step_type:",
+    "        return self.venv.step(action, id)",
+    "",
+    "    def seed(self, seed: int | list[int] | None = None) -> list[list[int] | None]:",
+    "        return self.venv.seed(seed)"
+   ]
+  }
+ ],
+ "flow": [
+  "Collector.collect_step calls reset_env to initialize observations and info.",
+  "reset_env calls self.env.reset() on the underlying env (which may be an envpool env).",
+  "The env returns either an array of dicts (VectorEnv) or a dict of arrays (envpool).",
+  "Collector currently checks for dict and attempts a conversion via _dict_of_arr_to_arr_of_dicts."
+ ],
+ "steps": [
+  "Open collector.py around the reset_env method to see the current handling and the TODO comment.",
+  "Read venv_wrappers.py reset implementation to understand the expected info shape.",
+  "Add a proper conversion function or adjust the existing one to reliably turn envpool dict-of-arrays into an array-of-dicts.",
+  "Ensure the conversion is applied only when the env is an envpool env, possibly by checking env type or attribute.",
+  "Run the failing test to verify that obs.shape[0] equals num_envs and info is now an array of dicts."
+ ]
+}

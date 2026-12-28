@@ -1,0 +1,118 @@
+{
+ "schemaVersion": 1,
+ "kind": "keyword",
+ "repo": "objectionary/eo",
+ "issue": 10301,
+ "title": "eo-lowering embeds eo-runtime system-call classes and record layouts",
+ "commitSha": "512e9d95df4cdff6d0b4ca9f2d3835d035985247",
+ "createdAt": "2026-12-28T18:32:06.603598Z",
+ "files": [
+  {
+   "path": "eo-runtime/src/main/java/org/eolang/EOposix$EOgettimeofday.java",
+   "startLine": 30,
+   "endLine": 40,
+   "terms": [
+    "eogettimeofday",
+    "ogettimeofday",
+    "gettimeofday",
+    "library",
+    "eoposix",
+    "oposix"
+   ],
+   "blobOid": "5cfb1afed10b8407344d6b0b4e5697672b6fcefb",
+   "snippet": [
+    "",
+    "    @Override",
+    "    public Phi lambda() {",
+    "        final Timeval timeval = new Timeval();",
+    "        final Phi result = Phi.Φ.take(\"posix\").take(\"time-return\").copy();",
+    "        result.put(0, new Data.ToPhi(CStdLib.INSTANCE.gettimeofday(timeval, null)));",
+    "        result.put(1, new Data.ToPhi(timeval.sec.longValue()));",
+    "        result.put(2, new Data.ToPhi(timeval.usec.longValue()));",
+    "        return result;",
+    "    }",
+    "}"
+   ]
+  },
+  {
+   "path": "eo-lowering/src/main/java/org/eolang/lowering/Morphing.java",
+   "startLine": 57,
+   "endLine": 80,
+   "terms": [
+    "yaml",
+    "operations",
+    "fixed",
+    "library",
+    "phino",
+    "rendering"
+   ],
+   "blobOid": "ead345aa2824fdefc8ec2c55fcca424a18af1929",
+   "snippet": [
+    " * line from {@link Progress} that says how much work is done, and which",
+    " * entries phino is still working on.</p>",
+    " *",
+    " * <p>phino is allowed to write down only the operations that are listed in",
+    " * the file {@code atoms.yaml}, such as adding two numbers. {@link Planting}",
+    " * writes that file into the directory of the world, next to where phino",
+    " * answers: the operations of the atoms of the library, from the resources",
+    " * of the module, and one stub for every object the planting gave a stub",
+    " * to. When phino meets an atom that is not in the file, it leaves that",
+    " * atom as it is. Then the entry becomes a taint: nothing is guessed about",
+    " * it, and nothing about it is turned into Java.</p>",
+    " *",
+    " * <p>Every run has limits. The first limit is the largest number of",
+    " * steps phino may take inside one another. This limit is needed because",
+    " * some objects grow on every round, like a loop that counts up. Such an",
+    " * object never repeats itself, so phino cannot see that it is going around",
+    " * in a circle. When phino reaches this limit, it stops working on that",
+    " * object, and the entry becomes a taint. The second limit is time. The",
+    " * first limit controls how deep phino goes, but not how wide, so a run may",
+    " * still take a very long time. A run out of its time becomes a taint, its",
+    " * protocol stays on disk for study and is kept out of the cache.</p>",
+    " *",
+    " * <p>An entry with an exact primitive result type that permits loop",
+    " * re-entry has one more limit, which is the number of atoms its first run"
+   ]
+  },
+  {
+   "path": "eo-lowering/src/main/java/org/eolang/lowering/Rendering.java",
+   "startLine": 60,
+   "endLine": 83,
+   "terms": [
+    "operations",
+    "layout",
+    "phino",
+    "rendering",
+    "atoms",
+    "different"
+   ],
+   "blobOid": "2755053f60de5a4661ab19215d525e011d2967c4",
+   "snippet": [
+    " * protocol already says which operations happened, in what order, and on",
+    " * which symbols, and this is all that a Java method needs. To read the",
+    " * result of phino, this module would have to parse a phi-expression, and",
+    " * this module never does that. How a protocol becomes Java is decided",
+    " * only by the stylesheet {@code rendering.xsl}, one protocol at a time.",
+    " * This class only finds what the stylesheet needs to know about the",
+    " * entry: its number, its locator, the top object it is inside, and the",
+    " * package of that object. The stylesheet also reads {@code stubs.tsv},",
+    " * which {@link Planting} writes: a symbol that the λ of a stub made is",
+    " * turned into a call of the object the stub is about, with its inputs",
+    " * wrapped back into their types, and that call dataizes the object,",
+    " * whether it became an atom or stayed in EO. The entries of the objects",
+    " * with stubs are rendered before all the others, each after the stubs it",
+    " * fires, as {@link Ordered} puts them, and when the protocol of",
+    " * such an object comes down to one expression of operations over the",
+    " * inputs of the stub, the stylesheet gives that expression back, and every",
+    " * later entry computes a symbol of that stub by it, with no object built.",
+    " * Such an expression stays in use even when the atom of its own entry is",
+    " * dropped later, because two entries ask for one class: it is made of the",
+    " * protocol, which is right all the same. The list of rendered entries",
+    " * keeps the order of the entries. Once all class names have been claimed,",
+    " * a second pass links enclosing atoms to the primitive calculations of",
+    " * their recursive children, where the protocol proves the call only",
+    " * needs data and the child can reuse a value its caller computes. The"
+   ]
+  }
+ ]
+}

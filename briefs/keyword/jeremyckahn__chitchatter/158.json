@@ -1,0 +1,120 @@
+{
+ "schemaVersion": 1,
+ "kind": "keyword",
+ "repo": "jeremyckahn/chitchatter",
+ "issue": 158,
+ "title": "Images don't get backfilled in Android",
+ "commitSha": "a466014cb1fdd9100221709d23718c055d3ddc62",
+ "createdAt": "2026-12-28T18:33:09.905130Z",
+ "files": [
+  {
+   "path": "src/components/Message/useInlineMediaDownload.ts",
+   "startLine": 30,
+   "endLine": 53,
+   "terms": [
+    "forever",
+    "loading",
+    "gets",
+    "state"
+   ],
+   "blobOid": "c2d6b87740f401bcc75ea1bb1f5809733129b604",
+   "snippet": [
+    "",
+    "export type InlineMediaDownload =",
+    "  | { state: InlineMediaDownloadState.PENDING }",
+    "  | { state: InlineMediaDownloadState.NOT_REQUESTED; load: () => void }",
+    "  | { state: InlineMediaDownloadState.LOADING }",
+    "  | {",
+    "      state: InlineMediaDownloadState.READY",
+    "      files: readonly InlineMediaFile[]",
+    "    }",
+    "  | { state: InlineMediaDownloadState.FAILED }",
+    "  | {",
+    "      state: InlineMediaDownloadState.REJECTED",
+    "      reason: DownloadRejectionReason",
+    "    }",
+    "",
+    "/** What the download has come to once it has started. */",
+    "type StartedDownload = Extract<",
+    "  InlineMediaDownload,",
+    "  {",
+    "    state:",
+    "      | InlineMediaDownloadState.LOADING",
+    "      | InlineMediaDownloadState.READY",
+    "      | InlineMediaDownloadState.FAILED",
+    "      | InlineMediaDownloadState.REJECTED"
+   ]
+  },
+  {
+   "path": "src/components/Shell/useConnectionTest.ts",
+   "startLine": 1,
+   "endLine": 24,
+   "terms": [
+    "don",
+    "loading",
+    "state"
+   ],
+   "blobOid": "b5e74c75f22101977f8ae0b3b8ffbfb532513a81",
+   "snippet": [
+    "import { useContext, useEffect, useState } from 'react'",
+    "",
+    "import { SettingsContext } from 'contexts/SettingsContext'",
+    "import { useTurnConfig } from 'hooks/useTurnConfig'",
+    "import {",
+    "  ConnectionTest,",
+    "  ConnectionTestEvent,",
+    "  ConnectionTestEvents,",
+    "  TrackerConnection,",
+    "} from 'lib/ConnectionTest'",
+    "import { sleep } from 'core/lib/sleep'",
+    "",
+    "export interface ConnectionTestResults {",
+    "  hasHost: boolean",
+    "  hasTURNServer: boolean",
+    "  trackerConnection: TrackerConnection",
+    "}",
+    "",
+    "const rtcPollInterval = 20 * 1000",
+    "const trackerPollInterval = 5 * 1000",
+    "",
+    "export const useConnectionTest = () => {",
+    "  const settingsContext = useContext(SettingsContext)",
+    "  const { isEnhancedConnectivityEnabled } = settingsContext.getUserSettings()"
+   ]
+  },
+  {
+   "path": "src/pages/About/About.tsx",
+   "startLine": 56,
+   "endLine": 77,
+   "terms": [
+    "backfilling",
+    "backfilled"
+   ],
+   "blobOid": "d1d557c2e56eddb0b71ec906ae25686d0373e7d7",
+   "snippet": [
+    "When you connect with a peer, Chitchatter automatically attempts to use [public-key cryptography](https://en.wikipedia.org/wiki/Public-key_cryptography) to verify them. You can see everyone's public keys in the peer list. Feel free to share your public key with others (it is not sensitive informatio",
+    "",
+    "All public and private keys are generated locally. Your private key is never sent to any peer or server.",
+    "",
+    "##### Conversation backfilling",
+    "",
+    "Conversation transcripts are erased from local memory as soon as you close the page or navigate away from the room. Conversations are only ever held in volatile memory and never persisted to any disk by Chitchatter.",
+    "",
+    "When a peer joins a **public** room with participants already in it, the new peer will automatically request the transcript of the conversation that has already taken place from the other peers. Once all peers leave the room, the conversation is completely erased. Peers joining a **private** room wi",
+    "",
+    "Chat transcript history is limited to ${messageTranscriptSizeLimitFormatted} messages for all rooms.",
+    "",
+    "#### Message Authoring",
+    "",
+    "Chat messages support [GitHub-flavored Markdown](https://github.github.com/gfm/) with code syntax highlighting.",
+    "",
+    "Press \\`Enter\\` to send a message. Press \\`Shift + Enter\\` to insert a line break. Message size is limited to ${messageCharacterSizeLimitFormatted} characters.",
+    "        `}",
+    "      </MuiMarkdown>",
+    "    </Box>",
+    "  )",
+    "}"
+   ]
+  }
+ ]
+}
