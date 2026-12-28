@@ -1,0 +1,114 @@
+{
+ "schemaVersion": 1,
+ "kind": "keyword",
+ "repo": "activist-org/activist",
+ "issue": 1256,
+ "title": "Security: Strengthen Content Security Policy (CSP) to Address ZAP Rule 10055 Medium",
+ "commitSha": "4620ba59ee55d1b407b24897c05f4b89fb3cb827",
+ "createdAt": "2026-12-28T19:48:48.521660Z",
+ "files": [
+  {
+   "path": "frontend/nuxt.config.ts",
+   "startLine": 172,
+   "endLine": 195,
+   "terms": [
+    "insecure",
+    "nonces",
+    "sha",
+    "sha256",
+    "unsafe",
+    "bug"
+   ],
+   "blobOid": "a032e97244e0a00da4bd50935a86bdc71e21aceb",
+   "snippet": [
+    "          \"'nonce-{{nonce}}'\", // Nuxt Security injects the nonce here",
+    "          \"'unsafe-eval'\",",
+    "        ],",
+    "        /**",
+    "         * Header: \"upgrade-insecure-requests\" forces http requests to use https.",
+    "         *",
+    "         * Disabled in local dev environments to allow http requests in Safari.",
+    "         * https://bugs.webkit.org/show_bug.cgi?id=250776",
+    "         *",
+    "         * Chromium and Firefox still allow http requests to localhost even with this header.",
+    "         */",
+    "        \"upgrade-insecure-requests\":",
+    "          import.meta.env.VITE_FRONTEND_URL !== \"http://localhost:3000\",",
+    "      },",
+    "    },",
+    "    // Disable rate limiting for local dev and E2E tests to avoid \"Too Many Requests\".",
+    "    rateLimiter:",
+    "      process.env.CI === \"true\" || process.env.NODE_ENV !== \"production\"",
+    "        ? false",
+    "        : {",
+    "            tokensPerInterval: 150,",
+    "            interval: \"minute\",",
+    "            whiteList: [\"127.0.0.1\", \"::1\"],",
+    "          },"
+   ]
+  },
+  {
+   "path": "frontend/shared/constants/qrCode.ts",
+   "startLine": 13,
+   "endLine": 19,
+   "terms": [
+    "01",
+    "81",
+    "97",
+    "ai",
+    "bxh",
+    "cwe"
+   ],
+   "blobOid": "aba1437309666ee31c6324bbd327cd06c275dd00",
+   "snippet": [
+    "  font-family: 'Red Hat Display';",
+    "  font-style: normal;",
+    "  font-weight: 400;",
+    "  font-display: swap;",
+    "  src: url(data:font/woff2;base64,d09GMgABAAAAADJsABAAAAAAdlgAADINAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGnwbzkQcgh4GYD9TVEFUSACEThEICvhE4BcLhBAAATYCJAOIEgQgBYR+B4gADAcbA2c1bNx9MOgOJNSzeA2MItg4AGTU2UYihI0DoIY/Nfv/PyZoIiMJdRfSvupEVxLFdXcBhh5KlD0aUjjhHPZG+8zE/Hbs/Sw9Zo9LW7DE8tqeB3GXFiuA8AgzNAbsoBCDoN7ThfpaLv",
+    "  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;",
+    "}`;"
+   ]
+  },
+  {
+   "path": "backend/core/settings.py",
+   "startLine": 268,
+   "endLine": 291,
+   "terms": [
+    "installed",
+    "256",
+    "apps",
+    "frame",
+    "blob",
+    "too"
+   ],
+   "blobOid": "d0d0f8085a6d61359a7fe1313887069355540f6b",
+   "snippet": [
+    "    \"POSTPROCESSING_HOOKS\": [",
+    "        \"drf_spectacular.hooks.postprocess_schema_enums\",",
+    "        \"drf_spectacular.contrib.djangorestframework_camel_case.camelize_serializer_fields\",",
+    "    ],",
+    "    \"SWAGGER_UI_FAVICON_HREF\": \"https://github.com/activist-org/activist/blob/main/backend/static/swagger_favicon.png?raw=true\",",
+    "}",
+    "",
+    "# MARK: Logging",
+    "# https://docs.djangoproject.com/en/4.2/topics/logging/",
+    "",
+    "LOGGING = {",
+    "    \"version\": 1,",
+    "    \"disable_existing_loggers\": False,",
+    "    \"formatters\": {",
+    "        \"verbose\": {",
+    "            \"format\": \"{levelname} {asctime} {module} {process:d} {thread:d} {message}\",",
+    "            \"style\": \"{\",",
+    "        },",
+    "        \"simple\": {",
+    "            \"format\": \"{levelname} {message}\",",
+    "            \"style\": \"{\",",
+    "        },",
+    "    },",
+    "    \"handlers\": {"
+   ]
+  }
+ ]
+}

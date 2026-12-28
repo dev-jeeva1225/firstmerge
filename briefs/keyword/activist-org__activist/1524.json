@@ -1,0 +1,123 @@
+{
+ "schemaVersion": 1,
+ "kind": "keyword",
+ "repo": "activist-org/activist",
+ "issue": 1524,
+ "title": "Switch project over to use Biome instead of Prettier and ESLint directly",
+ "commitSha": "4620ba59ee55d1b407b24897c05f4b89fb3cb827",
+ "createdAt": "2026-12-28T19:48:48.118014Z",
+ "files": [
+  {
+   "path": "pre_commit_scripts/prettier_eslint_checks.py",
+   "startLine": 1,
+   "endLine": 16,
+   "terms": [
+    "lint",
+    "formatting",
+    "pre",
+    "commit",
+    "eslint",
+    "run"
+   ],
+   "blobOid": "7cc0b1a300f5a3e977ac5b26fc9e9f13dac038fc",
+   "snippet": [
+    "# SPDX-License-Identifier: AGPL-3.0-or-later",
+    "\"\"\"",
+    "pre-commit hook for checking Prettier formatting.",
+    "\"\"\"",
+    "",
+    "import os",
+    "import sys",
+    "",
+    "from .utils import run_shell_command",
+    "",
+    "os.chdir(\"frontend\")",
+    "if not sys.platform.startswith(\"win\"):",
+    "    run_shell_command(\"corepack enable\")",
+    "",
+    "run_shell_command(\"yarn install\")",
+    "run_shell_command(\"yarn lint-staged\")"
+   ]
+  },
+  {
+   "path": "backend/core/settings.py",
+   "startLine": 268,
+   "endLine": 291,
+   "terms": [
+    "hooks",
+    "project",
+    "like",
+    "requests",
+    "github",
+    "run"
+   ],
+   "blobOid": "d0d0f8085a6d61359a7fe1313887069355540f6b",
+   "snippet": [
+    "    \"POSTPROCESSING_HOOKS\": [",
+    "        \"drf_spectacular.hooks.postprocess_schema_enums\",",
+    "        \"drf_spectacular.contrib.djangorestframework_camel_case.camelize_serializer_fields\",",
+    "    ],",
+    "    \"SWAGGER_UI_FAVICON_HREF\": \"https://github.com/activist-org/activist/blob/main/backend/static/swagger_favicon.png?raw=true\",",
+    "}",
+    "",
+    "# MARK: Logging",
+    "# https://docs.djangoproject.com/en/4.2/topics/logging/",
+    "",
+    "LOGGING = {",
+    "    \"version\": 1,",
+    "    \"disable_existing_loggers\": False,",
+    "    \"formatters\": {",
+    "        \"verbose\": {",
+    "            \"format\": \"{levelname} {asctime} {module} {process:d} {thread:d} {message}\",",
+    "            \"style\": \"{\",",
+    "        },",
+    "        \"simple\": {",
+    "            \"format\": \"{levelname} {message}\",",
+    "            \"style\": \"{\",",
+    "        },",
+    "    },",
+    "    \"handlers\": {"
+   ]
+  },
+  {
+   "path": "frontend/test-e2e/global-setup.ts",
+   "startLine": 25,
+   "endLine": 48,
+   "terms": [
+    "ci",
+    "eslint",
+    "run",
+    "within",
+    "before",
+    "time"
+   ],
+   "blobOid": "1e84759f5650585fdd2303d4865e8eecd0f6a585",
+   "snippet": [
+    " * Returns true if the auth state file exists, contains a nuxt-auth-session cookie,",
+    " * AND was created within MAX_SESSION_AGE_HOURS (keeping the Django refresh",
+    " * token valid for the duration of the run).",
+    " *",
+    " * On CI the file never exists before the run, so this always returns false",
+    " * there and a fresh session is created every time.",
+    " */",
+    "function isAuthStateValid(authFile: string): boolean {",
+    "  if (!fs.existsSync(authFile)) return false;",
+    "",
+    "  try {",
+    "    const authData = JSON.parse(fs.readFileSync(authFile, \"utf-8\"));",
+    "    const cookies = authData.cookies || [];",
+    "    const sessionCookie = cookies.find(",
+    "      (c: { name: string }) => c.name === \"nuxt-auth-session\"",
+    "    );",
+    "",
+    "    if (!sessionCookie?.value) return false;",
+    "",
+    "    const ageInHours =",
+    "      (Date.now() - fs.statSync(authFile).mtimeMs) / 1000 / 60 / 60;",
+    "",
+    "    if (ageInHours >= MAX_SESSION_AGE_HOURS) {",
+    "      // eslint-disable-next-line no-console"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,121 @@
+{
+ "schemaVersion": 1,
+ "kind": "keyword",
+ "repo": "antvis/G6",
+ "issue": 7144,
+ "title": "[Feat]: 拖拽操作支持setPointerCapture",
+ "commitSha": "6325e500a9dc321d5fb99bafcfe1454381d4d737",
+ "createdAt": "2026-12-28T19:48:44.519331Z",
+ "files": [
+  {
+   "path": "packages/g6/src/elements/nodes/html.ts",
+   "startLine": 140,
+   "endLine": 163,
+   "terms": [
+    "buttons",
+    "pointerid",
+    "nativeevent",
+    "native",
+    "no",
+    "pointer"
+   ],
+   "blobOid": "49268b3cd269d8d3a1c1fb9b669bc4610a41ec99",
+   "snippet": [
+    "  private forwardEvents = (nativeEvent: PointerEvent) => {",
+    "    const canvas = this.context.canvas;",
+    "    const iCanvas = canvas.context.renderingContext.root!.ownerDocument!.defaultView!;",
+    "",
+    "    const normalizedEvents = this.normalizeToPointerEvent(nativeEvent, iCanvas);",
+    "",
+    "    normalizedEvents.forEach((normalizedEvent) => {",
+    "      const event = this.bootstrapEvent(this.rootPointerEvent, normalizedEvent, iCanvas, nativeEvent);",
+    "      // 当点击到 html 元素时，避免触发 pointerupoutside 事件",
+    "      // When clicking on the html element, avoid triggering the pointerupoutside event",
+    "      set(canvas.context.eventService, 'mappingTable.pointerupoutside', []);",
+    "      canvas.context.eventService.mapEvent(event);",
+    "    });",
+    "  };",
+    "",
+    "  private normalizeToPointerEvent(event: PointerEvent, canvas: ICanvas): PointerEvent[] {",
+    "    const normalizedEvents = [];",
+    "    if (canvas.isTouchEvent(event)) {",
+    "      for (let i = 0; i < event.changedTouches.length; i++) {",
+    "        const touch = event.changedTouches[i] as any;",
+    "",
+    "        // use changedTouches instead of touches since touchend has no touches",
+    "        // @see https://stackoverflow.com/a/10079076",
+    "        if (isUndefined(touch.button)) touch.button = 0;"
+   ]
+  },
+  {
+   "path": "packages/g6/src/types/event.ts",
+   "startLine": 30,
+   "endLine": 53,
+   "terms": [
+    "nativeevent",
+    "native",
+    "pointer",
+    "event",
+    "drag",
+    "canvas"
+   ],
+   "blobOid": "a351107276157a047e5983333b2f2444664502d5",
+   "snippet": [
+    "export interface IElementEvent extends IPointerEvent<Element> {}",
+    "",
+    "export interface IElementDragEvent extends IDragEvent<Element> {}",
+    "",
+    "export interface IDragEvent<T extends Target = Target> extends TargetedEvent<FederatedPointerEvent, T> {",
+    "  dx: number;",
+    "  dy: number;",
+    "}",
+    "",
+    "export interface IGraphLifeCycleEvent extends NativeEvent {",
+    "  data?: any;",
+    "}",
+    "",
+    "export interface IElementLifeCycleEvent extends NativeEvent {",
+    "  elementType: ElementType;",
+    "  data: ElementDatum;",
+    "}",
+    "",
+    "export interface IViewportEvent extends NativeEvent {",
+    "  data: TransformOptions;",
+    "}",
+    "",
+    "export interface IAnimateEvent extends NativeEvent {",
+    "  animationType: AnimationType;"
+   ]
+  },
+  {
+   "path": "packages/g6/src/behaviors/brush-select.ts",
+   "startLine": 398,
+   "endLine": 411,
+   "terms": [
+    "nativeevent",
+    "native",
+    "pointer",
+    "enable",
+    "event",
+    "drag"
+   ],
+   "blobOid": "775dd4388199eb5b8369c127221323d0109d1c5f",
+   "snippet": [
+    "export const getCursorPoint = (event: IPointerEvent, graph: Graph): Point => {",
+    "  // Fixed #7182: 判断 html 类型节点，并把 html 节点的浏览器坐标转换为 canvas 坐标。",
+    "  // 没有直接判断的方式，nativeEvent.target 非 canvas 则表示 html 节点触发的。",
+    "  // Fixed #7182: Handles brush selection on HTML nodes by converting client coordinates to canvas coordinates.",
+    "  // An HTML node is identified if the event's targetType is 'node' but the nativeEvent.target is not the canvas element.",
+    "  if (",
+    "    (event.targetType === 'node' || event.targetType === 'combo') &&",
+    "    !(event.nativeEvent.target instanceof HTMLCanvasElement)",
+    "  ) {",
+    "    const [x, y] = graph.getCanvasByClient([event.client.x, event.client.y]);",
+    "    return [x, y];",
+    "  }",
+    "  return [event.canvas.x, event.canvas.y];",
+    "};"
+   ]
+  }
+ ]
+}

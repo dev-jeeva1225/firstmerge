@@ -1,0 +1,118 @@
+{
+ "schemaVersion": 1,
+ "kind": "keyword",
+ "repo": "aws/aws-cdk",
+ "issue": 20170,
+ "title": "@aws-cdk/aws-apigatewayv2:setting one authorizer for many routes is patchy",
+ "commitSha": "b3cf6de5b4c42499392e2edfc87502536eb84455",
+ "createdAt": "2026-12-28T19:47:39.504686Z",
+ "files": [
+  {
+   "path": "packages/aws-cdk-lib/aws-apigatewayv2-authorizers/lib/http/lambda.ts",
+   "startLine": 58,
+   "endLine": 81,
+   "terms": [
+    "httplambdaauthorizer",
+    "resultscachettl",
+    "identitysource",
+    "httpapi",
+    "ttl",
+    "authorizers"
+   ],
+   "blobOid": "ae36ca6d58e9c5a788c447a297986b47475f997d",
+   "snippet": [
+    "   *",
+    "   * If HttpLambdaResponseType.SIMPLE is included then",
+    "   * response format 2.0 will be used.",
+    "   *",
+    "   * @see https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-lambda-authorizer.html#http-api-lambda-authorizer.payload-format-response",
+    "   *",
+    "   * @default [HttpLambdaResponseType.IAM]",
+    "   */",
+    "  readonly responseTypes?: HttpLambdaResponseType[];",
+    "",
+    "  /**",
+    "   * The IAM role that the API Gateway service assumes while invoking the authorizer.",
+    "   *",
+    "   * Supported only for REQUEST authorizers.",
+    "   *",
+    "   * @default - No role",
+    "   */",
+    "  readonly role?: IRoleRef;",
+    "}",
+    "",
+    "/**",
+    " * Authorize Http Api routes via a lambda function",
+    " */",
+    "export class HttpLambdaAuthorizer implements IHttpRouteAuthorizer {"
+   ]
+  },
+  {
+   "path": "packages/aws-cdk-lib/aws-apigateway/lib/authorizers/cognito.ts",
+   "startLine": 137,
+   "endLine": 147,
+   "terms": [
+    "resultscachettl",
+    "identitysource",
+    "ttl",
+    "authorizers",
+    "userpool",
+    "restapi"
+   ],
+   "blobOid": "caaee6f3c828466cab54502e51f56861cb15875c",
+   "snippet": [
+    "  private lazyRestApiId() {",
+    "    return Lazy.string({",
+    "      produce: () => {",
+    "        if (!this.restApiId) {",
+    "          throw new ValidationError(lit`Authorizer`, `Authorizer (${this.node.path}) must be attached to a RestApi`, this);",
+    "        }",
+    "        return this.restApiId;",
+    "      },",
+    "    });",
+    "  }",
+    "}"
+   ]
+  },
+  {
+   "path": "packages/aws-cdk-lib/aws-apigatewayv2/lib/http/api.ts",
+   "startLine": 386,
+   "endLine": 409,
+   "terms": [
+    "addroutes",
+    "httpapi",
+    "httpmethod",
+    "backend",
+    "routes",
+    "authorizer"
+   ],
+   "blobOid": "2332eeba5957071fdf36d54635e9380652b05eab",
+   "snippet": [
+    "export class HttpApi extends HttpApiBase {",
+    "  /**",
+    "   * Uniquely identifies this class.",
+    "   */",
+    "  public static readonly PROPERTY_INJECTION_ID: string = 'aws-cdk-lib.aws-apigatewayv2.HttpApi';",
+    "",
+    "  /**",
+    "   * Import an existing HTTP API into this CDK app.",
+    "   */",
+    "  public static fromHttpApiAttributes(scope: Construct, id: string, attrs: HttpApiAttributes): IHttpApi {",
+    "    class Import extends HttpApiBase {",
+    "      public readonly apiId = attrs.httpApiId;",
+    "      public readonly httpApiId = attrs.httpApiId;",
+    "      private readonly _apiEndpoint = attrs.apiEndpoint;",
+    "",
+    "      public get apiEndpoint(): string {",
+    "        if (!this._apiEndpoint) {",
+    "          throw new ValidationError(lit`ApiEndpointConfiguredImportedHttp`, 'apiEndpoint is not configured on the imported HttpApi.', scope);",
+    "        }",
+    "        return this._apiEndpoint;",
+    "      }",
+    "    }",
+    "    return new Import(scope, id);",
+    "  }"
+   ]
+  }
+ ]
+}

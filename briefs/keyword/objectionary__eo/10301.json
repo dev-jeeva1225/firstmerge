@@ -4,8 +4,8 @@
  "repo": "objectionary/eo",
  "issue": 10301,
  "title": "eo-lowering embeds eo-runtime system-call classes and record layouts",
- "commitSha": "512e9d95df4cdff6d0b4ca9f2d3835d035985247",
- "createdAt": "2026-12-28T18:32:06.603598Z",
+ "commitSha": "6d29b53c7cd6467a52d0902e595d6afa93331c54",
+ "createdAt": "2026-12-28T19:43:49.304659Z",
  "files": [
   {
    "path": "eo-runtime/src/main/java/org/eolang/EOposix$EOgettimeofday.java",
@@ -86,7 +86,7 @@
     "atoms",
     "different"
    ],
-   "blobOid": "2755053f60de5a4661ab19215d525e011d2967c4",
+   "blobOid": "1436c3069ae9de268aad996f46db3cdfc367f157",
    "snippet": [
     " * protocol already says which operations happened, in what order, and on",
     " * which symbols, and this is all that a Java method needs. To read the",

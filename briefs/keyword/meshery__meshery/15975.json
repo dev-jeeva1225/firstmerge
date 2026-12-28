@@ -4,8 +4,8 @@
  "repo": "meshery/meshery",
  "issue": 15975,
  "title": "[Meshery Design] Create Katib Architecture for Hyperparameter Tuning as a design and publish it to Meshery catalog",
- "commitSha": "503c023ed1f6d1ccffc31e048707b02200457c2f",
- "createdAt": "2026-12-28T18:29:47.317413Z",
+ "commitSha": "37244ccb4ebf247e182b4a995cf0d9cf26fe9a53",
+ "createdAt": "2026-12-28T19:43:46.790426Z",
  "files": [
   {
    "path": "ui/pages/extensions.tsx",
@@ -99,7 +99,7 @@
     "concepts",
     "repository"
    ],
-   "blobOid": "f509fa0af52db315576315ebb24a0ea39bf4839c",
+   "blobOid": "40ff074487ebaef0409ac6673f41a8a8d539dbb7",
    "snippet": [
     "\t\t\"id\":   designFile.ID.String(),",
     "\t}",

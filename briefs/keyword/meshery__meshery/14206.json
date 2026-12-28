@@ -4,8 +4,8 @@
  "repo": "meshery/meshery",
  "issue": 14206,
  "title": "[Server] Feature: Designs Exportable as Helm Charts",
- "commitSha": "503c023ed1f6d1ccffc31e048707b02200457c2f",
- "createdAt": "2026-12-28T18:29:41.691857Z",
+ "commitSha": "37244ccb4ebf247e182b4a995cf0d9cf26fe9a53",
+ "createdAt": "2026-12-28T19:43:44.513047Z",
  "files": [
   {
    "path": "mesheryctl/internal/cli/root/design/import.go",
@@ -59,7 +59,7 @@
     "google",
     "manifest"
    ],
-   "blobOid": "f509fa0af52db315576315ebb24a0ea39bf4839c",
+   "blobOid": "40ff074487ebaef0409ac6673f41a8a8d539dbb7",
    "snippet": [
     "\th.persistAndPublish(provider, token, userID, downloadEvent)",
     "",

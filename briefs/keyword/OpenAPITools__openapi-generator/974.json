@@ -1,0 +1,119 @@
+{
+ "schemaVersion": 1,
+ "kind": "keyword",
+ "repo": "OpenAPITools/openapi-generator",
+ "issue": 974,
+ "title": "[PHP] Yii 2 support",
+ "commitSha": "8cb07af927c214cc8499296338e5a503f411130e",
+ "createdAt": "2026-12-28T19:58:10.305444Z",
+ "files": [
+  {
+   "path": "samples/client/petstore/terraform/internal/provider/user_resource.go",
+   "startLine": 79,
+   "endLine": 102,
+   "terms": [
+    "plan",
+    "add"
+   ],
+   "blobOid": "dc8102202c44efadb63b56568ac106fcdd5ac72c",
+   "snippet": [
+    "\t}",
+    "",
+    "\tc, ok := req.ProviderData.(*client.Client)",
+    "\tif !ok {",
+    "\t\tresp.Diagnostics.AddError(",
+    "\t\t\t\"Unexpected Resource Configure Type\",",
+    "\t\t\tfmt.Sprintf(\"Expected *client.Client, got: %T.\", req.ProviderData),",
+    "\t\t)",
+    "\t\treturn",
+    "\t}",
+    "",
+    "\tr.client = c",
+    "}",
+    "",
+    "func (r *UserResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {",
+    "\tvar plan UserModel",
+    "",
+    "\tresp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)",
+    "\tif resp.Diagnostics.HasError() {",
+    "\t\treturn",
+    "\t}",
+    "",
+    "\treqBody := plan.ToClientModel()",
+    ""
+   ]
+  },
+  {
+   "path": "samples/client/petstore/terraform-server/internal/provider/user_resource.go",
+   "startLine": 90,
+   "endLine": 113,
+   "terms": [
+    "plan",
+    "add"
+   ],
+   "blobOid": "0b2a8340dbabf53f6a4472445dc6dd3ccabcb8e7",
+   "snippet": [
+    "\t}",
+    "",
+    "\tc, ok := req.ProviderData.(*client.Client)",
+    "\tif !ok {",
+    "\t\tresp.Diagnostics.AddError(",
+    "\t\t\t\"Unexpected Resource Configure Type\",",
+    "\t\t\tfmt.Sprintf(\"Expected *client.Client, got: %T.\", req.ProviderData),",
+    "\t\t)",
+    "\t\treturn",
+    "\t}",
+    "",
+    "\tr.client = c",
+    "}",
+    "",
+    "func (r *UserResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {",
+    "\tvar plan UserModel",
+    "",
+    "\tresp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)",
+    "\tif resp.Diagnostics.HasError() {",
+    "\t\treturn",
+    "\t}",
+    "",
+    "\treqBody := plan.ToClientModel()",
+    ""
+   ]
+  },
+  {
+   "path": "samples/client/petstore/terraform/internal/provider/pet_resource.go",
+   "startLine": 74,
+   "endLine": 97,
+   "terms": [
+    "plan",
+    "add"
+   ],
+   "blobOid": "066e02e939cbc517a44b2c0d8f5dc29260380498",
+   "snippet": [
+    "\t}",
+    "",
+    "\tc, ok := req.ProviderData.(*client.Client)",
+    "\tif !ok {",
+    "\t\tresp.Diagnostics.AddError(",
+    "\t\t\t\"Unexpected Resource Configure Type\",",
+    "\t\t\tfmt.Sprintf(\"Expected *client.Client, got: %T.\", req.ProviderData),",
+    "\t\t)",
+    "\t\treturn",
+    "\t}",
+    "",
+    "\tr.client = c",
+    "}",
+    "",
+    "func (r *PetResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {",
+    "\tvar plan PetModel",
+    "",
+    "\tresp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)",
+    "\tif resp.Diagnostics.HasError() {",
+    "\t\treturn",
+    "\t}",
+    "",
+    "\treqBody := plan.ToClientModel()",
+    ""
+   ]
+  }
+ ]
+}

@@ -1,0 +1,121 @@
+{
+ "schemaVersion": 1,
+ "kind": "keyword",
+ "repo": "visjs/vis-network",
+ "issue": 135,
+ "title": "TypeScript examples",
+ "commitSha": "a6f4db43f08b9f6c8193b0d10c60824969fa6264",
+ "createdAt": "2026-12-28T19:48:41.644767Z",
+ "files": [
+  {
+   "path": "oxlint.config.ts",
+   "startLine": 1,
+   "endLine": 24,
+   "terms": [
+    "typescript",
+    "script",
+    "now",
+    "type",
+    "vis"
+   ],
+   "blobOid": "dea1cf0abdc7bf63f79b55e6c7603e308ce71629",
+   "snippet": [
+    "import { defineConfig } from \"oxlint\";",
+    "import type { OxlintConfig } from \"oxlint\";",
+    "import oxlintSharedConfig from \"vis-dev-utils/oxlint-shared-config\";",
+    "",
+    "import { ignorePatterns } from \"./linting-and-formatting-ignore-patterns.ts\";",
+    "",
+    "export default defineConfig<OxlintConfig>({",
+    "  extends: [oxlintSharedConfig],",
+    "  rules: {",
+    "    // Enabled by the categories but disabled for now, PRs welcome (even if only partial)",
+    "    \"eslint/no-shadow\": \"off\",",
+    "    \"eslint/no-underscore-dangle\": \"off\", // We'll eventually migrate to # (https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes/Private_elements)",
+    "    \"eslint/no-useless-concat\": \"off\",",
+    "    \"oxc/no-this-in-exported-function\": \"off\", // Convert to class syntax",
+    "    \"typescript/no-extraneous-class\": \"off\",",
+    "    \"unicorn/consistent-function-scoping\": \"off\",",
+    "  },",
+    "  overrides: [",
+    "    {",
+    "      files: [\"src/**\"],",
+    "      rules: {",
+    "        \"import/no-nodejs-modules\": \"error\",",
+    "      },",
+    "    },"
+   ]
+  },
+  {
+   "path": "rollup.config.js",
+   "startLine": 7,
+   "endLine": 30,
+   "terms": [
+    "typescript",
+    "script",
+    "type",
+    "vis",
+    "network"
+   ],
+   "blobOid": "17cd47c3f0c23f92068d896d82cfe5461a8d0db3",
+   "snippet": [
+    "import postcss from \"rollup-plugin-postcss\";",
+    "",
+    "import { generateHeader } from \"vis-dev-utils\";",
+    "",
+    "// TypeScript because Babel transpiles modules in isolation, therefore no type reexports.",
+    "// CommonJS because Babel is not 100 % ESM.",
+    "",
+    "const babelConfig = {",
+    "  extensions: [\".ts\", \".js\"],",
+    "  babelHelpers: \"runtime\",",
+    "  exclude: \"**/node_modules/**\",",
+    "};",
+    "const resolveConfig = {",
+    "  browser: true,",
+    "  mainFields: [\"module\", \"main\"],",
+    "  extensions: [...babelConfig.extensions, \".json\"],",
+    "};",
+    "const banner = generateHeader();",
+    "const typescriptConfig = {",
+    "  tsconfig: \"tsconfig.code.json\",",
+    "};",
+    "const terserConfig = {",
+    "  output: {",
+    "    comments: (_node, { value }) => /@license/.test(value),"
+   ]
+  },
+  {
+   "path": "scripts/examples-index/screenshot-script.js",
+   "startLine": 6,
+   "endLine": 23,
+   "terms": [
+    "examples",
+    "script",
+    "vis",
+    "network"
+   ],
+   "blobOid": "bcdfb8ea85293a48b0d9023c98250760365ece09",
+   "snippet": [
+    "(() => {",
+    "  window.vis = {};",
+    "  let Network = undefined;",
+    "",
+    "  Object.defineProperty(window.vis, \"Network\", {",
+    "    get() {",
+    "      return function StableNetwork(container, data, options, ...args) {",
+    "        options = options || {};",
+    "        options.layout = options.layout || {};",
+    "        options.layout.randomSeed = options.layout.randomSeed || 0;",
+    "        return new Network(container, data, options, ...args);",
+    "      };",
+    "    },",
+    "    set(value) {",
+    "      Network = value;",
+    "    },",
+    "  });",
+    "})();"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,121 @@
+{
+ "schemaVersion": 1,
+ "kind": "keyword",
+ "repo": "LearningCircuit/local-deep-research",
+ "issue": 11839,
+ "title": "benchmark.html hides the Ollama context warning for padded or mixed-case focused iteration",
+ "commitSha": "5dd219ff2c576d0c64990548d90475ecbdff2b2a",
+ "createdAt": "2026-12-28T19:48:20.610999Z",
+ "files": [
+  {
+   "path": "src/local_deep_research/error_handling/report_generator.py",
+   "startLine": 110,
+   "endLine": 133,
+   "terms": [
+    "learningcircuit",
+    "learning",
+    "circuit",
+    "pull",
+    "guidance",
+    "github"
+   ],
+   "blobOid": "62f7b8a92ac1f2dad15f47a26b98cbfbacf36e3b",
+   "snippet": [
+    "            # Support links - moved up for better visibility",
+    "            report_parts.append(\"\\n## 💬 Get Help\")",
+    "            report_parts.append(\"We're here to help you get this working:\")",
+    "            report_parts.append(",
+    "                \"- 📖 **Documentation & guides:** [Wiki](https://github.com/LearningCircuit/local-deep-research/wiki)\"",
+    "            )",
+    "            report_parts.append(",
+    "                \"- 💬 **Chat with the community:** [Discord #help-and-support](https://discord.gg/ttcqQeFcJ3)\"",
+    "            )",
+    "            report_parts.append(",
+    "                \"- 🐛 **Report bugs or get help:** [GitHub Issues](https://github.com/LearningCircuit/local-deep-research/issues) *(don't hesitate to ask if you're stuck!)*\"",
+    "            )",
+    "            report_parts.append(",
+    "                \"- 💭 **Join discussions:** [Reddit r/LocalDeepResearch](https://www.reddit.com/r/LocalDeepResearch/) *(checked less frequently)*\"",
+    "            )",
+    "",
+    "            # Show partial results if available, as a plain Markdown",
+    "            # section. The report is shown through renderMarkdown()",
+    "            # (services/ui.js), which displays raw HTML in Markdown as",
+    "            # literal text, so a <details> wrapper would show its tags.",
+    "            if error_analysis.get(\"has_partial_results\"):",
+    "                partial_content = self._format_partial_results(partial_results)",
+    "                if partial_content:",
+    "                    report_parts.append("
+   ]
+  },
+  {
+   "path": "src/local_deep_research/constants.py",
+   "startLine": 3,
+   "endLine": 26,
+   "terms": [
+    "learningcircuit",
+    "padded",
+    "learning",
+    "circuit",
+    "github",
+    "blob"
+   ],
+   "blobOid": "cc1677fbac5fd6586c71809e1cf0eb0b68110a1b",
+   "snippet": [
+    "from enum import StrEnum",
+    "from typing import Dict, List",
+    "",
+    "# Keep the project token and public contact stable across releases (RFC 9110 §10.1.5).",
+    "USER_AGENT = \"Local-Deep-Research (+https://github.com/LearningCircuit/local-deep-research)\"",
+    "",
+    "# Browser-like User-Agent for sites that may block bot requests",
+    "# Use sparingly and only when necessary",
+    "BROWSER_USER_AGENT = (",
+    "    \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) \"",
+    "    \"AppleWebKit/537.36 (KHTML, like Gecko) \"",
+    "    \"Chrome/120.0.0.0 Safari/537.36\"",
+    ")",
+    "",
+    "",
+    "# Code-side single source of truth for the default search engine, used by",
+    "# every reader that needs a fallback for a MISSING ``search.tool`` setting",
+    "# (partial snapshots from the programmatic API, un-bootstrapped settings",
+    "# DBs). Import THIS instead of hardcoding the string literal: scattered",
+    "# literals are how the old ``\"auto\"`` default lingered across ~30 sites and",
+    "# had to be hunted down one by one when the meta engines were removed.",
+    "# Must match the registered default in defaults/default_settings.json —",
+    "# pinned by tests/test_constants.py::test_default_search_tool_matches_registry.",
+    "# Mirrors the DEFAULT_EGRESS_SCOPE pattern in security/egress/policy.py."
+   ]
+  },
+  {
+   "path": "src/local_deep_research/utilities/url_utils.py",
+   "startLine": 896,
+   "endLine": 909,
+   "terms": [
+    "spellings",
+    "normalization",
+    "intact",
+    "spelling",
+    "spaces",
+    "resolver"
+   ],
+   "blobOid": "0bc1c2990e8920baea228264e7c7ba0c11a26033",
+   "snippet": [
+    "    # rather than a short literal list, preserves that distinction for IPv4",
+    "    # and IPv6.",
+    "    #",
+    "    # Regression evidence and self-hosted controls:",
+    "    # tests/security/test_llm_endpoint_link_local_hardening.py",
+    "    # - test_link_local_endpoint_is_refused_at_the_http_boundary",
+    "    # - test_self_hosted_endpoint_still_accepted",
+    "    if validate_url(candidate, allow_private_ips=True, block_link_local=True):",
+    "        return True",
+    "    logger.warning(",
+    "        \"SSRF protection: rejected custom_endpoint URL: {}\",",
+    "        redact_url_for_log(candidate),",
+    "    )",
+    "    return False"
+   ]
+  }
+ ]
+}

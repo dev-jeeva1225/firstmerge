@@ -1,0 +1,121 @@
+{
+ "schemaVersion": 1,
+ "kind": "keyword",
+ "repo": "ChainSafe/lodestar",
+ "issue": 6401,
+ "title": "Lodestar VC publishes validator registrations for withdrawn validators",
+ "commitSha": "f11afa9f565b31ac42039bf17119d20b1973f711",
+ "createdAt": "2026-12-28T19:44:04.387003Z",
+ "files": [
+  {
+   "path": "scripts/kurtosis/cl-interop/check.mjs",
+   "startLine": 203,
+   "endLine": 226,
+   "terms": [
+    "proposals",
+    "exited",
+    "statuses",
+    "describe",
+    "vc",
+    "published"
+   ],
+   "blobOid": "fd0c75c2ad2a7b1b2bc67b00255e2b04325b3b2b",
+   "snippet": [
+    "// every REST response of a Lodestar beacon node with an error status, by route and status, the rest module logs",
+    "// them at debug level",
+    "// From gloas Lodestar answers the endpoints that beacon APIs deprecate there with 410 on purpose (#10341), a validator",
+    "// client that keeps calling them is noted, not failed",
+    "const GONE_FROM_GLOAS = new Set([\"prepareBeaconProposer\", \"registerValidator\"]);",
+    "const apiErrorsOf = (file, who) => {",
+    "  const counts = new Map();",
+    "  const gone = new Map();",
+    "  for (const text of judgedLines(file)) {",
+    "    const m = text.match(/\\[rest\\]\\s+debug: Res req-\\S+ (\\S+) - ([45]\\d\\d)$/);",
+    "    if (!m) continue;",
+    "    const key = `${m[1]} ${m[2]}`;",
+    "    const into = SCENARIO === \"gloas\" && m[2] === \"410\" && GONE_FROM_GLOAS.has(m[1]) ? gone : counts;",
+    "    into.set(key, (into.get(key) ?? 0) + 1);",
+    "  }",
+    "  const list = (map) => [...map].map(([k, v]) => `${k} x${v}`).join(\", \");",
+    "  if (counts.size > 0) {",
+    "    const n = [...counts.values()].reduce((a, b) => a + b, 0);",
+    "    fail(`${who}: ${n} REST API error responses (${list(counts)})`);",
+    "  }",
+    "  if (gone.size > 0) notes.push(`${who}: deprecated from gloas, answered 410 (${list(gone)})`);",
+    "};",
+    "// the beacon node warns about things a small devnet cannot avoid, only its errors are judged, the validator client is",
+    "// judged on warnings too"
+   ]
+  },
+  {
+   "path": "packages/validator/src/metrics.ts",
+   "startLine": 115,
+   "endLine": 138,
+   "terms": [
+    "system",
+    "vc",
+    "published",
+    "prepare",
+    "commit",
+    "register"
+   ],
+   "blobOid": "c3a3a64ef0817745270a8e57ea0774505edc6316",
+   "snippet": [
+    "      buckets: [-3, -1, 0, 1, 2, 3, 6, 12],",
+    "    }),",
+    "",
+    "    // Min wait time it 0. CallProduceBlock step is a bit redundant since it must be 0, but let's check",
+    "    proposerStepCallProduceBlock: register.histogram({",
+    "      name: \"vc_proposer_step_call_produce_block_seconds\",",
+    "      help: \"Time between start of slot and call produce block\",",
+    "      buckets: [0.5, 1, 2, 3, 6, 8],",
+    "    }),",
+    "    proposerStepCallPublishBlock: register.histogram({",
+    "      name: \"vc_proposer_step_call_publish_block_seconds\",",
+    "      help: \"Time between start of slot and call publish block\",",
+    "      buckets: [0.5, 1, 2, 3, 6, 8],",
+    "    }),",
+    "",
+    "    // AttestationService",
+    "",
+    "    publishedAttestations: register.gauge({",
+    "      name: \"vc_published_attestations_total\",",
+    "      help: \"Total published attestations\",",
+    "    }),",
+    "",
+    "    publishedAggregates: register.gauge({",
+    "      name: \"vc_published_aggregates_total\","
+   ]
+  },
+  {
+   "path": "packages/validator/src/services/prepareBeaconProposer.ts",
+   "startLine": 114,
+   "endLine": 127,
+   "terms": [
+    "registrations",
+    "vc",
+    "published",
+    "prepare",
+    "register",
+    "call"
+   ],
+   "blobOid": "65e8ab51ab99fc82686c1c7ed87038e9c03eb7c8",
+   "snippet": [
+    "              return validatorStore.getValidatorRegistration(pubkeyHex, {feeRecipient, gasLimit}, slot);",
+    "            })",
+    "          );",
+    "          (await api.validator.registerValidator({registrations})).assertOk();",
+    "          logger.info(\"Published validator registrations to builder\", {epoch, count: registrations.length});",
+    "        } catch (e) {",
+    "          logger.error(\"Failed to publish validator registrations to builder\", {epoch}, e as Error);",
+    "        }",
+    "      }",
+    "    }",
+    "  }",
+    "",
+    "  clock.runEveryEpoch(registerValidator);",
+    "}"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,91 @@
+{
+ "schemaVersion": 1,
+ "kind": "full",
+ "repo": "apache/druid",
+ "issue": 9377,
+ "title": "URI lookups should support HTTP",
+ "commitSha": "ad777dc27bd25be474c3ce5b22d6a0902f7ab824",
+ "promptVersion": "brief-1.1.0",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "createdAt": "2026-12-28T19:43:03.987540Z",
+ "issueUpdatedAt": "2023-05-24T09:36:27Z",
+ "summary": "The issue is that URI lookups currently reject HTTP schemes. The validation lives in the URI handling classes, especially where URI schemes are checked and where UriExtractionNamespace constructs its URI.",
+ "files": [
+  {
+   "path": "extensions-core/lookups-cached-global/src/main/java/org/apache/druid/query/lookup/namespace/UriExtractionNamespace.java",
+   "role": "read",
+   "startLine": 86,
+   "endLine": 121,
+   "why": "The constructor validates the provided URI/uriPrefix and throws IAE for unsupported schemes; understanding this logic is key to allowing HTTP.",
+   "blobOid": "d342e7afa27a348bde9e7c3a8b22e7b8d71970f3",
+   "snippet": [
+    "  public UriExtractionNamespace(",
+    "      @JsonProperty(value = \"uri\", required = false)",
+    "          URI uri,",
+    "      @JsonProperty(value = \"uriPrefix\", required = false)",
+    "          URI uriPrefix,",
+    "      @JsonProperty(value = \"fileRegex\", required = false)",
+    "          String fileRegex,",
+    "      @JsonProperty(value = \"namespaceParseSpec\", required = true)",
+    "          FlatDataParser namespaceParseSpec,",
+    "      @Min(0) @JsonProperty(value = \"pollPeriod\", required = false) @Nullable",
+    "          Period pollPeriod,",
+    "      @Deprecated",
+    "      @JsonProperty(value = \"versionRegex\", required = false)",
+    "          String versionRegex,",
+    "      @JsonProperty(value = \"maxHeapPercentage\") @Nullable",
+    "          Long maxHeapPercentage",
+    "  )",
+    "  {",
+    "    this.uri = uri;",
+    "    this.uriPrefix = uriPrefix;",
+    "    if ((uri != null) == (uriPrefix != null)) {",
+    "      throw new IAE(\"Either uri xor uriPrefix required\");",
+    "    }",
+    "    this.namespaceParseSpec = Preconditions.checkNotNull(namespaceParseSpec, \"namespaceParseSpec\");",
+    "    if (pollPeriod == null) {",
+    "      // Warning because if UriExtractionNamespace is being used for lookups, any updates to the database will not",
+    "      // be picked up after the node starts. So for use casses where nodes start at different times (like streaming",
+    "      // ingestion with peons) there can be data inconsistencies across the cluster.",
+    "      LOG.warn(\"No pollPeriod configured for UriExtractionNamespace - entries will be loaded only once at startup\");",
+    "      this.pollPeriod = Period.ZERO;",
+    "    } else {",
+    "      this.pollPeriod = pollPeriod;",
+    "    }",
+    "    this.fileRegex = fileRegex == null ? versionRegex : fileRegex;",
+    "    if (fileRegex != null && versionRegex != null) {",
+    "      throw new IAE(\"Cannot specify both versionRegex and fileRegex. versionRegex is deprecated\");"
+   ]
+  },
+  {
+   "path": "processing/src/main/java/org/apache/druid/data/input/impl/CloudObjectLocation.java",
+   "role": "change",
+   "startLine": 51,
+   "endLine": 56,
+   "why": "validateUriScheme currently rejects schemes other than the expected ones; adjusting it to accept \"http\" (and possibly \"https\") will enable HTTP lookups.",
+   "blobOid": "9dc5c959dde80f26a37ce3c29f94b45ee3b4edfc",
+   "snippet": [
+    "  public static URI validateUriScheme(String scheme, URI uri)",
+    "  {",
+    "    if (!scheme.equalsIgnoreCase(uri.getScheme())) {",
+    "      throw new IAE(\"Invalid URI scheme [%s] must be [%s]\", uri.toString(), scheme);",
+    "    }",
+    "    return uri;"
+   ]
+  }
+ ],
+ "flow": [
+  "A lookup request creates a UriExtractionNamespace instance.",
+  "The constructor checks the URI/uriPrefix and may call validateUriScheme.",
+  "validateUriScheme throws IAE if the scheme is not allowed.",
+  "If the scheme passes, the lookup proceeds to fetch data via URIDataPuller."
+ ],
+ "steps": [
+  "Open UriExtractionNamespace.java and locate the constructor around line 86 to see how it validates the URI.",
+  "Find where it calls or relies on scheme validation (it may delegate to CloudObjectLocation.validateUriScheme).",
+  "Open CloudObjectLocation.java and examine the validateUriScheme method at lines 51‑56.",
+  "Modify the method to include \"http\" (and optionally \"https\") as accepted schemes instead of rejecting them.",
+  "Re‑run the tests or start the server to confirm that lookups using HTTP URIs no longer throw an IAE."
+ ]
+}

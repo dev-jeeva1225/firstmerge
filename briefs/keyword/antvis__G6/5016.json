@@ -1,0 +1,121 @@
+{
+ "schemaVersion": 1,
+ "kind": "keyword",
+ "repo": "antvis/G6",
+ "issue": 5016,
+ "title": "dagre布局的同层级节点问题",
+ "commitSha": "6325e500a9dc321d5fb99bafcfe1454381d4d737",
+ "createdAt": "2026-12-28T19:48:45.105581Z",
+ "files": [
+  {
+   "path": "playwright.config.ts",
+   "startLine": 1,
+   "endLine": 24,
+   "terms": [
+    "firefox",
+    "safari",
+    "chrome",
+    "google",
+    "github",
+    "undefined"
+   ],
+   "blobOid": "c1ee7dd59e3f9e5aa649258cc0b3176638212ec6",
+   "snippet": [
+    "import { defineConfig, devices } from '@playwright/test';",
+    "",
+    "/**",
+    " * Read environment variables from file.",
+    " * https://github.com/motdotla/dotenv",
+    " */",
+    "// import dotenv from 'dotenv';",
+    "// dotenv.config({ path: path.resolve(__dirname, '.env') });",
+    "",
+    "/**",
+    " * See https://playwright.dev/docs/test-configuration.",
+    " */",
+    "export default defineConfig({",
+    "  testDir: './tests',",
+    "  /* Run tests in files in parallel */",
+    "  fullyParallel: true,",
+    "  /* Fail the build on CI if you accidentally left test.only in the source code. */",
+    "  forbidOnly: !!process.env.CI,",
+    "  /* Retry on CI only */",
+    "  retries: process.env.CI ? 5 : 0,",
+    "  /* Opt out of parallel tests on CI. */",
+    "  workers: process.env.CI ? 1 : undefined,",
+    "  /* Reporter to use. See https://playwright.dev/docs/test-reporters */",
+    "  reporter: 'html',"
+   ]
+  },
+  {
+   "path": "packages/site/astro.config.mjs",
+   "startLine": 18,
+   "endLine": 41,
+   "terms": [
+    "94",
+    "google",
+    "antvis",
+    "github",
+    "react",
+    "order"
+   ],
+   "blobOid": "dde1727461f86392a365a433a8299177bf38e08b",
+   "snippet": [
+    "      zh: 'G6 是一个简单、易用、完备的图可视化引擎，它在高定制能力的基础上，提供了一系列设计优雅、便于使用的图可视化解决方案。能帮助开发者搭建属于自己的图可视化、图分析、或图编辑器应用。',",
+    "      en: 'G6 is a graph visualization framework with simplicity and convenience. Based on the ability of customization, it provides elegant graph visualization solutions, helping developers build applications for graph visualization, analysis, and editing.',",
+    "    },",
+    "    origin: 'https://g6.antv.antgroup.com',",
+    "    repository: 'https://github.com/antvis/G6',",
+    "    verification: {",
+    "      'google-site-verification': 'D2DFQzn8bn6vTvIqonu0FSFoF-y5ZihUR9WYteGI684',",
+    "    },",
+    "    favicon: 'https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*7svFR6wkPMoAAAAAAAAAAAAADmJ7AQ/original',",
+    "    logo: 'https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*A-lcQbVTpjwAAAAAAAAAAAAADmJ7AQ/original',",
+    "    locales: ['zh', 'en'],",
+    "    defaultLocale: 'zh',",
+    "  },",
+    "  content: {",
+    "    docs: './docs',",
+    "    examples: './examples',",
+    "    edit: {",
+    "      branch: 'v5',",
+    "      path: 'packages/site/docs',",
+    "    },",
+    "    sidebar: {",
+    "      'manual/getting-started': {",
+    "        zh: '开始使用',",
+    "        en: 'Getting Started',"
+   ]
+  },
+  {
+   "path": "packages/site/examples/layout/dagre/demo/antv-dagre.js",
+   "startLine": 62,
+   "endLine": 75,
+   "terms": [
+    "rankdir",
+    "ranksep",
+    "nodesep",
+    "dagre",
+    "align",
+    "layout"
+   ],
+   "blobOid": "302dfe2f86faf496e8ce6a131dde385b88b25625",
+   "snippet": [
+    "addPanel((gui) => {",
+    "  const config = { layout: 'default' };",
+    "  const layouts = {",
+    "    default: { type: 'antv-dagre', nodesep: 100, ranksep: 70, controlPoints: true },",
+    "    LR: { type: 'antv-dagre', rankdir: 'LR', align: 'DL', nodesep: 50, ranksep: 70, controlPoints: true },",
+    "    'LR&UL': { type: 'antv-dagre', rankdir: 'LR', align: 'UL', controlPoints: true, nodesep: 50, ranksep: 70 },",
+    "  };",
+    "",
+    "  gui.add(config, 'layout', Object.keys(layouts)).onChange(async (layout) => {",
+    "    graph.setLayout(layouts[layout]);",
+    "    await graph.layout();",
+    "    graph.fitCenter();",
+    "  });",
+    "});"
+   ]
+  }
+ ]
+}

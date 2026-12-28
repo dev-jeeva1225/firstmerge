@@ -1,0 +1,112 @@
+{
+ "schemaVersion": 1,
+ "kind": "keyword",
+ "repo": "visjs/vis-network",
+ "issue": 46,
+ "title": "multi-touch support",
+ "commitSha": "a6f4db43f08b9f6c8193b0d10c60824969fa6264",
+ "createdAt": "2026-12-28T19:48:43.153131Z",
+ "files": [
+  {
+   "path": "lib/network/modules/InteractionHandler.js",
+   "startLine": 165,
+   "endLine": 188,
+   "terms": [
+    "dragging",
+    "touch",
+    "multi",
+    "multiple",
+    "request",
+    "current"
+   ],
+   "blobOid": "e843b96df2466f8315e1c419d7e3b5e546cdbcf9",
+   "snippet": [
+    "    this.selectionHandler.generateClickEvent(\"doubleClick\", event, pointer);",
+    "  }",
+    "",
+    "  /**",
+    "   * handle long tap event: multi select nodes",
+    "   * @param {Event} event",
+    "   * @private",
+    "   */",
+    "  onHold(event) {",
+    "    const pointer = this.getPointer(event.center);",
+    "    const multiselect = this.selectionHandler.options.multiselect;",
+    "",
+    "    this.checkSelectionChanges(pointer, multiselect);",
+    "",
+    "    this.selectionHandler.commitAndEmit(pointer, event);",
+    "    this.selectionHandler.generateClickEvent(\"click\", event, pointer);",
+    "    this.selectionHandler.generateClickEvent(\"hold\", event, pointer);",
+    "  }",
+    "",
+    "  /**",
+    "   * handle the release of the screen",
+    "   * @param {Event} event",
+    "   * @private",
+    "   */"
+   ]
+  },
+  {
+   "path": "common-docs-files/js/ie-emulation-modes-warning.js",
+   "startLine": 45,
+   "endLine": 51,
+   "terms": [
+    "haven",
+    "versions",
+    "please",
+    "ignore"
+   ],
+   "blobOid": "896ed6225b55f883d6c05282aa5594e31c6b518e",
+   "snippet": [
+    "  }",
+    "  var nonEmulated = actualNonEmulatedIEMajorVersion()",
+    "",
+    "  if (emulated !== nonEmulated) {",
+    "    window.alert('WARNING: You appear to be using IE' + nonEmulated + ' in IE' + emulated + ' emulation mode.\\nIE emulation modes can behave significantly differently from ACTUAL older versions of IE.\\nPLEASE DON\\'T FILE BOOTSTRAP BUGS based on testing in IE emulation modes!')",
+    "  }",
+    "})();"
+   ]
+  },
+  {
+   "path": "cypress/support/commands/vis-visit-universal.ts",
+   "startLine": 6,
+   "endLine": 29,
+   "terms": [
+    "versions",
+    "request",
+    "current",
+    "support",
+    "add",
+    "nodes"
+   ],
+   "blobOid": "ac48335fffe4084d1feae8268d9fecf709872f16",
+   "snippet": [
+    "  namespace Cypress {",
+    "    interface Chainable<Subject> {",
+    "      /**",
+    "       * Open the universal page.",
+    "       * @param config - Network nodes, edges, options…",
+    "       * @param options - Version constrains.",
+    "       */",
+    "      visVisitUniversal(",
+    "        config?: UniversalNetworkConfig,",
+    "        options?: VisVisitPageOptions,",
+    "      ): Chainable<Subject>;",
+    "    }",
+    "  }",
+    "}",
+    "",
+    "export interface VisVisitPageOptions extends UniversalNetworkConfig {",
+    "  requireNewerVersionThan?: null | string;",
+    "}",
+    "",
+    "/**",
+    " * Load universal page with given version of Vis Network.",
+    " * @param config - Network nodes, edges, options…",
+    " */",
+    "function visitPage(config: UniversalConfig): void {"
+   ]
+  }
+ ]
+}
