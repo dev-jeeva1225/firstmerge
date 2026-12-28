@@ -1,24 +1,11 @@
-import { forceCollide, forceManyBody, forceSimulation, forceX, forceY, type SimulationNodeDatum } from 'd3-force'
 import type { Repo } from '@/lib/catalog'
 import { openIssues } from '@/lib/health'
 
+/** The Pick globe's drawing area (viewBox units), and the label placement it uses (D32). */
 export const SKY_WIDTH = 900
-export const SKY_HEIGHT = 520
+export const SKY_HEIGHT = 640
 
 export type Family = 'jvm' | 'python' | 'web'
-
-/** Where each ecosystem gathers in the sky. */
-const ANCHORS: Record<Family, { x: number; y: number }> = {
-  jvm: { x: SKY_WIDTH * 0.24, y: SKY_HEIGHT * 0.42 },
-  python: { x: SKY_WIDTH * 0.52, y: SKY_HEIGHT * 0.68 },
-  web: { x: SKY_WIDTH * 0.78, y: SKY_HEIGHT * 0.38 },
-}
-
-export const FAMILY_LABEL: Record<Family, { label: string; x: number; y: number }> = {
-  jvm: { label: 'Java · Spring', x: ANCHORS.jvm.x, y: 34 },
-  python: { label: 'Python · FastAPI', x: ANCHORS.python.x, y: SKY_HEIGHT - 16 },
-  web: { label: 'TypeScript · React', x: ANCHORS.web.x, y: 34 },
-}
 
 export function family(repo: Repo): Family {
   const s = new Set(repo.stack)
@@ -31,39 +18,6 @@ export function family(repo: Repo): Family {
 export const radius = (repo: Repo) => Math.min(17, 5 + 2.2 * Math.sqrt(openIssues(repo).length))
 
 export type PlacedRepo = { repo: Repo; x: number; y: number; r: number; family: Family }
-
-type Node = SimulationNodeDatum & { repo: Repo; r: number; family: Family; pull: number }
-
-/**
- * Static force layout, computed once per catalogue. Repos cluster by ecosystem; welcoming
- * repos are pulled harder towards their cluster's core, so the bright ones sit in the middle.
- * d3-force seeds its own random source, so the same catalogue always gives the same sky.
- */
-export function layoutSky(repos: Repo[]): PlacedRepo[] {
-  const nodes: Node[] = [...repos]
-    .sort((a, b) => a.fullName.localeCompare(b.fullName))
-    .map((repo) => ({
-      repo,
-      r: radius(repo),
-      family: family(repo),
-      pull: repo.closedToOutsiders ? 0.012 : 0.02 + ((repo.score ?? 20) / 100) * 0.05,
-    }))
-  const sim = forceSimulation(nodes)
-    .force('x', forceX<Node>((n) => ANCHORS[n.family].x).strength((n) => n.pull))
-    .force('y', forceY<Node>((n) => ANCHORS[n.family].y).strength((n) => n.pull))
-    .force('charge', forceManyBody<Node>().strength(-38))
-    .force('collide', forceCollide<Node>((n) => n.r * 1.5 + 6).iterations(3))
-    .stop()
-  sim.tick(320)
-  const pad = 24
-  return nodes.map((n) => ({
-    repo: n.repo,
-    r: n.r,
-    family: n.family,
-    x: Math.min(SKY_WIDTH - pad, Math.max(pad, n.x ?? 0)),
-    y: Math.min(SKY_HEIGHT - pad - 30, Math.max(pad + 24, n.y ?? 0)), // clear of the family labels
-  }))
-}
 
 export type Label = { fullName: string; text: string; x: number; y: number }
 
