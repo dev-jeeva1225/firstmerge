@@ -50,7 +50,7 @@ Keep the client id and secret for Render only. They are not GitHub secrets.
 ### 4. Render (API)
 
 1. New → **Blueprint** → pick this repository. Render reads `render.yaml` and creates `firstmerge-api` on the free plan.
-   - Every URL value must start exactly with `jdbc:postgresql://` and have no spaces; a plain `postgresql://` string fails at start with `'url' must start with "jdbc"`.
+   - `SPRING_DATASOURCE_URL` (like the `NEON_JDBC_URL` secret) must start exactly with `jdbc:postgresql://` and have no spaces. A plain `postgresql://` string fails at start with `'url' must start with "jdbc"`.
 2. Fill in the values it asks for:
 
    | Key | Value |
