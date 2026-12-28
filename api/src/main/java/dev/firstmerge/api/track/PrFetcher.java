@@ -1,6 +1,7 @@
 package dev.firstmerge.api.track;
 
 import dev.firstmerge.api.github.GitHubGraphQlClient;
+import dev.firstmerge.api.github.GitHubText;
 import dev.firstmerge.api.github.Queries;
 import dev.firstmerge.api.track.TrackedPr.Comment;
 import dev.firstmerge.api.track.TrackedPr.Review;
@@ -83,7 +84,7 @@ class PrFetcher {
 
     private static String text(JsonNode node, String field) {
         JsonNode v = node.path(field);
-        return v.isString() ? v.asString() : null;
+        return v.isString() ? GitHubText.clean(v.asString()) : null;
     }
 
     private static Instant instant(JsonNode node, String field) {

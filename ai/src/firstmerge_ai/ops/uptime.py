@@ -1,6 +1,6 @@
 """Daily check of the live site and API (D29); exit code 1 when anything is wrong.
 
-    uv run python -m firstmerge_ai.ops.uptime --site https://firstmerge.vercel.app \\
+    uv run python -m firstmerge_ai.ops.uptime --site https://firstmerge-one.vercel.app \\
         --api https://firstmerge-api.onrender.com --out report.md
 
 The Uptime workflow turns a failure into a GitHub issue and closes it once the checks pass.

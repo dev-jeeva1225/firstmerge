@@ -6,6 +6,7 @@ import dev.firstmerge.api.catalog.Records.Issue;
 import dev.firstmerge.api.catalog.Records.PullRequest;
 import dev.firstmerge.api.catalog.Records.Repo;
 import dev.firstmerge.api.catalog.Records.SeedRepo;
+import dev.firstmerge.api.github.GitHubText;
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
@@ -41,7 +42,7 @@ final class GitHubMapper {
 
     static Issue issue(JsonNode n, long repoId, ClaimDetector claims, Instant now) {
         List<String> labels = new ArrayList<>();
-        n.path("labels").path("nodes").forEach(l -> labels.add(l.path("name").asString()));
+        n.path("labels").path("nodes").forEach(l -> labels.add(GitHubText.clean(l.path("name").asString())));
         JsonNode assignees = n.path("assignees").path("nodes");
         String assignee = assignees.isArray() && !assignees.isEmpty() ? assignees.get(0).path("login").asString() : null;
         List<Comment> comments = new ArrayList<>();
@@ -52,7 +53,7 @@ final class GitHubMapper {
                 n.path("databaseId").asLong(),
                 repoId,
                 n.path("number").asInt(),
-                n.path("title").asString(),
+                GitHubText.clean(n.path("title").asString()),
                 body == null ? null : body.substring(0, Math.min(body.length(), BODY_EXCERPT)),
                 labels,
                 assignee,
@@ -123,6 +124,6 @@ final class GitHubMapper {
 
     private static String text(JsonNode node, String field) {
         JsonNode v = node.path(field);
-        return v.isNull() || v.isMissingNode() ? null : v.asString();
+        return v.isNull() || v.isMissingNode() ? null : GitHubText.clean(v.asString());
     }
 }
