@@ -19,6 +19,7 @@ Related documents: [HLD.md](HLD.md) (the whole system), [LLD-api.md](LLD-api.md)
 11. [Testing](#11-testing)
 12. [How to extend](#12-how-to-extend)
 13. [Browser storage and cookies reference](#13-browser-storage-and-cookies-reference)
+14. [System design concepts in this document](#system-design-concepts-in-this-document)
 
 ---
 
@@ -50,7 +51,7 @@ flowchart LR
   - `Header` mounts the lazy `Account` chunk only when the hint is set (`web/src/components/Header.tsx`).
   - `MergeScreen` runs its query with `enabled: signedIn` (`web/src/screens/MergeScreen.tsx`).
   - `ProfileScreen` asks `/api/me` only when signed in, and `/api/me/profile` only for the owner (`web/src/screens/ProfileScreen.tsx`).
-  - `TrackForm` and `PrivacyScreen` show a sign-in link instead of calling the API without the hint.
+  - `TrackForm` ("Sign in with GitHub to track it") and `PrivacyScreen` (`SignInLink`) show a sign-in link instead of calling the API without the hint.
 - **Same origin.** The browser always calls relative paths (`/api/...`). Locally the Vite dev server proxies them to `http://localhost:8080` (`web/vite.config.ts`). In production `web/vercel.json` rewrites them to `https://__API_ORIGIN__/...`, and the deploy fills in the host (D31). So the session cookie is first-party, `SameSite=Lax` works, and the CSP can say `connect-src 'self'` (D22, D27).
 - **Preloading never calls the API.** The preloader loads only code chunks and static tour files (`preload()` in `web/src/App.tsx`, D33).
 
@@ -100,7 +101,9 @@ There is no router library, no state library, no 3D library and no confetti libr
 
 ### Bundle budget and code splitting
 
-The rule: **the main chunk stays under 150 kB gzip** (`web/CLAUDE.md`). Recorded sizes: 144 kB after `zod/mini` and `LazyMotion` (D15), 149 kB with the tour screen split out (D20), 124 kB after Motion features moved after first paint (D22), 122.6 kB after d3-force was removed (D32).
+The rule: **the main chunk stays under 150 kB gzip** (`web/CLAUDE.md`). Sizes recorded in the decision log: 144 kB after `zod/mini` and `LazyMotion` (D15), 149 kB with the tour screen split out (D20), 124 kB after Motion features moved after first paint (D22), 122.6 kB after d3-force was removed (D32).
+
+Current size (measured with `npm run build` on 2026-12-29): the main chunk `dist/assets/index-*.js` is 392.2 kB raw and **124.4 kB gzip**. The `motion-features` chunk is 27.2 kB gzip, Shiki's `core` is 39.9 kB and its JavaScript regex engine 23.9 kB, all loaded later. Vite also warns that one chunk is over 500 kB raw: that is Shiki's `cpp` grammar (798 kB raw, 60.9 kB gzip), which loads only when a tour shows a C++ file.
 
 How the budget is held:
 
@@ -114,7 +117,7 @@ How the budget is held:
 | Shiki and each grammar are separate lazy imports | `web/src/lib/highlight.ts`, imported dynamically from `web/src/components/CodeView.tsx` |
 | Shiki's JavaScript regex engine, not WebAssembly | avoids a 600 kB download (`highlight.ts`, D20) |
 | The globe is plain SVG and vector math | `web/src/lib/globe.ts`, no three.js (D32) |
-| Confetti is about 60 lines of canvas | `web/src/lib/confetti.ts` (D26) |
+| Confetti is one canvas function of about 55 lines (140 pieces, 2.6 s) | `confetti()` in `web/src/lib/confetti.ts` (D26) |
 
 ---
 
@@ -130,6 +133,7 @@ web/
     favicon.svg, og.png
     data/catalog.json            Committed snapshot for local work
     data/briefs/ready.json       Which issues have a tour or keyword page
+    data/briefs/index.json       The batch job's own index; the web app never reads it
     data/briefs/<owner>__<repo>/<n>.json          Full AI tours
     data/briefs/keyword/<owner>__<repo>/<n>.json  Keyword pages
     data/profiles/<login>.json   Production only; git-ignored by rule, never committed
@@ -185,11 +189,11 @@ web/
 |---|---|
 | `route.ts` | Routes, `parseRoute`, path builders, `navigate`, view transitions, `setPreloader`, `prefetch`, `useRoute`, `onLinkClick`, `pickPath` |
 | `catalog.ts` | Catalogue schema, `SCHEMA_VERSION`, `STACKS`, `parseCatalog`, `fetchCatalog`, GitHub URL helpers |
-| `brief.ts` | Brief, keyword page and `ready.json` schemas, `BRIEF_SCHEMA_VERSION`, `fetchReady`, `fetchTour`, `blobUrl` |
-| `profile.ts` | Profile schema, `fetchProfile` (static), `fetchMyProfile` / `setProfilePublic` (API), share helpers |
+| `brief.ts` | Brief, keyword page and `ready.json` schemas, `BRIEF_SCHEMA_VERSION`, `parseReady`, `NO_TOURS`, `briefKey`, `fetchReady`, `fetchTour`, `blobUrl`, `briefIssueUrl` |
+| `profile.ts` | Profile schema, `PROFILE_SCHEMA_VERSION`, `fetchProfile` (static), `fetchMyProfile` / `setProfilePublic` (API), share helpers `profileUrl`, `linkedInShareUrl`, `daysToMerge` |
 | `track.ts` | Tracked PR schema, `fetchTracked`, `trackPr`, `refreshPr`, `stopTracking`, `looksLikePrUrl` |
 | `auth.ts` | Hint cookie, `fetchMe`, `api()` wrapper, `ServerAsleep`, `ApiError`, sign-in return path, `signOut`, `deleteMyData` |
-| `health.ts` | Tiers, ranking, default repo, best issue, number formatting |
+| `health.ts` | `TIERS`, `tier()`, ranking, default repo, best issue, number formatting |
 | `globe.ts` | Sphere placement, rotation, projection, grid, flight-path arcs, nearest repos |
 | `layout.ts` | Globe canvas size, ecosystem `family()`, dot `radius()`, greedy `placeLabels()` |
 | `colors.ts` | `TIER_COLOR` per tier |
@@ -248,7 +252,7 @@ Every route must serve `index.html`. Vite does this in dev. In production `web/v
 
 `transition(path, change)`:
 
-- If the browser has no `document.startViewTransition`, or the user prefers reduced motion, it calls `change()` at once.
+- If the browser has no `document.startViewTransition`, the user prefers reduced motion, or `matchMedia` is missing (treated as reduced), it calls `change()` at once.
 - Otherwise it calls the preloader for the target route, and waits for it or for `PRELOAD_WAIT_MS` (400 ms), whichever comes first. A failed preload is swallowed.
 - Then it calls `startViewTransition`, runs `change` inside `flushSync`, and waits 40 ms with a timer, so a lazy screen that renders one task after its chunk resolves is in the new snapshot.
 
@@ -273,7 +277,7 @@ The CSS in `index.css` animates `::view-transition-old(root)` (fade up and out, 
 
 ### `pickPath()`: the way back to Pick
 
-`pickPath()` returns `/` plus the query the visitor last had on Pick (for example `/?stacks=Java&repo=acme/app`). "All issues" links on Understand, Build (no tour), Privacy, Profile and Merge use it, so the visitor returns to the same stacks and repo.
+`pickPath()` returns `/` plus the query the visitor last had on Pick (for example `/?stacks=Java&repo=acme/app`). The "All issues" links on Understand, Build (no tour) and Privacy use it, and so do "pick an issue first" on Merge and "Find your first issue" on Profile, so the visitor returns to the same stacks and repo. `pickSearch` is a module variable: it is lost on a full page load.
 
 ### Sequence: a click from the best match to Understand
 
@@ -296,11 +300,12 @@ sequenceDiagram
     U->>L: click
     L->>R: navigate(path)
     R->>R: save pickSearch if on /
-    R->>A: preloader(route) again (cached)
+    Note over R: No view transitions or reduced motion: change() at once, skip the rest
+    R->>A: preloader(route) again (chunk and fresh tour already cached)
     R->>R: wait for ready or 400 ms
-    R->>B: startViewTransition
-    B->>R: flushSync(pushState, fm:navigate, scrollTo top)
-    R->>R: wait 40 ms
+    R->>B: startViewTransition(callback)
+    B->>R: callback runs flushSync(pushState, fm:navigate, scrollTo top)
+    R->>R: wait 40 ms (setTimeout)
     B-->>U: old page fades out, new page rises in
 ```
 
@@ -328,7 +333,7 @@ Committed data is for local work only. The repo commits a real catalogue snapsho
 |---|---|---|
 | `SCHEMA_VERSION = 1` | `lib/catalog.ts` | `ExportJob.SCHEMA_VERSION` in the API |
 | `BRIEF_SCHEMA_VERSION = 1` | `lib/brief.ts` | `SCHEMA_VERSION` in `ai/.../brief/store.py` |
-| `PROFILE_SCHEMA_VERSION = 1` | `lib/profile.ts` | the export job's profile version |
+| `PROFILE_SCHEMA_VERSION = 1` | `lib/profile.ts` | `Profile.SCHEMA_VERSION` in the API (`api/.../profile/Profile.java`) |
 
 Each is a `z.literal`, so a file from another version fails to parse. An old cached app never misreads a new file (D14). Change a version on both sides in the same PR.
 
@@ -348,27 +353,27 @@ All schemas use `zod/mini` (functional `.check(...)` style).
 
 - `BriefSchema` (full tour): `schemaVersion`, optional `kind: 'full'`, `repo`, `issue`, `title`, `commitSha` (40 hex), `promptVersion`, `provider`, `model`, `createdAt` (ISO with offset), `summary` (1..400 chars), `files` (1..4), `flow` (1..6 lines), `steps` (1..7 lines).
 - `BriefFileSchema`: `path` (relative, no leading `/`, no `..` segment, ≤ 300), `role: 'change' | 'read'`, `startLine`, `endLine` (refined `endLine ≥ startLine`), `why`, `blobOid` (40 hex), `snippet` (≤ 80 lines of ≤ 400 chars).
-- `KeywordSchema`: `kind: 'keyword'`, `repo`, `issue`, `title`, `commitSha`, `createdAt`, `files` (1..5), each with `path`, `startLine`, `endLine`, `terms` (≤ 12), `blobOid`, `snippet`.
-- `ReadySchema`: `briefs: string[]`, optional `keyword: string[]`. `parseReady` keeps only keys matching `owner/repo#n` and removes keyword keys that also have a full tour. Result: `Tours = { full: Set, keyword: Set }`.
+- `KeywordSchema`: `schemaVersion`, `kind: 'keyword'`, `repo`, `issue`, `title`, `commitSha`, `createdAt`, `files` (1..5), each with `path`, `startLine`, `endLine` (same refine), `terms` (≤ 12, each ≤ 60 chars), `blobOid`, `snippet`.
+- `ReadySchema`: `schemaVersion`, `briefs: string[]`, optional `keyword: string[]`. `parseReady` keeps only keys matching `owner/repo#n` and removes keyword keys that also have a full tour. Result: `Tours = { full: Set, keyword: Set }`.
 - `fetchTour(repo, issue)` tries the full brief, then the keyword page, else returns `null`. It throws if the file's `repo` or `issue` differ from what was asked ("Tour does not match this issue").
 - A 404, or a `text/html` response (a dev server or catch-all rewrite answering a missing file with `index.html`), means "no such file", not an error. `fetchReady` returns `NO_TOURS` in that case.
 - `blobUrl()` builds a GitHub permalink to the cited lines at `commitSha`, with each path segment URL-encoded.
 
 **Profiles (`lib/profile.ts`)**
 
-- `ProfileSchema`: `schemaVersion`, `login` (`^[A-Za-z0-9-]{1,39}$`), `name | null`, `avatarUrl | null` (must start with `https://avatars.githubusercontent.com/`), `firstMergedAt | null`, `merged` (≤ 50).
-- `MergedPrSchema`: `repo`, `number`, `title` (≤ 310), `url` (must start with `https://github.com/`), `createdAt`, `mergedAt`, `additions`, `deletions`, `changedFiles`, `reviews`.
+- `ProfileSchema`: `schemaVersion`, `login` (`LOGIN` = `^[A-Za-z0-9-]{1,39}$`), `name | null` (≤ 255), `avatarUrl | null` (must start with `https://avatars.githubusercontent.com/`, ≤ 500), `firstMergedAt | null`, `merged` (≤ 50).
+- `MergedPrSchema`: `repo`, `number`, `title` (≤ 310), `url` (must start with `https://github.com/`, ≤ 500), `createdAt`, `mergedAt`, `additions`, `deletions`, `changedFiles`, `reviews` (a count).
 - `fetchProfile` refuses an invalid login without a request, lowercases the file name, treats 404 or HTML as "no profile", and returns `null` if the file's login differs.
 - `MyProfileSchema` (API): `{ isPublic, profile }`.
 
 **Tracked PRs (`lib/track.ts`, API only)**
 
 - `TrackedPrSchema`: `id`, `repo`, `number`, `title`, `url` (GitHub only), `state: OPEN | MERGED | CLOSED`, `draft`, `reviewDecision | null`, `checks | null`, `issueNumber | null`, size fields, dates, `mergedBy | null`, `reviews` (≤ 20), `lastSyncedAt`.
-- `ReviewSchema`: `author`, `state | null`, `at`, `body | null` (≤ 4100), `url | null`, `comments` (≤ 20, each `path`, `line`, `body`, `url`), and `explanation`.
-- `explanation` is wrapped in `z.catch(..., undefined)`: a malformed LLM explanation is dropped alone and never fails the PR list (D24). `ExplanationSchema`: `summary` (1..400) and up to 5 `actions` of `{ text, comment: positive int | null }`.
+- `ReviewSchema`: `author` (≤ 39), `state | null`, `at`, `body | null` (≤ 4100), `url | null`, `comments` (≤ 20, each `path | null` (≤ 300), `line | null`, `body | null` (≤ 4100), `url | null`), and `explanation`.
+- `explanation` is `z.optional(z.catch(z.optional(ExplanationSchema), undefined))`: a malformed LLM explanation is dropped alone and never fails the PR list (D24). `ExplanationSchema`: `summary` (1..400) and up to 5 `actions` of `{ text, comment: positive int | null }`.
 - `looksLikePrUrl()` mirrors the API's PR link check, so a typo is caught before a round trip.
 
-**Me (`lib/auth.ts`)**: `MeSchema` = `login`, `name | null`, `avatarUrl | null` (must be `https://`).
+**Me (`lib/auth.ts`)**: `MeSchema` = `login` (`^[A-Za-z0-9-]{1,39}$`), `name | null` (≤ 255), `avatarUrl | null` (must start with `https://`).
 
 ### TanStack Query
 
@@ -381,9 +386,9 @@ One `QueryClient` in `App.tsx`: `staleTime` 10 minutes, `retry: 2`, `refetchOnWi
 | `['tour', repo, issue]` | `fetchTour` | static | defaults | `UnderstandScreen`, `BuildScreen`, `preload()` |
 | `['tokens', cacheKey, path, startLine]` | `tokenize` (Shiki) | in-browser | `staleTime: Infinity` | `CodeView` |
 | `['profile', login lowercased]` | `fetchProfile` | static | defaults | `ProfileScreen` |
-| `['me']` | `fetchMe` | API | `Account`: retry while `ServerAsleep` up to 6 times, every 10 s, `staleTime` 5 min | `Account`, `PrCard`, `ProfileScreen` |
+| `['me']` | `fetchMe` | API | `Account`: retry while `ServerAsleep` up to 6 times, every 10 s, `staleTime` 5 min. `ProfileScreen`: `enabled: signedIn`, otherwise defaults. `PrCard`: defaults (it is mounted only when signed in) | `Account`, `PrCard`, `ProfileScreen` |
 | `['prs']` | `fetchTracked` | API | `enabled: signedIn`, retry while `ServerAsleep` up to 6 times, 10 s apart, `staleTime` 60 s | `MergeScreen` |
-| `['my-profile']` | `fetchMyProfile` | API | `enabled: isOwner` on Profile | `ProfileScreen`, `ShareDialog` |
+| `['my-profile']` | `fetchMyProfile` | API | `enabled: isOwner` on Profile; always on inside `ShareDialog` (opened only by a signed-in owner) | `ProfileScreen`, `ShareDialog` |
 
 Mutations: `trackPr` (then invalidate `['prs']` and `navigate('/merge')`), `refreshPr` and `stopTracking` (both write the result into `['prs']` with `setQueryData`), `setProfilePublic` (writes `['my-profile']`).
 
@@ -415,12 +420,12 @@ flowchart TB
     Build -->|"if no brief"| KW
     Build -.->|"cache only"| CAT
     Build -->|"TrackForm POST"| PRS
-    Merge --> PRS
+    Merge -->|"GET, POST, refresh, DELETE"| PRS
     Merge --> ME
-    Merge -->|"ShareDialog"| MYP
+    Merge -->|"ShareDialog GET, PUT"| MYP
     Profile --> PROF
     Profile -->|"if signed in"| ME
-    Profile -->|"owner only"| MYP
+    Profile -->|"owner only, GET, PUT"| MYP
     Privacy -->|"delete"| DEL
     Header["Header / Account"] --> ME
     Header --> OUT
@@ -472,9 +477,9 @@ See section 7 for ranking and the globe. In short:
 
 - **Reads:** `['tour', repo, issue]` (for the title and to know whether a tour exists) and the cached `['catalog']` (title fallback, never fetched).
 - **Back link:** "Back to the code tour" when a tour exists; "All issues" (`pickPath()`) when the tour query succeeded with `null` (D34).
-- **Claim card:** a fixed comment, "Hi! I would like to work on #N. My plan: [one sentence in your own words]. Is it OK if I take it?". The plan is left for the user (D23). "Copy comment" uses `navigator.clipboard`; a blocked clipboard leaves the text on screen to select. An `aria-live` region says "Comment copied".
+- **Claim card:** a fixed comment, "Hi! I would like to work on #N. My plan: [one sentence in your own words]. Is it OK if I take it?". The plan is left for the user (D23). "Copy comment" uses `navigator.clipboard`; the button shows "Copied" for 2 s, and a blocked clipboard leaves the text on screen to select. An `aria-live` region says "Comment copied".
 - **Checklist:** six steps from `STEPS(issue, hasTour)`. Step 4 changes with `hasTour`: "Make the change in the files from the Understand step…" or "Find the code the issue talks about (search the repo…)…".
-- **Local storage:** `fm_build:<owner>/<repo>#<n>`, a JSON array of booleans.
+- **Local storage:** `fm_build:<owner>/<repo>#<n>`, a JSON array of booleans. A broken stored value is read as "nothing ticked". The write is not wrapped in `try`, unlike `urlState.ts`, so a browser that refuses storage throws on a tick.
 - **Track section:** `TrackForm` (see section 8).
 - **Document title:** `Build #<n> <repo> · FirstMerge`.
 
@@ -489,7 +494,7 @@ See section 7 for ranking and the globe. In short:
 - **PrCard timeline:** opened (size, linked issue, draft), checks (`SUCCESS`, `FAILURE`/`ERROR`, otherwise running), each review, merged ("by @user") or closed. `StateBadge`: Merged, Closed, Changes requested, Approved, Open.
 - **Reviews:** the maintainer's body and inline comments are shown in `Said` blocks as plain text (`whitespace-pre-wrap`), numbered "Comment N · path:line" to match the explainer. Above them, `PlainWords` shows the LLM explanation, labelled "In plain words" and "Written by AI from the review. If they differ, the review wins." `WithNames` splits on backticks and renders odd parts as `<code>` text; nothing else is interpreted (D24).
 - **Actions:** Refresh (open PRs only, `POST /api/me/prs/{id}/refresh`), Stop tracking (`DELETE /api/me/prs/{id}`), Share your merge (merged PRs, once `['me']` has loaded) → `ShareDialog`. Errors show inline as `role="alert"`.
-- **Confetti:** when the list contains a merged PR this browser has not celebrated, `confetti()` runs once. IDs are stored in `fm_celebrated` (last 50). Skipped under reduced motion.
+- **Confetti:** when the list contains a merged PR this browser has not celebrated, `confetti()` runs once. IDs are stored in `fm_celebrated` (last 50) by `firstTimeMerged()`. Under reduced motion the IDs are still recorded, but nothing is drawn.
 - **First merge:** the earliest `mergedAt` gets `first` on the share card ("First merged PR").
 - **Document title:** `Your pull requests · Merge · FirstMerge`.
 
@@ -568,7 +573,7 @@ The globe is an orthographic projection of points on a unit sphere, drawn as SVG
 
 **Projection.** `project(v, rotation, cx, cy, radius)` returns `x = cx + r.x · radius`, `y = cy - r.y · radius`, `depth = r.z` (1 at front centre, 0 at the rim, -1 at the back) and `front = depth > 0.02`.
 
-**Grid.** `GRID` is parallels at -60, -30, 0, 30, 60 and meridians every 30°, as point lists. `gridPath` draws only the front half (depth > 0).
+**Grid.** `GRID` is five parallels (latitude -60, -30, 0, 30, 60, sampled every 5° of longitude) and six half-meridians (longitude 0, 30, … 150, each from pole to pole, sampled every 5°), as point lists. `gridPath` draws only the points in front (depth > 0), starting a new segment after each hidden run.
 
 **Flight paths.** `arcPoints(a, b, steps = 28)` does a spherical linear interpolation (slerp) from `a` to `b` and lifts the middle off the surface: `h = 1 + lift · sin(πt)`, with `lift = 0.06 + 0.16 · (ω/π)`, so longer arcs lift higher. `arcPath` keeps the points the viewer can see: in front (`z > 0`) or lifted past the outline (`hypot(x, y) > 1`). `chord(a, b)` is the straight-line distance. `nearest(from, all, count, minChord)` returns the closest repos, skipping any nearer than `minChord`.
 
@@ -582,21 +587,21 @@ The globe is an orthographic projection of points on a unit sphere, drawn as SVG
   3. Momentum after a drag: yaw += velocity, velocity × 0.94 per frame, until under 0.0004.
   4. Idle spin: yaw += `SPIN` (0.0017 rad per frame, about one turn a minute), and pitch eases towards 0.18. Paused while a mouse is over the globe or the SVG has focus, and never under reduced motion.
 - **Selection turns the globe.** A new selection (click, keyboard, list, URL) sets a target of `facing(point)` with `nearestYaw`. Under reduced motion it jumps there at once.
-- **Dots:** sorted back to front by depth. Size `radius(repo) = min(17, 5 + 2.2 · sqrt(open issues))`, scaled by `0.5 + 0.5 · depth`. Opacity `0.45 + 0.55 · depth` in front, `0.08` behind. Back dots get `pointer-events: none`. Unscored repos are hollow. The selected dot has a pulse ring; lit tiers have a twinkling halo.
+- **Dots:** sorted back to front by depth. Size `radius(repo) = min(17, 5 + 2.2 · sqrt(open issues))`, scaled by `0.5 + 0.5 · depth`. Opacity `0.45 + 0.55 · depth` in front, `0.08` behind. Back dots get `pointer-events: none`. Unscored repos are hollow. The selected dot has a pulse ring. Front dots of the welcoming, mixed and weak tiers have a twinkling halo (not unscored, not closed). Each dot pops in once, best first (`pop-in`, delay `300 + rank × 18` ms).
 - **Labels:** `placeLabels` (`lib/layout.ts`) names up to 5 front dots (depth > 0.35), greedily: the selected repo, the hovered repo, then rank order. A label that would overlap another label or another dot is skipped (the first is always placed). Labels are clamped to the canvas.
 - **Region labels:** each family's label is projected 47° north of its centre, shown when depth > 0.15.
 - **Flight paths:** from the selected repo to its 3 nearest repos at least 0.28 chord away, in the selected repo's tier colour (`arc-base` draws in, `arc-flow` pulses along). Every 2.6 s a "shot" arc flies between two random front repos (depth > 0.3) more than 0.5 chord apart. No shots under reduced motion.
 - **Drag:** pointer down records the start. After 4 px (`DRAG_SLOP`) it captures the pointer and converts pixels to radians against the SVG's drawn width. Pitch is clamped. On release, momentum is kept only if the pointer moved in the last 80 ms, and never under reduced motion. A click after a drag does not select.
 - **Keyboard:** the SVG is one tab stop (`role="application"`, `aria-roledescription="repo globe"`, a full `aria-label`). Arrow Right/Down select the next shown repo, Left/Up the previous, in rank order, wrapping.
-- **Tooltip:** on mouse hover over a front dot: name, reply time and merge rate (or "not enough to judge", or "closed to outsiders"), free issues and stacks.
-- **Footer:** colour legend from `TIERS`, and "best 60 of N · drag to spin · click a dot · arrow keys work too".
+- **Tooltip:** on mouse hover over a front dot: name, reply time and merge rate (or "Only N newcomer PRs in 90 days: not enough to judge yet", or "Only accepts PRs from its own team right now…"), free issues and stacks.
+- **Footer:** colour legend from `TIERS`, and "drag to spin · click a dot · arrow keys work too", prefixed with "best 60 of N · " only when some matching repos are left out.
 
 ### 7.4 The list (`web/src/components/RepoList.tsx`)
 
 - A real `<table>` with a caption: repo, first reply, newcomer PRs merged, free issues (hidden on small screens). Every matching repo, 20 a page (`LIST_PAGE_SIZE`).
 - Each repo name is a `<button aria-pressed>` with the tier name in `sr-only` text. Names break after the `/` (`<wbr>` with `overflow-wrap: anywhere`, D26).
 - It opens on the page that holds the selected repo. `PickScreen` keys it by the sorted stacks, so a new filter starts again.
-- Pager: Previous/Next with `sr-only` names, an `aria-live` "Showing repos X to Y of N", and focus moves to the other button when one becomes disabled at either end.
+- Pager (only when there is more than one page): Previous/Next with `sr-only` names, an `aria-live` "Showing repos X to Y of N", and focus moves to the other button when one becomes disabled at either end. A page change scrolls the list back to the top.
 - The sticky header has `z-10` so animated rows do not paint over it.
 
 ### 7.5 Stack chips (`web/src/components/StackChips.tsx`)
@@ -613,7 +618,7 @@ Six toggle buttons in a group labelled "What do you know?". Each has `aria-press
     - With a full tour or keyword page: "Understand this issue" → Understand, with a note on which kind it is and "Or open it on GitHub".
     - With neither: "Start on this issue" → Build, with "No code tour for this issue yet…" and "Read it on GitHub" as a side link (D34).
   - **No issues:** "NO ISSUES". **All claimed:** "ALL CLAIMED" ("Claims expire after 21 days without activity").
-- **More in this repo:** the other issues, 5 a page (`PAGE_SIZE`), local state keyed by repo. Each links to Understand if it has any tour, else Build. Tags: `#n`, claimed/unclaimed, "guided tour" for full tours. Same pager pattern as the list.
+- **More in this repo:** every other issue of the repo, claimed ones included, 5 a page (`PAGE_SIZE`), local state keyed by repo. Each links to Understand if it has any tour, else Build (a claimed issue always goes to Build, because `tourOf` returns `null` for it). Tags: `#n`, claimed/unclaimed, "guided tour" for full tours. Same pager pattern as the list.
 - **Announcement:** a `sr-only` `role="status"` line, such as "owner/repo: best issue #12, title", instead of a live region over the whole panel (D15 review).
 
 ---
@@ -637,18 +642,20 @@ sequenceDiagram
     W->>API: GET /oauth2/authorization/github (full page)
     API->>GH: OAuth redirect, no scope
     GH->>API: /login/oauth2/code/github
-    API-->>W: redirect to /, sets session, XSRF-TOKEN, fm_signed_in=1
+    API-->>W: redirect to /, sets the session cookie and fm_signed_in=1
     W->>W: Shell effect: hasSessionHint()
     W->>SS: takeReturn() reads and removes fm_return
     W->>W: navigate(path) if it is a safe same-app path
 ```
 
 - `takeReturn()` accepts only paths matching `^/[A-Za-z0-9/._?=&%-]*$` that do not start with `//`. This blocks open redirects.
-- A failed login lands on `/?login=failed`. `Header` passes `failed` to `SignInLink`, which shows "Sign-in failed." and "Try again".
+- A failed login lands on `/?login=failed`. `Header` passes `failed` to `SignInLink`, which shows "Sign-in failed." (from the `sm` breakpoint up) and "Try again".
+- The `XSRF-TOKEN` cookie comes from Spring Security's SPA CSRF mode (`csrf(c -> c.spa())` in `SecurityConfig`), not from the login redirect itself. The app does not assume it exists: `api()` asks `GET /api/me` first when it is missing.
+- The API sets `fm_signed_in` with `Path=/`, `Secure`, `SameSite=Lax` and the session's lifetime as `Max-Age`.
 
 ### `fetchMe(signal)`
 
-- `GET /api/me` with `credentials: 'same-origin'`.
+- `GET /api/me` with `credentials: 'same-origin'` and `Accept: application/json`. It does not use `api()`.
 - Network error → `ServerAsleep` (unless aborted).
 - 401 → clears the hint cookie and returns `null`.
 - 502, 503, 504 → `ServerAsleep`.
@@ -659,11 +666,11 @@ sequenceDiagram
 The single wrapper for signed-in calls:
 
 1. For non-GET calls without an `XSRF-TOKEN` cookie, it first calls `GET /api/me` so the server sets one.
-2. Sends `Accept: application/json`, `Content-Type: application/json` when there is a body, and `X-XSRF-TOKEN` (decoded cookie value) for non-GET calls. This is Spring Security's SPA CSRF mode (D22).
-3. Network error → `ServerAsleep`.
-4. 502, 503, 504: if the body is a ProblemDetail with a `detail` string, it is the API's own error (for example GitHub did not answer) → `ApiError`. Otherwise a sleeping gateway → `ServerAsleep`.
+2. Sends `Accept: application/json`, `Content-Type: application/json` when there is a body, and `X-XSRF-TOKEN` (decoded cookie value) for non-GET calls when the cookie exists. This is Spring Security's SPA CSRF mode (D22).
+3. Network error → `ServerAsleep` (unless the caller aborted).
+4. 502, 503, 504: if the response is JSON with a `detail` string (a ProblemDetail), it is the API's own error (for example GitHub did not answer) → `ApiError`. Otherwise a sleeping gateway → `ServerAsleep`.
 5. 401 → clears the hint, throws `ApiError(401, 'Your session ended. Sign in again.')`.
-6. Other non-OK → `ApiError(status, detail)` with `detail` cut to 300 characters, or a generic message.
+6. Other non-OK → `ApiError(status, detail)` with `detail` cut to 300 characters, or `Request failed with HTTP <status>` when the body has no `detail`.
 7. 204 → `null`; otherwise the JSON body (the caller parses it with Zod).
 
 `ServerAsleep` drives the "waking up" states and the retry rules (`retry: (count, error) => error instanceof ServerAsleep && count < 6`, `retryDelay: 10_000`). `ApiError.message` is safe to show: it is the ProblemDetail `detail`, rate-limit refusals (429) included (D27).
@@ -673,7 +680,7 @@ The single wrapper for signed-in calls:
 - Loaded only when the hint is set. While `['me']` is pending, or retrying after `ServerAsleep`, it shows "Waking up the server…" with a spinner (no spin under reduced motion).
 - If `fetchMe` returns `null` (session gone), it shows `SignInLink`.
 - Otherwise an avatar button (`aria-expanded`, `aria-controls`) opens a disclosure, not an ARIA menu: "My PRs", "Profile", "Privacy and data", "Sign out". Esc closes it and returns focus to the button; a pointer down outside closes it (D26).
-- Sign out: `POST /api/logout` with the CSRF header (401 also counts as signed out), clears the hint, sets `['me']` to `null`. A failure shows "Sign-out failed. Try again."
+- Sign out: `signOut()` sends `POST /api/logout` with the CSRF header if the cookie exists (a plain `fetch`, not `api()`; 401 also counts as signed out), clears the hint, and the menu sets `['me']` to `null`. A failure shows "Sign-out failed. Try again."
 
 ### Track a PR (`web/src/components/TrackForm.tsx`)
 
@@ -707,15 +714,15 @@ Rules that follow from the CSP:
 - **No inline styles in HTML.** Set styles through React's `style` prop or `element.style` (CSSOM). The CSP does not block DOM style changes. Never inject `<style>` tags or HTML strings.
 - **No WebAssembly.** Shiki uses its JavaScript regex engine.
 - **`connect-src 'self'`.** Every fetch goes to the same origin: static files and the rewritten API.
-- **Images** only from the site and GitHub avatars. `avatarUrl` in `ProfileSchema` is checked for that prefix.
+- **Images** only from the site and GitHub avatars. `avatarUrl` in `ProfileSchema` is checked for that prefix. `MeSchema` checks only for `https://`, so the CSP is what keeps the account avatar on GitHub's host.
 
-`web/src/lib/headers.test.ts` checks these headers, and `vite preview` serves them from the same file, so the CSP can be tested in a real browser before deploy.
+`web/src/lib/headers.test.ts` checks part of this: `script-src 'self'`, no `unsafe-inline` or `unsafe-eval`, `frame-ancestors 'none'`, `object-src 'none'`, `connect-src 'self'`, and the values of `X-Content-Type-Options`, `X-Frame-Options` and `Referrer-Policy`. It does not check `Permissions-Policy` or `Cross-Origin-Opener-Policy`. `vite preview` serves every header from the same file, so the CSP can be tested in a real browser before deploy.
 
 ### Rewrites and `__API_ORIGIN__`
 
 - `web/vercel.json` sends `/api/:path*`, `/oauth2/:path*` and `/login/oauth2/:path*` to `https://__API_ORIGIN__/...`.
-- `.github/workflows/deploy.yml` checks that the `API_ORIGIN` variable is a plain host name, then runs `sed -i "s/__API_ORIGIN__/${API_ORIGIN}/g" vercel.json` before the build.
-- `headers.test.ts` checks that the three API rewrites exist, come before the page rewrites, and that `__API_ORIGIN__` appears exactly three times (so it is filled in only at deploy time). The same three paths are in the Vite dev proxy.
+- `.github/workflows/deploy.yml` (step "Point the API rewrites at Render") checks that the `API_ORIGIN` repository variable matches `^[a-z0-9]([a-z0-9.-]*[a-z0-9])?$`, runs `sed -i "s/__API_ORIGIN__/${API_ORIGIN}/g" vercel.json`, then fails if any `__API_ORIGIN__` is left. This happens before `npm ci` and `vercel build --prod`.
+- `headers.test.ts` checks that the three API rewrites exist with the right destinations, are the first three rewrites, and that `__API_ORIGIN__` appears exactly three times in the file (so it is filled in only at deploy time). The test holds its own copy of the three prefixes; it does not read `vite.config.ts`.
 
 ### Rendering untrusted text
 
@@ -774,6 +781,7 @@ The theme is dark only (`color-scheme: dark`). Tailwind utilities use these name
 | `skeleton` | Shimmering placeholder | CSS |
 | `fade-in-late` | Appears only after 200 ms | CSS |
 | `aurora` | Three blurred lights drifting behind the page (26–32 s loops) | CSS, markup in `App.tsx` |
+| `share-card` | Gradient background of the merged-PR card | CSS |
 | `cursor-glow` | Page-wide light under the mouse | `useCursorGlow` sets `--cx`, `--cy` and `data-pointer="on"` on `<html>`, at most once a frame |
 | `globe-in`, `pop-in`, `dot`, `halo`, `pulse-ring`, `star`, `tip-in` | Globe entrance, dot pop-in best first, hover scale, twinkle, selection ring, stars, tooltip | CSS |
 | `arc-base`, `arc-flow`, `arc-shot` | Globe flight paths drawn with `pathLength=1` dashes | CSS |
@@ -782,7 +790,7 @@ The theme is dark only (`color-scheme: dark`). Tailwind utilities use these name
 | `breathe` | Current step in the header | CSS |
 | `vt-header` | Keeps the header out of the page transition | CSS |
 
-Motion (the library) is used only where React mounts and unmounts things: `AnimatePresence` for the Map/List swap and the best-match panel, and `m.li` entrances. Most motion is CSS transforms and opacity, so it stays on the compositor (D15). All buttons get a small press (`scale: 0.97`) from a base-layer rule.
+Motion (the library) is used only where React mounts and unmounts things: `AnimatePresence` for the Map/List swap and the best-match panel, and `m.li` entrances. Most motion is CSS transforms and opacity, so it stays on the compositor (D15). All enabled buttons get a small press (`scale: 0.97`) from a rule in `@layer base`, so a component's own `active:` utility wins. `buttonVariants` adds `active:scale-[0.97]` too.
 
 ### Reduced motion
 
@@ -805,7 +813,7 @@ Rules from `web/CLAUDE.md` and D15, D26, D30:
 - **Structure:** one `h1` per screen, labelled sections, `aria-current="step"` in the header stepper and the tour stops, `aria-pressed` on toggles, `role="status"` and `role="alert"` for loading and errors, `aria-live` regions placed outside re-mounting blocks.
 - **The list is the accessible path:** the table shows every repo, it is the default on small screens, and it has the same selection as the globe.
 - **Reading order:** the best match is first in the DOM, not moved with CSS `order` (D26).
-- **Names:** the logo link text is `sr-only sm:not-sr-only`, never `display: none`. Icon-only buttons have `sr-only` names. External links say "(opens GitHub)".
+- **Names:** the logo link text is `sr-only sm:not-sr-only`, never `display: none`. Icon-only buttons have `sr-only` names. External links carry an `sr-only` note such as "(opens GitHub)" or "(opens in a new tab)".
 - **Checked:** axe on every route at two widths with 0 violations, 110 Tab stops with a visible ring and a name, keyboard-only Pick to Understand (D30). Open items are in [../ACCESSIBILITY.md](../ACCESSIBILITY.md).
 
 ---
@@ -816,7 +824,7 @@ Rules from `web/CLAUDE.md` and D15, D26, D30:
 
 - Vitest with jsdom (`web/vitest.config.ts`), Testing Library and `user-event`.
 - `web/src/test/setup.ts`: jest-dom matchers; a stub `IntersectionObserver` (Motion's `useInView` needs one); a no-op `window.scrollTo`; `showModal`/`close` polyfills for `<dialog>`; after each test it cleans up, clears `localStorage` and resets the URL to `/`.
-- `web/src/test/fixtures.ts`: `repo()` and `issue()` builders with sensible defaults.
+- `web/src/test/fixtures.ts`: `repo()` and `issue()` builders with sensible defaults, `CATALOG_REPOS`, `BUSY_REPO`, and JSON builders `briefJson()`, `keywordJson()`, `trackedPrJson()` and `profileJson()` shaped like the real producers' files.
 - Tests sit next to the code they test.
 
 ### What the tests cover
@@ -824,7 +832,7 @@ Rules from `web/CLAUDE.md` and D15, D26, D30:
 | Test file | Behaviour checked |
 |---|---|
 | `lib/route.test.ts` | Parsing tour, Build and Merge paths; `pickPath` remembers Pick state; prefetch calls the preloader; navigation loads first, then runs inside a view transition; immediate change under reduced motion |
-| `lib/headers.test.ts` | CSP on every path with no inline or eval script, no framing, no plugins, `connect-src 'self'`; hardening headers; API rewrites equal the dev proxy, come first, and hold `__API_ORIGIN__` only |
+| `lib/headers.test.ts` | CSP on every path with no inline or eval script, no framing, no plugins, `connect-src 'self'`; `nosniff`, `DENY` and the referrer policy; rewrites for `/api`, `/oauth2` and `/login/oauth2` (the dev proxy's prefixes, listed in the test) point at `__API_ORIGIN__`, come first, and are the only places it appears |
 | `lib/auth.test.ts` | API asked only with the hint; 401 clears the hint; sleeping server vs real error; bad `/api/me` data rejected; sign-out sends CSRF; return path used once and only inside the app; ProblemDetail message; sleeping gateway vs GitHub down |
 | `lib/catalog.test.ts` | Valid repos kept, malformed repo dropped, unknown schema version rejected |
 | `lib/brief.test.ts` | Brief parsing; permalinks at the commit with encoded paths; only well-formed `ready.json` keys; full tour wins over keyword |
@@ -899,7 +907,7 @@ The API paths in `server.proxy` (`web/vite.config.ts`) and the `__API_ORIGIN__` 
 
 | Name | Kind | Set by | Holds | Read by |
 |---|---|---|---|---|
-| `fm_signed_in` | Cookie (readable) | API after login; cleared by `auth.ts` on 401, sign-out and delete | `1`: a session may exist | `hasSessionHint()` |
+| `fm_signed_in` | Cookie (readable; `Path=/`, `Secure`, `SameSite=Lax`) | API after login (and cleared by the API on logout); cleared by `auth.ts` on 401, sign-out and delete | `1`: a session may exist | `hasSessionHint()` |
 | `XSRF-TOKEN` | Cookie (readable) | API | CSRF token, sent back as `X-XSRF-TOKEN` | `api()`, `signOut()` |
 | Session cookie | Cookie (`HttpOnly`) | API | Session id | never readable by the app |
 | `fm.stacks` | `localStorage` | `writeState` (`lib/urlState.ts`) | Chosen stacks | `readStacks` |
@@ -908,3 +916,32 @@ The API paths in `server.proxy` (`web/vite.config.ts`) and the `__API_ORIGIN__` 
 | `fm_return` | `sessionStorage` | `rememberReturn` | Path to return to after sign-in | `takeReturn` (removes it) |
 
 Query parameters: `stacks` and `repo` on Pick, `login=failed` after a failed sign-in, `deleted` on Privacy after a delete.
+
+Only `urlState.ts` wraps every storage call in `try`. The Build checklist and `firstTimeMerged` read defensively (a broken value counts as empty) but call `localStorage.setItem` without a `try`.
+
+---
+
+## System design concepts in this document
+
+A learning aid. Each concept links to its entry in the shared [learning guide](../LEARNING.md).
+
+| Concept | Where it shows up here | Why it matters |
+|---|---|---|
+| [C1. Client, server and HTTP](../LEARNING.md#c1-client-server-and-http) | Relative `fetch` calls, the Vite proxy and Vercel rewrites that make the API same-origin (sections 1, 9) | One origin keeps cookies first-party and the CSP strict. |
+| [C2. Static content and CDNs](../LEARNING.md#c2-static-content-and-cdns) | Catalogue, tours and profiles are JSON files under `/data/` on Vercel's CDN (sections 1, 5) | Anonymous visits cost no server and load fast. |
+| [C4. REST APIs and error contracts](../LEARNING.md#c4-rest-apis-and-error-contracts) | `api()` reads the ProblemDetail `detail` into `ApiError` (section 8) | A fixed error shape lets the UI show safe, useful messages. |
+| [C5. Authentication, authorization and OAuth](../LEARNING.md#c5-authentication-authorization-and-oauth) | GitHub sign-in with no scope, the return path, `takeReturn()` (section 8) | Login without holding any token, and no open redirect. |
+| [C6. Cookies and sessions](../LEARNING.md#c6-cookies-and-sessions) | `HttpOnly` session, readable `fm_signed_in` hint, `XSRF-TOKEN` (sections 8, 13) | A secret-free hint cookie lets the client decide when to call the API. |
+| [C7. Caching](../LEARNING.md#c7-caching) | TanStack Query `staleTime`, prefetch on intent, `['tokens']` cached forever (sections 4, 5) | Repeat views and the next screen render without new requests. |
+| [C8. Configuration and secrets](../LEARNING.md#c8-configuration-and-secrets) | `__API_ORIGIN__` filled in by the deploy workflow (section 9) | The API host is set per environment, not hard-coded. |
+| [C9. Separating the read path from the write path](../LEARNING.md#c9-separating-the-read-path-from-the-write-path) | Reads come from static files; only signed-in actions go to the API (sections 1, 5) | The busy read path never depends on the sleeping server. |
+| [C13. Pagination and cursors](../LEARNING.md#c13-pagination-and-cursors) | Client-side pages in `RepoList` (20) and "More in this repo" (5) (section 7) | Long lists stay short and keyboard-friendly. |
+| [C15. Timeouts, retries and backoff](../LEARNING.md#c15-timeouts-retries-and-backoff) | Retry only on `ServerAsleep`, up to 6 times, 10 s apart; `PRELOAD_WAIT_MS` cap (sections 4, 8) | Retry what can recover, and never wait forever. |
+| [C16. Validating data at trust boundaries](../LEARNING.md#c16-validating-data-at-trust-boundaries) | Every payload parsed with `zod/mini`; route and login regexes (sections 4, 5) | Data from strangers and LLMs is checked before it is used. |
+| [C17. Data contracts and schema versioning](../LEARNING.md#c17-data-contracts-and-schema-versioning) | `SCHEMA_VERSION`, `BRIEF_SCHEMA_VERSION`, `PROFILE_SCHEMA_VERSION` as `z.literal` (section 5) | An old cached app refuses a new file instead of misreading it. |
+| [C19. Web security: XSS, CSRF and CSP](../LEARNING.md#c19-web-security-xss-csrf-and-csp) | Strict CSP, text-only rendering, `X-XSRF-TOKEN` header (sections 8, 9) | Untrusted text cannot run as code, and forged requests fail. |
+| [C24. Cold starts and scale to zero](../LEARNING.md#c24-cold-starts-and-scale-to-zero) | Hint cookie gate, "Waking up the server…" states (sections 1, 5, 8) | Visitors never wake the free server; signed-in users see why they wait. |
+| [C25. Graceful degradation and fallbacks](../LEARNING.md#c25-graceful-degradation-and-fallbacks) | Bad repos dropped, `NO_TOURS`, keyword page fallback, plain code when Shiki fails, explanation dropped alone (sections 5, 6, 9) | One broken part never takes the page down. |
+| [C27. Eventual consistency and freshness](../LEARNING.md#c27-eventual-consistency-and-freshness) | "Data updated X ago", profiles that go live "with the next update" (sections 6, 7) | The UI says how old the data is instead of pretending it is live. |
+| [C30. Defense in depth](../LEARNING.md#c30-defense-in-depth) | Pipelines validate, the browser validates again, then renders as text under a CSP (section 9) | Each layer catches what another might miss. |
+| [C38. Privacy by design](../LEARNING.md#c38-privacy-by-design) | Preferences stay in the browser, profiles never committed, `PrivacyScreen` as the contract (sections 9, 13) | Keep only what is needed, and say so plainly. |

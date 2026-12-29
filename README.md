@@ -5,7 +5,7 @@
 Beginner issues exist, but most newcomers never get a PR merged. They pick repos where nobody replies, issues someone already claimed, or code they cannot find their way into. FirstMerge fixes those three failure points:
 
 1. **Pick:** beginner issues ranked by how fast maintainers actually reply and how often they merge outside contributors' PRs. Claimed issues are flagged and never suggested, and repos closed to outsiders are shown dimmed with no issues.
-2. **Understand:** a guided tour of the exact files and lines to change, the request flow, and the existing test to copy. Every pointer is a real, checked line citation.
+2. **Understand:** a guided tour of the files and lines to look at, how the code flows, and a plan in plain steps. Every pointer is a real line citation, checked against the code at a fixed commit. Issues without a tour get a keyword page built without AI.
 3. **Build and merge:** claim first, then write the fix yourself. FirstMerge tracks the PR and explains review comments in plain words.
 
 FirstMerge **explains; it never writes your patch.** Maintainers reject AI-written drive-by PRs, and the learning should be yours.
@@ -20,7 +20,7 @@ FirstMerge **explains; it never writes your patch.** Maintainers reject AI-writt
 flowchart LR
   subgraph Actions["GitHub Actions (cron)"]
     S[Sync every 4 h] --> B[Briefs] --> D[Deploy]
-    R[Review explainer]
+    S --> R[Review explainer]
   end
   S -- catalogue + profiles --> D
   B -- briefs --> D
@@ -31,7 +31,7 @@ flowchart LR
   Visitor((Visitor)) --> V
 ```
 
-Visitors read only static files, so they never wait for a sleeping server. Signed-in actions (GitHub login, PR tracking) reach the API through the same origin. Everything runs on free plans with no card and no subscription. Setup: [docs/DEPLOY.md](docs/DEPLOY.md).
+Visitors read only static files, so they never wait for a sleeping server. Signed-in actions (GitHub login, PR tracking) reach the API through the same origin. Sync runs on a cron; Briefs and the review explainer start after each successful sync; Deploy starts after each Briefs run. Everything runs on free plans with no card and no subscription. Setup: [docs/DEPLOY.md](docs/DEPLOY.md).
 
 ## Stack
 
@@ -41,7 +41,7 @@ Visitors read only static files, so they never wait for a sleeping server. Signe
 | Database | PostgreSQL 17 | Neon |
 | AI pipelines | Python 3.12, uv, httpx, Pydantic, BM25; Groq, Gemini and GitHub Models free tiers | GitHub Actions |
 | Web app | React 19, Vite 8, TypeScript, Tailwind v4, TanStack Query, Zod, Motion, Shiki | Vercel Hobby |
-| Tests | JUnit, Testcontainers, WireMock, pytest, Vitest, Testing Library, k6, axe | GitHub Actions CI |
+| Tests | JUnit, Testcontainers, WireMock, pytest, Vitest, Testing Library; k6 and axe | GitHub Actions CI; k6 and axe are run by hand |
 
 ## Documentation
 
@@ -53,16 +53,19 @@ The [handbook](docs/README.md) explains every part of the system, for someone wh
 | [High-level design](docs/architecture/HLD.md) | Parts, data flows, deployment, security model, failure modes |
 | [Design decisions](docs/architecture/DESIGN-DECISIONS.md) | Key choices and trade-offs, linked to the full [decision log](DECISIONS.md) |
 | Low-level design | [API](docs/architecture/LLD-api.md) · [AI](docs/architecture/LLD-ai.md) · [Web](docs/architecture/LLD-web.md) · [Pipelines and ops](docs/architecture/LLD-pipelines.md) |
+| [Learning system design](docs/LEARNING.md) | 39 system design concepts, from basics to advanced, each shown in FirstMerge's code, plus an interview walkthrough and exercises |
 | [Developer guide](docs/DEVELOPMENT.md) | Setup, checks, change recipes |
 | [Deploy](docs/DEPLOY.md) · [Runbook](docs/RUNBOOK.md) · [Accessibility](docs/ACCESSIBILITY.md) | Operating the live system |
 
 ## Repo health, measured
 
-A repo is listed only if, over the last 120 days:
-- it had pushes in the last 45 days,
+A repo is listed only if, looking at its last 60 PRs from the last 120 days:
+- it is not archived or a fork, uses a supported stack, and had pushes in the last 45 days,
 - at least 4 different outside contributors opened PRs, and at least one was merged,
-- the median first reply from a maintainer was under 7 days (bot comments do not count),
+- the median first reply from a maintainer was 7 days or less (bot comments do not count),
 - it has at least 2 unassigned beginner issues, 500+ stars, and is over a year old.
+
+On the live site, each repo's tier then comes from the sync's own health score over the last 90 days of PR history.
 
 Curation code: [`ai/src/firstmerge_ai/curation.py`](ai/src/firstmerge_ai/curation.py). Latest results: [`data/curation-report.md`](data/curation-report.md).
 
@@ -89,7 +92,7 @@ The tour's first file is right almost twice as often as search's. Search catches
 - Throughput: 24.6 requests a second on average while ramping from 5 to 20 users (catalogue queries plus `/livez`). The median is about 400 ms, and the p95 for catalogue queries is about 1.1 s, over the 1 s target.
 - Rate limiting: a flood from one client gets 429s with `Retry-After`. But at 0.1 CPU the refusals still use the CPU, so allowed requests slow to about 6.5 s. Visitors are not affected: they read static files.
 - Start: 99 s from container start to ready, which is why visitors only ever read static files.
-- The same image at 1 CPU serves 1,351 requests a second ([results](loadtest/results/2026-12-26-1cpu/summary.md)).
+- The same image at 1 CPU serves about 1,350 requests a second ([results](loadtest/results/2026-12-26-1cpu/summary.md)).
 
 **Accessibility** ([how it was checked](docs/ACCESSIBILITY.md)):
 - axe finds 0 violations on every screen at desktop and phone widths.
@@ -103,7 +106,7 @@ cd ai && uv sync && uv run pytest -q       # Python 3.12 + uv
 cd web && npm ci && npm run dev            # Node 22
 ```
 
-GitHub sign-in (optional, for PR tracking): create a GitHub OAuth App (Settings → Developer settings → OAuth Apps) with homepage `http://localhost:5173` and callback `http://localhost:5173/login/oauth2/code/github`. Export `GITHUB_CLIENT_ID` and `GITHUB_CLIENT_SECRET` in your shell, start Postgres and run `cd api && ./mvnw spring-boot:run`. The Vite dev server forwards `/api`, `/oauth2` and `/login/oauth2` to the API, so the session cookie stays on one origin. The cookies are always `Secure`; Chrome and Firefox accept that on `http://localhost`, Safari may not, so test sign-in in Chrome or Firefox.
+GitHub sign-in (optional, for PR tracking): create a GitHub OAuth App (Settings → Developer settings → OAuth Apps) with homepage `http://localhost:5173` and callback `http://localhost:5173/login/oauth2/code/github`. Export `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET` and `GITHUB_TOKEN` in your shell, start Postgres on `localhost:5432` (database, user and password `firstmerge`) and run `cd api && ./mvnw spring-boot:run`. The Vite dev server forwards `/api`, `/oauth2` and `/login/oauth2` to the API, so the session cookie stays on one origin. The cookies are always `Secure`; Chrome and Firefox accept that on `http://localhost`, Safari may not, so test sign-in in Chrome or Firefox.
 
 ## License
 

@@ -21,7 +21,8 @@ The API is one Spring Boot jar with two jobs. As a **web server** on Render, it 
 15. [Cross-cutting concerns](#15-cross-cutting-concerns)
 16. [Testing](#16-testing)
 17. [How to extend](#17-how-to-extend)
-18. [Known gaps and oddities](#18-known-gaps-and-oddities)
+18. [System design concepts in this document](#system-design-concepts-in-this-document)
+19. [Known gaps and oddities](#19-known-gaps-and-oddities)
 
 Related documents: [HLD.md](HLD.md), [LLD-web.md](LLD-web.md), [LLD-ai.md](LLD-ai.md), [LLD-pipelines.md](LLD-pipelines.md), [DESIGN-DECISIONS.md](DESIGN-DECISIONS.md), [../DEPLOY.md](../DEPLOY.md), [../RUNBOOK.md](../RUNBOOK.md), [../../DECISIONS.md](../../DECISIONS.md). Module rules: `api/CLAUDE.md`.
 
@@ -114,8 +115,11 @@ Runtime settings:
 | `-Xss512k` | | Smaller thread stacks |
 | `-XX:+ExitOnOutOfMemoryError` | | Crash and restart instead of running degraded |
 | `-Djdk.virtualThreadScheduler.parallelism=4` | | Carrier threads for virtual threads |
-| `HEALTHCHECK` | `curl -fsS http://localhost:${PORT}/livez` every 30 s, 120 s start period | Liveness only; never touches the database |
+| `HEALTHCHECK` | `curl -fsS http://localhost:${PORT}/livez` every 30 s, 5 s timeout, 3 retries, 120 s start period | Liveness only; never touches the database |
 | `USER` | `firstmerge` | Not root |
+| `ENTRYPOINT` | `java -jar app.jar` | Runs the extracted layers; `EXPOSE 8080` |
+
+All the `-X`/`-D` flags are set in one `JAVA_TOOL_OPTIONS` environment variable.
 
 The flags follow Prahari's Dockerfile (`api/CLAUDE.md`). Render uses this image through `render.yaml` with health check path `/livez` (D31). See [../DEPLOY.md](../DEPLOY.md).
 
@@ -179,9 +183,9 @@ The jar has one web mode and three job modes. A job is chosen with the property 
 | Mode | Property | Class | Started by | Exit code |
 |---|---|---|---|---|
 | Web server | (none) | Spring MVC | Render, from `api/Dockerfile` | n/a |
-| Sync | `--firstmerge.job=sync` | `sync/SyncJob.java` | `.github/workflows/sync.yml`, every 4 hours (`17 */4 * * *`) | 0 for `OK` or `PARTIAL`, 1 for `FAILED` (`ExitCodeGenerator`) |
-| Track | `--firstmerge.job=track` | `track/TrackJob.java` | Same workflow, after sync, even if sync failed part way (`if: !cancelled()`, `continue-on-error: true`) | Non-zero only on an uncaught exception |
-| Export | `--firstmerge.job=export` | `catalog/ExportJob.java` | Same workflow, after track | Non-zero when it throws, for example on an empty catalogue |
+| Sync | `--firstmerge.job=sync` | `sync/SyncJob.java` | `.github/workflows/sync.yml`, every 4 hours (`17 */4 * * *`) or by hand (`workflow_dispatch`). The job runs only when the repository variable `SYNC_ENABLED` is `true` | 0 for `OK` or `PARTIAL`, 1 for `FAILED` (`ExitCodeGenerator`) |
+| Track | `--firstmerge.job=track` | `track/TrackJob.java` | Same workflow, after sync, even if the sync step failed (`if: ${{ !cancelled() }}`, `continue-on-error: true`) | Non-zero only on an uncaught exception |
+| Export | `--firstmerge.job=export` | `catalog/ExportJob.java` | Same workflow, after track. It has no `if`, so it is skipped when the sync step exited 1. A failed track step does not skip it (`continue-on-error`) | Non-zero when it throws, for example on an empty catalogue |
 
 The workflow starts each job like this:
 
@@ -189,7 +193,7 @@ The workflow starts each job like this:
 java -jar target/firstmerge-api-*.jar --firstmerge.job=sync --spring.main.web-application-type=none
 ```
 
-`--spring.main.web-application-type=none` means no web server, so `SecurityConfig` (marked `@ConditionalOnWebApplication`) and the filters do not load. The workflow sets `JAVA_TOOL_OPTIONS: -Xmx512m` for jobs. After the context starts and the runner finishes, `FirstMergeApplication.main` sees `firstmerge.job` and calls `System.exit(SpringApplication.exit(context))`.
+`--spring.main.web-application-type=none` means no web server. `SecurityConfig` (marked `@ConditionalOnWebApplication`) does not load. The filter beans (`RequestIdFilter`, the two rate-limit registrations in `RateLimits`) are still created, but with no servlet container they never run. The workflow sets `JAVA_TOOL_OPTIONS: -Xmx512m` for jobs. After the context starts and the runner finishes, `FirstMergeApplication.main` sees `firstmerge.job` and calls `System.exit(SpringApplication.exit(context))`.
 
 Flyway runs at start-up in every mode, so the first job after a merge applies new migrations to Neon.
 
@@ -250,7 +254,7 @@ erDiagram
         timestamptz prs_synced_until
     }
     pr_history {
-        bigint repo_id PK
+        bigint repo_id PK, FK
         int number PK
         text author
         boolean author_is_insider
@@ -260,7 +264,7 @@ erDiagram
         timestamptz first_maintainer_reply_at
     }
     repo_health {
-        bigint repo_id PK
+        bigint repo_id PK, FK
         numeric median_first_reply_h
         numeric newcomer_merge_rate
         int newcomer_pr_count
@@ -286,7 +290,7 @@ erDiagram
         timestamptz updated_at
     }
     brief {
-        bigint issue_id PK
+        bigint issue_id PK, FK
         text commit_sha
         jsonb content
         text model
@@ -294,7 +298,7 @@ erDiagram
         timestamptz created_at
     }
     prior_contributor {
-        bigint repo_id PK
+        bigint repo_id PK, FK
         text author PK
         boolean has_prior_merge
         timestamptz checked_at
@@ -342,7 +346,7 @@ erDiagram
         timestamptz last_synced_at
     }
     review_explanation {
-        bigint tracked_pr_id PK
+        bigint tracked_pr_id PK, FK
         text review_url PK
         text content_hash
         text prompt_version
@@ -361,7 +365,7 @@ erDiagram
         varchar principal_name
     }
     spring_session_attributes {
-        char session_primary_id PK
+        char session_primary_id PK, FK
         varchar attribute_name PK
         bytea attribute_bytes
     }
@@ -376,12 +380,12 @@ Dotted lines are logical links with no foreign key:
 
 | Table | Written by | Read by | Notes |
 |---|---|---|---|
-| `repo` | Sync (`CatalogDao.upsertRepo`, `markOptedOut`, `deactivateReposNotIn`, `saveHealth` sets `closed_to_outsiders`) | Catalogue API, export, tracking (`TrackService.listedRepo`) | `id` is GitHub's `databaseId`. `active` is false when archived or dropped from `repos.json`. `opted_out` comes from `data/opt-out.txt`. `prs_synced_until` is the incremental PR cursor |
+| `repo` | Sync (`CatalogDao.upsertRepo`, `markOptedOut`, `deactivateReposNotIn`, `saveHealth` sets `closed_to_outsiders`) | Catalogue API, export, tracking (`TrackService.listedRepo`, `TrackedPrDao` opt-out checks) | `id` is GitHub's `databaseId`. `active` is false when archived or not in the seed list the run used. That list has opted-out repos removed, so an opted-out repo also becomes inactive; it turns active again at its next sync after the opt-out line is removed. `opted_out` comes from `data/opt-out.txt`. `prs_synced_until` is the incremental PR cursor |
 | `pr_history` | Sync (`upsertPullRequests`) | `HealthScorer`, prior-contributor check | One row per PR, no bot PRs. `author_is_insider` = GitHub association OWNER, MEMBER or COLLABORATOR. `first_maintainer_reply_at` is set once and kept (`COALESCE` in the upsert) |
 | `repo_health` | Sync (`saveHealth`) | Catalogue API, export | One row per repo. `newcomer_pr_count` stores the number of **decided** newcomer PRs in the window (see section 7) |
 | `issue` | Sync (`replaceOpenIssues`) | Catalogue API, export | Open beginner issues only. Upserted as `OPEN`; issues not seen in a complete fetch become `CLOSED`. `body_excerpt` is the first 600 characters. `claim_evidence` is a comment URL or `assignee` |
 | `brief` | Nothing in the current code | Nothing in the current code | Created in V1. Briefs are stored as static JSON on the `data` branch instead (D19) |
-| `prior_contributor` | Sync (`savePriorContributors`) | `HealthScorer` | Cache: did this outside author merge a PR in this repo before their first stored PR? Checked once per author and repo |
+| `prior_contributor` | Sync (`savePriorContributors`) | `HealthScorer` (through `CatalogDao.priorContributors`), `CatalogDao.uncheckedOutsideAuthors` | Cache: did this outside author merge a PR in this repo before their first stored PR? Checked once per author and repo |
 | `sync_run` | Sync (`startRun`, `finishRun`) | Monitoring by hand | Status `RUNNING`, `OK`, `PARTIAL` or `FAILED`; GraphQL points left |
 | `app_user` | Sign-in (`UserDao.upsert`), profile switch | `/api/me`, profiles, export | Public GitHub fields only. `profile_public` defaults to false |
 | `spring_session`, `spring_session_attributes` | Spring Session JDBC | Spring Session JDBC | Schema copied unchanged from spring-session-jdbc 4.2.0. `spring.session.jdbc.initialize-schema: never` because Flyway owns them |
@@ -416,7 +420,7 @@ Deleting an `app_user` row therefore removes tracked PRs and their explanations.
 | `spring_session_ix3` | `(principal_name)` | Delete all sessions of a user |
 | `tracked_pr_open_idx` | `(last_synced_at) WHERE state = 'OPEN'` | The track job's stale-open query |
 
-Plus the primary keys and unique constraints shown in the ER diagram.
+Plus the primary keys in the ER diagram and these unique constraints: `repo (full_name)`, `issue (repo_id, number)` and `tracked_pr (user_id, repo, number)`. The ER diagram cannot show the two composite ones.
 
 ### Flyway rules
 
@@ -456,21 +460,33 @@ sequenceDiagram
         loop issue pages, max 4
             Svc->>GH: RepoIssues
             GH-->>Svc: repo, issues, rateLimit
+            opt first page
+                Svc->>DB: upsert repo
+            end
         end
-        Svc->>DB: upsert repo, replace open issues
-        loop PR pages, max 10, until cursor
-            Svc->>GH: RepoPullRequests
-            GH-->>Svc: PRs, rateLimit
+        alt archived
+            Svc->>DB: close all stored open issues
+        else not archived
+            Svc->>DB: upsert seen issues, close missing ones if all pages seen
+            Svc->>DB: read prs_synced_until
+            loop PR pages, max 10, until cutoff
+                Svc->>GH: RepoPullRequests
+                GH-->>Svc: PRs, rateLimit
+            end
+            Svc->>DB: upsert pr_history, advance cursor
+            Svc->>DB: list unchecked outside authors
+            loop 20 authors per query
+                Svc->>GH: PriorMerges search
+                Svc->>DB: save prior_contributor
+            end
+            Svc->>DB: read pr_history and prior contributors
+            Svc->>DB: save repo_health and closed flag
         end
-        Svc->>DB: upsert pr_history, advance cursor
-        loop unchecked authors, 20 per query
-            Svc->>GH: PriorMerges search
-        end
-        Svc->>DB: save prior_contributor
-        Svc->>DB: save repo_health and closed flag
     end
-    Svc->>DB: deactivate repos not in seed list
-    Svc->>DB: UPDATE sync_run status
+    opt not stopped by the rate limit
+        Svc->>DB: deactivate repos not in seed list
+    end
+    Svc->>DB: UPDATE sync_run status (finally)
     Job-->>GA: exit 0 or 1
 ```
 
@@ -480,12 +496,12 @@ sequenceDiagram
 2. **Start the run.** `CatalogDao.startRun` inserts a `sync_run` row with status `RUNNING`.
 3. **Per repo** (`SyncService.syncRepo`):
    1. **Issues.** Query `RepoIssues` with the beginner labels, 50 issues per page, ordered by `UPDATED_AT DESC`, up to `max-issue-pages` (4) pages. The first page's repository fields are mapped and upserted into `repo`.
-   2. **Archived repos.** If `isArchived`, all its stored open issues are closed, and the repo is upserted with `active = false`. PR history is skipped.
+   2. **Archived repos.** If `isArchived`, the repo was already upserted with `active = false` (from the first page), and all its stored open issues are closed. PR history, the prior-contributor check and health are skipped. The repo still counts as OK.
    3. **Store issues.** `replaceOpenIssues` upserts every issue seen. Only when the last page was reached (no page cap hit) does it close stored open issues that were not seen.
    4. **PR history.** Query `RepoPullRequests`, 50 per page, ordered by `UPDATED_AT DESC`, up to `max-pr-pages` (10). It stops at the first PR whose `updatedAt` is older than the cutoff.
    5. **Prior contributors.** See below.
    6. **Health.** `HealthScorer.score` over all stored PRs for the repo, then `saveHealth` (section 7).
-4. **Deactivate dropped repos.** If the run was not stopped by the rate limit, `deactivateReposNotIn` sets `active = false` on repos not in the seed list.
+4. **Deactivate dropped repos.** If the run was not stopped by the rate limit, `deactivateReposNotIn` sets `active = false` on repos not in the seed list. `SyncJob` passes the list after opt-outs were filtered out, so opted-out repos are deactivated too.
 5. **Close the run.** In a `finally` block, `finishRun` writes status, counts, GraphQL points left and a message. A run is never left at `RUNNING` by an exception (a killed process can still leave one).
 
 ### Incremental vs first run
@@ -504,10 +520,10 @@ D6 forbids using `authorAssociation` to decide "newcomer", because it shows the 
 
 - `CatalogDao.uncheckedOutsideAuthors` lists outside authors with a PR in the health window (90 days) who have no `prior_contributor` row, each with the date of their first stored PR.
 - Logins are validated against `[A-Za-z0-9](?:[A-Za-z0-9-]{0,38})`.
-- `Queries.priorMerges` builds one query with up to 20 aliases (`a0`..`a19`), each a `search(type: ISSUE, first: 0)` for `repo:<repo> is:pr is:merged author:<login> merged:<yyyy-MM-dd>`.
-- An alias that comes back null is left unchecked for the next run. The others are stored in `prior_contributor`.
+- `Queries.priorMerges` builds one query with up to 20 aliases (`a0`..`a19`), each a `search(type: ISSUE, first: 0)` that reads only `issueCount`. The search string is `repo:<repo> is:pr is:merged author:<login> merged:<DATE`, where `DATE` is the `yyyy-MM-dd` of the author's first stored PR (the `<` is literal and means "before").
+- `has_prior_merge` is true when `issueCount > 0`. An alias that comes back null is left unchecked for the next run. The others are stored in `prior_contributor`.
 
-The query string is built by concatenation, but only from validated logins, dates and the repo name from the seed list.
+The query string is built by concatenation, but only from validated logins, dates and the repo's `nameWithOwner` as GitHub returned it (`GitHubMapper.repo`).
 
 ### What is stored from GitHub
 
@@ -524,7 +540,7 @@ The query string is built by concatenation, but only from validated logins, date
 
 ### NUL cleaning
 
-Postgres rejects the NUL character (`\u0000`) in `text` and `jsonb`. One issue or review containing it failed a whole repo on the first production sync. `github/GitHubText.clean` removes it. `GitHubMapper` and `PrFetcher` pass every stored string through it.
+Postgres rejects the NUL character (`\u0000`) in `text` and `jsonb`. One issue or review containing it failed a whole repo on the first production sync. `github/GitHubText.clean` removes it. `GitHubMapper` passes every free-text field through it (description, title, body, labels, comment text and URLs); logins are stored as GitHub sends them. `PrFetcher` passes every string through it.
 
 ### GraphQL client
 
@@ -539,11 +555,12 @@ Error handling:
 
 | Response | Behaviour |
 |---|---|
+| 200 with an empty body | `GitHubException("GitHub GraphQL returned an empty body")`, no retry |
 | 200 with `errors` of type `RATE_LIMITED` | `RateLimitLowException(0)`: stop the run |
 | 200 with `errors` and no `data` | `GitHubException` with the first error type |
 | 200 with `errors` and partial `data` | Log a warning with the count and first type; return `data`. Callers check for nulls |
 | 403 or 429 with `x-ratelimit-remaining: 0` | Primary limit used up: `RateLimitLowException(0)`, no retry |
-| 403 or 429 otherwise | Secondary limit: wait `Retry-After` seconds (clamped to 1–300), or 60 s if absent, then retry |
+| 403 or 429 otherwise | Secondary limit: wait `Retry-After` seconds (clamped to 1–300), or 60 s if absent or not a number, then retry |
 | 502, 503, 504 | Retry after `retry-backoff × attempt` (2 s, 4 s) |
 | Network error (`RestClientException`) | Retry after `retry-backoff × attempt` |
 | Any other status (for example 401) | `GitHubException("GitHub GraphQL returned HTTP <code>")`, no retry |
@@ -563,7 +580,7 @@ At most `max-attempts` (3) attempts. The client does not sleep after the last at
 | All repos fail, no rate-limit stop | Status `FAILED`, exit code 1 |
 | Some fail | Status `PARTIAL`, exit code 0 |
 | None fail | Status `OK`, exit code 0 |
-| Unexpected error outside the per-repo loop | Run closed with message `Unexpected error: <class>`, then rethrown |
+| Unexpected error outside the per-repo loop | Run closed with status `FAILED` and message `Unexpected error: <class>`, then rethrown, so the process exits non-zero |
 
 D13 and the Phase 1 summary record measured costs: about 4 GraphQL points for a first full sync of a big repo, about 0 for an incremental one, about 20 seconds per repo.
 
@@ -631,7 +648,7 @@ A comment claims when it contains:
 | `I would like to` / `I would love to` + action | "I would like to tackle this" |
 | `I want to` + action | "I want to fix this" |
 | `can|could|may I (please)` + action | "Can I work on this?" |
-| `can|could I|you (please) be assigned` or `assign this|it|me` | "Could you assign me?" |
+| `can|could` + `I|you` + `(please)` + `be assigned` or `assign this|it|me` | "Could you assign me?" |
 | `assign this|it|this issue to me` | "Please assign this to me" |
 | `please assign me` | |
 | `I'll` / `Ill` + action | "I'll take this" |
@@ -695,7 +712,7 @@ Everything under `/api/**` returns errors as RFC 9457 `ProblemDetail` (`applicat
 | Method, path | Auth | Rate rule | Request | Response | Errors |
 |---|---|---|---|---|---|
 | `GET /api/v1/repos` | none | `catalog` | none | 200: array of `{ fullName, stack[], description, stars, medianFirstReplyHours, newcomerMergeRate, newcomerPrCount, score, openIssues }`. Only active, not opted-out, not closed repos. Ordered by score (nulls last), then stars | 429 |
-| `GET /api/v1/issues` | none | `catalog` | `stack` (optional): one of `Java`, `Spring Boot`, `Python`, `FastAPI`, `TypeScript`, `React`. `limit` (default 50, 1–100) | 200: array of `{ repo, stack[], number, title, labels[], commentCount, createdAt, updatedAt, repoScore, medianFirstReplyHours }`. Open, unclaimed issues from listed, welcoming repos. Ordered by repo score (nulls last), then `updatedAt` | 400 "Unknown stack. Use one of: ..." or "limit must be between 1 and 100."; 400 for a non-numeric `limit` (Spring's handler); 429 |
+| `GET /api/v1/issues` | none | `catalog` | `stack` (optional): one of `Java`, `Spring Boot`, `Python`, `FastAPI`, `TypeScript`, `React`. `limit` (default 50, 1–100) | 200: array of `{ repo, stack[], number, title, labels[], commentCount, createdAt, updatedAt, repoScore, medianFirstReplyHours }`. Open, unclaimed issues from repos that are active, not opted out and not closed to outsiders (any score, including none). Ordered by repo score (nulls last), then `updatedAt` | 400 "Unknown stack. Use one of: ..." or "limit must be between 1 and 100."; 400 for a non-numeric `limit` (Spring's handler); 429 |
 
 The web app never calls these (D11). It reads `catalog.json`.
 
@@ -732,9 +749,11 @@ id, repo, number, title, url, state, draft, reviewDecision, checks, issueNumber,
 additions, deletions, changedFiles, createdAt, mergedAt, closedAt, mergedBy,
 lastSyncedAt,
 reviews[]: author, state, at, body, url,
-           comments[]: path, line, body, url
+           comments[]: path, line, body, url,
            explanation (omitted when absent): summary, actions[]: text, comment
 ```
+
+`explanation` is a field of each review, next to `comments`. `actions[].comment` is the 1-based number of the inline comment the action comes from.
 
 ### Login and logout (Spring Security)
 
@@ -750,7 +769,7 @@ reviews[]: author, state, at, body, url,
 |---|---|---|---|
 | `GET /livez` | none | none | `{"status":"ok"}`. Never touches the database, so a sleeping Neon never makes Render restart the instance. Used by the Docker `HEALTHCHECK` and Render |
 | `GET /actuator/health` | none | none | Actuator health (includes the database) |
-| `GET /actuator/health/liveness`, `/actuator/health/readiness` | none | none | Probes (`management.endpoint.health.probes.enabled: true`). Readiness is what `loadtest/run.sh` and the uptime check wait for |
+| `GET /actuator/health/liveness`, `/actuator/health/readiness` | none | none | Probes (`management.endpoint.health.probes.enabled: true`). Readiness is what `loadtest/run.sh` and the uptime check wait for. It turns UP after startup, which includes Flyway reaching the database, but it does not check the database again afterwards (the default readiness group holds only `readinessState`) |
 
 Only the `health` actuator endpoint is exposed (`management.endpoints.web.exposure.include: health`).
 
@@ -782,7 +801,7 @@ sequenceDiagram
     B->>V: GET /oauth2/authorization/github
     V->>A: forward
     A->>DB: save session with OAuth state
-    A-->>B: 302 to GitHub authorize, no scope, PKCE
+    A-->>B: 302 to GitHub authorize, no scope
     B->>G: authorize app
     G-->>B: 302 to public-url /login/oauth2/code/github
     B->>V: GET callback with code and state
@@ -799,9 +818,9 @@ sequenceDiagram
 
 Details:
 
-- **Client registration** is built by hand (`clientRegistrations`), because Spring's `CommonOAuth2Provider.GITHUB` adds the `read:user` scope. With no scope, GitHub shares only the public profile. D22 records that a real redirect carries no `scope` and uses PKCE.
-- Endpoints: authorize and token on `firstmerge.auth.web-url` (`https://github.com`); user info on `firstmerge.github.base-url` + `/user`. The redirect URI is `<public-url>/login/oauth2/code/{registrationId}`, so the callback comes back through the Vercel rewrite.
-- If the client id or secret is missing, the API logs a warning and registers placeholder values; sign-in then fails. Under `prod`, `ProductionSettings` refuses to start instead.
+- **Client registration** is built by hand (`clientRegistrations`), because Spring's `CommonOAuth2Provider.GITHUB` adds the `read:user` scope. With no scope, GitHub shares only the public profile. `AuthIntegrationTest` asserts the redirect has no `scope`. D22 also records that a real redirect used PKCE; the code does not configure PKCE itself. It comes from Spring Security 7.2's default: `ClientRegistration.ClientSettings.requireProofKey` is `true` unless set otherwise, so `DefaultOAuth2AuthorizationRequestResolver` adds a PKCE challenge for every client. No test in this repo checks it.
+- Endpoints: authorize at `firstmerge.auth.web-url` + `/login/oauth/authorize` and token at `firstmerge.auth.web-url` + `/login/oauth/access_token` (default `https://github.com`); user info at `firstmerge.github.base-url` + `/user`. The client authenticates with `CLIENT_SECRET_BASIC`, and `id` is the user-name attribute. The redirect URI is `<public-url>/login/oauth2/code/{registrationId}`, so the callback comes back through the Vercel rewrite.
+- If the client id or secret is missing, the API logs a warning and registers the placeholder `not-configured`; sign-in then fails. Under `prod`, `ProductionSettings` refuses to start instead.
 - **Token not stored.** `NotStored` replaces Spring's `OAuth2AuthorizedClientRepository` with a no-op. The success handler then replaces Spring's OAuth2 authentication with a `UsernamePasswordAuthenticationToken` holding only `SessionUser` and `ROLE_USER`. `AuthIntegrationTest.signInKeepsOnlyThePublicProfileAndNeverTheToken` checks that the stored session bytes contain neither the token nor the email.
 - `toSessionUser` requires a numeric `id` and a non-blank `login`; otherwise it throws.
 
@@ -825,8 +844,8 @@ Cookies are always `Secure`. Browsers accept Secure cookies on `http://localhost
 ### Authorization and CSRF
 
 - `/api/me` and `/api/me/**` require authentication. Every other path is open (`anyRequest().permitAll()`).
-- CSRF: `csrf(c -> c.spa())`. Every state-changing request (POST, PUT, DELETE) must send `X-XSRF-TOKEN` equal to the `XSRF-TOKEN` cookie. A missing or wrong token gives 403 ProblemDetail "Request refused. Reload the page and try again."
-- Anonymous access to `/api/**` gives 401 ProblemDetail "Sign in with GitHub first.", not a redirect.
+- CSRF: `csrf(c -> c.spa())`. Every request other than GET, HEAD, TRACE and OPTIONS (here POST, PUT and DELETE) must send `X-XSRF-TOKEN` equal to the `XSRF-TOKEN` cookie. A missing or wrong token gives 403 ProblemDetail "Request refused. Reload the page and try again."
+- Anonymous access to `/api/me` or `/api/me/**` gives 401 ProblemDetail "Sign in with GitHub first.", not a redirect. The entry point is registered for all of `/api/**`, but only those paths need a sign-in.
 - No CORS configuration exists. `RateLimitIntegrationTest.noOriginIsGrantedCrossOriginAccess` checks that no `Access-Control-Allow-Origin` is returned.
 - Spring Security's default headers stay on: `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Cache-Control` with `no-store` (tested).
 
@@ -854,7 +873,7 @@ Code: `track/*`. Decisions: D23, D24, D28.
 
 ### Rules
 
-- Only a strict link: `^https://github\.com/<owner>/<repo>/pull/<n>` with an optional `/`, `?` or `#` suffix. Owner follows GitHub login rules, repo name is 1–100 of `[A-Za-z0-9._-]` and not `.` or `..`, the number has 1–7 digits and is above 0. Input over 300 characters is refused (`PrRef.parse`). This runs before any GitHub call.
+- Only a strict link: `^https://github\.com/<owner>/<repo>/pull/<n>` with an optional `/`, `?` or `#` suffix. Owner follows GitHub login rules, repo name is 1–100 of `[A-Za-z0-9._-]` and not `.` or `..`, the number has 1–7 digits and is above 0. Input over 300 characters is refused, and surrounding spaces are trimmed (`PrRef.parse`). This runs before any GitHub call.
 - Only listed repos: `repo` row with `active AND NOT opted_out`, matched case-insensitively. The stored repo name is GitHub's spelling.
 - Only your own PRs: the PR author must equal the signed-in login, case-insensitive.
 - At most 10 per user (`TrackService.MAX_PER_USER`). Re-adding a PR you already track is allowed at the limit and refreshes it.
@@ -876,7 +895,7 @@ Code: `track/*`. Decisions: D23, D24, D28.
 | Manual | `POST /api/me/prs/{id}/refresh` | Returns the stored copy without a GitHub call if it was synced less than 2 minutes ago (`MIN_REFRESH`), or if its repo is opted out. Otherwise fetches and saves |
 | Job | `--firstmerge.job=track` | `TrackedPrDao.staleOpen`: `OPEN` PRs with `last_synced_at` older than 1 hour, not in an opted-out repo, oldest first, at most 500 (`TrackJob.MAX_PER_RUN`). Each is fetched and saved. A 503 (rate limit low) stops the loop. Other refusals are logged and skipped |
 
-Saving is an upsert on `(user_id, repo, number)` that replaces all GitHub fields, including `reviews`, and sets `last_synced_at`. Merged and closed PRs are not refreshed by the job.
+Saving is an upsert on `(user_id, repo, number)` that replaces the GitHub fields, including `reviews`, and sets `last_synced_at`. It keeps the original `created_at` and `added_at`. Merged and closed PRs are not refreshed by the job.
 
 ### Review storage and explanations
 
@@ -959,7 +978,7 @@ How it works:
 
 ### Request ids and logging
 
-- `web/RequestIdFilter.java` makes a 12-hex-character id (6 random bytes) for every request. It puts it in the MDC as `requestId`, sets the `X-Request-Id` response header, and keeps the same id for the container's error dispatch (stored in a request attribute).
+- `web/RequestIdFilter.java` makes a 12-hex-character id (6 bytes from `ThreadLocalRandom`) for every request. It puts it in the MDC as `requestId`, sets the `X-Request-Id` response header, and keeps the same id for the container's error dispatch (stored in a request attribute).
 - The id is never taken from the client. A client-chosen id could collide on purpose or point a report at someone else's log lines (D29 review).
 - A 500 response includes the id in its message and as a `requestId` property.
 - In production (`application-prod.yaml`), logs are Spring Boot's built-in structured ECS JSON, one object per line, with `service.name: firstmerge-api` and `service.environment: production`. MDC fields become fields of each line. Actions jobs keep plain text.
@@ -1036,8 +1055,8 @@ Run from `api/` with Docker running:
 ### Infrastructure
 
 - `TestcontainersConfig` provides one `postgres:16-alpine` container through `@ServiceConnection`, a fixed `Clock` at `2026-12-23T00:00:00Z`, and a no-op `Sleeper` so retries are instant. Integration tests `@Import` it.
-- WireMock (`WireMockExtension`, dynamic port) stands in for GitHub. Tests point `firstmerge.github.base-url` and `firstmerge.auth.web-url` at it with `@DynamicPropertySource`. GraphQL stubs match on the operation name, which is why `Queries` keeps names stable.
-- MockMvc for HTTP; `RateLimiter.clear()` before each test.
+- WireMock (`WireMockExtension`, dynamic port) stands in for GitHub. Tests point `firstmerge.github.base-url` at it with `@DynamicPropertySource`; `AuthIntegrationTest` also points `firstmerge.auth.web-url` at it. `GitHubGraphQlClientTest` builds the client directly, without Spring. Sync stubs match on the operation name inside the query text, which is why `Queries` keeps names stable.
+- MockMvc for HTTP. `AuthIntegrationTest`, `TrackIntegrationTest` and `RateLimitIntegrationTest` call `RateLimiter.clear()` before each test.
 
 ### Test classes
 
@@ -1098,7 +1117,46 @@ The full suite runs in CI and in the `firstmerge:verify` skill.
 
 ---
 
-## 18. Known gaps and oddities
+## System design concepts in this document
+
+A learning aid. Each concept links to the shared guide, [../LEARNING.md](../LEARNING.md), which explains it from the basics.
+
+| Concept | Where it shows up here | Why it matters |
+|---|---|---|
+| [C3. Relational databases, schemas and migrations](../LEARNING.md#c3-relational-databases-schemas-and-migrations) | Flyway V1–V6, forward-only, checksums; explicit SQL with `JdbcClient` (section 5) | The schema changes safely and the same way on every database. |
+| [C4. REST APIs and error contracts](../LEARNING.md#c4-rest-apis-and-error-contracts) | `/api/v1` and `/api/me/**`; every error is an RFC 9457 ProblemDetail with a fixed message (section 10) | Clients get one predictable error shape and no internal details. |
+| [C5. Authentication, authorization and OAuth](../LEARNING.md#c5-authentication-authorization-and-oauth) | GitHub OAuth with no scope; token used once and never stored; only `/api/me/**` needs a sign-in (section 11) | Proves who the user is while holding the least possible secret. |
+| [C6. Cookies and sessions](../LEARNING.md#c6-cookies-and-sessions) | `fm_session` (HttpOnly, Secure, SameSite=Lax), Spring Session JDBC, `github:<id>` principal (section 11) | Sessions survive restarts and can all be found and deleted per user. |
+| [C8. Configuration and secrets](../LEARNING.md#c8-configuration-and-secrets) | `firstmerge.*` properties with safe local defaults; secrets from the environment; `ProductionSettings` (section 15) | A missing secret fails the deploy loudly instead of running wrong. |
+| [C9. Separating the read path from the write path](../LEARNING.md#c9-separating-the-read-path-from-the-write-path) | Anonymous reads use the exported `catalog.json`; the API serves only signed-in writes and reads (sections 1 and 9) | The sleeping free-tier server is never on the busiest path. |
+| [C10. Precomputation and materialized views](../LEARNING.md#c10-precomputation-and-materialized-views) | Health scores stored in `repo_health`; the export job writes the catalogue and profiles ahead of time (sections 7 and 9) | Expensive work happens once per run, not once per visitor. |
+| [C11. Batch jobs and scheduling](../LEARNING.md#c11-batch-jobs-and-scheduling) | The same jar runs `sync`, `track` and `export` jobs from the Actions cron (section 4) | Scheduled work costs no server hours and exits cleanly with a code. |
+| [C12. Idempotency and upserts](../LEARNING.md#c12-idempotency-and-upserts) | `ON CONFLICT` upserts for repos, issues, PRs, health, users and tracked PRs (sections 5, 6, 12) | Rerunning a job or retrying a request stores the same rows. |
+| [C13. Pagination and cursors](../LEARNING.md#c13-pagination-and-cursors) | GraphQL `endCursor` paging with page caps; `prs_synced_until` cursor that never moves back (section 6) | Large lists are read in bounded steps without skipping items. |
+| [C14. Rate limiting with token buckets](../LEARNING.md#c14-rate-limiting-with-token-buckets) | Bucket4j rules per IP or user, plus global ceilings; 429 with `Retry-After` (section 14) | One client cannot exhaust the server or the shared GitHub token. |
+| [C15. Timeouts, retries and backoff](../LEARNING.md#c15-timeouts-retries-and-backoff) | 10 s connect and 30 s read timeouts, 3 attempts, linear backoff, `Retry-After` on secondary limits (section 6) | Short outages heal on their own and hung calls cannot block a job. |
+| [C16. Validating data at trust boundaries](../LEARNING.md#c16-validating-data-at-trust-boundaries) | `PrRef` strict link parser, seed and opt-out name patterns, login checks before query building, Bean Validation (sections 6 and 12) | Untrusted input is rejected before it reaches GitHub or SQL. |
+| [C17. Data contracts and schema versioning](../LEARNING.md#c17-data-contracts-and-schema-versioning) | `schemaVersion: 1` in `catalog.json` and profiles; the web app rejects other versions (sections 9 and 13) | Producer and consumer can change apart without silent breakage. |
+| [C18. Atomic writes](../LEARNING.md#c18-atomic-writes) | `catalog.json.tmp` moved with `ATOMIC_MOVE`; profiles folder rebuilt and swapped; `@Transactional` deletes (sections 9 and 11) | Readers never see a half-written file or a half-deleted account. |
+| [C19. Web security: XSS, CSRF and CSP](../LEARNING.md#c19-web-security-xss-csrf-and-csp) | CSRF SPA mode with `XSRF-TOKEN`; no CORS; default security headers (section 11) | Another site cannot act as the signed-in user. |
+| [C20. Deleting data: cascades and retention](../LEARNING.md#c20-deleting-data-cascades-and-retention) | `ON DELETE CASCADE` keys; `DELETE /api/me` removes sessions then the user (sections 5 and 11) | "Delete my data" really removes everything under the user. |
+| [C21. Health checks: liveness and readiness](../LEARNING.md#c21-health-checks-liveness-and-readiness) | `/livez` never touches the database. `/actuator/health/readiness` reports the app's readiness state only: Spring Boot's default readiness group does not include the database, and `application.yaml` does not add it (section 10) | A sleeping database never makes the platform restart a healthy server. |
+| [C22. Logging and correlation ids](../LEARNING.md#c22-logging-and-correlation-ids) | `RequestIdFilter` id in MDC, `X-Request-Id` and the 500 message; ECS JSON logs with no personal data (section 15) | A user's error report maps to one log line. |
+| [C23. Designing for cost and free-tier limits](../LEARNING.md#c23-designing-for-cost-and-free-tier-limits) | JVM flags for 512 MB and 0.1 CPU; hourly session cleanup so Neon can sleep (sections 2 and 11) | The whole API runs at zero cost. |
+| [C24. Cold starts and scale to zero](../LEARNING.md#c24-cold-starts-and-scale-to-zero) | `fm_signed_in` hint cookie so anonymous visitors never wake the API; C1-only JIT for faster start (sections 1 and 2) | Visitors are not made to wait for a sleeping server. |
+| [C25. Graceful degradation and fallbacks](../LEARNING.md#c25-graceful-degradation-and-fallbacks) | Partial GraphQL data accepted; one failing repo does not stop a sync; empty export refused so the last good file stays; bad explanation rows skipped (sections 6, 9, 12) | One fault shrinks the result instead of breaking it. |
+| [C26. Incremental sync and change detection](../LEARNING.md#c26-incremental-sync-and-change-detection) | PRs ordered by `UPDATED_AT` and fetched only back to the cursor; prior contributors checked once (section 6) | Each run costs a few points instead of a full re-read. |
+| [C27. Eventual consistency and freshness](../LEARNING.md#c27-eventual-consistency-and-freshness) | Profile switches and deletions show on the site only after the next export (sections 9 and 13) | The design accepts a short delay in exchange for a static read path. |
+| [C28. Pipelines as a chain of jobs](../LEARNING.md#c28-pipelines-as-a-chain-of-jobs) | `sync` then `track` then `export` in one workflow, with step conditions (section 4) | Each stage has one job and a clear rule for when the next one runs. |
+| [C30. Defense in depth](../LEARNING.md#c30-defense-in-depth) | Per-key buckets plus global ceilings; `ProductionSettings`; loadtest switch refused outside its profile (sections 14 and 15) | A single mistake or spoofed key does not open the system. |
+| [C35. Quotas, budgets and provider chains](../LEARNING.md#c35-quotas-budgets-and-provider-chains) | GraphQL `rateLimit` read on every call; the run stops below 200 points (section 6) | The shared GitHub budget is never spent to zero. |
+| [C36. Capacity planning and load testing](../LEARNING.md#c36-capacity-planning-and-load-testing) | `loadtest/run.sh` against the real image under 0.1 CPU and 512 MB (section 2) | Limits are measured, not guessed. |
+| [C38. Privacy by design](../LEARNING.md#c38-privacy-by-design) | No user token stored, public profile only, opt-in profiles, no claimer logins exported, no IPs or emails in logs (sections 9, 11, 13, 15) | The API holds as little personal data as the product needs. |
+| [C39. Scaling past one instance](../LEARNING.md#c39-scaling-past-one-instance) | Rate-limit buckets live in one process's memory; sessions already live in Postgres (sections 11 and 14) | Shows what would have to move to a shared store before adding a second instance. |
+
+---
+
+## 19. Known gaps and oddities
 
 These are behaviours in the current code that a new owner should know. None is fixed here.
 

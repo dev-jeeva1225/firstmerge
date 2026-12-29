@@ -78,24 +78,25 @@ If an issue has no tour yet, "Start on this issue" leads straight to Build. The 
 The home page. Its job is one decision: which issue to open first.
 
 - **Stack chips:** Java, Spring Boot, Python, FastAPI, TypeScript and React. Choosing none shows every repo. The choice is kept in the URL (so a link reproduces it) and in the browser.
-- **Globe view:** a spinning globe of the best 60 matching repos, taken from each ecosystem in turn, so no region is empty. Each dot's colour is the repo's tier and its size is the number of free beginner issues. Drag to spin, click or use the arrow keys to select. Selecting a repo turns it to the front and draws flight paths to its nearest neighbours.
-- **List view:** every matching repo as a table, 20 per page. It is the default on phones and the accessible path for screen readers.
-- **Side panel:** the selected repo's numbers (newcomer merge rate, median first reply, sample size) and its open beginner issues.
-- **Best match card:** one suggested issue. Within a repo, an issue with a full tour comes first, then the issue with the fewest comments, then the most recently updated. Few comments usually means nobody is halfway through it.
+- **Globe view (Map):** a spinning globe of the best 60 matching repos, taken from each ecosystem (Java, Python, web) in turn, so one strong ecosystem cannot leave the others empty. A repo selected in the list is always added. Each dot's colour is the repo's tier and its size is the number of free beginner issues. Drag to spin, click a dot, or use the arrow keys to move between repos, best first. Selecting a repo turns it to the front and draws flight paths to its three nearest neighbours.
+- **List view:** every matching repo as a table, 20 per page, with first reply, newcomer merge rate and free issues. It is the default on screens narrower than 768 px and the accessible path for screen readers.
+- **Best match panel:** the side panel for the selected repo. Its "Best match for you" card suggests one unclaimed issue and says why: the matching stack, the repo's reply time and newcomer merge rate (or how few newcomer PRs it has), and the issue's comments and last update. Below it, "More in this repo" lists the other issues, five per page, marked claimed or unclaimed. A repo closed to outsiders shows no issues; a repo whose issues are all claimed says so.
+- **Which issue is suggested.** Within a repo, an unclaimed issue with a full tour comes first, then the one with the fewest comments, then the most recently updated. Few comments usually means nobody is halfway through it. Before the visitor selects a repo, the panel opens on the best-ranked repo with free issues: Welcoming first, then Mixed record, then Not enough data, then Weak record.
+- **Main button.** "Understand this issue" when the issue has a full tour or a keyword page, otherwise "Start on this issue", which opens Build.
 
 **Tiers.** Each repo gets one of five tiers from its health score (0 to 100):
 
 | Tier | Rule | Meaning |
 |---|---|---|
+| Closed to outsiders | 5 or more outside PRs decided (merged or closed) in the last 90 days, and none merged | Only accepts PRs from its own team |
+| Not enough data | no score: fewer than 3 decided newcomer PRs in the last 90 days | Too few PRs to judge |
 | Welcoming | score 60 or more | Strong record with newcomer PRs |
-| Mixed record | score 35 to 59 | Merges some newcomer PRs, or replies slowly |
+| Mixed record | score from 35 up to 60 | Merges some newcomer PRs, or replies slowly |
 | Weak record | score under 35 | Newcomer PRs mostly wait or get closed |
-| Not enough data | fewer than 3 decided newcomer PRs | Too few PRs to judge |
-| Closed to outsiders | 5 or more outside PRs decided and none merged | Only accepts PRs from its own team |
 
-The score is 60 × newcomer merge rate + 40 × reply speed. A "newcomer" is an author with no earlier merged PR in that repo, computed by FirstMerge from PR history, because GitHub's own label shows today's status, not the status when the PR was opened ([D6](../DECISIONS.md#d6-health-score-from-real-pr-history-not-stars)). The full formula is in [architecture/LLD-api.md](architecture/LLD-api.md).
+The rules are checked in this order, so "Closed to outsiders" wins over any score. The score is 60 × newcomer merge rate + 40 × reply speed, over newcomer PRs opened in the last 90 days. The merge rate is smoothed (one virtual merged and one virtual rejected PR), so 1 of 1 does not read as 100%. Reply speed is 1 / (1 + median hours to first reply / 24), so a one-day median gives half the speed points; a PR with no reply counts with the time it has waited. A "newcomer" is an author with no earlier merged PR in that repo, computed by FirstMerge from PR history, because GitHub's own label shows today's status, not the status when the PR was opened ([D6](../DECISIONS.md#d6-health-score-from-real-pr-history-not-stars)). The full formula is in [architecture/LLD-api.md](architecture/LLD-api.md).
 
-**Which repos are listed.** A repo is in the catalogue only if, over the last 120 days, it had pushes in the last 45 days, at least 4 different outside contributors with at least one merge, a median first maintainer reply under 7 days (bots do not count), at least 2 unassigned beginner issues, 500+ stars, and an age of more than one year. The current list and the reasons for each repo are in [data/curation-report.md](../data/curation-report.md).
+**Which repos are listed.** The curation tool looks at each candidate's last 60 PRs and keeps those from the last 120 days. A repo is listed only if it is not archived or a fork, was pushed to in the last 45 days, uses a supported stack, has at least 3 outside PRs from at least 4 different outside authors with at least one merged, has a median first maintainer reply of 7 days or less (bots do not count), at least 2 unassigned beginner issues, 500+ stars, and is more than one year old. The tool is run by hand, not on a schedule. The current list and the reasons for each repo are in [data/curation-report.md](../data/curation-report.md).
 
 ### Understand (`/understand/<owner>/<repo>/<n>`)
 
@@ -105,9 +106,9 @@ A guided tour of one issue. There are three possible states:
 |---|---|
 | Full tour | Written by AI, then checked. A list of stops (one per cited file, "change" files tagged), the cited lines with real line numbers and colours, a reason per stop, a permalink to the lines on GitHub at the exact commit, "How the code flows" as a timeline, and "Your plan" as numbered steps. |
 | Keyword page | No AI used. The top 3 files found by keyword search, a 24-line window in each, and the words that matched. It says plainly that one of the top three files was right about 6 times in 10 on past fixes, and to confirm before planning. |
-| No tour yet | The issue is new or its tour failed the checks. The primary action leads to Build, with a side link to read the issue on GitHub. |
+| No tour yet | The issue is new or its tour failed the checks. "Start on this issue" leads to Build, with a side link, "Read it on GitHub". |
 
-Every full tour says that an AI wrote it, when, that every pointer was checked against the code, and that it never writes the fix. A "Report a wrong pointer" link opens a prefilled GitHub issue.
+Every full tour says that an AI wrote it, when, that every pointer was checked against the code, and that it never writes the fix. A keyword page says that no AI was used. Both end with "Next: claim it and build" and a "Report a wrong pointer" link that opens a prefilled GitHub issue. The left and right arrow keys move between stops.
 
 ### Build (`/build/<owner>/<repo>/<n>`)
 
@@ -115,18 +116,18 @@ The step where the user does the work.
 
 - **Claim comment:** a template to copy and post on the issue. Its plan line is left as "[one sentence in your own words]", on purpose: the approach must be the user's ([D23](../DECISIONS.md#d23-build-and-merge-the-user-writes-the-fix-firstmerge-follows-the-pr-phase-4b)).
 - **Checklist:** six steps from claiming to opening the PR. Ticks are kept in the browser only. Without a tour, the checklist explains how to find the code instead.
-- **Track your PR:** paste the PR link. Signed out, the one primary action is signing in, and GitHub returns the user to the same page.
+- **Track your PR:** paste the PR link and press "Track my PR". On success the app opens Merge. Signed out, the one primary action is "Sign in with GitHub to track it", and after sign-in the app returns the user to the same page.
 
 ### Merge (`/merge`, signed in)
 
 One timeline per tracked PR: opened, checks, each review with the maintainer's words, then merged or closed.
 
-- **In plain words:** above each review, a short AI explanation (1 to 3 sentences and up to 5 actions, each tied to the comment it comes from). It is labelled "Written by AI from the review. If they differ, the review wins."
-- **Refresh:** fetches the PR again, at most once every 2 minutes per PR. The scheduled job also refreshes open PRs every few hours.
+- **In plain words:** with each review, a short AI explanation (a 1 to 3 sentence summary and up to 5 actions; an action can name the inline comment it comes from). It is labelled "Written by AI from the review. If they differ, the review wins."
+- **Refresh:** shown for open PRs. It fetches the PR again from GitHub, at most once every 2 minutes per PR (a sooner press returns the stored copy), and at most 30 times an hour per user. The scheduled track step also refreshes open PRs not synced in the last hour, every 4 hours.
 - **Stop tracking:** removes the PR from FirstMerge.
-- **First merge:** confetti plays once per PR per browser, and "Share your merge" opens the share card.
+- **First merge:** confetti plays once per PR per browser (not with reduced motion), and "Share your merge" opens the share card.
 
-**Rules for tracking a PR:** it must be a `github.com/<owner>/<repo>/pull/<n>` link, the repo must be one FirstMerge lists, the signed-in user must be the PR's author, and a user can track at most 10 PRs.
+**Rules for tracking a PR:** it must be a `github.com/<owner>/<repo>/pull/<n>` link, the repo must be one FirstMerge lists (and not opted out), the signed-in user must be the PR's author, and a user can track at most 10 PRs. A user can add at most 10 PRs an hour.
 
 ### Profile (`/u/<login>`)
 
@@ -134,7 +135,7 @@ A contributor's public page: merged PRs among the ones they tracked, three numbe
 
 - **Opt-in.** Profiles are private by default. The owner switches it on from the share dialog or the profile page.
 - **Verified by construction.** A PR can only be tracked by its author, on a listed repo, and the merge state comes from GitHub. So a profile cannot claim a merge that did not happen.
-- **Share card:** "{name} got their first PR merged into {repo}", with days from open to merge, files and lines, and reviews before merge. Buttons: Share on LinkedIn, Copy link, Make private.
+- **Share card:** "{name} got their first PR merged into {repo}", with days from open to merge, files and lines, and reviews before merge. While the profile is private the one action is "Make my profile public". Once public: Share on LinkedIn, Copy link, Make private.
 
 ### Privacy (`/privacy`)
 
@@ -159,8 +160,8 @@ The API runs on a free server that sleeps after 15 minutes. The first signed-in 
 
 | AI feature | Input | Output | Checks before anyone sees it |
 |---|---|---|---|
-| Code tour | Public issue text and outlines of 20 candidate files at a fixed commit | Up to 4 files with line ranges and reasons, a flow, a plan | Valid schema; every cited file and line exists and was shown to the model; no code to paste |
-| Review explanation | A maintainer's review text and inline comments on a tracked PR | 1–3 sentence summary, up to 5 actions | Valid schema; comment numbers exist; no code to paste; no copy of the reviewer's own code |
+| Code tour | Public issue text (up to 4,000 characters) and outlines of 20 candidate source files (tests left out) at a fixed commit | Up to 4 files with line ranges and reasons, a flow, a plan | Valid schema; every cited file and line exists and was shown to the model; no code to paste |
+| Review explanation | A maintainer's review text and inline comments on a tracked PR | 1–3 sentence summary, up to 5 actions | Valid schema; every comment number it names exists; no code to paste; no copy of the reviewer's own code |
 | Keyword page | Issue text and the repo's files | Top 3 files and line windows | No AI is used |
 
 What the AI never does:
@@ -176,12 +177,12 @@ Quality is measured, not judged by eye. On 54 held-out real issues, the tour's f
 | Who | What FirstMerge keeps |
 |---|---|
 | Visitor | Nothing on the server. Chosen stacks and checklist ticks stay in the browser. |
-| Signed-in user | GitHub id, login, name, avatar link, sign-in times, and a session in the database (30 days). |
+| Signed-in user | GitHub id, login, name, avatar link, first and last sign-in times, whether the profile is public, and a session in the database (expires after 30 days without use). |
 | Tracked PRs | Public GitHub data about the PR, including review text. |
 | Public profile | Only what the page shows. Never the GitHub id or open PRs. |
 
-- **Delete my data:** one button on the privacy page (linked from the footer and the account menu). It removes the account, its tracked PRs and review explanations, and signs out every device at once. A public profile page disappears with the next site update, usually within 5 hours. Encrypted backups keep a deleted account for at most 14 days.
-- **Maintainer opt-out:** a maintainer opens a "Remove my repo" issue, and the repo is added to `data/opt-out.txt`. FirstMerge then never fetches that repo again ([D28](../DECISIONS.md#d28-privacy-page-delete-my-data-maintainer-opt-out-phase-5b)).
+- **Delete my data:** one button on the privacy page (linked from the footer and the account menu). It removes the account, its tracked PRs and review explanations, and signs out every device at once. A public profile page disappears with the next site update, usually within 5 hours. The Sync run's artifact that holds public profiles expires after 2 days. Encrypted backups keep a deleted account for at most 14 days.
+- **Maintainer opt-out:** a maintainer opens a "Remove my repo" issue from the privacy page, and the repo (or `owner/*` for a whole account) is added to `data/opt-out.txt`. The next sync hides it, and FirstMerge never fetches it again, not even to refresh a tracked PR ([D28](../DECISIONS.md#d28-privacy-page-delete-my-data-maintainer-opt-out-phase-5b)).
 
 ## 9. How fresh the data is
 
@@ -189,21 +190,21 @@ Quality is measured, not judged by eye. On 54 held-out real issues, the tour's f
 |---|---|---|
 | Repos, issues, claims, health scores | Every 4 hours | Sync job |
 | Code tours and keyword pages | After each sync, about 15 new tours and keyword pages for 20 repos per run | Briefs job |
-| Tracked PRs | Every 4 hours, or on Refresh | Track step of the sync, or the user |
+| Tracked PRs | Every 4 hours (open PRs not synced in the last hour), or on Refresh | Track step of the sync, or the user |
 | Review explanations | After each sync | Reviews job |
-| The live site | After each briefs run | Deploy job |
+| The live site | After each briefs run, and on each push to `main` that changes `web/` | Deploy job |
 
 A new review can take up to about 4 hours to get an explanation. Profile visibility changes take effect at the next site update.
 
 ## 10. Honest states and edge cases
 
-- **Claimed issue:** shown as "claimed", never suggested as the best match. Claims are an assignee, or a comment like "can I work on this" from a non-maintainer in the last 21 days. Old claims expire.
+- **Claimed issue:** shown as "claimed", never suggested as the best match. An issue is claimed when it has an assignee, or when a non-maintainer, non-bot comment from the last 21 days says something like "can I work on this" or "/assign". Comment claims older than 21 days expire; an assignee always counts.
 - **Repo closed to outsiders:** shown dimmed, with no issues and the reason.
 - **No tour:** the journey continues to Build (see above).
 - **Tour fails the checks:** it is dropped, never shown. A good older tour stays until a new one replaces it.
 - **Cold server:** "waking up the server" for signed-in actions.
 - **Unknown numbers:** shown as "unknown", not 0.
-- **Reduced motion:** every animation stops. The globe does not spin and selections turn at once.
+- **Reduced motion:** the globe does not spin, selections turn at once, confetti is skipped, page transitions are off, and Motion animations are reduced.
 
 ## 11. What FirstMerge does not do
 
@@ -217,10 +218,10 @@ A new review can take up to about 4 hours to get an explanation. Profile visibil
 
 | Term | Meaning |
 |---|---|
-| Beginner issue | An open issue labelled `good first issue`, `help wanted` or similar. |
+| Beginner issue | An open issue labelled `good first issue`, `help wanted`, `beginner`, `easy` or `first-timers-only`. |
 | Newcomer PR | A PR whose author had no earlier merged PR in that repo. |
 | First reply | The first comment or review on a PR by a maintainer, not a bot. |
-| Health score | 0–100, from newcomer merge rate and reply speed over recent PR history. |
+| Health score | 0–100, from newcomer merge rate and reply speed over the last 90 days of PR history. |
 | Claim | Evidence that someone is already working on an issue. |
 | Brief | The stored JSON behind a full tour. "Brief" and "tour" mean the same thing to the user. |
 | Keyword page | A no-AI fallback tour built from keyword search. |

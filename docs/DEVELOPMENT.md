@@ -24,7 +24,7 @@ How to set up FirstMerge on your machine, run each part, make a change and ship 
 | Node | 22 | Web app |
 | gh | Recent | Optional: a GitHub token for sync and AI jobs (`gh auth token`) |
 
-No account or key is needed to run the web app or the tests. The web app ships a real 60-repo catalogue sample and a few briefs in `web/public/data/` for local work.
+No account or key is needed to run the web app or the tests. The web app ships a real catalogue sample (60 repos, 1,309 issues) and a few tours and keyword pages in `web/public/data/` for local work.
 
 ## 2. First run
 
@@ -48,28 +48,30 @@ cd api && ./mvnw -B verify            # build and run all tests (Docker must run
 
 To run the web server against a local database:
 
-1. Start Postgres 17 in Docker.
+1. Start Postgres in Docker with the defaults from `application.yaml`: `localhost:5432`, database, user and password all `firstmerge`. Flyway creates the tables on start.
 2. For sign-in, create a GitHub OAuth App with homepage `http://localhost:5173` and callback `http://localhost:5173/login/oauth2/code/github`. Export `GITHUB_CLIENT_ID` and `GITHUB_CLIENT_SECRET` in your shell.
-3. Run `cd api && ./mvnw spring-boot:run`.
+3. Run `cd api && ./mvnw spring-boot:run`. It is ready when `curl -s localhost:8080/livez` answers. Tracking a PR also needs `GITHUB_TOKEN` (for example `export GITHUB_TOKEN=$(gh auth token)`).
 
 The Vite dev server forwards `/api`, `/oauth2` and `/login/oauth2` to the API, so cookies stay on one origin. Test sign-in in Chrome or Firefox: the cookies are always `Secure`, and Safari may refuse them on `http://localhost`.
 
-Batch jobs use the same jar with `--firstmerge.job=<name>`. The jobs and their settings are in [architecture/LLD-api.md](architecture/LLD-api.md).
+Batch jobs use the same jar with `--firstmerge.job=<name>` (`sync`, `track` or `export`) and `--spring.main.web-application-type=none`. The jobs and their settings are in [architecture/LLD-api.md](architecture/LLD-api.md).
 
 ### AI module
 
 ```bash
 cd ai && uv sync
 uv run python -m firstmerge_ai.curation ../data/candidates.txt --out ../data   # refresh the repo list
-uv run python -m firstmerge_ai.evals --help                                     # eval harness
+uv run python -m firstmerge_ai.evals --help                                     # brief eval harness (build, run)
+uv run python -m firstmerge_ai.evals.reviews --help                             # review explainer eval
 uv run python -m firstmerge_ai.brief.batch --help                               # briefs job
+uv run python -m firstmerge_ai.review.batch --help                              # reviews job (needs the Neon secrets)
 ```
 
 LLM keys come from the environment or a git-ignored `ai/.env`. Never commit that file, print it, or paste a key into chat. Without keys, keyword pages and BM25 evals still work. Details: [architecture/LLD-ai.md](architecture/LLD-ai.md).
 
 ### Everything at once
 
-The `run-local` skill in `.claude/skills/` starts Postgres, the API and the web app and checks each is healthy.
+The `run-local` skill in `.claude/skills/` starts Postgres, the API, the FastAPI health service (`ai/`, port 8000) and the web app, and checks each is healthy.
 
 ## 4. Tests and checks
 
@@ -85,11 +87,13 @@ cd web && npm run lint && npm test && npm run build
 |---|---|
 | API (build, tests) | Maven verify with Testcontainers Postgres and WireMock for GitHub |
 | AI (lint, tests) | ruff lint and format check, pytest |
-| Web (types, lint, build) | TypeScript, oxlint, Vitest, Vite build with the bundle budget |
+| Web (types, lint, build) | oxlint, Vitest, then `tsc -b` and the Vite build. The 150 kB bundle budget is not checked by CI: read the build output |
 | Secret scan (gitleaks) | Full history scan with `.gitleaks.toml` |
-| Agent hooks (guard tests) | Tests for the hooks that block secret files and applied migrations |
+| Agent hooks (guard tests) | Tests for the hook that blocks secret files, edits to applied migrations and edits to holdout eval sets |
 
-To check the production headers and CSP locally: `cd web && npm run build && npx vite preview`.
+To check the production headers and CSP locally: `cd web && npm run build && npm run preview`. `vite preview` serves the headers from `vercel.json`; the dev server does not.
+
+CodeQL (`.github/workflows/codeql.yml`) also runs on every PR and weekly, for Java, Python and TypeScript.
 
 ## 5. Making a change
 

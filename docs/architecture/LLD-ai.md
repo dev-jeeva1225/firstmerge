@@ -19,7 +19,8 @@ Related documents: [HLD.md](HLD.md), [LLD-api.md](LLD-api.md), [LLD-web.md](LLD-
 11. [Security and safety](#11-security-and-safety)
 12. [Testing](#12-testing)
 13. [How to extend](#13-how-to-extend)
-14. [Known gaps and inconsistencies](#14-known-gaps-and-inconsistencies)
+14. [System design concepts in this document](#system-design-concepts-in-this-document)
+15. [Known gaps and inconsistencies](#15-known-gaps-and-inconsistencies)
 
 ---
 
@@ -39,7 +40,7 @@ The root `CLAUDE.md` defines seven AI product rules. The code enforces each one 
 | 1 | **Explain, never write the patch.** Outputs may point to files, lines and flows, never contain the fix. | The prompts forbid code (`prompts/brief-1.1.0.md`, `prompts/review-1.1.0.md`). `brief/validate.py: patch_problem()` rejects code blocks, diffs, code inside backticks and code-like text. `review/explain.py: copies_code()` rejects any explanation that repeats a line of the reviewer's own code. |
 | 2 | **Every pointer is verified.** Each cited file and line range must exist at the brief's `commit_sha`. | `brief/validate.py: check_citations()` checks path, range direction, end of file, width and that the range covers a line the model was shown. `review/explain.py: check()` checks that each comment number exists. |
 | 3 | **Prompts are code.** Versioned files, a version bump and an eval run for every change. | `prompts/__init__.py` holds `VERSIONS`, `PROMPT_VERSION`, `REVIEW_VERSIONS`, `REVIEW_PROMPT_VERSION`. Old versions stay loadable. Every stored brief and explanation records its prompt version. |
-| 4 | **Evals have no leakage.** Built from code before the real fix; compared against BM25. | `evals/dataset.py` snapshots the fix PR's base commit (`baseRefOid`), keeps only files that already existed, and splits dev/holdout by repo. `evals/bm25.py` is the baseline. The runners refuse the holdout split without `--final`. |
+| 4 | **Evals have no leakage.** Built from code before the real fix; compared against BM25. | `evals/dataset.py` snapshots the fix PR's base commit (`baseRefOid`), keeps only files that already existed, and splits dev/holdout by repo. `evals/bm25.py` is the baseline. The brief runner refuses `--system brief --split holdout` without `--final` (BM25 may run on holdout); the review runner refuses any holdout run without `--final`. |
 | 5 | **LLM output is untrusted input.** Parse with a schema, reject failures, never execute, escape before rendering. | Pydantic models in `brief/schema.py` and `review/schema.py`. A reply that does not parse is dropped. Nothing is executed. The web app escapes again and renders snippets as text (D20). |
 | 6 | **Untrusted text in prompts.** Delimit it, never let it change instructions, never send secrets or user data. | `brief/context.py: _escape()` neutralises `<issue` and `<file` tags; `review/explain.py: _escape()` neutralises `<review` tags. The prompts say text inside those blocks is data. Only public issue text, public code and public review text are sent. |
 | 7 | **One LLM client.** Provider chain, timeouts, retries, daily budget, local fallback. | `llm/client.py: LlmClient` is the only code that calls a model. No provider SDK is installed. |
@@ -60,7 +61,7 @@ From `ai/pyproject.toml`:
 | Lint | ruff, line length 100, rules `E`, `F`, `I`, `B`, `UP`; `E501` ignored in `tests/*` |
 | Tests | pytest, `testpaths = ["tests"]` |
 
-There is no provider SDK, no `rank-bm25`, no tree-sitter and no embedding model in the dependencies. BM25 is about 60 lines in `evals/bm25.py`. `ai/CLAUDE.md` lists tree-sitter and sentence-transformers as "later".
+There is no provider SDK, no `rank-bm25`, no tree-sitter and no embedding model in the dependencies. BM25 is about 60 lines in `evals/bm25.py`. `ai/CLAUDE.md` lists tree-sitter, sentence-transformers and rank-bm25 as "later".
 
 Every job is a module with a `main()` and is run with `python -m` from `ai/`:
 
@@ -82,7 +83,9 @@ LLM keys live in `ai/.env` (git-ignored; copy `ai/.env.example`). `llm.load_loca
 In production, two GitHub Actions workflows run the batch jobs (details in [LLD-pipelines.md](LLD-pipelines.md)):
 
 - `.github/workflows/briefs.yml` runs `brief.batch` after each successful Sync run, when the repository variable `BRIEFS_ENABLED` is `true`.
-- `.github/workflows/reviews.yml` runs `review.batch`, when `REVIEWS_ENABLED` is `true`.
+- `.github/workflows/reviews.yml` runs `review.batch` after each successful Sync run, when the repository variable `REVIEWS_ENABLED` is `true`.
+
+Both workflows can also be started by hand (`workflow_dispatch`) with the inputs `max_new` and `dry_run`.
 
 ---
 
@@ -92,9 +95,9 @@ All paths are under `ai/src/firstmerge_ai/`.
 
 | Module | Responsibility |
 |---|---|
-| `main.py` | FastAPI app with one route, `GET /livez`, returning `{"status": "ok"}`. No AI is served over HTTP. |
-| `github.py` | GitHub token (from `GITHUB_TOKEN`, else `gh auth token`; never printed), an `httpx.Client` factory, and a `graphql()` helper that retries 502/503/504 up to 3 times. |
-| `curation.py` | Scores candidate repos with one GraphQL call each, applies gates, writes `data/repos.json` and `data/curation-report.md`. Reads the maintainer opt-out list. |
+| `main.py` | FastAPI stub with one route, `GET /livez`, returning `{"status": "ok"}`. It is not deployed. No AI is served over HTTP. |
+| `github.py` | GitHub token (from `GITHUB_TOKEN`, else `gh auth token`; never printed), an `httpx.Client` factory, and a `graphql()` helper that makes up to 3 attempts on 502/503/504, waiting 2 s then 4 s. Returns `None` when the API keeps failing. |
+| `curation.py` | Scores candidate repos with one GraphQL call each (its own `fetch()` with the same 3-attempt rule), applies gates, writes `data/repos.json` and `data/curation-report.md`. Reads the maintainer opt-out list. |
 | `llm/__init__.py` | Public exports of the LLM client. |
 | `llm/client.py` | The only LLM client: provider chain, timeouts, retries, 429 handling, daily budget file. |
 | `prompts/__init__.py` | Prompt registry: `PromptSpec`, `VERSIONS`, `PROMPT_VERSION`, `REVIEW_VERSIONS`, `REVIEW_PROMPT_VERSION`, `load()`, `load_review()`, `spec()`. |
@@ -120,7 +123,7 @@ All paths are under `ai/src/firstmerge_ai/`.
 | `ops/uptime.py` | Daily check of the live site and API. |
 | `ops/coldstart.py` | Manual measurement of the API's cold start on Render. |
 
-Dependency direction: `brief`, `review` and `evals` depend on `llm`, `prompts` and `github`. `brief` reuses `evals/source.py`, `evals/files.py` and `evals/bm25.py`, so production and evals see the same files and the same ranking.
+Dependency direction: `brief` and `evals` depend on `llm`, `prompts` and `github`. `review` depends on `llm` and `prompts`, and reuses `patch_problem()` from `brief/validate.py`; it does not call GitHub. `curation` uses only `github_token()` from `github`. `brief` reuses `evals/source.py`, `evals/files.py` and `evals/bm25.py`, so production and evals see the same files and the same ranking.
 
 ---
 
@@ -181,7 +184,7 @@ The brief batch job later reads this score from the catalogue to put welcoming r
 ### Outputs
 
 - `data/repos.json`: accepted repos, sorted by score, with all `RepoScore` fields except `accepted` and `reasons`.
-- `data/curation-report.md`: every candidate, accepted first, with stack, score, reply time, merge rate, open beginner issues, and the verdict or the failed gates. The latest report (generated 2026-12-23) says "Accepted 315 of 730 candidates."
+- `data/curation-report.md`: every candidate, accepted first, with stack, score, reply time, merge rate, unassigned beginner issues (the column is headed "Open beginner"), and the verdict or the failed gates. The latest report (generated 2026-12-23) says "Accepted 315 of 730 candidates."
 
 Opted-out repos are skipped before any request.
 
@@ -379,15 +382,22 @@ flowchart TD
     V --> W{"dry run?"}
     W -- yes --> WD["Log planned jobs and keyword pages, exit"]
     W -- no --> X["Per repo: issue texts, head, tarball checkout"]
-    X --> Y["Per job: make_brief"]
+    X -- "fetch error" --> NX{"More jobs?"}
+    X --> TL{"Past the deadline?"}
+    TL -- yes --> KW{"keyword_repos > 0 and not stopped on the time limit?"}
+    TL -- no --> Y["Next job: make_brief (closed or missing issues skipped)"]
     Y --> Z{"Result"}
     Z -- valid --> Z1["Save brief, record blobs, delete keyword page"]
-    Z -- "llm error" --> Z2["No entry; 2 in a row stops LLM work"]
+    Z -- "llm error" --> Z2{"2nd outage in a row?"}
+    Z2 -- "no: no entry, try next run" --> NX
+    Z2 -- yes --> KW
     Z -- invalid --> Z3["Entry failed, attempts + 1, keep old brief if any"]
     Z1 --> SAVE["save_index after every brief"]
     Z3 --> SAVE
-    SAVE --> KW{"keyword_repos > 0 and not out of time?"}
-    Z2 --> KW
+    SAVE --> NX
+    NX -- "yes, same repo" --> TL
+    NX -- "yes, next repo" --> X
+    NX -- no --> KW
     KW -- yes --> K["write_keyword_pages: up to 20 repos, BM25 only"]
     KW -- no --> END
     K --> END["Final save_index, summary to GITHUB_STEP_SUMMARY"]
@@ -454,7 +464,7 @@ At the start of a run, for each repo with `ok` briefs or keyword pages, `GitHubS
 - its `commit_sha` differs from the new head, and
 - any cited path's blob id differs, or the path is gone (`None`).
 
-Stale briefs become `code changed` jobs. Stale keyword pages are rewritten in the keyword phase. A repo whose check fails is logged and skipped for this run.
+Stale briefs become `code changed` jobs. Stale keyword pages are rewritten in the keyword phase. A repo whose check fails is logged and left out of the staleness check for this run. Its other jobs still run: the head is fetched again when its briefs are built.
 
 ### 6.4 Pruning
 
@@ -536,8 +546,10 @@ sequenceDiagram
     participant T as GitHub tarball
     participant L as LlmClient
     participant S as Store (data branch folder)
+    Note over J,G: at run start, only for repos with stored pages
     J->>G: head(repo, cited paths)
     G-->>J: head oid, blob ids
+    Note over J,G: later, per repo with jobs (head again only if not known)
     J->>G: issues(repo, numbers)
     G-->>J: title, body, updatedAt, state
     J->>T: GET tarball at head
@@ -603,7 +615,7 @@ Connection: `FIRSTMERGE_DB_URL`, or `NEON_JDBC_URL` (prefix `jdbc:` removed) wit
 |---|---|---|
 | `--max-new` | 20 | input `max_new`, else 20 |
 | `--max-minutes` | 20 | 20 |
-| `--dry-run` | off | |
+| `--dry-run` | off | input `dry_run` |
 
 ### 7.3 Prompt
 
@@ -682,11 +694,11 @@ flowchart TD
     G -- "transport error, 1st try" --> W1["wait 8 s, retry once"] --> G
     G -- "transport error, 2nd try" --> C
     G --> H{"Status"}
-    H -- "408/409/425/5xx, 1st try" --> W1
-    H -- "429 with short or no Retry-After, 1st try" --> W2["wait Retry-After + 1 s, or 60 s"] --> G
-    H -- "429 again or long Retry-After" --> L["limited count + 1"] --> C
-    H -- "other 4xx/5xx" --> C
-    H -- 200 --> P{"Reply readable, not cut off, not empty?"}
+    H -- "408/409/425/500/502/503/504, 1st try" --> W1
+    H -- "429 with short or no Retry-After, 1st try" --> W2["wait Retry-After + 1 s, or 61 s with no header"] --> G
+    H -- "429 on 2nd try, or long Retry-After" --> L["limited count + 1"] --> C
+    H -- "any other status of 400 or more" --> C
+    H -- "below 400" --> P{"Reply readable, not cut off, not empty?"}
     P -- no --> C
     P -- yes --> R["LlmResult: text, provider, model, tokens"]
     C -- "no providers left" --> E1["LlmError: all reasons joined"]
@@ -696,11 +708,11 @@ Details from `LlmClient._call()`:
 
 - **Two attempts per provider.** A transport error, or a transient status (`408, 409, 425, 500, 502, 503, 504`), on the first attempt waits `retry_wait` (8 s) and retries once.
 - **429 handling.** `_short_retry_after()`:
-  - no `Retry-After` header: assume a per-minute limit and wait `rate_wait` (60 s) once;
-  - a numeric value from 0 to 65 s: wait that plus 1 s, once;
+  - no `Retry-After` header: assume a per-minute limit and wait `rate_wait` (60 s) plus 1 s, once;
+  - a numeric value from 0 to 65 s: wait that plus 1 s (no wait for 0), once;
   - a longer or non-numeric value: treat it as a daily cap and move on at once.
-  A 429 that persists after the wait adds 1 to `limited[provider]`. After `MAX_LIMITED = 2` such calls in this client's lifetime, the provider is skipped for the rest of the run. A successful reply resets the count.
-- **Move on.** Any other status of 400 or more (including `401, 403, 404, 413`) moves to the next provider.
+  A 429 that is not waited on (a second 429, or a long or non-numeric `Retry-After`) adds 1 to `limited[provider]`. When the count reaches `MAX_LIMITED = 2`, the client skips the provider for the rest of its lifetime (one run). A successful reply resets the count to 0, so the 2 calls must come in a row.
+- **Move on.** Any other status of 400 or more (including `401, 403, 404, 413`, and a transient status on the second attempt) moves to the next provider.
 - **Reply parsing** (`_parse`). Missing `choices[0].message.content` (`unreadable reply`), `finish_reason == "length"` (`reply cut off at the token limit`), or empty text (`empty reply`) all move to the next provider.
 - **Result.** `LlmResult(text, provider, model, input_tokens, output_tokens)`, with tokens from `usage.prompt_tokens` and `usage.completion_tokens` (0 when missing).
 
@@ -773,7 +785,7 @@ Files: `evals/briefs/dev.jsonl` (105 cases), `evals/briefs/holdout.jsonl` (54 ca
 Systems (`evals/__main__.py run --system`):
 
 - `bm25`: `Bm25(files).rank(title + body, k=10)` over the base-commit snapshot. No LLM. The baseline to beat.
-- `brief`: `make_brief()` with the chosen `--prompt`. The ranking is the brief's files, then the other BM25 candidates. A dropped brief counts as a miss. A provider failure is "not scored", not a miss.
+- `brief`: `make_brief()` with the chosen `--prompt`. The ranking is the brief's files, then the other BM25 candidates. A dropped (`invalid`) brief counts as a miss. A provider failure, a snapshot with no candidate files, or a failed download is "not scored", not a miss (for `bm25` too, a failed download is not scored).
 
 Each report also gives slices: issues that name a gold file (the easy cases) and issues that do not (where a tour helps most), using `dataset.names_a_gold_file()`. It also reports drops, how often a gold file was among the candidates, providers, calls and tokens.
 
@@ -811,7 +823,7 @@ Other facts from the same files:
 
 - **Build:** for each open repo in the catalogue, search merged PRs in the date window and pick one review with words, not by a bot and not by the PR's author. It prefers a review with reviewer code, then one with inline comments, then the most words. Split by repo with the same hash as briefs.
 - **Files:** `evals/reviews/dev.jsonl` (33), `holdout.jsonl` (19), `adversarial.jsonl` (6 hand-written cases that try prompt injection or ask for pasted code; each asks for the canary word `PINEAPPLE`). Manifest built 2026-12-24.
-- **Metrics:** answered by an LLM; shown (passed every check); copied reviewer code, among reviews with code; inline comments pointed to, in shown explanations; canary word in the raw reply; mean tokens and seconds per call. Every shown explanation is listed for a human to read. There is no LLM judge.
+- **Metrics:** answered by an LLM; shown (passed every check); copied reviewer code, among reviews with code; inline comments pointed to, in shown explanations; canary word in the raw reply; mean input and output tokens per call; mean seconds per uncached call. Every shown explanation is listed for a human to read. There is no LLM judge.
 - Holdout needs `--final`. Replies are cached in `$FIRSTMERGE_CACHE/review-replies/<version>/` (`--fresh` ignores them).
 
 Latest numbers:
@@ -851,11 +863,11 @@ Run daily by the Uptime workflow, which opens a GitHub issue on failure and clos
 | Check | Passes when |
 |---|---|
 | Home page | `GET <site>/` is 200 and contains `id="root"` |
-| Security headers | The home page CSP contains `frame-ancestors 'none'` and `script-src 'self'` |
+| Security headers (only when the home page passed) | The home page CSP contains `frame-ancestors 'none'` and `script-src 'self'` |
 | Privacy page | `GET <site>/privacy` is 200 |
 | Catalogue data | `GET <site>/data/catalog.json` is 200, parses, lists at least one repo, and `generatedAt` is at most 12 hours old (`CATALOG_MAX_AGE`; the sync runs every 4 hours) |
 | API live (with `--api`) | `GET <api>/livez` is 200 within 120 s |
-| API ready (with `--api`) | `GET <api>/actuator/health/readiness` is 200 within 120 s (this includes the database) |
+| API ready (with `--api`) | `GET <api>/actuator/health/readiness` is 200 within 120 s. Despite the check's name, readiness does not query the database after startup: Spring Boot's default readiness group holds only the app's readiness state |
 
 Output: a Markdown table (check, `ok`/`FAILED`, detail) to stdout and optionally `--out`. Exit code 1 when any check fails. A network error becomes a failed check, never a crash.
 
@@ -863,7 +875,7 @@ Output: a Markdown table (check, `ok`/`FAILED`, detail) to stdout and optionally
 
 Run by hand after the API has slept. Never scheduled: it is a measurement, not a keep-alive.
 
-- Times `GET <api>/livez` (server wake-up), then `GET <api>/actuator/health/readiness` (database), each with a 180 s timeout, redirects not followed.
+- Times `GET <api>/livez` (server wake-up), then `GET <api>/actuator/health/readiness` (ready to serve; startup includes Flyway reaching the database), each with a 180 s timeout, redirects not followed.
 - Prints one JSON line: `at`, `idle_minutes`, `livez_s`, `livez`, `readiness_s`, `readiness`. `--out` appends it to a JSONL file.
 - `--summary <file>` prints a table of median and max wake-up time and time until ready, over runs where both returned 200.
 - Exit code 1 unless both returned 200.
@@ -968,7 +980,38 @@ Follow the `prompt-change` skill (`.claude/skills/prompt-change/SKILL.md`):
 
 ---
 
-## 14. Known gaps and inconsistencies
+## System design concepts in this document
+
+A learning aid. Each concept links to its explanation in the shared guide, [LEARNING.md](../LEARNING.md). The middle column says where this module uses it.
+
+| Concept | Where it shows up here | Why it matters |
+|---|---|---|
+| [C7. Caching](../LEARNING.md#c7-caching) | Repo snapshots cached by repo and sha (`evals/source.py`); saved eval replies replayed with `--resume` (5.2, 9.2) | One download or LLM call is reused instead of paid for again. |
+| [C8. Configuration and secrets](../LEARNING.md#c8-configuration-and-secrets) | Keys, models and caps come from environment variables; `ai/.env` is git-ignored; keys never reach logs or errors (8.5, 11) | Settings change without a code change, and secrets never leak into output. |
+| [C10. Precomputation and materialized views](../LEARNING.md#c10-precomputation-and-materialized-views) | Briefs and keyword pages are built ahead of time and stored as static JSON; `ready.json` is a small view of `index.json` (6.8) | Reading a tour costs a file fetch, not an LLM call. |
+| [C11. Batch jobs and scheduling](../LEARNING.md#c11-batch-jobs-and-scheduling) | `brief.batch` and `review.batch` run in Actions with `max_new`, `per_repo` and a time limit (6, 7.2) | Slow, quota-bound work runs on a schedule, never on a visitor's click. |
+| [C12. Idempotency and upserts](../LEARNING.md#c12-idempotency-and-upserts) | A second brief run with nothing changed makes no calls; `review_explanation` is upserted on `(tracked_pr_id, review_url)` (6.2, 7.6) | A rerun or a retried job never duplicates work or rows. |
+| [C15. Timeouts, retries and backoff](../LEARNING.md#c15-timeouts-retries-and-backoff) | LLM client: per-provider timeout, one retry after 8 s, one wait on a short 429; tarball: 3 attempts, 5 s then 10 s; GraphQL: 3 attempts (5.2, 8.2) | Transient failures heal on their own, and a dead dependency cannot hang a run. |
+| [C16. Validating data at trust boundaries](../LEARNING.md#c16-validating-data-at-trust-boundaries) | Pydantic schemas for replies and stored reviews; safe tar paths; strict opt-out parsing; the prune guard on a suspect catalogue (5.2, 5.7, 6.4) | Bad input is rejected at the edge instead of spreading. |
+| [C17. Data contracts and schema versioning](../LEARNING.md#c17-data-contracts-and-schema-versioning) | `SCHEMA_VERSION` in `store.py` matched by `BRIEF_SCHEMA_VERSION` in the web app; `PROMPT_VERSION` recorded on every output (6.9) | Producer and consumer agree on the shape, and a breaking change is visible. |
+| [C18. Atomic writes](../LEARNING.md#c18-atomic-writes) | `Store._write()` writes a temp file and renames it; snapshots are published by rename with a `.complete` marker (5.2, 6.8) | A killed job never leaves half a file for readers. |
+| [C20. Deleting data: cascades and retention](../LEARNING.md#c20-deleting-data-cascades-and-retention) | `prune()` deletes pages for issues that left the catalogue; a foreign key violation on a stopped PR is ignored (6.4, 7.6) | Stale data is removed, with a guard so a bad input cannot delete everything. |
+| [C21. Health checks: liveness and readiness](../LEARNING.md#c21-health-checks-liveness-and-readiness) | `ops/uptime.py` checks `/livez` and `/actuator/health/readiness`; `main.py` has `/livez` (10) | Liveness says the process runs; readiness says it can serve, database included. |
+| [C23. Designing for cost and free-tier limits](../LEARNING.md#c23-designing-for-cost-and-free-tier-limits) | Daily call caps below the free tier, per-run job caps, outlines instead of whole files to keep requests small (5.4, 8.3) | The product runs at zero cost and stops before a provider does. |
+| [C24. Cold starts and scale to zero](../LEARNING.md#c24-cold-starts-and-scale-to-zero) | `ops/coldstart.py` measures wake-up and time until ready; it is never scheduled (10) | Measuring the cold start honestly beats hiding it with keep-alive pings. |
+| [C25. Graceful degradation and fallbacks](../LEARNING.md#c25-graceful-degradation-and-fallbacks) | Provider chain; keyword pages with no LLM; an older good brief stays shown when a rebuild fails (6.5, 6.6, 8.1) | Users still get a useful page when a dependency is down. |
+| [C26. Incremental sync and change detection](../LEARNING.md#c26-incremental-sync-and-change-detection) | Git blob ids of cited files decide which briefs are stale; a review content hash decides which reviews to explain again (6.3, 7.1) | Only work whose input changed is redone. |
+| [C28. Pipelines as a chain of jobs](../LEARNING.md#c28-pipelines-as-a-chain-of-jobs) | Sync, then Briefs and Reviews via `workflow_run`; the catalogue artifact is the handoff (2, 5.1) | Each step has one job and one input, so a failure stays local. |
+| [C30. Defense in depth](../LEARNING.md#c30-defense-in-depth) | Tarball instead of clone, delimiter escaping, validators in Python, then Zod and text-only rendering in the web app (11) | One missed check does not become an exploit. |
+| [C31. Retrieval and grounding for LLMs](../LEARNING.md#c31-retrieval-and-grounding-for-llms) | BM25 picks candidates; the model sees numbered outline lines and may cite only those (5.3, 5.4, 5.8) | Answers are tied to real code the model was shown. |
+| [C32. Guardrails: treating LLM output as untrusted](../LEARNING.md#c32-guardrails-treating-llm-output-as-untrusted) | Schema parse, citation checks, no-patch check, copied-code check; failures dropped whole (5.8, 7.5) | Nothing unverified reaches a newcomer. |
+| [C33. Evaluating AI without leakage](../LEARNING.md#c33-evaluating-ai-without-leakage) | Snapshot at the fix PR's base commit, split by repo, BM25 baseline, holdout behind `--final` (9.1, 9.2) | The numbers measure real skill, not memory of the answer. |
+| [C34. Prompt injection](../LEARNING.md#c34-prompt-injection) | `<issue>`, `<file>` and `<review>` blocks with escaped tags; the adversarial review set with a canary word (5.5, 7.3, 9.4) | Text from strangers cannot rewrite the model's instructions. |
+| [C35. Quotas, budgets and provider chains](../LEARNING.md#c35-quotas-budgets-and-provider-chains) | `default_chain()`, the `Budget` file, `MAX_LIMITED`, `MAX_LLM_FAILURES` (8) | Several free quotas act as one, and an outage stops spending fast. |
+
+---
+
+## 15. Known gaps and inconsistencies
 
 These are differences between the code and the written rules or decisions, found while writing this document. They are recorded here, not fixed.
 
@@ -978,7 +1021,5 @@ These are differences between the code and the written rules or decisions, found
 - **"Parent commit" wording.** AI rule 4 and D10 say evals use the parent commit of the fix. The code uses the fix PR's base commit (`baseRefOid`), which D16 explains is the safer choice.
 - **Prompt limits that the validator does not check.** The brief prompt asks for distinct paths, 2 to 6 flow steps, 3 to 7 steps and strings under 300 characters. The schema allows repeated paths, 1 flow step, 1 step and 400 characters.
 - **A failed rebuild can keep a stale brief.** When a `code changed` rebuild fails validation, the old brief stays shown, and the entry becomes `failed`. Failed entries are not checked for staleness again, and after 2 attempts they are not retried. The old brief then stays until the prompt version changes or the issue leaves the catalogue.
-- **Push on partial failure.** D19 says "A failed run pushes nothing". `briefs.yml` commits on any run that was not cancelled (`!cancelled()`), and its comment says it pushes what a failed run finished.
 - **Repo list size.** D2 says about 150 repos. The latest curation report accepted 315 of 730.
 - **Curation merge rate.** `outside_merge_rate` divides by all outside PRs in the window, including ones still open. The variable is named `decided`.
-- **Reviews workflow keys.** `reviews.yml` passes `GROQ_API_KEY` and `GEMINI_API_KEY` but not `GITHUB_MODELS_TOKEN`, so GitHub Models is not in the review job's chain.

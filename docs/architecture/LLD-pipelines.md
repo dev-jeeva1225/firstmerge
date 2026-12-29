@@ -21,6 +21,7 @@ Related: [`HLD.md`](HLD.md) (system view), [`LLD-api.md`](LLD-api.md) (job mode,
 13. [Security in the pipeline](#13-security-in-the-pipeline)
 14. [Operating it](#14-operating-it)
 15. [Free-tier limits and cost model](#15-free-tier-limits-and-cost-model)
+16. [System design concepts in this document](#system-design-concepts-in-this-document)
 
 ---
 
@@ -45,7 +46,7 @@ flowchart LR
   Backup -- "pg_dump" --> Neon
   Backup -- "uploads" --> BArt[("backup artifact, 14 days")]
   Uptime -- "GET" --> Vercel
-  Uptime -- "GET /livez, readiness" --> Render["Render: Spring Boot API"]
+  Uptime -- "GET /livez, readiness (if API_URL set)" --> Render["Render: Spring Boot API"]
   Render --> Neon
   Push(["push to main"]) --> CI
   Push --> CodeQL
@@ -105,7 +106,7 @@ Steps, in order:
 | 1 | `actions/checkout@v7` | Checks out the commit that triggered the run | none |
 | 2 | `actions/setup-java@v6` | Temurin 21 with the Maven cache | none |
 | 3 | Build API jar | `./mvnw -B -q package -DskipTests` in `api/` | none |
-| 4 | Run sync job | `java -jar target/firstmerge-api-*.jar --firstmerge.job=sync --spring.main.web-application-type=none` | `GITHUB_TOKEN` from `FIRSTMERGE_GH_TOKEN`; `SPRING_DATASOURCE_URL/USERNAME/PASSWORD` from `NEON_JDBC_URL`, `NEON_USERNAME`, `NEON_PASSWORD`; `FIRSTMERGE_REPOS_FILE=data/repos.json`; `FIRSTMERGE_OPT_OUT_FILE=data/opt-out.txt`; `JAVA_TOOL_OPTIONS=-Xmx512m` |
+| 4 | Run sync job | `java -jar target/firstmerge-api-*.jar --firstmerge.job=sync --spring.main.web-application-type=none` | `GITHUB_TOKEN` from `FIRSTMERGE_GH_TOKEN`; `SPRING_DATASOURCE_URL/USERNAME/PASSWORD` from `NEON_JDBC_URL`, `NEON_USERNAME`, `NEON_PASSWORD`; `FIRSTMERGE_REPOS_FILE` and `FIRSTMERGE_OPT_OUT_FILE` set to `${{ github.workspace }}/data/repos.json` and `.../data/opt-out.txt`; `JAVA_TOOL_OPTIONS=-Xmx512m` |
 | 5 | Refresh tracked pull requests | Same jar, `--firstmerge.job=track` (D23) | Same token and Neon secrets |
 | 6 | Export static catalogue | Same jar, `--firstmerge.job=export`; writes `catalog.json` and `profiles/` to `$RUNNER_TEMP/export` | Neon secrets only; `FIRSTMERGE_EXPORT_DIR` |
 | 7 | Keep catalogue as artifact | `actions/upload-artifact@v7`, name `catalog`, retention 2 days | none |
@@ -233,7 +234,7 @@ Runs on every push to `main` and every pull request to `main`. Permissions are `
 
 The `hooks` job needs full history because `guard.py` checks whether a migration already exists on `origin/main` (see [13.4](#134-claude-agent-hooks)).
 
-Render's `autoDeployTrigger: checksPass` depends on these checks passing on `main` before it rebuilds the API.
+Render's `autoDeployTrigger: checksPass` waits for the commit's GitHub checks on `main` to pass before it rebuilds the API. The `render.yaml` comment says "only after CI passed on main"; the repo does not say whether Render also waits for CodeQL.
 
 The same checks run locally through the `verify` skill (root `CLAUDE.md`).
 
@@ -324,11 +325,11 @@ sequenceDiagram
 | 4 | Get the briefs | `git ls-remote` on `data`. Exit 0: shallow clone, then replace `web/public/data/briefs` with the branch's `briefs/`. Exit 2: no branch yet, the committed sample briefs stay. Any other code stops the job. | none |
 | 5 | Point the API rewrites at Render | Checks `API_ORIGIN` against `^[a-z0-9]([a-z0-9.-]*[a-z0-9])?$` (a bare host, no scheme or path). Then `sed` replaces `__API_ORIGIN__` in `web/vercel.json` and fails if any placeholder is left. | none (variable `API_ORIGIN`) |
 | 6 | Install | `npm ci` in `web/` | none |
-| 7 | Get the project settings | `npx vercel@69.10.0 pull --yes --environment=production` | `VERCEL_TOKEN`, `VERCEL_ORG_ID`, `VERCEL_PROJECT_ID` |
+| 7 | Get the project settings | `npx --yes vercel@69.10.0 pull --yes --environment=production --token="$VERCEL_TOKEN"`. The token is a command-line argument here. | `VERCEL_TOKEN`, `VERCEL_ORG_ID`, `VERCEL_PROJECT_ID` |
 | 8 | Build | `vercel build --prod`. It runs dependency code (Vite and plugins), so it gets no token. | `VERCEL_ORG_ID`, `VERCEL_PROJECT_ID` only |
-| 9 | Publish | `vercel deploy --prebuilt --prod`; writes the URL to the step output `url` | `VERCEL_TOKEN`, `VERCEL_ORG_ID`, `VERCEL_PROJECT_ID` |
+| 9 | Publish | `vercel deploy --prebuilt --prod --token="$VERCEL_TOKEN"`; writes the URL to the step output `url` | `VERCEL_TOKEN`, `VERCEL_ORG_ID`, `VERCEL_PROJECT_ID` |
 | 10 | Remove older production deployments | See [4.4](#44-old-deployment-deletion) | `VERCEL_TOKEN`, `VERCEL_ORG_ID`, `VERCEL_PROJECT_ID` |
-| 11 | setup-uv, Check the live site | Only if `vars.SITE_URL` is set. `uv run python -m firstmerge_ai.ops.uptime --site "$SITE_URL"`. A failing check fails the job. No `--api`, so this does not wake Render. | none |
+| 11 | setup-uv, Check the live site | Only if `vars.SITE_URL` is set. The step runs `uv sync --locked`, then `uv run python -m firstmerge_ai.ops.uptime --site "$SITE_URL" --out "$RUNNER_TEMP/check.md"`. A failing check fails the job. No `--api`, so this does not wake Render. | none (variable `SITE_URL`) |
 
 ### 4.4 Old-deployment deletion
 
@@ -383,6 +384,8 @@ Each brief records the commit it was built at, the prompt version, the model and
 - **Restrict deletions** and **Block force pushes** on. Together they keep the branch and its history, and the job's normal push still works.
 - **Restrict updates** only if GitHub Actions can be added to the bypass list. Personal repositories may not offer it, and without the bypass the Briefs job could no longer push.
 
+Without **Restrict updates**, anyone with write access to the repository can still push to `data` (D31, updated note). Only deletions and force pushes are blocked.
+
 ### Why profiles never go into git
 
 Public profiles (`profiles/<login>.json`, D25) are user data. A user can delete them. Git history on a public repo keeps every committed file forever, so a deleted profile would stay readable. Profiles therefore live only in the Sync artifact (2-day retention) and in the current Vercel deployment; older deployments are deleted on each deploy (D31). Briefs hold no user data: they describe public issues and public code.
@@ -422,14 +425,14 @@ Public profiles (`profiles/<login>.json`, D25) are user data. A user can delete 
 - **Build stage** `eclipse-temurin:21-jdk`: downloads dependencies first (cache layer), packages the jar, and extracts Spring Boot layers (`-Djarmode=tools ... extract --layers`).
 - **Run stage** `eclipse-temurin:21-jre`: a system user `firstmerge`, `curl` for the health check, the four layers copied in order (dependencies, loader, snapshot dependencies, application).
 - **Env:** `PORT=8080`, `SPRING_PROFILES_ACTIVE=prod`, `MALLOC_ARENA_MAX=2`, and JVM flags tuned for 512 MB and 0.1 CPU: `-XX:MaxRAMPercentage=45`, G1 with periodic GC, one parallel and one concurrent GC thread, capped metaspace (160m), code cache (64m) and direct memory (64m), `-XX:TieredStopAtLevel=1`, `-Xss512k`, `-XX:+ExitOnOutOfMemoryError`, virtual-thread parallelism 4. The flags follow Prahari's.
-- **Health check:** `curl -fsS http://localhost:${PORT}/livez` every 30 s, 120 s start period.
+- **Health check:** `curl -fsS http://localhost:${PORT}/livez` every 30 s, 5 s timeout, 3 retries, 120 s start period. Render uses its own `healthCheckPath`, also `/livez`.
 - Runs as `USER firstmerge`, `EXPOSE 8080`.
 
 ### Cold starts
 
 - Render free sleeps after 15 minutes idle (PLAN §9). The first request after that waits for the container to start.
 - The load test measured 99 s from container start to ready at 0.1 CPU and 4 s at 1 CPU (`loadtest/results/2026-12-26-0.1cpu/summary.md`, `loadtest/results/2026-12-26-1cpu/summary.md`). The real cold start on Render has not been committed yet: `loadtest/results/coldstart.jsonl` does not exist. [`../DEPLOY.md`](../DEPLOY.md) describes how to measure it by hand with `ops/coldstart.py`.
-- Vercel's proxy waits up to 120 s for the first byte, which covers a cold start. The web app shows "waking up" meanwhile (D31).
+- Vercel's proxy waits up to 120 s for the first byte, which covers a cold start (D31; the 120 s figure is quoted in `ops/coldstart.py`, not measured in the repo). The web app treats no answer, or a 502, 503 or 504, as a sleeping server (`ServerAsleep` in `web/src/lib/auth.ts`). It retries the account query up to 6 times, 10 s apart, and the track form says "The server is waking up. Try again in a minute."
 
 ### Why visitors never wake it
 
@@ -469,7 +472,7 @@ From [`../DEPLOY.md`](../DEPLOY.md) step 5:
 | `/login/oauth2/:path*` | `https://__API_ORIGIN__/login/oauth2/:path*` | OAuth callback |
 | `/understand/:path*`, `/build/:path*`, `/merge`, `/u/:path*`, `/privacy` | `/index.html` | Client-side routes of the single-page app |
 
-`__API_ORIGIN__` is a placeholder; Deploy step 5 fills it from the `API_ORIGIN` variable. The three API paths match the Vite dev proxy in `web/vite.config.ts`, and a test keeps them equal (D31).
+`__API_ORIGIN__` is a placeholder; Deploy step 5 fills it from the `API_ORIGIN` variable. The three API paths match the Vite dev proxy in `web/vite.config.ts`. A test (`web/src/lib/headers.test.ts`) checks that `vercel.json` sends exactly these three paths to `__API_ORIGIN__`, before the page routes. The test holds its own copy of the list; it does not read `vite.config.ts`, so a change to the dev proxy must also change the test.
 
 **Why a rewrite, not CORS** (D27, D31): the browser sees one origin, so the session cookie, CSRF protection and the CSP's `connect-src 'self'` hold as tested. CORS stays off on the API.
 
@@ -486,7 +489,7 @@ Applied to every path (`/(.*)`):
 | `Permissions-Policy` | `camera=(), microphone=(), geolocation=(), payment=(), usb=()` |
 | `Cross-Origin-Opener-Policy` | `same-origin` |
 
-`vite preview` serves the same headers, so the CSP is tested in a real browser before a deploy (PLAN 5a). The Uptime check fails if the live CSP lacks `frame-ancestors 'none'` or `script-src 'self'`.
+`vite preview` serves the same headers (`web/vite.config.ts` reads them from `vercel.json`), so the CSP is tested in a real browser before a deploy (PLAN 5a). The Uptime check fails if the live CSP lacks `frame-ancestors 'none'` or `script-src 'self'`.
 
 ### Deployment Protection
 
@@ -507,7 +510,7 @@ Applied to every path (`/(.*)`):
 The URL must be exactly `jdbc:postgresql://<host>/<database>?sslmode=require`:
 
 - It must start with `jdbc:postgresql://` and have no spaces. A plain `postgresql://` string fails at start with `'url' must start with "jdbc"`.
-- No user or password in the URL. They come from `NEON_USERNAME` and `NEON_PASSWORD`, so the URL secret holds no credentials ([`../RUNBOOK.md`](../RUNBOOK.md)).
+- No user or password in the URL. They come from `NEON_USERNAME` and `NEON_PASSWORD`, so the URL secret holds no credentials ([`../DEPLOY.md`](../DEPLOY.md) step 1).
 - The backup and restore scripts strip `jdbc:` for libpq, and translate JDBC's `channelBinding=` to libpq's `channel_binding=`.
 
 ---
@@ -519,7 +522,7 @@ The URL must be exactly `jdbc:postgresql://<host>/<database>?sslmode=require`:
 ```mermaid
 flowchart LR
   Secrets["NEON_* and BACKUP_PASSPHRASE"] --> Script["backup.sh"]
-  Script -- "strip jdbc:, fix channel_binding" --> PG["pg_dump in postgres:17-alpine"]
+  Script -- "strip jdbc:, fix channel_binding" --> PG["pg_dump in postgres:PG_VERSION-alpine, default 17"]
   PG -- "custom format, no session data" --> GPG["gpg AES256, passphrase on fd 3"]
   GPG --> File["firstmerge-YYYY-MM-DD.dump.gpg"]
   File --> Art[("artifact backup, 14 days")]
@@ -562,11 +565,11 @@ The passphrase is the only protection against offline guessing. Generate it with
 | Check | Request | Passes when |
 |---|---|---|
 | Home page | `GET <site>/` | HTTP 200 and the body contains `id="root"` |
-| Security headers | (same response) | CSP contains `frame-ancestors 'none'` and `script-src 'self'` |
+| Security headers | (same response; checked only when the home page passed) | CSP contains `frame-ancestors 'none'` and `script-src 'self'` |
 | Privacy page | `GET <site>/privacy` | HTTP 200 |
 | Catalogue data | `GET <site>/data/catalog.json` | HTTP 200, valid JSON with `generatedAt` and `repos`, at least one repo, and under 12 hours old |
 | API live | `GET <api>/livez` (only with `--api`) | HTTP 200 within 120 s |
-| API ready (database) | `GET <api>/actuator/health/readiness` (only with `--api`) | HTTP 200 within 120 s; readiness includes the database |
+| API ready (database) | `GET <api>/actuator/health/readiness` (only with `--api`) | HTTP 200 within 120 s. Readiness reflects the app's state, not a live database query: the default readiness group holds only `readinessState` |
 
 Details:
 
@@ -610,9 +613,9 @@ Load testing is local, not a workflow (D30). It measures the exact API image und
 1. `CPUS` (default `0.1`) and `PEAK` (default 20 users) set the limits. Output goes to `loadtest/results/<UTC date>-<CPUS>cpu/`.
 2. Builds `api/` as `firstmerge-api:load` (kept for the next run).
 3. Creates a private Docker network and starts `postgres:17-alpine`.
-4. **Capacity run.** Starts the API with `--cpus $CPUS --memory 512m --memory-swap 512m`, profiles `prod,loadtest`, and `--firstmerge.rate-limits.enabled=false`. It is published on `127.0.0.1:18080` only. The script waits for readiness (gives up after 300 s or if the container stops) and records the start time. It seeds the real catalogue (`seed.py`: 60 repos, 1,309 open issues), samples memory every 2 s, and runs `capacity.js` in `grafana/k6:latest`.
+4. **Capacity run.** Starts the API with `--cpus $CPUS --memory 512m --memory-swap 512m`, profiles `prod,loadtest`, and `--firstmerge.rate-limits.enabled=false`. It is published on `127.0.0.1:18080` only. The script polls `/actuator/health/readiness` (gives up after 300 s or if the container stops) and records the seconds from container start to ready. It seeds the committed catalogue (`seed.py`; 60 repos and 1,309 open issues in the 2026-12-26 runs), samples memory every 2 s, and runs `capacity.js` in `grafana/k6:latest`.
 5. **Flood run.** Restarts the API with rate limits on and runs `flood.js`.
-6. Writes `environment.json` (start time, idle and peak memory, OOM kill) and `summary.md` (`summary.py`).
+6. Writes `environment.json` (run date, CPU and memory limits, seconds to ready, idle memory, peak memory of each run, OOM kill, host) and `summary.md` (`summary.py`).
 7. A trap removes every container, volume and network.
 
 k6 exit code 99 means a threshold was crossed; that is a result written to `summary.md`. Any other k6 error fails the run.
@@ -620,7 +623,7 @@ k6 exit code 99 means a threshold was crossed; that is a result written to `summ
 | Test | Rate limits | Load | Thresholds (set before the run) |
 |---|---|---|---|
 | `capacity.js` | off | ramp 1 → 5 → 20 users over 130 s; 45% `/api/v1/issues?limit=50`, 20% the same with a `stack` filter, 25% `/api/v1/repos`, 10% `/livez` | failed rate < 1%; p95 < 1000 ms per endpoint |
-| `flood.js` | on | one client, 20 requests a second for 30 s on `/api/v1/repos` | p95 < 5000 ms for 200s and for 429s; every answer 200 or 429, every 429 has `Retry-After` |
+| `flood.js` | on | one client, 20 requests a second for 30 s on `/api/v1/repos` (`RATE`, default 20) | p95 < 5000 ms for 200s and for 429s. Two k6 checks (not thresholds) also record that every answer is 200 or 429 and every 429 has `Retry-After`. |
 
 Rate limits are switched off only with the `loadtest` profile; otherwise the API refuses to start (D30). Not tested, on purpose: Vercel's CDN (fair-use rules) and the real Render service (shared hours). The database runs next to the API, so Neon's network latency is not included (`loadtest/README.md`).
 
@@ -719,10 +722,10 @@ Why narrow: every allowlist entry is a hole in the scan. Matching an exact value
 
 ### 13.2 Secrets per step
 
-- **Each secret is set only on the step that uses it** (D31 review). Install steps (`npm ci`, `uv sync`) run package install scripts and never see a secret.
+- **Each secret is set only on the step that uses it** (D31 review). Install steps (`npm ci`, `uv sync`) run package install scripts and never see a repository secret. One exception to note: Uptime sets `GH_TOKEN` (the automatic `github.token`, with `issues: write`) at job level, so its `uv sync` step can see that token.
 - **The Vercel build gets no token.** It runs dependency code (Vite and plugins) and works from the settings `vercel pull` already fetched.
-- **`persist-credentials: false`** on the checkouts of Briefs, Reviews, Deploy, Backup and Uptime, so the token is not left in `.git/config` for later steps. Briefs pushes with an explicit token URL instead.
-- **Tokens and URLs never go on a command line.** The Vercel token goes to curl on stdin; the database URL goes to Docker through the environment.
+- **`persist-credentials: false`** on the checkouts of Briefs, Reviews, Deploy, Backup and Uptime, so the token is not left in `.git/config` for later steps. Briefs pushes with an explicit token URL instead (`https://x-access-token:${GH_TOKEN}@github.com/...`). Sync, CI and CodeQL keep the default.
+- **Some tokens stay off the command line, not all.** The Vercel token goes to curl on stdin in the deletion step, and the database URL goes to Docker through the environment. But the Vercel CLI gets the token as `--token="$VERCEL_TOKEN"` in the pull and publish steps, and Briefs puts `github.token` in the push URL. GitHub masks both in logs; on a hosted runner nothing else shares the process list.
 - **Inputs reach the shell through `env`**, not `${{ }}` inside scripts (D19).
 - **No secrets on pull requests.** Briefs and Reviews run only on `workflow_run` from Sync on `main` or by hand, so secrets never meet untrusted PR code (D19). CI uses no secrets.
 - **Least privilege:** every workflow sets `permissions:` explicitly. Only Briefs has `contents: write`, only Uptime `issues: write`, only CodeQL `security-events: write`.
@@ -736,13 +739,13 @@ Root `CLAUDE.md`: "No keep-alive pings (Render hours are shared with Prahari)." 
 `.claude/settings.json` wires two hooks for the coding agent:
 
 - **`PreToolUse` → `.claude/hooks/guard.py`** on Read, Edit, Write, MultiEdit, NotebookEdit and Bash. It exits 2 (blocked, with a reason) when:
-  - a file tool touches a secret file (`.env*` except `.env.example`, `*.pem`, `id_rsa*`, `*private-key*`);
-  - a shell command would print one (`cat`, `grep`, `sed`, `base64` and similar on those names);
-  - an edit targets a Flyway migration that already exists on `origin/main`;
-  - an edit targets a holdout eval set.
-- **`PostToolUse` → `.claude/hooks/format.py`** runs `ruff format` and `ruff check --fix` on edited Python files under `ai/`. It never blocks.
+  - a file tool touches a secret file (`.env` or `.env.<name>` except `.env.example`, `*.pem`, `id_rsa*`, `*private-key*` or `*private_key*`);
+  - a shell command would print one (`cat`, `less`, `head`, `tail`, `grep`, `rg`, `sed`, `awk`, `base64`, `cp`, `scp` and a few more on those names);
+  - a write tool (not Read) targets a Flyway migration that already exists on `origin/main`;
+  - a write tool targets a holdout eval set (`evals/**/*holdout*`).
+- **`PostToolUse` → `.claude/hooks/format.py`** on Edit, Write and MultiEdit runs `ruff format` and `ruff check --fix` on edited Python files under `ai/`. It never blocks; it exits 1 only to show lint problems ruff could not fix.
 
-The settings also deny reading `.env` files and `*.pem`, `git push origin main`, force pushes, `gh pr merge` and `gh repo delete`. CI's `hooks` job runs `.claude/hooks/test_guard.py`, so a change that weakens the guard fails the build.
+The settings also deny reading `.env` files and `*.pem`, `git push origin main`, force pushes, `gh pr merge` and `gh repo delete`. CI's `hooks` job runs `.claude/hooks/test_guard.py` (eight test cases), so a change that breaks one of the tested blocks fails the build.
 
 ---
 
@@ -791,3 +794,32 @@ Limits as stated in the repo (PLAN §8 table and §9, D13, D19, D31). Free tiers
 - **Neon wakes** for each Sync (six a day), each Reviews run, the nightly Backup, the daily readiness check, and signed-in requests.
 - **Render wakes** for signed-in actions and once a day for Uptime. Deploys never touch Render.
 - **Money spent:** none. No service needs a card or a paid plan (root `CLAUDE.md`).
+
+---
+
+## System design concepts in this document
+
+A learning aid. Each concept links to its explanation in [`../LEARNING.md`](../LEARNING.md).
+
+| Concept | Where it shows up here | Why it matters |
+|---|---|---|
+| [C2. Static content and CDNs](../LEARNING.md#c2-static-content-and-cdns) | Visitors read only static JSON from Vercel ([6](#why-visitors-never-wake-it), [15](#15-free-tier-limits-and-cost-model)) | Reads from a CDN cost nothing and never wake a server. |
+| [C8. Configuration and secrets](../LEARNING.md#c8-configuration-and-secrets) | Gate variables, per-step secrets, `sync: false` on Render, the inventory ([12](#12-secrets-and-variables-inventory), [13.2](#132-secrets-per-step)) | Code ships before accounts exist, and each secret reaches only the step that needs it. |
+| [C11. Batch jobs and scheduling](../LEARNING.md#c11-batch-jobs-and-scheduling) | Cron triggers for Sync, Backup, Uptime and CodeQL; job mode of the API jar ([2](#2-scheduled-and-data-workflows)) | Heavy work runs on a schedule in free CI minutes, not on the request path. |
+| [C14. Rate limiting with token buckets](../LEARNING.md#c14-rate-limiting-with-token-buckets) | The flood test and its 429s ([11](#11-load-testing)) | A test proves the limiter refuses fast and says when to retry. |
+| [C15. Timeouts, retries and backoff](../LEARNING.md#c15-timeouts-retries-and-backoff) | `timeout-minutes` on every job, `--max-minutes` on batches, 120 s API timeout in the uptime check | A stuck job or a sleeping server ends in a bounded time. |
+| [C18. Atomic writes](../LEARNING.md#c18-atomic-writes) | Brief store writes through a temp file and a rename ([5](#5-the-data-branch)) | A killed job never leaves half a file, so a partial run can still be pushed. |
+| [C19. Web security: XSS, CSRF and CSP](../LEARNING.md#c19-web-security-xss-csrf-and-csp) | `vercel.json` headers and the same-origin rewrite ([7](#7-vercel-site)) | One origin and a strict CSP keep cookies and CSRF protection working without CORS. |
+| [C20. Deleting data: cascades and retention](../LEARNING.md#c20-deleting-data-cascades-and-retention) | 2-day catalogue artifact, 14-day backups, old deployments deleted ([4.4](#44-old-deployment-deletion), [9](#9-backups-and-restore)) | Retention decides how long "delete my data" really takes. |
+| [C21. Health checks: liveness and readiness](../LEARNING.md#c21-health-checks-liveness-and-readiness) | `/livez` for Render and Docker, readiness in the uptime check ([6](#6-render-api), [10](#10-uptime-checks-and-alerting)) | Liveness restarts a dead process; readiness also proves the database answers. |
+| [C22. Logging and correlation ids](../LEARNING.md#c22-logging-and-correlation-ids) | ECS JSON logs with `requestId`; searching Render logs for a user's code ([14](#14-operating-it)) | One id turns a user's report into one log line. |
+| [C23. Designing for cost and free-tier limits](../LEARNING.md#c23-designing-for-cost-and-free-tier-limits) | Free-tier table, shared Render hours, no keep-alive ([15](#15-free-tier-limits-and-cost-model)) | Each limit shaped where work runs and how often. |
+| [C24. Cold starts and scale to zero](../LEARNING.md#c24-cold-starts-and-scale-to-zero) | Render sleeps after 15 minutes, Neon after 5; measured start times ([6](#cold-starts)) | Scale to zero is free, but the first request pays the wake-up. |
+| [C25. Graceful degradation and fallbacks](../LEARNING.md#c25-graceful-degradation-and-fallbacks) | Deploy runs when Briefs failed; a failed Sync publishes nothing; keyword pages without an LLM ([2.2](#22-briefs-githubworkflowsbriefsyml), [4.1](#41-triggers-and-guards)) | A broken step keeps the last good site instead of blanking it. |
+| [C27. Eventual consistency and freshness](../LEARNING.md#c27-eventual-consistency-and-freshness) | "Usually within 5 hours" and the 12-hour catalogue age check ([4.5](#45-data-freshness), [10](#10-uptime-checks-and-alerting)) | The site lags the database by design, and the lag has a stated bound and an alarm. |
+| [C28. Pipelines as a chain of jobs](../LEARNING.md#c28-pipelines-as-a-chain-of-jobs) | Sync → Briefs → Deploy through `workflow_run` and artifacts ([1](#1-overview-the-job-chain)) | Each job does one thing and hands a file to the next. |
+| [C29. Immutable builds and deploys](../LEARNING.md#c29-immutable-builds-and-deploys) | `vercel build` then `deploy --prebuilt`; the same Docker image is load-tested and deployed ([4.3](#43-steps), [6](#the-docker-image-apidockerfile)) | What was built and tested is exactly what goes live. |
+| [C30. Defense in depth](../LEARNING.md#c30-defense-in-depth) | Least-privilege permissions, SHA pins, gitleaks, CodeQL, agent hooks, deletion guards ([13](#13-security-in-the-pipeline)) | Several cheap layers catch what any single one misses. |
+| [C36. Capacity planning and load testing](../LEARNING.md#c36-capacity-planning-and-load-testing) | k6 runs at 0.1 and 1 CPU under 512 MB ([11](#11-load-testing)) | Numbers show CPU, not memory, is the limit on Render free. |
+| [C37. Backups, restore, RPO and RTO](../LEARNING.md#c37-backups-restore-rpo-and-rto) | Nightly encrypted dump, decrypt-first restore, restore drill ([9](#9-backups-and-restore)) | A backup counts only if a tested restore exists; nightly means up to a day of data loss. |
+| [C38. Privacy by design](../LEARNING.md#c38-privacy-by-design) | Profiles never committed to git; encrypted backups; old deployments removed ([5](#why-profiles-never-go-into-git)) | Where data is stored decides whether it can ever be deleted. |

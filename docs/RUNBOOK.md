@@ -14,7 +14,7 @@ What to do when something breaks in production. The design behind each part is i
 ## The uptime issue says…
 
 - **Catalogue data is N h old:** the sync or export job is failing. Open the latest Sync run. The site keeps serving the last good catalogue, because a failed run publishes nothing and the export refuses an empty catalogue.
-- **API ready (database) failed, API live passed:** the server runs but cannot reach Neon. Check Neon's status page and the `NEON_*` secrets.
+- **API ready (database) failed, API live passed:** the server runs but is not ready to serve. Readiness does not query the database after startup (Spring Boot's default readiness group holds only `readinessState`), so a Neon outage after startup does not show here; it shows as errors in the Render logs. Check the Render logs, then Neon's status page and the `NEON_*` secrets.
 - **API live failed:** Render did not answer within 2 minutes. Check the Render dashboard (deploy failed, free hours used up).
 - **Security headers failed:** `web/vercel.json` lost its headers, or the deploy did not pick them up.
 - **Home or privacy page failed:** the Vercel deploy is broken. Roll back to the previous deployment in Vercel.

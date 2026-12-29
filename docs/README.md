@@ -12,6 +12,8 @@ If you are new, read in this order. It takes about an hour and covers every part
 4. The low-level design of the part you will work on (below).
 5. [DEVELOPMENT.md](DEVELOPMENT.md): set up, run the checks, and make your first change.
 
+To learn the system design ideas behind each part, read [LEARNING.md](LEARNING.md) alongside the HLD. Each design document ends with a table that links its concepts there.
+
 ## All documents
 
 ### Product and architecture
@@ -21,6 +23,7 @@ If you are new, read in this order. It takes about an hour and covers every part
 | [PRODUCT.md](PRODUCT.md) | What does the product do, and what does each screen show? What is stored about users? |
 | [architecture/HLD.md](architecture/HLD.md) | What are the parts, how do they talk, where do they run? |
 | [architecture/DESIGN-DECISIONS.md](architecture/DESIGN-DECISIONS.md) | Why is it built this way, and what was rejected? |
+| [LEARNING.md](LEARNING.md) | Which system design concepts does FirstMerge use, from the basics to advanced, and where in the code? |
 | [../DECISIONS.md](../DECISIONS.md) | The full decision log (D1–D34), in the order the decisions were made |
 | [../PLAN.md](../PLAN.md) | The original build plan and phases. Some parts changed; see DESIGN-DECISIONS section 8. |
 
@@ -55,3 +58,4 @@ If you are new, read in this order. It takes about an hour and covers every part
 - A PR that changes behaviour updates the matching document in the same PR.
 - A new architectural or AI decision adds a `DECISIONS.md` entry and, if it changes a summary row, updates `DESIGN-DECISIONS.md`.
 - Numbers in these documents come from `evals/results/` and `loadtest/results/` only, with the source file named.
+- The code is the source of truth. If a document and the code disagree, fix the document.
