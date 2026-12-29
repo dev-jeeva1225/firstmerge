@@ -91,9 +91,10 @@ Keep the client id and secret for Render only. They are not GitHub secrets.
 
 ### 7. Protect the data branch
 
-The `data` branch feeds the live site, so only the Briefs job should write to it. Settings → Rules → New branch ruleset, target `data`:
-- restrict updates and deletions;
-- allow only "GitHub Actions" in the bypass list.
+The `data` branch feeds the live site. The Briefs job only adds commits to it with a plain push. Settings → Rules → Rulesets → New branch ruleset:
+- name `data`, enforcement **Active**, target branch pattern `data`;
+- turn on **Restrict deletions** and **Block force pushes**. Together they keep the branch and its history safe, and the job's normal push still works;
+- turn on **Restrict updates** only if **GitHub Actions** can be added to the bypass list (personal repositories may not offer it). Without that bypass, the Briefs job could no longer push.
 
 ## Turning it on
 
