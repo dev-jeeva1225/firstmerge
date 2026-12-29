@@ -5,6 +5,8 @@
 
 Status (2026-12-26): Phases 0–5 done (data platform, Pick screen, briefs and the Understand tour, Build and Merge, then hardening: rate limits and CSP, privacy and deletion, logs, uptime and backups, a load test and an accessibility pass, D27–D30). brief-1.1.0 beats BM25 on holdout (D18). Next: Phase 6 (launch), planned below in "Launch plan". UI direction comes from `prototype/index.html` (v2).
 
+> Update (2026-12-29): FirstMerge is live (Phase 6a, D31), with the globe, motion and no-tour changes since (D32–D34). Parts of this plan changed during the build: sections 3, 8 and 9 still describe the first design (a FastAPI service on Render, calls through Prahari, a Vercel deploy hook, Sentry, 90-day backups). What was built, and why each part changed, is in [docs/architecture/DESIGN-DECISIONS.md](docs/architecture/DESIGN-DECISIONS.md#8-decisions-that-changed-the-plan) and [docs/architecture/HLD.md](docs/architecture/HLD.md).
+
 ---
 
 ## 1. Problem (research-backed)

@@ -2,7 +2,7 @@ import { useSyncExternalStore } from 'react'
 import { flushSync } from 'react-dom'
 
 /**
- * Four screens, so no router library: the path says which one.
+ * Six routes, so no router library: the path says which one.
  *   /                                  Pick
  *   /understand/<owner>/<repo>/<n>     Understand (a tour of one issue)
  *   /build/<owner>/<repo>/<n>          Build (claim, checklist, track the PR)

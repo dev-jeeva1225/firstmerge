@@ -4,13 +4,15 @@
 
 Beginner issues exist, but most newcomers never get a PR merged. They pick repos where nobody replies, issues someone already claimed, or code they cannot find their way into. FirstMerge fixes those three failure points:
 
-1. **Pick:** beginner issues ranked by how fast maintainers actually reply and how often they merge outside contributors' PRs. Claimed issues and repos closed to outsiders are hidden.
+1. **Pick:** beginner issues ranked by how fast maintainers actually reply and how often they merge outside contributors' PRs. Claimed issues are flagged and never suggested, and repos closed to outsiders are shown dimmed with no issues.
 2. **Understand:** a guided tour of the exact files and lines to change, the request flow, and the existing test to copy. Every pointer is a real, checked line citation.
 3. **Build and merge:** claim first, then write the fix yourself. FirstMerge tracks the PR and explains review comments in plain words.
 
 FirstMerge **explains; it never writes your patch.** Maintainers reject AI-written drive-by PRs, and the learning should be yours.
 
-> Status: Phases 0–5 done. Phase 5 (hardening): rate limits and a strict CSP, a privacy page with delete-my-data and a maintainer opt-out, request ids and JSON logs, a daily uptime check, encrypted nightly backups with a tested restore, a load test under Render's free limits, and an accessibility pass. Next: Phase 6 (launch). Phase 4 (Build and Merge): GitHub sign-in, a Build step (claim, checklist), PR tracking from opened to merged, review comments explained in plain words, and an opt-in public profile with a "first merged PR" card to share, then a UI review at desktop and phone widths. On top of Phase 3 (Understand): a guided tour of the exact code each beginner issue touches, written by an AI pipeline that is checked against the repo and never writes the fix. On top of Phase 2 (Pick screen: repos ranked by how they treat newcomers) and Phase 1 (GitHub sync, repo health, claim detection). See [PLAN.md](PLAN.md) for scope and phases, and [DECISIONS.md](DECISIONS.md) for the reasoning behind each choice.
+**Live:** https://firstmerge-one.vercel.app · **Docs:** [the handbook](docs/README.md)
+
+> Status: live since December 2026. Phases 0–6a are done: GitHub sync and repo health, the Pick screen, AI code tours checked against the code, Build and Merge with PR tracking and review explanations, an opt-in public profile, hardening (rate limits, CSP, privacy and deletion, logs, uptime checks, encrypted backups, a load test, an accessibility pass) and the zero-cost deployment. Since launch: a 3D globe on the Pick screen, page transitions, and a next step for every issue even without a tour. See [PLAN.md](PLAN.md) for scope and phases, and [DECISIONS.md](DECISIONS.md) for the reasoning behind each choice.
 
 ## How it works
 
@@ -30,6 +32,29 @@ flowchart LR
 ```
 
 Visitors read only static files, so they never wait for a sleeping server. Signed-in actions (GitHub login, PR tracking) reach the API through the same origin. Everything runs on free plans with no card and no subscription. Setup: [docs/DEPLOY.md](docs/DEPLOY.md).
+
+## Stack
+
+| Part | Technology | Runs on (free) |
+|---|---|---|
+| API and batch jobs | Java 21, Spring Boot 4.2, JdbcClient, Flyway, Spring Security OAuth2, Spring Session JDBC, Bucket4j | Render (web), GitHub Actions (jobs) |
+| Database | PostgreSQL 17 | Neon |
+| AI pipelines | Python 3.12, uv, httpx, Pydantic, BM25; Groq, Gemini and GitHub Models free tiers | GitHub Actions |
+| Web app | React 19, Vite 8, TypeScript, Tailwind v4, TanStack Query, Zod, Motion, Shiki | Vercel Hobby |
+| Tests | JUnit, Testcontainers, WireMock, pytest, Vitest, Testing Library, k6, axe | GitHub Actions CI |
+
+## Documentation
+
+The [handbook](docs/README.md) explains every part of the system, for someone who has never seen it:
+
+| Document | What it covers |
+|---|---|
+| [Product guide](docs/PRODUCT.md) | What each screen does, signed out and signed in, the AI's limits, privacy |
+| [High-level design](docs/architecture/HLD.md) | Parts, data flows, deployment, security model, failure modes |
+| [Design decisions](docs/architecture/DESIGN-DECISIONS.md) | Key choices and trade-offs, linked to the full [decision log](DECISIONS.md) |
+| Low-level design | [API](docs/architecture/LLD-api.md) · [AI](docs/architecture/LLD-ai.md) · [Web](docs/architecture/LLD-web.md) · [Pipelines and ops](docs/architecture/LLD-pipelines.md) |
+| [Developer guide](docs/DEVELOPMENT.md) | Setup, checks, change recipes |
+| [Deploy](docs/DEPLOY.md) · [Runbook](docs/RUNBOOK.md) · [Accessibility](docs/ACCESSIBILITY.md) | Operating the live system |
 
 ## Repo health, measured
 

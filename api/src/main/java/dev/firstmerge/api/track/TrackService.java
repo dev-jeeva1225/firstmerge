@@ -79,7 +79,7 @@ public class TrackService {
         }
     }
 
-    /** The track job: refreshes open PRs not synced in the last hour. Returns how many changed. */
+    /** The track job: refreshes open PRs not synced in the last hour. Returns how many were refreshed. */
     public int refreshOpen(int limit) {
         int done = 0;
         for (long id : dao.staleOpen(clock.instant().minus(Duration.ofHours(1)), limit)) {

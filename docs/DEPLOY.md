@@ -105,6 +105,8 @@ Set each repository variable to `true`, in this order, and wait for each check.
 3. `DEPLOY_ENABLED`, then run Deploy by hand. It ends by checking the live site.
 4. `REVIEWS_ENABLED`, `BACKUP_ENABLED`, `UPTIME_ENABLED`.
 
+Optional: `PG_VERSION` (default `17`) sets the `pg_dump` major version the Backup job uses. It must match the Neon project's Postgres version.
+
 ## Checks after the first deploy
 
 - **Headers:** `curl -sI https://firstmerge-one.vercel.app` shows the CSP from `web/vercel.json`.
