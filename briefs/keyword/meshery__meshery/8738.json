@@ -4,8 +4,8 @@
  "repo": "meshery/meshery",
  "issue": 8738,
  "title": "[MeshModel] [UX]: Icon for Kubernetes Component - Binding",
- "commitSha": "503c023ed1f6d1ccffc31e048707b02200457c2f",
- "createdAt": "2026-12-28T18:29:20.796633Z",
+ "commitSha": "c59faa905a4e0f0c41bae1174df0a8e40d7be03f",
+ "createdAt": "2026-12-29T13:21:33.486533Z",
  "files": [
   {
    "path": "mesheryctl/internal/cli/root/system/error.go",
@@ -49,8 +49,8 @@
   },
   {
    "path": "mesheryctl/pkg/utils/error.go",
-   "startLine": 781,
-   "endLine": 804,
+   "startLine": 782,
+   "endLine": 805,
    "terms": [
     "managing",
     "instructions",
@@ -59,7 +59,7 @@
     "contributing",
     "master"
    ],
-   "blobOid": "5999b000a42a56952de43e3e5ef70f762a1bc9b2",
+   "blobOid": "4550fe1e6877322cf88314947bcc89fc7c6bdeb2",
    "snippet": [
     "\treturn errors.New(ErrUpdateComponentsCode, errors.Alert, []string{fmt.Sprintf(\"error updating component %s of model %s \", compName, modelName)}, []string{err.Error()}, []string{\"Component does not exist\", \"Component definition is corrupted\"}, []string{\"Ensure existence of component, check for typo ",
     "}",

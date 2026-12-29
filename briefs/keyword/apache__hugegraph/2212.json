@@ -4,13 +4,13 @@
  "repo": "apache/hugegraph",
  "issue": 2212,
  "title": "[Doc] Contribution Guidelines & Quick Start for HugeGraph",
- "commitSha": "5320d4f225ed975d08d8949326eb2e8b18935b64",
- "createdAt": "2026-12-28T19:43:56.989254Z",
+ "commitSha": "b1ff9e470311c6120a4bbcbdaf1372d88a8b8383",
+ "createdAt": "2026-12-29T13:22:00.504843Z",
  "files": [
   {
    "path": "hugegraph-server/hugegraph-api/src/main/java/org/apache/hugegraph/core/GraphManager.java",
-   "startLine": 77,
-   "endLine": 100,
+   "startLine": 78,
+   "endLine": 101,
    "terms": [
     "issue",
     "computer",
@@ -19,7 +19,7 @@
     "module",
     "some"
    ],
-   "blobOid": "240c20be2f27b87b6e8c3fc159f212c300c90b6d",
+   "blobOid": "e2bbfca86d2afbb09244120e8ac6cb70802a3979",
    "snippet": [
     "import org.apache.hugegraph.event.EventHub.NotifyResult;",
     "import org.apache.hugegraph.exception.ExistedException;",
@@ -94,8 +94,8 @@
    "terms": [
     "community",
     "environment",
-    "users",
     "what",
+    "users",
     "how",
     "computer"
    ],

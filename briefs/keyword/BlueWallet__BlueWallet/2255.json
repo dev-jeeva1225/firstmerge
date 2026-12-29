@@ -1,0 +1,110 @@
+{
+ "schemaVersion": 1,
+ "kind": "keyword",
+ "repo": "BlueWallet/BlueWallet",
+ "issue": 2255,
+ "title": "GroundControl \"/setTokenConfiguration\"  gets fired too often",
+ "commitSha": "bf854dadbd4e830392248da5a5994f0ad72d01d5",
+ "createdAt": "2026-12-29T13:23:45.142529Z",
+ "files": [
+  {
+   "path": "blue_modules/notifications.ts",
+   "startLine": 583,
+   "endLine": 606,
+   "terms": [
+    "settokenconfiguration",
+    "groundcontrol",
+    "gets",
+    "token",
+    "ground",
+    "configuration"
+   ],
+   "blobOid": "a8009a42e94a5d18b35e183c91da672512e7c182",
+   "snippet": [
+    "            console.log('configureNotifications: Token received:', token);",
+    "          }",
+    "          await _setPushToken(token);",
+    "          // Only post token configuration if token has changed (fixes issue #2255)",
+    "          // This prevents excessive calls to GroundControl's setTokenConfiguration endpoint",
+    "          const tokenChanged = !lastPostedToken || lastPostedToken.token !== token.token;",
+    "          if (tokenChanged) {",
+    "            lastPostedToken = token;",
+    "            await postTokenConfig().catch(error => console.error('Failed to post token configuration:', error));",
+    "          }",
+    "          settlePendingRegistration(true);",
+    "        }),",
+    "        Notifications.events().registerRemoteNotificationsRegistrationFailed(error => {",
+    "          console.error('Registration error:', error);",
+    "          settlePendingRegistration(false);",
+    "        }),",
+    "        Notifications.events().registerRemoteNotificationsRegistrationDenied(() => {",
+    "          console.log('Remote notification registration denied');",
+    "          settlePendingRegistration(false);",
+    "        }),",
+    "        Notifications.events().registerNotificationReceivedForeground(async (notification, completion) => {",
+    "          await storeIncomingNotification(notification, { foreground: true, userInteraction: false }, completion);",
+    "        }),",
+    "        Notifications.events().registerNotificationReceivedBackground(async (notification, completion) => {"
+   ]
+  },
+  {
+   "path": "blue_modules/constants.ts",
+   "startLine": 1,
+   "endLine": 8,
+   "terms": [
+    "groundcontrol",
+    "ground",
+    "control"
+   ],
+   "blobOid": "4d74f710a585f3d2bf20ab3bef6d3d4b5151cd50",
+   "snippet": [
+    "/**",
+    " * Let's keep config vars, constants and definitions here",
+    " */",
+    "",
+    "export const groundControlUri: string = 'https://groundcontrol.bluewallet.io';",
+    "",
+    "/** bitcoin-payment-push-service base URL, no trailing slash. Empty = disabled. */",
+    "export const arkadePaymentPushUri: string = 'https://electrum2.bluewallet.io:444';"
+   ]
+  },
+  {
+   "path": "scripts/find-english-leftovers.js",
+   "startLine": 143,
+   "endLine": 166,
+   "terms": [
+    "groundcontrol",
+    "often",
+    "ground",
+    "control"
+   ],
+   "blobOid": "c22e0f5f0c4c3b3cecfbc4fc33236f9286868bf0",
+   "snippet": [
+    "const BRAND_TOKENS = new Set([",
+    "  'BTC', 'BIP38', 'BIP39', 'BIP47', 'PSBT', 'XPUB', 'MAX', 'sats',",
+    "  'sat/vByte', 'sat/vB', 'RBF', 'CPFP', 'LND', 'LNDhub', 'Electrum',",
+    "  'GitHub', 'BlueWallet', 'Bitcoin', 'Lightning', 'Tor', 'Orbot',",
+    "  'SilentPayment', 'GroundControl', 'AirDrop', 'iCloud', 'Telegram',",
+    "  'Specter', 'Coldcard', 'Pre-image', 'Legacy', 'OK', 'ETA', 'P2SH',",
+    "  'PIN', 'QR', 'SSL', 'URL', 'URI', 'MIT', 'JSON', 'CSV', 'HD',",
+    "]);",
+    "",
+    "function isAllowedValue(val) {",
+    "  if (val == null) return true;",
+    "  const trimmed = String(val).trim();",
+    "  if (trimmed === '') return true;",
+    "  if (BRAND_TOKENS.has(trimmed)) return true;",
+    "",
+    "  // Pure format string: strip placeholders, then strip allowed punctuation /",
+    "  // digits, see if only brand tokens remain.",
+    "  if (trimmed.includes('{')) {",
+    "    const withoutPlaceholders = trimmed.replace(/\\{[a-zA-Z0-9_]+\\}/g, '').trim();",
+    "    if (withoutPlaceholders === '') return true;",
+    "    // Split on whitespace; allow leftover punctuation around tokens.",
+    "    const tokens = withoutPlaceholders",
+    "      .split(/\\s+/)",
+    "      .map(t => t.replace(/^[^A-Za-z0-9-]+|[^A-Za-z0-9/-]+$/g, ''))"
+   ]
+  }
+ ]
+}

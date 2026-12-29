@@ -4,8 +4,8 @@
  "repo": "study8677/repobrain",
  "issue": 129,
  "title": "[Feature]: Hybrid AI-Planned + Deterministic Static Module Grouping (persisted grouping_policy.json)",
- "commitSha": "59e83771909024ed52dfc4ef5ca147ad1901b374",
- "createdAt": "2026-12-28T18:32:09.712601Z",
+ "commitSha": "80aa966727a1acc63437a3ef1bb21d50490de0d4",
+ "createdAt": "2026-12-29T13:22:10.270858Z",
  "files": [
   {
    "path": "engine/repobrain_engine/hub/module_grouping.py",
@@ -19,7 +19,7 @@
     "budget",
     "grouping"
    ],
-   "blobOid": "f934877900b2fd11ede8e5487cbebcb24ed24d6c",
+   "blobOid": "5ed44de68e6b602abcae8eb294e25d3c2305b69d",
    "snippet": [
     "",
     "#: Soft token budget per sub-agent (design choice for analysis quality).",

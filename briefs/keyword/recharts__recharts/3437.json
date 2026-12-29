@@ -1,0 +1,116 @@
+{
+ "schemaVersion": 1,
+ "kind": "keyword",
+ "repo": "recharts/recharts",
+ "issue": 3437,
+ "title": "Storybook: Performance",
+ "commitSha": "8d4eebe2a8434f8bb11f8693f80283cbd2a18322",
+ "createdAt": "2026-12-29T13:24:32.984719Z",
+ "files": [
+  {
+   "path": "storybook/main.ts",
+   "startLine": 26,
+   "endLine": 35,
+   "terms": [
+    "addon",
+    "addons",
+    "org",
+    "js",
+    "storybook",
+    "https"
+   ],
+   "blobOid": "ebca269d846190e101469f823de5b0b7fbf4dfe3",
+   "snippet": [
+    "    options: {},",
+    "  },",
+    "  typescript: {",
+    "    // Enables the `react-docgen-typescript` parser.",
+    "    // See https://storybook.js.org/docs/api/main-config/main-config-typescript for more information about this option.",
+    "    reactDocgen: 'react-docgen-typescript',",
+    "  },",
+    "};",
+    "",
+    "export default config;"
+   ]
+  },
+  {
+   "path": "storybook/StorybookArgs.ts",
+   "startLine": 1,
+   "endLine": 24,
+   "terms": [
+    "addon",
+    "addons",
+    "our",
+    "org",
+    "js",
+    "storybook"
+   ],
+   "blobOid": "8c17a1e06c31aefceb86d1ea6fc4c3e08a67fc24",
+   "snippet": [
+    "import { Args } from '@storybook/react-vite';",
+    "",
+    "/*",
+    " * This is the type as defined here: https://storybook.js.org/docs/react/api/arg-types#argtypes",
+    " * The actual library exports only `interface Args { [name: string]: any; }`.",
+    " * The \"any\" does not allow your editor to show autocomplete or documentation.",
+    " *",
+    " * This has been reported before: https://github.com/storybookjs/storybook/issues/11916",
+    " * If the official types get updated then we can remove this whole file",
+    " * and import directly Args from '@storybook/react-webpack5'",
+    " */",
+    "",
+    "export type StorybookArg = {",
+    "  description?: string;",
+    "  /**",
+    "   * This property is not defined in the Storybook Args",
+    "   * - but our internal recharts `getStoryArgsFromArgsTypesObject` function reads it.",
+    "   */",
+    "  defaultValue?: unknown;",
+    "  control?: ControlType | { type: ControlType };",
+    "  options?: unknown[];",
+    "  /**",
+    "   * Specifies the semantic type of the argType.",
+    "   * When an argType is inferred, the information from the various tools is summarized in this property,"
+   ]
+  },
+  {
+   "path": "www/src/components/GuideView/Performance/index.tsx",
+   "startLine": 175,
+   "endLine": 198,
+   "terms": [
+    "improve",
+    "performance",
+    "useful",
+    "https",
+    "components"
+   ],
+   "blobOid": "b01152defc69371c5055130fa5bdbbaf2aab8314",
+   "snippet": [
+    "        about performance optimizations. Just write a chart and it should work fine.",
+    "      </p>",
+    "      <p>",
+    "        However, if you are working with large datasets, or require large changes quickly (for example on mouse move),",
+    "        there are some strategies you can use to improve performance.",
+    "      </p>",
+    "      <section>",
+    "        <h2>Isolate components</h2>",
+    "        <p>",
+    "          If you have a chart with many components, and only a few of them change frequently, consider isolating those",
+    "          components into their own function. This way, only the isolated components will re-render when their state",
+    "          changes, while the rest of the chart remains static.",
+    "        </p>",
+    "        <h3>This chart can potentially be slow</h3>",
+    "        <SourceCodeEditor value={isolateComponentsBadExample} />",
+    "        <h3>This chart is more performant</h3>",
+    "        <SourceCodeEditor value={isolateComponentsGoodExample} />",
+    "        <p>",
+    "          You may also want to consider using{' '}",
+    "          <TargetBlankLink href=\"https://react.dev/reference/react/memo\">React.memo</TargetBlankLink> to memoize",
+    "          components, so that they only re-render when their props change.",
+    "        </p>",
+    "      </section>",
+    "      <section>"
+   ]
+  }
+ ]
+}

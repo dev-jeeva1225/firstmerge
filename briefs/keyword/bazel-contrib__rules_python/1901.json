@@ -4,25 +4,25 @@
  "repo": "bazel-contrib/rules_python",
  "issue": 1901,
  "title": "[FR] (gazelle) Use specified python version to determine whether a module is a stdlib",
- "commitSha": "397ed52befa783b5a7fe534f3071f611d078592b",
- "createdAt": "2026-12-28T20:00:02.425660Z",
+ "commitSha": "04139d7cafb4cd35a912aa6e450a81cd5b0bd569",
+ "createdAt": "2026-12-29T13:23:41.391540Z",
  "files": [
   {
    "path": "dev/release/gh.py",
-   "startLine": 21,
-   "endLine": 44,
+   "startLine": 23,
+   "endLine": 46,
    "terms": [
-    "closed",
     "looking",
     "progress",
+    "closed",
     "want",
     "about",
     "specified"
    ],
-   "blobOid": "94ac2f3fc34eea6928eb52d33c4503214c79a914",
+   "blobOid": "6f5a1d7416d5523131805db0d0b0b49f51b1aec8",
    "snippet": [
-    "RELEASE_PREPARED_LABEL = \"release-prepared\"",
     "SYNC_CHANGELOG_LABEL = \"type: sync-changelog\"",
+    "# LINT.ThenChange(//.github/workflows/on_pr_closed.py:pr_closed_labels)",
     "",
     "# GitHub reaction types",
     "# See: https://docs.github.com/en/rest/reactions/reactions?apiVersion=2022-11-28#about-reactions",
@@ -53,9 +53,9 @@
    "endLine": 629,
    "terms": [
     "ve",
-    "analysis",
     "maybe",
     "tell",
+    "analysis",
     "stdlib",
     "clear"
    ],

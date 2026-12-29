@@ -4,22 +4,22 @@
  "repo": "lance-format/lance",
  "issue": 1980,
  "title": "Add `n_jobs` parameter to `lance.write_dataset` to speed up writing large in-memory tables",
- "commitSha": "40eac9d19abc8276c900ea42728f46742eb5e939",
- "createdAt": "2026-12-29T03:46:24.275425Z",
+ "commitSha": "d4225fa9c3e7d24c618e6abe07647943a150e8f2",
+ "createdAt": "2026-12-29T13:22:23.066670Z",
  "files": [
   {
    "path": "python/python/lance/_dataset/optimize.py",
-   "startLine": 381,
-   "endLine": 404,
+   "startLine": 382,
+   "endLine": 405,
    "terms": [
     "cores",
     "kwargs",
     "comes",
-    "parameter",
     "much",
+    "parameter",
     "want"
    ],
-   "blobOid": "660f7ab3551c89cda33cf64910b1d57ce9b70237",
+   "blobOid": "83d3b3bb9242561b23bbdc0570a5e901d80832b6",
    "snippet": [
     "        >>> schema = pa.schema([pa.field(\"id\", pa.int64()), field])",
     "        >>> data = {\"id\": range(10), \"blob\": lance.blob_array(payloads)}",

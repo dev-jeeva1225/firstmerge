@@ -4,13 +4,13 @@
  "repo": "lance-format/lance",
  "issue": 2854,
  "title": "Support Storage Options in Spark Connector",
- "commitSha": "9a834a5b0a711d874e0820827dc749096b6c8b3e",
- "createdAt": "2026-12-28T19:45:40.628646Z",
+ "commitSha": "d4225fa9c3e7d24c618e6abe07647943a150e8f2",
+ "createdAt": "2026-12-29T13:22:25.715666Z",
  "files": [
   {
    "path": "rust/lance-io/src/storage/providers/aws.rs",
-   "startLine": 185,
-   "endLine": 208,
+   "startLine": 184,
+   "endLine": 207,
    "terms": [
     "connector",
     "s3",
@@ -18,7 +18,7 @@
     "options",
     "storage"
    ],
-   "blobOid": "dd85db2e497d10ab3b9aa7383f8c7cb54e9393cc",
+   "blobOid": "d9cdf63ea1b0b04266cee68219662c8368b348ea",
    "snippet": [
     "        &self,",
     "        base_path: &mut Url,",
@@ -48,8 +48,8 @@
   },
   {
    "path": "rust/lance-io/src/storage/throttle.rs",
-   "startLine": 1861,
-   "endLine": 1884,
+   "startLine": 1839,
+   "endLine": 1862,
    "terms": [
     "connector",
     "s3",
@@ -57,7 +57,7 @@
     "options",
     "storage"
    ],
-   "blobOid": "7e430f32a29c61daff7f68030aba42f38f87e232",
+   "blobOid": "bc03e6cea363683e0674abcf5817c94bda78ffe7",
    "snippet": [
     "        )",
     "        .with_read_burst_capacity(250);",

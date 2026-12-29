@@ -4,8 +4,8 @@
  "repo": "unitycatalog/unitycatalog",
  "issue": 2356,
  "title": "[Server] Use upstream Casbin indexes after adapter upgrade",
- "commitSha": "5f259af17c08c644371419ff516423f480cbcea2",
- "createdAt": "2026-12-29T03:45:36.104648Z",
+ "commitSha": "12432fcc191f20758545df196a972dd253f6010a",
+ "createdAt": "2026-12-29T13:21:57.377759Z",
  "files": [
   {
    "path": "server/src/main/java/io/unitycatalog/server/migrate/SchemaMigrator.java",
@@ -49,17 +49,17 @@
   },
   {
    "path": "server/src/main/java/io/unitycatalog/server/auth/JCasbinAuthorizer.java",
-   "startLine": 212,
-   "endLine": 235,
+   "startLine": 221,
+   "endLine": 244,
    "terms": [
     "jcasbin",
     "unrelated",
     "transfers",
-    "adapter",
     "retain",
+    "adapter",
     "jdbc"
    ],
-   "blobOid": "eab4a05d497fb08b792ecc47d48f9b13274a3741",
+   "blobOid": "21da219cc8db9d032c669e3ae2a716c8ccfdc18c",
    "snippet": [
     "   * Replaces native OWNER grants in the caller's transaction and returns the removed owners. The",
     "   * caller must reload the live authorizer after commit.",

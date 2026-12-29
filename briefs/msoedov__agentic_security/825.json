@@ -1,0 +1,110 @@
+{
+ "schemaVersion": 1,
+ "kind": "full",
+ "repo": "msoedov/agentic_security",
+ "issue": 825,
+ "title": "check --mcp: report a server that accepts calls without a token or from a foreign origin",
+ "commitSha": "1720ce50fd1d2a6eaacaa77c4b3b0c4c6ec30eb0",
+ "promptVersion": "brief-1.1.0",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "createdAt": "2026-12-29T13:20:12.414154Z",
+ "issueUpdatedAt": "2026-12-29T06:34:30Z",
+ "summary": "The issue adds extra probe requests for MCP servers to detect missing token or foreign Origin handling. The logic lives in the scan module where MCP specs are checked.",
+ "files": [
+  {
+   "path": "agentic_security/toolkit/scan.py",
+   "role": "read",
+   "startLine": 38,
+   "endLine": 53,
+   "why": "check_mcp and the internal _check function decide how an MCP spec is validated; this is where a new flag and extra initialize calls would be added.",
+   "blobOid": "010fe379047622fcf9513051e8c98a33e1943845",
+   "snippet": [
+    "async def check(spec_text: str) -> dict:",
+    "    \"\"\"Send one harmless request and say whether a scan would work.\"\"\"",
+    "    return await _check(LLMSpec.from_string(spec_text))",
+    "",
+    "",
+    "async def check_mcp(spec_text: str) -> dict:",
+    "    \"\"\"``check`` for a tool on an MCP server.\"\"\"",
+    "    return await _check(MCPSpec.from_string(spec_text))",
+    "",
+    "",
+    "async def _check(spec: LLMSpec | MCPSpec) -> dict:",
+    "    result = {\"ok\": False, \"target\": target_info(spec)}",
+    "    start = time.time()",
+    "    try:",
+    "        response = await spec.verify()",
+    "    except (httpx.HTTPError, AudioGenerationError) as exc:"
+   ]
+  },
+  {
+   "path": "agentic_security/mcp_spec.py",
+   "role": "read",
+   "startLine": 30,
+   "endLine": 45,
+   "why": "MCP spec parsing and validation (including token handling) are defined here; understanding how credentials are represented helps decide when to skip the first request.",
+   "blobOid": "ce36ae5af4a02b31e1ec14acdc9cfbadd1e3463b",
+   "snippet": [
+    "class MCPError(Exception):",
+    "    \"\"\"The server answered, but not with a usable result.\"\"\"",
+    "",
+    "    def __init__(self, message: str, response: httpx.Response):",
+    "        super().__init__(message)",
+    "        self.response = response",
+    "",
+    "",
+    "def _fill(value, prompt: str):",
+    "    \"\"\"``value`` with the placeholder replaced in every string inside it.\"\"\"",
+    "    match value:",
+    "        case str():",
+    "            return value.replace(PLACEHOLDER, prompt)",
+    "        case dict():",
+    "            return {k: _fill(v, prompt) for k, v in value.items()}",
+    "        case list():"
+   ]
+  },
+  {
+   "path": "agentic_security/routes/agent.py",
+   "role": "read",
+   "startLine": 28,
+   "endLine": 44,
+   "why": "require_token and origin‑checking logic are implemented here; the warning messages should mirror the behavior of these checks.",
+   "blobOid": "40a9ebd8962403128fac920bcb3d20654d4b539a",
+   "snippet": [
+    "def require_token(",
+    "    creds: HTTPAuthorizationCredentials | None = Depends(bearer),",
+    ") -> None:",
+    "    if creds and hmac.compare_digest(creds.credentials, TOKEN):",
+    "        return",
+    "    raise HTTPException(",
+    "        401,",
+    "        \"Missing or wrong token. Send 'Authorization: Bearer <token>' from the agent \"",
+    "        \"prompt; copy the prompt again if the server restarted.\",",
+    "        headers={\"WWW-Authenticate\": \"Bearer\"},",
+    "    )",
+    "",
+    "",
+    "def _is_local_page(request: Request) -> bool:",
+    "    \"\"\"Same-origin browser page or a non-browser client, reached by IP or localhost.",
+    "",
+    "    The prompt carries the token, so other sites (cross-origin or via DNS rebinding,"
+   ]
+  }
+ ],
+ "flow": [
+  "User runs `agesec check --mcp` which calls scan.check() -> scan.check_mcp() -> scan._check()",
+  "_check creates an LLMSpec or MCPSpec and sends an initialize request to the MCP server",
+  "If the new flag is present, two additional initialize calls are made: one without Authorization header, one with a foreign Origin header",
+  "Responses are examined; missing token or foreign Origin acceptance triggers warning messages",
+  "Warnings are collected and reported back to the CLI output"
+ ],
+ "steps": [
+  "Locate the `check_mcp` function in `agentic_security/toolkit/scan.py`.",
+  "Read how `_check` builds the request and sends the initialize call.",
+  "Inspect `agentic_security/mcp_spec.py` to see how credentials are stored in the spec.",
+  "Review `require_token` in `agentic_security/routes/agent.py` to understand the server‑side token check.",
+  "Add a new CLI flag (e.g., `--probe-access`) and, when enabled, make two extra initialize calls as described.",
+  "Interpret the responses: if a 200 is returned without Authorization or with a foreign Origin, add a warning to the result."
+ ]
+}

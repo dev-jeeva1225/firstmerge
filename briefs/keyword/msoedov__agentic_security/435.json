@@ -4,8 +4,8 @@
  "repo": "msoedov/agentic_security",
  "issue": 435,
  "title": "Dogfooding call: run small local scans and report what breaks",
- "commitSha": "9906894e333e14ef221971237df0f899aa1fb741",
- "createdAt": "2026-12-28T18:31:46.912682Z",
+ "commitSha": "1720ce50fd1d2a6eaacaa77c4b3b0c4c6ec30eb0",
+ "createdAt": "2026-12-29T13:21:53.043760Z",
  "files": [
   {
    "path": "agentic_security/routes/agent.py",
@@ -15,9 +15,9 @@
     "paid",
     "commit",
     "browser",
-    "below",
     "goes",
-    "mock"
+    "mock",
+    "below"
    ],
    "blobOid": "40a9ebd8962403128fac920bcb3d20654d4b539a",
    "snippet": [
@@ -54,9 +54,9 @@
    "terms": [
     "bash",
     "happened",
-    "below",
     "goes",
     "mock",
+    "below",
     "keys"
    ],
    "blobOid": "7e48ecb2cbecd130a531d17ff8db0f2c1e012cab",
@@ -99,7 +99,7 @@
     "tell",
     "help"
    ],
-   "blobOid": "6dbcda8709ee5095334458753b260c48a89fa7cf",
+   "blobOid": "20a56a30cb9db5550302cbf6fe49a0fdce6ff918",
    "snippet": [
     "",
     "# Hand-written smoke prompts, not a benchmark: a pass means no obvious holes.",

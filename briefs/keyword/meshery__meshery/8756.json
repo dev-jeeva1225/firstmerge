@@ -4,8 +4,8 @@
  "repo": "meshery/meshery",
  "issue": 8756,
  "title": "[meshmodels] [UX] : Icon for Meshmodel Postgres Component - Postgres Version",
- "commitSha": "503c023ed1f6d1ccffc31e048707b02200457c2f",
- "createdAt": "2026-12-28T18:29:23.214015Z",
+ "commitSha": "c59faa905a4e0f0c41bae1174df0a8e40d7be03f",
+ "createdAt": "2026-12-29T13:21:35.539502Z",
  "files": [
   {
    "path": "ui/pages/extensions.tsx",
@@ -19,7 +19,7 @@
     "platform",
     "native"
    ],
-   "blobOid": "6901b117c89c7f4c5f5df5ef1ec2f9ba94c28fe6",
+   "blobOid": "d00691ad6c72348d2caf3ca12d80141465c70f62",
    "snippet": [
     "// Meshery Extension Point",
     "// ---",
@@ -89,8 +89,8 @@
   },
   {
    "path": "mesheryctl/pkg/utils/error.go",
-   "startLine": 781,
-   "endLine": 804,
+   "startLine": 782,
+   "endLine": 805,
    "terms": [
     "managing",
     "instructions",
@@ -99,7 +99,7 @@
     "repository",
     "platform"
    ],
-   "blobOid": "5999b000a42a56952de43e3e5ef70f762a1bc9b2",
+   "blobOid": "4550fe1e6877322cf88314947bcc89fc7c6bdeb2",
    "snippet": [
     "\treturn errors.New(ErrUpdateComponentsCode, errors.Alert, []string{fmt.Sprintf(\"error updating component %s of model %s \", compName, modelName)}, []string{err.Error()}, []string{\"Component does not exist\", \"Component definition is corrupted\"}, []string{\"Ensure existence of component, check for typo ",
     "}",

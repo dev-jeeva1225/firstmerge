@@ -4,8 +4,8 @@
  "repo": "meshery/meshery",
  "issue": 15078,
  "title": "[Models] Support for F5 BIG IP",
- "commitSha": "503c023ed1f6d1ccffc31e048707b02200457c2f",
- "createdAt": "2026-12-28T18:29:43.274294Z",
+ "commitSha": "c59faa905a4e0f0c41bae1174df0a8e40d7be03f",
+ "createdAt": "2026-12-29T13:21:46.034969Z",
  "files": [
   {
    "path": "server/models/meshmodel/core/register.go",
@@ -16,8 +16,8 @@
     "crds",
     "cr",
     "definitions",
-    "ds",
-    "meshmodel"
+    "meshmodel",
+    "ds"
    ],
    "blobOid": "6b00e23c0f59744a26f660a682990ecb7f2c7b96",
    "snippet": [
@@ -99,7 +99,7 @@
     "controller",
     "definitions"
    ],
-   "blobOid": "2cb230d899d4af065d26fd49a5310e726239cd18",
+   "blobOid": "b1e23da2af60e10950c8d377fa6d74df0dac8735",
    "snippet": [
     "\t\"fmt\"",
     "\t\"os\"",
@@ -113,6 +113,7 @@
     "\tmetav1 \"k8s.io/apimachinery/pkg/apis/meta/v1\"",
     "\t\"k8s.io/apimachinery/pkg/runtime/schema\"",
     "\t\"k8s.io/client-go/kubernetes\"",
+    "\t\"k8s.io/client-go/rest\"",
     "",
     "\tmeshkitkube \"github.com/meshery/meshkit/utils/kubernetes\"",
     "\t\"github.com/spf13/cobra\"",
@@ -123,8 +124,7 @@
     ")",
     "",
     "var (",
-    "\t// forceDelete used to clean-up meshery resources forcefully",
-    "\tforceDelete bool"
+    "\t// forceDelete used to clean-up meshery resources forcefully"
    ]
   }
  ]

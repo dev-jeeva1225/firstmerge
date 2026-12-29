@@ -4,8 +4,8 @@
  "repo": "meshery/meshery",
  "issue": 15518,
  "title": "[Models] Relationships for AWS services",
- "commitSha": "503c023ed1f6d1ccffc31e048707b02200457c2f",
- "createdAt": "2026-12-28T18:29:44.079209Z",
+ "commitSha": "c59faa905a4e0f0c41bae1174df0a8e40d7be03f",
+ "createdAt": "2026-12-29T13:21:46.755701Z",
  "files": [
   {
    "path": "ui/components/dashboard/widgets/getting-started/data.tsx",
@@ -85,8 +85,8 @@
   },
   {
    "path": "ui/eslint.config.js",
-   "startLine": 345,
-   "endLine": 368,
+   "startLine": 346,
+   "endLine": 369,
    "terms": [
     "recommended",
     "architecture",
@@ -95,7 +95,7 @@
     "deep",
     "tree"
    ],
-   "blobOid": "98263a70e2d027474bd5dabd24c7d688758fb9fb",
+   "blobOid": "50195e8054bdf3dd31d52d584fe144c8648baf33",
    "snippet": [
     "  'components/TroubleshootingComponent.tsx',",
     "  'components/shared/FormFields/typing-filter/index.tsx',",

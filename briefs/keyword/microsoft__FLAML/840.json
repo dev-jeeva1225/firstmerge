@@ -4,8 +4,8 @@
  "repo": "microsoft/FLAML",
  "issue": 840,
  "title": "Support `config_constraints ` in AutoML similar to Tune",
- "commitSha": "12f09e6aea335bc4456f79913585902118be056d",
- "createdAt": "2026-12-29T03:45:32.725364Z",
+ "commitSha": "cc6e1e0da2361fe105cc6c2a07b010fdf574afdb",
+ "createdAt": "2026-12-29T13:21:55.039492Z",
  "files": [
   {
    "path": "flaml/tune/tune.py",
@@ -59,7 +59,7 @@
     "configurations",
     "specify"
    ],
-   "blobOid": "57c9ca2dded1beada7166de38e75209f7f7afadf",
+   "blobOid": "790cea42397a640f6c0092253664bcf1bf8a7ba1",
    "snippet": [
     "                \"No low-cost partial config given to the search algorithm. \"",
     "                \"For cost-frugal search, \"",

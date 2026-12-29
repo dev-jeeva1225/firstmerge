@@ -4,13 +4,13 @@
  "repo": "meshery/meshery",
  "issue": 10937,
  "title": "[Server] Enhance information for the events sent by server.",
- "commitSha": "d5a18fb5418528d02fc5b7dc83f053e8d89b55bb",
- "createdAt": "2026-12-29T03:45:27.317273Z",
+ "commitSha": "c59faa905a4e0f0c41bae1174df0a8e40d7be03f",
+ "createdAt": "2026-12-29T13:21:39.006365Z",
  "files": [
   {
    "path": "ui/components/layout/Navigator/Navigator.tsx",
-   "startLine": 451,
-   "endLine": 474,
+   "startLine": 473,
+   "endLine": 496,
    "terms": [
     "discussion",
     "forum",
@@ -19,7 +19,7 @@
     "slack",
     "documentation"
    ],
-   "blobOid": "f282d75ed58d0f3c239d6ad350b7a16788e1b282",
+   "blobOid": "5d2dda0fefaf60ae62de8b023baa15550c888084",
    "snippet": [
     "      );",
     "",
@@ -88,43 +88,43 @@
    ]
   },
   {
-   "path": "mesheryctl/internal/cli/root/system/error.go",
-   "startLine": 277,
-   "endLine": 300,
+   "path": "mesheryctl/pkg/utils/error.go",
+   "startLine": 782,
+   "endLine": 805,
    "terms": [
     "instructions",
-    "documentation",
+    "guides",
     "contributing",
+    "might",
     "master",
-    "blob",
-    "issue"
+    "blob"
    ],
-   "blobOid": "f99f684d292869d01e7913a8731bff3a56c779f4",
+   "blobOid": "4550fe1e6877322cf88314947bcc89fc7c6bdeb2",
    "snippet": [
-    "\treturn errors.New(ErrRestartMesheryCode, errors.Alert, []string{\"Error restarting Meshery\"}, []string{err.Error()}, []string{\"Meshery is not running\"}, []string{\"Restart Meshery instance\"})",
+    "\treturn errors.New(ErrUpdateComponentsCode, errors.Alert, []string{fmt.Sprintf(\"error updating component %s of model %s \", compName, modelName)}, []string{err.Error()}, []string{\"Component does not exist\", \"Component definition is corrupted\"}, []string{\"Ensure existence of component, check for typo ",
     "}",
     "",
-    "func ErrK8sConfig(err error) error {",
-    "\treturn errors.New(ErrK8sConfigCode, errors.Alert, []string{\"The Kubernetes cluster is not accessible.\"}, []string{err.Error(), \"\\nThe Kubernetes cluster is not accessible\", \" Please confirm that the cluster is running\", \" See https://docs.meshery.io/installation/quick-start for additional instructi",
+    "func ErrInvalidModel() error {",
+    "\treturn errors.New(ErrInvalidModelCode, errors.Alert, []string{\"No valid component or relationship found in the model provided\"}, []string{\"No valid component or relationship found in the Model provided. A Model can be only imported if it contains at least one valid Component or Relationship.\"}, []s",
     "}",
     "",
-    "func ErrK8SQuery(err error) error {",
-    "\treturn errors.New(ErrK8sQueryCode, errors.Alert, []string{\"The Kubernetes cluster is not accessible.\"}, []string{err.Error(), \"\\nThe Kubernetes cluster is not accessible\", \" Please confirm that the token is valid\", \" See https://docs.meshery.io/installation/quick-start for additional instructions\"}",
+    "func ErrMissingCommands(err error) error {",
+    "\treturn errors.New(ErrMissingCommandsCode, errors.Alert, []string{\"Missing required commands\"}, []string{err.Error()}, []string{\"Required commands are not installed or not in PATH\"}, []string{\"Install the missing commands and ensure they are in PATH\"})",
     "}",
     "",
-    "// The port-forward errors below put the cause in the first description part",
-    "// and start later parts with a space: MeshKit joins parts with \".\" and no space.",
+    "func ErrKubernetesConnectivity(err error) error {",
+    "\treturn errors.New(ErrKubernetesConnectivityCode, errors.Alert, []string{\"Failed to connect to Kubernetes API server\"}, []string{err.Error()}, []string{\"Kubernetes API server is not reachable\"}, []string{\"Ensure your Kubernetes cluster is running and accessible\"})",
+    "}",
     "",
-    "func ErrInitPortForward(err error) error {",
-    "\te := errors.New(",
-    "\t\tErrInitPortForwardCode,",
-    "\t\terrors.Alert,",
-    "\t\t[]string{\"Failed to initialize port-forward\"},",
-    "\t\t[]string{\"Failed to create new Port Forward instance\"},",
-    "\t\t[]string{\"Connection not established\"},",
-    "\t\t[]string{\"Ensure you have a strong network connection\"})",
-    "\te.LongDescription[0] += \": \" + err.Error()",
-    "\treturn e"
+    "func ErrKubernetesQuery(err error) error {",
+    "\treturn errors.New(ErrKubernetesQueryCode, errors.Alert, []string{\"Failed to query Kubernetes API\"}, []string{err.Error()}, []string{\"Kubernetes API query failed\"}, []string{\"Ensure your Kubernetes cluster is running and accessible\"})",
+    "}",
+    "",
+    "func ErrTableRender(err error) error {",
+    "\treturn errors.New(ErrTableRenderCode, errors.Alert,",
+    "\t\t[]string{\"Failed to display output in table format\"},",
+    "\t\t[]string{err.Error()},",
+    "\t\t[]string{\"Table rendering issue\"},"
    ]
   }
  ]

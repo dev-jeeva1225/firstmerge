@@ -4,8 +4,8 @@
  "repo": "LearningCircuit/local-deep-research",
  "issue": 11948,
  "title": "OpenLibrarySearchEngine tests miss provider failures after a work redirect",
- "commitSha": "61a3a9a6727f8dbacef7e6a4743a0032cf8f04b6",
- "createdAt": "2026-12-29T03:46:00.548568Z",
+ "commitSha": "c2f572f144e11c4bdea1b8220c76abde9026dae1",
+ "createdAt": "2026-12-29T13:22:30.539570Z",
  "files": [
   {
    "path": "src/local_deep_research/web_search_engines/engines/search_engine_openlibrary.py",
@@ -49,8 +49,8 @@
   },
   {
    "path": "src/local_deep_research/web_search_engines/search_engine_base.py",
-   "startLine": 263,
-   "endLine": 286,
+   "startLine": 264,
+   "endLine": 287,
    "terms": [
     "hops",
     "swallows",
@@ -59,7 +59,7 @@
     "miss",
     "delay"
    ],
-   "blobOid": "2ad30cafc1b17771de3cc0cf07c890b87c220691",
+   "blobOid": "b4fd70c64788c6e2e8ef3a552fc336bc8e80e817",
    "snippet": [
     "            result = operation(*args, **kwargs)",
     "        except Exception as error:",
@@ -89,17 +89,17 @@
   },
   {
    "path": "src/local_deep_research/web_search_engines/engines/search_engine_federal_register.py",
-   "startLine": 14,
-   "endLine": 37,
+   "startLine": 15,
+   "endLine": 38,
    "terms": [
     "ratelimiterror",
+    "catalog",
     "miss",
     "unset",
     "cover",
-    "previews",
-    "works"
+    "previews"
    ],
-   "blobOid": "60bd520bc819676e0169f12c9dc72f78bac6e106",
+   "blobOid": "0b995677d6d05b2c1969a688517c287295b753a2",
    "snippet": [
     "",
     "from ...security.safe_requests import CleartextRedirectRefused, safe_get",

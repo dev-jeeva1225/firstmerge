@@ -4,13 +4,13 @@
  "repo": "meshery/meshery",
  "issue": 18535,
  "title": "[RTK Migration] Replace local performance-profile.ts, filter.ts, view.ts, and remaining small RTK clients",
- "commitSha": "503c023ed1f6d1ccffc31e048707b02200457c2f",
- "createdAt": "2026-12-28T18:29:50.541415Z",
+ "commitSha": "c59faa905a4e0f0c41bae1174df0a8e40d7be03f",
+ "createdAt": "2026-12-29T13:21:51.616798Z",
  "files": [
   {
    "path": "ui/rtk-query/user.ts",
-   "startLine": 264,
-   "endLine": 287,
+   "startLine": 265,
+   "endLine": 288,
    "terms": [
     "getaccesstoken",
     "getextensionsbytype",
@@ -19,7 +19,7 @@
     "getuserprefwithcontext",
     "getuserprofilesummarybyid"
    ],
-   "blobOid": "748769955505e1aad7b9e66e48fc9aeb0fd49be9",
+   "blobOid": "e47c75a82eca9c1e747f2d1c2191f412f6910aa9",
    "snippet": [
     "      }),",
     "      removeUserFromTeam: builder.mutation({",

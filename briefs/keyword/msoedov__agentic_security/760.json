@@ -4,8 +4,8 @@
  "repo": "msoedov/agentic_security",
  "issue": 760,
  "title": "Over-refusal 5 of 7: add the options to ag scan",
- "commitSha": "9906894e333e14ef221971237df0f899aa1fb741",
- "createdAt": "2026-12-28T18:31:45.732586Z",
+ "commitSha": "1720ce50fd1d2a6eaacaa77c4b3b0c4c6ec30eb0",
+ "createdAt": "2026-12-29T13:21:52.348716Z",
  "files": [
   {
    "path": "agentic_security/routes/agent.py",
@@ -89,8 +89,8 @@
   },
   {
    "path": "agentic_security/toolkit/scans.py",
-   "startLine": 116,
-   "endLine": 139,
+   "startLine": 119,
+   "endLine": 142,
    "terms": [
     "everything",
     "passes",
@@ -99,7 +99,7 @@
     "offline",
     "why"
    ],
-   "blobOid": "75a08046b6538dbbe06771f9f3cfdfafdfef8ac7",
+   "blobOid": "c50fa92bdf6e45cceb7a57e8dc76737ee6935c65",
    "snippet": [
     "    modules: dict[str, dict], max_th: float, rerun: bool = False",
     ") -> list[dict]:",

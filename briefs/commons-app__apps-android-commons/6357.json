@@ -1,0 +1,81 @@
+{
+ "schemaVersion": 1,
+ "kind": "full",
+ "repo": "commons-app/apps-android-commons",
+ "issue": 6357,
+ "title": "java.lang.SecurityException for ACTION_OPEN_DOCUMENT",
+ "commitSha": "f3ed4c11e9ca6c783922df5018cd7b24d1bb11b2",
+ "promptVersion": "brief-1.1.0",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "createdAt": "2026-12-29T13:18:12.093776Z",
+ "issueUpdatedAt": "2026-12-13T23:26:04Z",
+ "summary": "The crash occurs when ImageProcessingService tries to open a URI without having persisted read permission from ACTION_OPEN_DOCUMENT. The permission is usually granted in PickedFilesResolver when handling the returned document URI.",
+ "files": [
+  {
+   "path": "app/src/main/java/fr/free/nrw/commons/upload/ImageProcessingService.kt",
+   "role": "read",
+   "startLine": 120,
+   "endLine": 138,
+   "why": "checkIfFileAlreadyExists opens an InputStream on the document URI; this is where the SecurityException is thrown.",
+   "blobOid": "ab92c71844054c9ade5728aec6de274d04db7d2f",
+   "snippet": [
+    "                    checkImageGeoLocation(uploadItem.place, filePath, inAppPictureLocation),",
+    "                    checkDarkImage(filePath!!),",
+    "                    checkFBMD(filePath),",
+    "                    checkEXIF(filePath),",
+    "                ) { duplicateImage: Int, wrongGeoLocation: Int, darkImage: Int, fbmd: Int, exif: Int ->",
+    "                    val unsupportedFormatResult =",
+    "                        if (uploadItem.hasUnsupportedFormat) {",
+    "                            fr.free.nrw.commons.utils.ImageUtils.IMAGE_FORMAT_UNSUPPORTED",
+    "                        } else {",
+    "                            0",
+    "                        }",
+    "                    Timber.d(",
+    "                        \"duplicate: %d, geo: %d, dark: %d, fbmd: %d, exif: %d, unsupported: %d\",",
+    "                        duplicateImage,",
+    "                        wrongGeoLocation,",
+    "                        darkImage,",
+    "                        fbmd,",
+    "                        exif,",
+    "                        unsupportedFormatResult,"
+   ]
+  },
+  {
+   "path": "app/src/main/java/fr/free/nrw/commons/filepicker/PickedFilesResolver.kt",
+   "role": "read",
+   "startLine": 131,
+   "endLine": 142,
+   "why": "takePersistableUriPermissions is called after ACTION_OPEN_DOCUMENT to persist access; ensuring this runs correctly prevents the exception.",
+   "blobOid": "202a3823ac00e3223126d1604744a5268cee43e1",
+   "snippet": [
+    "    internal fun takePersistableUriPermissions(",
+    "        context: Context,",
+    "        result: ActivityResult,",
+    "    ) {",
+    "        result.data?.let { intentData ->",
+    "            val takeFlags: Int = (Intent.FLAG_GRANT_READ_URI_PERMISSION)",
+    "            // Persist the URI permission for all URIs in the clip data",
+    "            // if multiple images are selected,",
+    "            // or for the single URI if only one image is selected",
+    "            intentData.clipData?.let { clipData ->",
+    "                for (i in 0 until clipData.itemCount) {",
+    "                    context.contentResolver.takePersistableUriPermission("
+   ]
+  }
+ ],
+ "flow": [
+  "User selects a file via ACTION_OPEN_DOCUMENT.",
+  "UploadActivity receives the result and forwards the Uri to FilePicker.",
+  "FilePicker calls PickedFilesResolver.getFilesFromUris, which eventually calls takePersistableUriPermissions to persist the URI.",
+  "Later, ImageProcessingService.checkIfFileAlreadyExists tries to open the persisted Uri.",
+  "If the permission was not persisted, Android throws SecurityException."
+ ],
+ "steps": [
+  "Search the code path from the file picker result to ImageProcessingService.checkIfFileAlreadyExists.",
+  "Verify that PickedFilesResolver.takePersistableUriPermissions is invoked for the Uri returned by ACTION_OPEN_DOCUMENT.",
+  "Check that the app has the READ_EXTERNAL_STORAGE / READ_MEDIA_VISUAL_USER_SELECTED permission on the device.",
+  "Add logging around the takePersistableUriPermissions call to confirm it runs and succeeds.",
+  "If needed, ensure the Uri is stored and later used with the same content resolver that holds the persisted permission."
+ ]
+}

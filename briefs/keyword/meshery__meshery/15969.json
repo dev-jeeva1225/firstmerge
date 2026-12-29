@@ -4,8 +4,8 @@
  "repo": "meshery/meshery",
  "issue": 15969,
  "title": "[Meshery Design] Create Mattermost Server Scaling for Oracle design and publish it to Meshery catalog",
- "commitSha": "37244ccb4ebf247e182b4a995cf0d9cf26fe9a53",
- "createdAt": "2026-12-28T19:43:45.658510Z",
+ "commitSha": "c59faa905a4e0f0c41bae1174df0a8e40d7be03f",
+ "createdAt": "2026-12-29T13:21:47.484942Z",
  "files": [
   {
    "path": "ui/pages/extensions.tsx",
@@ -19,7 +19,7 @@
     "download",
     "head"
    ],
-   "blobOid": "6901b117c89c7f4c5f5df5ef1ec2f9ba94c28fe6",
+   "blobOid": "d00691ad6c72348d2caf3ca12d80141465c70f62",
    "snippet": [
     "// Meshery Extension Point",
     "// ---",

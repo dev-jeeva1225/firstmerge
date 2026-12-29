@@ -4,8 +4,8 @@
  "repo": "invoke-ai/InvokeAI",
  "issue": 5468,
  "title": "[enhancement]: Refiner Controls ",
- "commitSha": "df7f1978bba15136de2276bec8bc31a6d60906fc",
- "createdAt": "2026-12-29T04:18:11.751480Z",
+ "commitSha": "f7946ad085b5465a543b332ee2301d0fe763ed84",
+ "createdAt": "2026-12-29T13:23:58.830397Z",
  "files": [
   {
    "path": "invokeai/backend/stable_diffusion/diffusers_pipeline.py",
@@ -59,7 +59,7 @@
     "section",
     "toggle"
    ],
-   "blobOid": "cd813ed151a56e8d310a1b07c72bf7a105d9463f",
+   "blobOid": "016fad70c7d6ee2a96e02bfba58a6a772b6ad1bb",
    "snippet": [
     "  }",
     "",
@@ -88,43 +88,26 @@
    ]
   },
   {
-   "path": "invokeai/backend/hidiffusion/hidiffusion.py",
-   "startLine": 400,
-   "endLine": 423,
+   "path": "invokeai/app/util/startup_utils.py",
+   "startLine": 269,
+   "endLine": 275,
    "terms": [
     "additional",
     "issues",
-    "feature",
     "issue",
-    "sdxl",
-    "github"
+    "github",
+    "com",
+    "https"
    ],
-   "blobOid": "9ec9501ec59b64e91560720c58965c6ef8506df0",
+   "blobOid": "9d13c0be87d0147dc3ca207b35515364e53a577f",
    "snippet": [
-    "                negative_original_size (`Tuple[int]`, *optional*, defaults to (1024, 1024)):",
-    "                    To negatively condition the generation process based on a specific image resolution. Part of SDXL's",
-    "                    micro-conditioning as explained in section 2.2 of",
-    "                    [https://huggingface.co/papers/2307.01952](https://huggingface.co/papers/2307.01952). For more",
-    "                    information, refer to this issue thread: https://github.com/huggingface/diffusers/issues/4208.",
-    "                negative_crops_coords_top_left (`Tuple[int]`, *optional*, defaults to (0, 0)):",
-    "                    To negatively condition the generation process based on a specific crop coordinates. Part of SDXL's",
-    "                    micro-conditioning as explained in section 2.2 of",
-    "                    [https://huggingface.co/papers/2307.01952](https://huggingface.co/papers/2307.01952). For more",
-    "                    information, refer to this issue thread: https://github.com/huggingface/diffusers/issues/4208.",
-    "                negative_target_size (`Tuple[int]`, *optional*, defaults to (1024, 1024)):",
-    "                    To negatively condition the generation process based on a target image resolution. It should be as same",
-    "                    as the `target_size` for most cases. Part of SDXL's micro-conditioning as explained in section 2.2 of",
-    "                    [https://huggingface.co/papers/2307.01952](https://huggingface.co/papers/2307.01952). For more",
-    "                    information, refer to this issue thread: https://github.com/huggingface/diffusers/issues/4208.",
-    "                aesthetic_score (`float`, *optional*, defaults to 6.0):",
-    "                    Used to simulate an aesthetic score of the generated image by influencing the positive text condition.",
-    "                    Part of SDXL's micro-conditioning as explained in section 2.2 of",
-    "                    [https://huggingface.co/papers/2307.01952](https://huggingface.co/papers/2307.01952).",
-    "                negative_aesthetic_score (`float`, *optional*, defaults to 2.5):",
-    "                    Part of SDXL's micro-conditioning as explained in section 2.2 of",
-    "                    [https://huggingface.co/papers/2307.01952](https://huggingface.co/papers/2307.01952). Can be used to",
-    "                    simulate an aesthetic score of the generated image by influencing the negative text condition.",
-    "                clip_skip (`int`, *optional*):"
+    "",
+    "def register_mime_types() -> None:",
+    "    \"\"\"Register additional mime types for windows.\"\"\"",
+    "    # Fix for windows mimetypes registry entries being borked.",
+    "    # see https://github.com/invoke-ai/InvokeAI/discussions/3684#discussioncomment-6391352",
+    "    mimetypes.add_type(\"application/javascript\", \".js\")",
+    "    mimetypes.add_type(\"text/css\", \".css\")"
    ]
   }
  ]

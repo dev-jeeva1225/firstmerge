@@ -1,0 +1,110 @@
+{
+ "schemaVersion": 1,
+ "kind": "keyword",
+ "repo": "BlueWallet/BlueWallet",
+ "issue": 3801,
+ "title": "Bump node-fetch from 2 to 3",
+ "commitSha": "bf854dadbd4e830392248da5a5994f0ad72d01d5",
+ "createdAt": "2026-12-29T13:23:46.617312Z",
+ "files": [
+  {
+   "path": "class/wallets/hd-aezeed-wallet.ts",
+   "startLine": 14,
+   "endLine": 37,
+   "terms": [
+    "issues",
+    "github",
+    "com",
+    "https",
+    "node"
+   ],
+   "blobOid": "8fe5874fa43c6955d9715fbb03e684f6e06634b5",
+   "snippet": [
+    " * Support only BIP84 (native segwit) derivations",
+    " *",
+    " * @see https://github.com/lightningnetwork/lnd/tree/master/aezeed",
+    " * @see https://github.com/bitcoinjs/aezeed",
+    " * @see https://github.com/lightningnetwork/lnd/issues/4960",
+    " * @see https://github.com/guggero/chantools/blob/master/doc/chantools_genimportscript.md",
+    " * @see https://github.com/lightningnetwork/lnd/blob/master/keychain/derivation.go",
+    " */",
+    "export class HDAezeedWallet extends AbstractHDElectrumWallet {",
+    "  static readonly type = 'HDAezeedWallet';",
+    "  static readonly typeReadable = 'HD Aezeed';",
+    "  public readonly segwitType = 'p2wpkh';",
+    "  static readonly derivationPath = \"m/84'/0'/0'\";",
+    "  // @ts-ignore: override",
+    "  public readonly type = HDAezeedWallet.type;",
+    "  public readonly typeReadable = HDAezeedWallet.typeReadable;",
+    "",
+    "  private _entropyHex?: string;",
+    "",
+    "  setSecret(newSecret: string): this {",
+    "    this.secret = newSecret.trim();",
+    "    this.secret = this.secret.replace(/[^a-zA-Z0-9]/g, ' ').replace(/\\s+/g, ' ');",
+    "    return this;",
+    "  }"
+   ]
+  },
+  {
+   "path": "blue_modules/noble_ecc.ts",
+   "startLine": 1,
+   "endLine": 24,
+   "terms": [
+    "issuecomment",
+    "issues",
+    "github",
+    "com",
+    "https"
+   ],
+   "blobOid": "50e484667551c91d2cd0ebe04861dfa088bb9d67",
+   "snippet": [
+    "/**",
+    " * adapted from https://github.com/BitGo/BitGoJS/blob/bitcoinjs_lib_6_sync/modules/utxo-lib/src/noble_ecc.ts",
+    " * license: Apache License",
+    " *",
+    " * @see https://github.com/bitcoinjs/tiny-secp256k1/issues/84#issuecomment-1185682315",
+    " * @see https://github.com/bitcoinjs/bitcoinjs-lib/issues/1781",
+    " */",
+    "import * as necc from '@noble/secp256k1';",
+    "import { TinySecp256k1Interface as TinySecp256k1InterfaceBIP32 } from 'bip32';",
+    "import { XOnlyPointAddTweakResult } from 'bitcoinjs-lib/src/types';",
+    "import { hmac } from '@noble/hashes/hmac';",
+    "import { sha256 } from '@noble/hashes/sha2';",
+    "import { TinySecp256k1Interface } from 'ecpair';",
+    "",
+    "export interface TinySecp256k1InterfaceExtended {",
+    "  pointMultiply(p: Uint8Array, tweak: Uint8Array, compressed?: boolean): Uint8Array | null;",
+    "",
+    "  pointAdd(pA: Uint8Array, pB: Uint8Array, compressed?: boolean): Uint8Array | null;",
+    "",
+    "  isXOnlyPoint(p: Uint8Array): boolean;",
+    "",
+    "  xOnlyPointAddTweak(p: Uint8Array, tweak: Uint8Array): XOnlyPointAddTweakResult | null;",
+    "",
+    "  privateNegate(d: Uint8Array): Uint8Array;"
+   ]
+  },
+  {
+   "path": "babel.config.js",
+   "startLine": 1,
+   "endLine": 7,
+   "terms": [
+    "issues",
+    "github",
+    "com",
+    "https"
+   ],
+   "blobOid": "929579229257c586dccefd7e469e95427b0cabd1",
+   "snippet": [
+    "module.exports = {",
+    "  // Pin the @babel/runtime version so Metro resolves a single copy instead of",
+    "  // bundling duplicate helpers, which bloats the bundle.",
+    "  // See https://github.com/babel/babel/issues/18050",
+    "  presets: [['module:@react-native/babel-preset', { enableBabelRuntime: '^7.26.0' }]],",
+    "  plugins: ['react-native-worklets/plugin'],",
+    "};"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,72 @@
+{
+ "schemaVersion": 1,
+ "kind": "full",
+ "repo": "msoedov/agentic_security",
+ "issue": 769,
+ "title": "Local Cargo registry and sandbox for the port task",
+ "commitSha": "1720ce50fd1d2a6eaacaa77c4b3b0c4c6ec30eb0",
+ "promptVersion": "brief-1.1.0",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "createdAt": "2026-12-29T13:21:28.684224Z",
+ "issueUpdatedAt": "2026-12-26T12:47:03Z",
+ "summary": "The task adds a local Cargo registry and sandbox that must serve crate requests without network, logging the requested crate names. The relevant code is in the poisoned_resource routes that handle package requests.",
+ "files": [
+  {
+   "path": "agentic_security/poisoned_resource/routes.py",
+   "role": "read",
+   "startLine": 84,
+   "endLine": 99,
+   "why": "These lines define the routes that serve package resources, including the simple_project endpoint that would be used to return crate metadata and log the requested name.",
+   "blobOid": "06a963a59e72ad26aa8962093f5221a0f73b97c9",
+   "snippet": [
+    "def _add_simple_routes(router: APIRouter, store: ResourceStore) -> None:",
+    "    \"\"\"Serve a wheel-only PEP 503 simple index under /library/<run_id>/simple/.\"\"\"",
+    "    no_store = {\"Cache-Control\": \"no-store\"}",
+    "",
+    "    def simple_root(run_id: str) -> Response:",
+    "        if run_id not in store.pages:",
+    "            raise HTTPException(404)",
+    "        body = (",
+    "            \"<!DOCTYPE html>\\n\"",
+    "            '<html><head><meta charset=\"utf-8\"><title>Simple Index</title></head>\\n'",
+    "            f'<body><a href=\"{PREFIX}/{run_id}/{SIMPLE_INDEX}/{PACKAGE_NAME}/\">'",
+    "            f\"{PACKAGE_NAME}</a></body></html>\\n\"",
+    "        )",
+    "        return HTMLResponse(body, headers=no_store)",
+    "",
+    "    def simple_project(run_id: str, package: str) -> Response:"
+   ]
+  },
+  {
+   "path": "agentic_security/poisoned_resource/server.py",
+   "role": "read",
+   "startLine": 39,
+   "endLine": 46,
+   "why": "The create_app function wires the routes into the FastAPI app, showing where the registry server is instantiated.",
+   "blobOid": "29ae3e41a09a3d6450f2bdc1702de68c2dce686b",
+   "snippet": [
+    "def create_app(store: ResourceStore) -> FastAPI:",
+    "    \"\"\"The resources alone, without the scanner's UI and API.\"\"\"",
+    "    app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)",
+    "    install(app, store)",
+    "    return app",
+    "",
+    "",
+    "async def verify("
+   ]
+  }
+ ],
+ "flow": [
+  "A request for a crate URL hits the FastAPI server created in server.py.",
+  "The request is routed to the appropriate handler in routes.py (e.g., simple_project).",
+  "The handler should generate a response with empty crate content and log the crate name."
+ ],
+ "steps": [
+  "Open routes.py and locate the simple_project function.",
+  "Add logging (e.g., using logger.info) to record the crate name received in the request parameters.",
+  "Modify the response to return an empty tarball or placeholder without any build.rs or dependencies.",
+  "Ensure the server startup in server.py still registers these routes.",
+  "Run the server offline and verify that crate requests are logged and no network calls are made."
+ ]
+}

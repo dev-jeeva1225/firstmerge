@@ -4,8 +4,8 @@
  "repo": "meshery/meshery",
  "issue": 8758,
  "title": "[meshmodels] [UX] : Icon for Meshmodel Postgres Component - Postgres Cluster",
- "commitSha": "503c023ed1f6d1ccffc31e048707b02200457c2f",
- "createdAt": "2026-12-28T18:29:22.403986Z",
+ "commitSha": "c59faa905a4e0f0c41bae1174df0a8e40d7be03f",
+ "createdAt": "2026-12-29T13:21:34.854891Z",
  "files": [
   {
    "path": "ui/pages/extensions.tsx",
@@ -19,7 +19,7 @@
     "platform",
     "native"
    ],
-   "blobOid": "6901b117c89c7f4c5f5df5ef1ec2f9ba94c28fe6",
+   "blobOid": "d00691ad6c72348d2caf3ca12d80141465c70f62",
    "snippet": [
     "// Meshery Extension Point",
     "// ---",

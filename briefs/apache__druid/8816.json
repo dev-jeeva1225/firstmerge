@@ -1,0 +1,71 @@
+{
+ "schemaVersion": 1,
+ "kind": "full",
+ "repo": "apache/druid",
+ "issue": 8816,
+ "title": "Proposal to add new resultFormat - to wrap the Druid SQL JSON result array in a JSON object.",
+ "commitSha": "cdd83ebe16ce9c33897e2849531bcc48bd00d55b",
+ "promptVersion": "brief-1.1.0",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "createdAt": "2026-12-29T13:16:43.823236Z",
+ "issueUpdatedAt": "2019-11-20T01:36:47Z",
+ "summary": "The issue is about adding a new SQL resultFormat that wraps the result array in an object. The code that creates the HTTP response for SQL queries lives in SqlStatementResource where the ResultFormat writer is chosen.",
+ "files": [
+  {
+   "path": "multi-stage-query/src/main/java/org/apache/druid/msq/sql/resources/SqlStatementResource.java",
+   "role": "read",
+   "startLine": 470,
+   "endLine": 500,
+   "why": "Lines around 484 show where the ResultFormat creates a formatter that writes the query result; extending or adding a new format would be done here.",
+   "blobOid": "09ba1047ab79a2c12310c0c489079e4d61ee1dcc",
+   "snippet": [
+    "  private Response buildStandardResponse(",
+    "      Sequence<Object[]> sequence,",
+    "      SqlQuery sqlQuery,",
+    "      String sqlQueryId,",
+    "      SqlRowTransformer rowTransformer",
+    "  ) throws IOException",
+    "  {",
+    "    final Yielder<Object[]> yielder0 = Yielders.each(sequence);",
+    "",
+    "    try {",
+    "      final Response.ResponseBuilder responseBuilder = Response.ok((StreamingOutput) outputStream -> {",
+    "        CountingOutputStream os = new CountingOutputStream(outputStream);",
+    "        Yielder<Object[]> yielder = yielder0;",
+    "",
+    "        try (final ResultFormat.Writer writer = sqlQuery.getResultFormat().createFormatter(os, jsonMapper)) {",
+    "          writer.writeResponseStart();",
+    "",
+    "          if (sqlQuery.includeHeader()) {",
+    "            writer.writeHeader(",
+    "                rowTransformer.getRowType(),",
+    "                sqlQuery.includeTypesHeader(),",
+    "                sqlQuery.includeSqlTypesHeader()",
+    "            );",
+    "          }",
+    "",
+    "          while (!yielder.isDone()) {",
+    "            final Object[] row = yielder.get();",
+    "            writer.writeRowStart();",
+    "            for (int i = 0; i < rowTransformer.getFieldList().size(); i++) {",
+    "              final Object value = rowTransformer.transform(row, i);",
+    "              writer.writeRowField(rowTransformer.getFieldList().get(i), value);"
+   ]
+  }
+ ],
+ "flow": [
+  "HTTP request hits SqlStatementResource.doPost",
+  "SqlStatementResource builds a SqlQuery object",
+  "SqlQuery.getResultFormat() selects the ResultFormat",
+  "ResultFormat.createFormatter() returns a Writer",
+  "Writer writes either an array or other format to the response output stream"
+ ],
+ "steps": [
+  "Open SqlStatementResource and locate the try‑with‑resources block that creates the ResultFormat.Writer (around line 484).",
+  "Inspect the ResultFormat enum (in the codebase) to see existing formats (e.g., \"object\", \"array\").",
+  "Add a new enum constant (e.g., WRAPPED_OBJECT) and implement its createFormatter to write a JSON object with a \"data\" field containing the result array.",
+  "Update any switch or mapping that selects the formatter based on the resultFormat string to include the new constant.",
+  "Run the server and test the new format via a SQL query with resultFormat=wrapped_object."
+ ]
+}

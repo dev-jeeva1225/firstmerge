@@ -4,8 +4,8 @@
  "repo": "meshery/meshery",
  "issue": 9448,
  "title": "[UI] Visual Design: Icon for Bubblesets",
- "commitSha": "503c023ed1f6d1ccffc31e048707b02200457c2f",
- "createdAt": "2026-12-28T18:29:26.416029Z",
+ "commitSha": "c59faa905a4e0f0c41bae1174df0a8e40d7be03f",
+ "createdAt": "2026-12-29T13:21:36.924732Z",
  "files": [
   {
    "path": "docs/static/v0.8/assets/js/permission_constants.js",
@@ -89,8 +89,8 @@
   },
   {
    "path": "ui/components/layout/Navigator/Navigator.tsx",
-   "startLine": 276,
-   "endLine": 299,
+   "startLine": 298,
+   "endLine": 321,
    "terms": [
     "discussion",
     "forum",
@@ -99,7 +99,7 @@
     "slack",
     "png"
    ],
-   "blobOid": "f282d75ed58d0f3c239d6ad350b7a16788e1b282",
+   "blobOid": "5d2dda0fefaf60ae62de8b023baa15550c888084",
    "snippet": [
     "    {",
     "      id: 'forum',",

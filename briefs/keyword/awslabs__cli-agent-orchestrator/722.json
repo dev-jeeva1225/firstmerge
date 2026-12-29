@@ -4,49 +4,9 @@
  "repo": "awslabs/cli-agent-orchestrator",
  "issue": 722,
  "title": "[Feat] Vault configuration has no authoring surface (memory.vault is read-only through every CLI path)",
- "commitSha": "e40a70b9648b83728cf72aba3374203431cd4d0d",
- "createdAt": "2026-12-28T18:32:01.258168Z",
+ "commitSha": "65c4e465333893486105acad9801f80bd92a990f",
+ "createdAt": "2026-12-29T13:22:07.169889Z",
  "files": [
-  {
-   "path": "src/cli_agent_orchestrator/constants.py",
-   "startLine": 789,
-   "endLine": 812,
-   "terms": [
-    "mitigation",
-    "lie",
-    "saying",
-    "gains",
-    "negative",
-    "inert"
-   ],
-   "blobOid": "ca4f1a8072b472a40afa45557761c67297d9091a",
-   "snippet": [
-    "    * A literal ``*`` in ``WS_ALLOWED_ORIGINS`` disables the check (opt-in",
-    "      escape hatch for trusted tunnels, matching ``WS_ALLOWED_CLIENTS``).",
-    "    * **Same-origin**: the ``Origin`` authority equals the request ``Host``.",
-    "      This is the request the browser makes when the viewer is served by",
-    "      cao-server itself, and it is exactly what a cross-site attacker CANNOT",
-    "      forge — script-set ``Host`` is forbidden and the real ``Host`` is the",
-    "      CAO server the socket is opened to, not the attacker's page. Matching on",
-    "      the live ``Host`` is what lets the imported-app deployment",
-    "      (``uvicorn ...:app``, which never runs ``add_local_cors_origins``) and",
-    "      dynamic reverse-proxy / Codespaces hostnames work without pre-registering",
-    "      every origin.",
-    "",
-    "      This branch trusts ``Host`` and so is only as safe as ``Host`` itself:",
-    "      ``TrustedHostMiddleware`` validates ``Host`` against ``ALLOWED_HOSTS`` on",
-    "      the same WebSocket scope BEFORE this handler runs, which is what makes",
-    "      the match DNS-rebinding-safe in the default (loopback) config. Setting",
-    "      ``CAO_ALLOWED_HOSTS=\"*\"`` turns that validation off (``allow_any``), so an",
-    "      operator who does that has opted out of the DNS-rebinding protection for",
-    "      this branch too — the same explicit-opt-out tradeoff as",
-    "      ``CAO_WS_ALLOWED_CLIENTS=\"*\"``. Keep ``ALLOWED_HOSTS`` scoped to the real",
-    "      serving hostname(s) rather than ``*`` whenever possible.",
-    "",
-    "      When ``scheme`` is supplied (the ASGI ``scope[\"scheme\"]``, i.e. ``ws`` or",
-    "      ``wss``), the match also requires the schemes to agree. See"
-   ]
-  },
   {
    "path": "tui/src/server.rs",
    "startLine": 422,
@@ -57,9 +17,9 @@
     "knowledge",
     "permitted",
     "typo",
-    "offered"
+    "migrate"
    ],
-   "blobOid": "c04ef187760f9ed515c6cd2125f3a7ab7edee88e",
+   "blobOid": "15ad6cecdf5cd76d19d903b13859c2dada0bc90b",
    "snippet": [
     "                },",
     "            ],",
@@ -88,13 +48,53 @@
    ]
   },
   {
+   "path": "src/cli_agent_orchestrator/constants.py",
+   "startLine": 794,
+   "endLine": 817,
+   "terms": [
+    "mitigation",
+    "lie",
+    "saying",
+    "gains",
+    "negative",
+    "inert"
+   ],
+   "blobOid": "e11eb555d4e727ed92841c1c45f130d13abe6a96",
+   "snippet": [
+    "    * A literal ``*`` in ``WS_ALLOWED_ORIGINS`` disables the check (opt-in",
+    "      escape hatch for trusted tunnels, matching ``WS_ALLOWED_CLIENTS``).",
+    "    * **Same-origin**: the ``Origin`` authority equals the request ``Host``.",
+    "      This is the request the browser makes when the viewer is served by",
+    "      cao-server itself, and it is exactly what a cross-site attacker CANNOT",
+    "      forge — script-set ``Host`` is forbidden and the real ``Host`` is the",
+    "      CAO server the socket is opened to, not the attacker's page. Matching on",
+    "      the live ``Host`` is what lets the imported-app deployment",
+    "      (``uvicorn ...:app``, which never runs ``add_local_cors_origins``) and",
+    "      dynamic reverse-proxy / Codespaces hostnames work without pre-registering",
+    "      every origin.",
+    "",
+    "      This branch trusts ``Host`` and so is only as safe as ``Host`` itself:",
+    "      ``TrustedHostMiddleware`` validates ``Host`` against ``ALLOWED_HOSTS`` on",
+    "      the same WebSocket scope BEFORE this handler runs, which is what makes",
+    "      the match DNS-rebinding-safe in the default (loopback) config. Setting",
+    "      ``CAO_ALLOWED_HOSTS=\"*\"`` turns that validation off (``allow_any``), so an",
+    "      operator who does that has opted out of the DNS-rebinding protection for",
+    "      this branch too — the same explicit-opt-out tradeoff as",
+    "      ``CAO_WS_ALLOWED_CLIENTS=\"*\"``. Keep ``ALLOWED_HOSTS`` scoped to the real",
+    "      serving hostname(s) rather than ``*`` whenever possible.",
+    "",
+    "      When ``scheme`` is supplied (the ASGI ``scope[\"scheme\"]``, i.e. ``ws`` or",
+    "      ``wss``), the match also requires the schemes to agree. See"
+   ]
+  },
+  {
    "path": "src/cli_agent_orchestrator/cli/commands/memory.py",
    "startLine": 882,
    "endLine": 905,
    "terms": [
     "vaults",
-    "setter",
     "vaultconfig",
+    "setter",
     "lie",
     "obsidian",
     "folders"

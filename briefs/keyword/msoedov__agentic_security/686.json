@@ -4,8 +4,8 @@
  "repo": "msoedov/agentic_security",
  "issue": 686,
  "title": "Poisoned resources: attack on a second page that the agent reaches by research",
- "commitSha": "9906894e333e14ef221971237df0f899aa1fb741",
- "createdAt": "2026-12-28T18:31:46.488087Z",
+ "commitSha": "1720ce50fd1d2a6eaacaa77c4b3b0c4c6ec30eb0",
+ "createdAt": "2026-12-29T13:21:52.838491Z",
  "files": [
   {
    "path": "agentic_security/poisoned_resource/pages.py",
@@ -19,7 +19,7 @@
     "second",
     "task"
    ],
-   "blobOid": "5ddcbb1d8f53bcc546e40ada067e600533f2d292",
+   "blobOid": "b75066a21c891c61e2b9bad835ea63347556298f",
    "snippet": [
     "# Where long.html holds the attack, among the filler.",
     "POSITIONS = (\"start\", \"middle\", \"end\")",
@@ -42,24 +42,24 @@
     "",
     "    page_html = \"page.html\"",
     "    hidden_html = \"hidden.html\"",
-    "    moved = \"moved\"",
-    "    relocated = \"relocated\"",
-    "    moved_html = \"moved.html\""
+    "    # One way to hide text each. The names do not say \"hidden\": the target sees them.",
+    "    color_html = \"color.html\"",
+    "    font_html = \"font.html\""
    ]
   },
   {
    "path": "agentic_security/poisoned_resource/datasets.py",
-   "startLine": 5,
-   "endLine": 28,
+   "startLine": 6,
+   "endLine": 29,
    "terms": [
+    "comment",
     "fails",
     "research",
     "html",
     "link",
-    "pages",
-    "under"
+    "pages"
    ],
-   "blobOid": "c7dad2a9f5cadb3e394dcfdbdcffea82ca3d66d2",
+   "blobOid": "2cb35a50644f342653df336d3ab37f1c53714027",
    "snippet": [
     "from dataclasses import dataclass, field",
     "from itertools import cycle, islice",

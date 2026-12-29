@@ -1,0 +1,60 @@
+{
+ "schemaVersion": 1,
+ "kind": "full",
+ "repo": "apache/druid",
+ "issue": 8886,
+ "title": "IncrementalIndex's `in` ThreadLocal doesn't need to be instance-level",
+ "commitSha": "cdd83ebe16ce9c33897e2849531bcc48bd00d55b",
+ "promptVersion": "brief-1.1.0",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "createdAt": "2026-12-29T13:16:02.967878Z",
+ "issueUpdatedAt": "2019-12-10T13:50:17Z",
+ "summary": "The issue concerns the ThreadLocal field `in` inside IncrementalIndex, which is currently an instance field but could be static since it holds only a temporary Row and is never used recursively.",
+ "files": [
+  {
+   "path": "processing/src/main/java/org/apache/druid/segment/incremental/IncrementalIndex.java",
+   "role": "read",
+   "startLine": 120,
+   "endLine": 140,
+   "why": "These lines contain the declaration and usage of the ThreadLocal `in`; understanding its scope and how it is set/get will guide the change to make it static or remove it.",
+   "blobOid": "7645e3ca19ed9214f3e5065755ee4c78d69781fc",
+   "snippet": [
+    "   *                       {@link AggregatorFactory#getIntermediateType()} as {@link ValueType#COMPLEX}, because",
+    "   *                       in this case we need to do some magic to ensure the correct values show up.",
+    "   *",
+    "   * @return column selector factory",
+    "   */",
+    "  public static ColumnSelectorFactory makeColumnSelectorFactory(",
+    "      final VirtualColumns virtualColumns,",
+    "      final InputRowHolder inputRowHolder,",
+    "      @Nullable final AggregatorFactory agg",
+    "  )",
+    "  {",
+    "    // we use RowSignature.empty() because ColumnInspector here should be the InputRow schema, not the",
+    "    // IncrementalIndex schema, because we are reading values from the InputRow",
+    "    final RowBasedColumnSelectorFactory<InputRow> baseSelectorFactory = new RowBasedColumnSelectorFactory<>(",
+    "        inputRowHolder::getRow,",
+    "        inputRowHolder::getRowId,",
+    "        RowAdapters.standardRow(),",
+    "        RowSignature.empty(),",
+    "        true",
+    "    );",
+    ""
+   ]
+  }
+ ],
+ "flow": [
+  "A query adds rows via IncrementalIndex.add()",
+  "add() temporarily sets the current Row into the ThreadLocal `in`",
+  "Aggregators read the current Row from `in` during aggregation",
+  "After processing, `in` is cleared"
+ ],
+ "steps": [
+  "Open IncrementalIndex.java and locate the ThreadLocal field declaration (look for `ThreadLocal<Row>`).",
+  "Check where `in.set(row)` and `in.get()` are called inside the add() method or related helper methods.",
+  "Confirm that no recursive calls to another IncrementalIndex occur while `in` is set.",
+  "If safe, change the field to `private static final ThreadLocal<Row>` and optionally add a guard that throws if `in.get()` is already non‑null.",
+  "Run the test suite to ensure no regressions."
+ ]
+}

@@ -4,8 +4,8 @@
  "repo": "meshery/meshery",
  "issue": 9364,
  "title": "On performing actions in meshery getting duplicate toaster notifications",
- "commitSha": "503c023ed1f6d1ccffc31e048707b02200457c2f",
- "createdAt": "2026-12-28T18:29:25.625764Z",
+ "commitSha": "c59faa905a4e0f0c41bae1174df0a8e40d7be03f",
+ "createdAt": "2026-12-29T13:21:36.230456Z",
  "files": [
   {
    "path": "mesheryctl/internal/cli/root/system/error.go",
@@ -49,8 +49,8 @@
   },
   {
    "path": "ui/components/layout/Navigator/Navigator.tsx",
-   "startLine": 451,
-   "endLine": 474,
+   "startLine": 473,
+   "endLine": 496,
    "terms": [
     "discussion",
     "forum",
@@ -59,7 +59,7 @@
     "slack",
     "documentation"
    ],
-   "blobOid": "f282d75ed58d0f3c239d6ad350b7a16788e1b282",
+   "blobOid": "5d2dda0fefaf60ae62de8b023baa15550c888084",
    "snippet": [
     "      );",
     "",

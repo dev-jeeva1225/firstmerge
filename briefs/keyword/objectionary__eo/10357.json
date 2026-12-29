@@ -4,22 +4,22 @@
  "repo": "objectionary/eo",
  "issue": 10357,
  "title": "`OyRemoteTest.releasesBodyOfNotFoundResponse` is flaky on Windows because it detects the close through the socket",
- "commitSha": "512e9d95df4cdff6d0b4ca9f2d3835d035985247",
- "createdAt": "2026-12-28T18:32:06.242135Z",
+ "commitSha": "2abc29ff109438e92c4c7d34a94c3efd562861c6",
+ "createdAt": "2026-12-29T13:22:08.722294Z",
  "files": [
   {
    "path": "eo-maven-plugin/src/main/java/org/eolang/maven/OyRemote.java",
-   "startLine": 207,
-   "endLine": 230,
+   "startLine": 239,
+   "endLine": 262,
    "terms": [
     "httpclient",
     "httpurlconnection",
     "response",
+    "buffers",
     "headers",
-    "client",
-    "handler"
+    "client"
    ],
-   "blobOid": "6076fde8804fa2625af220801bcb82400cdcb155",
+   "blobOid": "e6aad0b0f8d6d415ece6555dc8be34b1703aa88b",
    "snippet": [
     "        if (code == HttpURLConnection.HTTP_NOT_FOUND) {",
     "            body.close();",
@@ -44,7 +44,7 @@
     "    }",
     "",
     "    private <T> HttpResponse<T> send(",
-    "        final URL url, final HttpResponse.BodyHandler<T> handler"
+    "        final URL url, final HttpResponse.BodyHandler<T> reader"
    ]
   },
   {

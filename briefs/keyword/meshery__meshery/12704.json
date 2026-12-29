@@ -4,8 +4,8 @@
  "repo": "meshery/meshery",
  "issue": 12704,
  "title": "[mesheryctl] mesheryctl system config minikube command workflow",
- "commitSha": "d5a18fb5418528d02fc5b7dc83f053e8d89b55bb",
- "createdAt": "2026-12-29T03:45:30.091342Z",
+ "commitSha": "c59faa905a4e0f0c41bae1174df0a8e40d7be03f",
+ "createdAt": "2026-12-29T13:21:41.871527Z",
  "files": [
   {
    "path": "mesheryctl/internal/cli/root/system/error.go",
@@ -49,8 +49,8 @@
   },
   {
    "path": "mesheryctl/pkg/utils/error.go",
-   "startLine": 1116,
-   "endLine": 1139,
+   "startLine": 1117,
+   "endLine": 1140,
    "terms": [
     "properly",
     "rl",
@@ -59,7 +59,7 @@
     "logging",
     "contributing"
    ],
-   "blobOid": "5999b000a42a56952de43e3e5ef70f762a1bc9b2",
+   "blobOid": "4550fe1e6877322cf88314947bcc89fc7c6bdeb2",
    "snippet": [
     "func ErrRedirectChangesMethod(method, from string, statusCode int, to string) error {",
     "\treturn errors.New(ErrRedirectChangesMethodCode, errors.Alert,",
@@ -69,22 +69,22 @@
     "\t\t[]string{\"Set the current context's endpoint to the Meshery server base URL (scheme, host, and port), not the redirected resource path; check it with `mesheryctl system context view`\"})",
     "}",
     "",
-    "// meshkitWrappedError pairs a structured MeshKit *errors.Error with the original",
-    "// underlying cause error, allowing errors.Is() and errors.As() traversal to inspect",
-    "// the underlying cause while preserving MeshKit structured error inspection and codes.",
-    "type meshkitWrappedError struct {",
-    "\tmeshErr error",
-    "\tcause   error",
+    "// ErrGenerateModelDocs is returned when generating the Markdown docs of a model fails",
+    "// on a filesystem step. It keeps the failed operation, the path and the underlying cause.",
+    "func ErrGenerateModelDocs(operation, path string, err error) error {",
+    "\terrMsg := \"unknown error\"",
+    "\tif err != nil {",
+    "\t\terrMsg = err.Error()",
+    "\t}",
+    "\tmeshErr := errors.New(ErrGenerateModelDocsCode, errors.Alert,",
+    "\t\t[]string{\"Failed to generate the model docs\"},",
+    "\t\t[]string{fmt.Sprintf(\"%s %q failed: %s\", operation, path, errMsg)},",
+    "\t\t[]string{\"The output path may not exist or may not be writable\", \"The path may not be resolvable from the current working directory\"},",
+    "\t\t[]string{\"Check the permissions of the output path\", \"Run the command from the directory the output paths are relative to\"})",
+    "\treturn &meshkitWrappedError{meshErr: meshErr, cause: err}",
     "}",
     "",
-    "func (e *meshkitWrappedError) Error() string {",
-    "\tif e.meshErr != nil {",
-    "\t\treturn e.meshErr.Error()",
-    "\t}",
-    "\tif e.cause != nil {",
-    "\t\treturn e.cause.Error()",
-    "\t}",
-    "\treturn \"\""
+    "// meshkitWrappedError pairs a structured MeshKit *errors.Error with the original"
    ]
   },
   {

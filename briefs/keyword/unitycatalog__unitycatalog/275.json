@@ -4,8 +4,8 @@
  "repo": "unitycatalog/unitycatalog",
  "issue": 275,
  "title": "Unity Catalog Explorer UI",
- "commitSha": "d82e6479be3860e98ebac04b54d6e4e9e169fcda",
- "createdAt": "2026-12-28T18:31:52.235171Z",
+ "commitSha": "12432fcc191f20758545df196a972dd253f6010a",
+ "createdAt": "2026-12-29T13:21:57.640593Z",
  "files": [
   {
    "path": "ai/core/src/unitycatalog/ai/core/databricks.py",
@@ -19,7 +19,7 @@
     "describe",
     "your"
    ],
-   "blobOid": "450e13a230133eacaf7e719c7925992fc20dc39f",
+   "blobOid": "d37cfe633ac355847c929efeedb3aca5f5c231ef",
    "snippet": [
     "    ) -> \"FunctionInfo\":",
     "        \"\"\"",

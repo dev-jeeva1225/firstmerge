@@ -4,13 +4,13 @@
  "repo": "meshery/meshery",
  "issue": 9426,
  "title": "[Extensions] Designer: tutorial modal icon ",
- "commitSha": "503c023ed1f6d1ccffc31e048707b02200457c2f",
- "createdAt": "2026-12-28T18:29:27.211176Z",
+ "commitSha": "c59faa905a4e0f0c41bae1174df0a8e40d7be03f",
+ "createdAt": "2026-12-29T13:21:37.609638Z",
  "files": [
   {
    "path": "ui/components/layout/Navigator/Navigator.tsx",
-   "startLine": 451,
-   "endLine": 474,
+   "startLine": 473,
+   "endLine": 496,
    "terms": [
     "discussion",
     "forum",
@@ -19,7 +19,7 @@
     "extensibility",
     "slack"
    ],
-   "blobOid": "f282d75ed58d0f3c239d6ad350b7a16788e1b282",
+   "blobOid": "5d2dda0fefaf60ae62de8b023baa15550c888084",
    "snippet": [
     "      );",
     "",
@@ -59,7 +59,7 @@
     "providers",
     "extensions"
    ],
-   "blobOid": "6901b117c89c7f4c5f5df5ef1ec2f9ba94c28fe6",
+   "blobOid": "d00691ad6c72348d2caf3ca12d80141465c70f62",
    "snippet": [
     "        <Button",
     "          variant=\"contained\"",

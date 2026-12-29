@@ -1,0 +1,87 @@
+{
+ "schemaVersion": 1,
+ "kind": "full",
+ "repo": "dry-python/returns",
+ "issue": 589,
+ "title": "Consider adding decorators to work with generators",
+ "commitSha": "5f99b5c6e2ddb26ec5198edf6328fa274e9851bb",
+ "promptVersion": "brief-1.1.0",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "createdAt": "2026-12-29T13:15:00.721643Z",
+ "issueUpdatedAt": "2020-09-27T09:43:26Z",
+ "summary": "The issue is about extending the @safe decorator to work with generator functions, requiring a new wrapper (e.g., safe_iter) that returns a Success for each yielded value. The core logic lives in returns/result.py where @safe is implemented.",
+ "files": [
+  {
+   "path": "returns/result.py",
+   "role": "read",
+   "startLine": 520,
+   "endLine": 540,
+   "why": "These lines contain the definition of the safe decorator and its handling of callables; understanding them is needed to add a generator‑aware variant.",
+   "blobOid": "30c8ef04d6525ed889c83b1f0529e03386248858",
+   "snippet": [
+    "    This decorator only works with sync functions. Example:",
+    "",
+    "    .. code:: python",
+    "",
+    "      >>> from returns.result import Failure, Success, safe",
+    "",
+    "      >>> @safe",
+    "      ... def might_raise(arg: int) -> float:",
+    "      ...     return 1 / arg",
+    "",
+    "      >>> assert might_raise(1) == Success(1.0)",
+    "      >>> assert isinstance(might_raise(0), Failure)",
+    "",
+    "    You can also use it with explicit exception types as the first argument:",
+    "",
+    "    .. code:: python",
+    "",
+    "      >>> from returns.result import Failure, Success, safe",
+    "",
+    "      >>> @safe(exceptions=(ZeroDivisionError,))",
+    "      ... def might_raise(arg: int) -> float:"
+   ]
+  },
+  {
+   "path": "returns/functions.py",
+   "role": "read",
+   "startLine": 14,
+   "endLine": 30,
+   "why": "Shows the generic identity and compose utilities that @safe relies on; useful for mimicking the pattern when wrapping a generator.",
+   "blobOid": "1ef734ba3004d4d04f16d0674019cf7ada80d6b3",
+   "snippet": [
+    "def identity(instance: _FirstType) -> _FirstType:",
+    "    \"\"\"",
+    "    Function that returns its argument.",
+    "",
+    "    .. code:: python",
+    "",
+    "      >>> assert identity(1) == 1",
+    "      >>> assert identity([1, 2, 3]) == [1, 2, 3]",
+    "",
+    "    This function is really helpful for some composition.",
+    "    It is also useful for \"do nothing\" use-case.",
+    "",
+    "    See also:",
+    "        - https://en.wikipedia.org/wiki/Identity_function",
+    "        - https://stackoverflow.com/a/21506571/4842742",
+    "",
+    "    \"\"\""
+   ]
+  }
+ ],
+ "flow": [
+  "User defines a generator function.",
+  "The @safe decorator (in returns/result.py) wraps the function, calls it, and expects a direct return value.",
+  "For a generator, the wrapper receives a generator object and treats it as a normal value, leading to a Success that is not iterable.",
+  "A new safe_iter wrapper would need to iterate over the generator, wrapping each yielded item in Success or Failure."
+ ],
+ "steps": [
+  "Open returns/result.py and locate the safe decorator implementation.",
+  "Read how it calls the original function and wraps the result with Success/Failure.",
+  "Create a new function (e.g., safe_iter) that detects if the wrapped callable returns a Generator.",
+  "If it is a generator, iterate over it, yielding Success for each item (or propagating Failure).",
+  "Add the new function to the module's __all__ so it can be imported as returns.result.safe_iter."
+ ]
+}

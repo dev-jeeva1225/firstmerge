@@ -1,0 +1,59 @@
+{
+ "schemaVersion": 1,
+ "kind": "full",
+ "repo": "meshery/meshery",
+ "issue": 19115,
+ "title": "[Server] Nil pointer dereference panic in K8sFSMMiddleware when Kubernetes context is invalid",
+ "commitSha": "c59faa905a4e0f0c41bae1174df0a8e40d7be03f",
+ "promptVersion": "brief-1.1.0",
+ "provider": "gemini",
+ "model": "gemini-flash-lite-latest",
+ "createdAt": "2026-12-29T13:14:48.395203Z",
+ "issueUpdatedAt": "2026-12-29T11:58:44Z",
+ "summary": "Fix nil pointer dereferences in server/handlers/middlewares.go by checking whether the state machine instance returned by initialization is nil before calling methods on it.",
+ "files": [
+  {
+   "path": "server/handlers/middlewares.go",
+   "role": "change",
+   "startLine": 510,
+   "endLine": 530,
+   "why": "KubernetesMiddleware calls methods on the state machine instance without checking for nil when initialization fails.",
+   "blobOid": "951dc589962e6c1ca9097506817d91d3428a56a7",
+   "snippet": [
+    "func KubernetesMiddleware(ctx context.Context, h *Handler, provider models.Provider, user *models.User, k8sContextIDs []string) (context.Context, error) {",
+    "\tif user == nil {",
+    "\t\terr := fmt.Errorf(\"user is required for KubernetesMiddleware\")",
+    "\t\tif h != nil && h.log != nil {",
+    "\t\t\th.log.Error(err)",
+    "\t\t}",
+    "\t\treturn nil, err",
+    "\t}",
+    "\tif isNilProvider(provider) {",
+    "\t\terr := fmt.Errorf(\"provider is required for KubernetesMiddleware\")",
+    "\t\tif h != nil && h.log != nil {",
+    "\t\t\th.log.Error(err)",
+    "\t\t}",
+    "\t\treturn nil, err",
+    "\t}",
+    "",
+    "\ttoken, ok := ctx.Value(models.TokenCtxKey).(string)",
+    "\tif !ok {",
+    "\t\terr := ErrRetrieveUserToken(fmt.Errorf(\"failed to retrieve user token\"))",
+    "\t\tif h != nil && h.log != nil {",
+    "\t\t\th.log.Error(err)"
+   ]
+  }
+ ],
+ "flow": [
+  "A request comes in requiring Kubernetes middleware processing.",
+  "The code attempts to initialize a state machine with context.",
+  "If initialization fails, the instance is nil, but methods are called on it anyway.",
+  "Adding a nil check prevents the panic and allows graceful error handling."
+ ],
+ "steps": [
+  "Open the specified handler file.",
+  "Locate where the state machine instance is initialized.",
+  "Add a check to ensure the instance is not nil before calling methods like ResetState or SendEvent.",
+  "Handle any errors appropriately by logging and returning early."
+ ]
+}

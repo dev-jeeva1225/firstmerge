@@ -4,8 +4,8 @@
  "repo": "elastic/kibana",
  "issue": 180992,
  "title": "[Fleet]: Incorrect error message is displayed at the top of the policy editor while adding AWS integration when no Fleet Server exists.",
- "commitSha": "85924c56ce9f01dd84bb5860c359ce9c98eb946a",
- "createdAt": "2026-12-29T04:02:24.640891Z",
+ "commitSha": "4de2bbf2b6c49e365f847834338e027f3b123a70",
+ "createdAt": "2026-12-29T13:23:34.796063Z",
  "files": [
   {
    "path": "x-pack/platform/plugins/shared/fleet/server/config.ts",
@@ -19,7 +19,7 @@
     "assets",
     "upgrade"
    ],
-   "blobOid": "1f2a42fde43e746cdfce4361771bea6701499e24",
+   "blobOid": "2b5fd41dc3a8f5da11c7cbf9f44b765b77766519",
    "snippet": [
     "              }",
     "            ),",
