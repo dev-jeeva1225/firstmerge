@@ -7,15 +7,23 @@ import { CATALOG_REPOS } from '@/test/fixtures'
 const catalog = { generatedAt: '2026-12-23T00:00:00Z', repos: CATALOG_REPOS, dropped: 0 }
 
 describe('PickScreen', () => {
-  it('suggests the best issue of the best repo, with a link to GitHub', () => {
+  it('without a tour, keeps the best issue in the journey: Build first, GitHub as a side link', () => {
     window.history.replaceState(null, '', '/?stacks=Java')
     render(<PickScreen catalog={catalog} />)
     const panel = screen.getByRole('complementary', { name: 'Best match' })
     expect(within(panel).getByRole('heading', { name: 'Quiet issue' })).toBeInTheDocument()
-    expect(within(panel).getByRole('link', { name: /open the issue on github/i })).toHaveAttribute(
+    expect(within(panel).getByRole('link', { name: /start on this issue/i })).toHaveAttribute(
+      'href',
+      '/build/acme/fast-java/11',
+    )
+    expect(within(panel).getByRole('link', { name: /read it on github/i })).toHaveAttribute(
       'href',
       'https://github.com/acme/fast-java/issues/11',
     )
+    // The other issues without a tour go to Build too, never straight off the site.
+    for (const link of within(panel).getAllByRole('link').filter((a) => a.closest('li'))) {
+      expect(link.getAttribute('href')).toMatch(/^\/(build|understand)\//)
+    }
     expect(within(panel).getByText('claimed')).toBeInTheDocument()
   })
 

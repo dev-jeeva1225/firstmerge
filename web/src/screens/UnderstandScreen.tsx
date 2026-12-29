@@ -409,16 +409,21 @@ function NoTour({ repo, issue }: Props) {
       </p>
       <h1 className="mt-2 text-lg font-bold">No tour for this issue yet</h1>
       <p className="mt-2 text-sm text-soft">
-        Tours are built every few hours, best repos first. You can still read the issue on GitHub.
+        Tours are built every few hours, best repos first. You can still claim it, plan it and track your PR.
       </p>
-      <a
-        href={`https://github.com/${repo}/issues/${issue}`}
-        target="_blank"
-        rel="noopener noreferrer"
-        className={cn(buttonVariants({ size: 'sm' }), 'mt-4')}
-      >
-        Open the issue on GitHub <ArrowUpRight aria-hidden className="size-4" />
-      </a>
+      <div className="mt-4 flex flex-wrap items-center justify-center gap-3">
+        <a href={buildPath(repo, issue)} onClick={onLinkClick} className={buttonVariants({ size: 'sm' })}>
+          Start on this issue <ArrowRight aria-hidden className="size-4" />
+        </a>
+        <a
+          href={`https://github.com/${repo}/issues/${issue}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={buttonVariants({ variant: 'ghost', size: 'sm' })}
+        >
+          Read it on GitHub <ArrowUpRight aria-hidden className="size-4" />
+        </a>
+      </div>
     </div>
   )
 }

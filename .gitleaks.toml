@@ -12,11 +12,19 @@ paths = [
   # "UserOauth2Settings.vue" made the generic-api-key rule read one as a key. Only the
   # batch job's index has these; the file is no longer in web/public but stays in history.
   '''^web/public/data/briefs/index\.json$''',
+  # The same index on the data branch, where the Briefs job keeps it (D21, D31).
+  '''^briefs/index\.json$''',
 ]
-# A dummy value quoted from a public code review (agentic_security PR #552, about its
-# redaction tests) in the review-explainer eval set. Allowed by exact value, not by file,
-# so a real key added to the eval files is still caught.
-regexTarget = "match"
+# Matched against the whole line that holds a finding.
+# - A dummy value quoted from a public code review (agentic_security PR #552, about its
+#   redaction tests) in the review-explainer eval set. Allowed by exact value, not by file,
+#   so a real key added to the eval files is still caught.
+# - The git ids every brief and keyword page records: the public commit it was built at
+#   ("commitSha") and each cited file's blob ("blobOid"). Some 40-character ids look like
+#   tokens to the default rules. Allowed by that exact line shape only, so any other value in
+#   a brief is still scanned.
+regexTarget = "line"
 regexes = [
   '''api_key=abcdef123456789''',
+  '''^\s*"(commitSha|blobOid)": "[0-9a-f]{40}",?\s*$''',
 ]

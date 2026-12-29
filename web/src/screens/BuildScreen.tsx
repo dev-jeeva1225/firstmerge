@@ -1,10 +1,11 @@
-import { useQuery } from '@tanstack/react-query'
+import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { ArrowLeft, ArrowUpRight, Check, Copy } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { TrackForm } from '@/components/TrackForm'
 import { Button } from '@/components/ui/button'
 import { briefIssueUrl, fetchTour } from '@/lib/brief'
-import { onLinkClick, understandPath } from '@/lib/route'
+import type { Catalog } from '@/lib/catalog'
+import { onLinkClick, pickPath, understandPath } from '@/lib/route'
 import { cn } from '@/lib/utils'
 
 type Props = { repo: string; issue: number }
@@ -13,11 +14,13 @@ type Props = { repo: string; issue: number }
 const claimText = (issue: number) =>
   `Hi! I would like to work on #${issue}. My plan: [one sentence in your own words]. Is it OK if I take it?`
 
-const STEPS = (issue: number) => [
+const STEPS = (issue: number, hasTour: boolean) => [
   'Post the claim comment and wait until a maintainer says yes.',
   'Fork the repo and create a branch for this issue.',
   'Read CONTRIBUTING.md, then run the existing tests before you change anything.',
-  'Make the change in the files from the Understand step, and add or update a test.',
+  hasTour
+    ? 'Make the change in the files from the Understand step, and add or update a test.'
+    : 'Find the code the issue talks about (search the repo for its error message or names), make the change, and add or update a test.',
   'Run the tests again and push your branch.',
   `Open a pull request that says "Fixes #${issue}" and explains what you changed and how you tested it.`,
 ]
@@ -29,7 +32,11 @@ export function BuildScreen({ repo, issue }: Props) {
     queryKey: ['tour', repo, issue],
     queryFn: ({ signal }) => fetchTour(repo, issue, signal),
   })
-  const title = tour.data ? (tour.data.kind === 'full' ? tour.data.brief.title : tour.data.page.title) : null
+  // Without a tour, the title comes from the catalogue if Pick already loaded it (never fetched here).
+  const cached = useQueryClient().getQueryData<Catalog>(['catalog'])
+  const fromCatalog = cached?.repos.find((r) => r.fullName === repo)?.issues.find((i) => i.number === issue)?.title
+  const title = tour.data ? (tour.data.kind === 'full' ? tour.data.brief.title : tour.data.page.title) : (fromCatalog ?? null)
+  const noTour = tour.isSuccess && tour.data === null
   const issueUrl = briefIssueUrl({ repo, issue })
 
   useEffect(() => {
@@ -43,12 +50,12 @@ export function BuildScreen({ repo, issue }: Props) {
   return (
     <>
       <a
-        href={understandPath(repo, issue)}
+        href={noTour ? pickPath() : understandPath(repo, issue)}
         onClick={onLinkClick}
         className="rise group inline-flex items-center gap-1.5 text-sm text-soft hover:text-ink"
       >
         <ArrowLeft aria-hidden className="size-4 transition-transform group-hover:-translate-x-0.5" />
-        Back to the code tour
+        {noTour ? 'All issues' : 'Back to the code tour'}
       </a>
       <div className="mt-4 max-w-[760px]">
         <p className="rise text-xs font-bold tracking-[0.14em] text-mint uppercase">Step 3 · Build</p>
@@ -68,7 +75,7 @@ export function BuildScreen({ repo, issue }: Props) {
 
       <div className="mt-6 grid gap-4 lg:grid-cols-2">
         <Claim issue={issue} issueUrl={issueUrl} />
-        <Checklist repo={repo} issue={issue} />
+        <Checklist repo={repo} issue={issue} hasTour={!noTour} />
       </div>
 
       <section aria-labelledby="track-title" className="card rise mt-4 p-5 [--d:300ms]">
@@ -130,9 +137,9 @@ function Claim({ issue, issueUrl }: { issue: number; issueUrl: string }) {
 }
 
 /** Ticks are kept in this browser only, per issue. */
-function Checklist({ repo, issue }: Props) {
+function Checklist({ repo, issue, hasTour }: Props & { hasTour: boolean }) {
   const key = `fm_build:${repo}#${issue}`
-  const steps = STEPS(issue)
+  const steps = STEPS(issue, hasTour)
   const [done, setDone] = useState<boolean[]>(() => {
     try {
       const saved: unknown = JSON.parse(localStorage.getItem(key) ?? '[]')

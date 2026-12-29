@@ -742,3 +742,10 @@ Each entry: what we chose, why, what else we considered, and how to say it in an
   - Motion's `AnimatePresence` around the routes: works everywhere, but needs the layout features chunk and holds two screens in the DOM at once.
   - A router library with built-in prefetch: more than four routes need.
 - **Interview:** "Screen changes use the browser's View Transitions API: no library, and a no-op where it is missing. A click first loads the next screen's chunk and its static data, capped at 400 ms, and hovering a link starts that early. So the new page fades in already drawn, not as a spinner."
+
+## D34. No tour yet still means the next step, not GitHub
+
+- **What:** an issue without a tour or keyword page now leads to Build ("Start on this issue"), on the best-match card, in the issue list and on the "No tour yet" page. GitHub stays as a small side link. Without a tour, Build's back link goes to all issues, its title comes from the catalogue when Pick has loaded it, and its checklist says how to find the code instead of pointing to the Understand step.
+- **Why:** at launch no tours existed, so every card sent people straight to GitHub and skipped Understand, Build and Merge. Even with Briefs running, a new issue waits a few hours for its page. Claiming, the checklist and PR tracking do not need a tour, so the journey can go on.
+- **Alternatives:** hide issues without a tour (most of the catalogue would vanish); build tours on demand (an LLM call per visitor breaks the zero-cost design, D11).
+- **Interview:** "Missing AI output should degrade the experience, not end it. Without a tour you still get the claim template, the checklist and PR tracking; the tour is an extra, not a gate."
