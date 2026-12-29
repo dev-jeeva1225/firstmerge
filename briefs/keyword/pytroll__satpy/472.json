@@ -1,0 +1,117 @@
+{
+ "schemaVersion": 1,
+ "kind": "keyword",
+ "repo": "pytroll/satpy",
+ "issue": 472,
+ "title": "add a satpy example for custom composite by porting hr_overview from the mpop documentation",
+ "commitSha": "f6c3319823e32965ed4e65ff7e6e3d9fb36b2153",
+ "createdAt": "2026-12-29T23:01:41.880948Z",
+ "files": [
+  {
+   "path": "doc/source/conf.py",
+   "startLine": 337,
+   "endLine": 346,
+   "terms": [
+    "howto",
+    "quickstart",
+    "master",
+    "readthedocs",
+    "latest",
+    "show"
+   ],
+   "blobOid": "f06694418d266938639c303fa3c1a68240069b53",
+   "snippet": [
+    "    \"scipy\": (\"https://scipy.github.io/devdocs\", None),",
+    "    \"trollimage\": (\"https://trollimage.readthedocs.io/en/stable\", None),",
+    "    \"trollsift\": (\"https://trollsift.readthedocs.io/en/stable\", None),",
+    "    \"xarray\": (\"https://docs.xarray.dev/en/stable\", None),",
+    "    \"rasterio\": (\"https://rasterio.readthedocs.io/en/latest\", None),",
+    "    \"donfig\": (\"https://donfig.readthedocs.io/en/latest\", None),",
+    "    \"pooch\": (\"https://www.fatiando.org/pooch/latest/\", None),",
+    "    \"fsspec\": (\"https://filesystem-spec.readthedocs.io/en/latest/\", None),",
+    "    \"asv\": (\"https://asv.readthedocs.io/en/latest\", None),",
+    "}"
+   ]
+  },
+  {
+   "path": "satpy/resample/__init__.py",
+   "startLine": 120,
+   "endLine": 143,
+   "terms": [
+    "overview",
+    "readthedocs",
+    "examples",
+    "your",
+    "related",
+    "pytroll"
+   ],
+   "blobOid": "a9ad0c1cc5b93eabcfc7d869b39197b44a82f7e1",
+   "snippet": [
+    "Store area definitions",
+    "----------------------",
+    "",
+    "Area definitions can be saved to a custom YAML file (see",
+    "`pyresample's writing to disk <http://pyresample.readthedocs.io/en/stable/geometry_utils.html#writing-to-disk>`_)",
+    "and loaded using pyresample's utility methods",
+    "(`pyresample's loading from disk <http://pyresample.readthedocs.io/en/stable/geometry_utils.html#loading-from-disk>`_)::",
+    "",
+    "    >>> from pyresample import load_area",
+    "    >>> my_area = load_area('my_areas.yaml', 'my_area')",
+    "",
+    "Or using :func:`satpy.area.get_area_def`, which will search through all",
+    "``areas.yaml`` files in your ``SATPY_CONFIG_PATH`` (see :ref:`component_configuration`)::",
+    "",
+    "    >>> from satpy.area import get_area_def",
+    "    >>> area_eurol = get_area_def(\"eurol\")",
+    "",
+    "For examples of area definitions, see the file",
+    "`etc/areas.yaml <https://github.com/pytroll/satpy/blob/main/satpy/etc/areas.yaml>`_ that is",
+    "included with Satpy and where all the area definitions shipped with Satpy are",
+    "defined. The section below gives an overview of these area definitions.",
+    "",
+    "Area definitions included in Satpy",
+    "----------------------------------"
+   ]
+  },
+  {
+   "path": "satpy/writers/cf_writer.py",
+   "startLine": 25,
+   "endLine": 48,
+   "terms": [
+    "examples",
+    "hrv",
+    "makes",
+    "build",
+    "github",
+    "en"
+   ],
+   "blobOid": "05659c4783ed51ff28ed21403915319d65594119",
+   "snippet": [
+    "* By default non-dimensional coordinates (such as scanline timestamps) are prefixed with the corresponding",
+    "  dataset name. This is because they are likely to be different for each dataset. If a non-dimensional",
+    "  coordinate is identical for all datasets, the prefix can be removed by setting ``pretty=True``.",
+    "* Some dataset names start with a digit, like AVHRR channels 1, 2, 3a, 3b, 4 and 5. This doesn't comply with CF",
+    "  https://cfconventions.org/Data/cf-conventions/cf-conventions-1.7/build/ch02s03.html. These channels are prefixed",
+    "  with ``\"CHANNEL_\"`` by default. This can be controlled with the variable `numeric_name_prefix` to `save_datasets`.",
+    "  Setting it to `None` or `''` will skip the prefixing.",
+    "",
+    "Grouping",
+    "~~~~~~~~",
+    "",
+    "All datasets to be saved must have the same projection coordinates ``x`` and ``y``. If a scene holds datasets with",
+    "different grids, the CF compliant workaround is to save the datasets to separate files. Alternatively, you can save",
+    "datasets with common grids in separate netCDF groups as follows:",
+    "",
+    "    >>> scn.load(['VIS006', 'IR_108', 'HRV'])",
+    "    >>> scn.save_datasets(writer='cf', datasets=['VIS006', 'IR_108', 'HRV'],",
+    "                          filename='seviri_test.nc', exclude_attrs=['raw_metadata'],",
+    "                          groups={'visir': ['VIS006', 'IR_108'], 'hrv': ['HRV']})",
+    "",
+    "Note that the resulting file will not be fully CF compliant.",
+    "",
+    "",
+    "Dataset Encoding"
+   ]
+  }
+ ]
+}

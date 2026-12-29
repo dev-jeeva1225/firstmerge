@@ -1,0 +1,52 @@
+{
+ "schemaVersion": 1,
+ "kind": "full",
+ "repo": "dry-python/returns",
+ "issue": 398,
+ "title": "Created compiled version with mypyc",
+ "commitSha": "dd163a15656b13f89a63a5957234ad97fb6d5ffd",
+ "promptVersion": "brief-1.1.0",
+ "provider": "gemini",
+ "model": "gemini-flash-lite-latest",
+ "createdAt": "2026-12-29T22:49:20.810089Z",
+ "issueUpdatedAt": "2020-06-04T09:51:20Z",
+ "summary": "The issue is a feature request to compile the package using mypyc for better performance. Since this repository uses custom mypy plugins, looking at the mypy integration files will help understand type definitions and plugin structures.",
+ "files": [
+  {
+   "path": "returns/contrib/mypy/_features/do_notation.py",
+   "role": "read",
+   "startLine": 29,
+   "endLine": 45,
+   "why": "Shows how mypy context methods are structured, which might be impacted or need adjustments when considering mypyc compilation.",
+   "blobOid": "c23230bde9036676fe4f5d24f67b1556c0b2cbd3",
+   "snippet": [
+    "def analyze(ctx: MethodContext) -> MypyType:",
+    "    \"\"\"",
+    "    Used to handle validation and error types in :ref:`do-notation`.",
+    "",
+    "    What it does?",
+    "",
+    "    1. For all types we ensure that only a single container type",
+    "       is used in a single do-notation. We don't allow mixing them.",
+    "    2. For types with error types (like ``Result``),",
+    "       it inferes what possible errors types can we have.",
+    "       The result is a ``Union`` of all possible errors.",
+    "    3. Ensures that expression passed into ``.do`` method is literal.",
+    "    4. Checks that default value is provided",
+    "       if generator expression has ``if`` conditions inside.",
+    "",
+    "    \"\"\"",
+    "    default_return = get_proper_type(ctx.default_return_type)"
+   ]
+  }
+ ],
+ "flow": [
+  "Examine custom mypy plugin files to check compatibility with mypyc annotations.",
+  "Review type definitions and structure across the codebase."
+ ],
+ "steps": [
+  "Open the mypy plugin directory to check current type analysis implementations.",
+  "Review how mypy context hooks interact with returns types.",
+  "Investigate if any dynamic features conflict with mypyc compilation requirements."
+ ]
+}

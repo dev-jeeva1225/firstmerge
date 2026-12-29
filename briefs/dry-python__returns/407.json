@@ -1,0 +1,56 @@
+{
+ "schemaVersion": 1,
+ "kind": "full",
+ "repo": "dry-python/returns",
+ "issue": 407,
+ "title": "Unit method like `IOResultE.from_value` must return `IOResult[_V, Exception]` type",
+ "commitSha": "dd163a15656b13f89a63a5957234ad97fb6d5ffd",
+ "promptVersion": "brief-1.1.0",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "createdAt": "2026-12-29T22:48:49.273084Z",
+ "issueUpdatedAt": "2020-07-19T22:08:07Z",
+ "summary": "The issue is about the type alias IOResultE in returns/io.py returning a generic error type Any instead of Exception when using .from_value. The alias is defined near the end of the file.",
+ "files": [
+  {
+   "path": "returns/io.py",
+   "role": "read",
+   "startLine": 885,
+   "endLine": 902,
+   "why": "Lines 895‑896 define the IOResultE alias that currently expands to IOResult[_ValueType_co, Any]; understanding this definition is key to fixing the returned error type.",
+   "blobOid": "a3205ea1bd90275b57a40fd9ccc5cd8531da5ec0",
+   "snippet": [
+    "            return self.from_io(function(self._inner_value.unwrap()))",
+    "",
+    "        def lash(self, function):",
+    "            \"\"\"Does nothing for ``IOSuccess``.\"\"\"",
+    "            return self",
+    "",
+    "",
+    "# Aliases:",
+    "",
+    "",
+    "IOResultE: TypeAlias = IOResult[_ValueType_co, Exception]",
+    "\"\"\"Alias for ``IOResult[_ValueType_co, Exception]``.\"\"\"",
+    "",
+    "# impure_safe decorator:",
+    "",
+    "_ExceptionType = TypeVar('_ExceptionType', bound=Exception)",
+    "",
+    ""
+   ]
+  }
+ ],
+ "flow": [
+  "A user calls IOResultE.from_value(value)",
+  "Python resolves IOResultE to the alias defined in returns/io.py",
+  "The .from_value classmethod is looked up on the underlying IOResult class",
+  "Mypy infers the return type based on the alias definition"
+ ],
+ "steps": [
+  "Open returns/io.py and locate the IOResultE alias definition.",
+  "Check how IOResultE is currently typed (it uses Any for the error type).",
+  "Find the IOResult class (in the same module or imported) and see its .from_value signature.",
+  "Adjust the alias definition so that the second generic parameter is bound to Exception instead of Any."
+ ]
+}

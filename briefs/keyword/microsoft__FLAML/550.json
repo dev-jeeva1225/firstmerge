@@ -4,13 +4,13 @@
  "repo": "microsoft/FLAML",
  "issue": 550,
  "title": "[FLAML Crash] [Classification] 0 feature is supplied.  Are you using raw Booster interface?",
- "commitSha": "12f09e6aea335bc4456f79913585902118be056d",
- "createdAt": "2026-12-29T03:45:33.024375Z",
+ "commitSha": "0a5e7e1509872923f518e567e5817f71574ec180",
+ "createdAt": "2026-12-29T22:56:53.232864Z",
  "files": [
   {
    "path": "flaml/automl/model.py",
-   "startLine": 2072,
-   "endLine": 2095,
+   "startLine": 2119,
+   "endLine": 2142,
    "terms": [
     "booster",
     "t1",
@@ -19,7 +19,7 @@
     "stopping",
     "supplied"
    ],
-   "blobOid": "a917e31e1260a64618d48963971c4d65cc0a58ca",
+   "blobOid": "cd8588d6c90715de1fa442897458fe7a4ebd8ff1",
    "snippet": [
     "",
     "def _xgboost_recover_from_gpu_failure(self, exc) -> bool:",

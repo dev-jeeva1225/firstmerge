@@ -1,0 +1,116 @@
+{
+ "schemaVersion": 1,
+ "kind": "keyword",
+ "repo": "apache/dubbo",
+ "issue": 13051,
+ "title": "Specify the jsr310 time format based on the configuration when generic invoke",
+ "commitSha": "8a1c436ee8e7c00b4791116de25fbc3ac63f7aec",
+ "createdAt": "2026-12-29T23:00:37.308827Z",
+ "files": [
+  {
+   "path": "dubbo-common/src/main/java/org/apache/dubbo/common/json/impl/JacksonImpl.java",
+   "startLine": 29,
+   "endLine": 52,
+   "terms": [
+    "310",
+    "jsr310",
+    "jsr",
+    "feature",
+    "issues",
+    "configure"
+   ],
+   "blobOid": "b887fa6dcfa20b92f287544ef9b9c92e0780b0cb",
+   "snippet": [
+    "import com.fasterxml.jackson.databind.MapperFeature;",
+    "import com.fasterxml.jackson.databind.Module;",
+    "import com.fasterxml.jackson.databind.json.JsonMapper;",
+    "import com.fasterxml.jackson.databind.json.JsonMapper.Builder;",
+    "import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;",
+    "",
+    "@Activate(order = 400, onClass = \"com.fasterxml.jackson.databind.json.JsonMapper\")",
+    "public class JacksonImpl extends AbstractJsonUtilImpl {",
+    "",
+    "    private volatile JsonMapper mapper;",
+    "    private final List<Module> customModules = new ArrayList<>();",
+    "",
+    "    @Override",
+    "    public String getName() {",
+    "        return \"jackson\";",
+    "    }",
+    "",
+    "    @Override",
+    "    public boolean isJson(String json) {",
+    "        try {",
+    "            JsonNode node = getMapper().readTree(json);",
+    "            return node.isObject() || node.isArray();",
+    "        } catch (JsonProcessingException e) {",
+    "            return false;"
+   ]
+  },
+  {
+   "path": "dubbo-plugin/dubbo-spring-security/src/main/java/org/apache/dubbo/spring/security/utils/SecurityNames.java",
+   "startLine": 24,
+   "endLine": 32,
+   "terms": [
+    "310",
+    "jsr310",
+    "jsr",
+    "names",
+    "spring",
+    "com"
+   ],
+   "blobOid": "b9d62c2eef48ad83c739143e7d2f7e26ef997562",
+   "snippet": [
+    "            \"org.springframework.security.core.context.SecurityContextHolder\";",
+    "    public static final String CORE_JACKSON_2_MODULE_CLASS_NAME =",
+    "            \"org.springframework.security.jackson2.CoreJackson2Module\";",
+    "    public static final String OBJECT_MAPPER_CLASS_NAME = \"com.fasterxml.jackson.databind.ObjectMapper\";",
+    "    public static final String JAVA_TIME_MODULE_CLASS_NAME = \"com.fasterxml.jackson.datatype.jsr310.JavaTimeModule\";",
+    "    public static final String SIMPLE_MODULE_CLASS_NAME = \"com.fasterxml.jackson.databind.module.SimpleModule\";",
+    "",
+    "    private SecurityNames() {}",
+    "}"
+   ]
+  },
+  {
+   "path": "dubbo-plugin/dubbo-spring-security/src/main/java/org/apache/dubbo/spring/security/jackson/ObjectMapperCodec.java",
+   "startLine": 28,
+   "endLine": 51,
+   "terms": [
+    "310",
+    "jsr310",
+    "jsr",
+    "configure",
+    "names",
+    "spring"
+   ],
+   "blobOid": "f85e182e36cd795a39599a7c26a6f79acffc32e8",
+   "snippet": [
+    "import java.util.function.Consumer;",
+    "",
+    "import com.fasterxml.jackson.databind.ObjectMapper;",
+    "import com.fasterxml.jackson.databind.module.SimpleModule;",
+    "import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;",
+    "import org.springframework.security.jackson2.CoreJackson2Module;",
+    "",
+    "public class ObjectMapperCodec {",
+    "",
+    "    private static final ErrorTypeAwareLogger logger = LoggerFactory.getErrorTypeAwareLogger(ObjectMapperCodec.class);",
+    "",
+    "    private final ObjectMapper mapper = new ObjectMapper();",
+    "",
+    "    public ObjectMapperCodec() {",
+    "        registerDefaultModule();",
+    "    }",
+    "",
+    "    public <T> T deserialize(byte[] bytes, Class<T> clazz) {",
+    "        try {",
+    "            if (bytes == null || bytes.length == 0) {",
+    "                return null;",
+    "            }",
+    "",
+    "            return mapper.readValue(bytes, clazz);"
+   ]
+  }
+ ]
+}

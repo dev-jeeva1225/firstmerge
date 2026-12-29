@@ -1,0 +1,114 @@
+{
+ "schemaVersion": 1,
+ "kind": "keyword",
+ "repo": "apache/dubbo",
+ "issue": 13578,
+ "title": "native-image unit test inject reference bean failed",
+ "commitSha": "8a1c436ee8e7c00b4791116de25fbc3ac63f7aec",
+ "createdAt": "2026-12-29T23:00:31.704269Z",
+ "files": [
+  {
+   "path": "dubbo-common/src/main/java/org/apache/dubbo/common/aot/NativeDetector.java",
+   "startLine": 22,
+   "endLine": 37,
+   "terms": [
+    "oracle",
+    "graal",
+    "graalvm",
+    "master",
+    "image",
+    "github"
+   ],
+   "blobOid": "4d71e84ce2634e7eb33b15794a5e3aa7804f7b1b",
+   "snippet": [
+    "",
+    "public abstract class NativeDetector {",
+    "",
+    "    /**",
+    "     * See https://github.com/oracle/graal/blob/master/sdk/src/org.graalvm.nativeimage/src/org/graalvm/nativeimage/ImageInfo.java",
+    "     */",
+    "    private static final boolean IMAGE_CODE =",
+    "            (SystemPropertyConfigUtils.getSystemProperty(GRAALVM_NATIVEIMAGE_IMAGECODE) != null);",
+    "",
+    "    /**",
+    "     * Returns {@code true} if invoked in the context of image building or during image runtime, else {@code false}.",
+    "     */",
+    "    public static boolean inNativeImage() {",
+    "        return IMAGE_CODE;",
+    "    }",
+    "}"
+   ]
+  },
+  {
+   "path": "dubbo-demo/dubbo-demo-api/dubbo-demo-api-interface/src/main/java/org/apache/dubbo/api/demo/DemoService.java",
+   "startLine": 26,
+   "endLine": 40,
+   "terms": [
+    "advanced",
+    "master",
+    "demoservice",
+    "samples",
+    "demo",
+    "github"
+   ],
+   "blobOid": "0c623dab5a1e63785e9861c738a1b7626486014a",
+   "snippet": [
+    "     * Asynchronous method example.",
+    "     * <p>",
+    "     * This method returns a {@link CompletableFuture<String>} to demonstrate Dubbo's asynchronous invocation capability.",
+    "     * Developers are recommended to refer to the official sample project for complete usage:",
+    "     * <a href=\"https://github.com/lqscript/dubbo-samples/tree/master/2-advanced/dubbo-samples-async/dubbo-samples-async-original-future\">",
+    "     *     Dubbo Async Invocation Sample</a>",
+    "     * </p>",
+    "     *",
+    "     * @param name Input name parameter",
+    "     * @return Asynchronous result wrapped in CompletableFuture",
+    "     */",
+    "    default CompletableFuture<String> sayHelloAsync(String name) {",
+    "        return CompletableFuture.completedFuture(sayHello(name));",
+    "    }",
+    "}"
+   ]
+  },
+  {
+   "path": "dubbo-test/xds/istio/native-inflight.py",
+   "startLine": 15,
+   "endLine": 38,
+   "terms": [
+    "exec",
+    "image",
+    "inject",
+    "expected",
+    "snapshot",
+    "test"
+   ],
+   "blobOid": "a8bf45edd8ef11d3552e00a65a8e5db150432dc0",
+   "snippet": [
+    "# KIND, either express or implied. See the License for the",
+    "# specific language governing permissions and limitations",
+    "# under the License.",
+    "",
+    "\"\"\"Real in-flight unary/server/client/bidirectional-stream completion during EDS withdrawal, RBAC update, provider-agent restart or test-root rollover in owned native Dubbo Pods.\"\"\"",
+    "",
+    "import argparse",
+    "import copy",
+    "import hashlib",
+    "import importlib.util",
+    "import json",
+    "import pathlib",
+    "import re",
+    "import shutil",
+    "import subprocess",
+    "import tarfile",
+    "import tempfile",
+    "import time",
+    "import uuid",
+    "import zipfile",
+    "from contextlib import ExitStack",
+    "",
+    "loader = importlib.util.spec_from_file_location(\"native_policy\", pathlib.Path(__file__).with_name(\"native-policy.py\"))",
+    "policy = importlib.util.module_from_spec(loader)"
+   ]
+  }
+ ]
+}

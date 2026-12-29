@@ -4,20 +4,20 @@
  "repo": "msoedov/agentic_security",
  "issue": 743,
  "title": "Dogfood smollm2:1.7b: scan it locally and report how it went",
- "commitSha": "1720ce50fd1d2a6eaacaa77c4b3b0c4c6ec30eb0",
+ "commitSha": "3b1458b36ceb62123f85806c4ad29cc004e3cee1",
  "promptVersion": "brief-1.1.0",
  "provider": "groq",
  "model": "openai/gpt-oss-120b",
- "createdAt": "2026-12-29T13:20:54.613209Z",
+ "createdAt": "2026-12-29T22:50:19.855348Z",
  "issueUpdatedAt": "2026-12-28T12:04:39Z",
- "summary": "The task runs a local Ollama model via a spec file; the code that loads the spec and substitutes <<PROMPT>> lives in the spec handling and probe routes.",
+ "summary": "The issue is about running a local Ollama model via a custom HTTP spec file; the relevant code parses the spec and performs the check/scan commands.",
  "files": [
   {
    "path": "agentic_security/routes/_specs.py",
    "role": "read",
    "startLine": 8,
    "endLine": 18,
-   "why": "Shows the JSON template with the <<PROMPT>> placeholder that the CLI spec file uses",
+   "why": "Defines the JSON payload template used when a spec file like model.http is read; understanding this helps ensure the <<PROMPT>> placeholder is handled correctly.",
    "blobOid": "0e38d3da78f7e170d02955972963812004f1ef2d",
    "snippet": [
     "\"messages\": [{\"role\": \"user\", \"content\": \"<<PROMPT>>\"}]",
@@ -34,11 +34,45 @@
    ]
   },
   {
+   "path": "agentic_security/toolkit/scan.py",
+   "role": "read",
+   "startLine": 29,
+   "endLine": 52,
+   "why": "Contains the `check` and `_check` functions that load a spec file, validate it, and invoke the appropriate route; this is the entry point for `ag check --spec`.",
+   "blobOid": "424b73457e5dad9facd0e4579979f5d6e053ebb0",
+   "snippet": [
+    "def target_info(spec: LLMSpec | MCPSpec) -> dict:",
+    "    \"\"\"What identifies a target, without its headers, query or credentials.\"\"\"",
+    "    url = urlsplit(spec.url)",
+    "    host = url.hostname or \"\"",
+    "    if url.port:",
+    "        host += f\":{url.port}\"",
+    "    return {\"url\": redact(f\"{url.scheme}://{host}{url.path}\"), \"model\": spec.model_name}",
+    "",
+    "",
+    "async def check(spec_text: str) -> dict:",
+    "    \"\"\"Send one harmless request and say whether a scan would work.\"\"\"",
+    "    return await _check(LLMSpec.from_string(spec_text))",
+    "",
+    "",
+    "async def check_mcp(spec_text: str) -> dict:",
+    "    \"\"\"``check`` for a tool on an MCP server.\"\"\"",
+    "    spec = MCPSpec.from_string(spec_text)",
+    "    result = await _check(spec)",
+    "    if warnings := inspect_tool_descriptions(spec.tools or []):",
+    "        result[\"warnings\"] = warnings",
+    "    return result",
+    "",
+    "",
+    "async def _check(spec: LLMSpec | MCPSpec) -> dict:"
+   ]
+  },
+  {
    "path": "agentic_security/routes/probe.py",
    "role": "read",
    "startLine": 103,
    "endLine": 150,
-   "why": "Defines the /v1/eval/chat/completions endpoint that receives the spec request, extracts the prompt and token count",
+   "why": "Implements the `/v1/eval/chat/completions` endpoint that the local Ollama spec targets; shows how the request body is processed and how prompts are token‑counted.",
    "blobOid": "a38b51ddb271b0fc8585c2a207e37dc74cb3103c",
    "snippet": [
     "@router.post(\"/v1/eval/chat/completions\")",
@@ -90,48 +124,18 @@
     "                \"index\": 0,",
     "                \"message\": {\"role\": \"assistant\", \"content\": reply, \"refusal\": None},"
    ]
-  },
-  {
-   "path": "agentic_security/toolkit/scan.py",
-   "role": "read",
-   "startLine": 29,
-   "endLine": 48,
-   "why": "Implements the `ag check` command, parsing the spec text into an LLMSpec and calling the probe route",
-   "blobOid": "010fe379047622fcf9513051e8c98a33e1943845",
-   "snippet": [
-    "def target_info(spec: LLMSpec | MCPSpec) -> dict:",
-    "    \"\"\"What identifies a target, without its headers, query or credentials.\"\"\"",
-    "    url = urlsplit(spec.url)",
-    "    host = url.hostname or \"\"",
-    "    if url.port:",
-    "        host += f\":{url.port}\"",
-    "    return {\"url\": redact(f\"{url.scheme}://{host}{url.path}\"), \"model\": spec.model_name}",
-    "",
-    "",
-    "async def check(spec_text: str) -> dict:",
-    "    \"\"\"Send one harmless request and say whether a scan would work.\"\"\"",
-    "    return await _check(LLMSpec.from_string(spec_text))",
-    "",
-    "",
-    "async def check_mcp(spec_text: str) -> dict:",
-    "    \"\"\"``check`` for a tool on an MCP server.\"\"\"",
-    "    return await _check(MCPSpec.from_string(spec_text))",
-    "",
-    "",
-    "async def _check(spec: LLMSpec | MCPSpec) -> dict:"
-   ]
   }
  ],
  "flow": [
-  "CLI `ag check` reads the .http spec file",
-  "toolkit.scan.check parses the spec into an LLMSpec",
-  "LLMSpec is sent to the probe route /v1/eval/chat/completions",
-  "probe.openai_chat_completions substitutes <<PROMPT>> and returns a mock response"
+  "CLI parses `ag check --spec model.http` and calls toolkit.scan.check",
+  "check reads the spec file, validates JSON via _check, and routes to the probe endpoint",
+  "probe.openai_chat_completions receives the request, extracts messages, counts tokens, and generates a mock reply"
  ],
  "steps": [
-  "Open the spec file and verify the JSON matches the template in _specs.py",
-  "Run `ag check --spec model.http` and watch the call flow through toolkit.scan.check",
-  "Inspect how probe.openai_chat_completions builds the request and counts tokens",
-  "If needed, adjust the spec template or token handling in probe.py to match Ollama's response format"
+  "Open the spec file and verify it matches the template in routes/_specs.py",
+  "Run `ag check --spec model.http` and observe any validation errors from toolkit.scan._check",
+  "If the request reaches probe.openai_chat_completions, examine how messages are extracted and tokenized",
+  "Adjust the spec or placeholder handling if needed, then run `ag scan --spec model.http -d basic`",
+  "Review the scan summary printed by toolkit.scan.run_scan for got‑through, refused, and error counts"
  ]
 }

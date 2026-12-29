@@ -4,8 +4,8 @@
  "repo": "apache/seatunnel",
  "issue": 14441,
  "title": "[Bug][Transform-V2] Split and RegexExtract silently overwrite values when output_fields contains duplicate names",
- "commitSha": "584923c080f5a8822c56abb813cf069c427475de",
- "createdAt": "2026-12-29T13:23:40.139366Z",
+ "commitSha": "cbf19e442dfe067dda266656a24231cbc172f6e9",
+ "createdAt": "2026-12-29T22:57:17.730275Z",
  "files": [
   {
    "path": "seatunnel-cli/seatunnel_cli/agents.py",
@@ -59,7 +59,7 @@
     "sh",
     "ai"
    ],
-   "blobOid": "5cc6c1717f5940490197a9599c122b39b1821f36",
+   "blobOid": "1aaec8a02ce050b625d2ffe31b7ca6616d0ec569",
    "snippet": [
     "}''',",
     "    },",

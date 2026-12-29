@@ -4,13 +4,13 @@
  "repo": "meshery/meshery",
  "issue": 18976,
  "title": "[Server] CreateK8sResource returns an error after a successful force recreate",
- "commitSha": "503c023ed1f6d1ccffc31e048707b02200457c2f",
- "createdAt": "2026-12-28T18:29:51.353103Z",
+ "commitSha": "712fcc7fe935a6e20b8bcdcd2364fb3acdd341e4",
+ "createdAt": "2026-12-29T22:56:06.461201Z",
  "files": [
   {
    "path": "server/models/pattern/utils/k8s.go",
-   "startLine": 137,
-   "endLine": 160,
+   "startLine": 140,
+   "endLine": 163,
    "terms": [
     "lables",
     "prevobjlables",
@@ -19,10 +19,10 @@
     "recreate",
     "deletes"
    ],
-   "blobOid": "e10d6ce4a96ece8305befaa00f559a080da394ed",
+   "blobOid": "b47407d8e68db77fba2c3e747fcd07303965c327",
    "snippet": [
-    "\t\t\t\t\treturn err",
-    "\t\t\t\t}",
+    "\t\t\t\t// Force recreate succeeded - return success instead of falling through to error",
+    "\t\t\t\treturn nil",
     "\t\t\t}",
     "",
     "\t\t\terr = models.ErrCreateResourceEntry(fmt.Errorf(\"failed to create resource: %s - resource already exists and is not maintained by \\\"meshery\\\"\", obj.GetName()))",
@@ -57,7 +57,7 @@
     "deletes",
     "force",
     "immediately",
-    "successful"
+    "platform"
    ],
    "blobOid": "b8fc8967cfb2c08810ee0d6b4c14921c12cb19ae",
    "snippet": [

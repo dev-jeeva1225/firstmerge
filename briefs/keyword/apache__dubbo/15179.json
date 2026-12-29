@@ -1,0 +1,118 @@
+{
+ "schemaVersion": 1,
+ "kind": "keyword",
+ "repo": "apache/dubbo",
+ "issue": 15179,
+ "title": "[Bug] In `DefaultSerializeClassChecker` When the check mode is `WARN`, an exception still occurs.",
+ "commitSha": "8a1c436ee8e7c00b4791116de25fbc3ac63f7aec",
+ "createdAt": "2026-12-29T22:59:52.112708Z",
+ "files": [
+  {
+   "path": "dubbo-common/src/main/java/org/apache/dubbo/common/utils/DefaultSerializeClassChecker.java",
+   "startLine": 220,
+   "endLine": 230,
+   "terms": [
+    "follow",
+    "serializesecuritymanager",
+    "defaultserializeclasschecker",
+    "serializecheckstatus",
+    "fastjson2",
+    "fastjson"
+   ],
+   "blobOid": "1c7668dd3ba3836b300ee73f3ca13b46d5817fc5",
+   "snippet": [
+    "        return ClassUtils.forName(className, classLoader);",
+    "    }",
+    "",
+    "    public static DefaultSerializeClassChecker getInstance() {",
+    "        return FrameworkModel.defaultModel().getBeanFactory().getBean(DefaultSerializeClassChecker.class);",
+    "    }",
+    "",
+    "    public boolean isCheckSerializable() {",
+    "        return checkSerializable;",
+    "    }",
+    "}"
+   ]
+  },
+  {
+   "path": "dubbo-remoting/dubbo-remoting-api/src/main/java/org/apache/dubbo/remoting/transport/CodecSupport.java",
+   "startLine": 97,
+   "endLine": 120,
+   "terms": [
+    "flushbuffer",
+    "writeobject",
+    "objectoutput",
+    "results",
+    "bytearrayoutputstream",
+    "deserialize"
+   ],
+   "blobOid": "d3e24111a39a5668a5188b5240202266adcaaad5",
+   "snippet": [
+    "        }",
+    "        return result;",
+    "    }",
+    "",
+    "    public static ObjectInput deserialize(URL url, InputStream is, byte proto) throws IOException {",
+    "        Serialization s = getSerialization(proto);",
+    "        return s.deserialize(url, is);",
+    "    }",
+    "",
+    "    /**",
+    "     * Get the null object serialize result byte[] of Serialization from the cache,",
+    "     * if not, generate it first.",
+    "     *",
+    "     * @param s Serialization Instances",
+    "     * @return serialize result of null object",
+    "     */",
+    "    public static byte[] getNullBytesOf(Serialization s) {",
+    "        return ConcurrentHashMapUtils.computeIfAbsent(ID_NULLBYTES_MAP, s.getContentTypeId(), k -> {",
+    "            // Pre-generated Null object bytes",
+    "            ByteArrayOutputStream baos = new ByteArrayOutputStream();",
+    "            byte[] nullBytes = new byte[0];",
+    "            try {",
+    "                ObjectOutput out = s.serialize(null, baos);",
+    "                out.writeObject(null);"
+   ]
+  },
+  {
+   "path": "dubbo-serialization/dubbo-serialization-fastjson2/src/main/java/org/apache/dubbo/common/serialize/fastjson2/FastJson2ObjectOutput.java",
+   "startLine": 15,
+   "endLine": 38,
+   "terms": [
+    "fastjson2securitymanager",
+    "flushbuffer",
+    "writeobject",
+    "fastjson2",
+    "objectoutput",
+    "fastjson"
+   ],
+   "blobOid": "0240e009d7225dc2eb4703c8bd3c183611153cf0",
+   "snippet": [
+    " * limitations under the License.",
+    " */",
+    "package org.apache.dubbo.common.serialize.fastjson2;",
+    "",
+    "import org.apache.dubbo.common.serialize.ObjectOutput;",
+    "",
+    "import java.io.IOException;",
+    "import java.io.OutputStream;",
+    "",
+    "import com.alibaba.fastjson2.JSONB;",
+    "import com.alibaba.fastjson2.JSONWriter;",
+    "",
+    "/**",
+    " * FastJson object output implementation",
+    " */",
+    "public class FastJson2ObjectOutput implements ObjectOutput {",
+    "",
+    "    private final Fastjson2CreatorManager fastjson2CreatorManager;",
+    "",
+    "    private final Fastjson2SecurityManager fastjson2SecurityManager;",
+    "",
+    "    private volatile ClassLoader classLoader;",
+    "    private final OutputStream os;",
+    ""
+   ]
+  }
+ ]
+}

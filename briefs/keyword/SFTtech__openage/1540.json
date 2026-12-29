@@ -1,0 +1,101 @@
+{
+ "schemaVersion": 1,
+ "kind": "keyword",
+ "repo": "SFTtech/openage",
+ "issue": 1540,
+ "title": "Temporary file/directory support",
+ "commitSha": "af7221561d5dcf419f1aae50df3dbaee0aa1d774",
+ "createdAt": "2026-12-29T22:58:28.658408Z",
+ "files": [
+  {
+   "path": "openage/util/fslike/path.py",
+   "startLine": 383,
+   "endLine": 391,
+   "terms": [
+    "tempfile",
+    "temporary",
+    "github",
+    "temp",
+    "wrapped",
+    "probably"
+   ],
+   "blobOid": "0c5410fa387cc6519713c14103838b577215ac3a",
+   "snippet": [
+    "    def get_temp_dir(cls) -> Self:",
+    "        \"\"\"",
+    "        Create a directory that is removed after its paths are released.",
+    "        \"\"\"",
+    "        temp_dir = tempfile.TemporaryDirectory()",
+    "        path = cls(temp_dir.name)",
+    "        weakref.finalize(path, temp_dir.cleanup)",
+    "        path.is_temp = True",
+    "        return path"
+   ]
+  },
+  {
+   "path": "openage/__main__.py",
+   "startLine": 188,
+   "endLine": 196,
+   "terms": [
+    "easiest",
+    "docs",
+    "en",
+    "html",
+    "org",
+    "directories"
+   ],
+   "blobOid": "3aa9f4dca8cceefd2e509684603a8406b529221e",
+   "snippet": [
+    "",
+    "",
+    "if __name__ == \"__main__\":",
+    "    # Required for Windows executables (and apparently macOS too)",
+    "    # https://docs.python.org/3/library/multiprocessing.html#multiprocessing.freeze_support",
+    "    # https://pyinstaller.org/en/latest/common-issues-and-pitfalls.html#multi-processing",
+    "    multiprocessing.freeze_support()",
+    "",
+    "    sys.exit(main())"
+   ]
+  },
+  {
+   "path": "openage/util/fslike/test.py",
+   "startLine": 58,
+   "endLine": 81,
+   "terms": [
+    "abstraction",
+    "tempfile",
+    "temporary",
+    "temp",
+    "underlying",
+    "filesystem"
+   ],
+   "blobOid": "54d7db012dfaa9e8c57023f9e28b722edd0814cd",
+   "snippet": [
+    "    test_dir_w = os.path.join(root_dir, \"w\")",
+    "    test_dir_r = os.path.join(root_dir, \"r\")",
+    "",
+    "    # automated directory creation:",
+    "    path_w = DirectoryCreator(Directory(test_dir_w, create_if_missing=True).root).root",
+    "    path_r = Directory(test_dir_r, create_if_missing=True).root",
+    "",
+    "    assert_value(path_r[\"some_file\"].is_file(), False)",
+    "",
+    "    with path_r[\"some_file\"].open(\"wb\") as fil:",
+    "        fil.write(b\"some data\")",
+    "",
+    "    with path_r[\"some_file\"].open(\"rb\") as fil:",
+    "        assert_value(b\"some data\", fil.read())",
+    "",
+    "    assert_value(path_r.exists(), True)",
+    "    assert_value(path_r.is_dir(), True)",
+    "    assert_value(path_r.is_file(), False)",
+    "    assert_value(path_r[\"some_file\"].is_file(), True)",
+    "    assert_value(path_r.writable(), True)",
+    "",
+    "    # protect the r-path",
+    "    path_protected = WriteBlocker(path_r).root",
+    "    assert_value(path_protected.writable(), False)"
+   ]
+  }
+ ]
+}

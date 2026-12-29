@@ -1,0 +1,120 @@
+{
+ "schemaVersion": 1,
+ "kind": "keyword",
+ "repo": "apache/dubbo",
+ "issue": 535,
+ "title": "服务提供者和消费者混合部署在docker容器中和容器外的场景，支持服务提供者多地址注册",
+ "commitSha": "8a1c436ee8e7c00b4791116de25fbc3ac63f7aec",
+ "createdAt": "2026-12-29T23:01:09.830556Z",
+ "files": [
+  {
+   "path": "dubbo-test/xds/istio/native-runtime.py",
+   "startLine": 31,
+   "endLine": 54,
+   "terms": [
+    "docker",
+    "overlay",
+    "dubbo"
+   ],
+   "blobOid": "7e6218b9fbf50fac999747d7e5fd534883fb6a18",
+   "snippet": [
+    "",
+    "HERE = pathlib.Path(__file__).resolve().parent",
+    "ROOT = HERE.parents[2]",
+    "POM_NS = {\"m\": \"http://maven.apache.org/POM/4.0.0\"}",
+    "APPLICATION = \"dubbo-xds-native-test-app\"",
+    "APPLICATION_JAR = re.compile(re.escape(APPLICATION) + r\"-\\d[\\w.+-]*\\.jar\")",
+    "",
+    "",
+    "def sha256(path):",
+    "    digest = hashlib.sha256()",
+    "    with path.open(\"rb\") as source:",
+    "        for block in iter(lambda: source.read(1024 * 1024), b\"\"):",
+    "            digest.update(block)",
+    "    return digest.hexdigest()",
+    "",
+    "",
+    "def manifest_fields(text):",
+    "    unfolded = text.replace(\"\\r\\n\", \"\\n\").replace(\"\\n \", \"\")",
+    "    return dict(line.split(\": \", 1) for line in unfolded.splitlines() if \": \" in line)",
+    "",
+    "",
+    "def artifact(path):",
+    "    match = re.fullmatch(r\"(.+?)-(\\d[^/]*)\\.jar\", path.name)",
+    "    if not match:"
+   ]
+  },
+  {
+   "path": "dubbo-plugin/dubbo-qos-api/src/main/java/org/apache/dubbo/qos/api/QosConfiguration.java",
+   "startLine": 13,
+   "endLine": 36,
+   "terms": [
+    "ip",
+    "dubbo"
+   ],
+   "blobOid": "580c88381e47722397c4bb74531d2016e8b62135",
+   "snippet": [
+    " * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.",
+    " * See the License for the specific language governing permissions and",
+    " * limitations under the License.",
+    " */",
+    "package org.apache.dubbo.qos.api;",
+    "",
+    "import org.apache.dubbo.common.utils.NetUtils;",
+    "import org.apache.dubbo.common.utils.StringUtils;",
+    "",
+    "import java.net.UnknownHostException;",
+    "import java.util.Arrays;",
+    "import java.util.function.Predicate;",
+    "",
+    "public class QosConfiguration {",
+    "    private String welcome;",
+    "    private boolean acceptForeignIp;",
+    "",
+    "    // the whitelist of foreign IP when acceptForeignIp = false, the delimiter is colon(,)",
+    "    // support specific ip and an ip range from CIDR specification",
+    "    private String acceptForeignIpWhitelist;",
+    "",
+    "    private Predicate<String> acceptForeignIpWhitelistPredicate;",
+    "",
+    "    // this permission level for anonymous access, it will ignore the acceptForeignIp and acceptForeignIpWhitelist"
+   ]
+  },
+  {
+   "path": "dubbo-plugin/dubbo-qos/src/main/java/org/apache/dubbo/qos/server/handler/ForeignHostPermitHandler.java",
+   "startLine": 13,
+   "endLine": 36,
+   "terms": [
+    "ip",
+    "dubbo"
+   ],
+   "blobOid": "4308c3d91912864d9711ebddce45e9ad196e9d72",
+   "snippet": [
+    " * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.",
+    " * See the License for the specific language governing permissions and",
+    " * limitations under the License.",
+    " */",
+    "package org.apache.dubbo.qos.server.handler;",
+    "",
+    "import org.apache.dubbo.common.utils.StringUtils;",
+    "import org.apache.dubbo.qos.api.QosConfiguration;",
+    "import org.apache.dubbo.qos.common.QosConstants;",
+    "",
+    "import java.net.InetAddress;",
+    "import java.net.InetSocketAddress;",
+    "import java.nio.charset.StandardCharsets;",
+    "import java.util.function.Predicate;",
+    "",
+    "import io.netty.buffer.ByteBuf;",
+    "import io.netty.buffer.Unpooled;",
+    "import io.netty.channel.ChannelFutureListener;",
+    "import io.netty.channel.ChannelHandlerAdapter;",
+    "import io.netty.channel.ChannelHandlerContext;",
+    "",
+    "public class ForeignHostPermitHandler extends ChannelHandlerAdapter {",
+    "",
+    "    // true means to accept foreign IP"
+   ]
+  }
+ ]
+}

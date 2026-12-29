@@ -1,0 +1,105 @@
+{
+ "schemaVersion": 1,
+ "kind": "keyword",
+ "repo": "apache/dubbo",
+ "issue": 6026,
+ "title": "com.alibaba cluster、Directory兼容失败",
+ "commitSha": "8a1c436ee8e7c00b4791116de25fbc3ac63f7aec",
+ "createdAt": "2026-12-29T23:01:12.054616Z",
+ "files": [
+  {
+   "path": "dubbo-compatible/src/main/java/com/alibaba/dubbo/rpc/cluster/Directory.java",
+   "startLine": 37,
+   "endLine": 43,
+   "terms": [
+    "getoriginal",
+    "compatibleinvocation",
+    "res",
+    "tolist",
+    "original",
+    "collectors"
+   ],
+   "blobOid": "750a88b6c739275440126f7d01b781f420eaab64",
+   "snippet": [
+    "    @Override",
+    "    default List<Invoker<T>> list(Invocation invocation) throws RpcException {",
+    "        List<com.alibaba.dubbo.rpc.Invoker<T>> res =",
+    "                this.list(new com.alibaba.dubbo.rpc.Invocation.CompatibleInvocation(invocation));",
+    "        return res.stream().map(com.alibaba.dubbo.rpc.Invoker::getOriginal).collect(Collectors.toList());",
+    "    }",
+    "}"
+   ]
+  },
+  {
+   "path": "dubbo-compatible/src/main/java/com/alibaba/dubbo/rpc/cluster/Router.java",
+   "startLine": 40,
+   "endLine": 63,
+   "terms": [
+    "getoriginal",
+    "compatibleinvocation",
+    "res",
+    "tolist",
+    "original",
+    "collectors"
+   ],
+   "blobOid": "94bf7362fcead57557ad117873bd52fe613027d8",
+   "snippet": [
+    "    int compareTo(Router o);",
+    "",
+    "    // Add since 2.7.0",
+    "    @Override",
+    "    default <T> List<Invoker<T>> route(List<Invoker<T>> invokers, URL url, Invocation invocation) throws RpcException {",
+    "        List<com.alibaba.dubbo.rpc.Invoker<T>> invs = invokers.stream()",
+    "                .map(invoker -> new com.alibaba.dubbo.rpc.Invoker.CompatibleInvoker<T>(invoker))",
+    "                .collect(Collectors.toList());",
+    "",
+    "        List<com.alibaba.dubbo.rpc.Invoker<T>> res = this.route(",
+    "                invs,",
+    "                new com.alibaba.dubbo.common.DelegateURL(url),",
+    "                new com.alibaba.dubbo.rpc.Invocation.CompatibleInvocation(invocation));",
+    "",
+    "        return res.stream()",
+    "                .map(inv -> inv.getOriginal())",
+    "                .filter(Objects::nonNull)",
+    "                .collect(Collectors.toList());",
+    "    }",
+    "",
+    "    @Override",
+    "    default boolean isRuntime() {",
+    "        return true;",
+    "    }"
+   ]
+  },
+  {
+   "path": "dubbo-compatible/src/main/java/com/alibaba/dubbo/rpc/cluster/LoadBalance.java",
+   "startLine": 35,
+   "endLine": 49,
+   "terms": [
+    "getoriginal",
+    "compatibleinvocation",
+    "tolist",
+    "original",
+    "collectors",
+    "alibaba"
+   ],
+   "blobOid": "cec780365f6558ee97e307188674e2a9c28e0357",
+   "snippet": [
+    "            com.alibaba.dubbo.rpc.Invocation invocation)",
+    "            throws RpcException;",
+    "",
+    "    @Override",
+    "    default <T> Invoker<T> select(List<Invoker<T>> invokers, URL url, Invocation invocation) throws RpcException {",
+    "        List<com.alibaba.dubbo.rpc.Invoker<T>> invs = invokers.stream()",
+    "                .map(invoker -> new com.alibaba.dubbo.rpc.Invoker.CompatibleInvoker<T>(invoker))",
+    "                .collect(Collectors.toList());",
+    "",
+    "        com.alibaba.dubbo.rpc.Invoker<T> selected = select(",
+    "                invs, new DelegateURL(url), new com.alibaba.dubbo.rpc.Invocation.CompatibleInvocation(invocation));",
+    "",
+    "        return selected == null ? null : selected.getOriginal();",
+    "    }",
+    "}"
+   ]
+  }
+ ]
+}

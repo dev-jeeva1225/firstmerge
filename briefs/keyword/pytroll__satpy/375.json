@@ -1,0 +1,120 @@
+{
+ "schemaVersion": 1,
+ "kind": "keyword",
+ "repo": "pytroll/satpy",
+ "issue": 375,
+ "title": "Documentation in enhancements not linked to trollimage  documentation ",
+ "commitSha": "f6c3319823e32965ed4e65ff7e6e3d9fb36b2153",
+ "createdAt": "2026-12-29T23:01:38.685764Z",
+ "files": [
+  {
+   "path": "doc/source/conf.py",
+   "startLine": 334,
+   "endLine": 346,
+   "terms": [
+    "readthedocs",
+    "latest",
+    "api",
+    "trollimage",
+    "users",
+    "en"
+   ],
+   "blobOid": "f06694418d266938639c303fa3c1a68240069b53",
+   "snippet": [
+    "    \"pyresample\": (\"https://pyresample.readthedocs.io/en/stable\", None),",
+    "    \"pytest\": (\"https://docs.pytest.org/en/stable/\", None),",
+    "    \"python\": (\"https://docs.python.org/3\", None),",
+    "    \"scipy\": (\"https://scipy.github.io/devdocs\", None),",
+    "    \"trollimage\": (\"https://trollimage.readthedocs.io/en/stable\", None),",
+    "    \"trollsift\": (\"https://trollsift.readthedocs.io/en/stable\", None),",
+    "    \"xarray\": (\"https://docs.xarray.dev/en/stable\", None),",
+    "    \"rasterio\": (\"https://rasterio.readthedocs.io/en/latest\", None),",
+    "    \"donfig\": (\"https://donfig.readthedocs.io/en/latest\", None),",
+    "    \"pooch\": (\"https://www.fatiando.org/pooch/latest/\", None),",
+    "    \"fsspec\": (\"https://filesystem-spec.readthedocs.io/en/latest/\", None),",
+    "    \"asv\": (\"https://asv.readthedocs.io/en/latest\", None),",
+    "}"
+   ]
+  },
+  {
+   "path": "satpy/resample/__init__.py",
+   "startLine": 4,
+   "endLine": 27,
+   "terms": [
+    "readthedocs",
+    "relevant",
+    "api",
+    "en",
+    "io",
+    "html"
+   ],
+   "blobOid": "a9ad0c1cc5b93eabcfc7d869b39197b44a82f7e1",
+   "snippet": [
+    "data to uniform projected grids. The easiest way to perform resampling in",
+    "Satpy is through the :class:`~satpy.scene.Scene` object's",
+    ":meth:`~satpy.scene.Scene.resample` method. Additional utility functions are",
+    "also available to assist in resampling data. Below is more information on",
+    "resampling with Satpy as well as links to the relevant API documentation for",
+    "available keyword arguments.",
+    "",
+    "Resampling algorithms",
+    "---------------------",
+    "",
+    ".. csv-table:: Available Resampling Algorithms",
+    "    :header-rows: 1",
+    "    :align: center",
+    "",
+    "    \"Resampler\", \"Description\", \"Related\"",
+    "    \"nearest\", \"Nearest Neighbor\", :class:`~satpy.resample.kdtree.KDTreeResampler`",
+    "    \"ewa\", \"Elliptical Weighted Averaging\", :class:`~pyresample.ewa.dask_ewa.DaskEWAResampler`",
+    "    \"ewa_legacy\", \"Elliptical Weighted Averaging (Legacy)\", \\",
+    "    :class:`~pyresample.ewa._legacy_dask_ewa.LegacyDaskEWAResampler`",
+    "    \"native\", \"Native\", :class:`~satpy.resample.native.NativeResampler`",
+    "    \"bilinear\", \"Bilinear\", :class:`~satpy.resample.kdtree.BilinearResampler`",
+    "    \"bucket_avg\", \"Average Bucket Resampling\", :class:`~satpy.resample.bucket.BucketAvg`",
+    "    \"bucket_sum\", \"Sum Bucket Resampling\", :class:`~satpy.resample.bucket.BucketSum`",
+    "    \"bucket_count\", \"Count Bucket Resampling\", :class:`~satpy.resample.bucket.BucketCount`"
+   ]
+  },
+  {
+   "path": "satpy/writers/ninjogeotiff.py",
+   "startLine": 10,
+   "endLine": 33,
+   "terms": [
+    "api",
+    "trollimage",
+    "users",
+    "functionality",
+    "en",
+    "enhancements"
+   ],
+   "blobOid": "c3ba13ddc19ef80ad60692382c07788c5ebea4f2",
+   "snippet": [
+    "The reference documentation for valid NinJo tags and their meaning is",
+    "contained in `NinJoPedia`_.  Since this page is not in the public web,",
+    "there is a (possibly outdated) `mirror`_.",
+    "",
+    ".. _NinJoPedia: https://ninjopedia.com/tiki-index.php?page=adm_SatelliteServer_SatelliteImportFormats_en",
+    ".. _mirror: https://www.ssec.wisc.edu/~davidh/polar2grid/misc/NinJo_Satellite_Import_Formats.html",
+    "",
+    "There are some user-facing differences between the old NinJoTIFF writer",
+    "and the new NinJoGeoTIFF writer.  Most notably, keyword arguments that",
+    "correspond to tags directly passed by the user are now identical,",
+    "including case, to how they will be written to the GDALMetaData and",
+    "interpreted by NinJo.  That means some keyword arguments have changed,",
+    "such as summarised in this table:",
+    "",
+    ".. list-table:: Migrating to NinJoGeoTIFF, keyword arguments for the writer",
+    "   :header-rows: 1",
+    "",
+    "   * - ninjotiff (old)",
+    "     - ninjogeotiff (new)",
+    "     - Notes",
+    "   * - ``chan_id``",
+    "     - ``ChannelID``",
+    "     - mandatory",
+    "   * - ``data_cat``"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,122 @@
+{
+ "schemaVersion": 1,
+ "kind": "keyword",
+ "repo": "SFTtech/openage",
+ "issue": 1313,
+ "title": "Parse nyan API objects in converter instead of hardcoding them",
+ "commitSha": "af7221561d5dcf419f1aae50df3dbaee0aa1d774",
+ "createdAt": "2026-12-29T22:58:31.716933Z",
+ "files": [
+  {
+   "path": "libopenage/gamestate/api/util.h",
+   "startLine": 15,
+   "endLine": 29,
+   "terms": [
+    "blob",
+    "ttech",
+    "sf",
+    "sfttech",
+    "master",
+    "github"
+   ],
+   "blobOid": "a33b57de0a4cd25cc3afd3ecabdcf2801eda906f",
+   "snippet": [
+    " * Get the file path from a reference in \\p file member of a nyan object.",
+    " *",
+    " * File references in \\p file members can be relative (to the nyan object)",
+    " * or absolute (relative to a modpack mount folder). See",
+    " * https://github.com/SFTtech/openage/blob/master/doc/media/openage/file_referencing.md",
+    " * for more info.",
+    " *",
+    " * @param obj nyan object where the file reference is stored.",
+    " * @param path File reference (relative or absolute).",
+    " *",
+    " * @return Relative file path from the modpack root folder.",
+    " */",
+    "const std::string resolve_file_path(const nyan::Object &obj, const std::string &path);",
+    "",
+    "} // namespace openage::gamestate::api"
+   ]
+  },
+  {
+   "path": "buildsystem/codecompliance/__main__.py",
+   "startLine": 23,
+   "endLine": 46,
+   "terms": [
+    "repository",
+    "master",
+    "issue",
+    "issues",
+    "cython",
+    "doc"
+   ],
+   "blobOid": "7345f68de60378cb0cc4330dba1cd28148156100",
+   "snippet": [
+    "    check_types.add_argument(",
+    "        \"--fast\", action=\"store_true\", help=\"do all checks that can be performed quickly\"",
+    "    )",
+    "    check_types.add_argument(",
+    "        \"--merge\", action=\"store_true\", help=\"do all checks that are required before merges to master\"",
+    "    )",
+    "    check_types.add_argument(\"--all\", action=\"store_true\", help=\"do all checks, even the really slow ones\")",
+    "",
+    "    cli.add_argument(",
+    "        \"--only-changed-files\",",
+    "        metavar=\"GITREF\",",
+    "        help=(\"slow checks are only done on files that have changed since GITREF.\"),",
+    "    )",
+    "    cli.add_argument(",
+    "        \"--authors\",",
+    "        action=\"store_true\",",
+    "        help=(\"check whether all git authors are in copying.md. repo must be a git repository.\"),",
+    "    )",
+    "    cli.add_argument(",
+    "        \"--clang-tidy\",",
+    "        action=\"store_true\",",
+    "        help=(",
+    "            \"Check the C++ code with clang-tidy. Make sure you have build the \"",
+    "            \"project with ./configure --clang-tidy or have set \""
+   ]
+  },
+  {
+   "path": "openage/__init__.py",
+   "startLine": 3,
+   "endLine": 26,
+   "terms": [
+    "ttech",
+    "sf",
+    "sfttech",
+    "github",
+    "com",
+    "https"
+   ],
+   "blobOid": "46bf1e52c5c09084ad0d9d2ac2cc9b347b742bc7",
+   "snippet": [
+    "\"\"\"",
+    "The Python part of openage, a free engine re-write of",
+    "Age of Empires II.",
+    "",
+    "See https://openage.dev and http://github.com/SFTtech/openage",
+    "",
+    "Requires Python 3.12.",
+    "\"\"\"",
+    "",
+    "from sys import version_info as py_version",
+    "",
+    "from .log import setup_logging",
+    "",
+    "if py_version < (3, 12):",
+    "    raise RuntimeError(\"openage requires python 3.12 or higher.\")",
+    "",
+    "",
+    "try:",
+    "    # TODO pylint: disable=wrong-import-position,import-self",
+    "    from . import config",
+    "",
+    "except ImportError:",
+    "    VERSION = \"< unknown version; ./configure incomplete >\"",
+    "    LONGVERSION = VERSION"
+   ]
+  }
+ ]
+}

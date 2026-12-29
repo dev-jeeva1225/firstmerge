@@ -4,8 +4,8 @@
  "repo": "optiland/optiland",
  "issue": 710,
  "title": "Help wanted: validate Optiland against Zemax OpticStudio, CODE V, or another trusted tool",
- "commitSha": "e85a39ad5d623fa96f89085088ba874927842e6d",
- "createdAt": "2026-12-28T19:44:46.311821Z",
+ "commitSha": "ee9bd032d7b455dd93ecefb3591d41ec63ce5f6d",
+ "createdAt": "2026-12-29T22:57:11.124837Z",
  "files": [
   {
    "path": "benchmarks/perf_regression.py",
@@ -95,11 +95,11 @@
     "diameters",
     "codes",
     "zmx",
-    "opticstudio",
     "seq",
+    "opticstudio",
     "studio"
    ],
-   "blobOid": "2a9920ec460fc7fa54a7c23d9c22705d8302f760",
+   "blobOid": "59f92ca4c83d5c5052cc5ce1aeb78b5b7d0773c5",
    "snippet": [
     "\"\"\"Zemax Data Parser",
     "",

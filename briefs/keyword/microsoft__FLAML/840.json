@@ -4,8 +4,8 @@
  "repo": "microsoft/FLAML",
  "issue": 840,
  "title": "Support `config_constraints ` in AutoML similar to Tune",
- "commitSha": "cc6e1e0da2361fe105cc6c2a07b010fdf574afdb",
- "createdAt": "2026-12-29T13:21:55.039492Z",
+ "commitSha": "0a5e7e1509872923f518e567e5817f71574ec180",
+ "createdAt": "2026-12-29T22:56:52.936837Z",
  "files": [
   {
    "path": "flaml/tune/tune.py",
@@ -89,8 +89,8 @@
   },
   {
    "path": "flaml/automl/model.py",
-   "startLine": 688,
-   "endLine": 711,
+   "startLine": 731,
+   "endLine": 754,
    "terms": [
     "defined",
     "io",
@@ -99,7 +99,7 @@
     "support",
     "there"
    ],
-   "blobOid": "a917e31e1260a64618d48963971c4d65cc0a58ca",
+   "blobOid": "cd8588d6c90715de1fa442897458fe7a4ebd8ff1",
    "snippet": [
     "                If metric is not given, the metric is set to accuracy for classification and r2",
     "                for regression.",

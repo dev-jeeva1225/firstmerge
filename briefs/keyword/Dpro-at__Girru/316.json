@@ -4,8 +4,8 @@
  "repo": "Dpro-at/Girru",
  "issue": 316,
  "title": "Translate Girru into Hebrew (he)",
- "commitSha": "9b162c09d253a2737ad054449c02a6b1460505d9",
- "createdAt": "2026-12-28T18:31:32.895795Z",
+ "commitSha": "b65c83d6dfce10207c9f0fffbeb10e67386471e5",
+ "createdAt": "2026-12-29T22:56:47.386240Z",
  "files": [
   {
    "path": "packages/core-ui/scripts/i18n-check.cjs",
@@ -15,8 +15,8 @@
     "areas",
     "rtl",
     "product",
-    "locales",
     "placeholders",
+    "locales",
     "area"
    ],
    "blobOid": "e4eb4f9df43f471cc05b10ccc8a0694075533ef6",
@@ -54,10 +54,10 @@
    "terms": [
     "rtl",
     "translate",
-    "locales",
     "placeholders",
     "filled",
-    "area"
+    "locales",
+    "direction"
    ],
    "blobOid": "1af61229bcbcfd0d236c638f674f64c051a00024",
    "snippet": [
@@ -94,12 +94,12 @@
    "terms": [
     "filled",
     "pull",
-    "sidebar",
     "such",
+    "sidebar",
     "footer",
     "marks"
    ],
-   "blobOid": "1b0e62751da4088f803e214a69be4fd2efcfe32d",
+   "blobOid": "a5f3747c988c69ca0a6383efa742c973be2437a8",
    "snippet": [
     "    inputSchema:{type:'object',properties:{operation:{type:'string',enum:['mine','home','search','app','updates','install','add_private','uninstall','setups','setup','add_setup','remove_setup']},id:{type:'string',maxLength:320},query:{type:'string',maxLength:120},kind:{type:'string',enum:['app','mcp",
     "  },",

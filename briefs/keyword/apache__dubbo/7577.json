@@ -1,0 +1,116 @@
+{
+ "schemaVersion": 1,
+ "kind": "keyword",
+ "repo": "apache/dubbo",
+ "issue": 7577,
+ "title": "在重量级应用中,单元测试dubbo服务加载时间过长,如何解决",
+ "commitSha": "8a1c436ee8e7c00b4791116de25fbc3ac63f7aec",
+ "createdAt": "2026-12-29T23:01:21.146850Z",
+ "files": [
+  {
+   "path": "dubbo-spring-boot-project/dubbo-spring-boot/src/main/java/org/apache/dubbo/spring/boot/util/DubboUtils.java",
+   "startLine": 13,
+   "endLine": 36,
+   "terms": [
+    "dubbo"
+   ],
+   "blobOid": "d434723fa1c052ac3a7a079e2e36cf33e5e800d2",
+   "snippet": [
+    " * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.",
+    " * See the License for the specific language governing permissions and",
+    " * limitations under the License.",
+    " */",
+    "package org.apache.dubbo.spring.boot.util;",
+    "",
+    "import org.apache.dubbo.common.utils.SystemPropertyConfigUtils;",
+    "import org.apache.dubbo.config.ApplicationConfig;",
+    "import org.apache.dubbo.config.spring.beans.factory.annotation.ServiceAnnotationPostProcessor;",
+    "import org.apache.dubbo.config.spring.context.annotation.EnableDubboConfig;",
+    "import org.apache.dubbo.config.spring.context.properties.DubboConfigBinder;",
+    "",
+    "import java.util.Set;",
+    "",
+    "import org.springframework.boot.context.ContextIdApplicationContextInitializer;",
+    "import org.springframework.core.env.PropertyResolver;",
+    "",
+    "import static org.apache.dubbo.common.constants.CommonConstants.SystemProperty.SYSTEM_LINE_SEPARATOR;",
+    "",
+    "/**",
+    " * The utilities class for Dubbo",
+    " *",
+    " * @since 2.7.0",
+    " */"
+   ]
+  },
+  {
+   "path": "dubbo-spring-boot-project/dubbo-spring-boot-actuator/src/main/java/org/apache/dubbo/spring/boot/actuate/endpoint/metadata/DubboMetadata.java",
+   "startLine": 13,
+   "endLine": 36,
+   "terms": [
+    "dubbo"
+   ],
+   "blobOid": "f14e1e70335d58c11e18940de56ca72e5489c302",
+   "snippet": [
+    " * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.",
+    " * See the License for the specific language governing permissions and",
+    " * limitations under the License.",
+    " */",
+    "package org.apache.dubbo.spring.boot.actuate.endpoint.metadata;",
+    "",
+    "import org.apache.dubbo.common.Version;",
+    "import org.apache.dubbo.spring.boot.util.DubboUtils;",
+    "",
+    "import java.util.LinkedHashMap;",
+    "import java.util.Map;",
+    "",
+    "import org.springframework.stereotype.Component;",
+    "",
+    "import static org.apache.dubbo.spring.boot.util.DubboUtils.DUBBO_GITHUB_URL;",
+    "import static org.apache.dubbo.spring.boot.util.DubboUtils.DUBBO_MAILING_LIST;",
+    "import static org.apache.dubbo.spring.boot.util.DubboUtils.DUBBO_SPRING_BOOT_GITHUB_URL;",
+    "import static org.apache.dubbo.spring.boot.util.DubboUtils.DUBBO_SPRING_BOOT_GIT_URL;",
+    "import static org.apache.dubbo.spring.boot.util.DubboUtils.DUBBO_SPRING_BOOT_ISSUES_URL;",
+    "",
+    "/**",
+    " * Dubbo Metadata",
+    " * @since 2.7.0",
+    " */"
+   ]
+  },
+  {
+   "path": "dubbo-rpc/dubbo-rpc-dubbo/src/main/java/org/apache/dubbo/rpc/protocol/dubbo/DubboGracefulShutdown.java",
+   "startLine": 13,
+   "endLine": 36,
+   "terms": [
+    "dubbo"
+   ],
+   "blobOid": "a7c4f5c5a6e24a689067c4ad69a4778ffca12958",
+   "snippet": [
+    " * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.",
+    " * See the License for the specific language governing permissions and",
+    " * limitations under the License.",
+    " */",
+    "package org.apache.dubbo.rpc.protocol.dubbo;",
+    "",
+    "import org.apache.dubbo.remoting.event.ReadOnlyEvent;",
+    "import org.apache.dubbo.remoting.event.WriteableEvent;",
+    "import org.apache.dubbo.rpc.AbstractGracefulShutdown;",
+    "import org.apache.dubbo.rpc.ProtocolServer;",
+    "",
+    "import java.util.Collection;",
+    "",
+    "/**",
+    " * Dubbo protocol graceful shutdown implementation.",
+    " * <p>",
+    " * For Dubbo protocol, graceful shutdown sends READONLY_EVENT to all connected clients,",
+    " * telling them that the server is going to shut down and they should switch to other providers.",
+    " * </p>",
+    " * <p>",
+    " * Dubbo protocol also supports WRITEABLE_EVENT to resume normal operation if graceful shutdown",
+    " * is cancelled.",
+    " * </p>",
+    " */"
+   ]
+  }
+ ]
+}

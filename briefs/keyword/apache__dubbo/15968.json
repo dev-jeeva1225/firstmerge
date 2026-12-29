@@ -1,0 +1,115 @@
+{
+ "schemaVersion": 1,
+ "kind": "keyword",
+ "repo": "apache/dubbo",
+ "issue": 15968,
+ "title": "[Bug] Cannot directly call APISIX gateway via @DubboReference annotation (Triple protocol)",
+ "commitSha": "8a1c436ee8e7c00b4791116de25fbc3ac63f7aec",
+ "createdAt": "2026-12-29T22:59:18.283386Z",
+ "files": [
+  {
+   "path": "dubbo-rpc/dubbo-rpc-api/src/main/java/org/apache/dubbo/rpc/AsyncRpcResult.java",
+   "startLine": 75,
+   "endLine": 98,
+   "terms": [
+    "getappresponse",
+    "recreate",
+    "asyncrpcresult",
+    "executionexception",
+    "issues",
+    "github"
+   ],
+   "blobOid": "80c8618fef34716b7f5d30ad6cef47c955f56f7b",
+   "snippet": [
+    "     */",
+    "    private static final boolean setFutureWhenSync = Boolean.parseBoolean(SystemPropertyConfigUtils.getSystemProperty(",
+    "            CommonConstants.ThirdPartyProperty.SET_FUTURE_IN_SYNC_MODE, \"true\"));",
+    "",
+    "    public AsyncRpcResult(CompletableFuture<AppResponse> future, Invocation invocation) {",
+    "        this.responseFuture = future;",
+    "        this.invocation = invocation;",
+    "        RpcInvocation rpcInvocation = (RpcInvocation) invocation;",
+    "        if ((rpcInvocation.get(PROVIDER_ASYNC_KEY) != null || InvokeMode.SYNC != rpcInvocation.getInvokeMode())",
+    "                && !future.isDone()) {",
+    "            async = true;",
+    "            this.storedContext = RpcContext.clearAndStoreContext();",
+    "        } else {",
+    "            async = false;",
+    "        }",
+    "    }",
+    "",
+    "    /**",
+    "     * Notice the return type of {@link #getValue} is the actual type of the RPC method, not {@link AppResponse}",
+    "     *",
+    "     * @return",
+    "     */",
+    "    @Override",
+    "    public Object getValue() {"
+   ]
+  },
+  {
+   "path": "dubbo-demo/dubbo-demo-spring-boot/dubbo-demo-spring-boot-consumer/src/main/java/org/apache/dubbo/springboot/demo/consumer/ConsumerApplication.java",
+   "startLine": 60,
+   "endLine": 67,
+   "terms": [
+    "consumerapplication",
+    "springapplication",
+    "dubboreference",
+    "say",
+    "sayhello",
+    "demoservice"
+   ],
+   "blobOid": "6e41a71f833320878b29351d1988b3f8b76b7c7c",
+   "snippet": [
+    "        return demoService.sayHello(name);",
+    "    }",
+    "",
+    "    public CompletableFuture<String> doSayHelloAsync(String name) {",
+    "        CompletableFuture<String> sayHelloAsyncFuture = demoService.sayHelloAsync(name);",
+    "        return sayHelloAsyncFuture;",
+    "    }",
+    "}"
+   ]
+  },
+  {
+   "path": "dubbo-config/dubbo-config-spring/src/main/java/org/apache/dubbo/config/spring/ReferenceBean.java",
+   "startLine": 32,
+   "endLine": 55,
+   "terms": [
+    "lazytargetinvocationhandler",
+    "dubboreference",
+    "sure",
+    "hello",
+    "lazy",
+    "step"
+   ],
+   "blobOid": "e886bc4508353c2594bc8767f16d7f9fc7b734a8",
+   "snippet": [
+    "import org.apache.dubbo.config.spring.reference.ReferenceAttributes;",
+    "import org.apache.dubbo.config.spring.reference.ReferenceBeanManager;",
+    "import org.apache.dubbo.config.spring.reference.ReferenceBeanSupport;",
+    "import org.apache.dubbo.config.spring.schema.DubboBeanDefinitionParser;",
+    "import org.apache.dubbo.config.spring.util.LazyTargetInvocationHandler;",
+    "import org.apache.dubbo.config.spring.util.LazyTargetSource;",
+    "import org.apache.dubbo.config.spring.util.LockUtils;",
+    "import org.apache.dubbo.config.support.Parameter;",
+    "import org.apache.dubbo.rpc.proxy.AbstractProxyFactory;",
+    "",
+    "import java.util.ArrayList;",
+    "import java.util.Collections;",
+    "import java.util.LinkedHashMap;",
+    "import java.util.List;",
+    "import java.util.Map;",
+    "",
+    "import org.springframework.beans.MutablePropertyValues;",
+    "import org.springframework.beans.factory.BeanClassLoaderAware;",
+    "import org.springframework.beans.factory.BeanNameAware;",
+    "import org.springframework.beans.factory.DisposableBean;",
+    "import org.springframework.beans.factory.FactoryBean;",
+    "import org.springframework.beans.factory.InitializingBean;",
+    "import org.springframework.beans.factory.annotation.AnnotatedBeanDefinition;",
+    "import org.springframework.beans.factory.config.BeanDefinition;"
+   ]
+  }
+ ]
+}

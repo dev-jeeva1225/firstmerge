@@ -1,0 +1,123 @@
+{
+ "schemaVersion": 1,
+ "kind": "keyword",
+ "repo": "apache/dubbo",
+ "issue": 12719,
+ "title": "Support @FeignClient annotation recognition",
+ "commitSha": "8a1c436ee8e7c00b4791116de25fbc3ac63f7aec",
+ "createdAt": "2026-12-29T23:00:40.607396Z",
+ "files": [
+  {
+   "path": "dubbo-common/src/main/java/org/apache/dubbo/common/aot/NativeDetector.java",
+   "startLine": 22,
+   "endLine": 37,
+   "terms": [
+    "image",
+    "github",
+    "https",
+    "com",
+    "apache",
+    "dubbo"
+   ],
+   "blobOid": "4d71e84ce2634e7eb33b15794a5e3aa7804f7b1b",
+   "snippet": [
+    "",
+    "public abstract class NativeDetector {",
+    "",
+    "    /**",
+    "     * See https://github.com/oracle/graal/blob/master/sdk/src/org.graalvm.nativeimage/src/org/graalvm/nativeimage/ImageInfo.java",
+    "     */",
+    "    private static final boolean IMAGE_CODE =",
+    "            (SystemPropertyConfigUtils.getSystemProperty(GRAALVM_NATIVEIMAGE_IMAGECODE) != null);",
+    "",
+    "    /**",
+    "     * Returns {@code true} if invoked in the context of image building or during image runtime, else {@code false}.",
+    "     */",
+    "    public static boolean inNativeImage() {",
+    "        return IMAGE_CODE;",
+    "    }",
+    "}"
+   ]
+  },
+  {
+   "path": "dubbo-spring-boot-project/dubbo-spring-boot/src/main/java/org/apache/dubbo/spring/boot/util/DubboUtils.java",
+   "startLine": 103,
+   "endLine": 126,
+   "terms": [
+    "github",
+    "https",
+    "annotation",
+    "com",
+    "apache",
+    "dubbo"
+   ],
+   "blobOid": "d434723fa1c052ac3a7a079e2e36cf33e5e800d2",
+   "snippet": [
+    "    /**",
+    "     * The github URL of Dubbo Spring Boot",
+    "     */",
+    "    public static final String DUBBO_SPRING_BOOT_GITHUB_URL =",
+    "            \"https://github.com/apache/dubbo/tree/3.0/dubbo-spring-boot\";",
+    "",
+    "    /**",
+    "     * The git URL of Dubbo Spring Boot",
+    "     */",
+    "    public static final String DUBBO_SPRING_BOOT_GIT_URL = \"https://github.com/apache/dubbo.git\";",
+    "",
+    "    /**",
+    "     * The issues of Dubbo Spring Boot",
+    "     */",
+    "    public static final String DUBBO_SPRING_BOOT_ISSUES_URL = \"https://github.com/apache/dubbo/issues\";",
+    "",
+    "    /**",
+    "     * The github URL of Dubbo",
+    "     */",
+    "    public static final String DUBBO_GITHUB_URL = \"https://github.com/apache/dubbo\";",
+    "",
+    "    /**",
+    "     * The google group URL of Dubbo",
+    "     */"
+   ]
+  },
+  {
+   "path": "dubbo-config/dubbo-config-spring/src/main/java/org/apache/dubbo/config/spring/beans/factory/config/DubboConfigDefaultPropertyValueBeanPostProcessor.java",
+   "startLine": 56,
+   "endLine": 79,
+   "terms": [
+    "github",
+    "https",
+    "annotation",
+    "com",
+    "support",
+    "apache"
+   ],
+   "blobOid": "44155ea28c0d903d3c0cfbf617e3a6c419df9172",
+   "snippet": [
+    "    @Override",
+    "    protected void processBeforeInitialization(AbstractConfig dubboConfigBean, String beanName) throws BeansException {",
+    "        // ignore auto generate bean name",
+    "        if (!beanName.contains(\"#\")) {",
+    "            // [Feature] https://github.com/apache/dubbo/issues/5721",
+    "            setPropertyIfAbsent(dubboConfigBean, Constants.ID, beanName);",
+    "",
+    "            // beanName should not be used as config name, fix https://github.com/apache/dubbo/pull/7624",
+    "            // setPropertyIfAbsent(dubboConfigBean, \"name\", beanName);",
+    "        }",
+    "    }",
+    "",
+    "    @Override",
+    "    public void postProcessMergedBeanDefinition(RootBeanDefinition beanDefinition, Class<?> beanType, String beanName) {",
+    "        // DO NOTHING",
+    "    }",
+    "",
+    "    protected void setPropertyIfAbsent(Object bean, String propertyName, String beanName) {",
+    "",
+    "        Class<?> beanClass = getTargetClass(bean);",
+    "",
+    "        PropertyDescriptor propertyDescriptor = getPropertyDescriptor(beanClass, propertyName);",
+    "",
+    "        if (propertyDescriptor != null) { // the property is present"
+   ]
+  }
+ ]
+}

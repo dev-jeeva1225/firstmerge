@@ -1,0 +1,123 @@
+{
+ "schemaVersion": 1,
+ "kind": "keyword",
+ "repo": "apache/dubbo",
+ "issue": 12077,
+ "title": "dubbo 3.1.9 不再支持 eureka 作为注册中心了吗？",
+ "commitSha": "8a1c436ee8e7c00b4791116de25fbc3ac63f7aec",
+ "createdAt": "2026-12-29T23:00:04.785433Z",
+ "files": [
+  {
+   "path": "dubbo-metadata/dubbo-metadata-report-zookeeper/src/main/java/org/apache/dubbo/metadata/store/zookeeper/ZookeeperMetadataReportFactory.java",
+   "startLine": 26,
+   "endLine": 48,
+   "terms": [
+    "zoo",
+    "keeper",
+    "zookeeper",
+    "dubbo"
+   ],
+   "blobOid": "d7354d6c97b762ae87db5a96d78f2dbf2128608c",
+   "snippet": [
+    "",
+    "/**",
+    " * ZookeeperRegistryFactory.",
+    " */",
+    "@Activate(onClass = {\"org.apache.curator.framework.CuratorFramework\", \"org.apache.zookeeper.ZooKeeper\"})",
+    "public class ZookeeperMetadataReportFactory extends AbstractMetadataReportFactory {",
+    "",
+    "    private ZookeeperClientManager zookeeperClientManager;",
+    "",
+    "    public ZookeeperMetadataReportFactory(ApplicationModel applicationModel) {",
+    "        this.zookeeperClientManager = ZookeeperClientManager.getInstance(applicationModel);",
+    "    }",
+    "",
+    "    @DisableInject",
+    "    public void setZookeeperTransporter(ZookeeperClientManager zookeeperClientManager) {",
+    "        this.zookeeperClientManager = zookeeperClientManager;",
+    "    }",
+    "",
+    "    @Override",
+    "    public MetadataReport createMetadataReport(URL url) {",
+    "        return new ZookeeperMetadataReport(url, zookeeperClientManager);",
+    "    }",
+    "}"
+   ]
+  },
+  {
+   "path": "dubbo-remoting/dubbo-remoting-zookeeper-curator5/src/main/java/org/apache/dubbo/remoting/zookeeper/curator5/Curator5ZookeeperClient.java",
+   "startLine": 489,
+   "endLine": 512,
+   "terms": [
+    "zoo",
+    "keeper",
+    "zookeeper",
+    "dubbo"
+   ],
+   "blobOid": "8cacab2dda0af76a1b1974c667a53101f8db20f8",
+   "snippet": [
+    "        @Override",
+    "        public void stateChanged(CuratorFramework client, ConnectionState state) {",
+    "            long sessionId = UNKNOWN_SESSION_ID;",
+    "            try {",
+    "                sessionId = client.getZookeeperClient().getZooKeeper().getSessionId();",
+    "            } catch (Exception e) {",
+    "                logger.warn(",
+    "                        REGISTRY_ZOOKEEPER_EXCEPTION,",
+    "                        \"\",",
+    "                        \"\",",
+    "                        \"Curator client state changed, but failed to get the related zk session instance.\");",
+    "            }",
+    "",
+    "            if (state == ConnectionState.LOST) {",
+    "                logger.warn(",
+    "                        REGISTRY_ZOOKEEPER_EXCEPTION,",
+    "                        \"\",",
+    "                        \"\",",
+    "                        \"Curator zookeeper session \" + Long.toHexString(lastSessionId) + \" expired.\");",
+    "                Curator5ZookeeperClient.this.stateChanged(StateListener.SESSION_LOST);",
+    "            } else if (state == ConnectionState.SUSPENDED) {",
+    "                logger.warn(",
+    "                        REGISTRY_ZOOKEEPER_EXCEPTION,",
+    "                        \"\","
+   ]
+  },
+  {
+   "path": "dubbo-registry/dubbo-registry-zookeeper/src/main/java/org/apache/dubbo/registry/zookeeper/util/CuratorFrameworkUtils.java",
+   "startLine": 13,
+   "endLine": 36,
+   "terms": [
+    "zoo",
+    "zookeeper",
+    "dubbo"
+   ],
+   "blobOid": "e2761c68af526ccc0ef6c3b8f19b282cc0e48abe",
+   "snippet": [
+    " * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.",
+    " * See the License for the specific language governing permissions and",
+    " * limitations under the License.",
+    " */",
+    "package org.apache.dubbo.registry.zookeeper.util;",
+    "",
+    "import org.apache.dubbo.common.URL;",
+    "import org.apache.dubbo.common.utils.StringUtils;",
+    "import org.apache.dubbo.common.utils.UrlUtils;",
+    "import org.apache.dubbo.registry.client.DefaultServiceInstance;",
+    "import org.apache.dubbo.registry.client.ServiceInstance;",
+    "import org.apache.dubbo.registry.zookeeper.ZookeeperInstance;",
+    "import org.apache.dubbo.registry.zookeeper.ZookeeperServiceDiscovery;",
+    "import org.apache.dubbo.rpc.model.ScopeModelUtil;",
+    "",
+    "import java.lang.reflect.Method;",
+    "import java.nio.charset.StandardCharsets;",
+    "import java.util.Collection;",
+    "import java.util.List;",
+    "import java.util.Map;",
+    "import java.util.stream.Collectors;",
+    "",
+    "import org.apache.curator.RetryPolicy;",
+    "import org.apache.curator.framework.CuratorFramework;"
+   ]
+  }
+ ]
+}

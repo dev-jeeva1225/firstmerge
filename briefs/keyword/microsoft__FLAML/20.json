@@ -4,9 +4,49 @@
  "repo": "microsoft/FLAML",
  "issue": 20,
  "title": "ONNX/ONNXML export",
- "commitSha": "12f09e6aea335bc4456f79913585902118be056d",
- "createdAt": "2026-12-29T03:45:32.568723Z",
+ "commitSha": "0a5e7e1509872923f518e567e5817f71574ec180",
+ "createdAt": "2026-12-29T22:56:52.775410Z",
  "files": [
+  {
+   "path": "flaml/automl/model.py",
+   "startLine": 406,
+   "endLine": 429,
+   "terms": [
+    "had",
+    "pipeline",
+    "now",
+    "how",
+    "would",
+    "method"
+   ],
+   "blobOid": "cd8588d6c90715de1fa442897458fe7a4ebd8ff1",
+   "snippet": [
+    "            representing the best estimator found during the training process. If `fit()` has",
+    "            not been called yet, it returns `None`.",
+    "",
+    "        Examples:",
+    "            >>> from flaml import AutoML",
+    "            >>> automl = AutoML()",
+    "            >>> automl.fit(X_train, y_train)",
+    "            >>> best_estimator = automl.model.estimator",
+    "            >>> print(best_estimator)",
+    "            RandomForestClassifier()",
+    "",
+    "            Note:",
+    "            To access the best estimator, use `automl.model.estimator`.",
+    "        \"\"\"",
+    "        return self._model",
+    "",
+    "    @property",
+    "    def feature_names_in_(self):",
+    "        \"\"\"",
+    "        if self._model has attribute feature_names_in_, return it.",
+    "        otherwise, if self._model has attribute feature_name_, return it.",
+    "        otherwise, if self._model has attribute feature_names, return it.",
+    "        otherwise, if self._model has method get_booster, return the feature names.",
+    "        otherwise, return None."
+   ]
+  },
   {
    "path": "flaml/fabric/mlflow.py",
    "startLine": 1344,
@@ -45,46 +85,6 @@
     "                if not self.has_summary:",
     "                    logger.info(f\"logging best model {automl.best_estimator}\")",
     "                    future = executor.submit(lambda: self.copy_mlflow_run(best_mlflow_run_id, self.parent_run_id))"
-   ]
-  },
-  {
-   "path": "flaml/automl/model.py",
-   "startLine": 363,
-   "endLine": 386,
-   "terms": [
-    "had",
-    "pipeline",
-    "how",
-    "would",
-    "method",
-    "sklearn"
-   ],
-   "blobOid": "a917e31e1260a64618d48963971c4d65cc0a58ca",
-   "snippet": [
-    "            representing the best estimator found during the training process. If `fit()` has",
-    "            not been called yet, it returns `None`.",
-    "",
-    "        Examples:",
-    "            >>> from flaml import AutoML",
-    "            >>> automl = AutoML()",
-    "            >>> automl.fit(X_train, y_train)",
-    "            >>> best_estimator = automl.model.estimator",
-    "            >>> print(best_estimator)",
-    "            RandomForestClassifier()",
-    "",
-    "            Note:",
-    "            To access the best estimator, use `automl.model.estimator`.",
-    "        \"\"\"",
-    "        return self._model",
-    "",
-    "    @property",
-    "    def feature_names_in_(self):",
-    "        \"\"\"",
-    "        if self._model has attribute feature_names_in_, return it.",
-    "        otherwise, if self._model has attribute feature_name_, return it.",
-    "        otherwise, if self._model has attribute feature_names, return it.",
-    "        otherwise, if self._model has method get_booster, return the feature names.",
-    "        otherwise, return None."
    ]
   },
   {

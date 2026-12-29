@@ -1,0 +1,122 @@
+{
+ "schemaVersion": 1,
+ "kind": "keyword",
+ "repo": "apache/dubbo",
+ "issue": 13353,
+ "title": "benchmark improvement",
+ "commitSha": "8a1c436ee8e7c00b4791116de25fbc3ac63f7aec",
+ "createdAt": "2026-12-29T23:00:35.070264Z",
+ "files": [
+  {
+   "path": "dubbo-common/src/main/java/org/apache/dubbo/config/annotation/DubboService.java",
+   "startLine": 353,
+   "endLine": 367,
+   "terms": [
+    "fastjson2",
+    "fastjson",
+    "recommended",
+    "hessian2",
+    "hessian",
+    "how"
+   ],
+   "blobOid": "fc13f2844e693fdab1682ad6350e70220a6de779",
+   "snippet": [
+    "     * When this parameter is null or the serialization type specified by this parameter does not exist in the Dubbo SDK, the serialization type specified by serialization is used.",
+    "     * If the Dubbo SDK if still does not exist, the default type of the Dubbo SDK is used.",
+    "     * For Dubbo SDK >= 3.2, <code>preferSerialization</code> takes precedence over <code>serialization</code>",
+    "     * <p>",
+    "     * The configuration supports multiple, which are separated by commas.Such as:<code>fastjson2,fastjson,hessian2</code>",
+    "     */",
+    "    String preferSerialization() default \"\";",
+    "",
+    "    /**",
+    "     * Whether to expose methods in this service as MCP tools, default value is false",
+    "     * This controls whether methods in this service class can be exposed as MCP tools.",
+    "     * Specific method-level configuration should be done via method annotations.",
+    "     */",
+    "    boolean mcpEnabled() default false;",
+    "}"
+   ]
+  },
+  {
+   "path": "dubbo-common/src/main/java/org/apache/dubbo/common/constants/LoggerCodeConstants.java",
+   "startLine": 26,
+   "endLine": 49,
+   "terms": [
+    "merged",
+    "nacos",
+    "effect",
+    "zookeeper",
+    "every",
+    "monitor"
+   ],
+   "blobOid": "3b91624fc4d201f8053aac4c9bba4604feadabe3",
+   "snippet": [
+    " *",
+    " * <br /><br />",
+    " * <p>Hint:",
+    " * <li>Synchronize this file across different branches. (Use merge and cherry-pick.)",
+    " * <li>Double-check the usage in different branches before deleting any of the error code.",
+    " * <li>If applicable, use error code that already appears in this file.",
+    " * <li>If it's required to add an error code, find an error code that's marked by 'Absent', and rename it. (so that no code is wasted)",
+    " * <li>Update the corresponding file in dubbo-website repository.",
+    " */",
+    "public interface LoggerCodeConstants {",
+    "",
+    "    // Common module",
+    "    String COMMON_THREAD_POOL_EXHAUSTED = \"0-1\";",
+    "",
+    "    String COMMON_PROPERTY_TYPE_MISMATCH = \"0-2\";",
+    "",
+    "    String COMMON_CACHE_PATH_INACCESSIBLE = \"0-3\";",
+    "",
+    "    String COMMON_CACHE_MAX_FILE_SIZE_LIMIT_EXCEED = \"0-4\";",
+    "",
+    "    String COMMON_CACHE_MAX_ENTRY_COUNT_LIMIT_EXCEED = \"0-5\";",
+    "",
+    "    String COMMON_THREAD_INTERRUPTED_EXCEPTION = \"0-6\";",
+    ""
+   ]
+  },
+  {
+   "path": "dubbo-common/src/main/java/org/apache/dubbo/config/AbstractServiceConfig.java",
+   "startLine": 147,
+   "endLine": 170,
+   "terms": [
+    "communication",
+    "fastjson2",
+    "fastjson",
+    "hessian2",
+    "hessian",
+    "registration"
+   ],
+   "blobOid": "827fbb67357858eecc3ad8bd387ba2a7e4ccf95c",
+   "snippet": [
+    "     * For Dubbo SDK >= 3.2, <code>preferSerialization</code> takes precedence over <code>serialization</code>",
+    "     * <p>",
+    "     * Supports multiple values separated by commas, e.g., \"fastjson2,fastjson,hessian2\".",
+    "     */",
+    "    private String preferSerialization; // Default: fastjson2, hessian2",
+    "",
+    "    /**",
+    "     * Weather the service is export asynchronously",
+    "     * @deprecated",
+    "     * @see ModuleConfig#exportAsync",
+    "     */",
+    "    @Deprecated",
+    "    private Boolean exportAsync;",
+    "",
+    "    /**",
+    "     * used for thread pool isolation between services",
+    "     */",
+    "    private Executor executor;",
+    "",
+    "    /**",
+    "     * Payload max length.",
+    "     */",
+    "    private Integer payload;",
+    ""
+   ]
+  }
+ ]
+}

@@ -1,0 +1,119 @@
+{
+ "schemaVersion": 1,
+ "kind": "keyword",
+ "repo": "apache/dubbo",
+ "issue": 12237,
+ "title": "当dubbo使用nacos作为元数据中心时，服务下线无法清除nacos的配置",
+ "commitSha": "8a1c436ee8e7c00b4791116de25fbc3ac63f7aec",
+ "createdAt": "2026-12-29T23:00:13.718007Z",
+ "files": [
+  {
+   "path": "dubbo-registry/dubbo-registry-nacos/src/main/java/org/apache/dubbo/registry/nacos/util/NacosNamingServiceUtils.java",
+   "startLine": 13,
+   "endLine": 36,
+   "terms": [
+    "nacos",
+    "dubbo"
+   ],
+   "blobOid": "b5da08c54e6e4b64966102e28425142d3133c5cf",
+   "snippet": [
+    " * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.",
+    " * See the License for the specific language governing permissions and",
+    " * limitations under the License.",
+    " */",
+    "package org.apache.dubbo.registry.nacos.util;",
+    "",
+    "import org.apache.dubbo.common.URL;",
+    "import org.apache.dubbo.common.logger.ErrorTypeAwareLogger;",
+    "import org.apache.dubbo.common.logger.LoggerFactory;",
+    "import org.apache.dubbo.common.utils.UrlUtils;",
+    "import org.apache.dubbo.registry.client.DefaultServiceInstance;",
+    "import org.apache.dubbo.registry.client.ServiceInstance;",
+    "import org.apache.dubbo.registry.nacos.NacosConnectionManager;",
+    "import org.apache.dubbo.registry.nacos.NacosNamingServiceWrapper;",
+    "import org.apache.dubbo.rpc.model.ScopeModelUtil;",
+    "",
+    "import com.alibaba.nacos.api.naming.NamingService;",
+    "import com.alibaba.nacos.api.naming.pojo.Instance;",
+    "import com.alibaba.nacos.api.naming.utils.NamingUtils;",
+    "",
+    "import static com.alibaba.nacos.api.common.Constants.DEFAULT_GROUP;",
+    "import static org.apache.dubbo.common.constants.CommonConstants.GROUP_KEY;",
+    "",
+    "/**"
+   ]
+  },
+  {
+   "path": "dubbo-registry/dubbo-registry-nacos/src/main/java/org/apache/dubbo/registry/nacos/function/NacosFunction.java",
+   "startLine": 13,
+   "endLine": 36,
+   "terms": [
+    "nacos",
+    "dubbo"
+   ],
+   "blobOid": "defc243021a7aab88accec6b9d5ce62d84a47cf0",
+   "snippet": [
+    " * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.",
+    " * See the License for the specific language governing permissions and",
+    " * limitations under the License.",
+    " */",
+    "package org.apache.dubbo.registry.nacos.function;",
+    "",
+    "import java.util.function.Function;",
+    "",
+    "import com.alibaba.nacos.api.exception.NacosException;",
+    "",
+    "/**",
+    " * A function interface for action with {@link NacosException}",
+    " *",
+    " * @see Function",
+    " * @see NacosException",
+    " * @since 3.1.5",
+    " */",
+    "@FunctionalInterface",
+    "public interface NacosFunction<R> {",
+    "",
+    "    /**",
+    "     * Applies this function to the given argument.",
+    "     *",
+    "     * @return the function result"
+   ]
+  },
+  {
+   "path": "dubbo-registry/dubbo-registry-nacos/src/main/java/org/apache/dubbo/registry/nacos/function/NacosConsumer.java",
+   "startLine": 13,
+   "endLine": 36,
+   "terms": [
+    "nacos",
+    "dubbo"
+   ],
+   "blobOid": "34e3a24c87d403d247583976849a93c6d2ce5cff",
+   "snippet": [
+    " * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.",
+    " * See the License for the specific language governing permissions and",
+    " * limitations under the License.",
+    " */",
+    "package org.apache.dubbo.registry.nacos.function;",
+    "",
+    "import java.util.function.Function;",
+    "",
+    "import com.alibaba.nacos.api.exception.NacosException;",
+    "",
+    "/**",
+    " * A function interface for action with {@link NacosException}",
+    " *",
+    " * @see Function",
+    " * @see NacosException",
+    " * @since 3.1.5",
+    " */",
+    "@FunctionalInterface",
+    "public interface NacosConsumer {",
+    "",
+    "    /**",
+    "     * Applies this function to the given argument.",
+    "     *",
+    "     * @throws NacosException if met with any error"
+   ]
+  }
+ ]
+}

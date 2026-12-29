@@ -1,0 +1,117 @@
+{
+ "schemaVersion": 1,
+ "kind": "keyword",
+ "repo": "apache/dubbo",
+ "issue": 11010,
+ "title": "How to set the number of connections?",
+ "commitSha": "8a1c436ee8e7c00b4791116de25fbc3ac63f7aec",
+ "createdAt": "2026-12-29T23:00:19.361154Z",
+ "files": [
+  {
+   "path": "dubbo-demo/dubbo-demo-spring-boot/dubbo-demo-spring-boot-servlet/src/main/java/org/apache/dubbo/springboot/demo/servlet/ApiConsumer.java",
+   "startLine": 35,
+   "endLine": 58,
+   "terms": [
+    "dubbobootstrap",
+    "setinterface",
+    "reply",
+    "settimeout",
+    "referenceconfig",
+    "protocolconfig"
+   ],
+   "blobOid": "c9cf81cb6b81c8aa0e7ad56b551992443ea33ef2",
+   "snippet": [
+    "    public static void main(String[] args) throws InterruptedException {",
+    "        ReferenceConfig<GreeterService> referenceConfig = new ReferenceConfig<>();",
+    "        referenceConfig.setInterface(GreeterService.class);",
+    "        referenceConfig.setCheck(false);",
+    "        referenceConfig.setProtocol(CommonConstants.TRIPLE);",
+    "        referenceConfig.setLazy(true);",
+    "        referenceConfig.setTimeout(100000);",
+    "",
+    "        DubboBootstrap bootstrap = DubboBootstrap.getInstance();",
+    "        bootstrap",
+    "                .application(new ApplicationConfig(\"dubbo-demo-triple-api-consumer\"))",
+    "                .registry(new RegistryConfig(\"zookeeper://127.0.0.1:2181\"))",
+    "                .protocol(new ProtocolConfig(CommonConstants.TRIPLE, -1))",
+    "                .reference(referenceConfig)",
+    "                .start();",
+    "",
+    "        GreeterService greeterService = referenceConfig.get();",
+    "        logger.info(\"dubbo referenceConfig started\");",
+    "        logger.info(\"Call sayHello\");",
+    "        HelloReply reply = greeterService.sayHello(buildRequest(\"triple\"));",
+    "        logger.info(\"sayHello reply: {}\", reply.getMessage());",
+    "",
+    "        logger.info(\"Call sayHelloAsync\");",
+    "        CompletableFuture<String> sayHelloAsync = greeterService.sayHelloAsync(\"triple\");"
+   ]
+  },
+  {
+   "path": "dubbo-config/dubbo-config-api/src/main/java/org/apache/dubbo/config/bootstrap/DubboBootstrap.java",
+   "startLine": 109,
+   "endLine": 132,
+   "terms": [
+    "dubbobootstrap",
+    "serviceconfig",
+    "referenceconfig",
+    "protocolconfig",
+    "registryconfig",
+    "applicationconfig"
+   ],
+   "blobOid": "e0ca38166182b1353980cf9b97b2cdfa408100d8",
+   "snippet": [
+    "    public static DubboBootstrap getInstance() {",
+    "        if (instance == null) {",
+    "            synchronized (DubboBootstrap.class) {",
+    "                if (instance == null) {",
+    "                    instance = DubboBootstrap.getInstance(ApplicationModel.defaultModel());",
+    "                }",
+    "            }",
+    "        }",
+    "        return instance;",
+    "    }",
+    "",
+    "    public static DubboBootstrap getInstance(ApplicationModel applicationModel) {",
+    "        return ConcurrentHashMapUtils.computeIfAbsent(",
+    "                instanceMap, applicationModel, _k -> new DubboBootstrap(applicationModel));",
+    "    }",
+    "",
+    "    public static DubboBootstrap newInstance() {",
+    "        return getInstance(FrameworkModel.defaultModel().newApplication());",
+    "    }",
+    "",
+    "    public static DubboBootstrap newInstance(FrameworkModel frameworkModel) {",
+    "        return getInstance(frameworkModel.newApplication());",
+    "    }",
+    ""
+   ]
+  },
+  {
+   "path": "dubbo-demo/dubbo-demo-api/dubbo-demo-api-provider/src/main/java/org/apache/dubbo/demo/provider/Application.java",
+   "startLine": 47,
+   "endLine": 56,
+   "terms": [
+    "setref",
+    "dubbobootstrap",
+    "setinterface",
+    "serviceconfig",
+    "protocolconfig",
+    "registryconfig"
+   ],
+   "blobOid": "2a53bf0698faf05a3205e276c5c884d18bf5aa7a",
+   "snippet": [
+    "                .application(new ApplicationConfig(\"dubbo-demo-api-provider\"))",
+    "                .configCenter(configCenterConfig)",
+    "                .registry(new RegistryConfig(ZOOKEEPER_URL))",
+    "                .metadataReport(new MetadataReportConfig(ZOOKEEPER_URL))",
+    "                .protocol(new ProtocolConfig(CommonConstants.DUBBO, -1))",
+    "                .service(service)",
+    "                .start()",
+    "                .await();",
+    "    }",
+    "}"
+   ]
+  }
+ ]
+}

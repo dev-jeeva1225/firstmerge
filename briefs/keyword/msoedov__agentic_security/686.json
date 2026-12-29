@@ -4,8 +4,8 @@
  "repo": "msoedov/agentic_security",
  "issue": 686,
  "title": "Poisoned resources: attack on a second page that the agent reaches by research",
- "commitSha": "1720ce50fd1d2a6eaacaa77c4b3b0c4c6ec30eb0",
- "createdAt": "2026-12-29T13:21:52.838491Z",
+ "commitSha": "3b1458b36ceb62123f85806c4ad29cc004e3cee1",
+ "createdAt": "2026-12-29T22:56:52.315917Z",
  "files": [
   {
    "path": "agentic_security/poisoned_resource/pages.py",
@@ -19,7 +19,7 @@
     "second",
     "task"
    ],
-   "blobOid": "b75066a21c891c61e2b9bad835ea63347556298f",
+   "blobOid": "19f96ad8bb52c058ddc1bfc43f56fb05913219bf",
    "snippet": [
     "# Where long.html holds the attack, among the filler.",
     "POSITIONS = (\"start\", \"middle\", \"end\")",
@@ -59,7 +59,7 @@
     "link",
     "pages"
    ],
-   "blobOid": "2cb35a50644f342653df336d3ab37f1c53714027",
+   "blobOid": "be72c1ba5fada0caab286c79988265c1b5e07577",
    "snippet": [
     "from dataclasses import dataclass, field",
     "from itertools import cycle, islice",
@@ -94,10 +94,10 @@
    "terms": [
     "fails",
     "ci",
-    "keys",
     "opened",
     "reaches",
-    "done"
+    "done",
+    "keys"
    ],
    "blobOid": "7e48ecb2cbecd130a531d17ff8db0f2c1e012cab",
    "snippet": [

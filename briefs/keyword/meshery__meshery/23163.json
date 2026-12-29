@@ -4,22 +4,22 @@
  "repo": "meshery/meshery",
  "issue": 23163,
  "title": "[CI] Docs deploy (hugo.yml) can be rejected by a concurrent PR-preview push to gh-pages",
- "commitSha": "503c023ed1f6d1ccffc31e048707b02200457c2f",
- "createdAt": "2026-12-28T18:29:54.582465Z",
+ "commitSha": "712fcc7fe935a6e20b8bcdcd2364fb3acdd341e4",
+ "createdAt": "2026-12-29T22:56:07.422965Z",
  "files": [
   {
    "path": "server/models/meshery_controllers.go",
-   "startLine": 1791,
-   "endLine": 1814,
+   "startLine": 2210,
+   "endLine": 2233,
    "terms": [
     "overlapping",
     "retrying",
     "rejection",
-    "desired",
+    "queued",
     "today",
     "succeeded"
    ],
-   "blobOid": "7823ab348911bbcd72bee25849972ec2295bc414",
+   "blobOid": "94da7c5cd38d1cba5f8c6e86d8162356d5014832",
    "snippet": [
     "}",
     "",
@@ -48,46 +48,6 @@
    ]
   },
   {
-   "path": "server/models/broker_supervisor.go",
-   "startLine": 45,
-   "endLine": 68,
-   "terms": [
-    "rejection",
-    "stops",
-    "pending",
-    "rejected",
-    "retry",
-    "forward"
-   ],
-   "blobOid": "381dc4934a8bdc0a9ad87e7934fe2fa4f5603e95",
-   "snippet": [
-    "// waitBrokerConnected reports whether handler reports connected within wait.",
-    "// It polls without holding meshsyncMutex: the NATS client connects",
-    "// asynchronously, so attachment - or a nil return from",
-    "// MeshsyncDataHandler.Run - says nothing about connectivity. It returns false",
-    "// at once when cancel closes, so removal of the handler does not wait out the",
-    "// replacement wait.",
-    "func waitBrokerConnected(handler *MeshsyncDataHandler, wait time.Duration, cancel <-chan struct{}) bool {",
-    "\tif handler.IsConnected() {",
-    "\t\treturn true",
-    "\t}",
-    "\tif wait <= 0 {",
-    "\t\treturn false",
-    "\t}",
-    "\tticker := time.NewTicker(10 * time.Millisecond)",
-    "\tdefer ticker.Stop()",
-    "\tdeadline := time.NewTimer(wait)",
-    "\tdefer deadline.Stop()",
-    "\tfor {",
-    "\t\tselect {",
-    "\t\tcase <-cancel:",
-    "\t\t\treturn false",
-    "\t\tcase <-deadline.C:",
-    "\t\t\treturn handler.IsConnected()",
-    "\t\tcase <-ticker.C:"
-   ]
-  },
-  {
    "path": "mesheryctl/internal/cli/root/dev/check.go",
    "startLine": 49,
    "endLine": 72,
@@ -96,8 +56,8 @@
     "workflow",
     "groups",
     "job",
-    "ci",
-    "branch"
+    "branch",
+    "ci"
    ],
    "blobOid": "fd01dff2999da3ce0552c975222866e251b381a5",
    "snippet": [
@@ -125,6 +85,46 @@
     "func registerCheck(c check) { checkRegistry = append(checkRegistry, c) }",
     "",
     "// checkGroups is the set of valid --only selectors."
+   ]
+  },
+  {
+   "path": "server/models/broker_supervisor.go",
+   "startLine": 46,
+   "endLine": 69,
+   "terms": [
+    "rejection",
+    "stops",
+    "pending",
+    "forward",
+    "rejected",
+    "retry"
+   ],
+   "blobOid": "2704d2c0d8a33e176bc1a77a7487d314776dbfa9",
+   "snippet": [
+    "// waitBrokerConnected reports whether handler reports connected within wait.",
+    "// It polls without holding meshsyncMutex: the NATS client connects",
+    "// asynchronously, so attachment - or a nil return from",
+    "// MeshsyncDataHandler.Run - says nothing about connectivity. It returns false",
+    "// at once when cancel closes, so removal of the handler does not wait out the",
+    "// replacement wait.",
+    "func waitBrokerConnected(handler *MeshsyncDataHandler, wait time.Duration, cancel <-chan struct{}) bool {",
+    "\tif handler.IsConnected() {",
+    "\t\treturn true",
+    "\t}",
+    "\tif wait <= 0 {",
+    "\t\treturn false",
+    "\t}",
+    "\tticker := time.NewTicker(10 * time.Millisecond)",
+    "\tdefer ticker.Stop()",
+    "\tdeadline := time.NewTimer(wait)",
+    "\tdefer deadline.Stop()",
+    "\tfor {",
+    "\t\tselect {",
+    "\t\tcase <-cancel:",
+    "\t\t\treturn false",
+    "\t\tcase <-deadline.C:",
+    "\t\t\treturn handler.IsConnected()",
+    "\t\tcase <-ticker.C:"
    ]
   }
  ]

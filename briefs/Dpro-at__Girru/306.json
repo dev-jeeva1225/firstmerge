@@ -1,0 +1,48 @@
+{
+ "schemaVersion": 1,
+ "kind": "full",
+ "repo": "Dpro-at/Girru",
+ "issue": 306,
+ "title": "Translate Girru into French (fr)",
+ "commitSha": "b65c83d6dfce10207c9f0fffbeb10e67386471e5",
+ "promptVersion": "brief-1.1.0",
+ "provider": "gemini",
+ "model": "gemini-flash-lite-latest",
+ "createdAt": "2026-12-29T22:56:00.253477Z",
+ "issueUpdatedAt": "2026-12-28T15:11:27Z",
+ "summary": "The issue is about translating Girru into French (fr), adding locales/fr/ files and updating language metadata where necessary. The files involved include meta.json and screen settings in iOS or locale definitions.",
+ "files": [
+  {
+   "path": "packages/mobile/ios/App/Screens/SettingsScreens.swift",
+   "role": "read",
+   "startLine": 455,
+   "endLine": 465,
+   "why": "Shows where supported languages and their display names (such as French) are registered in the iOS app.",
+   "blobOid": "39a1c6a7092087853e00b5cdf96277ebd5714bde",
+   "snippet": [
+    "    /// The languages Girru has (locales/<code>/meta.json): code, own name, English name.",
+    "    /// `node scripts/i18n/phone.cjs --check` fails when this list and locales/ differ.",
+    "    static let languages: [(code: String, own: String, english: String)] = [",
+    "        (\"en\", \"English\", \"English\"),",
+    "        (\"ar\", \"العربية\", \"Arabic\"),",
+    "        (\"bn\", \"বাংলা\", \"Bengali\"),",
+    "        (\"de\", \"Deutsch\", \"German\"),",
+    "        (\"es\", \"Español\", \"Spanish\"),",
+    "        (\"fa\", \"فارسی\", \"Persian\"),",
+    "        (\"fil\", \"Filipino\", \"Filipino\"),",
+    "        (\"fr\", \"Français\", \"French\"),"
+   ]
+  }
+ ],
+ "flow": [
+  "Identify the target language code 'fr' and its metadata.",
+  "Copy English locale files to the new French locale directory.",
+  "Translate the values in the JSON files while keeping keys and placeholders intact."
+ ],
+ "steps": [
+  "Choose one of the untranslated areas listed in the issue description.",
+  "Copy the corresponding JSON files from locales/en/ to locales/fr/.",
+  "Translate only the text values in the copied files, preserving all keys and placeholders.",
+  "Verify your translations against the original English source files."
+ ]
+}

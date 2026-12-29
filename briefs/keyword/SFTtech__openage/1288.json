@@ -1,0 +1,122 @@
+{
+ "schemaVersion": 1,
+ "kind": "keyword",
+ "repo": "SFTtech/openage",
+ "issue": 1288,
+ "title": "Age of Empires 1: Definitive Edition new features support",
+ "commitSha": "af7221561d5dcf419f1aae50df3dbaee0aa1d774",
+ "createdAt": "2026-12-29T22:58:30.382561Z",
+ "files": [
+  {
+   "path": "openage/convert/processor/conversion/de1/processor.py",
+   "startLine": 1,
+   "endLine": 24,
+   "terms": [
+    "de1",
+    "ro",
+    "empires",
+    "ror",
+    "de",
+    "formats"
+   ],
+   "blobOid": "4fe561e384f76d2b1ce976c19cc8eef6b4b689e4",
+   "snippet": [
+    "# Copyright 2021-2024 the openage authors. See copying.md for legal info.",
+    "",
+    "\"\"\"",
+    "Convert data from DE1 to openage formats.",
+    "\"\"\"",
+    "",
+    "from __future__ import annotations",
+    "",
+    "import typing",
+    "",
+    "from .....log import info",
+    "from ....entity_object.conversion.aoc.genie_graphic import GenieGraphic",
+    "from ....entity_object.conversion.aoc.genie_object_container import GenieObjectContainer",
+    "from ....service.debug_info import debug_converter_object_groups, debug_converter_objects",
+    "from ....service.read.nyan_api_loader import load_api",
+    "from ..aoc.processor import AoCProcessor",
+    "from ..ror.nyan_subprocessor import RoRNyanSubprocessor",
+    "from ..ror.pregen_subprocessor import RoRPregenSubprocessor",
+    "from ..ror.processor import RoRProcessor",
+    "from .media_subprocessor import DE1MediaSubprocessor",
+    "from .modpack_subprocessor import DE1ModpackSubprocessor",
+    "",
+    "if typing.TYPE_CHECKING:",
+    "    from argparse import Namespace"
+   ]
+  },
+  {
+   "path": "libopenage/gamestate/api/util.h",
+   "startLine": 15,
+   "endLine": 29,
+   "terms": [
+    "blob",
+    "ttech",
+    "sf",
+    "sfttech",
+    "master",
+    "github"
+   ],
+   "blobOid": "a33b57de0a4cd25cc3afd3ecabdcf2801eda906f",
+   "snippet": [
+    " * Get the file path from a reference in \\p file member of a nyan object.",
+    " *",
+    " * File references in \\p file members can be relative (to the nyan object)",
+    " * or absolute (relative to a modpack mount folder). See",
+    " * https://github.com/SFTtech/openage/blob/master/doc/media/openage/file_referencing.md",
+    " * for more info.",
+    " *",
+    " * @param obj nyan object where the file reference is stored.",
+    " * @param path File reference (relative or absolute).",
+    " *",
+    " * @return Relative file path from the modpack root folder.",
+    " */",
+    "const std::string resolve_file_path(const nyan::Object &obj, const std::string &path);",
+    "",
+    "} // namespace openage::gamestate::api"
+   ]
+  },
+  {
+   "path": "openage/convert/tool/driver.py",
+   "startLine": 152,
+   "endLine": 175,
+   "terms": [
+    "taken",
+    "de1",
+    "ro",
+    "empires",
+    "ror",
+    "edition"
+   ],
+   "blobOid": "e7bb3ca0278554a86743624d229b6bfcc306072e",
+   "snippet": [
+    "    game_edition = game_version.edition",
+    "    game_expansions = game_version.expansions",
+    "",
+    "    if game_edition.game_id == \"ROR\":",
+    "        from ..processor.conversion.ror.processor import RoRProcessor",
+    "",
+    "        return RoRProcessor",
+    "",
+    "    if game_edition.game_id == \"AOE1DE\":",
+    "        from ..processor.conversion.de1.processor import DE1Processor",
+    "",
+    "        return DE1Processor",
+    "",
+    "    if game_edition.game_id == \"AOC\":",
+    "        from ..processor.conversion.aoc.processor import AoCProcessor",
+    "",
+    "        return AoCProcessor",
+    "",
+    "    if game_edition.game_id == \"AOCDEMO\":",
+    "        # treat the demo as AoC during conversion",
+    "        # TODO: maybe introduce a config parameter for this purpose?",
+    "        game_edition.game_id = \"AOC\"",
+    "        from ..processor.conversion.aoc_demo.processor import DemoProcessor",
+    ""
+   ]
+  }
+ ]
+}

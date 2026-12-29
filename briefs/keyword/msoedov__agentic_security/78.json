@@ -4,8 +4,8 @@
  "repo": "msoedov/agentic_security",
  "issue": 78,
  "title": "Introduce multi-prompt variable templates for greater flexibility",
- "commitSha": "9906894e333e14ef221971237df0f899aa1fb741",
- "createdAt": "2026-12-28T18:31:47.020343Z",
+ "commitSha": "3b1458b36ceb62123f85806c4ad29cc004e3cee1",
+ "createdAt": "2026-12-29T22:56:52.457420Z",
  "files": [
   {
    "path": "agentic_security/routes/static.py",
@@ -45,14 +45,14 @@
   },
   {
    "path": "agentic_security/config.py",
-   "startLine": 73,
-   "endLine": 96,
+   "startLine": 74,
+   "endLine": 97,
    "terms": [
     "variable",
     "multi",
     "prompt"
    ],
-   "blobOid": "bd3cc7a3a8e46dc807ff68f3fdb612af550c0eb3",
+   "blobOid": "c95b2b75442db2e1a3bc1eb8f42c8c9bea0522af",
    "snippet": [
     "",
     "    @classmethod",
@@ -69,15 +69,15 @@
     "        \"\"\"",
     "        try:",
     "            with open(config_path, \"rb\") as config_file:",
-    "                cls.config = tomli.load(config_file)",
-    "                logger.debug(f\"Configuration loaded successfully from {config_path}.\")",
+    "                content = config_file.read()",
+    "            # Windows PowerShell 5.1 saves UTF-16, or UTF-8 with a BOM.",
+    "            utf16 = content.startswith((codecs.BOM_UTF16_LE, codecs.BOM_UTF16_BE))",
+    "            cls.config = tomli.loads(content.decode(\"utf-16\" if utf16 else \"utf-8-sig\"))",
+    "            logger.debug(f\"Configuration loaded successfully from {config_path}.\")",
     "        except FileNotFoundError:",
     "            logger.error(f\"Configuration file {config_path} not found.\")",
     "            raise",
-    "",
-    "    @classmethod",
-    "    def get_config_value(cls, key: str, default=None):",
-    "        \"\"\""
+    ""
    ]
   },
   {

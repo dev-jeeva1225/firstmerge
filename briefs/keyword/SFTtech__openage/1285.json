@@ -1,0 +1,116 @@
+{
+ "schemaVersion": 1,
+ "kind": "keyword",
+ "repo": "SFTtech/openage",
+ "issue": 1285,
+ "title": "DDS parsing and exporting",
+ "commitSha": "af7221561d5dcf419f1aae50df3dbaee0aa1d774",
+ "createdAt": "2026-12-29T22:58:30.824875Z",
+ "files": [
+  {
+   "path": "openage/convert/processor/export/media_exporter.py",
+   "startLine": 16,
+   "endLine": 39,
+   "terms": [
+    "dds",
+    "exporting",
+    "compression",
+    "archive",
+    "ext",
+    "png"
+   ],
+   "blobOid": "dc825d985ba5bcbfebcbd8c6bfcb1c933e80f460",
+   "snippet": [
+    "from io import BytesIO",
+    "from threading import Condition",
+    "from time import monotonic",
+    "",
+    "from openage.convert.entity_object.export.texture import Texture",
+    "from openage.convert.service import debug_info",
+    "from openage.convert.service.export.load_media_cache import load_media_cache",
+    "from openage.convert.value_object.read.media.blendomatic import Blendomatic",
+    "from openage.convert.value_object.read.media_types import MediaType",
+    "from openage.log import dbg, get_loglevel, info",
+    "from openage.util.strings import format_progress",
+    "",
+    "if typing.TYPE_CHECKING:",
+    "    from argparse import Namespace",
+    "",
+    "    from openage.convert.entity_object.export.media_export_request import MediaExportRequest",
+    "    from openage.convert.value_object.init.game_version import GameVersion",
+    "    from openage.convert.value_object.read.media.colortable import ColorTable",
+    "    from openage.util.dll import DllDirectoryManager",
+    "    from openage.util.fslike.path import Path",
+    "",
+    "",
+    "class MediaExporter:",
+    "    \"\"\""
+   ]
+  },
+  {
+   "path": "openage/convert/tool/subtool/acquire_sourcedir.py",
+   "startLine": 36,
+   "endLine": 59,
+   "terms": [
+    "registry",
+    "tc",
+    "archive",
+    "org",
+    "common",
+    "https"
+   ],
+   "blobOid": "e3d7855abb473b413e631dba0e3cb01b28ddbf01",
+   "snippet": [
+    "REGISTRY_SUFFIX_AOK = \"Age of Empires\\\\2.0\"",
+    "REGISTRY_SUFFIX_TC = \"Age of Empires II: The Conquerors Expansion\\\\1.0\"",
+    "MACOS_DATA_SUBDIR = \"AgeOfEmpires2Data\"",
+    "",
+    "TRIAL_URL = \"https://archive.org/download/AgeOfEmpiresIiTheConquerorsDemo/Age2XTrial.exe\"",
+    "",
+    "",
+    "def expand_relative_path(path: str) -> str:",
+    "    \"\"\"Expand relative path to an absolute one, including abbreviations like",
+    "    ~ and environment variables\"\"\"",
+    "    return os.path.realpath(os.path.expandvars(os.path.expanduser(path)))",
+    "",
+    "",
+    "def prompt(msg: str, answer: bool | None = None) -> bool:",
+    "    \"\"\"",
+    "    Ask the user a yes/no question.",
+    "",
+    "    :param msg: Message to display.",
+    "    :param answer: Pre-determined answer (optional).",
+    "    \"\"\"",
+    "    while answer is None:",
+    "        print(f\"  {msg} [Y/n]\")",
+    "",
+    "        user_selection = input(\"> \")"
+   ]
+  },
+  {
+   "path": "openage/__main__.py",
+   "startLine": 188,
+   "endLine": 196,
+   "terms": [
+    "org",
+    "common",
+    "https",
+    "cython",
+    "implementation",
+    "parser"
+   ],
+   "blobOid": "3aa9f4dca8cceefd2e509684603a8406b529221e",
+   "snippet": [
+    "",
+    "",
+    "if __name__ == \"__main__\":",
+    "    # Required for Windows executables (and apparently macOS too)",
+    "    # https://docs.python.org/3/library/multiprocessing.html#multiprocessing.freeze_support",
+    "    # https://pyinstaller.org/en/latest/common-issues-and-pitfalls.html#multi-processing",
+    "    multiprocessing.freeze_support()",
+    "",
+    "    sys.exit(main())"
+   ]
+  }
+ ]
+}

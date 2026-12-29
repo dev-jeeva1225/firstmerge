@@ -4,8 +4,8 @@
  "repo": "apache/seatunnel",
  "issue": 10359,
  "title": "[Feature][Connector] Add Informix CDC Connector",
- "commitSha": "5f9c6d42c13ead3ba0854e170fa00ba8ac2e02ae",
- "createdAt": "2026-12-29T04:18:43.912044Z",
+ "commitSha": "cbf19e442dfe067dda266656a24231cbc172f6e9",
+ "createdAt": "2026-12-29T22:57:27.168899Z",
  "files": [
   {
    "path": "seatunnel-cli/seatunnel_cli/agents.py",
@@ -59,7 +59,7 @@
     "examples",
     "vs"
    ],
-   "blobOid": "5cc6c1717f5940490197a9599c122b39b1821f36",
+   "blobOid": "1aaec8a02ce050b625d2ffe31b7ca6616d0ec569",
    "snippet": [
     "def _connector_lookup_key(name: str) -> str:",
     "    \"\"\"Reduce a connector name to what is the same across spellings.",

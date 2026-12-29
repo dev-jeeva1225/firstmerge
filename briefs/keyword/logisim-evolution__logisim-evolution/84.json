@@ -4,8 +4,8 @@
  "repo": "logisim-evolution/logisim-evolution",
  "issue": 84,
  "title": "Test Ghdl support",
- "commitSha": "8c6ad1bcb4e8a84c871d218990b968cdfa5163a2",
- "createdAt": "2026-12-28T18:32:38.990179Z",
+ "commitSha": "00976840768ea0254adc6d0d610549afd640fed8",
+ "createdAt": "2026-12-29T22:57:00.735638Z",
  "files": [
   {
    "path": "src/main/java/com/cburch/logisim/gui/log/Model.java",
@@ -59,7 +59,7 @@
     "components",
     "supported"
    ],
-   "blobOid": "a75d50aad4669162488f3f8d13da8b1e7ed26ef4",
+   "blobOid": "267da6ba6e030536de5360e90bfb453d29ce5e3b",
    "snippet": [
     "/*",
     " * Logisim-evolution - digital logic design tool and simulator",

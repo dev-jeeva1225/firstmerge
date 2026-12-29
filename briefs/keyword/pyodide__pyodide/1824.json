@@ -1,0 +1,123 @@
+{
+ "schemaVersion": 1,
+ "kind": "keyword",
+ "repo": "pyodide/pyodide",
+ "issue": 1824,
+ "title": "Re-use selenium browser cache for tests",
+ "commitSha": "73b596718bcdfd87fd56a08aef3c6e49d5cf8cb6",
+ "createdAt": "2026-12-29T22:58:26.907327Z",
+ "files": [
+  {
+   "path": "src/core/pyproxy.ts",
+   "startLine": 314,
+   "endLine": 337,
+   "terms": [
+    "among",
+    "indicate",
+    "reasons",
+    "selenium",
+    "those",
+    "faster"
+   ],
+   "blobOid": "d8dedaa6344ee5007bb574b5fdd04c7ca7c8b8e7",
+   "snippet": [
+    "  }",
+    "  let proxy = new Proxy(target, handlers);",
+    "  if (!isAlias && gcRegister) {",
+    "    // we need to register only once for a set of aliases. we can't register the",
+    "    // proxy directly since that isn't shared between aliases. The aliases all",
+    "    // share $$ so we can register that. They also need access to the data in",
+    "    // $$, but we can't use $$ itself as the held object since that would keep",
+    "    // $$ from being gc'd ever. So we make a copy. To prevent double free, we",
+    "    // have to be careful to unregister when we destroy.",
+    "    gc_register_proxy(shared);",
+    "  }",
+    "  if (!isAlias) {",
+    "    trace_pyproxy_alloc(proxy);",
+    "  }",
+    "  const attrs = { shared, props };",
+    "  target[pyproxyAttrsSymbol] = attrs;",
+    "  return proxy;",
+    "}",
+    "Module.pyproxy_new = pyproxy_new;",
+    "",
+    "function gc_register_proxy(shared: PyProxyShared) {",
+    "  // Originally this said shared_copy = Object.assign({}, shared) but this",
+    "  // version is 100 times faster. Bizarrely, that call to Object.assign",
+    "  // accounted for over 20% of PyProxy creation time."
+   ]
+  },
+  {
+   "path": "benchmark/benchmark.py",
+   "startLine": 213,
+   "endLine": 228,
+   "terms": [
+    "selenium",
+    "results",
+    "browser",
+    "re",
+    "time",
+    "each"
+   ],
+   "blobOid": "439ca260f986e823687c56d6249b38f00a21dcb4",
+   "snippet": [
+    "                    selenium_backends[browser_name].set_script_timeout(timeout)",
+    "                    # pre-load packages to exclude loading time from the benchmark",
+    "                    selenium_backends[browser_name].load_package([\"numpy\"])",
+    "",
+    "                results[benchmark_name] = run_all(selenium_backends, content)",
+    "                print_entry(benchmark_name, results[benchmark_name])",
+    "            finally:",
+    "                for selenium in selenium_backends.values():",
+    "                    selenium.driver.quit()",
+    "",
+    "    output.parent.mkdir(exist_ok=True, parents=True)",
+    "    output.write_text(json.dumps(results))",
+    "",
+    "",
+    "if __name__ == \"__main__\":",
+    "    main()"
+   ]
+  },
+  {
+   "path": "packages/scipy/scipy-conftest.py",
+   "startLine": 24,
+   "endLine": 47,
+   "terms": [
+    "least",
+    "still",
+    "tests",
+    "shared",
+    "uses",
+    "since"
+   ],
+   "blobOid": "670a13c988bc373360475416a766f0bdc60d687e",
+   "snippet": [
+    "tests_to_mark = [",
+    "    (",
+    "        \"test_odeint_jac\\\\.py\",",
+    "        skip,",
+    "        \"test module removed: uses Fortran extension not built for WASM\",",
+    "    ),",
+    "    (",
+    "        \"io/tests/test_fortran\\\\.py\",",
+    "        skip,",
+    "        \"test module removed: uses Fortran extension not built for WASM\",",
+    "    ),",
+    "    # scipy/_lib/tests",
+    "    (",
+    "        \"test__threadsafety.py::test_parallel_threads\",",
+    "        xfail,",
+    "        thread_msg,",
+    "    ),",
+    "    (\"test__threadsafety.py::test_parallel_threads\", xfail, thread_msg),",
+    "    (\"test__util.py::test_pool\", xfail, process_msg),",
+    "    (\"test__util.py::test_mapwrapper_parallel\", xfail, process_msg),",
+    "    (\"test__util.py::test__workers_wrapper\", xfail, process_msg),",
+    "    (\"test_ccallback.py::test_threadsafety\", xfail, thread_msg),",
+    "    (\"test_import_cycles.py::test_modules_importable\", xfail, process_msg),",
+    "    (\"test_import_cycles.py::test_public_modules_importable\", xfail, process_msg),"
+   ]
+  }
+ ]
+}

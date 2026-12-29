@@ -4,8 +4,8 @@
  "repo": "apache/seatunnel",
  "issue": 8388,
  "title": "[Demos-Collection] Collecting Use Case Demos for Apache SeaTunnel",
- "commitSha": "5f9c6d42c13ead3ba0854e170fa00ba8ac2e02ae",
- "createdAt": "2026-12-29T04:18:28.944752Z",
+ "commitSha": "cbf19e442dfe067dda266656a24231cbc172f6e9",
+ "createdAt": "2026-12-29T22:57:22.433763Z",
  "files": [
   {
    "path": "seatunnel-cli/seatunnel_cli/agents.py",
@@ -59,7 +59,7 @@
     "examples",
     "cj"
    ],
-   "blobOid": "c27f2cc907be4f03156b9251696c203eae65a9ac",
+   "blobOid": "df04d499278a6372e1deb5dbec0c5f0769ffa55c",
    "snippet": [
     "        \"to judge whether the information is present, even if the exact option \"",
     "        \"key name is not mentioned.\\n\\n\"",
@@ -99,7 +99,7 @@
     "localhost",
     "cj"
    ],
-   "blobOid": "5cc6c1717f5940490197a9599c122b39b1821f36",
+   "blobOid": "1aaec8a02ce050b625d2ffe31b7ca6616d0ec569",
    "snippet": [
     "",
     "",

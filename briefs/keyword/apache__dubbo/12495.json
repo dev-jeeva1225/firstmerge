@@ -1,0 +1,122 @@
+{
+ "schemaVersion": 1,
+ "kind": "keyword",
+ "repo": "apache/dubbo",
+ "issue": 12495,
+ "title": "UNIMPLEMENTED : invalid content-type: application/json  triple rpc protocol . even choose the hessian2 serialzation . still doesn't work.",
+ "commitSha": "8a1c436ee8e7c00b4791116de25fbc3ac63f7aec",
+ "createdAt": "2026-12-29T22:59:33.634707Z",
+ "files": [
+  {
+   "path": "dubbo-rpc/dubbo-rpc-triple/src/main/java/org/apache/dubbo/rpc/protocol/tri/TripleContentType.java",
+   "startLine": 44,
+   "endLine": 67,
+   "terms": [
+    "hessian2",
+    "hessian",
+    "invalid",
+    "json",
+    "content",
+    "call"
+   ],
+   "blobOid": "6bd3bf57e3b5e3454f8ba8bf40772fd66cbc89b7",
+   "snippet": [
+    "    public static final TripleContentType JSON = new TripleContentType(new MediaType(\"application\", \"grpc+json\"));",
+    "    public static final TripleContentType WRAPPER =",
+    "            new TripleContentType(new MediaType(\"application\", \"triple+wrapper\"));",
+    "    public static final TripleContentType HESSIAN2 =",
+    "            new TripleContentType(new MediaType(\"application\", \"triple+hessian2\"));",
+    "    public static final TripleContentType HTTP_PROTO = new TripleContentType(MediaType.APPLICATION_PROTO);",
+    "    public static final TripleContentType HTTP_JSON = new TripleContentType(MediaType.APPLICATION_JSON);",
+    "",
+    "    private static final String CUSTOM = \"application/vnd.triple.\";",
+    "    private static final Pattern CODEC_NAME = Pattern.compile(\"[a-z][a-z0-9-]{0,47}\");",
+    "    private static final Pattern EXPLICIT_WRAPPER = Pattern.compile(",
+    "            \"application/triple\\\\+wrapper(?:[ \\\\t]*;[ \\\\t]*serialization[ \\\\t]*=[ \\\\t]*(?:hessian[24]|\\\"hessian[24]\\\"))?\");",
+    "    public static final String REQUEST_TYPE = \"tri.content-type\";",
+    "    public static final String ACCEPTED_TYPES = \"tri.content-types\";",
+    "    public static final String HTTP_VERSION = \"tri.http-version\";",
+    "    private static final String PROVIDER = \"tri.provider.content-types\";",
+    "    private static final String PROTOCOL = \"tri.protocol.content-types\";",
+    "    private static final Pattern UTF8 = Pattern.compile(\"charset[ \\t]*=[ \\t]*(?:utf-?8|\\\"utf-?8\\\")\");",
+    "    private final MediaType mediaType;",
+    "    private final String codecKey;",
+    "",
+    "    private TripleContentType(MediaType mediaType) {",
+    "        this(mediaType, null);",
+    "    }"
+   ]
+  },
+  {
+   "path": "dubbo-rpc/dubbo-rpc-triple/src/main/java/org/apache/dubbo/rpc/protocol/tri/ReflectionPackableMethod.java",
+   "startLine": 27,
+   "endLine": 50,
+   "terms": [
+    "hessian2",
+    "hessian",
+    "even",
+    "content",
+    "call",
+    "build"
+   ],
+   "blobOid": "a249e21547cc875ddfe63f85d44d09228d3bcd96",
+   "snippet": [
+    "import org.apache.dubbo.rpc.model.Pack;",
+    "import org.apache.dubbo.rpc.model.PackableMethod;",
+    "import org.apache.dubbo.rpc.model.UnPack;",
+    "import org.apache.dubbo.rpc.model.WrapperUnPack;",
+    "import org.apache.dubbo.rpc.protocol.tri.call.SerializedRequest;",
+    "",
+    "import java.io.ByteArrayInputStream;",
+    "import java.io.ByteArrayOutputStream;",
+    "import java.io.IOException;",
+    "import java.io.InputStream;",
+    "import java.io.OutputStream;",
+    "import java.lang.reflect.ParameterizedType;",
+    "import java.lang.reflect.Type;",
+    "import java.util.Collection;",
+    "import java.util.Collections;",
+    "import java.util.Iterator;",
+    "import java.util.stream.Stream;",
+    "",
+    "import com.google.protobuf.CodedOutputStream;",
+    "import com.google.protobuf.Message;",
+    "",
+    "import static org.apache.dubbo.common.constants.CommonConstants.$ECHO;",
+    "import static org.apache.dubbo.common.utils.ProtobufUtils.isProtobufClass;",
+    ""
+   ]
+  },
+  {
+   "path": "dubbo-common/src/main/java/org/apache/dubbo/common/constants/CommonConstants.java",
+   "startLine": 788,
+   "endLine": 802,
+   "terms": [
+    "hessian2",
+    "hessian",
+    "mesh",
+    "json",
+    "call",
+    "consumer"
+   ],
+   "blobOid": "81c0ebc9645897ac5e3dd425e9895f91130a2eaa",
+   "snippet": [
+    "        String DUBBO_DEFAULT_REMOTING_SERIALIZATION_PROPERTY = \"DUBBO_DEFAULT_SERIALIZATION\";",
+    "",
+    "        String DUBBO_HESSIAN_ALLOW_NON_SERIALIZABLE = \"dubbo.hessian.allowNonSerializable\";",
+    "",
+    "        String DUBBO_HESSIAN_WHITELIST = \"dubbo.application.hessian2.whitelist\";",
+    "",
+    "        String DUBBO_HESSIAN_ALLOW = \"dubbo.application.hessian2.allow\";",
+    "",
+    "        String DUBBO_HESSIAN_DENY = \"dubbo.application.hessian2.deny\";",
+    "",
+    "        String DUBBO_MANUAL_REGISTER_KEY = \"dubbo.application.manual-register\";",
+    "",
+    "        String DUBBO2_COMPACT_ENABLE = \"dubbo.compact.enable\";",
+    "    }",
+    "}"
+   ]
+  }
+ ]
+}

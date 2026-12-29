@@ -1,0 +1,91 @@
+{
+ "schemaVersion": 1,
+ "kind": "keyword",
+ "repo": "SFTtech/openage",
+ "issue": 242,
+ "title": "Support Vulkan graphics API",
+ "commitSha": "af7221561d5dcf419f1aae50df3dbaee0aa1d774",
+ "createdAt": "2026-12-29T22:58:32.564952Z",
+ "files": [
+  {
+   "path": "libopenage/gamestate/api/util.h",
+   "startLine": 15,
+   "endLine": 29,
+   "terms": [
+    "blob",
+    "ttech",
+    "sf",
+    "sfttech",
+    "master",
+    "github"
+   ],
+   "blobOid": "a33b57de0a4cd25cc3afd3ecabdcf2801eda906f",
+   "snippet": [
+    " * Get the file path from a reference in \\p file member of a nyan object.",
+    " *",
+    " * File references in \\p file members can be relative (to the nyan object)",
+    " * or absolute (relative to a modpack mount folder). See",
+    " * https://github.com/SFTtech/openage/blob/master/doc/media/openage/file_referencing.md",
+    " * for more info.",
+    " *",
+    " * @param obj nyan object where the file reference is stored.",
+    " * @param path File reference (relative or absolute).",
+    " *",
+    " * @return Relative file path from the modpack root folder.",
+    " */",
+    "const std::string resolve_file_path(const nyan::Object &obj, const std::string &path);",
+    "",
+    "} // namespace openage::gamestate::api"
+   ]
+  },
+  {
+   "path": "openage/nyan/__init__.py",
+   "startLine": 1,
+   "endLine": 6,
+   "terms": [
+    "ttech",
+    "sf",
+    "sfttech",
+    "github",
+    "com",
+    "https"
+   ],
+   "blobOid": "1bf3db914f74846efaa94d51ab73d4071cd29e1f",
+   "snippet": [
+    "# Copyright 2022-2022 the openage authors. See copying.md for legal info.",
+    "",
+    "\"\"\"",
+    "Nyan-compatible object creation and export for use with",
+    "https://github.com/SFTtech/nyan",
+    "\"\"\""
+   ]
+  },
+  {
+   "path": "libopenage/renderer/opengl/renderer.h",
+   "startLine": 73,
+   "endLine": 83,
+   "terms": [
+    "khronos",
+    "www",
+    "org",
+    "https",
+    "stuff",
+    "interface"
+   ],
+   "blobOid": "751af7cacca02f0a8b4872d811ea13f9944ce414",
+   "snippet": [
+    "\t///",
+    "\t/// This VAO has to be bound at the start of a render pass to ensure",
+    "\t/// that bufferless quad geometry can be drawn without errors. Drawing a",
+    "\t/// bufferless quad requires any VAO to be bound",
+    "\t/// see https://www.khronos.org/opengl/wiki/Vertex_Rendering#Causes_of_rendering_failure",
+    "\tstd::shared_ptr<GlVertexArray> shared_quad_vao;",
+    "};",
+    "",
+    "} // namespace opengl",
+    "} // namespace renderer",
+    "} // namespace openage"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,116 @@
+{
+ "schemaVersion": 1,
+ "kind": "keyword",
+ "repo": "apache/dubbo",
+ "issue": 8633,
+ "title": "[CodeReview 3.0] Dubbo in spring",
+ "commitSha": "8a1c436ee8e7c00b4791116de25fbc3ac63f7aec",
+ "createdAt": "2026-12-29T23:00:54.068416Z",
+ "files": [
+  {
+   "path": "dubbo-config/dubbo-config-spring/src/main/java/org/apache/dubbo/config/spring/context/annotation/DubboComponentScanRegistrar.java",
+   "startLine": 68,
+   "endLine": 91,
+   "terms": [
+    "getpackagestoscan",
+    "registerserviceannotationpostprocessor",
+    "dubbocomponentscanregistrar",
+    "importing",
+    "importingclassmetadata",
+    "registerbeandefinitions"
+   ],
+   "blobOid": "13c746faac25359c78ba3eaf1cc42d267c811aaf",
+   "snippet": [
+    "     * @param packagesToScan packages to scan without resolving placeholders",
+    "     * @param registry       {@link BeanDefinitionRegistry}",
+    "     * @since 2.5.8",
+    "     */",
+    "    private void registerServiceAnnotationPostProcessor(Set<String> packagesToScan, BeanDefinitionRegistry registry) {",
+    "",
+    "        BeanDefinitionBuilder builder = rootBeanDefinition(SpringCompatUtils.serviceAnnotationPostProcessor());",
+    "        builder.addConstructorArgValue(packagesToScan);",
+    "        builder.setRole(BeanDefinition.ROLE_INFRASTRUCTURE);",
+    "        AbstractBeanDefinition beanDefinition = builder.getBeanDefinition();",
+    "        BeanDefinitionReaderUtils.registerWithGeneratedName(beanDefinition, registry);",
+    "    }",
+    "",
+    "    private Set<String> getPackagesToScan(AnnotationMetadata metadata) {",
+    "        // get from @DubboComponentScan",
+    "        Set<String> packagesToScan =",
+    "                getPackagesToScan0(metadata, DubboComponentScan.class, \"basePackages\", \"basePackageClasses\");",
+    "",
+    "        // get from @EnableDubbo, compatible with spring 3.x",
+    "        if (packagesToScan.isEmpty()) {",
+    "            packagesToScan =",
+    "                    getPackagesToScan0(metadata, EnableDubbo.class, \"scanBasePackages\", \"scanBasePackageClasses\");",
+    "        }",
+    ""
+   ]
+  },
+  {
+   "path": "dubbo-config/dubbo-config-spring/src/main/java/org/apache/dubbo/config/spring/context/annotation/DubboConfigConfigurationRegistrar.java",
+   "startLine": 34,
+   "endLine": 42,
+   "terms": [
+    "importing",
+    "importingclassmetadata",
+    "dubboconfigconfigurationregistrar",
+    "registerbeandefinitions",
+    "annotationmetadata",
+    "dubbospringinitializer"
+   ],
+   "blobOid": "908800a001c75e8993e761ca57ea245fa9384bb9",
+   "snippet": [
+    " */",
+    "public class DubboConfigConfigurationRegistrar implements ImportBeanDefinitionRegistrar {",
+    "",
+    "    @Override",
+    "    public void registerBeanDefinitions(AnnotationMetadata importingClassMetadata, BeanDefinitionRegistry registry) {",
+    "        // initialize dubbo beans",
+    "        DubboSpringInitializer.initialize(registry);",
+    "    }",
+    "}"
+   ]
+  },
+  {
+   "path": "dubbo-config/dubbo-config-spring/src/main/java/org/apache/dubbo/config/spring/context/annotation/ConfigurationBeanBindingsRegister.java",
+   "startLine": 33,
+   "endLine": 56,
+   "terms": [
+    "importing",
+    "importingclassmetadata",
+    "registerbeandefinitions",
+    "annotationmetadata",
+    "beandefinitionregistry",
+    "definitions"
+   ],
+   "blobOid": "b82a303b77da419439f7b5ae2cd433aeb9c5673b",
+   "snippet": [
+    "",
+    "    private ConfigurableEnvironment environment;",
+    "",
+    "    @Override",
+    "    public void registerBeanDefinitions(AnnotationMetadata importingClassMetadata, BeanDefinitionRegistry registry) {",
+    "",
+    "        AnnotationAttributes attributes = AnnotationAttributes.fromMap(",
+    "                importingClassMetadata.getAnnotationAttributes(EnableConfigurationBeanBindings.class.getName()));",
+    "",
+    "        AnnotationAttributes[] annotationAttributes = attributes.getAnnotationArray(\"value\");",
+    "",
+    "        ConfigurationBeanBindingRegistrar registrar = new ConfigurationBeanBindingRegistrar();",
+    "",
+    "        registrar.setEnvironment(environment);",
+    "",
+    "        for (AnnotationAttributes element : annotationAttributes) {",
+    "            registrar.registerConfigurationBeanDefinitions(element, registry);",
+    "        }",
+    "    }",
+    "",
+    "    @Override",
+    "    public void setEnvironment(Environment environment) {",
+    "        Assert.isInstanceOf(ConfigurableEnvironment.class, environment);",
+    "        this.environment = (ConfigurableEnvironment) environment;"
+   ]
+  }
+ ]
+}

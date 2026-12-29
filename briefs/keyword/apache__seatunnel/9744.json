@@ -4,8 +4,8 @@
  "repo": "apache/seatunnel",
  "issue": 9744,
  "title": "[Feature][Core] Support define all nested types",
- "commitSha": "5f9c6d42c13ead3ba0854e170fa00ba8ac2e02ae",
- "createdAt": "2026-12-29T04:21:21.230329Z",
+ "commitSha": "cbf19e442dfe067dda266656a24231cbc172f6e9",
+ "createdAt": "2026-12-29T22:57:55.311898Z",
  "files": [
   {
    "path": "tools/dependencies/license.py",
@@ -99,7 +99,7 @@
     "nested",
     "label"
    ],
-   "blobOid": "c27f2cc907be4f03156b9251696c203eae65a9ac",
+   "blobOid": "df04d499278a6372e1deb5dbec0c5f0769ffa55c",
    "snippet": [
     "# The ASF licenses this file to You under the Apache License, Version 2.0",
     "# (the \"License\"); you may not use this file except in compliance with",

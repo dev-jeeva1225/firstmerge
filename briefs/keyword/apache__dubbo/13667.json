@@ -1,0 +1,118 @@
+{
+ "schemaVersion": 1,
+ "kind": "keyword",
+ "repo": "apache/dubbo",
+ "issue": 13667,
+ "title": "Timeout after provider restart",
+ "commitSha": "8a1c436ee8e7c00b4791116de25fbc3ac63f7aec",
+ "createdAt": "2026-12-29T23:00:03.681426Z",
+ "files": [
+  {
+   "path": "dubbo-rpc/dubbo-rpc-dubbo/src/main/java/org/apache/dubbo/rpc/protocol/dubbo/SharedClientsProvider.java",
+   "startLine": 123,
+   "endLine": 135,
+   "terms": [
+    "referencecountexchangeclient",
+    "lazyconnectexchangeclient",
+    "dubboprotocol",
+    "increase",
+    "replaced",
+    "lazy"
+   ],
+   "blobOid": "9f97a919ad16de132cd76e0641ce7e99cf3e7144",
+   "snippet": [
+    "            client.close(ConfigurationUtils.reCalShutdownTime(client.getShutdownWaitTime()));",
+    "",
+    "            // TODO",
+    "            /*",
+    "             * At this time, ReferenceCountExchangeClient#client has been replaced with LazyConnectExchangeClient.",
+    "             * Do you need to call client.close again to ensure that LazyConnectExchangeClient is also closed?",
+    "             */",
+    "",
+    "        } catch (Throwable t) {",
+    "            logger.warn(PROTOCOL_ERROR_CLOSE_CLIENT, \"\", \"\", t.getMessage(), t);",
+    "        }",
+    "    }",
+    "}"
+   ]
+  },
+  {
+   "path": "dubbo-rpc/dubbo-rpc-dubbo/src/main/java/org/apache/dubbo/rpc/protocol/dubbo/ReferenceCountExchangeClient.java",
+   "startLine": 205,
+   "endLine": 226,
+   "terms": [
+    "replacewithlazyclient",
+    "referencecountexchangeclient",
+    "lazyconnectexchangeclient",
+    "lazy",
+    "isclosed",
+    "exchange"
+   ],
+   "blobOid": "f5acca0f21f3689b0d5e624b175a442d4911850d",
+   "snippet": [
+    "        return client.isClosed();",
+    "    }",
+    "",
+    "    /**",
+    "     * The reference count of current ExchangeClient, connection will be closed if all invokers destroyed.",
+    "     */",
+    "    public void incrementAndGetCount() {",
+    "        referenceCount.incrementAndGet();",
+    "    }",
+    "",
+    "    public int getCount() {",
+    "        return referenceCount.get();",
+    "    }",
+    "",
+    "    public int getShutdownWaitTime() {",
+    "        return shutdownWaitTime;",
+    "    }",
+    "",
+    "    public void setShutdownWaitTime(int shutdownWaitTime) {",
+    "        this.shutdownWaitTime = shutdownWaitTime;",
+    "    }",
+    "}"
+   ]
+  },
+  {
+   "path": "dubbo-rpc/dubbo-rpc-dubbo/src/main/java/org/apache/dubbo/rpc/protocol/dubbo/DubboProtocol.java",
+   "startLine": 517,
+   "endLine": 540,
+   "terms": [
+    "referenceclientmap",
+    "referencecountexchangeclient",
+    "lazyconnectexchangeclient",
+    "causes",
+    "dubboprotocol",
+    "increase"
+   ],
+   "blobOid": "b801b5a81876e039e9ceb23027d9c70ae0acb581",
+   "snippet": [
+    "     * @param url",
+    "     * @param connectNum",
+    "     * @return",
+    "     */",
+    "    private List<ReferenceCountExchangeClient> buildReferenceCountExchangeClientList(URL url, int connectNum) {",
+    "        List<ReferenceCountExchangeClient> clients = new ArrayList<>();",
+    "",
+    "        for (int i = 0; i < connectNum; i++) {",
+    "            clients.add(buildReferenceCountExchangeClient(url));",
+    "        }",
+    "",
+    "        return clients;",
+    "    }",
+    "",
+    "    /**",
+    "     * Build a single client",
+    "     *",
+    "     * @param url",
+    "     * @return",
+    "     */",
+    "    private ReferenceCountExchangeClient buildReferenceCountExchangeClient(URL url) {",
+    "        ExchangeClient exchangeClient = initClient(url);",
+    "        ReferenceCountExchangeClient client = new ReferenceCountExchangeClient(exchangeClient, DubboCodec.NAME);",
+    "        // read configs"
+   ]
+  }
+ ]
+}

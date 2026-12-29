@@ -4,8 +4,8 @@
  "repo": "apache/seatunnel",
  "issue": 13217,
  "title": "[Feature][API][Connector-V2] Unify column default value handling across the DDL pipeline",
- "commitSha": "5f9c6d42c13ead3ba0854e170fa00ba8ac2e02ae",
- "createdAt": "2026-12-29T04:19:05.317258Z",
+ "commitSha": "cbf19e442dfe067dda266656a24231cbc172f6e9",
+ "createdAt": "2026-12-29T22:57:29.537565Z",
  "files": [
   {
    "path": "seatunnel-cli/seatunnel_cli/agents.py",
@@ -49,8 +49,8 @@
   },
   {
    "path": "seatunnel-connectors-v2/connector-jdbc/src/main/java/org/apache/seatunnel/connectors/seatunnel/jdbc/internal/dialect/JdbcDialect.java",
-   "startLine": 585,
-   "endLine": 608,
+   "startLine": 589,
+   "endLine": 612,
    "terms": [
     "quotesdefaultvalue",
     "reliably",
@@ -59,7 +59,7 @@
     "needsquoteswithdefaultvalue",
     "samecatalog"
    ],
-   "blobOid": "6dd1189d99d78372f56f5142ab688327ee26bb93",
+   "blobOid": "93cfc1630b6852927b4c3b5a12a072c623d6e3df",
    "snippet": [
     "                    }",
     "                }",

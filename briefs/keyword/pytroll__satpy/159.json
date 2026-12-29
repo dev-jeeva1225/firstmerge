@@ -1,0 +1,121 @@
+{
+ "schemaVersion": 1,
+ "kind": "keyword",
+ "repo": "pytroll/satpy",
+ "issue": 159,
+ "title": "Provide gdal resampling \"backend\"",
+ "commitSha": "f6c3319823e32965ed4e65ff7e6e3d9fb36b2153",
+ "createdAt": "2026-12-29T23:01:39.753370Z",
+ "files": [
+  {
+   "path": "satpy/resample/__init__.py",
+   "startLine": 1,
+   "endLine": 24,
+   "terms": [
+    "algorithms",
+    "benefit",
+    "uniform",
+    "api",
+    "put",
+    "provides"
+   ],
+   "blobOid": "a9ad0c1cc5b93eabcfc7d869b39197b44a82f7e1",
+   "snippet": [
+    "\"\"\"Resampling in Satpy.",
+    "",
+    "Satpy provides multiple resampling algorithms for resampling geolocated",
+    "data to uniform projected grids. The easiest way to perform resampling in",
+    "Satpy is through the :class:`~satpy.scene.Scene` object's",
+    ":meth:`~satpy.scene.Scene.resample` method. Additional utility functions are",
+    "also available to assist in resampling data. Below is more information on",
+    "resampling with Satpy as well as links to the relevant API documentation for",
+    "available keyword arguments.",
+    "",
+    "Resampling algorithms",
+    "---------------------",
+    "",
+    ".. csv-table:: Available Resampling Algorithms",
+    "    :header-rows: 1",
+    "    :align: center",
+    "",
+    "    \"Resampler\", \"Description\", \"Related\"",
+    "    \"nearest\", \"Nearest Neighbor\", :class:`~satpy.resample.kdtree.KDTreeResampler`",
+    "    \"ewa\", \"Elliptical Weighted Averaging\", :class:`~pyresample.ewa.dask_ewa.DaskEWAResampler`",
+    "    \"ewa_legacy\", \"Elliptical Weighted Averaging (Legacy)\", \\",
+    "    :class:`~pyresample.ewa._legacy_dask_ewa.LegacyDaskEWAResampler`",
+    "    \"native\", \"Native\", :class:`~satpy.resample.native.NativeResampler`",
+    "    \"bilinear\", \"Bilinear\", :class:`~satpy.resample.kdtree.BilinearResampler`"
+   ]
+  },
+  {
+   "path": "satpy/readers/goes_pregvar_area.py",
+   "startLine": 338,
+   "endLine": 351,
+   "terms": [
+    "uniform",
+    "api",
+    "users",
+    "resampling",
+    "another",
+    "geostationary"
+   ],
+   "blobOid": "d528b9d87a28b0bf7a21cd4dc20ba45a8d364673",
+   "snippet": [
+    "        channel = dataset_info.get(\"vas_channel\")",
+    "        if channel is None:",
+    "            raise ValueError(",
+    "                \"Multiband files need a 'vas_channel' key in the dataset's YAML entry to know \"",
+    "                \"which physical VAS channel to read -- there's no way to infer this automatically.\"",
+    "            )",
+    "        return channel",
+    "",
+    "    def _read_vis(self, calibration):",
+    "        if calibration in (None, \"counts\"):",
+    "            return self.area_file.read_vis(calibration=\"counts\"), \"1\"",
+    "        if calibration == \"unnormalized_reflectance\":",
+    "            return self.area_file.read_vis(calibration=\"unnormalized_reflectance\"), \"%\"",
+    "        raise ValueError(f\"Unsupported calibration {calibration!r} for VIS band.\")"
+   ]
+  },
+  {
+   "path": "satpy/readers/core/netcdf.py",
+   "startLine": 303,
+   "endLine": 326,
+   "terms": [
+    "why",
+    "backend",
+    "well",
+    "ones",
+    "work",
+    "another"
+   ],
+   "blobOid": "69d5f0821d8856f7ff1e22e92307a8f2527e2116",
+   "snippet": [
+    "def _split_xarray_kwargs(xarray_kwargs, auto_maskandscale):",
+    "    \"\"\"Split ``xarray_kwargs`` in options for opening the backend store and options for ``xarray.open_dataset``.",
+    "",
+    "    Options of the backend store of any engine are used when opening the file,",
+    "    as the engine may not be known yet, as well as those in ``backend_kwargs``.",
+    "    The options for ``xarray.open_dataset`` default to chunks of ``CHUNK_SIZE``",
+    "    and to masking and scaling following ``auto_maskandscale``.",
+    "",
+    "    \"\"\"",
+    "    xarray_kwargs = xarray_kwargs or {}",
+    "    store_open_kwargs = dict(xarray_kwargs.get(\"backend_kwargs\") or {})",
+    "    open_dataset_kwargs = {\"chunks\": CHUNK_SIZE, \"mask_and_scale\": auto_maskandscale}",
+    "    for key, val in xarray_kwargs.items():",
+    "        if key in _ALL_STORE_OPEN_PARAMS:",
+    "            store_open_kwargs[key] = val",
+    "        elif key not in (\"engine\", \"backend_kwargs\"):",
+    "            open_dataset_kwargs[key] = val",
+    "    return store_open_kwargs, open_dataset_kwargs",
+    "",
+    "",
+    "def _get_required_variable_names(filetype_info):",
+    "    \"\"\"Get the ``required_netcdf_variables`` of the file type with their names composed, or None if there are none.\"\"\"",
+    "    listed_variables = filetype_info.get(\"required_netcdf_variables\")",
+    "    if not listed_variables:"
+   ]
+  }
+ ]
+}

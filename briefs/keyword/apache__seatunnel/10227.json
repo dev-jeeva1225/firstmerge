@@ -4,8 +4,8 @@
  "repo": "apache/seatunnel",
  "issue": 10227,
  "title": "[Feature][Connector-v2][Hudi] Support Hudi Source",
- "commitSha": "5f9c6d42c13ead3ba0854e170fa00ba8ac2e02ae",
- "createdAt": "2026-12-29T04:20:47.384949Z",
+ "commitSha": "cbf19e442dfe067dda266656a24231cbc172f6e9",
+ "createdAt": "2026-12-29T22:57:38.923085Z",
  "files": [
   {
    "path": "seatunnel-cli/seatunnel_cli/agents.py",
@@ -59,7 +59,7 @@
     "hocon",
     "prefer"
    ],
-   "blobOid": "5cc6c1717f5940490197a9599c122b39b1821f36",
+   "blobOid": "1aaec8a02ce050b625d2ffe31b7ca6616d0ec569",
    "snippet": [
     "",
     "    # 2. Live API",

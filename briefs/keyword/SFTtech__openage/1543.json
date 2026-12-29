@@ -1,0 +1,122 @@
+{
+ "schemaVersion": 1,
+ "kind": "keyword",
+ "repo": "SFTtech/openage",
+ "issue": 1543,
+ "title": "Pure fixed-point math functions",
+ "commitSha": "af7221561d5dcf419f1aae50df3dbaee0aa1d774",
+ "createdAt": "2026-12-29T22:58:29.522644Z",
+ "files": [
+  {
+   "path": "libopenage/util/fixed_point.h",
+   "startLine": 622,
+   "endLine": 645,
+   "terms": [
+    "tan",
+    "floating",
+    "atan",
+    "atan2",
+    "cos",
+    "sin"
+   ],
+   "blobOid": "c751238cdf78cb16773d835709a82f04dd9a3ff2",
+   "snippet": [
+    "\treturn static_cast<double>(n.sqrt());",
+    "}",
+    "",
+    "template <typename I, unsigned F, typename Inter>",
+    "constexpr double atan2(openage::util::FixedPoint<I, F, Inter> x, openage::util::FixedPoint<I, F, Inter> y) {",
+    "\treturn x.atan2(y);",
+    "}",
+    "",
+    "template <typename I, unsigned F, typename Inter>",
+    "constexpr double sin(openage::util::FixedPoint<I, F, Inter> n) {",
+    "\treturn n.sin();",
+    "}",
+    "",
+    "template <typename I, unsigned F, typename Inter>",
+    "constexpr double cos(openage::util::FixedPoint<I, F, Inter> n) {",
+    "\treturn n.cos();",
+    "}",
+    "",
+    "template <typename I, unsigned F, typename Inter>",
+    "constexpr double tan(openage::util::FixedPoint<I, F, Inter> n) {",
+    "\treturn n.tan();",
+    "}",
+    "",
+    "template <typename I, unsigned F, typename Inter>"
+   ]
+  },
+  {
+   "path": "libopenage/gamestate/api/util.h",
+   "startLine": 15,
+   "endLine": 29,
+   "terms": [
+    "blob",
+    "ttech",
+    "sf",
+    "sfttech",
+    "master",
+    "github"
+   ],
+   "blobOid": "a33b57de0a4cd25cc3afd3ecabdcf2801eda906f",
+   "snippet": [
+    " * Get the file path from a reference in \\p file member of a nyan object.",
+    " *",
+    " * File references in \\p file members can be relative (to the nyan object)",
+    " * or absolute (relative to a modpack mount folder). See",
+    " * https://github.com/SFTtech/openage/blob/master/doc/media/openage/file_referencing.md",
+    " * for more info.",
+    " *",
+    " * @param obj nyan object where the file reference is stored.",
+    " * @param path File reference (relative or absolute).",
+    " *",
+    " * @return Relative file path from the modpack root folder.",
+    " */",
+    "const std::string resolve_file_path(const nyan::Object &obj, const std::string &path);",
+    "",
+    "} // namespace openage::gamestate::api"
+   ]
+  },
+  {
+   "path": "doc/code_style/cat.cpp",
+   "startLine": 206,
+   "endLine": 229,
+   "terms": [
+    "interesting",
+    "docs",
+    "documentation",
+    "library",
+    "our",
+    "implementation"
+   ],
+   "blobOid": "b6a1e17f85bcaf13e0b3f18681228b523910c327",
+   "snippet": [
+    "void Cat::print_mood() const {",
+    "\t// write todos like this:",
+    "\t// TODO: the cat may nap at any time, adapt the mood detection!",
+    "",
+    "\t// Log with our logger, never with printf or std::cout:",
+    "\topenage::log::log(INFO << this->name << \"'s curiosity: \" << this->curiosity);",
+    "}",
+    "",
+    "",
+    "// Note the space:  v",
+    "bool Cat::tick() {",
+    "\t// Note the spaces!",
+    "\t//|                | |  |",
+    "\t//v                v v  v",
+    "\tif (this->curiosity > 5) {",
+    "\t\t// spaces here:",
+    "\t\t//             v  v",
+    "\t\tthis->curiosity += 1;",
+    "\t}",
+    "",
+    "\t// Spaces again:",
+    "\t// v      v v    v v v     v      v",
+    "\tfor (int box = 0; box < 42; box++) {",
+    "\t\t// Always use braces for the conditional code block,"
+   ]
+  }
+ ]
+}

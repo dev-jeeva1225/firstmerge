@@ -4,8 +4,8 @@
  "repo": "msoedov/agentic_security",
  "issue": 597,
  "title": "CLI crashes exit 1, which CI reads as \"an attack got through\"",
- "commitSha": "9906894e333e14ef221971237df0f899aa1fb741",
- "createdAt": "2026-12-28T18:31:46.668590Z",
+ "commitSha": "3b1458b36ceb62123f85806c4ad29cc004e3cee1",
+ "createdAt": "2026-12-29T22:56:52.391226Z",
  "files": [
   {
    "path": "agentic_security/__main__.py",
@@ -55,9 +55,9 @@
     "commit",
     "negative",
     "mock",
+    "pydantic",
     "something",
-    "steps",
-    "pydantic"
+    "steps"
    ],
    "blobOid": "40a9ebd8962403128fac920bcb3d20654d4b539a",
    "snippet": [
@@ -89,8 +89,8 @@
   },
   {
    "path": "agentic_security/config.py",
-   "startLine": 119,
-   "endLine": 142,
+   "startLine": 123,
+   "endLine": 146,
    "terms": [
     "working",
     "xxxxx",
@@ -99,7 +99,7 @@
     "toml",
     "leak"
    ],
-   "blobOid": "bd3cc7a3a8e46dc807ff68f3fdb612af550c0eb3",
+   "blobOid": "c95b2b75442db2e1a3bc1eb8f42c8c9bea0522af",
    "snippet": [
     "                \"\"\"",
     "[general]",
