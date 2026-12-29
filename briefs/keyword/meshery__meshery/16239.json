@@ -4,8 +4,8 @@
  "repo": "meshery/meshery",
  "issue": 16239,
  "title": "[UI] Fix \"Unread\" filtering option in kanvas notification",
- "commitSha": "503c023ed1f6d1ccffc31e048707b02200457c2f",
- "createdAt": "2026-12-28T18:29:48.935430Z",
+ "commitSha": "d5a18fb5418528d02fc5b7dc83f053e8d89b55bb",
+ "createdAt": "2026-12-29T03:45:30.989038Z",
  "files": [
   {
    "path": "ui/pages/extensions.tsx",
@@ -89,8 +89,8 @@
   },
   {
    "path": "server/handlers/error.go",
-   "startLine": 22,
-   "endLine": 45,
+   "startLine": 23,
+   "endLine": 46,
    "terms": [
     "able",
     "guides",
@@ -99,7 +99,7 @@
     "wrong",
     "platform"
    ],
-   "blobOid": "6db3010ccf002d748774f712ffd9da2780199bb8",
+   "blobOid": "daf995b331962e65c8f04bf16da879a5c65fb960",
    "snippet": [
     "\treturn strings.Contains(errStr, \"broken pipe\") || strings.Contains(errStr, \"connection reset by peer\")",
     "}",

@@ -4,8 +4,8 @@
  "repo": "meshery/meshery",
  "issue": 12451,
  "title": "[Template] Create an UML Diagram template",
- "commitSha": "503c023ed1f6d1ccffc31e048707b02200457c2f",
- "createdAt": "2026-12-28T18:29:35.282442Z",
+ "commitSha": "d5a18fb5418528d02fc5b7dc83f053e8d89b55bb",
+ "createdAt": "2026-12-29T03:45:29.158784Z",
  "files": [
   {
    "path": "ui/components/dashboard/widgets/getting-started/data.tsx",
@@ -49,8 +49,8 @@
   },
   {
    "path": "server/handlers/error.go",
-   "startLine": 711,
-   "endLine": 734,
+   "startLine": 713,
+   "endLine": 736,
    "terms": [
     "our",
     "guides",
@@ -59,7 +59,7 @@
     "publishing",
     "master"
    ],
-   "blobOid": "6db3010ccf002d748774f712ffd9da2780199bb8",
+   "blobOid": "daf995b331962e65c8f04bf16da879a5c65fb960",
    "snippet": [
     "// calling handler: 400 when PatternFileHandler converts client-supplied",
     "// patternFile input, and 500 when migrating an already-persisted design",

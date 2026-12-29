@@ -1,0 +1,121 @@
+{
+ "schemaVersion": 1,
+ "kind": "keyword",
+ "repo": "stumpapp/stump",
+ "issue": 119,
+ "title": "[FEATURE] Book reviews and ratings",
+ "commitSha": "5e0d290efc60504e6c5f76d68713e601b1739fda",
+ "createdAt": "2026-12-29T04:16:48.313622Z",
+ "files": [
+  {
+   "path": "crates/models/src/shared/enums.rs",
+   "startLine": 11,
+   "endLine": 34,
+   "terms": [
+    "rate",
+    "feature",
+    "may",
+    "review",
+    "basic",
+    "write"
+   ],
+   "blobOid": "d0f0b70b1fa84f73cba40b5108bc4222eaf438d2",
+   "snippet": [
+    "\tPrimary,",
+    "\tCoAuthor,",
+    "}",
+    "",
+    "/// The different roles a user may have for a role-based access control system scoped",
+    "/// to a specific entity",
+    "#[derive(",
+    "\tEq,",
+    "\tCopy,",
+    "\tHash,",
+    "\tDebug,",
+    "\tClone,",
+    "\tDefault,",
+    "\tEnum,",
+    "\tEnumIter,",
+    "\tPartialEq,",
+    "\tSerialize,",
+    "\tDeserialize,",
+    "\tDeriveActiveEnum,",
+    ")]",
+    "#[sea_orm(rs_type = \"i32\", db_type = \"Integer\")]",
+    "pub enum AccessRole {",
+    "\t#[default]",
+    "\tReader = 1,"
+   ]
+  },
+  {
+   "path": "packages/browser/src/components/markdown/MarkdownEditor.tsx",
+   "startLine": 27,
+   "endLine": 50,
+   "terms": [
+    "spoiler",
+    "markdown",
+    "write",
+    "would",
+    "like",
+    "add"
+   ],
+   "blobOid": "05a9a8cfcd9f850a6e64e6ee025b0575742bec02",
+   "snippet": [
+    "\t\t\t? content.slice(0, content.length - spoiler.length - additionalTrim)",
+    "\t\t\t: `${content}${content.length ? ' ' : ''}${spoiler}`",
+    "\t\tsetContent(newContent)",
+    "",
+    "\t\t// TODO: I would like to select the spoiler text, or at least move the cursor to the end of it",
+    "\t}",
+    "",
+    "\tconst renderTabContent = () => {",
+    "\t\tif (writingState === 'preview') {",
+    "\t\t\treturn <MarkdownPreview className=\"px-1 py-0.5\">{content}</MarkdownPreview>",
+    "\t\t} else {",
+    "\t\t\treturn (",
+    "\t\t\t\t<textarea",
+    "\t\t\t\t\tref={editorRef}",
+    "\t\t\t\t\tclassName=\"px-1 py-2 w-full bg-transparent text-foreground focus:outline-none\"",
+    "\t\t\t\t\tvalue={content}",
+    "\t\t\t\t\tonChange={(e) => setContent(e.target.value)}",
+    "\t\t\t\t\trows={4}",
+    "\t\t\t\t/>",
+    "\t\t\t)",
+    "\t\t}",
+    "\t}",
+    "",
+    "\treturn ("
+   ]
+  },
+  {
+   "path": "apps/expo/components/journal/types.ts",
+   "startLine": 15,
+   "endLine": 28,
+   "terms": [
+    "markdown",
+    "really",
+    "system",
+    "would",
+    "simple",
+    "like"
+   ],
+   "blobOid": "1389b89ed37da3bdf2b878eaed0e53bb6004399d",
+   "snippet": [
+    "//   inverse when pulled down from server (bc no way im conforming all platforms on html)",
+    "//   can't just store e.g. html v text in db because that kills cross-platform compat",
+    "// - technically you can create an nsattributedstring from markdown, but there is a blurb in the",
+    "//   docs that reads like it is not quite that simple to get it properly repr for",
+    "//   the uitextview: \"The system doesn’t add style attributes to match the Markdown elements\"",
+    "//   so my understanding is id have to minimally parse the markdown and apply attributes",
+    "//   myself which gives me a little bit of agita",
+    "//",
+    "// for me later so i dont need to go digging again:",
+    "// - https://developer.apple.com/documentation/uikit/uitextview",
+    "// - https://developer.apple.com/documentation/uikit/uitextview/attributedtext",
+    "//",
+    "// anyways, for now I GUESS ill just leave it as a plain input and call it a day! i split",
+    "// the file preemptively for that native module down the road tho"
+   ]
+  }
+ ]
+}

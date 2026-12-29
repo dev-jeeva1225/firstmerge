@@ -4,8 +4,8 @@
  "repo": "microsoft/FLAML",
  "issue": 634,
  "title": "Ecosystem",
- "commitSha": "b507392ba6f316171f435c0a14c488fa0d702011",
- "createdAt": "2026-12-28T18:30:23.267691Z",
+ "commitSha": "12f09e6aea335bc4456f79913585902118be056d",
+ "createdAt": "2026-12-29T03:45:32.866358Z",
  "files": [
   {
    "path": "website/docusaurus.config.js",
@@ -58,7 +58,7 @@
     "ray",
     "https"
    ],
-   "blobOid": "859a985b92a75a192f8b79ae1b125dfcf063cdbe",
+   "blobOid": "0667b4d98890718e0b4a532818547384ffafc3b7",
    "snippet": [
     "    Quantized,",
     "    Uniform,",
@@ -88,8 +88,8 @@
   },
   {
    "path": "flaml/automl/model.py",
-   "startLine": 381,
-   "endLine": 404,
+   "startLine": 394,
+   "endLine": 417,
    "terms": [
     "en",
     "latest",
@@ -98,7 +98,7 @@
     "ray",
     "https"
    ],
-   "blobOid": "978795b150a301c826f31da884036dfc188f4e53",
+   "blobOid": "a917e31e1260a64618d48963971c4d65cc0a58ca",
    "snippet": [
     "        if hasattr(self._model, \"feature_names\"):  # for XGBoostEstimator",
     "            return self._model.feature_names",

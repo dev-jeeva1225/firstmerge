@@ -1,0 +1,73 @@
+{
+ "schemaVersion": 1,
+ "kind": "full",
+ "repo": "dry-python/returns",
+ "issue": 716,
+ "title": "Consider refactoring",
+ "commitSha": "5f99b5c6e2ddb26ec5198edf6328fa274e9851bb",
+ "promptVersion": "brief-1.1.0",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "createdAt": "2026-12-29T03:39:59.757389Z",
+ "issueUpdatedAt": "2020-11-03T11:30:00Z",
+ "summary": "The issue is about replacing a custom implementation for extracting callable arguments in `transform_callable.py` with the existing MyPy utility. The relevant code lives in `returns/contrib/mypy/_typeops/transform_callable.py` around the argument handling logic.",
+ "files": [
+  {
+   "path": "returns/contrib/mypy/_typeops/transform_callable.py",
+   "role": "change",
+   "startLine": 63,
+   "endLine": 97,
+   "why": "These lines contain the custom logic for gathering positional and named arguments, which the issue suggests should be replaced by MyPy's built‑in helper.",
+   "blobOid": "df5b1741fa48a10af894696fbb981307bb5b5de8",
+   "snippet": [
+    "    \"\"\"",
+    "",
+    "    _positional_kinds: ClassVar[frozenset[ArgKind]] = frozenset((",
+    "        ARG_POS,",
+    "        ARG_OPT,",
+    "        ARG_STAR,",
+    "    ))",
+    "    \"\"\"Positional arguments can be of this kind.\"\"\"",
+    "",
+    "    def __init__(self, case_function: CallableType) -> None:",
+    "        \"\"\"We only need a callable to work on.\"\"\"",
+    "        self._case_function = case_function",
+    "",
+    "    def with_applied_args(self, applied_args: list[FuncArg]) -> CallableType:",
+    "        \"\"\"",
+    "        By calling this method we construct a new callable from its usage.",
+    "",
+    "        This allows use to create an intermediate callable with just used args.",
+    "        \"\"\"",
+    "        new_pos_args = self._applied_positional_args(applied_args)",
+    "        new_named_args = self._applied_named_args(applied_args)",
+    "        return self.with_signature(new_pos_args + new_named_args)",
+    "",
+    "    def with_signature(self, new_args: list[FuncArg]) -> CallableType:",
+    "        \"\"\"Smartly creates a new callable from a given arguments.\"\"\"",
+    "        return detach_callable(",
+    "            self._case_function.copy_modified(",
+    "                arg_names=[arg.name for arg in new_args],",
+    "                arg_types=[arg.type for arg in new_args],",
+    "                arg_kinds=[arg.kind for arg in new_args],",
+    "            )",
+    "        )",
+    "",
+    "    def with_ret_type(self, ret_type: MypyType) -> CallableType:",
+    "        \"\"\"Smartly creates a new callable from a given return type.\"\"\""
+   ]
+  }
+ ],
+ "flow": [
+  "A MyPy plugin hook calls `proper_type` in `transform_callable.py` to build a new CallableType.",
+  "`proper_type` uses methods like `_applied_positional_args` and `_applied_named_args` (lines 63‑97) to collect arguments.",
+  "The collected arguments are then passed to `with_applied_args` to produce the transformed CallableType."
+ ],
+ "steps": [
+  "Open `returns/contrib/mypy/_typeops/transform_callable.py` and locate the `_applied_positional_args` and `_applied_named_args` helpers (around lines 63‑97).",
+  "Read MyPy's `typeops.get_argument_names` (or the referenced function) in the upstream MyPy source to understand its signature and return format.",
+  "Compare the data structures returned by the custom helpers with what MyPy's utility provides.",
+  "Modify the custom helpers to call MyPy's utility instead of manually filtering arguments, adjusting any type casts as needed.",
+  "Run the test suite to ensure the plugin still produces correct CallableTypes."
+ ]
+}

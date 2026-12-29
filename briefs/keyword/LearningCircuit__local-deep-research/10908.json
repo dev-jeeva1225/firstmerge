@@ -4,8 +4,8 @@
  "repo": "LearningCircuit/local-deep-research",
  "issue": 10908,
  "title": "fix(openfda): log stopword-emptied queries and tighten trademark/NFKD query-folding edges",
- "commitSha": "5dd219ff2c576d0c64990548d90475ecbdff2b2a",
- "createdAt": "2026-12-28T19:48:25.400030Z",
+ "commitSha": "61a3a9a6727f8dbacef7e6a4743a0032cf8f04b6",
+ "createdAt": "2026-12-29T03:46:08.440568Z",
  "files": [
   {
    "path": "src/local_deep_research/web_search_engines/engines/search_engine_openfda.py",
@@ -89,17 +89,17 @@
   },
   {
    "path": "src/local_deep_research/utilities/search_utilities.py",
-   "startLine": 1460,
-   "endLine": 1483,
+   "startLine": 1471,
+   "endLine": 1494,
    "terms": [
     "glued",
     "unicodedata",
     "adjacent",
-    "isascii",
     "dedup",
+    "isascii",
     "stray"
    ],
-   "blobOid": "72f1690a2c60258dddebb8ab91270e34dfbc265b",
+   "blobOid": "49380fc697b30381657172a0154f2bf31f0f4d97",
    "snippet": [
     "            continue",
     "        if len(idx_s) > _MAX_RANGE_ENDPOINT_DIGITS:",

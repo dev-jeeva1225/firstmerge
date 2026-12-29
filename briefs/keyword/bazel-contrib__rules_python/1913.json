@@ -4,8 +4,8 @@
  "repo": "bazel-contrib/rules_python",
  "issue": 1913,
  "title": "Cannot cross-compile Gazelle extension",
- "commitSha": "397ed52befa783b5a7fe534f3071f611d078592b",
- "createdAt": "2026-12-28T20:00:03.620413Z",
+ "commitSha": "c63860a08e5cdbe94e24c23ac70b8976ba1abc61",
+ "createdAt": "2026-12-29T03:46:48.190869Z",
  "files": [
   {
    "path": "python/private/pypi/sdist_wheel_builder.py",
@@ -15,9 +15,9 @@
     "compiling",
     "opt",
     "sdk",
-    "toolchains",
     "bd",
-    "gnu"
+    "gnu",
+    "hermetic"
    ],
    "blobOid": "284d6b99f5f5c69cee28a543af7d1cc9787f98b4",
    "snippet": [
@@ -89,8 +89,8 @@
   },
   {
    "path": "dev/buildkite/setup_python.py",
-   "startLine": 62,
-   "endLine": 85,
+   "startLine": 68,
+   "endLine": 91,
    "terms": [
     "39",
     "apple",
@@ -99,7 +99,7 @@
     "amd",
     "amd64"
    ],
-   "blobOid": "e6e8c25949637b9aa93aa345c1bc83b6df23438a",
+   "blobOid": "64fbee98ac57ddb1697d3fb1307dd45ef9674c53",
    "snippet": [
     "        ),",
     "    ],",

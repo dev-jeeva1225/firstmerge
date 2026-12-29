@@ -1,0 +1,91 @@
+{
+ "schemaVersion": 1,
+ "kind": "full",
+ "repo": "commons-app/apps-android-commons",
+ "issue": 4207,
+ "title": "Nearby: Consider items with a \"point in time\" (P585) as not existing anymore",
+ "commitSha": "f3ed4c11e9ca6c783922df5018cd7b24d1bb11b2",
+ "promptVersion": "brief-1.1.0",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "createdAt": "2026-12-29T03:44:45.114762Z",
+ "issueUpdatedAt": "2026-12-13T23:27:19Z",
+ "summary": "The issue is about treating Wikidata items with a P585 (point in time) as non‑existing in Nearby. The logic that decides if a place is existing lives in the Place model where destroyed/endTime are checked.",
+ "files": [
+  {
+   "path": "app/src/main/java/fr/free/nrw/commons/nearby/Place.java",
+   "role": "read",
+   "startLine": 30,
+   "endLine": 48,
+   "why": "Lines 36‑48 contain the comment and constructor logic that defines when a Place is considered existing based on destroyed and endTime fields; this is where you need to add a check for the P585 property.",
+   "blobOid": "0dc0d67b1473aef2a4cd10f02f206659cc640be1",
+   "snippet": [
+    "    public LatLng location;",
+    "    @PrimaryKey @NonNull",
+    "    public String entityID;",
+    "    private String category;",
+    "    public String pic;",
+    "    // exists boolean will tell whether the place exists or not,",
+    "    // For a place to be existing both destroyed and endTime property should be null but it is also not necessary for a non-existing place to have both properties either one property is enough (in such case that not given property will be considered as null).",
+    "    public Boolean exists;",
+    "",
+    "    public String distance;",
+    "    public Sitelinks siteLinks;",
+    "    private boolean isMonument;",
+    "    private String thumb;",
+    "",
+    "    // When this place was saved in the local cache, used to remove outdated details",
+    "    @ColumnInfo(defaultValue = \"0\")",
+    "    public long cachedAt;",
+    "",
+    "    public Place() {"
+   ]
+  },
+  {
+   "path": "app/src/main/java/fr/free/nrw/commons/nearby/presenter/NearbyPlaceDetailsLoader.kt",
+   "role": "read",
+   "startLine": 190,
+   "endLine": 212,
+   "why": "The loader fetches Place details from Wikidata and later decides which places need more info; understanding this flow helps you see where the existence flag is used.",
+   "blobOid": "ecfb137eb5f976381459ff45f9f3f5e5f540cf8f",
+   "snippet": [
+    "        }",
+    "",
+    "        batches.close()",
+    "        return batches",
+    "    }",
+    "",
+    "    /**",
+    "     * Method used by an individual thread/coroutine to request batch Place data from WikiData.",
+    "     * This is intended to be used by many threads in parallel to speed up data retrieval.",
+    "     *",
+    "     * A batch that fails for a temporary reason is sent again once after the pause of [throttle],",
+    "     * while [retries] are left. Other failures are not retried. The places of a batch that isn't",
+    "     * loaded keep their current data. Batches are not split into single places, as after a refusal",
+    "     * that would only send more requests.",
+    "     *",
+    "     * @param batchedIndicesToFetch Contains the batches of indices. These indices correspond to",
+    "     * Places in updatedGroups that need more information fetched from WikiData.",
+    "     * @param updatedGroups List containing incomplete Place data",
+    "     * @param collectResults Holds the Place data fetched from Wikidata.",
+    "     * @param retries How many failed batches this load can still send again",
+    "     */",
+    "    @Suppress(\"TooGenericExceptionCaught\")",
+    "    private suspend fun fetchPlacesThreadMethod("
+   ]
+  }
+ ],
+ "flow": [
+  "Nearby request triggers NearbyPlaceDetailsLoader.loadCachedPlaces",
+  "Loader calls WikiData API and builds Place objects via Place.from",
+  "Place objects are examined for existence based on destroyed/endTime fields",
+  "The UI displays places that are considered existing"
+ ],
+ "steps": [
+  "Open Place.java and locate the comment and fields around line 36 that describe existence criteria.",
+  "Find where the Place object is populated from Wikidata (Place.from) and see how destroyed/endTime are set.",
+  "Search for where the P585 (point in time) claim is read from the Wikidata response (likely in the same loader or a mapper).",
+  "Add a condition that treats a place with a non‑null P585 as non‑existing, similar to how P582 or P576 are handled.",
+  "Re‑run the Nearby feature to verify that items with P585 no longer appear."
+ ]
+}

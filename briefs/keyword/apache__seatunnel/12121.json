@@ -1,0 +1,114 @@
+{
+ "schemaVersion": 1,
+ "kind": "keyword",
+ "repo": "apache/seatunnel",
+ "issue": 12121,
+ "title": "[Improve][Zeta] Budget promoted cooperative workers in TaskExecutionService",
+ "commitSha": "5f9c6d42c13ead3ba0854e170fa00ba8ac2e02ae",
+ "createdAt": "2026-12-29T04:20:06.901582Z",
+ "files": [
+  {
+   "path": "seatunnel-engine/seatunnel-engine-server/src/main/java/org/apache/seatunnel/engine/server/TaskExecutionService.java",
+   "startLine": 175,
+   "endLine": 198,
+   "terms": [
+    "blockingtaskthreadfactory",
+    "threadsharetaskqueue",
+    "bus",
+    "runbusworksupplier",
+    "runnewbuswork",
+    "taskcalltimer"
+   ],
+   "blobOid": "94b52b55e8b340b8afea43d4ef52f5a67346f24a",
+   "snippet": [
+    "            newCachedThreadPool(new BlockingTaskThreadFactory());",
+    "",
+    "    /** Supplier for creating and running new BusWork threads. */",
+    "    private final RunBusWorkSupplier runBusWorkSupplier =",
+    "            new RunBusWorkSupplier(executorService, threadShareTaskQueue);",
+    "",
+    "    /**",
+    "     * The single active deployment for each logical task-group location.",
+    "     *",
+    "     * <p>This map is intentionally not a history of deployments: one {@link TaskGroupLocation} key",
+    "     * can have only one active {@link TaskGroupContext} value. Deployment serializes the",
+    "     * check-and-publish path, while terminal cleanup uses {@link ConcurrentMap#compute(Object,",
+    "     * java.util.function.BiFunction)} and removes the value only when its execution ID matches the",
+    "     * finishing tracker. Therefore a stale tracker cannot remove a newer active deployment.",
+    "     * Execution-scoped resource maps and each {@code TaskTracker} retain their concrete contexts",
+    "     * independently, so replacing the active mapping does not lose the old deployment's cleanup",
+    "     * identity.",
+    "     */",
+    "    private final ConcurrentMap<TaskGroupLocation, TaskGroupContext> executionContexts =",
+    "            new ConcurrentHashMap<>();",
+    "",
+    "    /**",
+    "     * Cache of finished execution contexts, keyed by TaskGroupLocation. Contains context for tasks",
+    "     * that have completed but have not been cleaned up yet."
+   ]
+  },
+  {
+   "path": "seatunnel-engine/seatunnel-engine-server/src/main/java/org/apache/seatunnel/engine/server/execution/TaskCallTimer.java",
+   "startLine": 31,
+   "endLine": 54,
+   "terms": [
+    "timeoutact",
+    "bus",
+    "runbusworksupplier",
+    "runnewbuswork",
+    "taskcalltimer",
+    "tasktracker"
+   ],
+   "blobOid": "a69d5525437d012db804be902fbee519cb76d4d5",
+   "snippet": [
+    "    long delay;",
+    "",
+    "    TaskExecutionService.CooperativeTaskWorker cooperativeTaskWorker;",
+    "    AtomicBoolean keep;",
+    "    TaskExecutionService.RunBusWorkSupplier runBusWorkSupplier;",
+    "",
+    "    TaskTracker taskTracker;",
+    "",
+    "    private final Object lock = new Object();",
+    "    boolean started = false;",
+    "    AtomicBoolean wait0 = new AtomicBoolean(false);",
+    "",
+    "    public TaskCallTimer(",
+    "            long delay,",
+    "            AtomicBoolean keep,",
+    "            TaskExecutionService.RunBusWorkSupplier runBusWorkSupplier,",
+    "            TaskExecutionService.CooperativeTaskWorker cooperativeTaskWorker) {",
+    "        this.delay = delay;",
+    "        this.keep = keep;",
+    "        this.runBusWorkSupplier = runBusWorkSupplier;",
+    "        this.cooperativeTaskWorker = cooperativeTaskWorker;",
+    "    }",
+    "",
+    "    private void startTimer() {"
+   ]
+  },
+  {
+   "path": "seatunnel-engine/seatunnel-engine-common/src/main/java/org/apache/seatunnel/engine/common/config/server/ServerConfigOptions.java",
+   "startLine": 588,
+   "endLine": 594,
+   "terms": [
+    "hard",
+    "callbacks",
+    "cap",
+    "many",
+    "about",
+    "workers"
+   ],
+   "blobOid": "a55ae2430ebb2fb1432e30b89f4e84451d6c72c0",
+   "snippet": [
+    "                Options.key(\"timer-flush-pool-size\")",
+    "                        .intType()",
+    "                        .defaultValue(1)",
+    "                        .withDescription(",
+    "                                \"The number of threads in the timer flush worker pool used to inject FlushSignals into the pipeline.\");",
+    "    }",
+    "}"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,119 @@
+{
+ "schemaVersion": 1,
+ "kind": "keyword",
+ "repo": "elastic/kibana",
+ "issue": 180992,
+ "title": "[Fleet]: Incorrect error message is displayed at the top of the policy editor while adding AWS integration when no Fleet Server exists.",
+ "commitSha": "85924c56ce9f01dd84bb5860c359ce9c98eb946a",
+ "createdAt": "2026-12-29T04:02:24.640891Z",
+ "files": [
+  {
+   "path": "x-pack/platform/plugins/shared/fleet/server/config.ts",
+   "startLine": 444,
+   "endLine": 467,
+   "terms": [
+    "fd",
+    "aws",
+    "please",
+    "secrets",
+    "assets",
+    "upgrade"
+   ],
+   "blobOid": "1f2a42fde43e746cdfce4361771bea6701499e24",
+   "snippet": [
+    "              }",
+    "            ),",
+    "            capabilities: schema.arrayOf(",
+    "              schema.oneOf([",
+    "                // See package-spec for the list of available capabilities https://github.com/elastic/package-spec/blob/dcc37b652690f8a2bca9cf8a12fc28fd015730a0/spec/integration/manifest.spec.yml#L113",
+    "                schema.literal('apm'),",
+    "                schema.literal('enterprise_search'),",
+    "                schema.literal('observability'),",
+    "                schema.literal('security'),",
+    "                schema.literal('serverless_search'),",
+    "                schema.literal('uptime'),",
+    "              ]),",
+    "              { defaultValue: [] }",
+    "            ),",
+    "            searchAiLakePackageAllowlistEnabled: schema.maybe(",
+    "              schema.boolean({ defaultValue: false })",
+    "            ),",
+    "          },",
+    "          {",
+    "            defaultValue: {",
+    "              kibanaVersionCheckEnabled: true,",
+    "              capabilities: [],",
+    "              excludePackages: [],",
+    "              spec: {"
+   ]
+  },
+  {
+   "path": "x-pack/platform/plugins/shared/fleet/common/types/index.ts",
+   "startLine": 167,
+   "endLine": 178,
+   "terms": [
+    "pull",
+    "secrets",
+    "assets",
+    "upgrade",
+    "install",
+    "integrations"
+   ],
+   "blobOid": "ba4c7bac9ec4183f679e28476af10af2753502df",
+   "snippet": [
+    "",
+    "// Calling Object.entries(PackagesGroupedByStatus) gave `status: string`",
+    "// which causes a \"string is not assignable to type InstallationStatus` error",
+    "// see https://github.com/Microsoft/TypeScript/issues/20322",
+    "// and https://github.com/Microsoft/TypeScript/pull/12253#issuecomment-263132208",
+    "// and https://github.com/Microsoft/TypeScript/issues/21826#issuecomment-479851685",
+    "export const entries = Object.entries as <T>(o: T) => Array<[keyof T, T[keyof T]]>;",
+    "",
+    "/**",
+    " * Creates a Union Type for all the values of an object",
+    " */",
+    "export type ValueOf<T> = T[keyof T];"
+   ]
+  },
+  {
+   "path": "x-pack/solutions/security/packages/test-api-clients/prebuilt_rules_package_generation/generate_prebuilt_rule_assets.ts",
+   "startLine": 293,
+   "endLine": 316,
+   "terms": [
+    "recording",
+    "observe",
+    "earlier",
+    "adding",
+    "assets",
+    "install"
+   ],
+   "blobOid": "baa63ddb79801efabed6ce1f0754f2df75f22ebd",
+   "snippet": [
+    "        ],",
+    "      },",
+    "    ],",
+    "    setup:",
+    "      '## Setup\\n\\nThis rule requires data coming in from one of the following integrations:\\n- Elastic Defend\\n- Auditbeat\\n- Filebeat\\n- Packetbeat\\n\\n\\n### Elastic Defend Integration Setup\\nElastic Defend is integrated into the Elastic Agent using Fleet. Upon configuration, the integration allows",
+    "    related_integrations: [",
+    "      {",
+    "        package: 'endpoint',",
+    "        version: '^9.0.0',",
+    "      },",
+    "      {",
+    "        package: 'system',",
+    "        version: '^2.0.0',",
+    "      },",
+    "      {",
+    "        package: 'windows',",
+    "        version: '^3.0.0',",
+    "      },",
+    "      {",
+    "        package: 'auditd_manager',",
+    "        version: '^1.18.0',",
+    "      },",
+    "      {",
+    "        package: 'm365_defender',"
+   ]
+  }
+ ]
+}

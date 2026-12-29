@@ -1,0 +1,123 @@
+{
+ "schemaVersion": 1,
+ "kind": "keyword",
+ "repo": "elastic/kibana",
+ "issue": 189189,
+ "title": "Component template: missing name check",
+ "commitSha": "85924c56ce9f01dd84bb5860c359ce9c98eb946a",
+ "createdAt": "2026-12-29T03:50:33.477568Z",
+ "files": [
+  {
+   "path": "x-pack/solutions/security/plugins/security_solution/.agents/skills/file-bug/scripts/file_bug.py",
+   "startLine": 598,
+   "endLine": 621,
+   "terms": [
+    "yum",
+    "reproduce",
+    "bug",
+    "looks",
+    "download",
+    "etc"
+   ],
+   "blobOid": "956c78ace7feec95f1ca10e9bfeddeca982af5e8",
+   "snippet": [
+    "}",
+    "_HEADING_BROWSER = \"**Browser and Browser OS versions:**\"",
+    "_HEADING_ENDPOINT = \"**Elastic Endpoint version:**\"",
+    "_HEADING_INSTALL = (",
+    "    \"**Original install method (e.g. download page, yum, from source, etc.):**\"",
+    ")",
+    "_HEADING_PRECONDITIONS = \"**Preconditions:**\"",
+    "_HEADING_STEPS = \"**Steps to reproduce:**\"",
+    "_HEADING_CURRENT = \"**Current behaviour (with screenshots and recordings):**\"",
+    "_HEADING_EXPECTED = \"**Expected behavior:**\"",
+    "_HEADING_CONSOLE = \"**Errors in browser console (if relevant):**\"",
+    "_HEADING_LOGS = \"**Logs and/or server output (if relevant):**\"",
+    "_HEADING_ADDITIONAL = \"**Any additional information:**\"",
+    "",
+    "",
+    "def _as_mapping(value: object) -> dict:",
+    "    return value if isinstance(value, dict) else {}",
+    "",
+    "",
+    "def _first_text(*values: object) -> str:",
+    "    for value in values:",
+    "        if value is None:",
+    "            continue",
+    "        text = str(value).strip()"
+   ]
+  },
+  {
+   "path": "x-pack/solutions/security/packages/kbn-evals-suite-security-ai-rules/datasets/complex_pairs.ts",
+   "startLine": 24,
+   "endLine": 47,
+   "terms": [
+    "macos",
+    "mac",
+    "etc",
+    "creating",
+    "os",
+    "behavior"
+   ],
+   "blobOid": "baa162cccf3e4cc8e248783516776427e7757899",
+   "snippet": [
+    "      'This rule detects the execution of Node.js pre or post-install scripts. These scripts are executed by the Node.js package manager (npm) during the installation of packages. Adversaries may abuse this technique to execute arbitrary commands on the system and establish persistence. This activit",
+    "    description:",
+    "      'Detects the execution of Node.js pre or post-install scripts executed by npm during package installation. Adversaries may abuse this technique to execute arbitrary commands on the system and establish persistence.',",
+    "    query: `sequence by host.id with maxspan=10s",
+    " [process where host.os.type in (\"linux\", \"macos\") and event.type == \"start\" and event.action in (\"exec\", \"ProcessRollup2\", \"start\") and process.name == \"node\" and process.args == \"install\"] by process.entity_id",
+    " [process where host.os.type in (\"linux\", \"macos\") and event.type == \"start\" and event.action in (\"exec\", \"ProcessRollup2\", \"start\") and process.parent.name == \"node\"] by process.parent.entity_id`,",
+    "    threat: [",
+    "      { technique: 'T1059', tactic: 'TA0002', subtechnique: 'Unix Shell' },",
+    "      { technique: 'T1204', tactic: 'TA0002', subtechnique: 'Malicious Library' },",
+    "      { technique: 'T1543', tactic: 'TA0003' },",
+    "      { technique: 'T1574', tactic: 'TA0003' },",
+    "    ],",
+    "    severity: 'medium',",
+    "    tags: [",
+    "      'Domain: Endpoint',",
+    "      'OS: Linux',",
+    "      'OS: macOS',",
+    "      'Use Case: Threat Detection',",
+    "      'Tactic: Persistence',",
+    "      'Tactic: Execution',",
+    "      'Tactic: Defense Evasion',",
+    "      'Data Source: Elastic Defend',",
+    "      'Resources: Investigation Guide',",
+    "      'Data Source: Crowdstrike',"
+   ]
+  },
+  {
+   "path": "x-pack/solutions/security/plugins/security_solution/server/agent_builder/skills/detection_rule_edit/index.ts",
+   "startLine": 452,
+   "endLine": 467,
+   "terms": [
+    "looks",
+    "editing",
+    "my",
+    "etc",
+    "creating",
+    "behavior"
+   ],
+   "blobOid": "a18d18aa4ff9ed74584852477a513dee7a4afd88",
+   "snippet": [
+    "3. Render: \\`<render_attachment id=\"ATTACHMENT_ID\" version=\"VERSION\" />\\` using the version from the tool result.",
+    "",
+    "## CRITICAL INSTRUCTIONS — READ CAREFULLY",
+    "",
+    "1. \"The rule\" ALWAYS refers to the rule attachment. Any request to add, edit, change, or update the rule means modifying the attachment — unless no attachment exists and none can be found via \\`attachment_list\\`, in which case tell the user to open the rule first.",
+    "2. NEVER just suggest or describe changes — ALWAYS apply them by calling \\`attachment_update\\` or \\`security.create_detection_rule\\`. The user expects the rule to be updated, not a description of what to update.",
+    "3. ALWAYS read the attachment before modifying it (edit path only — skip for fresh creation).",
+    "4. For \\`attachment_update\\` edits, ALWAYS re-stringify the FULL rule object — never send partial updates, and always escape new lines inside string values with double backslashes (i.e. \\`\\\\\\\\n\\`) so the stored JSON stays valid. On the creation path, pass natural language to \\`security.create_detect",
+    "5. **ALWAYS render the attachment inline after EVERY modification** — this is the most important rule. Every single call to \\`security.create_detection_rule\\` or \\`attachment_update\\` MUST be followed by \\`<render_attachment id=\"ATTACHMENT_ID\" version=\"VERSION\" />\\` using the version from the tool r",
+    "6. When creating a **fresh, separate** rule: use \\`security.create_detection_rule\\` with \\`user_query\\` only — do NOT include \\`attachment_id\\`. When **rewriting the query** of an existing rule — including follow-up refinements to a rule you created earlier in this conversation (e.g., \"update it to ",
+    "7. ALWAYS use \\`security.create_detection_rule\\` with \\`attachment_id\\` when rewriting the query.",
+    "8. Use \\`attachment_update\\` only for non-query field edits (tags, severity, schedule, name, description, MITRE, enabled, etc.). NEVER use \\`attachment_update\\` to change \\`query\\`. NEVER use \\`attachment_update\\` to construct an entire rule from scratch — if \\`security.create_detection_rule\\` rejec",
+    "9. NEVER invent attachment ids. The correct id for any edit-path call (\\`security.create_detection_rule\\` with \\`attachment_id\\`, or \\`attachment_update\\`) is the one that appears in the most recent \\`<render_attachment id=\"...\">\\` tag — it looks like \\`ai-rule-creation\\` or \\`air:xxxxxxxx-...\\`. Us",
+    "10. NEVER include \\`id\\` or \\`rule_id\\` in a generated or draft rule — these are server-assigned identifiers. Including them pollutes the attachment and breaks save/update flows.",
+    "11. **ES|QL only**: If the user explicitly requests a non-ES|QL rule type (KQL, EQL, threshold, new terms, machine learning, indicator match, etc.), do NOT create it and do NOT automatically offer or pivot to an ES|QL alternative. Simply explain the limitation and stop.",
+    "`;"
+   ]
+  }
+ ]
+}

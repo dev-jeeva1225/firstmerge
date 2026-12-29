@@ -1,0 +1,116 @@
+{
+ "schemaVersion": 1,
+ "kind": "keyword",
+ "repo": "pymc-labs/pymc-marketing",
+ "issue": 273,
+ "title": "Advertise GPU sampling in docs",
+ "commitSha": "571f51cffaf81dcbc1d9d10d645374280b9df405",
+ "createdAt": "2026-12-29T04:17:52.774222Z",
+ "files": [
+  {
+   "path": "scripts/validate_api_docs.py",
+   "startLine": 1,
+   "endLine": 24,
+   "terms": [
+    "docs"
+   ],
+   "blobOid": "8acdf46f24e47155f7baf80bae5e89e39cb22ae2",
+   "snippet": [
+    "#!/usr/bin/env python3",
+    "\"\"\"Validate that all public modules are documented in API docs.",
+    "",
+    "This script checks that docs/source/api/index.md includes all public",
+    "modules from pymc_marketing/, excluding intentionally internal modules.",
+    "",
+    "Usage:",
+    "    python scripts/validate_api_docs.py [--verbose] [--fix]",
+    "",
+    "Options:",
+    "    --verbose, -v    Show detailed list of included and excluded modules",
+    "    --fix            Automatically add missing modules to the API docs",
+    "",
+    "Exit codes:",
+    "    0 - All modules documented",
+    "    1 - Missing modules or other validation errors",
+    "\"\"\"",
+    "",
+    "import argparse",
+    "import re",
+    "import shutil",
+    "import subprocess",
+    "import sys",
+    "from pathlib import Path"
+   ]
+  },
+  {
+   "path": "scripts/validate_ga_content_groups.py",
+   "startLine": 1,
+   "endLine": 24,
+   "terms": [
+    "docs"
+   ],
+   "blobOid": "d70d8bf5dd275d04f211bfab8af9273eda241c20",
+   "snippet": [
+    "#!/usr/bin/env python3",
+    "\"\"\"Validate that GA_CONTENT_GROUPS covers the rendered docs sections.",
+    "",
+    "docs/source/conf.py maps pagename prefixes to GA4 content groups in",
+    "GA_CONTENT_GROUPS. This script checks, in both directions:",
+    "",
+    "1. Every rendered section of docs/source (top-level directories with",
+    "   markdown, rst, or notebook files, plus root markdown files) is",
+    "   covered by at least one prefix in GA_CONTENT_GROUPS, so new content",
+    "   does not silently report as the \"other\" group.",
+    "2. Every prefix in GA_CONTENT_GROUPS matches rendered content, so",
+    "   stale entries left behind by renamed or removed sections are",
+    "   caught instead of pointing at nothing.",
+    "",
+    "Usage:",
+    "    python scripts/validate_ga_content_groups.py [--verbose]",
+    "",
+    "Exit codes:",
+    "    0 - coverage is complete and no stale entries",
+    "    1 - missing coverage or stale entries",
+    "\"\"\"",
+    "",
+    "import argparse",
+    "import ast"
+   ]
+  },
+  {
+   "path": "docs/source/conf.py",
+   "startLine": 1,
+   "endLine": 24,
+   "terms": [
+    "docs"
+   ],
+   "blobOid": "bb2c533c59bddc1905209f6e6b198005779e8af7",
+   "snippet": [
+    "#!/usr/bin/env python3",
+    "\"\"\"Sphinx configuration for PyMC-Marketing Docs.\"\"\"",
+    "",
+    "import inspect",
+    "import os",
+    "import re",
+    "import subprocess",
+    "import sys",
+    "from pathlib import Path",
+    "",
+    "import plotly.io as pio",
+    "",
+    "import pymc_marketing  # isort:skip",
+    "",
+    "# -- General configuration ------------------------------------------------",
+    "",
+    "# General information about the project.",
+    "project = \"PyMC-Marketing\"",
+    "author = \"PyMC Labs\"",
+    "copyright = f\"2022-%Y, {author}\"",
+    "# Keep the <title> suffix short: Google truncates titles around 60 characters,",
+    "# so a long suffix pushes each page's own keywords out of the visible snippet.",
+    "html_title = \"PyMC-Marketing\"",
+    ""
+   ]
+  }
+ ]
+}

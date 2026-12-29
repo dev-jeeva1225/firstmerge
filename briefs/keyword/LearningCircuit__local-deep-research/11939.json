@@ -4,8 +4,8 @@
  "repo": "LearningCircuit/local-deep-research",
  "issue": 11939,
  "title": "library-and-rag.md omits how download clients distinguish a stopped stream from success",
- "commitSha": "5dd219ff2c576d0c64990548d90475ecbdff2b2a",
- "createdAt": "2026-12-28T19:48:15.864062Z",
+ "commitSha": "61a3a9a6727f8dbacef7e6a4743a0032cf8f04b6",
+ "createdAt": "2026-12-29T03:46:03.208679Z",
  "files": [
   {
    "path": "src/local_deep_research/web/routers/library.py",
@@ -49,17 +49,17 @@
   },
   {
    "path": "src/local_deep_research/web/services/research_service.py",
-   "startLine": 2876,
-   "endLine": 2899,
+   "startLine": 2892,
+   "endLine": 2915,
    "terms": [
     "able",
     "circuit",
     "streaming",
-    "stopped",
     "blob",
-    "bulk"
+    "bulk",
+    "stopped"
    ],
-   "blobOid": "f7358c3a2c35b48abc0ab9e663d2ed7102d0612f",
+   "blobOid": "ec3c0facc32027dd3c4cb0c222313d11c0128898",
    "snippet": [
     "                            username=username,",
     "                        )",

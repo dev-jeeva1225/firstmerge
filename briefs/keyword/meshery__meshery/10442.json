@@ -4,8 +4,8 @@
  "repo": "meshery/meshery",
  "issue": 10442,
  "title": "[Catalog] Publish Cloudnative Apps to Catalog using Meshery UI",
- "commitSha": "503c023ed1f6d1ccffc31e048707b02200457c2f",
- "createdAt": "2026-12-28T18:29:29.619225Z",
+ "commitSha": "d5a18fb5418528d02fc5b7dc83f053e8d89b55bb",
+ "createdAt": "2026-12-29T03:45:26.407554Z",
  "files": [
   {
    "path": "ui/components/dashboard/widgets/getting-started/data.tsx",
@@ -89,8 +89,8 @@
   },
   {
    "path": "server/handlers/error.go",
-   "startLine": 270,
-   "endLine": 293,
+   "startLine": 272,
+   "endLine": 295,
    "terms": [
     "admin",
     "guides",
@@ -99,7 +99,7 @@
     "master",
     "wasm"
    ],
-   "blobOid": "6db3010ccf002d748774f712ffd9da2780199bb8",
+   "blobOid": "daf995b331962e65c8f04bf16da879a5c65fb960",
    "snippet": [
     "\tErrAddAdapter                 = errors.New(ErrAddAdapterCode, errors.Alert, []string{\"meshLocationURL is empty\"}, []string{\"meshLocationURL is empty to add an adapter\"}, []string{\"meshLocationURL cannot be empty to add an adapter\"}, []string{\"please provide the meshLocationURL\"})",
     "\tErrMeshClient                 = errors.New(ErrMeshClientCode, errors.Alert, []string{\"Error creating a mesh client\", \"Error pinging the mesh adapter\"}, []string{\"Unable to create a mesh client\", \"Unable to ping the mesh adapter\"}, []string{\"Adapter could not be pinged\"}, []string{\"Unable to connect",

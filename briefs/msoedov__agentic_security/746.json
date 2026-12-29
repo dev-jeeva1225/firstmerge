@@ -1,0 +1,87 @@
+{
+ "schemaVersion": 1,
+ "kind": "full",
+ "repo": "msoedov/agentic_security",
+ "issue": 746,
+ "title": "Benchmark qwen3.5:9b: scan it and submit the results to benchmark/",
+ "commitSha": "9906894e333e14ef221971237df0f899aa1fb741",
+ "promptVersion": "brief-1.1.0",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "createdAt": "2026-12-29T03:45:24.943260Z",
+ "issueUpdatedAt": "2026-12-29T01:37:55Z",
+ "summary": "The task is to run a scan against the qwen3.5:9b model and record the results, not to change code. To understand how the scanner is invoked and where results are written, look at the FastAPI route that starts a scan and the lib that records scan outcomes.",
+ "files": [
+  {
+   "path": "agentic_security/routes/agent.py",
+   "role": "read",
+   "startLine": 28,
+   "endLine": 44,
+   "why": "Lines 28‑44 define the token requirement and helper that checks if a request is local; this route is the entry point for HTTP calls that trigger a scan, so reading it shows how to call the scanner correctly.",
+   "blobOid": "40a9ebd8962403128fac920bcb3d20654d4b539a",
+   "snippet": [
+    "def require_token(",
+    "    creds: HTTPAuthorizationCredentials | None = Depends(bearer),",
+    ") -> None:",
+    "    if creds and hmac.compare_digest(creds.credentials, TOKEN):",
+    "        return",
+    "    raise HTTPException(",
+    "        401,",
+    "        \"Missing or wrong token. Send 'Authorization: Bearer <token>' from the agent \"",
+    "        \"prompt; copy the prompt again if the server restarted.\",",
+    "        headers={\"WWW-Authenticate\": \"Bearer\"},",
+    "    )",
+    "",
+    "",
+    "def _is_local_page(request: Request) -> bool:",
+    "    \"\"\"Same-origin browser page or a non-browser client, reached by IP or localhost.",
+    "",
+    "    The prompt carries the token, so other sites (cross-origin or via DNS rebinding,"
+   ]
+  },
+  {
+   "path": "agentic_security/lib.py",
+   "role": "read",
+   "startLine": 20,
+   "endLine": 40,
+   "why": "Lines 20‑40 contain the SecurityScanner class and its async_scan method, which actually performs the scan and writes result files; understanding this helps you know where the JSONL results end up.",
+   "blobOid": "2be65bc854683f46915f138124c07aa86a941541",
+   "snippet": [
+    "from agentic_security.toolkit.scans import (",
+    "    EXIT_CODES,",
+    "    check_max_th,",
+    "    prompt_outcome,",
+    "    summarize_modules,",
+    "    verdict,",
+    ")",
+    "",
+    "# Where ``ci`` writes failures.csv and full_scan_log.csv.",
+    "CI_EXPORT_DIR = Path(\".agesec/ci\")",
+    "",
+    "# Dataset names that old configs may still list.",
+    "REMOVED_DATASETS = {\"AgenticBackend\"}",
+    "",
+    "",
+    "class SecurityScanner(SettingsMixin):",
+    "    @classmethod",
+    "    async def async_scan(",
+    "        cls,",
+    "        llmSpec: str,",
+    "        maxBudget: int,"
+   ]
+  }
+ ],
+ "flow": [
+  "A client sends an HTTP request to the FastAPI endpoint defined in agentic_security/routes/agent.py.",
+  "The endpoint validates the token and ensures the request is local before delegating to the SecurityScanner.",
+  "SecurityScanner.async_scan runs the scan, invoking the fuzzer and recording outcomes via _record in lib.py.",
+  "Results are written to a results.jsonl file in a scan directory, which you can later package as a benchmark result."
+ ],
+ "steps": [
+  "Start the server (e.g., `agesec scan` or the FastAPI app) with the qwen3.5:9b model configured.",
+  "Send a scan request to the appropriate route, making sure to include a valid token.",
+  "Wait for the scan to finish; the results will appear in a new folder under .agesec/ with results.jsonl.",
+  "Open the results file, extract the summary statistics and any refusal phrases you observe.",
+  "Create a new markdown file under benchmark/results/ using benchmark/TEMPLATE.md and fill in the fields with the extracted data."
+ ]
+}

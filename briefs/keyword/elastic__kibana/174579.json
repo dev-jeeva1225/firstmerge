@@ -1,0 +1,120 @@
+{
+ "schemaVersion": 1,
+ "kind": "keyword",
+ "repo": "elastic/kibana",
+ "issue": 174579,
+ "title": "[ILM] Reconsider showing the error banner for editing managed policies",
+ "commitSha": "85924c56ce9f01dd84bb5860c359ce9c98eb946a",
+ "createdAt": "2026-12-29T04:05:21.734944Z",
+ "files": [
+  {
+   "path": "x-pack/platform/plugins/shared/fleet/server/routes/agentless_policy/index.ts",
+   "startLine": 146,
+   "endLine": 169,
+   "terms": [
+    "policies",
+    "issues",
+    "github",
+    "com",
+    "managed",
+    "https"
+   ],
+   "blobOid": "12948ca8dcf18cec4d07006ad61355bc3727bdae",
+   "snippet": [
+    "      description: 'Create a managed integration',",
+    "    },",
+    "    (routePath, { summary, description, tag }) =>",
+    "      router.versioned",
+    "        // @ts-ignore https://github.com/elastic/kibana/issues/203170",
+    "        .post({",
+    "          path: routePath,",
+    "          spaceIsolated: false,",
+    "          summary,",
+    "          description,",
+    "          options: {",
+    "            tags: [tag],",
+    "            availability: {",
+    "              since: '9.3.0',",
+    "              stability: 'experimental',",
+    "            },",
+    "          },",
+    "          fleetAuthz: {",
+    "            integrations: { writeIntegrationPolicies: true },",
+    "          },",
+    "        })",
+    "        .addVersion(",
+    "          {",
+    "            version: API_VERSIONS.public.v1,"
+   ]
+  },
+  {
+   "path": "x-pack/platform/plugins/shared/fleet/common/types/index.ts",
+   "startLine": 166,
+   "endLine": 178,
+   "terms": [
+    "ilm",
+    "policies",
+    "issues",
+    "github",
+    "com",
+    "managed"
+   ],
+   "blobOid": "ba4c7bac9ec4183f679e28476af10af2753502df",
+   "snippet": [
+    "}",
+    "",
+    "// Calling Object.entries(PackagesGroupedByStatus) gave `status: string`",
+    "// which causes a \"string is not assignable to type InstallationStatus` error",
+    "// see https://github.com/Microsoft/TypeScript/issues/20322",
+    "// and https://github.com/Microsoft/TypeScript/pull/12253#issuecomment-263132208",
+    "// and https://github.com/Microsoft/TypeScript/issues/21826#issuecomment-479851685",
+    "export const entries = Object.entries as <T>(o: T) => Array<[keyof T, T[keyof T]]>;",
+    "",
+    "/**",
+    " * Creates a Union Type for all the values of an object",
+    " */",
+    "export type ValueOf<T> = T[keyof T];"
+   ]
+  },
+  {
+   "path": "x-pack/platform/plugins/shared/fleet/server/routes/package_policy/index.ts",
+   "startLine": 54,
+   "endLine": 77,
+   "terms": [
+    "policies",
+    "issues",
+    "github",
+    "com",
+    "https",
+    "policy"
+   ],
+   "blobOid": "82933c717e27a87499986b432a5ae2f3a5d4b9ef",
+   "snippet": [
+    "",
+    "export const registerRoutes = (router: FleetAuthzRouter) => {",
+    "  // List",
+    "  router.versioned",
+    "    // @ts-ignore https://github.com/elastic/kibana/issues/203170",
+    "    .get({",
+    "      path: PACKAGE_POLICY_API_ROUTES.LIST_PATTERN,",
+    "      spaceIsolated: false,",
+    "      // TODO move to kibana authz https://github.com/elastic/kibana/issues/203170",
+    "      fleetAuthz: (fleetAuthz: FleetAuthz): boolean =>",
+    "        calculateRouteAuthz(",
+    "          fleetAuthz,",
+    "          getRouteRequiredAuthz('get', PACKAGE_POLICY_API_ROUTES.LIST_PATTERN)",
+    "        ).granted,",
+    "      summary: 'Get package policies',",
+    "      description: 'List all package policies.',",
+    "      options: {",
+    "        tags: ['oas-tag:Fleet package policies'],",
+    "      },",
+    "    })",
+    "    .addVersion(",
+    "      {",
+    "        version: API_VERSIONS.public.v1,",
+    "        options: {"
+   ]
+  }
+ ]
+}

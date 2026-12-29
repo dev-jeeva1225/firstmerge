@@ -4,13 +4,13 @@
  "repo": "unitycatalog/unitycatalog",
  "issue": 2356,
  "title": "[Server] Use upstream Casbin indexes after adapter upgrade",
- "commitSha": "d82e6479be3860e98ebac04b54d6e4e9e169fcda",
- "createdAt": "2026-12-28T18:31:51.274976Z",
+ "commitSha": "5f259af17c08c644371419ff516423f480cbcea2",
+ "createdAt": "2026-12-29T03:45:36.104648Z",
  "files": [
   {
    "path": "server/src/main/java/io/unitycatalog/server/migrate/SchemaMigrator.java",
-   "startLine": 111,
-   "endLine": 134,
+   "startLine": 115,
+   "endLine": 138,
    "terms": [
     "upgrades",
     "databases",
@@ -19,7 +19,7 @@
     "jdbc",
     "ignores"
    ],
-   "blobOid": "c5417162e1c20ee23df40fde731d75470aaf1593",
+   "blobOid": "eced6f9baf7498fa30412969739a668e176243f9",
    "snippet": [
     "        case \"PostgreSQL\" -> POSTGRESQL;",
     "        case \"MySQL\" -> MYSQL;",

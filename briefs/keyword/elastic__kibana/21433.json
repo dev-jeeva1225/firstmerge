@@ -1,0 +1,118 @@
+{
+ "schemaVersion": 1,
+ "kind": "keyword",
+ "repo": "elastic/kibana",
+ "issue": 21433,
+ "title": "[Monitoring] License expiry_date_in_millis UI test",
+ "commitSha": "85924c56ce9f01dd84bb5860c359ce9c98eb946a",
+ "createdAt": "2026-12-29T04:14:36.662281Z",
+ "files": [
+  {
+   "path": "x-pack/platform/plugins/private/monitoring/public/application/pages/license_page.tsx",
+   "startLine": 82,
+   "endLine": 105,
+   "terms": [
+    "expiry",
+    "millis",
+    "monitoring",
+    "date",
+    "ui",
+    "kibana"
+   ],
+   "blobOid": "b7288ce1b872ba4cb4f9effe10a17a6cbdbd26d7",
+   "snippet": [
+    "  if (clusters.length) {",
+    "    const cluster = clusters[0];",
+    "    const isPrimaryCluster = cluster.isPrimary;",
+    "    const license = cluster.license;",
+    "    let expiryDate = license?.expiry_date_in_millis;",
+    "",
+    "    if (expiryDate !== undefined) {",
+    "      expiryDate = formatDateTimeLocal(expiryDate, timezone);",
+    "    }",
+    "",
+    "    const isExpired = Date.now() > expiryDate;",
+    "",
+    "    return (",
+    "      <License",
+    "        isPrimaryCluster={isPrimaryCluster}",
+    "        status={license.status}",
+    "        type={license.type}",
+    "        isExpired={isExpired}",
+    "        expiryDate={expiryDate}",
+    "        uploadLicensePath={uploadLicensePath}",
+    "      />",
+    "    );",
+    "  } else {",
+    "    return null;"
+   ]
+  },
+  {
+   "path": "x-pack/platform/plugins/private/monitoring/public/application/route_init.tsx",
+   "startLine": 74,
+   "endLine": 84,
+   "terms": [
+    "expiry",
+    "millis",
+    "monitoring",
+    "date",
+    "elastic",
+    "license"
+   ],
+   "blobOid": "460a6ffa5ee00387b5f294943b643cf83165107c",
+   "snippet": [
+    "  );",
+    "};",
+    "",
+    "const isExpired = (license: any): boolean => {",
+    "  const { expiry_date_in_millis: expiryDateInMillis } = license;",
+    "",
+    "  if (expiryDateInMillis !== undefined) {",
+    "    return new Date().getTime() >= expiryDateInMillis;",
+    "  }",
+    "  return false;",
+    "};"
+   ]
+  },
+  {
+   "path": "x-pack/platform/plugins/private/monitoring/server/lib/cluster/get_clusters_summary.ts",
+   "startLine": 71,
+   "endLine": 94,
+   "terms": [
+    "expiry",
+    "millis",
+    "monitoring",
+    "date",
+    "kibana",
+    "elastic"
+   ],
+   "blobOid": "967346177bb575581cc68521ed99115061dded07",
+   "snippet": [
+    "",
+    "    const {",
+    "      status: licenseStatus,",
+    "      type: licenseType,",
+    "      expiry_date_in_millis: licenseExpiry,",
+    "    } = license;",
+    "",
+    "    const indices = {",
+    "      count: clusterStatsLegacy?.indices?.count ?? clusterStatsMB?.indices?.total,",
+    "      docs: {",
+    "        deleted:",
+    "          clusterStatsLegacy?.indices?.docs?.deleted ?? clusterStatsMB?.indices?.docs?.deleted,",
+    "        count: clusterStatsLegacy?.indices?.docs?.count ?? clusterStatsMB?.indices?.docs?.total,",
+    "      },",
+    "      shards: {",
+    "        total: clusterStatsLegacy?.indices?.shards?.total ?? clusterStatsMB?.indices?.shards?.count,",
+    "        primaries:",
+    "          clusterStatsLegacy?.indices?.shards?.primaries ??",
+    "          clusterStatsMB?.indices?.shards?.primaries,",
+    "      },",
+    "      store: {",
+    "        size_in_bytes:",
+    "          clusterStatsLegacy?.indices?.store?.size_in_bytes ??",
+    "          clusterStatsMB?.indices?.store?.size?.bytes,"
+   ]
+  }
+ ]
+}

@@ -4,8 +4,8 @@
  "repo": "microsoft/FLAML",
  "issue": 20,
  "title": "ONNX/ONNXML export",
- "commitSha": "b507392ba6f316171f435c0a14c488fa0d702011",
- "createdAt": "2026-12-28T18:30:23.013332Z",
+ "commitSha": "12f09e6aea335bc4456f79913585902118be056d",
+ "createdAt": "2026-12-29T03:45:32.568723Z",
  "files": [
   {
    "path": "flaml/fabric/mlflow.py",
@@ -49,17 +49,17 @@
   },
   {
    "path": "flaml/automl/model.py",
-   "startLine": 350,
-   "endLine": 373,
+   "startLine": 363,
+   "endLine": 386,
    "terms": [
+    "had",
     "pipeline",
     "how",
     "would",
     "method",
-    "sklearn",
-    "best"
+    "sklearn"
    ],
-   "blobOid": "978795b150a301c826f31da884036dfc188f4e53",
+   "blobOid": "a917e31e1260a64618d48963971c4d65cc0a58ca",
    "snippet": [
     "            representing the best estimator found during the training process. If `fit()` has",
     "            not been called yet, it returns `None`.",

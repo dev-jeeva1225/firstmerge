@@ -1,0 +1,121 @@
+{
+ "schemaVersion": 1,
+ "kind": "keyword",
+ "repo": "apache/seatunnel",
+ "issue": 13130,
+ "title": "[Bug] [Zeta] Realtime observability stays disabled after savepoint restore with updated configuration",
+ "commitSha": "5f9c6d42c13ead3ba0854e170fa00ba8ac2e02ae",
+ "createdAt": "2026-12-29T04:19:39.278600Z",
+ "files": [
+  {
+   "path": "seatunnel-engine/seatunnel-engine-server/src/main/java/org/apache/seatunnel/engine/server/observability/RealtimeMetricsService.java",
+   "startLine": 169,
+   "endLine": 192,
+   "terms": [
+    "bucketms",
+    "windowms",
+    "realtime",
+    "edges",
+    "observability",
+    "retention"
+   ],
+   "blobOid": "cce16f5c12ed1fdccd28f5728faee7ab1aed6e7a",
+   "snippet": [
+    "        JobMeta meta = jobMetas.get(jobId);",
+    "        if (meta == null) {",
+    "            return Collections.emptyMap();",
+    "        }",
+    "        return emptyEdgesResponse(meta.bucketMs, windowMs, meta.enabled);",
+    "    }",
+    "",
+    "    /** Returns recent source, transform, and sink busy metrics for the requested job window. */",
+    "    public Map<String, Object> getJobVertices(long jobId, long windowMs) {",
+    "        JobStore store = jobStores.get(jobId);",
+    "        if (store != null) {",
+    "            return store.toVerticesResponse(windowMs);",
+    "        }",
+    "        JobMeta meta = jobMetas.get(jobId);",
+    "        if (meta == null) {",
+    "            return Collections.emptyMap();",
+    "        }",
+    "        return emptyVerticesResponse(meta.bucketMs, windowMs, meta.enabled);",
+    "    }",
+    "",
+    "    /** Returns collector lifecycle and last-collection diagnostics for REST responses. */",
+    "    public Map<String, Object> getCollectorStatus() {",
+    "        Map<String, Object> m = new HashMap<>();",
+    "        m.put(\"pollIntervalMs\", POLL_INTERVAL_MS);"
+   ]
+  },
+  {
+   "path": "seatunnel-cli/seatunnel_cli/diagnostics/jobs.py",
+   "startLine": 5,
+   "endLine": 28,
+   "terms": [
+    "shows",
+    "happened",
+    "minutes",
+    "what",
+    "savepoint",
+    "stays"
+   ],
+   "blobOid": "122213898d3809f8950cf5e29906288d45a5be46",
+   "snippet": [
+    "# The ASF licenses this file to You under the Apache License, Version 2.0",
+    "# (the \"License\"); you may not use this file except in compliance with",
+    "# the License.  You may obtain a copy of the License at",
+    "#",
+    "#    http://www.apache.org/licenses/LICENSE-2.0",
+    "#",
+    "# Unless required by applicable law or agreed to in writing, software",
+    "# distributed under the License is distributed on an \"AS IS\" BASIS,",
+    "# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.",
+    "# See the License for the specific language governing permissions and",
+    "# limitations under the License.",
+    "#",
+    "",
+    "\"\"\"Turn one ``/job-info`` response into findings, without calling a model.",
+    "",
+    "Every rule here reads a field the engine already publishes. The ``diagnostics``",
+    "block in particular is a dedicated structure -- per-state entry timestamps at",
+    "both job and pipeline level, plus the pipeline restore counter -- so the two",
+    "questions users actually ask about a non-finishing job can be answered by",
+    "arithmetic:",
+    "",
+    "* \"it says RUNNING but nothing is moving\" -> a pipeline is restarting in a",
+    "  loop, visible as ``restoreCount`` climbing toward ``maxRestoreCount``",
+    "* \"it has been stuck for ages\" -> how long ago the job entered its current"
+   ]
+  },
+  {
+   "path": "seatunnel-engine/seatunnel-engine-ui/src/service/realtime-metrics/index.ts",
+   "startLine": 111,
+   "endLine": 124,
+   "terms": [
+    "bucketms",
+    "windowms",
+    "realtime",
+    "follow",
+    "edges",
+    "observability"
+   ],
+   "blobOid": "21a82077908f48a6575da62ed0821a372bcb23c8",
+   "snippet": [
+    "  return 'Failed to fetch realtime metrics'",
+    "}",
+    "",
+    "export const getRealtimeJobEdges = (jobId: string, windowMs: number) =>",
+    "  get<RealtimeEdgesResponse>(`/metrics/realtime/jobs/${jobId}/edges`, { windowMs })",
+    "",
+    "export const getRealtimeJobVertices = (jobId: string, windowMs: number) =>",
+    "  get<RealtimeVerticesResponse>(`/metrics/realtime/jobs/${jobId}/vertices`, { windowMs })",
+    "",
+    "export const RealtimeMetricsService = {",
+    "  getRealtimeJobEdges,",
+    "  getRealtimeJobVertices,",
+    "  fetchJobRealtimeMetrics",
+    "}"
+   ]
+  }
+ ]
+}

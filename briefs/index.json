@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "generatedAt": "2026-12-28T20:00:20.634311Z",
+ "generatedAt": "2026-12-29T04:21:21.241992Z",
  "briefs": {
   "thu-ml/tianshou#1057": {
    "status": "ok",
@@ -190,28 +190,28 @@
   "microsoft/FLAML#413": {
    "status": "ok",
    "promptVersion": "brief-1.1.0",
-   "commitSha": "64de70b336812937b50f70e26982b18c916b5813",
+   "commitSha": "12f09e6aea335bc4456f79913585902118be056d",
    "issueUpdatedAt": "2026-07-01T14:22:30Z",
-   "createdAt": "2026-12-28T19:34:39.222543Z",
+   "createdAt": "2026-12-29T03:36:13.027658Z",
    "path": "microsoft__FLAML/413.json",
    "reason": null,
    "attempts": 0,
    "blobs": {
     "flaml/automl/task/task.py": "87ff2a6f2477c720fe9298bdb1632eedc3afad16",
-    "flaml/automl/model.py": "978795b150a301c826f31da884036dfc188f4e53"
+    "flaml/automl/model.py": "a917e31e1260a64618d48963971c4d65cc0a58ca"
    }
   },
   "microsoft/FLAML#805": {
    "status": "ok",
    "promptVersion": "brief-1.1.0",
-   "commitSha": "64de70b336812937b50f70e26982b18c916b5813",
+   "commitSha": "12f09e6aea335bc4456f79913585902118be056d",
    "issueUpdatedAt": "2023-11-16T17:15:03Z",
-   "createdAt": "2026-12-28T19:35:13.576223Z",
+   "createdAt": "2026-12-29T03:36:48.448554Z",
    "path": "microsoft__FLAML/805.json",
    "reason": null,
    "attempts": 0,
    "blobs": {
-    "flaml/automl/model.py": "978795b150a301c826f31da884036dfc188f4e53"
+    "flaml/automl/model.py": "a917e31e1260a64618d48963971c4d65cc0a58ca"
    }
   },
   "microsoft/FLAML#429": {
@@ -384,6 +384,187 @@
    "blobs": {
     "app/src/main/java/fr/free/nrw/commons/upload/ImageProcessingService.kt": "ab92c71844054c9ade5728aec6de274d04db7d2f"
    }
+  },
+  "meshery/meshery#4900": {
+   "status": "ok",
+   "promptVersion": "brief-1.1.0",
+   "commitSha": "d5a18fb5418528d02fc5b7dc83f053e8d89b55bb",
+   "issueUpdatedAt": "2026-12-27T10:00:53Z",
+   "createdAt": "2026-12-29T03:37:58.907120Z",
+   "path": "meshery__meshery/4900.json",
+   "reason": null,
+   "attempts": 0,
+   "blobs": {
+    "mesheryctl/internal/cli/root/perf/perf.go": "d2a1c396e0b9ccc54e837fe9904bd3157c6ef8c6",
+    "mesheryctl/internal/cli/root/system/start.go": "ec7c0965efd275fa1f9d7882e9944d5ee787d6a9",
+    "mesheryctl/internal/cli/root/system/stop.go": "2cb230d899d4af065d26fd49a5310e726239cd18",
+    "mesheryctl/internal/cli/root/system/uninstall.go": "b8fc8967cfb2c08810ee0d6b4c14921c12cb19ae"
+   }
+  },
+  "meshery/meshery#6330": {
+   "status": "failed",
+   "promptVersion": "brief-1.1.0",
+   "commitSha": "d5a18fb5418528d02fc5b7dc83f053e8d89b55bb",
+   "issueUpdatedAt": "2026-12-27T10:00:42Z",
+   "createdAt": "2026-12-29T03:38:32.701794Z",
+   "path": null,
+   "reason": "invalid: line range too wide in install/docker-extension/ui/src/components/ExtensionComponent/ExtensionComponent.js",
+   "attempts": 1,
+   "blobs": {}
+  },
+  "meshery/meshery#6480": {
+   "status": "ok",
+   "promptVersion": "brief-1.1.0",
+   "commitSha": "d5a18fb5418528d02fc5b7dc83f053e8d89b55bb",
+   "issueUpdatedAt": "2026-12-27T09:50:47Z",
+   "createdAt": "2026-12-29T03:38:37.644401Z",
+   "path": "meshery__meshery/6480.json",
+   "reason": null,
+   "attempts": 0,
+   "blobs": {
+    "mesheryctl/internal/cli/root/dev/check.go": "fd01dff2999da3ce0552c975222866e251b381a5"
+   }
+  },
+  "dry-python/returns#565": {
+   "status": "ok",
+   "promptVersion": "brief-1.1.0",
+   "commitSha": "5f99b5c6e2ddb26ec5198edf6328fa274e9851bb",
+   "issueUpdatedAt": "2020-12-04T21:04:02Z",
+   "createdAt": "2026-12-29T03:39:21.545460Z",
+   "path": "dry-python__returns/565.json",
+   "reason": null,
+   "attempts": 0,
+   "blobs": {
+    "returns/future.py": "a670aa1e80271200aa3f9ef6744a926d248ec57a",
+    "returns/_internal/futures/_future_result.py": "0778a3311ea47799fe7463a030feb85cff646ee7"
+   }
+  },
+  "dry-python/returns#716": {
+   "status": "ok",
+   "promptVersion": "brief-1.1.0",
+   "commitSha": "5f99b5c6e2ddb26ec5198edf6328fa274e9851bb",
+   "issueUpdatedAt": "2020-11-03T11:30:00Z",
+   "createdAt": "2026-12-29T03:39:59.757280Z",
+   "path": "dry-python__returns/716.json",
+   "reason": null,
+   "attempts": 0,
+   "blobs": {
+    "returns/contrib/mypy/_typeops/transform_callable.py": "df5b1741fa48a10af894696fbb981307bb5b5de8"
+   }
+  },
+  "dry-python/returns#647": {
+   "status": "ok",
+   "promptVersion": "brief-1.1.0",
+   "commitSha": "5f99b5c6e2ddb26ec5198edf6328fa274e9851bb",
+   "issueUpdatedAt": "2020-10-27T15:12:08Z",
+   "createdAt": "2026-12-29T03:40:41.043354Z",
+   "path": "dry-python__returns/647.json",
+   "reason": null,
+   "attempts": 0,
+   "blobs": {
+    "returns/iterables.py": "f79511a119bf210b814eb24f830c82603fdabfeb"
+   }
+  },
+  "apache/druid#10971": {
+   "status": "ok",
+   "promptVersion": "brief-1.1.0",
+   "commitSha": "34f68813d0b678e4e44ce6b40035ec3328de1d67",
+   "issueUpdatedAt": "2021-09-09T08:30:59Z",
+   "createdAt": "2026-12-29T03:41:20.707168Z",
+   "path": "apache__druid/10971.json",
+   "reason": null,
+   "attempts": 0,
+   "blobs": {
+    "web-console/src/druid-models/input-format/input-format.tsx": "fa4f7318ce27c3cae21f4432c19befbaadb7443c",
+    "indexing-service/src/main/java/org/apache/druid/indexing/seekablestream/StreamChunkReader.java": "e131d5acb4c3bfcd23edde0b814e6965e4bc5a02"
+   }
+  },
+  "apache/druid#8252": {
+   "status": "ok",
+   "promptVersion": "brief-1.1.0",
+   "commitSha": "34f68813d0b678e4e44ce6b40035ec3328de1d67",
+   "issueUpdatedAt": "2020-05-11T12:56:39Z",
+   "createdAt": "2026-12-29T03:42:06.171832Z",
+   "path": "apache__druid/8252.json",
+   "reason": null,
+   "attempts": 0,
+   "blobs": {
+    "services/src/main/java/org/apache/druid/server/AsyncQueryForwardingServlet.java": "3b97b5bdeeb2e575a408ef082e302a4fece6775c",
+    "server/src/main/java/org/apache/druid/server/AsyncManagementForwardingServlet.java": "c4cf09a6c22a0f206f581073d870467e4a5bb5dc"
+   }
+  },
+  "apache/druid#8979": {
+   "status": "ok",
+   "promptVersion": "brief-1.1.0",
+   "commitSha": "34f68813d0b678e4e44ce6b40035ec3328de1d67",
+   "issueUpdatedAt": "2020-01-24T01:47:03Z",
+   "createdAt": "2026-12-29T03:42:41.418639Z",
+   "path": "apache__druid/8979.json",
+   "reason": null,
+   "attempts": 0,
+   "blobs": {
+    "web-console/src/views/workbench-view/input-source-step/input-source-step.tsx": "41e2ac67f2fb7eb7ed5a68a9cb6c04ccafbac73d",
+    "web-console/src/druid-models/ingestion-spec/ingestion-spec.tsx": "2ada7a29a773a36f270659201a6c72cd1e1cd2c3"
+   }
+  },
+  "commons-app/apps-android-commons#7055": {
+   "status": "ok",
+   "promptVersion": "brief-1.1.0",
+   "commitSha": "f3ed4c11e9ca6c783922df5018cd7b24d1bb11b2",
+   "issueUpdatedAt": "2026-12-28T12:38:19Z",
+   "createdAt": "2026-12-29T03:43:20.823039Z",
+   "path": "commons-app__apps-android-commons/7055.json",
+   "reason": null,
+   "attempts": 0,
+   "blobs": {
+    "app/build.gradle.kts": "86ee0951f46eee5c725584bbffcb9c1d8b4cdb31",
+    "app/src/main/java/fr/free/nrw/commons/CommonsApplication.kt": "c4a10243fb36a07b8b064b3bea3bf2777f0c3ac3",
+    "app/src/main/java/fr/free/nrw/commons/utils/PermissionUtils.kt": "ef786e7c11ab25793e1eb2859fdf4074a4d2e407",
+    "app/src/main/java/fr/free/nrw/commons/upload/UploadClient.kt": "5665e88d51e7e880ee189b2890881acada13e1e6"
+   }
+  },
+  "commons-app/apps-android-commons#2872": {
+   "status": "ok",
+   "promptVersion": "brief-1.1.0",
+   "commitSha": "f3ed4c11e9ca6c783922df5018cd7b24d1bb11b2",
+   "issueUpdatedAt": "2026-12-13T23:27:26Z",
+   "createdAt": "2026-12-29T03:44:05.680077Z",
+   "path": "commons-app__apps-android-commons/2872.json",
+   "reason": null,
+   "attempts": 0,
+   "blobs": {
+    "app/src/main/java/fr/free/nrw/commons/nearby/presenter/NearbyParentFragmentPresenter.kt": "04a4e8d95ec30b2ed395111f33c09b7a471aae8c",
+    "app/src/main/java/fr/free/nrw/commons/explore/map/ExploreMapPresenter.kt": "9daf0a65b0a78336318022218e1352d8e450654f",
+    "app/src/main/java/fr/free/nrw/commons/nearby/NearbyController.java": "b7c30eb1724df4ff82a7863af80ad87ba9b0beba"
+   }
+  },
+  "commons-app/apps-android-commons#4207": {
+   "status": "ok",
+   "promptVersion": "brief-1.1.0",
+   "commitSha": "f3ed4c11e9ca6c783922df5018cd7b24d1bb11b2",
+   "issueUpdatedAt": "2026-12-13T23:27:19Z",
+   "createdAt": "2026-12-29T03:44:45.114517Z",
+   "path": "commons-app__apps-android-commons/4207.json",
+   "reason": null,
+   "attempts": 0,
+   "blobs": {
+    "app/src/main/java/fr/free/nrw/commons/nearby/Place.java": "0dc0d67b1473aef2a4cd10f02f206659cc640be1",
+    "app/src/main/java/fr/free/nrw/commons/nearby/presenter/NearbyPlaceDetailsLoader.kt": "ecfb137eb5f976381459ff45f9f3f5e5f540cf8f"
+   }
+  },
+  "msoedov/agentic_security#746": {
+   "status": "ok",
+   "promptVersion": "brief-1.1.0",
+   "commitSha": "9906894e333e14ef221971237df0f899aa1fb741",
+   "issueUpdatedAt": "2026-12-29T01:37:55Z",
+   "createdAt": "2026-12-29T03:45:24.943014Z",
+   "path": "msoedov__agentic_security/746.json",
+   "reason": null,
+   "attempts": 0,
+   "blobs": {
+    "agentic_security/routes/agent.py": "40a9ebd8962403128fac920bcb3d20654d4b539a",
+    "agentic_security/lib.py": "2be65bc854683f46915f138124c07aa86a941541"
+   }
   }
  },
  "keyword": {
@@ -435,36 +616,6 @@
     "docs/conf.py": "017034ccd41c8320af7286ade596d2139c1afb10",
     "returns/contrib/hypothesis/laws.py": "382e3402169f7cb3732b6be0cd623bdedab21674",
     "returns/curry.py": "19bc877541fde3595f1eac39a5c98335b47ce5d5"
-   }
-  },
-  "dry-python/returns#565": {
-   "path": "keyword/dry-python__returns/565.json",
-   "commitSha": "5f99b5c6e2ddb26ec5198edf6328fa274e9851bb",
-   "createdAt": "2026-12-28T18:29:13.568288Z",
-   "blobs": {
-    "returns/future.py": "a670aa1e80271200aa3f9ef6744a926d248ec57a",
-    "returns/primitives/reawaitable.py": "4e87d4717e03d49234a628a8e887a534d6a11c88",
-    "returns/contrib/hypothesis/laws.py": "382e3402169f7cb3732b6be0cd623bdedab21674"
-   }
-  },
-  "dry-python/returns#716": {
-   "path": "keyword/dry-python__returns/716.json",
-   "commitSha": "5f99b5c6e2ddb26ec5198edf6328fa274e9851bb",
-   "createdAt": "2026-12-28T18:29:13.610950Z",
-   "blobs": {
-    "returns/primitives/hkt.py": "8a502f0e0de6a7813737a975d63f4f9933f0b35b",
-    "returns/contrib/mypy/_typeops/transform_callable.py": "df5b1741fa48a10af894696fbb981307bb5b5de8",
-    "returns/_internal/pipeline/flow.py": "859d9ac4023a81e5f1659dc30525ab8c30059b39"
-   }
-  },
-  "dry-python/returns#647": {
-   "path": "keyword/dry-python__returns/647.json",
-   "commitSha": "5f99b5c6e2ddb26ec5198edf6328fa274e9851bb",
-   "createdAt": "2026-12-28T18:29:13.655043Z",
-   "blobs": {
-    "returns/iterables.py": "f79511a119bf210b814eb24f830c82603fdabfeb",
-    "returns/curry.py": "19bc877541fde3595f1eac39a5c98335b47ce5d5",
-    "returns/contrib/mypy/_features/partial.py": "958be2ac5c616de1c656627c0bd41e6f1a356663"
    }
   },
   "dry-python/returns#700": {
@@ -527,16 +678,6 @@
     "returns/context/requires_context.py": "b557084897a89cce9e463fdf3655cb3ec5565b81"
    }
   },
-  "meshery/meshery#4900": {
-   "path": "keyword/meshery__meshery/4900.json",
-   "commitSha": "503c023ed1f6d1ccffc31e048707b02200457c2f",
-   "createdAt": "2026-12-28T18:29:16.799477Z",
-   "blobs": {
-    "mesheryctl/doc/doc.go": "07ff8a0026fdfa4683b192b57023d4effd2727ff",
-    "mesheryctl/pkg/utils/helpers.go": "9f298d7b12847c47d16eaac57681d52cb6066657",
-    "mesheryctl/internal/cli/root/system/error.go": "f99f684d292869d01e7913a8731bff3a56c779f4"
-   }
-  },
   "meshery/meshery#6330": {
    "path": "keyword/meshery__meshery/6330.json",
    "commitSha": "503c023ed1f6d1ccffc31e048707b02200457c2f",
@@ -545,16 +686,6 @@
     "ui/components/layout/Navigator/Navigator.tsx": "f282d75ed58d0f3c239d6ad350b7a16788e1b282",
     "ui/components/dashboard/widgets/getting-started/data.tsx": "9e5121e33f406bb944be5d10b2f90d5c2fb4b867",
     "ui/pages/extensions.tsx": "6901b117c89c7f4c5f5df5ef1ec2f9ba94c28fe6"
-   }
-  },
-  "meshery/meshery#6480": {
-   "path": "keyword/meshery__meshery/6480.json",
-   "commitSha": "503c023ed1f6d1ccffc31e048707b02200457c2f",
-   "createdAt": "2026-12-28T18:29:18.379531Z",
-   "blobs": {
-    "docs/static/v0.9/js/permission_constants.js": "2e398ec6a441887f4053539a0557f522af57becf",
-    "docs/static/v0.8/assets/js/permission_constants.js": "2e398ec6a441887f4053539a0557f522af57becf",
-    "mesheryctl/internal/cli/root/dev/check.go": "fd01dff2999da3ce0552c975222866e251b381a5"
    }
   },
   "meshery/meshery#8636": {
@@ -689,12 +820,12 @@
   },
   "meshery/meshery#10442": {
    "path": "keyword/meshery__meshery/10442.json",
-   "commitSha": "503c023ed1f6d1ccffc31e048707b02200457c2f",
-   "createdAt": "2026-12-28T18:29:29.619225Z",
+   "commitSha": "d5a18fb5418528d02fc5b7dc83f053e8d89b55bb",
+   "createdAt": "2026-12-29T03:45:26.407554Z",
    "blobs": {
     "ui/components/dashboard/widgets/getting-started/data.tsx": "9e5121e33f406bb944be5d10b2f90d5c2fb4b867",
     "server/internal/lint/orderby/orderby.go": "9d8cafa7a3428a4e9559b371f8512f9c7e063eb7",
-    "server/handlers/error.go": "6db3010ccf002d748774f712ffd9da2780199bb8"
+    "server/handlers/error.go": "daf995b331962e65c8f04bf16da879a5c65fb960"
    }
   },
   "meshery/meshery#10862": {
@@ -709,11 +840,11 @@
   },
   "meshery/meshery#10937": {
    "path": "keyword/meshery__meshery/10937.json",
-   "commitSha": "503c023ed1f6d1ccffc31e048707b02200457c2f",
-   "createdAt": "2026-12-28T18:29:31.232059Z",
+   "commitSha": "d5a18fb5418528d02fc5b7dc83f053e8d89b55bb",
+   "createdAt": "2026-12-29T03:45:27.317273Z",
    "blobs": {
     "ui/components/layout/Navigator/Navigator.tsx": "f282d75ed58d0f3c239d6ad350b7a16788e1b282",
-    "server/handlers/error.go": "6db3010ccf002d748774f712ffd9da2780199bb8",
+    "server/handlers/error.go": "daf995b331962e65c8f04bf16da879a5c65fb960",
     "mesheryctl/internal/cli/root/system/error.go": "f99f684d292869d01e7913a8731bff3a56c779f4"
    }
   },
@@ -729,11 +860,11 @@
   },
   "meshery/meshery#11869": {
    "path": "keyword/meshery__meshery/11869.json",
-   "commitSha": "503c023ed1f6d1ccffc31e048707b02200457c2f",
-   "createdAt": "2026-12-28T18:29:32.844259Z",
+   "commitSha": "d5a18fb5418528d02fc5b7dc83f053e8d89b55bb",
+   "createdAt": "2026-12-29T03:45:28.247361Z",
    "blobs": {
     "ui/pages/extensions.tsx": "6901b117c89c7f4c5f5df5ef1ec2f9ba94c28fe6",
-    "server/handlers/error.go": "6db3010ccf002d748774f712ffd9da2780199bb8",
+    "server/handlers/error.go": "daf995b331962e65c8f04bf16da879a5c65fb960",
     "server/models/k8s_context.go": "652aa1fadb26410b178667b10cffd5b3848752bf"
    }
   },
@@ -759,22 +890,22 @@
   },
   "meshery/meshery#12451": {
    "path": "keyword/meshery__meshery/12451.json",
-   "commitSha": "503c023ed1f6d1ccffc31e048707b02200457c2f",
-   "createdAt": "2026-12-28T18:29:35.282442Z",
+   "commitSha": "d5a18fb5418528d02fc5b7dc83f053e8d89b55bb",
+   "createdAt": "2026-12-29T03:45:29.158784Z",
    "blobs": {
     "ui/components/dashboard/widgets/getting-started/data.tsx": "9e5121e33f406bb944be5d10b2f90d5c2fb4b867",
-    "server/handlers/error.go": "6db3010ccf002d748774f712ffd9da2780199bb8",
+    "server/handlers/error.go": "daf995b331962e65c8f04bf16da879a5c65fb960",
     "ui/public/loadingMessages.js": "67788a8f73863fd52b5c778aba7fd412aeee3477"
    }
   },
   "meshery/meshery#12704": {
    "path": "keyword/meshery__meshery/12704.json",
-   "commitSha": "503c023ed1f6d1ccffc31e048707b02200457c2f",
-   "createdAt": "2026-12-28T18:29:36.109814Z",
+   "commitSha": "d5a18fb5418528d02fc5b7dc83f053e8d89b55bb",
+   "createdAt": "2026-12-29T03:45:30.091342Z",
    "blobs": {
     "mesheryctl/internal/cli/root/system/error.go": "f99f684d292869d01e7913a8731bff3a56c779f4",
     "mesheryctl/pkg/utils/error.go": "5999b000a42a56952de43e3e5ef70f762a1bc9b2",
-    "server/handlers/error.go": "6db3010ccf002d748774f712ffd9da2780199bb8"
+    "server/handlers/error.go": "daf995b331962e65c8f04bf16da879a5c65fb960"
    }
   },
   "meshery/meshery#12705": {
@@ -929,12 +1060,12 @@
   },
   "meshery/meshery#16239": {
    "path": "keyword/meshery__meshery/16239.json",
-   "commitSha": "503c023ed1f6d1ccffc31e048707b02200457c2f",
-   "createdAt": "2026-12-28T18:29:48.935430Z",
+   "commitSha": "d5a18fb5418528d02fc5b7dc83f053e8d89b55bb",
+   "createdAt": "2026-12-29T03:45:30.989038Z",
    "blobs": {
     "ui/pages/extensions.tsx": "6901b117c89c7f4c5f5df5ef1ec2f9ba94c28fe6",
     "ui/components/layout/Navigator/Navigator.tsx": "f282d75ed58d0f3c239d6ad350b7a16788e1b282",
-    "server/handlers/error.go": "6db3010ccf002d748774f712ffd9da2780199bb8"
+    "server/handlers/error.go": "daf995b331962e65c8f04bf16da879a5c65fb960"
    }
   },
   "meshery/meshery#17098": {
@@ -969,12 +1100,12 @@
   },
   "meshery/meshery#18980": {
    "path": "keyword/meshery__meshery/18980.json",
-   "commitSha": "503c023ed1f6d1ccffc31e048707b02200457c2f",
-   "createdAt": "2026-12-28T18:29:52.172957Z",
+   "commitSha": "d5a18fb5418528d02fc5b7dc83f053e8d89b55bb",
+   "createdAt": "2026-12-29T03:45:31.902743Z",
    "blobs": {
     "server/handlers/load_test_handler.go": "1eb5402d088e149f6e1ed7735dd8505cb228c1a3",
     "mesheryctl/internal/cli/root/perf/apply.go": "03c5b9d7e6d53aca9ac7fe05bdf98c80614ae7cd",
-    "server/handlers/error.go": "6db3010ccf002d748774f712ffd9da2780199bb8"
+    "server/handlers/error.go": "daf995b331962e65c8f04bf16da879a5c65fb960"
    }
   },
   "meshery/meshery#19200": {
@@ -1005,36 +1136,6 @@
     "server/models/meshery_controllers.go": "7823ab348911bbcd72bee25849972ec2295bc414",
     "server/models/broker_supervisor.go": "381dc4934a8bdc0a9ad87e7934fe2fa4f5603e95",
     "mesheryctl/internal/cli/root/dev/check.go": "fd01dff2999da3ce0552c975222866e251b381a5"
-   }
-  },
-  "apache/druid#10971": {
-   "path": "keyword/apache__druid/10971.json",
-   "commitSha": "ad777dc27bd25be474c3ce5b22d6a0902f7ab824",
-   "createdAt": "2026-12-28T18:30:07.673839Z",
-   "blobs": {
-    "web-console/src/druid-models/input-format/input-format.tsx": "fa4f7318ce27c3cae21f4432c19befbaadb7443c",
-    "indexing-service/src/main/java/org/apache/druid/indexing/common/task/batch/parallel/ParallelIndexSupervisorTask.java": "d4109b92c4b94f937e3a7204809329c715b22391",
-    "processing/src/main/java/org/apache/druid/query/context/docs/ParameterDocumentationGenerator.java": "f1025662af58c76b588eba99edf714edd2d8e389"
-   }
-  },
-  "apache/druid#8252": {
-   "path": "keyword/apache__druid/8252.json",
-   "commitSha": "ad777dc27bd25be474c3ce5b22d6a0902f7ab824",
-   "createdAt": "2026-12-28T18:30:10.547715Z",
-   "blobs": {
-    "web-console/src/druid-models/stages/stages.mock.ts": "9820ac315f5f844f3988ca843cd7fe33837a9540",
-    "processing/src/main/java/org/apache/druid/error/DruidException.java": "54382f5274b6799b8f4f8ba72349a4af1dbc2eca",
-    "web-console/src/dialogs/doctor-dialog/doctor-checks.tsx": "b9f143f14a246ddc6e2146a1ac3f25c166385d25"
-   }
-  },
-  "apache/druid#8979": {
-   "path": "keyword/apache__druid/8979.json",
-   "commitSha": "ad777dc27bd25be474c3ce5b22d6a0902f7ab824",
-   "createdAt": "2026-12-28T18:30:13.406163Z",
-   "blobs": {
-    "web-console/src/views/workbench-view/input-source-step/input-source-step.tsx": "41e2ac67f2fb7eb7ed5a68a9cb6c04ccafbac73d",
-    "website/docusaurus.config.js": "e59941b7f489a0ad89a96f29c08124a441ecc1a8",
-    "web-console/src/views/load-data-view/example-specs.ts": "dd1a89fa4749e96a86f192fafca3059c5c673c77"
    }
   },
   "apache/druid#8886": {
@@ -1069,92 +1170,62 @@
   },
   "microsoft/FLAML#1094": {
    "path": "keyword/microsoft__FLAML/1094.json",
-   "commitSha": "b507392ba6f316171f435c0a14c488fa0d702011",
-   "createdAt": "2026-12-28T18:30:22.886350Z",
+   "commitSha": "12f09e6aea335bc4456f79913585902118be056d",
+   "createdAt": "2026-12-29T03:45:32.420850Z",
    "blobs": {
-    "flaml/tune/searcher/suggestion.py": "859a985b92a75a192f8b79ae1b125dfcf063cdbe",
+    "flaml/tune/searcher/suggestion.py": "0667b4d98890718e0b4a532818547384ffafc3b7",
     "flaml/tune/searcher/variant_generator.py": "766d83023005db7e02453a3eef03a4703ad4bea1",
-    "flaml/tune/searcher/blendsearch.py": "5176ea1be9fe558dfb1d290f35b925a6df462358"
+    "flaml/autogen/oai/completion.py": "e7ccf88a10fad4ff81990702e76da0c1df881968"
    }
   },
   "microsoft/FLAML#20": {
    "path": "keyword/microsoft__FLAML/20.json",
-   "commitSha": "b507392ba6f316171f435c0a14c488fa0d702011",
-   "createdAt": "2026-12-28T18:30:23.013332Z",
+   "commitSha": "12f09e6aea335bc4456f79913585902118be056d",
+   "createdAt": "2026-12-29T03:45:32.568723Z",
    "blobs": {
     "flaml/fabric/mlflow.py": "10c80a0202bdc55f5a92d9588272bb90c7c75dee",
-    "flaml/automl/model.py": "978795b150a301c826f31da884036dfc188f4e53",
+    "flaml/automl/model.py": "a917e31e1260a64618d48963971c4d65cc0a58ca",
     "flaml/automl/task/task.py": "87ff2a6f2477c720fe9298bdb1632eedc3afad16"
    }
   },
   "microsoft/FLAML#840": {
    "path": "keyword/microsoft__FLAML/840.json",
-   "commitSha": "b507392ba6f316171f435c0a14c488fa0d702011",
-   "createdAt": "2026-12-28T18:30:23.146874Z",
+   "commitSha": "12f09e6aea335bc4456f79913585902118be056d",
+   "createdAt": "2026-12-29T03:45:32.725364Z",
    "blobs": {
-    "flaml/tune/tune.py": "61cd95beda238fa5e89444c67943ac925eb65e87",
-    "flaml/tune/searcher/blendsearch.py": "5176ea1be9fe558dfb1d290f35b925a6df462358",
-    "flaml/automl/model.py": "978795b150a301c826f31da884036dfc188f4e53"
+    "flaml/tune/tune.py": "daa885f4b348a7d4d2d000d5bb83f6f10efb8866",
+    "flaml/tune/searcher/blendsearch.py": "57c9ca2dded1beada7166de38e75209f7f7afadf",
+    "flaml/automl/model.py": "a917e31e1260a64618d48963971c4d65cc0a58ca"
    }
   },
   "microsoft/FLAML#634": {
    "path": "keyword/microsoft__FLAML/634.json",
-   "commitSha": "b507392ba6f316171f435c0a14c488fa0d702011",
-   "createdAt": "2026-12-28T18:30:23.267691Z",
+   "commitSha": "12f09e6aea335bc4456f79913585902118be056d",
+   "createdAt": "2026-12-29T03:45:32.866358Z",
    "blobs": {
     "website/docusaurus.config.js": "bfea688fdc20d09a7223994f73c4fd0f345086ff",
-    "flaml/tune/searcher/suggestion.py": "859a985b92a75a192f8b79ae1b125dfcf063cdbe",
-    "flaml/automl/model.py": "978795b150a301c826f31da884036dfc188f4e53"
+    "flaml/tune/searcher/suggestion.py": "0667b4d98890718e0b4a532818547384ffafc3b7",
+    "flaml/automl/model.py": "a917e31e1260a64618d48963971c4d65cc0a58ca"
    }
   },
   "microsoft/FLAML#550": {
    "path": "keyword/microsoft__FLAML/550.json",
-   "commitSha": "b507392ba6f316171f435c0a14c488fa0d702011",
-   "createdAt": "2026-12-28T18:30:23.397390Z",
+   "commitSha": "12f09e6aea335bc4456f79913585902118be056d",
+   "createdAt": "2026-12-29T03:45:33.024375Z",
    "blobs": {
-    "flaml/automl/model.py": "978795b150a301c826f31da884036dfc188f4e53",
+    "flaml/automl/model.py": "a917e31e1260a64618d48963971c4d65cc0a58ca",
     "flaml/fabric/mlflow.py": "10c80a0202bdc55f5a92d9588272bb90c7c75dee",
-    "flaml/fabric/visualization.py": "a7226676ba8ac03acb3f360332ee47c04038d3b3"
+    "flaml/automl/contrib/sefr.py": "314a95b751b01cf712579b4a3d516e8e29449c36"
    }
   },
   "microsoft/FLAML#355": {
    "path": "keyword/microsoft__FLAML/355.json",
-   "commitSha": "64de70b336812937b50f70e26982b18c916b5813",
-   "createdAt": "2026-12-28T19:43:48.268701Z",
+   "commitSha": "12f09e6aea335bc4456f79913585902118be056d",
+   "createdAt": "2026-12-29T03:45:33.158815Z",
    "blobs": {
     "flaml/automl/contrib/sefr.py": "314a95b751b01cf712579b4a3d516e8e29449c36",
-    "flaml/automl/ml.py": "1ee9b2a86e372c9176de6f3961fd6fb7a72e0beb",
+    "flaml/automl/ml.py": "5de7b87c3c65a01f40d111faa1f5a192d2912fc7",
     "flaml/automl/gpu.py": "d11ae89075a45d258f0063c11694e82a868db49f"
-   }
-  },
-  "commons-app/apps-android-commons#7055": {
-   "path": "keyword/commons-app__apps-android-commons/7055.json",
-   "commitSha": "f3ed4c11e9ca6c783922df5018cd7b24d1bb11b2",
-   "createdAt": "2026-12-28T18:30:25.608377Z",
-   "blobs": {
-    "app/build.gradle.kts": "86ee0951f46eee5c725584bbffcb9c1d8b4cdb31",
-    "app/src/main/java/fr/free/nrw/commons/CommonsApplication.kt": "c4a10243fb36a07b8b064b3bea3bf2777f0c3ac3",
-    "app/src/main/java/fr/free/nrw/commons/nearby/presenter/NearbyPlaceDetailsLoader.kt": "ecfb137eb5f976381459ff45f9f3f5e5f540cf8f"
-   }
-  },
-  "commons-app/apps-android-commons#2872": {
-   "path": "keyword/commons-app__apps-android-commons/2872.json",
-   "commitSha": "f3ed4c11e9ca6c783922df5018cd7b24d1bb11b2",
-   "createdAt": "2026-12-28T18:30:25.865396Z",
-   "blobs": {
-    "app/src/main/java/fr/free/nrw/commons/nearby/NearbyController.java": "b7c30eb1724df4ff82a7863af80ad87ba9b0beba",
-    "app/src/main/java/fr/free/nrw/commons/explore/map/ExploreMapPresenter.kt": "9daf0a65b0a78336318022218e1352d8e450654f",
-    "app/src/main/java/fr/free/nrw/commons/nearby/PageEditHelper.java": "e59fc41e4927263bbce2f7f66bedc15119cbe7a1"
-   }
-  },
-  "commons-app/apps-android-commons#4207": {
-   "path": "keyword/commons-app__apps-android-commons/4207.json",
-   "commitSha": "f3ed4c11e9ca6c783922df5018cd7b24d1bb11b2",
-   "createdAt": "2026-12-28T18:30:26.119374Z",
-   "blobs": {
-    "app/src/main/java/fr/free/nrw/commons/nearby/Place.java": "0dc0d67b1473aef2a4cd10f02f206659cc640be1",
-    "app/src/main/java/fr/free/nrw/commons/upload/depicts/DepictsPresenter.kt": "930ee4f82ab963bf8d697284831224e571cd07f2",
-    "app/src/main/java/fr/free/nrw/commons/wikidata/model/page/Namespace.kt": "ff759c4ccc44345a87912d5a02639a846cfc388b"
    }
   },
   "commons-app/apps-android-commons#6357": {
@@ -1677,16 +1748,6 @@
     "agentic_security_harness/evals/targets.py": "fba70db49641951054bff534f64c64bdff1647c0"
    }
   },
-  "msoedov/agentic_security#746": {
-   "path": "keyword/msoedov__agentic_security/746.json",
-   "commitSha": "9906894e333e14ef221971237df0f899aa1fb741",
-   "createdAt": "2026-12-28T18:31:45.259974Z",
-   "blobs": {
-    "agentic_security/routes/agent.py": "40a9ebd8962403128fac920bcb3d20654d4b539a",
-    "agentic_security_harness/evals/record_baselines.py": "bc454c4f7907dc0ac207dc374f3092ac6145d13a",
-    "agentic_security/toolkit/catalog.py": "6dbcda8709ee5095334458753b260c48a89fa7cf"
-   }
-  },
   "msoedov/agentic_security#769": {
    "path": "keyword/msoedov__agentic_security/769.json",
    "commitSha": "9906894e333e14ef221971237df0f899aa1fb741",
@@ -2029,31 +2090,31 @@
   },
   "unitycatalog/unitycatalog#2356": {
    "path": "keyword/unitycatalog__unitycatalog/2356.json",
-   "commitSha": "d82e6479be3860e98ebac04b54d6e4e9e169fcda",
-   "createdAt": "2026-12-28T18:31:51.274976Z",
+   "commitSha": "5f259af17c08c644371419ff516423f480cbcea2",
+   "createdAt": "2026-12-29T03:45:36.104648Z",
    "blobs": {
-    "server/src/main/java/io/unitycatalog/server/migrate/SchemaMigrator.java": "c5417162e1c20ee23df40fde731d75470aaf1593",
+    "server/src/main/java/io/unitycatalog/server/migrate/SchemaMigrator.java": "eced6f9baf7498fa30412969739a668e176243f9",
     "server/src/main/java/io/unitycatalog/server/auth/JCasbinAuthorizer.java": "eab4a05d497fb08b792ecc47d48f9b13274a3741",
     "server/src/main/java/io/unitycatalog/server/persist/utils/HibernateConfigurator.java": "44559810b2cd36dea93a8c847e5fcf72e7812dcd"
    }
   },
   "unitycatalog/unitycatalog#1952": {
    "path": "keyword/unitycatalog__unitycatalog/1952.json",
-   "commitSha": "d82e6479be3860e98ebac04b54d6e4e9e169fcda",
-   "createdAt": "2026-12-28T18:31:51.605233Z",
+   "commitSha": "5f259af17c08c644371419ff516423f480cbcea2",
+   "createdAt": "2026-12-29T03:45:36.489805Z",
    "blobs": {
+    "server/src/main/java/io/unitycatalog/server/migrate/SchemaMigrator.java": "eced6f9baf7498fa30412969739a668e176243f9",
     "connectors/spark/src/main/scala/io/unitycatalog/spark/UCSingleCatalog.scala": "05badc0eeec9dbfac41821ba00aa0296c6826477",
-    "server/src/main/java/io/unitycatalog/server/migrate/SchemaMigrator.java": "c5417162e1c20ee23df40fde731d75470aaf1593",
     "server/src/main/java/io/unitycatalog/server/utils/ServerProperties.java": "3d53dcaa3ab1e31bddc6b3a1f9400eec5e145572"
    }
   },
   "unitycatalog/unitycatalog#119": {
    "path": "keyword/unitycatalog__unitycatalog/119.json",
-   "commitSha": "d82e6479be3860e98ebac04b54d6e4e9e169fcda",
-   "createdAt": "2026-12-28T18:31:51.923680Z",
+   "commitSha": "5f259af17c08c644371419ff516423f480cbcea2",
+   "createdAt": "2026-12-29T03:45:36.871383Z",
    "blobs": {
-    "server/src/main/java/io/unitycatalog/server/migrate/SchemaMigrator.java": "c5417162e1c20ee23df40fde731d75470aaf1593",
-    "dev/run-tests.py": "4ec4a8569dc9a75dac0c5cda30c457daa8525ad9",
+    "server/src/main/java/io/unitycatalog/server/migrate/SchemaMigrator.java": "eced6f9baf7498fa30412969739a668e176243f9",
+    "dev/run-tests.py": "6eb877fb8ec3fe120a2c7b02ceb37e762d668499",
     "server/src/main/java/io/unitycatalog/server/UnityCatalogServer.java": "43314494b9fc4cc809b1270e6d0385616b4b9f42"
    }
   },
@@ -2209,11 +2270,11 @@
   },
   "awslabs/cli-agent-orchestrator#152": {
    "path": "keyword/awslabs__cli-agent-orchestrator/152.json",
-   "commitSha": "e40a70b9648b83728cf72aba3374203431cd4d0d",
-   "createdAt": "2026-12-28T18:32:00.360390Z",
+   "commitSha": "5d731c5b2d99ded0cebeaa6b03f36247b91e11f0",
+   "createdAt": "2026-12-29T03:45:41.939030Z",
    "blobs": {
     "src/cli_agent_orchestrator/providers/cursor_cli.py": "c73401ef86152269c523eb1f19bce0bddd620573",
-    "src/cli_agent_orchestrator/providers/base.py": "7d5661737f011f82ae426cedb78706f609d457bf",
+    "src/cli_agent_orchestrator/providers/base.py": "d41cc606ff5936460c5e9d51b2a72ab03875d340",
     "src/cli_agent_orchestrator/providers/antigravity_cli.py": "a8b69969788747164fe1b50d8ee2e466be657b21"
    }
   },
@@ -2229,12 +2290,12 @@
   },
   "awslabs/cli-agent-orchestrator#1494": {
    "path": "keyword/awslabs__cli-agent-orchestrator/1494.json",
-   "commitSha": "e40a70b9648b83728cf72aba3374203431cd4d0d",
-   "createdAt": "2026-12-28T18:32:02.136692Z",
+   "commitSha": "5d731c5b2d99ded0cebeaa6b03f36247b91e11f0",
+   "createdAt": "2026-12-29T03:45:42.982647Z",
    "blobs": {
     "src/cli_agent_orchestrator/constants.py": "ca4f1a8072b472a40afa45557761c67297d9091a",
-    "src/cli_agent_orchestrator/providers/base.py": "7d5661737f011f82ae426cedb78706f609d457bf",
-    "src/cli_agent_orchestrator/services/inbox_service.py": "d8555531387d9b7eca9c10379fd405c0de1ceb94"
+    "src/cli_agent_orchestrator/providers/base.py": "d41cc606ff5936460c5e9d51b2a72ab03875d340",
+    "src/cli_agent_orchestrator/services/inbox_service.py": "500602fa0c3a6f91583baf4c6f0f134c8d14cf80"
    }
   },
   "awslabs/cli-agent-orchestrator#1261": {
@@ -3479,12 +3540,12 @@
   },
   "jeremyckahn/chitchatter#54": {
    "path": "keyword/jeremyckahn__chitchatter/54.json",
-   "commitSha": "a466014cb1fdd9100221709d23718c055d3ddc62",
-   "createdAt": "2026-12-28T18:33:10.537273Z",
+   "commitSha": "0b186f62ead71a3f4ecca36e4fe2ea1aad7f124a",
+   "createdAt": "2026-12-29T03:45:43.904803Z",
    "blobs": {
     "playwright.config.ts": "aad629e33669a353ba9599a7fc28ce6c7bb07516",
-    "scripts/tui-spike.ts": "72ca110ffd9c852d4636d653cbcbf807bded64bb",
-    "src/models/settingsLocation.ts": "7887cb33560971d1e7ddd6f8485fd8984dcf299a"
+    "src/models/settingsLocation.ts": "7887cb33560971d1e7ddd6f8485fd8984dcf299a",
+    "scripts/tui-spike.ts": "72842dd8b907afb1c47eda13e241d34be9e6babe"
    }
   },
   "apache/hugegraph#3242": {
@@ -3675,16 +3736,6 @@
     "packages/validator/src/services/attestation.ts": "e0cc32b81d333c24eebc85f1af7b5065ec167500",
     "packages/fork-choice/src/forkChoice/interface.ts": "f7c27f8d28d14e85253af8aa13b3c32bdc179943",
     "packages/beacon-node/src/api/impl/config/index.ts": "42226e75def2afa4893e3caf2858c67708f1092a"
-   }
-  },
-  "lingdojo/kana-dojo#36539": {
-   "path": "keyword/lingdojo__kana-dojo/36539.json",
-   "commitSha": "8accf07a8171b1c6a79384d36d8f2b8114a6b87a",
-   "createdAt": "2026-12-28T19:44:11.713095Z",
-   "blobs": {
-    "app/[locale]/anki-converter/page.tsx": "1afb6c45dc6951442d14b1772071f361bb7aecac",
-    "public/sw.js": "50debfca639b6ea25266c2ec81eb99d48dda7853",
-    "app/[locale]/translate/japanese-to-english/page.tsx": "09accaa4a0e5209dead82a969cc2903173f7963a"
    }
   },
   "lingdojo/kana-dojo#36529": {
@@ -4015,96 +4066,6 @@
     "app/[locale]/anki-converter/page.tsx": "1afb6c45dc6951442d14b1772071f361bb7aecac",
     "public/sw.js": "50debfca639b6ea25266c2ec81eb99d48dda7853",
     "app/[locale]/translate/japanese-to-english/page.tsx": "09accaa4a0e5209dead82a969cc2903173f7963a"
-   }
-  },
-  "lingdojo/kana-dojo#36337": {
-   "path": "keyword/lingdojo__kana-dojo/36337.json",
-   "commitSha": "8accf07a8171b1c6a79384d36d8f2b8114a6b87a",
-   "createdAt": "2026-12-28T19:44:24.093959Z",
-   "blobs": {
-    "app/[locale]/anki-converter/page.tsx": "1afb6c45dc6951442d14b1772071f361bb7aecac",
-    "next.config.ts": "a09b8f675d76d64464928e65757c061fc6f09992",
-    "app/[locale]/credits/page.tsx": "f1d128655c8ca8ce8cdea433bfd05d1b24ce3da8"
-   }
-  },
-  "lingdojo/kana-dojo#36329": {
-   "path": "keyword/lingdojo__kana-dojo/36329.json",
-   "commitSha": "8accf07a8171b1c6a79384d36d8f2b8114a6b87a",
-   "createdAt": "2026-12-28T19:44:24.457373Z",
-   "blobs": {
-    "app/[locale]/anki-converter/page.tsx": "1afb6c45dc6951442d14b1772071f361bb7aecac",
-    "public/sw.js": "50debfca639b6ea25266c2ec81eb99d48dda7853",
-    "next.config.ts": "a09b8f675d76d64464928e65757c061fc6f09992"
-   }
-  },
-  "lingdojo/kana-dojo#36327": {
-   "path": "keyword/lingdojo__kana-dojo/36327.json",
-   "commitSha": "8accf07a8171b1c6a79384d36d8f2b8114a6b87a",
-   "createdAt": "2026-12-28T19:44:24.820052Z",
-   "blobs": {
-    "app/[locale]/anki-converter/page.tsx": "1afb6c45dc6951442d14b1772071f361bb7aecac",
-    "public/sw.js": "50debfca639b6ea25266c2ec81eb99d48dda7853",
-    "features/Translator/components/SEOContent.tsx": "5b9d0afc4a82e09520fb33598722b6db69094e40"
-   }
-  },
-  "lingdojo/kana-dojo#36319": {
-   "path": "keyword/lingdojo__kana-dojo/36319.json",
-   "commitSha": "8accf07a8171b1c6a79384d36d8f2b8114a6b87a",
-   "createdAt": "2026-12-28T19:44:25.180550Z",
-   "blobs": {
-    "app/[locale]/anki-converter/page.tsx": "1afb6c45dc6951442d14b1772071f361bb7aecac",
-    "features/Academy/data/hiraganaBlogPost.ts": "e99859112854444f35395a0ad64ac91ae81d9a63",
-    "shared/utils/about.ts": "e2994b3bf6743fecb3918cb3cd8b7ee3dc758408"
-   }
-  },
-  "lingdojo/kana-dojo#36317": {
-   "path": "keyword/lingdojo__kana-dojo/36317.json",
-   "commitSha": "8accf07a8171b1c6a79384d36d8f2b8114a6b87a",
-   "createdAt": "2026-12-28T19:44:25.544800Z",
-   "blobs": {
-    "app/[locale]/anki-converter/page.tsx": "1afb6c45dc6951442d14b1772071f361bb7aecac",
-    "features/Translator/components/SEOContent.tsx": "5b9d0afc4a82e09520fb33598722b6db69094e40",
-    "public/sw.js": "50debfca639b6ea25266c2ec81eb99d48dda7853"
-   }
-  },
-  "lingdojo/kana-dojo#36315": {
-   "path": "keyword/lingdojo__kana-dojo/36315.json",
-   "commitSha": "8accf07a8171b1c6a79384d36d8f2b8114a6b87a",
-   "createdAt": "2026-12-28T19:44:25.905203Z",
-   "blobs": {
-    "app/[locale]/anki-converter/page.tsx": "1afb6c45dc6951442d14b1772071f361bb7aecac",
-    "public/sw.js": "50debfca639b6ea25266c2ec81eb99d48dda7853",
-    "app/api/trivia/route.ts": "e958d17a1e89f81bf6d45b8cd79029268a808eb6"
-   }
-  },
-  "lingdojo/kana-dojo#36313": {
-   "path": "keyword/lingdojo__kana-dojo/36313.json",
-   "commitSha": "8accf07a8171b1c6a79384d36d8f2b8114a6b87a",
-   "createdAt": "2026-12-28T19:44:26.270821Z",
-   "blobs": {
-    "app/[locale]/anki-converter/page.tsx": "1afb6c45dc6951442d14b1772071f361bb7aecac",
-    "app/[locale]/translate/japanese-to-english/page.tsx": "09accaa4a0e5209dead82a969cc2903173f7963a",
-    "public/sw.js": "50debfca639b6ea25266c2ec81eb99d48dda7853"
-   }
-  },
-  "lingdojo/kana-dojo#36310": {
-   "path": "keyword/lingdojo__kana-dojo/36310.json",
-   "commitSha": "8accf07a8171b1c6a79384d36d8f2b8114a6b87a",
-   "createdAt": "2026-12-28T19:44:26.633850Z",
-   "blobs": {
-    "shared/utils/about.ts": "e2994b3bf6743fecb3918cb3cd8b7ee3dc758408",
-    "public/sw.js": "50debfca639b6ea25266c2ec81eb99d48dda7853",
-    "app/[locale]/anki-converter/page.tsx": "1afb6c45dc6951442d14b1772071f361bb7aecac"
-   }
-  },
-  "lingdojo/kana-dojo#36306": {
-   "path": "keyword/lingdojo__kana-dojo/36306.json",
-   "commitSha": "8accf07a8171b1c6a79384d36d8f2b8114a6b87a",
-   "createdAt": "2026-12-28T19:44:27.001579Z",
-   "blobs": {
-    "app/[locale]/anki-converter/page.tsx": "1afb6c45dc6951442d14b1772071f361bb7aecac",
-    "public/sw.js": "50debfca639b6ea25266c2ec81eb99d48dda7853",
-    "app/[locale]/credits/page.tsx": "f1d128655c8ca8ce8cdea433bfd05d1b24ce3da8"
    }
   },
   "lingdojo/kana-dojo#22951": {
@@ -4479,21 +4440,21 @@
   },
   "optiland/optiland#459": {
    "path": "keyword/optiland__optiland/459.json",
-   "commitSha": "e85a39ad5d623fa96f89085088ba874927842e6d",
-   "createdAt": "2026-12-28T19:44:48.309839Z",
+   "commitSha": "79fb5291cf3aac5b8b839e620aa195003b09be03",
+   "createdAt": "2026-12-29T03:45:54.562515Z",
    "blobs": {
     "optiland/physical_optics/propagation.py": "96456cfd02d425506df96dd28dae52725e9c2014",
-    "optiland/psf/fft.py": "33fac01caf56d142f70904f5bfea75f656ae571e",
-    "optiland/nonsequential/__init__.py": "f9f204ce2a613b23c372842fd6b2e4748757be30"
+    "optiland/nonsequential/__init__.py": "f9f204ce2a613b23c372842fd6b2e4748757be30",
+    "optiland/psf/fft.py": "97ade87fb99fd573131848e09a525ac9930b5391"
    }
   },
   "optiland/optiland#1056": {
    "path": "keyword/optiland__optiland/1056.json",
-   "commitSha": "e85a39ad5d623fa96f89085088ba874927842e6d",
-   "createdAt": "2026-12-28T19:44:49.315016Z",
+   "commitSha": "79fb5291cf3aac5b8b839e620aa195003b09be03",
+   "createdAt": "2026-12-29T03:45:55.361863Z",
    "blobs": {
-    "optiland/tolerancing/sensitivity_analysis.py": "3101815ba846bdc6ad80c6bb962726abf8f96d49",
-    "optiland/tolerancing/monte_carlo.py": "0e3b0c69f0394d93a99be8d259875258847b5ca9",
+    "optiland/tolerancing/sensitivity_analysis.py": "81e9d195ac4608af94561ceab6c013584a08a457",
+    "optiland/tolerancing/monte_carlo.py": "26171322a37b662db1fa9c51689f3602f1b5b336",
     "optiland/design/_as_built.py": "cf87f2418f9eda8769678e42afbc1619392c6d40"
    }
   },
@@ -4559,12 +4520,12 @@
   },
   "lance-format/lance#1980": {
    "path": "keyword/lance-format__lance/1980.json",
-   "commitSha": "9a834a5b0a711d874e0820827dc749096b6c8b3e",
-   "createdAt": "2026-12-28T19:45:22.848597Z",
+   "commitSha": "40eac9d19abc8276c900ea42728f46742eb5e939",
+   "createdAt": "2026-12-29T03:46:24.275425Z",
    "blobs": {
     "python/python/lance/_dataset/optimize.py": "660f7ab3551c89cda33cf64910b1d57ce9b70237",
     "rust/lance/src/io/exec/filtered_read/options.rs": "75ca34eceecb21574c9ae2c5f7d676b889d9c4c0",
-    "rust/lance/src/dataset/write/merge_insert.rs": "1d30590b65d334ed9619365e5d4057eb898ca786"
+    "rust/lance/src/dataset/write/merge_insert.rs": "258f0fd5c1500f38ac49527a298bc7810efdbbe4"
    }
   },
   "lance-format/lance#984": {
@@ -5089,61 +5050,61 @@
   },
   "LearningCircuit/local-deep-research#11948": {
    "path": "keyword/LearningCircuit__local-deep-research/11948.json",
-   "commitSha": "5dd219ff2c576d0c64990548d90475ecbdff2b2a",
-   "createdAt": "2026-12-28T19:48:12.658320Z",
+   "commitSha": "61a3a9a6727f8dbacef7e6a4743a0032cf8f04b6",
+   "createdAt": "2026-12-29T03:46:00.548568Z",
    "blobs": {
     "src/local_deep_research/web_search_engines/engines/search_engine_openlibrary.py": "946cb15a84318c352b8d98ab8b52fb7dcf33107c",
     "src/local_deep_research/web_search_engines/search_engine_base.py": "2ad30cafc1b17771de3cc0cf07c890b87c220691",
-    "src/local_deep_research/web_search_engines/engines/search_engine_wayback.py": "9e013c8bbae605bf47dec99ecc27e52365f46f66"
+    "src/local_deep_research/web_search_engines/engines/search_engine_federal_register.py": "60bd520bc819676e0169f12c9dc72f78bac6e106"
    }
   },
   "LearningCircuit/local-deep-research#11946": {
    "path": "keyword/LearningCircuit__local-deep-research/11946.json",
-   "commitSha": "5dd219ff2c576d0c64990548d90475ecbdff2b2a",
-   "createdAt": "2026-12-28T19:48:14.261279Z",
+   "commitSha": "61a3a9a6727f8dbacef7e6a4743a0032cf8f04b6",
+   "createdAt": "2026-12-29T03:46:01.847598Z",
    "blobs": {
     ".pre-commit-hooks/check-email-domains.py": "06aca4999881184547072e456bba58c81868dca5",
-    "src/local_deep_research/research_library/downloaders/arxiv.py": "002dd02469e262ccf20206f098ae3a269030bf18",
-    "src/local_deep_research/utilities/search_utilities.py": "72f1690a2c60258dddebb8ab91270e34dfbc265b"
+    "src/local_deep_research/research_library/downloaders/arxiv.py": "05c8d0cac84540c6c3ec4d2ab86571d9d32d62ea",
+    "src/local_deep_research/utilities/search_utilities.py": "49380fc697b30381657172a0154f2bf31f0f4d97"
    }
   },
   "LearningCircuit/local-deep-research#11939": {
    "path": "keyword/LearningCircuit__local-deep-research/11939.json",
-   "commitSha": "5dd219ff2c576d0c64990548d90475ecbdff2b2a",
-   "createdAt": "2026-12-28T19:48:15.864062Z",
+   "commitSha": "61a3a9a6727f8dbacef7e6a4743a0032cf8f04b6",
+   "createdAt": "2026-12-29T03:46:03.208679Z",
    "blobs": {
     "src/local_deep_research/web/routers/library.py": "985756a89765d11bc2a34482b68835fbd8fddfa3",
-    "src/local_deep_research/web/services/research_service.py": "f7358c3a2c35b48abc0ab9e663d2ed7102d0612f",
+    "src/local_deep_research/web/services/research_service.py": "ec3c0facc32027dd3c4cb0c222313d11c0128898",
     "src/local_deep_research/web/services/socketio_asgi.py": "d9f49fd037abf6aabc15bcf6ac9fa39e0c740b35"
    }
   },
   "LearningCircuit/local-deep-research#11672": {
    "path": "keyword/LearningCircuit__local-deep-research/11672.json",
-   "commitSha": "5dd219ff2c576d0c64990548d90475ecbdff2b2a",
-   "createdAt": "2026-12-28T19:48:17.442172Z",
+   "commitSha": "61a3a9a6727f8dbacef7e6a4743a0032cf8f04b6",
+   "createdAt": "2026-12-29T03:46:04.490252Z",
    "blobs": {
-    "src/local_deep_research/web/static/js/components/chat.js": "ec43cb7ce5626996ec6982e4b0103fc54985e030",
-    "src/local_deep_research/web/static/js/components/logpanel.js": "0efcc208eb1d4ad250b42d93e9aca32c96bad519",
+    "src/local_deep_research/web/static/js/components/chat.js": "e55434c5fd3e11c21676ecd5de5e13322bbe7062",
+    "src/local_deep_research/web/static/js/components/logpanel.js": "dd69e2f52494200b64276d97ed8b8fc0a1326476",
     "src/local_deep_research/web/static/js/pages/notes.js": "1d7858cd0e38e89d5957ff36482a477981035a60"
    }
   },
   "LearningCircuit/local-deep-research#11289": {
    "path": "keyword/LearningCircuit__local-deep-research/11289.json",
-   "commitSha": "5dd219ff2c576d0c64990548d90475ecbdff2b2a",
-   "createdAt": "2026-12-28T19:48:19.038252Z",
+   "commitSha": "61a3a9a6727f8dbacef7e6a4743a0032cf8f04b6",
+   "createdAt": "2026-12-29T03:46:05.816654Z",
    "blobs": {
     "src/local_deep_research/web/static/js/components/citation_excerpts.js": "fa7609a80f5dd85cc7f10dcfbaea4c883d1e52b6",
-    "src/local_deep_research/web/static/js/components/chat.js": "ec43cb7ce5626996ec6982e4b0103fc54985e030",
+    "src/local_deep_research/web/static/js/components/chat.js": "e55434c5fd3e11c21676ecd5de5e13322bbe7062",
     "src/local_deep_research/web/static/js/components/results.js": "d03bf0feef16a3fc5e85b834f919f05776991c6a"
    }
   },
   "LearningCircuit/local-deep-research#11839": {
    "path": "keyword/LearningCircuit__local-deep-research/11839.json",
-   "commitSha": "5dd219ff2c576d0c64990548d90475ecbdff2b2a",
-   "createdAt": "2026-12-28T19:48:20.610999Z",
+   "commitSha": "61a3a9a6727f8dbacef7e6a4743a0032cf8f04b6",
+   "createdAt": "2026-12-29T03:46:07.082417Z",
    "blobs": {
     "src/local_deep_research/error_handling/report_generator.py": "62f7b8a92ac1f2dad15f47a26b98cbfbacf36e3b",
-    "src/local_deep_research/constants.py": "cc1677fbac5fd6586c71809e1cf0eb0b68110a1b",
+    "src/local_deep_research/constants.py": "512201cdb0c10530894ee64d881282d946442a43",
     "src/local_deep_research/utilities/url_utils.py": "0bc1c2990e8920baea228264e7c7ba0c11a26033"
    }
   },
@@ -5169,40 +5130,40 @@
   },
   "LearningCircuit/local-deep-research#10908": {
    "path": "keyword/LearningCircuit__local-deep-research/10908.json",
-   "commitSha": "5dd219ff2c576d0c64990548d90475ecbdff2b2a",
-   "createdAt": "2026-12-28T19:48:25.400030Z",
+   "commitSha": "61a3a9a6727f8dbacef7e6a4743a0032cf8f04b6",
+   "createdAt": "2026-12-29T03:46:08.440568Z",
    "blobs": {
     "src/local_deep_research/web_search_engines/engines/search_engine_openfda.py": "9291d509fb7a76feecda0ad05812b1ebd4ba3073",
     ".pre-commit-hooks/check-email-domains.py": "06aca4999881184547072e456bba58c81868dca5",
-    "src/local_deep_research/utilities/search_utilities.py": "72f1690a2c60258dddebb8ab91270e34dfbc265b"
+    "src/local_deep_research/utilities/search_utilities.py": "49380fc697b30381657172a0154f2bf31f0f4d97"
    }
   },
   "LearningCircuit/local-deep-research#6636": {
    "path": "keyword/LearningCircuit__local-deep-research/6636.json",
-   "commitSha": "5dd219ff2c576d0c64990548d90475ecbdff2b2a",
-   "createdAt": "2026-12-28T19:48:27.008077Z",
+   "commitSha": "61a3a9a6727f8dbacef7e6a4743a0032cf8f04b6",
+   "createdAt": "2026-12-29T03:46:09.778571Z",
    "blobs": {
-    "src/local_deep_research/database/sqlcipher_utils.py": "6b3e6a82ccdf0c0ca9e2a547a8217d137910fbff",
+    "src/local_deep_research/database/sqlcipher_utils.py": "bdd135701be88b3e18ba1543464b6b1f5096bd43",
     "src/local_deep_research/web/routers/notes.py": "8819483474c82ed2658d52508476b7d4399f3ba2",
-    "src/local_deep_research/web/routers/auth.py": "ebcfaabd6b7f3084f0799a2723094cf056448360"
+    "src/local_deep_research/web/routers/auth.py": "116c3319593c79b1bd4cfaf59592dbb0bdd80d28"
    }
   },
   "LearningCircuit/local-deep-research#5705": {
    "path": "keyword/LearningCircuit__local-deep-research/5705.json",
-   "commitSha": "5dd219ff2c576d0c64990548d90475ecbdff2b2a",
-   "createdAt": "2026-12-28T19:48:28.632984Z",
+   "commitSha": "61a3a9a6727f8dbacef7e6a4743a0032cf8f04b6",
+   "createdAt": "2026-12-29T03:46:11.092716Z",
    "blobs": {
-    "src/local_deep_research/web/routers/api_v1.py": "1163fb2cddad7e32846d3a07486c7a10d1315010",
+    "src/local_deep_research/web/routers/api_v1.py": "0b3490e81b85cee91cacf66d0cceee628fc665f0",
     "src/local_deep_research/research_library/notes/services/note_service.py": "1a7c5a9b4cf9a216af920bd2810e324157e95f52",
     "src/local_deep_research/llm/providers/_helpers.py": "fd0064adabf147938974b492b28238151d71ac54"
    }
   },
   "LearningCircuit/local-deep-research#10694": {
    "path": "keyword/LearningCircuit__local-deep-research/10694.json",
-   "commitSha": "5dd219ff2c576d0c64990548d90475ecbdff2b2a",
-   "createdAt": "2026-12-28T19:48:30.248407Z",
+   "commitSha": "61a3a9a6727f8dbacef7e6a4743a0032cf8f04b6",
+   "createdAt": "2026-12-29T03:46:12.413411Z",
    "blobs": {
-    "src/local_deep_research/web_search_engines/engines/search_engine_wikinews.py": "06193ec73ee9b9d0d423483813ccd9f04da24197",
+    "src/local_deep_research/web_search_engines/engines/search_engine_wikinews.py": "54624e2de6637b37414b08ae39a4886db56a182c",
     "src/local_deep_research/research_library/notes/services/note_service.py": "1a7c5a9b4cf9a216af920bd2810e324157e95f52",
     "src/local_deep_research/utilities/url_utils.py": "0bc1c2990e8920baea228264e7c7ba0c11a26033"
    }
@@ -5219,12 +5180,12 @@
   },
   "LearningCircuit/local-deep-research#6303": {
    "path": "keyword/LearningCircuit__local-deep-research/6303.json",
-   "commitSha": "5dd219ff2c576d0c64990548d90475ecbdff2b2a",
-   "createdAt": "2026-12-28T19:48:33.449343Z",
+   "commitSha": "61a3a9a6727f8dbacef7e6a4743a0032cf8f04b6",
+   "createdAt": "2026-12-29T03:46:13.719641Z",
    "blobs": {
-    "src/local_deep_research/constants.py": "cc1677fbac5fd6586c71809e1cf0eb0b68110a1b",
+    "src/local_deep_research/constants.py": "512201cdb0c10530894ee64d881282d946442a43",
     "scripts/ci/select_pr_pytests.py": "185e44d1a6332e4d2f834ecbf425648df25273dc",
-    "src/local_deep_research/web/routers/api_v1.py": "1163fb2cddad7e32846d3a07486c7a10d1315010"
+    "src/local_deep_research/web/routers/api_v1.py": "0b3490e81b85cee91cacf66d0cceee628fc665f0"
    }
   },
   "LearningCircuit/local-deep-research#10907": {
@@ -5259,11 +5220,11 @@
   },
   "LearningCircuit/local-deep-research#540": {
    "path": "keyword/LearningCircuit__local-deep-research/540.json",
-   "commitSha": "5dd219ff2c576d0c64990548d90475ecbdff2b2a",
-   "createdAt": "2026-12-28T19:48:39.759840Z",
+   "commitSha": "61a3a9a6727f8dbacef7e6a4743a0032cf8f04b6",
+   "createdAt": "2026-12-29T03:46:15.001558Z",
    "blobs": {
     "src/local_deep_research/error_handling/report_generator.py": "62f7b8a92ac1f2dad15f47a26b98cbfbacf36e3b",
-    "src/local_deep_research/constants.py": "cc1677fbac5fd6586c71809e1cf0eb0b68110a1b",
+    "src/local_deep_research/constants.py": "512201cdb0c10530894ee64d881282d946442a43",
     "scripts/ci/check_fork_ci.py": "fdf1864eb5535cbdd14465b182014bda961e8c76"
    }
   },
@@ -5819,10 +5780,10 @@
   },
   "OpenAPITools/openapi-generator#634": {
    "path": "keyword/OpenAPITools__openapi-generator/634.json",
-   "commitSha": "8cb07af927c214cc8499296338e5a503f411130e",
-   "createdAt": "2026-12-28T19:50:38.566510Z",
+   "commitSha": "0ece7c41dfc516e9941d9e9e815d67d85ddd56de",
+   "createdAt": "2026-12-29T03:46:46.446271Z",
    "blobs": {
-    "modules/openapi-generator/src/main/java/org/openapitools/codegen/InlineModelResolver.java": "7b4d4a135ef48edc6dfd49237eedd1b4614dc22e",
+    "modules/openapi-generator/src/main/java/org/openapitools/codegen/InlineModelResolver.java": "25272a76bf0471a580fccd766e53fcc10ce62352",
     "modules/openapi-generator/src/main/java/org/openapitools/codegen/CodegenConstants.java": "2b99147bde73bf85fb4354aee68a9e796d12ce72",
     "modules/openapi-generator-mill-plugin/src/main/scala/org/openapitools/generator/mill/OpenApiModule.scala": "cc790f8f1b514f414596acb8153ac6cade8ac998"
    }
@@ -6269,12 +6230,12 @@
   },
   "bazel-contrib/rules_python#3633": {
    "path": "keyword/bazel-contrib__rules_python/3633.json",
-   "commitSha": "397ed52befa783b5a7fe534f3071f611d078592b",
-   "createdAt": "2026-12-28T19:59:59.000565Z",
+   "commitSha": "c63860a08e5cdbe94e24c23ac70b8976ba1abc61",
+   "createdAt": "2026-12-29T03:46:47.736753Z",
    "blobs": {
     "python/private/stage2_bootstrap_template.py": "f253319d5ff57daefa5188f928b590a4bdb83797",
-    ".bazelci/run_sequential.py": "b0f3d4ef1b1298c2b661c83878f4b522d595afdc",
-    "dev/buildkite/setup_python.py": "e6e8c25949637b9aa93aa345c1bc83b6df23438a"
+    "dev/buildkite/verify_release_artifacts.py": "b702105e4add64c176059e7717184ccc7beca7d7",
+    ".bazelci/run_sequential.py": "b0f3d4ef1b1298c2b661c83878f4b522d595afdc"
    }
   },
   "bazel-contrib/rules_python#2978": {
@@ -6289,11 +6250,11 @@
   },
   "bazel-contrib/rules_python#3123": {
    "path": "keyword/bazel-contrib__rules_python/3123.json",
-   "commitSha": "397ed52befa783b5a7fe534f3071f611d078592b",
-   "createdAt": "2026-12-28T19:59:59.365877Z",
+   "commitSha": "c63860a08e5cdbe94e24c23ac70b8976ba1abc61",
+   "createdAt": "2026-12-29T03:46:47.884894Z",
    "blobs": {
     "python/private/get_local_runtime_info.py": "678e687b96eaef49472a8fbf1708551a2f95b663",
-    "dev/buildkite/setup_python.py": "e6e8c25949637b9aa93aa345c1bc83b6df23438a",
+    "dev/buildkite/setup_python.py": "64fbee98ac57ddb1697d3fb1307dd45ef9674c53",
     "docs/conf.py": "96e25f2d7897e3745a48492fabb8444618cd7b0f"
    }
   },
@@ -6419,12 +6380,12 @@
   },
   "bazel-contrib/rules_python#2250": {
    "path": "keyword/bazel-contrib__rules_python/2250.json",
-   "commitSha": "397ed52befa783b5a7fe534f3071f611d078592b",
-   "createdAt": "2026-12-28T20:00:01.841347Z",
+   "commitSha": "c63860a08e5cdbe94e24c23ac70b8976ba1abc61",
+   "createdAt": "2026-12-29T03:46:48.034701Z",
    "blobs": {
     "python/private/stage2_bootstrap_template.py": "f253319d5ff57daefa5188f928b590a4bdb83797",
     "python/private/pypi/dependency_resolver/dependency_resolver.py": "2278ff9f56a5cdf9f1b5390165b4123dc7310ad2",
-    "dev/buildkite/setup_python.py": "e6e8c25949637b9aa93aa345c1bc83b6df23438a"
+    "dev/buildkite/setup_python.py": "64fbee98ac57ddb1697d3fb1307dd45ef9674c53"
    }
   },
   "bazel-contrib/rules_python#1826": {
@@ -6509,12 +6470,12 @@
   },
   "bazel-contrib/rules_python#1913": {
    "path": "keyword/bazel-contrib__rules_python/1913.json",
-   "commitSha": "397ed52befa783b5a7fe534f3071f611d078592b",
-   "createdAt": "2026-12-28T20:00:03.620413Z",
+   "commitSha": "c63860a08e5cdbe94e24c23ac70b8976ba1abc61",
+   "createdAt": "2026-12-29T03:46:48.190869Z",
    "blobs": {
     "python/private/pypi/sdist_wheel_builder.py": "284d6b99f5f5c69cee28a543af7d1cc9787f98b4",
     "python/private/stage2_bootstrap_template.py": "f253319d5ff57daefa5188f928b590a4bdb83797",
-    "dev/buildkite/setup_python.py": "e6e8c25949637b9aa93aa345c1bc83b6df23438a"
+    "dev/buildkite/setup_python.py": "64fbee98ac57ddb1697d3fb1307dd45ef9674c53"
    }
   },
   "bazel-contrib/rules_python#1602": {
@@ -6675,6 +6636,2146 @@
     "src/functions/src/submitContactForm.ts": "299b3d34176bdb3a5ca60c7d6b7d2109353713f4",
     "src/components/ContactUsSlideover/ContactUsSlideover.tsx": "684b9e6010fa581bb676d569e95c702bd6f76d53",
     "src/hooks/useContactFormAction.tsx": "c91f45c022e1c7c36e8660b62a6bc2f8fce47c34"
+   }
+  },
+  "unitycatalog/unitycatalog#992": {
+   "path": "keyword/unitycatalog__unitycatalog/992.json",
+   "commitSha": "5f259af17c08c644371419ff516423f480cbcea2",
+   "createdAt": "2026-12-29T03:45:35.732569Z",
+   "blobs": {
+    "dev/run-tests.py": "6eb877fb8ec3fe120a2c7b02ceb37e762d668499",
+    "project/PythonClientPostBuild.scala": "221dd2b77948c9743de606793ceff4e321c92697",
+    "project/Tarball.scala": "cc19637ac87ee2bb332db89c37d0a66ae4569f8e"
+   }
+  },
+  "lingdojo/kana-dojo#36561": {
+   "path": "keyword/lingdojo__kana-dojo/36561.json",
+   "commitSha": "96e4c4a0c124632db94113aa5cabca3ea782721e",
+   "createdAt": "2026-12-29T03:45:46.481926Z",
+   "blobs": {
+    "app/[locale]/anki-converter/page.tsx": "1afb6c45dc6951442d14b1772071f361bb7aecac",
+    "public/sw.js": "50debfca639b6ea25266c2ec81eb99d48dda7853",
+    "next.config.ts": "a09b8f675d76d64464928e65757c061fc6f09992"
+   }
+  },
+  "lingdojo/kana-dojo#36559": {
+   "path": "keyword/lingdojo__kana-dojo/36559.json",
+   "commitSha": "96e4c4a0c124632db94113aa5cabca3ea782721e",
+   "createdAt": "2026-12-29T03:45:46.769186Z",
+   "blobs": {
+    "app/[locale]/anki-converter/page.tsx": "1afb6c45dc6951442d14b1772071f361bb7aecac",
+    "public/sw.js": "50debfca639b6ea25266c2ec81eb99d48dda7853",
+    "next.config.ts": "a09b8f675d76d64464928e65757c061fc6f09992"
+   }
+  },
+  "lingdojo/kana-dojo#36557": {
+   "path": "keyword/lingdojo__kana-dojo/36557.json",
+   "commitSha": "96e4c4a0c124632db94113aa5cabca3ea782721e",
+   "createdAt": "2026-12-29T03:45:47.060383Z",
+   "blobs": {
+    "app/[locale]/anki-converter/page.tsx": "1afb6c45dc6951442d14b1772071f361bb7aecac",
+    "public/sw.js": "50debfca639b6ea25266c2ec81eb99d48dda7853",
+    "next.config.ts": "a09b8f675d76d64464928e65757c061fc6f09992"
+   }
+  },
+  "lingdojo/kana-dojo#36555": {
+   "path": "keyword/lingdojo__kana-dojo/36555.json",
+   "commitSha": "96e4c4a0c124632db94113aa5cabca3ea782721e",
+   "createdAt": "2026-12-29T03:45:47.352370Z",
+   "blobs": {
+    "app/[locale]/anki-converter/page.tsx": "1afb6c45dc6951442d14b1772071f361bb7aecac",
+    "public/sw.js": "50debfca639b6ea25266c2ec81eb99d48dda7853",
+    "features/Academy/data/hiraganaBlogPost.ts": "e99859112854444f35395a0ad64ac91ae81d9a63"
+   }
+  },
+  "lingdojo/kana-dojo#36550": {
+   "path": "keyword/lingdojo__kana-dojo/36550.json",
+   "commitSha": "96e4c4a0c124632db94113aa5cabca3ea782721e",
+   "createdAt": "2026-12-29T03:45:47.647316Z",
+   "blobs": {
+    "app/[locale]/anki-converter/page.tsx": "1afb6c45dc6951442d14b1772071f361bb7aecac",
+    "public/sw.js": "50debfca639b6ea25266c2ec81eb99d48dda7853",
+    "features/Translator/components/SEOContent.tsx": "5b9d0afc4a82e09520fb33598722b6db69094e40"
+   }
+  },
+  "lingdojo/kana-dojo#36547": {
+   "path": "keyword/lingdojo__kana-dojo/36547.json",
+   "commitSha": "96e4c4a0c124632db94113aa5cabca3ea782721e",
+   "createdAt": "2026-12-29T03:45:47.941261Z",
+   "blobs": {
+    "features/Academy/data/hiraganaBlogPost.ts": "e99859112854444f35395a0ad64ac91ae81d9a63",
+    "app/[locale]/anki-converter/page.tsx": "1afb6c45dc6951442d14b1772071f361bb7aecac",
+    "public/sw.js": "50debfca639b6ea25266c2ec81eb99d48dda7853"
+   }
+  },
+  "lingdojo/kana-dojo#36542": {
+   "path": "keyword/lingdojo__kana-dojo/36542.json",
+   "commitSha": "96e4c4a0c124632db94113aa5cabca3ea782721e",
+   "createdAt": "2026-12-29T03:45:48.233824Z",
+   "blobs": {
+    "app/[locale]/anki-converter/page.tsx": "1afb6c45dc6951442d14b1772071f361bb7aecac",
+    "public/sw.js": "50debfca639b6ea25266c2ec81eb99d48dda7853",
+    "app/api/trivia/route.ts": "e958d17a1e89f81bf6d45b8cd79029268a808eb6"
+   }
+  },
+  "elastic/kibana#179513": {
+   "path": "keyword/elastic__kibana/179513.json",
+   "commitSha": "85924c56ce9f01dd84bb5860c359ce9c98eb946a",
+   "createdAt": "2026-12-29T03:48:00.002778Z",
+   "blobs": {
+    "x-pack/platform/plugins/shared/ml/public/application/jobs/jobs_list/components/reset_job_modal/reset_job_modal.tsx": "9e58d98250767284e599076520a5ce735a7e8fac",
+    "x-pack/platform/plugins/shared/ml/public/application/jobs/jobs_list/components/job_details/job_messages_pane.tsx": "e84e78d9c8df858d354fdc707354550b2c46aa9e",
+    "x-pack/platform/plugins/shared/ml/public/application/jobs/jobs_list/components/jobs_list_view/jobs_list_view.js": "893ca4ea160fc4ded3f2d9d5c66636111261f406"
+   }
+  },
+  "elastic/kibana#118282": {
+   "path": "keyword/elastic__kibana/118282.json",
+   "commitSha": "85924c56ce9f01dd84bb5860c359ce9c98eb946a",
+   "createdAt": "2026-12-29T03:48:26.100678Z",
+   "blobs": {
+    "src/platform/packages/shared/kbn-apm-ui-shared/src/components/trace_waterfall/waterfall_size_warning.tsx": "157b7f59cec179aea39c32294aea36db7b61acc1",
+    "src/platform/packages/shared/kbn-search-agent/src/skills/elasticsearch_onboarding.ts": "042ffdb505735f1a2d5c6d8f8f28d429c03cd1e1",
+    "x-pack/solutions/security/packages/test-api-clients/prebuilt_rules_package_generation/generate_prebuilt_rule_assets.ts": "baa63ddb79801efabed6ce1f0754f2df75f22ebd"
+   }
+  },
+  "elastic/kibana#161044": {
+   "path": "keyword/elastic__kibana/161044.json",
+   "commitSha": "85924c56ce9f01dd84bb5860c359ce9c98eb946a",
+   "createdAt": "2026-12-29T03:48:51.570441Z",
+   "blobs": {
+    "x-pack/platform/plugins/shared/agent_builder_dashboards/server/skills/generation_guidance/generation_guidance.ts": "23d5618767926cdcfa9e96abd3aec66d1c385c75",
+    "src/platform/packages/shared/kbn-search-agent/src/skills/elasticsearch_onboarding.ts": "042ffdb505735f1a2d5c6d8f8f28d429c03cd1e1",
+    "src/platform/plugins/shared/dashboard/server/dashboard_saved_object/migrations/migrate_to_730/types.ts": "a61f0ce4aa381e8490be4892182e188195e04f0b"
+   }
+  },
+  "elastic/kibana#126918": {
+   "path": "keyword/elastic__kibana/126918.json",
+   "commitSha": "85924c56ce9f01dd84bb5860c359ce9c98eb946a",
+   "createdAt": "2026-12-29T03:49:17.227368Z",
+   "blobs": {
+    "x-pack/solutions/observability/packages/kbn-session-replay-player/src/__stories__/story_info_content.ts": "bacb49a2934c505ef3da0c5a65adcd07a1a9506c",
+    "x-pack/solutions/security/plugins/security_solution/public/common/mock/raw_news.ts": "23519c1e502ca103cd23f4c9402d08109c6a3cae",
+    "x-pack/solutions/security/plugins/security_solution/public/common/mock/news.ts": "a1a9edfe58ed101fc00c51fc242484a31edaeec7"
+   }
+  },
+  "elastic/kibana#106316": {
+   "path": "keyword/elastic__kibana/106316.json",
+   "commitSha": "85924c56ce9f01dd84bb5860c359ce9c98eb946a",
+   "createdAt": "2026-12-29T03:49:42.719786Z",
+   "blobs": {
+    "x-pack/solutions/security/plugins/security_solution/public/common/mock/mock_endgame_ecs_data.ts": "305450c9b19ed648a80c0df83a95036f202a8166",
+    "x-pack/solutions/observability/plugins/digital_experience/common/js_error_fingerprint.test_helpers.ts": "8655c9cd7999cb38e1bbb29d8cd7a7d5dff2d1b2",
+    "x-pack/platform/plugins/shared/fleet/.storybook/context/fixtures/readme.nginx.ts": "34f6bbffa0217e199a1a8141182cb679b6ef3869"
+   }
+  },
+  "elastic/kibana#141511": {
+   "path": "keyword/elastic__kibana/141511.json",
+   "commitSha": "85924c56ce9f01dd84bb5860c359ce9c98eb946a",
+   "createdAt": "2026-12-29T03:50:08.044918Z",
+   "blobs": {
+    "x-pack/solutions/security/plugins/security_solution/public/common/mock/mock_endgame_ecs_data.ts": "305450c9b19ed648a80c0df83a95036f202a8166",
+    "x-pack/solutions/security/test_suites/test-suites-security-solution-apis/config/services/security_solution_edr_workflows_metadata.ts": "fd67cd0a1d8bd5116507242c0c1260f505b8f821",
+    "x-pack/platform/packages/shared/kbn-elastic-assistant-common/impl/mock/attack_discovery_alert_document_response.ts": "1fb20fb399ff14c8aa04454d95531e8909e72e15"
+   }
+  },
+  "elastic/kibana#189189": {
+   "path": "keyword/elastic__kibana/189189.json",
+   "commitSha": "85924c56ce9f01dd84bb5860c359ce9c98eb946a",
+   "createdAt": "2026-12-29T03:50:33.477568Z",
+   "blobs": {
+    "x-pack/solutions/security/plugins/security_solution/.agents/skills/file-bug/scripts/file_bug.py": "956c78ace7feec95f1ca10e9bfeddeca982af5e8",
+    "x-pack/solutions/security/packages/kbn-evals-suite-security-ai-rules/datasets/complex_pairs.ts": "baa162cccf3e4cc8e248783516776427e7757899",
+    "x-pack/solutions/security/plugins/security_solution/server/agent_builder/skills/detection_rule_edit/index.ts": "a18d18aa4ff9ed74584852477a513dee7a4afd88"
+   }
+  },
+  "elastic/kibana#221133": {
+   "path": "keyword/elastic__kibana/221133.json",
+   "commitSha": "85924c56ce9f01dd84bb5860c359ce9c98eb946a",
+   "createdAt": "2026-12-29T03:50:58.836256Z",
+   "blobs": {
+    "x-pack/solutions/observability/plugins/infra/server/routes/overview/lib/create_top_nodes_query.ts": "ded20eb36b7a8a832b31d0bd74b1131be333b62d",
+    "x-pack/platform/plugins/shared/ml/public/application/services/results_service/results_service.ts": "26aa137f1cce39439e3ac175f7d2fa7c353206c8",
+    "x-pack/platform/plugins/shared/ml/server/models/job_audit_messages/job_audit_messages.ts": "a6489bf3bd10ee8a09ffd1563463afd2908b3ce2"
+   }
+  },
+  "elastic/kibana#184621": {
+   "path": "keyword/elastic__kibana/184621.json",
+   "commitSha": "85924c56ce9f01dd84bb5860c359ce9c98eb946a",
+   "createdAt": "2026-12-29T03:51:24.307784Z",
+   "blobs": {
+    "x-pack/platform/packages/shared/kbn-elastic-assistant-common/impl/mock/attack_discovery_alert_document_response.ts": "1fb20fb399ff14c8aa04454d95531e8909e72e15",
+    "x-pack/solutions/observability/plugins/digital_experience/common/js_error_fingerprint.test_helpers.ts": "8655c9cd7999cb38e1bbb29d8cd7a7d5dff2d1b2",
+    "src/core/packages/saved-objects/base-server-internal/src/constants.ts": "3dfcac42a1456a7abbdcdc1ef45b526628500aba"
+   }
+  },
+  "elastic/kibana#214725": {
+   "path": "keyword/elastic__kibana/214725.json",
+   "commitSha": "85924c56ce9f01dd84bb5860c359ce9c98eb946a",
+   "createdAt": "2026-12-29T03:51:49.590472Z",
+   "blobs": {
+    "x-pack/platform/packages/shared/kbn-evals/src/evaluators/security/index.ts": "a057feb0e070c130be61386484b854afc139f5ce",
+    "x-pack/platform/plugins/shared/workflows_extensions/server/steps/data/regex_utils.ts": "d4fd468e4b9df847350c374fea96c9e1bbefc290",
+    "x-pack/solutions/security/plugins/elastic_assistant/server/lib/prompt/prompts.ts": "ddfbb22f22bc20621f70e9739e3c2bd527368273"
+   }
+  },
+  "elastic/kibana#285441": {
+   "path": "keyword/elastic__kibana/285441.json",
+   "commitSha": "85924c56ce9f01dd84bb5860c359ce9c98eb946a",
+   "createdAt": "2026-12-29T03:52:15.200961Z",
+   "blobs": {
+    "x-pack/solutions/observability/packages/kbn-evals-suite-significant-events/src/evaluators/discovery/common/evidence_quality.ts": "8fc120eae7e5b9a41d4eabd48a4da2c747813337",
+    "x-pack/solutions/observability/packages/kbn-evals-suite-significant-events/src/evaluators/discovery/common/scores_calibration.ts": "641cf2849b80ef1b1a5e9bb0955cdf001909e655",
+    "x-pack/platform/packages/shared/kbn-evals/src/evaluators/criteria/index.ts": "64f5f599e2240e3c7e4b7f4e3acde451d54f61fd"
+   }
+  },
+  "elastic/kibana#211821": {
+   "path": "keyword/elastic__kibana/211821.json",
+   "commitSha": "85924c56ce9f01dd84bb5860c359ce9c98eb946a",
+   "createdAt": "2026-12-29T03:52:40.772107Z",
+   "blobs": {
+    "x-pack/solutions/security/packages/test-api-clients/supertest/detections.gen.ts": "28bf0bf3851fcabace1dbd90e956a267774abecb",
+    "x-pack/solutions/security/packages/test-api-clients/prebuilt_rules_package_generation/generate_prebuilt_rule_assets.ts": "baa63ddb79801efabed6ce1f0754f2df75f22ebd",
+    "x-pack/solutions/security/plugins/security_solution/common/constants.ts": "6bd34406b3a0ed548a8b2109d7ef7f13ae7aa279"
+   }
+  },
+  "elastic/kibana#166795": {
+   "path": "keyword/elastic__kibana/166795.json",
+   "commitSha": "85924c56ce9f01dd84bb5860c359ce9c98eb946a",
+   "createdAt": "2026-12-29T03:53:06.297469Z",
+   "blobs": {
+    "src/core/packages/saved-objects/common/src/saved_objects_imports.ts": "8d6b32dc708dda21af56914f34e56e4846c3b1ab",
+    "x-pack/platform/plugins/shared/fleet/server/errors/handlers.ts": "a5dd9f37e72ec93bb10db3952619048fa05fb13e",
+    "src/platform/packages/shared/kbn-securitysolution-es-utils/src/transform_error/index.ts": "0d2b1ad4ad613a0c20c146784333a3c0f8e58d08"
+   }
+  },
+  "elastic/kibana#106963": {
+   "path": "keyword/elastic__kibana/106963.json",
+   "commitSha": "85924c56ce9f01dd84bb5860c359ce9c98eb946a",
+   "createdAt": "2026-12-29T03:53:31.724012Z",
+   "blobs": {
+    "x-pack/platform/plugins/shared/cases/server/connectors/cases/attack_discovery/group_alerts.mock.ts": "4d074d5ff3242bbbf3317e25b51a7194a2b38111",
+    "x-pack/platform/packages/shared/kbn-elastic-assistant-common/impl/mock/attack_discovery_alert_document_response.ts": "1fb20fb399ff14c8aa04454d95531e8909e72e15",
+    "x-pack/solutions/security/plugins/security_solution/public/attack_discovery/pages/mock/mock_attack_discovery_alerts.ts": "190a5e80ac3db65ed065a45f1589f2db49f55bcd"
+   }
+  },
+  "elastic/kibana#224409": {
+   "path": "keyword/elastic__kibana/224409.json",
+   "commitSha": "85924c56ce9f01dd84bb5860c359ce9c98eb946a",
+   "createdAt": "2026-12-29T03:53:57.390837Z",
+   "blobs": {
+    "src/core/packages/saved-objects/base-server-internal/src/constants.ts": "3dfcac42a1456a7abbdcdc1ef45b526628500aba",
+    "x-pack/platform/packages/shared/kbn-elastic-assistant-common/impl/mock/attack_discovery_alert_document_response.ts": "1fb20fb399ff14c8aa04454d95531e8909e72e15",
+    "x-pack/solutions/observability/plugins/digital_experience/common/js_error_fingerprint.test_helpers.ts": "8655c9cd7999cb38e1bbb29d8cd7a7d5dff2d1b2"
+   }
+  },
+  "elastic/kibana#211820": {
+   "path": "keyword/elastic__kibana/211820.json",
+   "commitSha": "85924c56ce9f01dd84bb5860c359ce9c98eb946a",
+   "createdAt": "2026-12-29T03:54:22.786083Z",
+   "blobs": {
+    "x-pack/solutions/security/plugins/security_solution/server/agent_builder/skills/detection_rule_edit/index.ts": "a18d18aa4ff9ed74584852477a513dee7a4afd88",
+    "x-pack/solutions/security/packages/test-api-clients/prebuilt_rules_package_generation/generate_prebuilt_rule_assets.ts": "baa63ddb79801efabed6ce1f0754f2df75f22ebd",
+    "x-pack/solutions/security/packages/kbn-discoveries/impl/attack_discovery/graphs/default_attack_discovery_graph/mock/mock_open_and_acknowledged_alerts_query_results.ts": "3f22f787f54f8ece664f2aa2efc7917be4bf7d94"
+   }
+  },
+  "elastic/kibana#206494": {
+   "path": "keyword/elastic__kibana/206494.json",
+   "commitSha": "85924c56ce9f01dd84bb5860c359ce9c98eb946a",
+   "createdAt": "2026-12-29T03:54:48.302241Z",
+   "blobs": {
+    "x-pack/solutions/security/plugins/security_solution/server/agent_builder/skills/detection_rule_edit/index.ts": "a18d18aa4ff9ed74584852477a513dee7a4afd88",
+    "x-pack/platform/packages/shared/kbn-elastic-assistant-common/impl/mock/attack_discovery_alert_document_response.ts": "1fb20fb399ff14c8aa04454d95531e8909e72e15",
+    "x-pack/solutions/observability/plugins/digital_experience/common/js_error_fingerprint.test_helpers.ts": "8655c9cd7999cb38e1bbb29d8cd7a7d5dff2d1b2"
+   }
+  },
+  "elastic/kibana#153228": {
+   "path": "keyword/elastic__kibana/153228.json",
+   "commitSha": "85924c56ce9f01dd84bb5860c359ce9c98eb946a",
+   "createdAt": "2026-12-29T03:55:13.591681Z",
+   "blobs": {
+    "x-pack/solutions/security/plugins/security_solution/server/lib/siem_migrations/rules/task/agent/sub_graphs/translate_rule/nodes/retrieve_integrations/prompts.ts": "142f374dc898644501b4b07f681602479dee34a3",
+    "x-pack/solutions/security/plugins/security_solution/public/detection_engine/rule_management/components/rule_details/three_way_diff/comparison_side/field_comparison_side.stories.tsx": "6f3de47cb21c96135f75c6c8265b81c558591064",
+    "x-pack/solutions/security/packages/test-api-clients/prebuilt_rules_package_generation/generate_prebuilt_rule_assets.ts": "baa63ddb79801efabed6ce1f0754f2df75f22ebd"
+   }
+  },
+  "elastic/kibana#140056": {
+   "path": "keyword/elastic__kibana/140056.json",
+   "commitSha": "85924c56ce9f01dd84bb5860c359ce9c98eb946a",
+   "createdAt": "2026-12-29T03:55:38.583383Z",
+   "blobs": {
+    "x-pack/solutions/observability/plugins/digital_experience/common/js_error_fingerprint.test_helpers.ts": "8655c9cd7999cb38e1bbb29d8cd7a7d5dff2d1b2",
+    "x-pack/solutions/security/plugins/security_solution/.agents/skills/file-bug/scripts/file_bug.py": "956c78ace7feec95f1ca10e9bfeddeca982af5e8",
+    "x-pack/platform/packages/shared/kbn-elastic-assistant-common/impl/mock/attack_discovery_alert_document_response.ts": "1fb20fb399ff14c8aa04454d95531e8909e72e15"
+   }
+  },
+  "elastic/kibana#146933": {
+   "path": "keyword/elastic__kibana/146933.json",
+   "commitSha": "85924c56ce9f01dd84bb5860c359ce9c98eb946a",
+   "createdAt": "2026-12-29T03:56:03.920696Z",
+   "blobs": {
+    "x-pack/solutions/security/plugins/security_solution/server/agent_builder/tools/run_rule_preview_tool.ts": "27ad58721b0fc896a9622cb5c3ebe8e0b5595d4b",
+    "x-pack/solutions/security/test_suites/test-suites-security-solution-apis/test_suites/detections_response/utils/rules/get_simple_preview_rule.ts": "0cfcbb0cb6039a5c6e31913fc4bd4de468c0d30c",
+    "x-pack/solutions/security/test_suites/test-suites-security-solution-apis/test_suites/detections_response/utils/rules/preview_rule.ts": "79668b902f5d008da42a158d6cfdf72ea8784f3c"
+   }
+  },
+  "elastic/kibana#154963": {
+   "path": "keyword/elastic__kibana/154963.json",
+   "commitSha": "85924c56ce9f01dd84bb5860c359ce9c98eb946a",
+   "createdAt": "2026-12-29T03:56:28.996211Z",
+   "blobs": {
+    "x-pack/solutions/security/test_suites/test-suites-security-solution-apis/test_suites/detections_response/utils/rules/get_complex_rule_output.ts": "1e09c66e2c24cb8c1bb258ca30d90972d2471b30",
+    "x-pack/solutions/security/plugins/security_solution/common/api/detection_engine/rule_monitoring/detection_engine_health/model/health_stats.ts": "25eb886158d24a4bb45578a4b57800fa032d0d37",
+    "x-pack/solutions/security/test_suites/test-suites-security-solution-apis/test_suites/detections_response/utils/rules/get_complex_rule.ts": "3e507259ce685666c68cc2c2c3fd022e19c43e5e"
+   }
+  },
+  "elastic/kibana#217547": {
+   "path": "keyword/elastic__kibana/217547.json",
+   "commitSha": "85924c56ce9f01dd84bb5860c359ce9c98eb946a",
+   "createdAt": "2026-12-29T03:56:54.176683Z",
+   "blobs": {
+    "x-pack/platform/packages/shared/kbn-elastic-assistant-common/impl/mock/attack_discovery_alert_document_response.ts": "1fb20fb399ff14c8aa04454d95531e8909e72e15",
+    "x-pack/solutions/observability/plugins/digital_experience/common/mobile/crash_fingerprint.test_helpers.ts": "8c5cfb8eb5914b20231eb5b25bd8f20d529029cc",
+    "src/platform/plugins/shared/home/server/services/sample_data/data_sets/ecommerce/saved_objects.ts": "ac601447da3e90c517dd1e28769e4ae20d728ca0"
+   }
+  },
+  "elastic/kibana#61952": {
+   "path": "keyword/elastic__kibana/61952.json",
+   "commitSha": "85924c56ce9f01dd84bb5860c359ce9c98eb946a",
+   "createdAt": "2026-12-29T03:57:19.483578Z",
+   "blobs": {
+    "x-pack/platform/packages/shared/kbn-apm-common/src/agent_configuration/setting_definitions/general_settings.ts": "94be57d1a0380f57741ebc171926437be4a33d1a",
+    "src/platform/packages/shared/kbn-search-agent/src/skills/elasticsearch_onboarding.ts": "042ffdb505735f1a2d5c6d8f8f28d429c03cd1e1",
+    "x-pack/solutions/observability/plugins/apm/public/components/app/error_group_details/error_sampler/error_sample_detail.tsx": "e2fb6c646b04b122d2cec12c8ad38b54cbd2d625"
+   }
+  },
+  "elastic/kibana#163122": {
+   "path": "keyword/elastic__kibana/163122.json",
+   "commitSha": "85924c56ce9f01dd84bb5860c359ce9c98eb946a",
+   "createdAt": "2026-12-29T03:57:44.645740Z",
+   "blobs": {
+    "x-pack/solutions/security/packages/test-api-clients/prebuilt_rules_package_generation/generate_prebuilt_rule_assets.ts": "baa63ddb79801efabed6ce1f0754f2df75f22ebd",
+    "x-pack/solutions/security/packages/test-api-clients/supertest/detections.gen.ts": "28bf0bf3851fcabace1dbd90e956a267774abecb",
+    "x-pack/platform/packages/shared/ml/aiops_log_rate_analysis/ecs_fields.ts": "fc9658e7b3e8d6e3c21eccce0a6f9a61948eb81d"
+   }
+  },
+  "elastic/kibana#233739": {
+   "path": "keyword/elastic__kibana/233739.json",
+   "commitSha": "85924c56ce9f01dd84bb5860c359ce9c98eb946a",
+   "createdAt": "2026-12-29T03:58:10.080541Z",
+   "blobs": {
+    "src/core/packages/http/server/src/router/route.ts": "3159207c8f1e6a2d36dc8e17e292893b208df8d5",
+    "src/platform/packages/shared/kbn-search-agent/src/skills/elasticsearch_onboarding.ts": "042ffdb505735f1a2d5c6d8f8f28d429c03cd1e1",
+    "src/platform/packages/shared/kbn-workflows/scripts/generate_es_connectors/generate_es_connectors.ts": "e42151b98464381cc35ab77370b717ea149d87fb"
+   }
+  },
+  "elastic/kibana#222795": {
+   "path": "keyword/elastic__kibana/222795.json",
+   "commitSha": "85924c56ce9f01dd84bb5860c359ce9c98eb946a",
+   "createdAt": "2026-12-29T03:58:35.719101Z",
+   "blobs": {
+    "src/platform/packages/shared/kbn-connector-vendor-api-tooling/src/drift_checking/drift_types.ts": "ef21b3655c7bc76169e990cd55b2812e7a859ad3",
+    "src/platform/packages/shared/kbn-connector-vendor-api-tooling/src/drift_checking/handle_detected_drift/drift_issue/index.ts": "5990b9bd10ada5f7f178c1b99e08f9fa12877735",
+    "src/platform/packages/shared/kbn-search-agent/src/skills/elasticsearch_onboarding.ts": "042ffdb505735f1a2d5c6d8f8f28d429c03cd1e1"
+   }
+  },
+  "elastic/kibana#107751": {
+   "path": "keyword/elastic__kibana/107751.json",
+   "commitSha": "85924c56ce9f01dd84bb5860c359ce9c98eb946a",
+   "createdAt": "2026-12-29T03:59:00.627762Z",
+   "blobs": {
+    "src/platform/packages/shared/kbn-otel-demo/src/demos/rust_k8s_demo/config.ts": "c837cb0cb957acd6586f38fbeb1106d97d2cf06f",
+    "src/platform/packages/shared/kbn-search-agent/src/skills/elasticsearch_onboarding.ts": "042ffdb505735f1a2d5c6d8f8f28d429c03cd1e1",
+    "x-pack/platform/packages/shared/kbn-apm-common/src/agent_configuration/setting_definitions/general_settings.ts": "94be57d1a0380f57741ebc171926437be4a33d1a"
+   }
+  },
+  "elastic/kibana#192971": {
+   "path": "keyword/elastic__kibana/192971.json",
+   "commitSha": "85924c56ce9f01dd84bb5860c359ce9c98eb946a",
+   "createdAt": "2026-12-29T03:59:26.469110Z",
+   "blobs": {
+    "src/platform/packages/shared/kbn-search-agent/src/skills/elasticsearch_onboarding.ts": "042ffdb505735f1a2d5c6d8f8f28d429c03cd1e1",
+    "x-pack/solutions/security/plugins/cloud_security_posture/public/components/fleet_extensions/policy_template_form.tsx": "20fe363b627f7ff9d89f1ee5986b89235260f0e6",
+    "x-pack/solutions/security/packages/kbn-cloud-security-posture/public/src/components/fleet_extensions/aws_credentials_form/aws_credentials_form.tsx": "18ba3e5cff8054f3e1472a520d2e5e93089fa73d"
+   }
+  },
+  "elastic/kibana#197506": {
+   "path": "keyword/elastic__kibana/197506.json",
+   "commitSha": "85924c56ce9f01dd84bb5860c359ce9c98eb946a",
+   "createdAt": "2026-12-29T03:59:51.662373Z",
+   "blobs": {
+    "x-pack/platform/plugins/shared/sample_data_ingest/server/saved_objects/saved_objects.ts": "db66161b4cf3f451f96740a4066cffec5405585a",
+    "x-pack/platform/packages/shared/kbn-elastic-assistant-common/impl/mock/attack_discovery_alert_document_response.ts": "1fb20fb399ff14c8aa04454d95531e8909e72e15",
+    "x-pack/platform/plugins/shared/ingest_pipelines/public/application/components/pipeline_form/schema.tsx": "d522ac088cc0cb9daf1d61c09c4a9f32dda68e87"
+   }
+  },
+  "elastic/kibana#256010": {
+   "path": "keyword/elastic__kibana/256010.json",
+   "commitSha": "85924c56ce9f01dd84bb5860c359ce9c98eb946a",
+   "createdAt": "2026-12-29T04:00:17.203114Z",
+   "blobs": {
+    "x-pack/solutions/security/plugins/discoveries/server/agent_builder/skills/workflow_troubleshooting/workflow_troubleshooting_skill.ts": "2cf2e7c787e7b7d880a5fd9f931a07dc56f581fa",
+    "x-pack/solutions/security/plugins/discoveries/server/agent_builder/skills/attack_discovery_generator/attack_discovery_generator_skill.ts": "590fdd9862b53ccadd13355b59082fb77d135a92",
+    "x-pack/solutions/security/plugins/security_solution/server/agent_builder/skills/detection_rule_edit/index.ts": "a18d18aa4ff9ed74584852477a513dee7a4afd88"
+   }
+  },
+  "elastic/kibana#211119": {
+   "path": "keyword/elastic__kibana/211119.json",
+   "commitSha": "85924c56ce9f01dd84bb5860c359ce9c98eb946a",
+   "createdAt": "2026-12-29T04:00:42.502865Z",
+   "blobs": {
+    "src/platform/packages/shared/kbn-jest/src/setup/emotion.js": "14166b4daad64c2bcd7eb6a68acf1bd34230e349",
+    "packages/kbn-failed-test-reporter-cli/flaky_test_issues/reporter.ts": "dbca68cf35e7df699341d36b019f44af48e3e28b",
+    "x-pack/solutions/security/plugins/security_solution/public/common/components/rule_actions_field/index.tsx": "d360fbcc24ab98f5cc320f884c4358a0be6403bb"
+   }
+  },
+  "elastic/kibana#227288": {
+   "path": "keyword/elastic__kibana/227288.json",
+   "commitSha": "85924c56ce9f01dd84bb5860c359ce9c98eb946a",
+   "createdAt": "2026-12-29T04:01:08.002939Z",
+   "blobs": {
+    "src/platform/packages/shared/kbn-synthtrace/src/scenarios/helpers/digital_experience_apps.ts": "96c136df9eb9bae07fabf5a28cf351e3969a7126",
+    "src/platform/plugins/private/kibana_overview/public/components/overview/overview.tsx": "f205928e6d14fb1f06a9ce8a3aae51a94571fe64",
+    "x-pack/platform/plugins/shared/fleet/common/services/fixtures/aws_package.ts": "2e9157dc10509537b67387672f4fb26b718e8103"
+   }
+  },
+  "elastic/kibana#54753": {
+   "path": "keyword/elastic__kibana/54753.json",
+   "commitSha": "85924c56ce9f01dd84bb5860c359ce9c98eb946a",
+   "createdAt": "2026-12-29T04:01:33.389171Z",
+   "blobs": {
+    "x-pack/solutions/security/packages/test-api-clients/prebuilt_rules_package_generation/generate_prebuilt_rule_assets.ts": "baa63ddb79801efabed6ce1f0754f2df75f22ebd",
+    "src/platform/packages/shared/kbn-search-agent/src/skills/elasticsearch_onboarding.ts": "042ffdb505735f1a2d5c6d8f8f28d429c03cd1e1",
+    "x-pack/solutions/security/plugins/security_solution/.agents/skills/file-bug/scripts/file_bug.py": "956c78ace7feec95f1ca10e9bfeddeca982af5e8"
+   }
+  },
+  "elastic/kibana#111944": {
+   "path": "keyword/elastic__kibana/111944.json",
+   "commitSha": "85924c56ce9f01dd84bb5860c359ce9c98eb946a",
+   "createdAt": "2026-12-29T04:01:58.908616Z",
+   "blobs": {
+    "x-pack/solutions/observability/plugins/digital_experience/common/js_error_fingerprint.test_helpers.ts": "8655c9cd7999cb38e1bbb29d8cd7a7d5dff2d1b2",
+    "x-pack/platform/packages/shared/kbn-elastic-assistant-common/impl/mock/attack_discovery_alert_document_response.ts": "1fb20fb399ff14c8aa04454d95531e8909e72e15",
+    "x-pack/solutions/security/plugins/security_solution/public/common/mock/mock_endgame_ecs_data.ts": "305450c9b19ed648a80c0df83a95036f202a8166"
+   }
+  },
+  "elastic/kibana#180992": {
+   "path": "keyword/elastic__kibana/180992.json",
+   "commitSha": "85924c56ce9f01dd84bb5860c359ce9c98eb946a",
+   "createdAt": "2026-12-29T04:02:24.640891Z",
+   "blobs": {
+    "x-pack/platform/plugins/shared/fleet/server/config.ts": "1f2a42fde43e746cdfce4361771bea6701499e24",
+    "x-pack/platform/plugins/shared/fleet/common/types/index.ts": "ba4c7bac9ec4183f679e28476af10af2753502df",
+    "x-pack/solutions/security/packages/test-api-clients/prebuilt_rules_package_generation/generate_prebuilt_rule_assets.ts": "baa63ddb79801efabed6ce1f0754f2df75f22ebd"
+   }
+  },
+  "elastic/kibana#143253": {
+   "path": "keyword/elastic__kibana/143253.json",
+   "commitSha": "85924c56ce9f01dd84bb5860c359ce9c98eb946a",
+   "createdAt": "2026-12-29T04:02:49.990301Z",
+   "blobs": {
+    "x-pack/solutions/security/plugins/security_solution/.agents/skills/file-bug/scripts/file_bug.py": "956c78ace7feec95f1ca10e9bfeddeca982af5e8",
+    "x-pack/platform/plugins/shared/fleet/public/applications/fleet/sections/agents/components/agent_upgrade_modal/index.tsx": "ee70e6c703b9e91e96a1a0cc80acb5e141889a63",
+    "x-pack/platform/plugins/shared/fleet/public/applications/integrations/sections/epm/screens/detail/settings/update_button.tsx": "a4d425812a84c82a9796c782679b4fd860228763"
+   }
+  },
+  "elastic/kibana#229418": {
+   "path": "keyword/elastic__kibana/229418.json",
+   "commitSha": "85924c56ce9f01dd84bb5860c359ce9c98eb946a",
+   "createdAt": "2026-12-29T04:03:15.501512Z",
+   "blobs": {
+    "x-pack/solutions/security/plugins/security_solution/server/agent_builder/skills/find_security_ml_jobs/find_security_ml_jobs_skill.ts": "26443a8c11c802a9c5020391053976717e58e3c6",
+    "src/platform/packages/shared/kbn-synthtrace/src/scenarios/helpers/digital_experience_apps.ts": "96c136df9eb9bae07fabf5a28cf351e3969a7126",
+    "src/platform/packages/private/kbn-scout-reporting/src/reporting/report/failed_test/html.ts": "a39b2a56742074488c754105dd0a982d65270c95"
+   }
+  },
+  "elastic/kibana#239704": {
+   "path": "keyword/elastic__kibana/239704.json",
+   "commitSha": "85924c56ce9f01dd84bb5860c359ce9c98eb946a",
+   "createdAt": "2026-12-29T04:03:41.113431Z",
+   "blobs": {
+    "src/core/packages/saved-objects/api-server-internal/src/lib/search/utils/filter_utils.ts": "76afee4ec249e74d694eda43c6715384842ba73d",
+    "src/core/packages/saved-objects/api-server-internal/src/lib/apis/utils/find_shared_origin_objects.ts": "156ddc52ba45dec5501b3ac49a7143279d9fc553",
+    "src/core/packages/core/server/integration_tests/saved_objects/migrations/group3/actions/actions_test_suite.ts": "53eecd0a90b9322e65a99a2fb18c51bdf5d7a869"
+   }
+  },
+  "elastic/kibana#232666": {
+   "path": "keyword/elastic__kibana/232666.json",
+   "commitSha": "85924c56ce9f01dd84bb5860c359ce9c98eb946a",
+   "createdAt": "2026-12-29T04:04:06.334194Z",
+   "blobs": {
+    "x-pack/platform/packages/shared/response-ops/alerts-table/utils/test.ts": "6a16ddfb1be90ecbbc92730406adb699f6089b05",
+    "src/core/packages/elasticsearch/server-utils/src/retry_transient_es_errors.ts": "dd7ebdffed2ebc3457a2102b84cff630d6460991",
+    "src/platform/packages/shared/kbn-jest/src/setup/emotion.js": "14166b4daad64c2bcd7eb6a68acf1bd34230e349"
+   }
+  },
+  "elastic/kibana#122634": {
+   "path": "keyword/elastic__kibana/122634.json",
+   "commitSha": "85924c56ce9f01dd84bb5860c359ce9c98eb946a",
+   "createdAt": "2026-12-29T04:04:31.725556Z",
+   "blobs": {
+    "src/platform/plugins/shared/home/server/services/sample_data/data_sets/ecommerce/saved_objects.ts": "ac601447da3e90c517dd1e28769e4ae20d728ca0",
+    "src/platform/plugins/shared/telemetry/server/collectors/telemetry_plugin/telemetry_plugin_collector.ts": "8fa1ead41ef4323d01b168d2cb384db32faa8ab4",
+    "x-pack/solutions/observability/plugins/digital_experience/common/js_error_fingerprint.test_helpers.ts": "8655c9cd7999cb38e1bbb29d8cd7a7d5dff2d1b2"
+   }
+  },
+  "elastic/kibana#182947": {
+   "path": "keyword/elastic__kibana/182947.json",
+   "commitSha": "85924c56ce9f01dd84bb5860c359ce9c98eb946a",
+   "createdAt": "2026-12-29T04:04:56.838464Z",
+   "blobs": {
+    "x-pack/platform/plugins/private/cross_cluster_replication/public/app/components/auto_follow_pattern_form.tsx": "d7c8856edb0d5f829afd7f82cc6e5c424a88306c",
+    "x-pack/platform/plugins/private/cross_cluster_replication/common/types.ts": "c22ebd55973cb5f80270b4fb60fa1e47a3815992",
+    "x-pack/platform/plugins/private/cross_cluster_replication/public/app/services/api.ts": "b5e1a7da4afcf0b5a1fb550654b8b9a6663961f9"
+   }
+  },
+  "elastic/kibana#174579": {
+   "path": "keyword/elastic__kibana/174579.json",
+   "commitSha": "85924c56ce9f01dd84bb5860c359ce9c98eb946a",
+   "createdAt": "2026-12-29T04:05:21.734944Z",
+   "blobs": {
+    "x-pack/platform/plugins/shared/fleet/server/routes/agentless_policy/index.ts": "12948ca8dcf18cec4d07006ad61355bc3727bdae",
+    "x-pack/platform/plugins/shared/fleet/common/types/index.ts": "ba4c7bac9ec4183f679e28476af10af2753502df",
+    "x-pack/platform/plugins/shared/fleet/server/routes/package_policy/index.ts": "82933c717e27a87499986b432a5ae2f3a5d4b9ef"
+   }
+  },
+  "elastic/kibana#175715": {
+   "path": "keyword/elastic__kibana/175715.json",
+   "commitSha": "85924c56ce9f01dd84bb5860c359ce9c98eb946a",
+   "createdAt": "2026-12-29T04:05:47.166960Z",
+   "blobs": {
+    "x-pack/solutions/security/test_suites/test-suites-security-solution-apis/test_suites/edr_workflows/artifacts/trial_license_complete_tier/custom_yara_signatures.ts": "a5ebebc701b1af1c8b5b493cac60f141a51a4f5b",
+    "x-pack/solutions/security/plugins/security_solution/.agents/skills/file-bug/scripts/file_bug.py": "956c78ace7feec95f1ca10e9bfeddeca982af5e8",
+    "src/platform/packages/private/kbn-screenshotting-server/src/paths.ts": "746157699382def76cb8b05742ff902c009c00f2"
+   }
+  },
+  "elastic/kibana#33628": {
+   "path": "keyword/elastic__kibana/33628.json",
+   "commitSha": "85924c56ce9f01dd84bb5860c359ce9c98eb946a",
+   "createdAt": "2026-12-29T04:06:12.342905Z",
+   "blobs": {
+    "x-pack/platform/plugins/private/cross_cluster_replication/public/app/sections/home/home.tsx": "d15694c41ce43ddf90de4deb1ab92e6f942a53b6",
+    "x-pack/platform/plugins/private/monitoring/server/rules/ccr_read_exceptions_rule.ts": "10ff58dfbb1845616167ce09ac6cfe5b39aab3a2",
+    "x-pack/platform/plugins/private/cross_cluster_replication/common/types.ts": "c22ebd55973cb5f80270b4fb60fa1e47a3815992"
+   }
+  },
+  "elastic/kibana#171888": {
+   "path": "keyword/elastic__kibana/171888.json",
+   "commitSha": "85924c56ce9f01dd84bb5860c359ce9c98eb946a",
+   "createdAt": "2026-12-29T04:06:37.622076Z",
+   "blobs": {
+    "src/platform/plugins/shared/telemetry/server/fetcher.ts": "95ff863acbf867d072e857453da3432df5ce8965",
+    "x-pack/solutions/observability/packages/kbn-evals-suite-nightshift-investigations/evals/investigation/custom_context.ts": "3c908de8f625d7c3df8d8a1901a78d9beb9554b1",
+    "x-pack/platform/plugins/shared/fleet/server/telemetry/sender.ts": "0823fbe5c36f13fc6a3c98e04731d857b08c48ab"
+   }
+  },
+  "elastic/kibana#138842": {
+   "path": "keyword/elastic__kibana/138842.json",
+   "commitSha": "85924c56ce9f01dd84bb5860c359ce9c98eb946a",
+   "createdAt": "2026-12-29T04:07:02.719754Z",
+   "blobs": {
+    "src/core/packages/plugins/server/src/types.ts": "907d63d9b8c847d2914f6d998d4c575f99bd4101",
+    "x-pack/solutions/security/plugins/mitre_attack/server/config.ts": "680099b0e2914a950f74cfadfa2d794a23957ca2",
+    "x-pack/solutions/security/packages/kbn-evals-suite-security-ai-rules/datasets/standard_pairs.ts": "8ec9a2ef1344c795147a8cf24592962939e0d8b9"
+   }
+  },
+  "elastic/kibana#233797": {
+   "path": "keyword/elastic__kibana/233797.json",
+   "commitSha": "85924c56ce9f01dd84bb5860c359ce9c98eb946a",
+   "createdAt": "2026-12-29T04:07:28.252489Z",
+   "blobs": {
+    "src/platform/packages/shared/kbn-router-to-openapispec/src/oas_converter/kbn_config_schema/parse.ts": "918adc433ab8c10fb9a4aea780aa8255fa437dda",
+    "src/platform/packages/shared/kbn-router-to-openapispec/src/oas_converter/kbn_config_schema/post_process_mutations/mutations/index.ts": "2f1c82c9319991e8eb0f9a5605d3497cbeedfa5b",
+    "src/platform/packages/shared/kbn-router-to-openapispec/src/oas_converter/kbn_config_schema/post_process_mutations/schema_collision.ts": "62c7792e9d33afa2f5e4dc39eb0ac4d5adc6b256"
+   }
+  },
+  "elastic/kibana#132253": {
+   "path": "keyword/elastic__kibana/132253.json",
+   "commitSha": "85924c56ce9f01dd84bb5860c359ce9c98eb946a",
+   "createdAt": "2026-12-29T04:07:53.964799Z",
+   "blobs": {
+    "src/platform/packages/shared/kbn-search-agent/src/skills/elasticsearch_onboarding.ts": "042ffdb505735f1a2d5c6d8f8f28d429c03cd1e1",
+    "src/platform/plugins/shared/telemetry/server/plugin.ts": "ed82308cde62ce3833370227ee898ae5fb9bfedd",
+    "x-pack/platform/plugins/private/cloud_integrations/cloud_full_story/public/plugin.ts": "eb718601ded09d44e50ee577a452a90aeb9152bf"
+   }
+  },
+  "elastic/kibana#99547": {
+   "path": "keyword/elastic__kibana/99547.json",
+   "commitSha": "85924c56ce9f01dd84bb5860c359ce9c98eb946a",
+   "createdAt": "2026-12-29T04:08:19.333979Z",
+   "blobs": {
+    "x-pack/solutions/security/plugins/security_solution/public/common/mock/timeline/kibana_react.mock.ts": "da6b451ae18d1bc66cae01f18819f8761dfd42ed",
+    "x-pack/platform/plugins/shared/cases/public/types.ts": "230d0f15e00006334b713f8522b23e299dfcef5a",
+    "packages/kbn-docs-utils/src/types.ts": "03911f15ab245f90eaf26f0cc6600967b6aecd4d"
+   }
+  },
+  "elastic/kibana#196761": {
+   "path": "keyword/elastic__kibana/196761.json",
+   "commitSha": "85924c56ce9f01dd84bb5860c359ce9c98eb946a",
+   "createdAt": "2026-12-29T04:08:44.791051Z",
+   "blobs": {
+    "src/platform/plugins/shared/field_formats/common/converters/duration.ts": "322628c51fd1c8db336c1115fdca34188d9c1224",
+    "x-pack/platform/packages/shared/kbn-elastic-assistant-common/impl/mock/attack_discovery_alert_document_response.ts": "1fb20fb399ff14c8aa04454d95531e8909e72e15",
+    "x-pack/solutions/security/plugins/security_solution/public/detections/containers/detection_engine/alerts/mock.ts": "e34e924e7a7fb978c8755bde9e72ccc90aa7ba49"
+   }
+  },
+  "elastic/kibana#206860": {
+   "path": "keyword/elastic__kibana/206860.json",
+   "commitSha": "85924c56ce9f01dd84bb5860c359ce9c98eb946a",
+   "createdAt": "2026-12-29T04:09:09.731944Z",
+   "blobs": {
+    "packages/kbn-relocate/constants.ts": "69d066b501027b2dee274d4c4f0c8614ba7ce70a",
+    "packages/kbn-generate/src/commands/codeowners_command.ts": "4c73460caddb7fc0e390d0df871f40bc1610db99",
+    "src/platform/packages/shared/kbn-kibana-utils-browser/src/state_sync/index.ts": "76095990a6adcca6f77bf7e64cb7da869bca6738"
+   }
+  },
+  "elastic/kibana#138547": {
+   "path": "keyword/elastic__kibana/138547.json",
+   "commitSha": "85924c56ce9f01dd84bb5860c359ce9c98eb946a",
+   "createdAt": "2026-12-29T04:09:34.961623Z",
+   "blobs": {
+    "x-pack/platform/plugins/shared/maps/server/plugin.ts": "dd18c3d31a642e4d09c0ab66756fdceb83f5eb06",
+    "x-pack/platform/packages/shared/agent-builder-dashboards/kbn-evals-suite-agent-builder-dashboards/evals/dashboards/datasets/creation.ts": "4bb0904e10e2a2e6fd1be09946b74d5c27540bf9",
+    "src/platform/packages/shared/kbn-synthtrace/src/scenarios/helpers/digital_experience_apps.ts": "96c136df9eb9bae07fabf5a28cf351e3969a7126"
+   }
+  },
+  "elastic/kibana#176244": {
+   "path": "keyword/elastic__kibana/176244.json",
+   "commitSha": "85924c56ce9f01dd84bb5860c359ce9c98eb946a",
+   "createdAt": "2026-12-29T04:10:00.698209Z",
+   "blobs": {
+    "x-pack/platform/packages/shared/kbn-elastic-assistant-common/impl/mock/attack_discovery_alert_document_response.ts": "1fb20fb399ff14c8aa04454d95531e8909e72e15",
+    "src/core/packages/saved-objects/base-server-internal/src/constants.ts": "3dfcac42a1456a7abbdcdc1ef45b526628500aba",
+    "x-pack/solutions/security/packages/kbn-discoveries/impl/attack_discovery/graphs/default_attack_discovery_graph/mock/mock_open_and_acknowledged_alerts_query_results.ts": "3f22f787f54f8ece664f2aa2efc7917be4bf7d94"
+   }
+  },
+  "elastic/kibana#19107": {
+   "path": "keyword/elastic__kibana/19107.json",
+   "commitSha": "85924c56ce9f01dd84bb5860c359ce9c98eb946a",
+   "createdAt": "2026-12-29T04:10:26.002380Z",
+   "blobs": {
+    "src/platform/plugins/shared/home/server/services/sample_data/data_sets/ecommerce/saved_objects.ts": "ac601447da3e90c517dd1e28769e4ae20d728ca0",
+    "src/platform/plugins/shared/home/server/services/sample_data/data_sets/logs_tsdb/saved_objects.ts": "b38ab66fa13fc3aa224e87cb43e5e7d80baaf17f",
+    "src/platform/plugins/shared/home/server/services/sample_data/data_sets/flights/saved_objects.ts": "4eadd72fb745574ada478093e75b358b3225cbc0"
+   }
+  },
+  "elastic/kibana#177848": {
+   "path": "keyword/elastic__kibana/177848.json",
+   "commitSha": "85924c56ce9f01dd84bb5860c359ce9c98eb946a",
+   "createdAt": "2026-12-29T04:10:51.435175Z",
+   "blobs": {
+    "x-pack/solutions/security/plugins/security_solution/public/detection_engine/rule_management/components/rule_details/rule_diff_tab.tsx": "9dece6a5927ee76f29117447d76b1d51d50c10d3",
+    "x-pack/solutions/security/plugins/security_solution/server/agent_builder/skills/detection_rule_edit/index.ts": "a18d18aa4ff9ed74584852477a513dee7a4afd88",
+    "x-pack/solutions/security/test_suites/test-suites-security-solution-apis/test_suites/detections_response/detection_engine/rule_execution_logic/machine_learning/trial_license_complete_tier/machine_learning.ts": "21523559ab6a9d934186e46a1f7f81f8d6a88e30"
+   }
+  },
+  "elastic/kibana#183255": {
+   "path": "keyword/elastic__kibana/183255.json",
+   "commitSha": "85924c56ce9f01dd84bb5860c359ce9c98eb946a",
+   "createdAt": "2026-12-29T04:11:16.437688Z",
+   "blobs": {
+    "packages/kbn-failed-test-reporter-cli/flaky_test_issues/markdown.ts": "909eafd3b484f6f2f7056073d17661afbc5e958d",
+    "x-pack/solutions/security/test_suites/test-suites-security-solution-apis/test_suites/detections_response/detection_engine/rule_execution_logic/general_logic/basic_license_essentials_tier/ignore_fields.ts": "be9bdb1b25b96a3b3f38811c91cd0fb12c4de56a",
+    "src/platform/packages/shared/kbn-es-archiver/src/lib/indices/create_index_stream.ts": "6b125abe7c3f9bfcf4b4a18dd2e341f1eb45c27a"
+   }
+  },
+  "elastic/kibana#106984": {
+   "path": "keyword/elastic__kibana/106984.json",
+   "commitSha": "85924c56ce9f01dd84bb5860c359ce9c98eb946a",
+   "createdAt": "2026-12-29T04:11:41.395375Z",
+   "blobs": {
+    "x-pack/platform/plugins/shared/fleet/public/ingest_hub/onboarding/step_components/authenticate_and_deploy_step/agent_based_deploy/package_policy_body.ts": "373db9237aa9be4f7ca8d55941dd8396d23ab6b9",
+    "x-pack/platform/plugins/shared/fleet/common/types/models/epm.ts": "38bb0551542b28326af34d16bd1df227a515f51b",
+    "x-pack/solutions/security/plugins/security_solution/server/agent_builder/skills/automatic_troubleshooting/index.ts": "d8872c428c7c12b97e93381842ddb456c6a375a5"
+   }
+  },
+  "elastic/kibana#75005": {
+   "path": "keyword/elastic__kibana/75005.json",
+   "commitSha": "85924c56ce9f01dd84bb5860c359ce9c98eb946a",
+   "createdAt": "2026-12-29T04:12:06.696165Z",
+   "blobs": {
+    "x-pack/solutions/security/plugins/security_solution/public/detection_engine/rule_exceptions/components/flyout_components/item_conditions/index.tsx": "3d70df90d3a701c3f16be54c056069de0e615ccc",
+    "x-pack/platform/plugins/private/snapshot_restore/public/application/components/policy_form/steps/step_settings/fields/indices_and_data_streams_field/indices_and_data_streams_field.tsx": "b7acdb64074443328dde59f9f402df322d7c5363",
+    "src/platform/packages/private/kbn-test-eui-helpers/src/rtl/eui_combo_box_test_harness.tsx": "21a45e5f0afe15c952fab0e824b60cb2229a4ab1"
+   }
+  },
+  "elastic/kibana#179086": {
+   "path": "keyword/elastic__kibana/179086.json",
+   "commitSha": "85924c56ce9f01dd84bb5860c359ce9c98eb946a",
+   "createdAt": "2026-12-29T04:12:31.895286Z",
+   "blobs": {
+    "x-pack/platform/test_plugins/response_ops/alerting_api_integration/actions_simulators/server/pagerduty_simulation.ts": "a90e0d94e0141c999d16e39e323813dbffbaf596",
+    "x-pack/platform/test_plugins/response_ops/alerting_api_integration/actions_simulators/server/plugin.ts": "17aeef8d3b6ee7a2f9f5d473a00c44be5a8d54b6",
+    "x-pack/platform/test_plugins/response_ops/alerting_api_integration/actions_simulators/server/ms_exchage_server_simulation.ts": "c0218a16ce851fbcf146b03847b9f6443e2f1f58"
+   }
+  },
+  "elastic/kibana#125559": {
+   "path": "keyword/elastic__kibana/125559.json",
+   "commitSha": "85924c56ce9f01dd84bb5860c359ce9c98eb946a",
+   "createdAt": "2026-12-29T04:12:57.111031Z",
+   "blobs": {
+    "src/platform/packages/shared/kbn-synthtrace/src/scenarios/helpers/digital_experience_edge_cases.ts": "8b5a71e8e18558aef198f3ea2d4c60a455675271",
+    "x-pack/solutions/observability/plugins/apm/common/tutorial/instructions/apm_server_instructions.ts": "bbe0cc3e324b33bb5c60fcca610ea6c30b1df7fd",
+    "x-pack/platform/plugins/shared/fleet/public/applications/fleet/components/fleet_server_instructions/utils/install_command_utils.ts": "4a81c940e5174489f378e7f5e8791b3843a4fe38"
+   }
+  },
+  "elastic/kibana#158777": {
+   "path": "keyword/elastic__kibana/158777.json",
+   "commitSha": "85924c56ce9f01dd84bb5860c359ce9c98eb946a",
+   "createdAt": "2026-12-29T04:13:22.023000Z",
+   "blobs": {
+    "x-pack/platform/plugins/shared/event_log/scripts/create_schemas.js": "995e756d5554ffd3db31bc08d8df367bc651827c",
+    "src/platform/packages/shared/kbn-alerts-as-data-utils/src/field_maps/ecs_field_map.ts": "d6ed0192542c5f49d8b47af6c23e71d8e8081065",
+    "x-pack/solutions/security/plugins/security_solution/public/attack_discovery/pages/mock/mock_attack_discovery.ts": "d5de6e8d7cc060d26cb02f3d76d451fcacb50b3e"
+   }
+  },
+  "elastic/kibana#108350": {
+   "path": "keyword/elastic__kibana/108350.json",
+   "commitSha": "85924c56ce9f01dd84bb5860c359ce9c98eb946a",
+   "createdAt": "2026-12-29T04:13:47.142601Z",
+   "blobs": {
+    "x-pack/platform/plugins/shared/fleet/.storybook/context/fixtures/readme.nginx.ts": "34f6bbffa0217e199a1a8141182cb679b6ef3869",
+    "x-pack/solutions/security/plugins/security_solution/public/common/mock/raw_news.ts": "23519c1e502ca103cd23f4c9402d08109c6a3cae",
+    "x-pack/solutions/security/plugins/security_solution/public/common/mock/news.ts": "a1a9edfe58ed101fc00c51fc242484a31edaeec7"
+   }
+  },
+  "elastic/kibana#64522": {
+   "path": "keyword/elastic__kibana/64522.json",
+   "commitSha": "85924c56ce9f01dd84bb5860c359ce9c98eb946a",
+   "createdAt": "2026-12-29T04:14:12.031492Z",
+   "blobs": {
+    "x-pack/platform/plugins/private/monitoring/common/ccs_utils.ts": "3dad85cf949a6467a2b261f8678245befc7c5b2a",
+    "packages/kbn-kibana-manifest-schema/src/kibana_json_v1_schema.ts": "4c4ede7d2e191d331bb2ec42d37265f6a8e637d6",
+    "x-pack/platform/plugins/private/monitoring/server/rules/missing_monitoring_data_rule.ts": "8f32bd8734af001d620e74454d73c42f3f5fc567"
+   }
+  },
+  "elastic/kibana#21433": {
+   "path": "keyword/elastic__kibana/21433.json",
+   "commitSha": "85924c56ce9f01dd84bb5860c359ce9c98eb946a",
+   "createdAt": "2026-12-29T04:14:36.662281Z",
+   "blobs": {
+    "x-pack/platform/plugins/private/monitoring/public/application/pages/license_page.tsx": "b7288ce1b872ba4cb4f9effe10a17a6cbdbd26d7",
+    "x-pack/platform/plugins/private/monitoring/public/application/route_init.tsx": "460a6ffa5ee00387b5f294943b643cf83165107c",
+    "x-pack/platform/plugins/private/monitoring/server/lib/cluster/get_clusters_summary.ts": "967346177bb575581cc68521ed99115061dded07"
+   }
+  },
+  "elastic/kibana#60337": {
+   "path": "keyword/elastic__kibana/60337.json",
+   "commitSha": "85924c56ce9f01dd84bb5860c359ce9c98eb946a",
+   "createdAt": "2026-12-29T04:15:01.884267Z",
+   "blobs": {
+    "src/platform/packages/shared/kbn-es/src/cluster.ts": "f9930c6fbac8f940817acfe3ece95a0938a7b6d2",
+    "src/platform/packages/shared/kbn-scout/src/servers/configs/config_sets/default/stateful/base.config.ts": "ec099640ac291d1ca10a5b02bde9d251eacfa185",
+    "x-pack/platform/plugins/shared/security/server/routes/authentication/common.ts": "b18139f37e38d804dc16a527120a1fa71585523e"
+   }
+  },
+  "elastic/kibana#128207": {
+   "path": "keyword/elastic__kibana/128207.json",
+   "commitSha": "85924c56ce9f01dd84bb5860c359ce9c98eb946a",
+   "createdAt": "2026-12-29T04:15:27.150369Z",
+   "blobs": {
+    "x-pack/platform/plugins/shared/stack_connectors/server/connector_types/email/index.ts": "8131fa1ec17db6747b70564199a317e581fbcf2f",
+    "x-pack/platform/plugins/shared/stack_connectors/server/connector_types/email/send_email.ts": "6257e128216b6bb2bb16cf62019eb800df15aa49",
+    "x-pack/solutions/security/plugins/security_solution/server/agent_builder/skills/detection_rule_edit/index.ts": "a18d18aa4ff9ed74584852477a513dee7a4afd88"
+   }
+  },
+  "elastic/kibana#117300": {
+   "path": "keyword/elastic__kibana/117300.json",
+   "commitSha": "85924c56ce9f01dd84bb5860c359ce9c98eb946a",
+   "createdAt": "2026-12-29T04:15:52.234310Z",
+   "blobs": {
+    "x-pack/solutions/security/test_suites/test-suites-security-solution-apis/test_suites/genai/nlp_cleanup_task/basic_license_essentials_tier/task_execution.ts": "9143e7b81a9cab376c76a34d816b312adaef02f3",
+    "src/platform/packages/shared/kbn-es-archiver/src/actions/load.ts": "cb3124b879e0a706d4561b23934bb096c5d1fdd3",
+    "packages/kbn-failed-test-reporter-cli/flaky_test_issues/reporter.ts": "dbca68cf35e7df699341d36b019f44af48e3e28b"
+   }
+  },
+  "elastic/kibana#23839": {
+   "path": "keyword/elastic__kibana/23839.json",
+   "commitSha": "85924c56ce9f01dd84bb5860c359ce9c98eb946a",
+   "createdAt": "2026-12-29T04:16:17.269312Z",
+   "blobs": {
+    "src/platform/packages/private/kbn-handlebars/src/types.ts": "b2dd764a9dd136f19304c80b162efa338e209817",
+    ".buildkite/pipeline-utils/github/github.ts": "e251ef6a6f8b6d36bf0499c25e63f231027b3b50",
+    ".buildkite/pipelines/evals/evals_gate_workflow.ts": "af740b9523913b7ab36bdba36cd8f0450921aa0d"
+   }
+  },
+  "elastic/kibana#33706": {
+   "path": "keyword/elastic__kibana/33706.json",
+   "commitSha": "85924c56ce9f01dd84bb5860c359ce9c98eb946a",
+   "createdAt": "2026-12-29T04:16:42.170977Z",
+   "blobs": {
+    "x-pack/platform/plugins/private/monitoring/server/lib/elasticsearch/nodes/lookups.ts": "04c051812047f33edcd89d6e9404f9aa0a967d00",
+    "x-pack/platform/plugins/private/monitoring/public/application/pages/logstash/logstash_template.tsx": "a025871d93dfd4b6d2dcd21c38522d5a3936f0d1",
+    "packages/kbn-failed-test-reporter-cli/flaky_test_issues/test_fixtures.ts": "6650141bab18789cbf04cda32d5044514a842629"
+   }
+  },
+  "stumpapp/stump#559": {
+   "path": "keyword/stumpapp__stump/559.json",
+   "commitSha": "5e0d290efc60504e6c5f76d68713e601b1739fda",
+   "createdAt": "2026-12-29T04:16:46.504790Z",
+   "blobs": {
+    "apps/expo/components/readingStats/Achievements.tsx": "40c60bfdaa6ebe9e042290d24de468fca3dcb219",
+    "packages/browser/src/scenes/book/BookReadingTimelineScene.tsx": "12dcf9b48991914c4afd7fbd731d62729319af7e",
+    "packages/browser/src/AppRouter.tsx": "7f42349bf5060f3204ac06595515d806d0ca64ae"
+   }
+  },
+  "stumpapp/stump#986": {
+   "path": "keyword/stumpapp__stump/986.json",
+   "commitSha": "5e0d290efc60504e6c5f76d68713e601b1739fda",
+   "createdAt": "2026-12-29T04:16:47.108588Z",
+   "blobs": {
+    "apps/expo/app/stump/[serverId]/smart-lists/[id].tsx": "fb1b1a4a0497c3174ab6a1ded1805259ebbde7e0",
+    "apps/expo/components/readingStats/Achievements.tsx": "40c60bfdaa6ebe9e042290d24de468fca3dcb219",
+    "docs/src/components/landing/MobileApp.tsx": "ae8e0a106660dea5af33d6096dea1a54378e43f9"
+   }
+  },
+  "stumpapp/stump#696": {
+   "path": "keyword/stumpapp__stump/696.json",
+   "commitSha": "5e0d290efc60504e6c5f76d68713e601b1739fda",
+   "createdAt": "2026-12-29T04:16:47.710019Z",
+   "blobs": {
+    "crates/models/src/shared/enums.rs": "d0f0b70b1fa84f73cba40b5108bc4222eaf438d2",
+    "crates/email/src/emailer.rs": "5dc40e3f56355bde0ab6ef724ca981bbc37fd00a",
+    "crates/graphql/src/query/reading_session.rs": "7157ce52d3295364d8de1a7eadaf99a16b1fd5dc"
+   }
+  },
+  "stumpapp/stump#119": {
+   "path": "keyword/stumpapp__stump/119.json",
+   "commitSha": "5e0d290efc60504e6c5f76d68713e601b1739fda",
+   "createdAt": "2026-12-29T04:16:48.313622Z",
+   "blobs": {
+    "crates/models/src/shared/enums.rs": "d0f0b70b1fa84f73cba40b5108bc4222eaf438d2",
+    "packages/browser/src/components/markdown/MarkdownEditor.tsx": "05a9a8cfcd9f850a6e64e6ee025b0575742bec02",
+    "apps/expo/components/journal/types.ts": "1389b89ed37da3bdf2b878eaed0e53bb6004399d"
+   }
+  },
+  "stumpapp/stump#151": {
+   "path": "keyword/stumpapp__stump/151.json",
+   "commitSha": "5e0d290efc60504e6c5f76d68713e601b1739fda",
+   "createdAt": "2026-12-29T04:16:48.937933Z",
+   "blobs": {
+    "crates/graphql/src/mutation/library.rs": "5f6c4f40e1e3075f87c709fdf3a76d6e311963aa",
+    "crates/migrations/src/m20250807_202824_init.rs": "a7b1107fc02096e626bb06c4e3e9b3ffe628f5d9",
+    "crates/models/src/shared/enums.rs": "d0f0b70b1fa84f73cba40b5108bc4222eaf438d2"
+   }
+  },
+  "apache/sedona#2993": {
+   "path": "keyword/apache__sedona/2993.json",
+   "commitSha": "aca62a9419861639e2322be4e7388782ed985d75",
+   "createdAt": "2026-12-29T04:17:07.016464Z",
+   "blobs": {
+    "python/sedona/doc/conf.py": "d5f29e56b9848d0cc1ca4dfca25c8279a76afeb0",
+    "tools/noindex_archived_docs.py": "af834c309785d14e52ca29f2743b58a844ea7ad1",
+    "python/sedona/spark/stac/collection_client.py": "e726d1b89d5ca3d52ddb6da449893b4ac0e3eca9"
+   }
+  },
+  "apache/sedona#2625": {
+   "path": "keyword/apache__sedona/2625.json",
+   "commitSha": "aca62a9419861639e2322be4e7388782ed985d75",
+   "createdAt": "2026-12-29T04:17:07.564132Z",
+   "blobs": {
+    "python/sedona/doc/conf.py": "d5f29e56b9848d0cc1ca4dfca25c8279a76afeb0",
+    "tools/noindex_archived_docs.py": "af834c309785d14e52ca29f2743b58a844ea7ad1",
+    "common/src/main/java/org/apache/sedona/common/geography/Functions.java": "f2db85048fc48bb48f8e98fa0ae15db03814166d"
+   }
+  },
+  "apache/sedona#2230": {
+   "path": "keyword/apache__sedona/2230.json",
+   "commitSha": "aca62a9419861639e2322be4e7388782ed985d75",
+   "createdAt": "2026-12-29T04:17:08.156019Z",
+   "blobs": {
+    "python/sedona/spark/geopandas/geodataframe.py": "9c53da38fcd42d288bf9dc3180e85ff88b19f2d5",
+    "python/sedona/spark/geopandas/base.py": "42d7dec3eee21b0ba089dfe254020e8e2813425f",
+    "python/sedona/doc/conf.py": "d5f29e56b9848d0cc1ca4dfca25c8279a76afeb0"
+   }
+  },
+  "apache/sedona#2474": {
+   "path": "keyword/apache__sedona/2474.json",
+   "commitSha": "aca62a9419861639e2322be4e7388782ed985d75",
+   "createdAt": "2026-12-29T04:17:08.736115Z",
+   "blobs": {
+    "common/src/main/java/org/apache/sedona/common/raster/Rasterization.java": "9b23e2d9feccbda6b7953814b03a03f39b14aa3d",
+    "python/sedona/spark/geopandas/geodataframe.py": "9c53da38fcd42d288bf9dc3180e85ff88b19f2d5",
+    "spark/common/src/main/scala/org/apache/spark/sql/execution/datasources/geoparquet/internal/ResolveDefaultColumnsUtil.scala": "f17ed099854b05631c9dcf9498e35e7c425a17f5"
+   }
+  },
+  "bitwarden/clients#19069": {
+   "path": "keyword/bitwarden__clients/19069.json",
+   "commitSha": "e941fc449b48b452bdf1164ca508bd5d95c7f53d",
+   "createdAt": "2026-12-29T04:17:17.106400Z",
+   "blobs": {
+    "apps/browser/src/platform/browser/browser-api.ts": "7ee7adfb4e2f0a82db77e1beeec064320e49ebbf",
+    "libs/importer/src/importers/spec-data/bitwarden-json/account-encrypted-v1.json.ts": "d464dc6f15039c5fe251161db4a5623173c6b5dc",
+    "apps/browser/src/vault/popup/components/vault/vault.stories.ts": "46b7d3ff2fbc139a3afbffe587f8e5017a0bb855"
+   }
+  },
+  "bitwarden/clients#22910": {
+   "path": "keyword/bitwarden__clients/22910.json",
+   "commitSha": "e941fc449b48b452bdf1164ca508bd5d95c7f53d",
+   "createdAt": "2026-12-29T04:17:19.090441Z",
+   "blobs": {
+    "apps/browser/src/platform/browser/browser-api.ts": "7ee7adfb4e2f0a82db77e1beeec064320e49ebbf",
+    "apps/browser/src/autofill/types/autofill-triage.ts": "31dc0da9dbfd372324c4baa008aa017d86458590",
+    "bitwarden_license/bit-web/src/app/pam/rotation/target-systems/target-system-edit.component.ts": "212471265cb5a09143eeb946e45b89ecd147a6f4"
+   }
+  },
+  "bitwarden/clients#2630": {
+   "path": "keyword/bitwarden__clients/2630.json",
+   "commitSha": "e941fc449b48b452bdf1164ca508bd5d95c7f53d",
+   "createdAt": "2026-12-29T04:17:21.030012Z",
+   "blobs": {
+    "apps/desktop/src/main.ts": "3d6a81bdbd6de6ce0170fc6b66d4bd3c0c151eba",
+    "apps/desktop/src/main/window.main.ts": "6656bf03fe0558d6d98e28f47d751ba6d55e7ba3",
+    "apps/desktop/src/main/tray.main.ts": "688b95091170502026f16e1fd82f099e2418a7ff"
+   }
+  },
+  "bitwarden/clients#2631": {
+   "path": "keyword/bitwarden__clients/2631.json",
+   "commitSha": "e941fc449b48b452bdf1164ca508bd5d95c7f53d",
+   "createdAt": "2026-12-29T04:17:22.979784Z",
+   "blobs": {
+    "apps/desktop/src/platform/services/desktop-settings.service.ts": "f930620d2f5bcc8b2fd38ecbb4ee3bca4890f749",
+    "apps/desktop/desktop_native/autotype/src/app_data/running_apps/windows/filter.rs": "30403cb528d50722e3a51439ff6fb4c10b09cd52",
+    "apps/desktop/src/main/window.main.ts": "6656bf03fe0558d6d98e28f47d751ba6d55e7ba3"
+   }
+  },
+  "bitwarden/clients#13763": {
+   "path": "keyword/bitwarden__clients/13763.json",
+   "commitSha": "e941fc449b48b452bdf1164ca508bd5d95c7f53d",
+   "createdAt": "2026-12-29T04:17:24.946007Z",
+   "blobs": {
+    "libs/common/src/enums/http-status-code.enum.ts": "d2dba5d8d4cee95db3f0a5d5b5a7e0768afb21ef",
+    "apps/desktop/src/main/window.main.ts": "6656bf03fe0558d6d98e28f47d751ba6d55e7ba3",
+    "apps/cli/src/program.ts": "cfb15f4a8d936340e043c1336d4b11d26d31e88e"
+   }
+  },
+  "pymc-labs/pymc-marketing#1256": {
+   "path": "keyword/pymc-labs__pymc-marketing/1256.json",
+   "commitSha": "571f51cffaf81dcbc1d9d10d645374280b9df405",
+   "createdAt": "2026-12-29T04:17:46.532595Z",
+   "blobs": {
+    "pymc_marketing/mmm/components/base.py": "81776c3f7869d1cd60b45ab15f660302a5f903e4",
+    "pymc_marketing/model_builder.py": "c570e905b79a203770c39c0c34b025d422935b97",
+    "pymc_marketing/mmm/link.py": "b2f2baf33676124c99e2a9a7048cc95b07b9a3d9"
+   }
+  },
+  "pymc-labs/pymc-marketing#1183": {
+   "path": "keyword/pymc-labs__pymc-marketing/1183.json",
+   "commitSha": "571f51cffaf81dcbc1d9d10d645374280b9df405",
+   "createdAt": "2026-12-29T04:17:46.832048Z",
+   "blobs": {
+    "docs/source/conf.py": "bb2c533c59bddc1905209f6e6b198005779e8af7",
+    "streamlit/mmm-explainer/pages/Time_Varying_Parameters.py": "e0ec9662042458264936f82d90e9de5efa85eca2",
+    "pymc_marketing/clv/rfm.py": "e1879b3a765b940aa753e5d3373f8f2eb4f5718d"
+   }
+  },
+  "pymc-labs/pymc-marketing#446": {
+   "path": "keyword/pymc-labs__pymc-marketing/446.json",
+   "commitSha": "571f51cffaf81dcbc1d9d10d645374280b9df405",
+   "createdAt": "2026-12-29T04:17:47.141269Z",
+   "blobs": {
+    "pymc_marketing/mmm/transformers.py": "0224b20af5463a4df7301f461f833d829d2aa769",
+    "pymc_marketing/mmm/components/saturation.py": "ab095ee45b79ad1d2c32d037fb034b18f60e89ca",
+    "pymc_marketing/clv/plotting.py": "465dc2f2f6fd3c1fd7df4ed2d8125a4b6bf24fae"
+   }
+  },
+  "pymc-labs/pymc-marketing#818": {
+   "path": "keyword/pymc-labs__pymc-marketing/818.json",
+   "commitSha": "571f51cffaf81dcbc1d9d10d645374280b9df405",
+   "createdAt": "2026-12-29T04:17:47.444208Z",
+   "blobs": {
+    "docs/source/conf.py": "bb2c533c59bddc1905209f6e6b198005779e8af7",
+    "pymc_marketing/mmm/transformers.py": "0224b20af5463a4df7301f461f833d829d2aa769",
+    "streamlit/mmm-explainer/pages/Time_Varying_Parameters.py": "e0ec9662042458264936f82d90e9de5efa85eca2"
+   }
+  },
+  "pymc-labs/pymc-marketing#845": {
+   "path": "keyword/pymc-labs__pymc-marketing/845.json",
+   "commitSha": "571f51cffaf81dcbc1d9d10d645374280b9df405",
+   "createdAt": "2026-12-29T04:17:47.755366Z",
+   "blobs": {
+    "pymc_marketing/clv/models/shifted_beta_geo.py": "6a96579b4c8a2c04539e3e4ea86d8593698b934d",
+    "pymc_marketing/mlflow.py": "ed8f6069fc125bce51bb78a6d25088803d3a72e2",
+    "docs/source/conf.py": "bb2c533c59bddc1905209f6e6b198005779e8af7"
+   }
+  },
+  "pymc-labs/pymc-marketing#1330": {
+   "path": "keyword/pymc-labs__pymc-marketing/1330.json",
+   "commitSha": "571f51cffaf81dcbc1d9d10d645374280b9df405",
+   "createdAt": "2026-12-29T04:17:48.080546Z",
+   "blobs": {
+    "pymc_marketing/model_builder.py": "c570e905b79a203770c39c0c34b025d422935b97",
+    "pymc_marketing/bundle.py": "4f1acc46161ac1dd652159e523d3c5abde664fd5",
+    "pymc_marketing/customer_choice/maxdiff.py": "18bec482cf5ce398e6a7c98bc7204f6f1983bc0d"
+   }
+  },
+  "pymc-labs/pymc-marketing#872": {
+   "path": "keyword/pymc-labs__pymc-marketing/872.json",
+   "commitSha": "571f51cffaf81dcbc1d9d10d645374280b9df405",
+   "createdAt": "2026-12-29T04:17:48.392699Z",
+   "blobs": {
+    "pymc_marketing/mmm/transformers.py": "0224b20af5463a4df7301f461f833d829d2aa769",
+    "scripts/first_pr_assignment.py": "7af8fa4c53d0774aa9ee87961980b6acfaa0b9ce",
+    "pymc_marketing/mlflow.py": "ed8f6069fc125bce51bb78a6d25088803d3a72e2"
+   }
+  },
+  "pymc-labs/pymc-marketing#428": {
+   "path": "keyword/pymc-labs__pymc-marketing/428.json",
+   "commitSha": "571f51cffaf81dcbc1d9d10d645374280b9df405",
+   "createdAt": "2026-12-29T04:17:48.703873Z",
+   "blobs": {
+    "pymc_marketing/mmm/utility.py": "1ccaaa2063207dc621a54b146ba3eb7242badf72",
+    "pymc_marketing/customer_choice/nested_logit.py": "e393c0aad2a3feea2eb7674ea9654c8243eff958",
+    "pymc_marketing/mmm/plot_interactive.py": "58b2d3a4bbf04b2fea41f121ebdf076dbcc06ff0"
+   }
+  },
+  "pymc-labs/pymc-marketing#1598": {
+   "path": "keyword/pymc-labs__pymc-marketing/1598.json",
+   "commitSha": "571f51cffaf81dcbc1d9d10d645374280b9df405",
+   "createdAt": "2026-12-29T04:17:49.027731Z",
+   "blobs": {
+    "docs/source/conf.py": "bb2c533c59bddc1905209f6e6b198005779e8af7",
+    "pymc_marketing/mmm/budget_model.py": "9df0c62e761cea792d9e49558e3582f0bbdcb964",
+    "pymc_marketing/mmm/var_baseline.py": "7acb98b81ba3b97bf2304590be82849f6ea798d7"
+   }
+  },
+  "pymc-labs/pymc-marketing#1145": {
+   "path": "keyword/pymc-labs__pymc-marketing/1145.json",
+   "commitSha": "571f51cffaf81dcbc1d9d10d645374280b9df405",
+   "createdAt": "2026-12-29T04:17:49.343832Z",
+   "blobs": {
+    "pymc_marketing/mmm/transformers.py": "0224b20af5463a4df7301f461f833d829d2aa769",
+    "pymc_marketing/mmm/components/saturation.py": "ab095ee45b79ad1d2c32d037fb034b18f60e89ca",
+    "docs/source/conf.py": "bb2c533c59bddc1905209f6e6b198005779e8af7"
+   }
+  },
+  "pymc-labs/pymc-marketing#876": {
+   "path": "keyword/pymc-labs__pymc-marketing/876.json",
+   "commitSha": "571f51cffaf81dcbc1d9d10d645374280b9df405",
+   "createdAt": "2026-12-29T04:17:49.676202Z",
+   "blobs": {
+    "pymc_marketing/mmm/price_response.py": "b63505b8fb168c8f155031c27be6a140171ac74e",
+    "pymc_marketing/mmm/optimization_variables.py": "e74aa10b1f8aee8223422268718f5f363db8e66d",
+    "pymc_marketing/mmm/var_baseline.py": "7acb98b81ba3b97bf2304590be82849f6ea798d7"
+   }
+  },
+  "pymc-labs/pymc-marketing#1116": {
+   "path": "keyword/pymc-labs__pymc-marketing/1116.json",
+   "commitSha": "571f51cffaf81dcbc1d9d10d645374280b9df405",
+   "createdAt": "2026-12-29T04:17:49.989116Z",
+   "blobs": {
+    "pymc_marketing/mmm/components/base.py": "81776c3f7869d1cd60b45ab15f660302a5f903e4",
+    "pymc_marketing/mmm/time_slice_cross_validation.py": "fb2c0bf9db4ed705360115afdccea4e2d52871a8",
+    "pymc_marketing/mmm/additive_effect.py": "b7601192016b941fbd39bef7a07b030f154c0089"
+   }
+  },
+  "pymc-labs/pymc-marketing#860": {
+   "path": "keyword/pymc-labs__pymc-marketing/860.json",
+   "commitSha": "571f51cffaf81dcbc1d9d10d645374280b9df405",
+   "createdAt": "2026-12-29T04:17:50.282581Z",
+   "blobs": {
+    "docs/source/conf.py": "bb2c533c59bddc1905209f6e6b198005779e8af7",
+    "scripts/first_pr_assignment.py": "7af8fa4c53d0774aa9ee87961980b6acfaa0b9ce",
+    "docs/source/_static/measure.js": "cd360b76cd2f6a4ccfde673590a447e90fbebd1f"
+   }
+  },
+  "pymc-labs/pymc-marketing#1751": {
+   "path": "keyword/pymc-labs__pymc-marketing/1751.json",
+   "commitSha": "571f51cffaf81dcbc1d9d10d645374280b9df405",
+   "createdAt": "2026-12-29T04:17:50.586794Z",
+   "blobs": {
+    "docs/source/conf.py": "bb2c533c59bddc1905209f6e6b198005779e8af7",
+    "pymc_marketing/mmm/time_slice_cross_validation.py": "fb2c0bf9db4ed705360115afdccea4e2d52871a8",
+    "pymc_marketing/mmm/plotting/sensitivity.py": "93cdbe9cd60597e8b890a5b76cf3356b721c5488"
+   }
+  },
+  "pymc-labs/pymc-marketing#918": {
+   "path": "keyword/pymc-labs__pymc-marketing/918.json",
+   "commitSha": "571f51cffaf81dcbc1d9d10d645374280b9df405",
+   "createdAt": "2026-12-29T04:17:50.917320Z",
+   "blobs": {
+    "pymc_marketing/mmm/transformers.py": "0224b20af5463a4df7301f461f833d829d2aa769",
+    "pymc_marketing/mmm/counterfactual.py": "6edb715a647d5fd84a32b4fb3e9d80270ae72691",
+    "pymc_marketing/special_priors.py": "55c1303241a52e968222659b646215f679335635"
+   }
+  },
+  "pymc-labs/pymc-marketing#593": {
+   "path": "keyword/pymc-labs__pymc-marketing/593.json",
+   "commitSha": "571f51cffaf81dcbc1d9d10d645374280b9df405",
+   "createdAt": "2026-12-29T04:17:51.226941Z",
+   "blobs": {
+    "pymc_marketing/clv/models/beta_geo.py": "7ee52033c9ef0bf80f94b8bffb03422f9e1b95cd",
+    "pymc_marketing/clv/plotting.py": "465dc2f2f6fd3c1fd7df4ed2d8125a4b6bf24fae",
+    "pymc_marketing/clv/models/pareto_nbd.py": "845ae156cc671040416b4bd1a41c74f4e82c9123"
+   }
+  },
+  "pymc-labs/pymc-marketing#575": {
+   "path": "keyword/pymc-labs__pymc-marketing/575.json",
+   "commitSha": "571f51cffaf81dcbc1d9d10d645374280b9df405",
+   "createdAt": "2026-12-29T04:17:51.529498Z",
+   "blobs": {
+    "docs/source/conf.py": "bb2c533c59bddc1905209f6e6b198005779e8af7",
+    "streamlit/mmm-explainer/pages/Adstock.py": "27f28dd8b3314272564bb6010fe33131ab7daea6",
+    "scripts/generate_gallery.py": "4ff2ad603f598ebe7d4baaa8a9f8fdd4a0a50a56"
+   }
+  },
+  "pymc-labs/pymc-marketing#1398": {
+   "path": "keyword/pymc-labs__pymc-marketing/1398.json",
+   "commitSha": "571f51cffaf81dcbc1d9d10d645374280b9df405",
+   "createdAt": "2026-12-29T04:17:51.850047Z",
+   "blobs": {
+    "pymc_marketing/mmm/var_baseline.py": "7acb98b81ba3b97bf2304590be82849f6ea798d7",
+    "pymc_marketing/mlflow.py": "ed8f6069fc125bce51bb78a6d25088803d3a72e2",
+    "pymc_marketing/customer_choice/bayesian_blp.py": "01ad799e54dea1076c57353734198d0595d0ac87"
+   }
+  },
+  "pymc-labs/pymc-marketing#1793": {
+   "path": "keyword/pymc-labs__pymc-marketing/1793.json",
+   "commitSha": "571f51cffaf81dcbc1d9d10d645374280b9df405",
+   "createdAt": "2026-12-29T04:17:52.171729Z",
+   "blobs": {
+    "pymc_marketing/bundle.py": "4f1acc46161ac1dd652159e523d3c5abde664fd5",
+    "pymc_marketing/customer_choice/nested_logit.py": "e393c0aad2a3feea2eb7674ea9654c8243eff958",
+    "pymc_marketing/mmm/additive_effect.py": "b7601192016b941fbd39bef7a07b030f154c0089"
+   }
+  },
+  "pymc-labs/pymc-marketing#1367": {
+   "path": "keyword/pymc-labs__pymc-marketing/1367.json",
+   "commitSha": "571f51cffaf81dcbc1d9d10d645374280b9df405",
+   "createdAt": "2026-12-29T04:17:52.484212Z",
+   "blobs": {
+    "docs/source/conf.py": "bb2c533c59bddc1905209f6e6b198005779e8af7",
+    "scripts/generate_gallery.py": "4ff2ad603f598ebe7d4baaa8a9f8fdd4a0a50a56",
+    "pymc_marketing/bundle.py": "4f1acc46161ac1dd652159e523d3c5abde664fd5"
+   }
+  },
+  "pymc-labs/pymc-marketing#273": {
+   "path": "keyword/pymc-labs__pymc-marketing/273.json",
+   "commitSha": "571f51cffaf81dcbc1d9d10d645374280b9df405",
+   "createdAt": "2026-12-29T04:17:52.774222Z",
+   "blobs": {
+    "scripts/validate_api_docs.py": "8acdf46f24e47155f7baf80bae5e89e39cb22ae2",
+    "scripts/validate_ga_content_groups.py": "d70d8bf5dd275d04f211bfab8af9273eda241c20",
+    "docs/source/conf.py": "bb2c533c59bddc1905209f6e6b198005779e8af7"
+   }
+  },
+  "pymc-labs/pymc-marketing#862": {
+   "path": "keyword/pymc-labs__pymc-marketing/862.json",
+   "commitSha": "571f51cffaf81dcbc1d9d10d645374280b9df405",
+   "createdAt": "2026-12-29T04:17:53.085838Z",
+   "blobs": {
+    "pymc_marketing/bundle.py": "4f1acc46161ac1dd652159e523d3c5abde664fd5",
+    "streamlit/mmm-explainer/pages/Adstock.py": "27f28dd8b3314272564bb6010fe33131ab7daea6",
+    "docs/source/conf.py": "bb2c533c59bddc1905209f6e6b198005779e8af7"
+   }
+  },
+  "pymc-labs/pymc-marketing#578": {
+   "path": "keyword/pymc-labs__pymc-marketing/578.json",
+   "commitSha": "571f51cffaf81dcbc1d9d10d645374280b9df405",
+   "createdAt": "2026-12-29T04:17:53.407844Z",
+   "blobs": {
+    "docs/source/conf.py": "bb2c533c59bddc1905209f6e6b198005779e8af7",
+    "pymc_marketing/mmm/spend_reach.py": "961968d09abde299b75ec973ee6958d1d852d25d",
+    "pymc_marketing/bundle.py": "4f1acc46161ac1dd652159e523d3c5abde664fd5"
+   }
+  },
+  "StarTrail-org/LEANN#15": {
+   "path": "keyword/StarTrail-org__LEANN/15.json",
+   "commitSha": "84bb0825909cb987efb3b3e08e0ee97cf2b26d42",
+   "createdAt": "2026-12-29T04:17:55.676929Z",
+   "blobs": {
+    "apps/twitter_rag.py": "5446a5aa76f789b073041746c6345da967d18440",
+    "apps/slack_rag.py": "89804574abb30ebac6a21b66b73172da4b2fa9e1",
+    "packages/leann-core/src/leann/readers.py": "3fb54a39084ba1bda45185ef91800c547aa52c5c"
+   }
+  },
+  "StarTrail-org/LEANN#158": {
+   "path": "keyword/StarTrail-org__LEANN/158.json",
+   "commitSha": "84bb0825909cb987efb3b3e08e0ee97cf2b26d42",
+   "createdAt": "2026-12-29T04:17:55.816304Z",
+   "blobs": {
+    "apps/document_rag.py": "87eed9cbd3b42090f069f0bce638e0a742586cf2",
+    "benchmarks/ocr_benchmark/run_olmocr_bench.py": "32b63fb409d0a73695873058a3ed2a0649a2f689",
+    "packages/leann-core/src/leann/chat.py": "49edc03125fab56cbc97353a50941447c905c41a"
+   }
+  },
+  "StarTrail-org/LEANN#141": {
+   "path": "keyword/StarTrail-org__LEANN/141.json",
+   "commitSha": "84bb0825909cb987efb3b3e08e0ee97cf2b26d42",
+   "createdAt": "2026-12-29T04:17:55.949037Z",
+   "blobs": {
+    "benchmarks/contextbench/scripts/auto_run.py": "fd69cab4ca7c4ab97b62b9e6da5044aa42155c30",
+    "examples/mcp_integration_demo.py": "6fc4cfc95be1c27b0144ee62a9287dd34e841fe4",
+    "examples/dynamic_update_no_recompute.py": "761375d57f83d5b5d94efa0b760cd82009c6985e"
+   }
+  },
+  "StarTrail-org/LEANN#90": {
+   "path": "keyword/StarTrail-org__LEANN/90.json",
+   "commitSha": "84bb0825909cb987efb3b3e08e0ee97cf2b26d42",
+   "createdAt": "2026-12-29T04:17:56.075268Z",
+   "blobs": {
+    "packages/leann-core/src/leann/integrations/llamaindex.py": "7efdb47deaa25aae818dde923df190b2efadde5c",
+    "examples/llamaindex_hybrid_example.py": "d7858b34fd0a40eabb3e61442dfbb8e82401c831",
+    "benchmarks/financebench/setup_financebench.py": "36bd0da40306ec54d199955e50882ee5ce226c4f"
+   }
+  },
+  "StarTrail-org/LEANN#61": {
+   "path": "keyword/StarTrail-org__LEANN/61.json",
+   "commitSha": "84bb0825909cb987efb3b3e08e0ee97cf2b26d42",
+   "createdAt": "2026-12-29T04:17:56.222254Z",
+   "blobs": {
+    "packages/leann-core/src/leann/api.py": "a905f46ccf6c54b380542517b8f10fb927573237",
+    "packages/leann-core/src/leann/mcp.py": "c4426d02f7227e4d9ef37d841b3c0e8ada5e8336",
+    "packages/leann-backend-diskann/leann_backend_diskann/diskann_embedding_server.py": "5ee66a30cdea12a423fa9e8eaa6f0648e52a15a8"
+   }
+  },
+  "StarTrail-org/LEANN#174": {
+   "path": "keyword/StarTrail-org__LEANN/174.json",
+   "commitSha": "84bb0825909cb987efb3b3e08e0ee97cf2b26d42",
+   "createdAt": "2026-12-29T04:17:56.378902Z",
+   "blobs": {
+    "benchmarks/flashlib_ivf_vs_faiss_ivf.py": "1a515ada85ade4bc5dd549ec2ade45bb197aa004",
+    "packages/leann-core/src/leann/embedding_compute.py": "332d34c334548773080dc8a94d77512e1773d469",
+    "apps/multimodal/vision-based-pdf-multi-vector/multi-vector-leann-similarity-map.py": "5298053a572172db0bc467d008bc1aceaeffe0ad"
+   }
+  },
+  "StarTrail-org/LEANN#94": {
+   "path": "keyword/StarTrail-org__LEANN/94.json",
+   "commitSha": "84bb0825909cb987efb3b3e08e0ee97cf2b26d42",
+   "createdAt": "2026-12-29T04:17:56.518306Z",
+   "blobs": {
+    "examples/mcp_integration_demo.py": "6fc4cfc95be1c27b0144ee62a9287dd34e841fe4",
+    "benchmarks/financebench/setup_financebench.py": "36bd0da40306ec54d199955e50882ee5ce226c4f",
+    "benchmarks/laion/setup_laion.py": "849e7e6e1394ff72666c38eec3cd1796daff9e00"
+   }
+  },
+  "StarTrail-org/LEANN#76": {
+   "path": "keyword/StarTrail-org__LEANN/76.json",
+   "commitSha": "84bb0825909cb987efb3b3e08e0ee97cf2b26d42",
+   "createdAt": "2026-12-29T04:17:56.691437Z",
+   "blobs": {
+    "packages/leann-core/src/leann/api.py": "a905f46ccf6c54b380542517b8f10fb927573237",
+    "packages/leann-core/src/leann/cli.py": "3ee1dfbddb0fe24bc78418c04eaa4ae9219b344a",
+    "packages/leann-core/src/leann/readers.py": "3fb54a39084ba1bda45185ef91800c547aa52c5c"
+   }
+  },
+  "StarTrail-org/LEANN#47": {
+   "path": "keyword/StarTrail-org__LEANN/47.json",
+   "commitSha": "84bb0825909cb987efb3b3e08e0ee97cf2b26d42",
+   "createdAt": "2026-12-29T04:17:56.867247Z",
+   "blobs": {
+    "packages/leann-core/src/leann/cli.py": "3ee1dfbddb0fe24bc78418c04eaa4ae9219b344a",
+    "packages/leann-core/src/leann/chat.py": "49edc03125fab56cbc97353a50941447c905c41a",
+    "packages/leann-core/src/leann/embedding_compute.py": "332d34c334548773080dc8a94d77512e1773d469"
+   }
+  },
+  "StarTrail-org/LEANN#59": {
+   "path": "keyword/StarTrail-org__LEANN/59.json",
+   "commitSha": "84bb0825909cb987efb3b3e08e0ee97cf2b26d42",
+   "createdAt": "2026-12-29T04:17:57.004267Z",
+   "blobs": {
+    "packages/leann-core/src/leann/chunking_utils.py": "32a67678e0971d245e86fb6d12bc9efa50cb8e53",
+    "apps/outcrawl_data/outcrawl_reader.py": "1cd2d2effa74733b9a2d499d07b3d4199b309cf6",
+    "apps/specstream_data/specstream_reader.py": "8f53617a455b48f5b766fc94a11787fa341530ff"
+   }
+  },
+  "invoke-ai/InvokeAI#4208": {
+   "path": "keyword/invoke-ai__InvokeAI/4208.json",
+   "commitSha": "df7f1978bba15136de2276bec8bc31a6d60906fc",
+   "createdAt": "2026-12-29T04:18:06.744917Z",
+   "blobs": {
+    "invokeai/backend/stable_diffusion/diffusers_pipeline.py": "3c6c70811d66466bf4c5eb576e7a9822a452a0e6",
+    "invokeai/app/services/shared/sqlite_migrator/migrations/migration_2026_07_10_create_system_prompts.py": "e16a8efe1f46367733d6f4548e5dd932605989e5",
+    "invokeai/app/util/startup_utils.py": "9d13c0be87d0147dc3ca207b35515364e53a577f"
+   }
+  },
+  "invoke-ai/InvokeAI#5606": {
+   "path": "keyword/invoke-ai__InvokeAI/5606.json",
+   "commitSha": "df7f1978bba15136de2276bec8bc31a6d60906fc",
+   "createdAt": "2026-12-29T04:18:09.265256Z",
+   "blobs": {
+    "invokeai/app/services/shared/sqlite_migrator/migrations/migration_2026_07_10_create_system_prompts.py": "e16a8efe1f46367733d6f4548e5dd932605989e5",
+    "invokeai/backend/stable_diffusion/diffusers_pipeline.py": "3c6c70811d66466bf4c5eb576e7a9822a452a0e6",
+    "invokeai/backend/model_manager/load/model_cache/model_cache.py": "1541bdaf3c035954cae3aa0c18ca4cd9bab7381c"
+   }
+  },
+  "invoke-ai/InvokeAI#5468": {
+   "path": "keyword/invoke-ai__InvokeAI/5468.json",
+   "commitSha": "df7f1978bba15136de2276bec8bc31a6d60906fc",
+   "createdAt": "2026-12-29T04:18:11.751480Z",
+   "blobs": {
+    "invokeai/backend/stable_diffusion/diffusers_pipeline.py": "3c6c70811d66466bf4c5eb576e7a9822a452a0e6",
+    "invokeai/frontend/web/src/features/generation/ui/reference-images/ReferenceImageRow.tsx": "cd813ed151a56e8d310a1b07c72bf7a105d9463f",
+    "invokeai/backend/hidiffusion/hidiffusion.py": "9ec9501ec59b64e91560720c58965c6ef8506df0"
+   }
+  },
+  "apache/seatunnel#14370": {
+   "path": "keyword/apache__seatunnel/14370.json",
+   "commitSha": "5f9c6d42c13ead3ba0854e170fa00ba8ac2e02ae",
+   "createdAt": "2026-12-29T04:18:18.306835Z",
+   "blobs": {
+    "seatunnel-engine/seatunnel-engine-server/src/main/java/org/apache/seatunnel/engine/server/checkpoint/CheckpointCoordinator.java": "ecb4e2c6fc9b134bc54e903e05d4ebec0ec70303",
+    "seatunnel-engine/seatunnel-engine-server/src/main/java/org/apache/seatunnel/engine/server/dag/physical/SubPlan.java": "008d2314da577a785640aa4b733c8e224bcb94cf",
+    "seatunnel-cli/seatunnel_cli/diagnostics/jobs.py": "122213898d3809f8950cf5e29906288d45a5be46"
+   }
+  },
+  "apache/seatunnel#14366": {
+   "path": "keyword/apache__seatunnel/14366.json",
+   "commitSha": "5f9c6d42c13ead3ba0854e170fa00ba8ac2e02ae",
+   "createdAt": "2026-12-29T04:18:20.417007Z",
+   "blobs": {
+    "seatunnel-engine/seatunnel-engine-server/src/main/java/org/apache/seatunnel/engine/server/dag/physical/SubPlan.java": "008d2314da577a785640aa4b733c8e224bcb94cf",
+    "seatunnel-cli/seatunnel_cli/diagnostics/jobs.py": "122213898d3809f8950cf5e29906288d45a5be46",
+    "seatunnel-engine/seatunnel-engine-server/src/main/java/org/apache/seatunnel/engine/server/checkpoint/CheckpointCoordinator.java": "ecb4e2c6fc9b134bc54e903e05d4ebec0ec70303"
+   }
+  },
+  "apache/seatunnel#13207": {
+   "path": "keyword/apache__seatunnel/13207.json",
+   "commitSha": "5f9c6d42c13ead3ba0854e170fa00ba8ac2e02ae",
+   "createdAt": "2026-12-29T04:18:22.535725Z",
+   "blobs": {
+    "seatunnel-cli/seatunnel_cli/agents.py": "1fab83423701d760fdbefd4ac254cf7f3f9c3b33",
+    "seatunnel-cli/seatunnel_cli/connectors.py": "5cc6c1717f5940490197a9599c122b39b1821f36",
+    "seatunnel-connectors-v2/connector-cdc/connector-cdc-sqlserver/src/main/java/org/apache/seatunnel/connectors/seatunnel/cdc/sqlserver/source/SqlServerIncrementalSourceFactory.java": "8d4eccceaebef6d3e6025de5cf120faf99359002"
+   }
+  },
+  "apache/seatunnel#13953": {
+   "path": "keyword/apache__seatunnel/13953.json",
+   "commitSha": "5f9c6d42c13ead3ba0854e170fa00ba8ac2e02ae",
+   "createdAt": "2026-12-29T04:18:24.657574Z",
+   "blobs": {
+    "seatunnel-benchmarks/src/main/java/org/apache/seatunnel/benchmark/CheckpointSchedulingBenchmark.java": "49e022306f729b2f96f4947f063abc40b1ae0d80",
+    "seatunnel-cli/seatunnel_cli/agents.py": "1fab83423701d760fdbefd4ac254cf7f3f9c3b33",
+    "seatunnel-benchmarks/src/main/java/org/apache/seatunnel/benchmark/checkpoint/CheckpointSchedulingFixture.java": "0ebe7b0153264746367ca1b53a12d6247833ceaa"
+   }
+  },
+  "apache/seatunnel#12202": {
+   "path": "keyword/apache__seatunnel/12202.json",
+   "commitSha": "5f9c6d42c13ead3ba0854e170fa00ba8ac2e02ae",
+   "createdAt": "2026-12-29T04:18:26.815401Z",
+   "blobs": {
+    "seatunnel-engine/seatunnel-engine-server/src/main/java/org/apache/seatunnel/engine/server/master/JobMaster.java": "9f806fd45241214a4803e1fc075966d8862e787e",
+    "seatunnel-engine/seatunnel-engine-server/src/main/java/org/apache/seatunnel/engine/server/CoordinatorService.java": "c610a7e5acc1d6b7ea45c966da590d61542c837b",
+    "seatunnel-engine/seatunnel-engine-server/src/main/java/org/apache/seatunnel/engine/server/dag/physical/PhysicalPlan.java": "0ae9d98dcf0d9304fe8f065dcf8338979f03e260"
+   }
+  },
+  "apache/seatunnel#8388": {
+   "path": "keyword/apache__seatunnel/8388.json",
+   "commitSha": "5f9c6d42c13ead3ba0854e170fa00ba8ac2e02ae",
+   "createdAt": "2026-12-29T04:18:28.944752Z",
+   "blobs": {
+    "seatunnel-cli/seatunnel_cli/agents.py": "1fab83423701d760fdbefd4ac254cf7f3f9c3b33",
+    "seatunnel-cli/seatunnel_cli/skills.py": "c27f2cc907be4f03156b9251696c203eae65a9ac",
+    "seatunnel-cli/seatunnel_cli/connectors.py": "5cc6c1717f5940490197a9599c122b39b1821f36"
+   }
+  },
+  "apache/seatunnel#10443": {
+   "path": "keyword/apache__seatunnel/10443.json",
+   "commitSha": "5f9c6d42c13ead3ba0854e170fa00ba8ac2e02ae",
+   "createdAt": "2026-12-29T04:18:31.109478Z",
+   "blobs": {
+    "seatunnel-cli/seatunnel_cli/agents.py": "1fab83423701d760fdbefd4ac254cf7f3f9c3b33",
+    "tools/architecture/check_connector_registration.py": "acec110d495a7b330a2d0af22eaad140ecb4cc2c",
+    "seatunnel-connectors-v2/connector-couchbase/src/main/java/org/apache/seatunnel/connectors/seatunnel/couchbase/sink/CouchbaseWriter.java": "7b4b4e9c489de8e3f5814da5abadb32215e69eff"
+   }
+  },
+  "apache/seatunnel#12063": {
+   "path": "keyword/apache__seatunnel/12063.json",
+   "commitSha": "5f9c6d42c13ead3ba0854e170fa00ba8ac2e02ae",
+   "createdAt": "2026-12-29T04:18:33.230781Z",
+   "blobs": {
+    "tools/benchmarks/profile_report.py": "d091990d0218786a4bd511d9a3081308ec5fc050",
+    "seatunnel-benchmarks/src/main/java/org/apache/seatunnel/benchmark/IMapJobStorageBenchmark.java": "07732965617ae00d94c53617de5477ced24c973c",
+    "tools/benchmarks/regression_report.py": "79c1e585de12bf15547e01e42e72fc46d00b4c68"
+   }
+  },
+  "apache/seatunnel#13408": {
+   "path": "keyword/apache__seatunnel/13408.json",
+   "commitSha": "5f9c6d42c13ead3ba0854e170fa00ba8ac2e02ae",
+   "createdAt": "2026-12-29T04:18:35.333007Z",
+   "blobs": {
+    "seatunnel-cli/seatunnel_cli/agents.py": "1fab83423701d760fdbefd4ac254cf7f3f9c3b33",
+    "seatunnel-cli/seatunnel_cli/skills.py": "c27f2cc907be4f03156b9251696c203eae65a9ac",
+    "seatunnel-cli/seatunnel_cli/connectors.py": "5cc6c1717f5940490197a9599c122b39b1821f36"
+   }
+  },
+  "apache/seatunnel#11007": {
+   "path": "keyword/apache__seatunnel/11007.json",
+   "commitSha": "5f9c6d42c13ead3ba0854e170fa00ba8ac2e02ae",
+   "createdAt": "2026-12-29T04:18:37.457725Z",
+   "blobs": {
+    "seatunnel-cli/seatunnel_cli/agents.py": "1fab83423701d760fdbefd4ac254cf7f3f9c3b33",
+    "seatunnel-api/src/main/java/org/apache/seatunnel/api/configuration/util/OptionRule.java": "713b23dd819799e9aa539fb3e8c785f94175bbed",
+    "seatunnel-api/src/main/java/org/apache/seatunnel/api/configuration/util/ConfigValidator.java": "6b78d449028bec459d502ad0fb9f853968650073"
+   }
+  },
+  "apache/seatunnel#10284": {
+   "path": "keyword/apache__seatunnel/10284.json",
+   "commitSha": "5f9c6d42c13ead3ba0854e170fa00ba8ac2e02ae",
+   "createdAt": "2026-12-29T04:18:39.596225Z",
+   "blobs": {
+    "seatunnel-cli/seatunnel_cli/agents.py": "1fab83423701d760fdbefd4ac254cf7f3f9c3b33",
+    "seatunnel-engine/seatunnel-engine-server/src/main/java/org/apache/seatunnel/engine/server/TaskExecutionService.java": "94b52b55e8b340b8afea43d4ef52f5a67346f24a",
+    "seatunnel-cli/benchmark/execution.py": "66175179afb27cc2a720a3e0957f06f8667e9adf"
+   }
+  },
+  "apache/seatunnel#13372": {
+   "path": "keyword/apache__seatunnel/13372.json",
+   "commitSha": "5f9c6d42c13ead3ba0854e170fa00ba8ac2e02ae",
+   "createdAt": "2026-12-29T04:18:41.755924Z",
+   "blobs": {
+    "seatunnel-cli/seatunnel_cli/diagnostics/jobs.py": "122213898d3809f8950cf5e29906288d45a5be46",
+    "seatunnel-cli/seatunnel_cli/agents.py": "1fab83423701d760fdbefd4ac254cf7f3f9c3b33",
+    "seatunnel-cli/seatunnel_cli/diagnostics/checkpoints.py": "cedea727728d9cdf7425c74b6226cb1f6bf1a3f0"
+   }
+  },
+  "apache/seatunnel#10359": {
+   "path": "keyword/apache__seatunnel/10359.json",
+   "commitSha": "5f9c6d42c13ead3ba0854e170fa00ba8ac2e02ae",
+   "createdAt": "2026-12-29T04:18:43.912044Z",
+   "blobs": {
+    "seatunnel-cli/seatunnel_cli/agents.py": "1fab83423701d760fdbefd4ac254cf7f3f9c3b33",
+    "seatunnel-cli/seatunnel_cli/connectors.py": "5cc6c1717f5940490197a9599c122b39b1821f36",
+    "seatunnel-connectors-v2/connector-cdc/connector-cdc-mysql/src/main/java/io/debezium/connector/mysql/legacy/SnapshotReader.java": "4eb15b7afa76d4c31cfa0eaa292695b50fa4169c"
+   }
+  },
+  "apache/seatunnel#13324": {
+   "path": "keyword/apache__seatunnel/13324.json",
+   "commitSha": "5f9c6d42c13ead3ba0854e170fa00ba8ac2e02ae",
+   "createdAt": "2026-12-29T04:18:46.024262Z",
+   "blobs": {
+    "seatunnel-engine/seatunnel-engine-server/src/main/java/org/apache/seatunnel/engine/server/checkpoint/CheckpointCoordinator.java": "ecb4e2c6fc9b134bc54e903e05d4ebec0ec70303",
+    "seatunnel-engine/seatunnel-engine-server/src/main/java/org/apache/seatunnel/engine/server/dag/physical/SubPlan.java": "008d2314da577a785640aa4b733c8e224bcb94cf",
+    "seatunnel-cli/seatunnel_cli/diagnostics/jobs.py": "122213898d3809f8950cf5e29906288d45a5be46"
+   }
+  },
+  "apache/seatunnel#13321": {
+   "path": "keyword/apache__seatunnel/13321.json",
+   "commitSha": "5f9c6d42c13ead3ba0854e170fa00ba8ac2e02ae",
+   "createdAt": "2026-12-29T04:18:48.144356Z",
+   "blobs": {
+    "seatunnel-engine/seatunnel-engine-server/src/main/java/org/apache/seatunnel/engine/server/checkpoint/CheckpointManager.java": "5a85a16d177184f9d7d87ac478198dfe0107190b",
+    "seatunnel-cli/seatunnel_cli/diagnostics/checkpoints.py": "cedea727728d9cdf7425c74b6226cb1f6bf1a3f0",
+    "seatunnel-engine/seatunnel-engine-server/src/main/java/org/apache/seatunnel/engine/server/checkpoint/CheckpointCoordinator.java": "ecb4e2c6fc9b134bc54e903e05d4ebec0ec70303"
+   }
+  },
+  "apache/seatunnel#13345": {
+   "path": "keyword/apache__seatunnel/13345.json",
+   "commitSha": "5f9c6d42c13ead3ba0854e170fa00ba8ac2e02ae",
+   "createdAt": "2026-12-29T04:18:50.331681Z",
+   "blobs": {
+    "seatunnel-engine/seatunnel-engine-server/src/main/java/org/apache/seatunnel/engine/server/master/JobMaster.java": "9f806fd45241214a4803e1fc075966d8862e787e",
+    "seatunnel-engine/seatunnel-engine-server/src/main/java/org/apache/seatunnel/engine/server/dag/physical/SubPlan.java": "008d2314da577a785640aa4b733c8e224bcb94cf",
+    "seatunnel-engine/seatunnel-engine-server/src/main/java/org/apache/seatunnel/engine/server/dag/physical/PhysicalPlan.java": "0ae9d98dcf0d9304fe8f065dcf8338979f03e260"
+   }
+  },
+  "apache/seatunnel#13452": {
+   "path": "keyword/apache__seatunnel/13452.json",
+   "commitSha": "5f9c6d42c13ead3ba0854e170fa00ba8ac2e02ae",
+   "createdAt": "2026-12-29T04:18:52.433836Z",
+   "blobs": {
+    "seatunnel-connectors-v2/connector-websocket/src/main/java/org/apache/seatunnel/connectors/seatunnel/websocket/source/WebSocketSourceClient.java": "af3e34f69e0eee6268fc08ac38da94dc0de3eec5",
+    "seatunnel-cli/seatunnel_cli/diagnostics/jobs.py": "122213898d3809f8950cf5e29906288d45a5be46",
+    "seatunnel-connectors-v2/connector-http/connector-http-open-data-dc/src/main/java/org/apache/seatunnel/connectors/seatunnel/opendatadc/CrashesApi.java": "27c33c18285d478c90e85d733ba8f8e9a0578064"
+   }
+  },
+  "apache/seatunnel#13355": {
+   "path": "keyword/apache__seatunnel/13355.json",
+   "commitSha": "5f9c6d42c13ead3ba0854e170fa00ba8ac2e02ae",
+   "createdAt": "2026-12-29T04:18:54.565647Z",
+   "blobs": {
+    "seatunnel-engine/seatunnel-engine-server/src/main/java/org/apache/seatunnel/engine/server/resourcemanager/ResourceManager.java": "067941efe2199f84f7d3ff87d31e8eac5ce73d7e",
+    "seatunnel-engine/seatunnel-engine-server/src/main/java/org/apache/seatunnel/engine/server/service/slot/DefaultSlotService.java": "cf71048cab8cb40eb8c09784ecd0c1051da85e29",
+    "seatunnel-engine/seatunnel-engine-server/src/main/java/org/apache/seatunnel/engine/server/resourcemanager/ResourceRequestHandler.java": "54365f9a820950e721424d8ecee9b47ce84713ab"
+   }
+  },
+  "apache/seatunnel#13223": {
+   "path": "keyword/apache__seatunnel/13223.json",
+   "commitSha": "5f9c6d42c13ead3ba0854e170fa00ba8ac2e02ae",
+   "createdAt": "2026-12-29T04:18:56.736867Z",
+   "blobs": {
+    "seatunnel-api/src/main/java/org/apache/seatunnel/api/sink/multitablesink/MultiTableSinkWriter.java": "1b7558e0b87d36c1556a527bbb7022cf85090001",
+    "seatunnel-cli/seatunnel_cli/agents.py": "1fab83423701d760fdbefd4ac254cf7f3f9c3b33",
+    "seatunnel-connectors-v2/connector-couchbase/src/main/java/org/apache/seatunnel/connectors/seatunnel/couchbase/sink/CouchbaseWriter.java": "7b4b4e9c489de8e3f5814da5abadb32215e69eff"
+   }
+  },
+  "apache/seatunnel#13344": {
+   "path": "keyword/apache__seatunnel/13344.json",
+   "commitSha": "5f9c6d42c13ead3ba0854e170fa00ba8ac2e02ae",
+   "createdAt": "2026-12-29T04:18:58.876838Z",
+   "blobs": {
+    "seatunnel-engine/seatunnel-engine-server/src/main/java/org/apache/seatunnel/engine/server/master/JobMaster.java": "9f806fd45241214a4803e1fc075966d8862e787e",
+    "seatunnel-engine/seatunnel-engine-server/src/main/java/org/apache/seatunnel/engine/server/CoordinatorService.java": "c610a7e5acc1d6b7ea45c966da590d61542c837b",
+    "seatunnel-engine/seatunnel-engine-server/src/main/java/org/apache/seatunnel/engine/server/resourcemanager/ResourceManager.java": "067941efe2199f84f7d3ff87d31e8eac5ce73d7e"
+   }
+  },
+  "apache/seatunnel#12707": {
+   "path": "keyword/apache__seatunnel/12707.json",
+   "commitSha": "5f9c6d42c13ead3ba0854e170fa00ba8ac2e02ae",
+   "createdAt": "2026-12-29T04:19:01.040897Z",
+   "blobs": {
+    "seatunnel-cli/seatunnel_cli/agents.py": "1fab83423701d760fdbefd4ac254cf7f3f9c3b33",
+    "tools/seatunnel-python-sdk/seatunnel/plugin_installer.py": "ea3a177265a5adfc3d366da83ad590d78dbaf7bd",
+    "seatunnel-cli/seatunnel_cli/cli.py": "c0d3f28777ec1c0840e11377feb5eece3b419c9c"
+   }
+  },
+  "apache/seatunnel#13347": {
+   "path": "keyword/apache__seatunnel/13347.json",
+   "commitSha": "5f9c6d42c13ead3ba0854e170fa00ba8ac2e02ae",
+   "createdAt": "2026-12-29T04:19:03.165219Z",
+   "blobs": {
+    "seatunnel-engine/seatunnel-engine-server/src/main/java/org/apache/seatunnel/engine/server/service/slot/DefaultSlotService.java": "cf71048cab8cb40eb8c09784ecd0c1051da85e29",
+    "seatunnel-engine/seatunnel-engine-server/src/main/java/org/apache/seatunnel/engine/server/resourcemanager/AbstractResourceManager.java": "996f875cb5638747807859a4102bf405f7785d24",
+    "seatunnel-engine/seatunnel-engine-server/src/main/java/org/apache/seatunnel/engine/server/resourcemanager/ResourceManager.java": "067941efe2199f84f7d3ff87d31e8eac5ce73d7e"
+   }
+  },
+  "apache/seatunnel#13217": {
+   "path": "keyword/apache__seatunnel/13217.json",
+   "commitSha": "5f9c6d42c13ead3ba0854e170fa00ba8ac2e02ae",
+   "createdAt": "2026-12-29T04:19:05.317258Z",
+   "blobs": {
+    "seatunnel-cli/seatunnel_cli/agents.py": "1fab83423701d760fdbefd4ac254cf7f3f9c3b33",
+    "seatunnel-connectors-v2/connector-jdbc/src/main/java/org/apache/seatunnel/connectors/seatunnel/jdbc/internal/dialect/JdbcDialect.java": "6dd1189d99d78372f56f5142ab688327ee26bb93",
+    "seatunnel-connectors-v2/connector-cdc/connector-cdc-mysql/src/main/java/org/apache/seatunnel/connectors/seatunnel/cdc/mysql/utils/MySqlTypeUtils.java": "f6e401329fb1ba60e17f027bcea4d1f53be2b0e8"
+   }
+  },
+  "apache/seatunnel#13354": {
+   "path": "keyword/apache__seatunnel/13354.json",
+   "commitSha": "5f9c6d42c13ead3ba0854e170fa00ba8ac2e02ae",
+   "createdAt": "2026-12-29T04:19:07.453348Z",
+   "blobs": {
+    "seatunnel-engine/seatunnel-engine-server/src/main/java/org/apache/seatunnel/engine/server/diagnostic/PendingDiagnosticsCollector.java": "3b36088c488748be2fb1e054f0b77947ebc63db3",
+    "seatunnel-engine/seatunnel-engine-server/src/main/java/org/apache/seatunnel/engine/server/service/slot/DefaultSlotService.java": "cf71048cab8cb40eb8c09784ecd0c1051da85e29",
+    "seatunnel-engine/seatunnel-engine-server/src/main/java/org/apache/seatunnel/engine/server/resourcemanager/ResourceManager.java": "067941efe2199f84f7d3ff87d31e8eac5ce73d7e"
+   }
+  },
+  "apache/seatunnel#13353": {
+   "path": "keyword/apache__seatunnel/13353.json",
+   "commitSha": "5f9c6d42c13ead3ba0854e170fa00ba8ac2e02ae",
+   "createdAt": "2026-12-29T04:19:09.591889Z",
+   "blobs": {
+    "seatunnel-engine/seatunnel-engine-server/src/main/java/org/apache/seatunnel/engine/server/resourcemanager/ResourceManager.java": "067941efe2199f84f7d3ff87d31e8eac5ce73d7e",
+    "seatunnel-engine/seatunnel-engine-server/src/main/java/org/apache/seatunnel/engine/server/service/slot/DefaultSlotService.java": "cf71048cab8cb40eb8c09784ecd0c1051da85e29",
+    "seatunnel-engine/seatunnel-engine-server/src/main/java/org/apache/seatunnel/engine/server/resourcemanager/ResourceRequestHandler.java": "54365f9a820950e721424d8ecee9b47ce84713ab"
+   }
+  },
+  "apache/seatunnel#13346": {
+   "path": "keyword/apache__seatunnel/13346.json",
+   "commitSha": "5f9c6d42c13ead3ba0854e170fa00ba8ac2e02ae",
+   "createdAt": "2026-12-29T04:19:11.721129Z",
+   "blobs": {
+    "seatunnel-engine/seatunnel-engine-server/src/main/java/org/apache/seatunnel/engine/server/resourcemanager/ResourceRequestHandler.java": "54365f9a820950e721424d8ecee9b47ce84713ab",
+    "seatunnel-engine/seatunnel-engine-server/src/main/java/org/apache/seatunnel/engine/server/resourcemanager/ResourceManager.java": "067941efe2199f84f7d3ff87d31e8eac5ce73d7e",
+    "seatunnel-engine/seatunnel-engine-server/src/main/java/org/apache/seatunnel/engine/server/resourcemanager/AbstractResourceManager.java": "996f875cb5638747807859a4102bf405f7785d24"
+   }
+  },
+  "apache/seatunnel#13316": {
+   "path": "keyword/apache__seatunnel/13316.json",
+   "commitSha": "5f9c6d42c13ead3ba0854e170fa00ba8ac2e02ae",
+   "createdAt": "2026-12-29T04:19:13.836564Z",
+   "blobs": {
+    "seatunnel-engine/seatunnel-engine-server/src/main/java/org/apache/seatunnel/engine/server/master/JobMaster.java": "9f806fd45241214a4803e1fc075966d8862e787e",
+    "seatunnel-engine/seatunnel-engine-server/src/main/java/org/apache/seatunnel/engine/server/CoordinatorService.java": "c610a7e5acc1d6b7ea45c966da590d61542c837b",
+    "seatunnel-benchmarks/src/main/java/org/apache/seatunnel/benchmark/storage/StorageLifecycleFixtureJob.java": "bd4f28df3185053a836148d1209c0131ff4c3368"
+   }
+  },
+  "apache/seatunnel#13319": {
+   "path": "keyword/apache__seatunnel/13319.json",
+   "commitSha": "5f9c6d42c13ead3ba0854e170fa00ba8ac2e02ae",
+   "createdAt": "2026-12-29T04:19:15.962149Z",
+   "blobs": {
+    "seatunnel-engine/seatunnel-engine-server/src/main/java/org/apache/seatunnel/engine/server/TaskExecutionService.java": "94b52b55e8b340b8afea43d4ef52f5a67346f24a",
+    "seatunnel-cli/seatunnel_cli/diagnostics/jobs.py": "122213898d3809f8950cf5e29906288d45a5be46",
+    "seatunnel-engine/seatunnel-engine-server/src/main/java/org/apache/seatunnel/engine/server/dag/physical/SubPlan.java": "008d2314da577a785640aa4b733c8e224bcb94cf"
+   }
+  },
+  "apache/seatunnel#13322": {
+   "path": "keyword/apache__seatunnel/13322.json",
+   "commitSha": "5f9c6d42c13ead3ba0854e170fa00ba8ac2e02ae",
+   "createdAt": "2026-12-29T04:19:18.070582Z",
+   "blobs": {
+    "seatunnel-engine/seatunnel-engine-server/src/main/java/org/apache/seatunnel/engine/server/checkpoint/CheckpointCoordinator.java": "ecb4e2c6fc9b134bc54e903e05d4ebec0ec70303",
+    "seatunnel-benchmarks/src/main/java/org/apache/seatunnel/benchmark/checkpoint/CheckpointSchedulingFixture.java": "0ebe7b0153264746367ca1b53a12d6247833ceaa",
+    "seatunnel-cli/seatunnel_cli/diagnostics/jobs.py": "122213898d3809f8950cf5e29906288d45a5be46"
+   }
+  },
+  "apache/seatunnel#13318": {
+   "path": "keyword/apache__seatunnel/13318.json",
+   "commitSha": "5f9c6d42c13ead3ba0854e170fa00ba8ac2e02ae",
+   "createdAt": "2026-12-29T04:19:20.182419Z",
+   "blobs": {
+    "seatunnel-engine/seatunnel-engine-server/src/main/java/org/apache/seatunnel/engine/server/task/SeaTunnelTask.java": "8fdef7d0e2e9283f6100a82f45a9205f875e9bff",
+    "seatunnel-benchmarks/src/main/java/org/apache/seatunnel/benchmark/checkpoint/CheckpointSchedulingFixture.java": "0ebe7b0153264746367ca1b53a12d6247833ceaa",
+    "seatunnel-cli/seatunnel_cli/diagnostics/jobs.py": "122213898d3809f8950cf5e29906288d45a5be46"
+   }
+  },
+  "apache/seatunnel#13317": {
+   "path": "keyword/apache__seatunnel/13317.json",
+   "commitSha": "5f9c6d42c13ead3ba0854e170fa00ba8ac2e02ae",
+   "createdAt": "2026-12-29T04:19:22.314152Z",
+   "blobs": {
+    "seatunnel-engine/seatunnel-engine-server/src/main/java/org/apache/seatunnel/engine/server/dag/physical/PhysicalVertex.java": "cddc361b989cc44180447c1f79a062fc061ff9df",
+    "seatunnel-engine/seatunnel-engine-server/src/main/java/org/apache/seatunnel/engine/server/dag/physical/SubPlan.java": "008d2314da577a785640aa4b733c8e224bcb94cf",
+    "seatunnel-engine/seatunnel-engine-server/src/main/java/org/apache/seatunnel/engine/server/TaskExecutionService.java": "94b52b55e8b340b8afea43d4ef52f5a67346f24a"
+   }
+  },
+  "apache/seatunnel#13325": {
+   "path": "keyword/apache__seatunnel/13325.json",
+   "commitSha": "5f9c6d42c13ead3ba0854e170fa00ba8ac2e02ae",
+   "createdAt": "2026-12-29T04:19:24.416563Z",
+   "blobs": {
+    "seatunnel-engine/seatunnel-engine-server/src/main/java/org/apache/seatunnel/engine/server/dag/physical/SubPlan.java": "008d2314da577a785640aa4b733c8e224bcb94cf",
+    "seatunnel-engine/seatunnel-engine-server/src/main/java/org/apache/seatunnel/engine/server/dag/physical/PhysicalVertex.java": "cddc361b989cc44180447c1f79a062fc061ff9df",
+    "seatunnel-engine/seatunnel-engine-server/src/main/java/org/apache/seatunnel/engine/server/dag/physical/PhysicalPlan.java": "0ae9d98dcf0d9304fe8f065dcf8338979f03e260"
+   }
+  },
+  "apache/seatunnel#13323": {
+   "path": "keyword/apache__seatunnel/13323.json",
+   "commitSha": "5f9c6d42c13ead3ba0854e170fa00ba8ac2e02ae",
+   "createdAt": "2026-12-29T04:19:26.518038Z",
+   "blobs": {
+    "seatunnel-engine/seatunnel-engine-server/src/main/java/org/apache/seatunnel/engine/server/dag/physical/SubPlan.java": "008d2314da577a785640aa4b733c8e224bcb94cf",
+    "seatunnel-cli/seatunnel_cli/diagnostics/jobs.py": "122213898d3809f8950cf5e29906288d45a5be46",
+    "seatunnel-engine/seatunnel-engine-server/src/main/java/org/apache/seatunnel/engine/server/master/JobMaster.java": "9f806fd45241214a4803e1fc075966d8862e787e"
+   }
+  },
+  "apache/seatunnel#13314": {
+   "path": "keyword/apache__seatunnel/13314.json",
+   "commitSha": "5f9c6d42c13ead3ba0854e170fa00ba8ac2e02ae",
+   "createdAt": "2026-12-29T04:19:28.626330Z",
+   "blobs": {
+    "seatunnel-engine/seatunnel-engine-server/src/main/java/org/apache/seatunnel/engine/server/dag/physical/PhysicalVertex.java": "cddc361b989cc44180447c1f79a062fc061ff9df",
+    "seatunnel-engine/seatunnel-engine-server/src/main/java/org/apache/seatunnel/engine/server/dag/physical/SubPlan.java": "008d2314da577a785640aa4b733c8e224bcb94cf",
+    "seatunnel-cli/seatunnel_cli/diagnostics/jobs.py": "122213898d3809f8950cf5e29906288d45a5be46"
+   }
+  },
+  "apache/seatunnel#13315": {
+   "path": "keyword/apache__seatunnel/13315.json",
+   "commitSha": "5f9c6d42c13ead3ba0854e170fa00ba8ac2e02ae",
+   "createdAt": "2026-12-29T04:19:30.760815Z",
+   "blobs": {
+    "seatunnel-cli/seatunnel_cli/diagnostics/jobs.py": "122213898d3809f8950cf5e29906288d45a5be46",
+    "seatunnel-engine/seatunnel-engine-server/src/main/java/org/apache/seatunnel/engine/server/checkpoint/CheckpointCoordinator.java": "ecb4e2c6fc9b134bc54e903e05d4ebec0ec70303",
+    "seatunnel-cli/seatunnel_cli/diagnostics/checkpoints.py": "cedea727728d9cdf7425c74b6226cb1f6bf1a3f0"
+   }
+  },
+  "apache/seatunnel#13137": {
+   "path": "keyword/apache__seatunnel/13137.json",
+   "commitSha": "5f9c6d42c13ead3ba0854e170fa00ba8ac2e02ae",
+   "createdAt": "2026-12-29T04:19:32.898886Z",
+   "blobs": {
+    "seatunnel-engine/seatunnel-engine-server/src/main/java/org/apache/seatunnel/engine/server/observability/RealtimeMetricsService.java": "cce16f5c12ed1fdccd28f5728faee7ab1aed6e7a",
+    "seatunnel-cli/seatunnel_cli/diagnostics/jobs.py": "122213898d3809f8950cf5e29906288d45a5be46",
+    "seatunnel-cli/seatunnel_cli/diagnostics/realtime.py": "28747a80e2d69b6aaa7889638a1005b15c6c9191"
+   }
+  },
+  "apache/seatunnel#10203": {
+   "path": "keyword/apache__seatunnel/10203.json",
+   "commitSha": "5f9c6d42c13ead3ba0854e170fa00ba8ac2e02ae",
+   "createdAt": "2026-12-29T04:19:35.019288Z",
+   "blobs": {
+    "seatunnel-cli/seatunnel_cli/agents.py": "1fab83423701d760fdbefd4ac254cf7f3f9c3b33",
+    "seatunnel-connectors-v2/connector-cdc/connector-cdc-mysql/src/main/java/io/debezium/connector/mysql/legacy/SnapshotReader.java": "4eb15b7afa76d4c31cfa0eaa292695b50fa4169c",
+    "seatunnel-cli/seatunnel_cli/diagnostics/jobs.py": "122213898d3809f8950cf5e29906288d45a5be46"
+   }
+  },
+  "apache/seatunnel#10767": {
+   "path": "keyword/apache__seatunnel/10767.json",
+   "commitSha": "5f9c6d42c13ead3ba0854e170fa00ba8ac2e02ae",
+   "createdAt": "2026-12-29T04:19:37.187684Z",
+   "blobs": {
+    "seatunnel-cli/seatunnel_cli/agents.py": "1fab83423701d760fdbefd4ac254cf7f3f9c3b33",
+    "seatunnel-cli/seatunnel_cli/diagnostics/checkpoints.py": "cedea727728d9cdf7425c74b6226cb1f6bf1a3f0",
+    "seatunnel-cli/seatunnel_cli/diagnostics/jobs.py": "122213898d3809f8950cf5e29906288d45a5be46"
+   }
+  },
+  "apache/seatunnel#13130": {
+   "path": "keyword/apache__seatunnel/13130.json",
+   "commitSha": "5f9c6d42c13ead3ba0854e170fa00ba8ac2e02ae",
+   "createdAt": "2026-12-29T04:19:39.278600Z",
+   "blobs": {
+    "seatunnel-engine/seatunnel-engine-server/src/main/java/org/apache/seatunnel/engine/server/observability/RealtimeMetricsService.java": "cce16f5c12ed1fdccd28f5728faee7ab1aed6e7a",
+    "seatunnel-cli/seatunnel_cli/diagnostics/jobs.py": "122213898d3809f8950cf5e29906288d45a5be46",
+    "seatunnel-engine/seatunnel-engine-ui/src/service/realtime-metrics/index.ts": "21a82077908f48a6575da62ed0821a372bcb23c8"
+   }
+  },
+  "apache/seatunnel#686": {
+   "path": "keyword/apache__seatunnel/686.json",
+   "commitSha": "5f9c6d42c13ead3ba0854e170fa00ba8ac2e02ae",
+   "createdAt": "2026-12-29T04:19:41.379158Z",
+   "blobs": {
+    "seatunnel-cli/seatunnel_cli/agents.py": "1fab83423701d760fdbefd4ac254cf7f3f9c3b33",
+    "tools/dependencies/license.py": "87d1098bbb61463b996c5309e068bf261491678c",
+    "seatunnel-cli/benchmark/runner.py": "8a41225a56f0b263e84075f1938fb6fa1b275580"
+   }
+  },
+  "apache/seatunnel#13044": {
+   "path": "keyword/apache__seatunnel/13044.json",
+   "commitSha": "5f9c6d42c13ead3ba0854e170fa00ba8ac2e02ae",
+   "createdAt": "2026-12-29T04:19:43.523580Z",
+   "blobs": {
+    "seatunnel-connectors-v2/connector-kafka/src/main/java/org/apache/seatunnel/connectors/seatunnel/kafka/sink/KafkaTransactionSender.java": "0f7bd65c5211d17ac50fa4f43b75e28c26128371",
+    "seatunnel-cli/seatunnel_cli/agents.py": "1fab83423701d760fdbefd4ac254cf7f3f9c3b33",
+    "seatunnel-connectors-v2/connector-kafka/src/main/java/org/apache/seatunnel/connectors/seatunnel/kafka/sink/KafkaSinkWriter.java": "b6698db24cdedf2e8d2d32f163b2d1b5398a539d"
+   }
+  },
+  "apache/seatunnel#13016": {
+   "path": "keyword/apache__seatunnel/13016.json",
+   "commitSha": "5f9c6d42c13ead3ba0854e170fa00ba8ac2e02ae",
+   "createdAt": "2026-12-29T04:19:45.645005Z",
+   "blobs": {
+    "seatunnel-cli/seatunnel_cli/agents.py": "1fab83423701d760fdbefd4ac254cf7f3f9c3b33",
+    "seatunnel-cli/benchmark/runner.py": "8a41225a56f0b263e84075f1938fb6fa1b275580",
+    "seatunnel-cli/benchmark/execution.py": "66175179afb27cc2a720a3e0957f06f8667e9adf"
+   }
+  },
+  "apache/seatunnel#12456": {
+   "path": "keyword/apache__seatunnel/12456.json",
+   "commitSha": "5f9c6d42c13ead3ba0854e170fa00ba8ac2e02ae",
+   "createdAt": "2026-12-29T04:19:47.757979Z",
+   "blobs": {
+    "seatunnel-resource-managers/kubernetes/src/main/java/org/apache/seatunnel/resource/kubernetes/kubeclient/KubernetesConstants.java": "32d42ec3c1ee1ee564262e0989ecd2de16e96b8b",
+    "seatunnel-cli/seatunnel_cli/agents.py": "1fab83423701d760fdbefd4ac254cf7f3f9c3b33",
+    "seatunnel-cli/seatunnel_cli/diagnostics/errors.py": "6b25aeff087562a8408e7e8f490413812b9fad81"
+   }
+  },
+  "apache/seatunnel#12886": {
+   "path": "keyword/apache__seatunnel/12886.json",
+   "commitSha": "5f9c6d42c13ead3ba0854e170fa00ba8ac2e02ae",
+   "createdAt": "2026-12-29T04:19:49.884493Z",
+   "blobs": {
+    "seatunnel-engine/seatunnel-engine-server/src/main/java/org/apache/seatunnel/engine/server/resourcemanager/ResourceManager.java": "067941efe2199f84f7d3ff87d31e8eac5ce73d7e",
+    "seatunnel-resource-managers/kubernetes/src/main/java/org/apache/seatunnel/resource/kubernetes/kubeclient/DefaultKubernetesClient.java": "913859cb8b6fc02b11a123fdcd4a7a2b8e1e87bc",
+    "seatunnel-engine/seatunnel-engine-common/src/main/java/org/apache/seatunnel/engine/common/config/SeatunnelApplicationConfig.java": "113c01a4aceeca64860a8b925fbed7c7c46a5d89"
+   }
+  },
+  "apache/seatunnel#12437": {
+   "path": "keyword/apache__seatunnel/12437.json",
+   "commitSha": "5f9c6d42c13ead3ba0854e170fa00ba8ac2e02ae",
+   "createdAt": "2026-12-29T04:19:52.059191Z",
+   "blobs": {
+    "seatunnel-connectors-v2/connector-file/connector-file-base/src/main/java/org/apache/seatunnel/connectors/seatunnel/file/config/FileBaseSourceOptions.java": "85e134bf9b4f278cc14a9e05caa91895bab75fd3",
+    "seatunnel-cli/seatunnel_cli/diagnostics/jobs.py": "122213898d3809f8950cf5e29906288d45a5be46",
+    "seatunnel-cli/seatunnel_cli/agents.py": "1fab83423701d760fdbefd4ac254cf7f3f9c3b33"
+   }
+  },
+  "apache/seatunnel#10425": {
+   "path": "keyword/apache__seatunnel/10425.json",
+   "commitSha": "5f9c6d42c13ead3ba0854e170fa00ba8ac2e02ae",
+   "createdAt": "2026-12-29T04:19:54.175234Z",
+   "blobs": {
+    "seatunnel-cli/seatunnel_cli/connectors.py": "5cc6c1717f5940490197a9599c122b39b1821f36",
+    "seatunnel-cli/seatunnel_cli/agents.py": "1fab83423701d760fdbefd4ac254cf7f3f9c3b33",
+    "seatunnel-connectors-v2/connector-amazondynamodb/src/main/java/org/apache/seatunnel/connectors/seatunnel/amazondynamodb/source/AmazonDynamoDBSourceFactory.java": "bffdb0697047053f7baaad4c2083cdf51f5786c8"
+   }
+  },
+  "apache/seatunnel#10210": {
+   "path": "keyword/apache__seatunnel/10210.json",
+   "commitSha": "5f9c6d42c13ead3ba0854e170fa00ba8ac2e02ae",
+   "createdAt": "2026-12-29T04:19:56.292295Z",
+   "blobs": {
+    "seatunnel-cli/seatunnel_cli/agents.py": "1fab83423701d760fdbefd4ac254cf7f3f9c3b33",
+    "seatunnel-cli/seatunnel_cli/connectors.py": "5cc6c1717f5940490197a9599c122b39b1821f36",
+    "seatunnel-cli/benchmark/execution.py": "66175179afb27cc2a720a3e0957f06f8667e9adf"
+   }
+  },
+  "apache/seatunnel#12125": {
+   "path": "keyword/apache__seatunnel/12125.json",
+   "commitSha": "5f9c6d42c13ead3ba0854e170fa00ba8ac2e02ae",
+   "createdAt": "2026-12-29T04:19:58.446561Z",
+   "blobs": {
+    "seatunnel-engine/seatunnel-engine-server/src/main/java/org/apache/seatunnel/engine/server/TaskExecutionService.java": "94b52b55e8b340b8afea43d4ef52f5a67346f24a",
+    "seatunnel-engine/seatunnel-engine-server/src/main/java/org/apache/seatunnel/engine/server/master/JobMaster.java": "9f806fd45241214a4803e1fc075966d8862e787e",
+    "seatunnel-engine/seatunnel-engine-server/src/main/java/org/apache/seatunnel/engine/server/SeaTunnelServer.java": "5c541a67e920596c5bb378150703765b2660d337"
+   }
+  },
+  "apache/seatunnel#10211": {
+   "path": "keyword/apache__seatunnel/10211.json",
+   "commitSha": "5f9c6d42c13ead3ba0854e170fa00ba8ac2e02ae",
+   "createdAt": "2026-12-29T04:20:00.538210Z",
+   "blobs": {
+    "seatunnel-cli/seatunnel_cli/agents.py": "1fab83423701d760fdbefd4ac254cf7f3f9c3b33",
+    "seatunnel-connectors-v2/connector-cdc/connector-cdc-mysql/src/main/java/io/debezium/connector/mysql/legacy/SnapshotReader.java": "4eb15b7afa76d4c31cfa0eaa292695b50fa4169c",
+    "seatunnel-cli/benchmark/execution.py": "66175179afb27cc2a720a3e0957f06f8667e9adf"
+   }
+  },
+  "apache/seatunnel#12231": {
+   "path": "keyword/apache__seatunnel/12231.json",
+   "commitSha": "5f9c6d42c13ead3ba0854e170fa00ba8ac2e02ae",
+   "createdAt": "2026-12-29T04:20:02.712772Z",
+   "blobs": {
+    "seatunnel-engine/seatunnel-engine-server/src/main/java/org/apache/seatunnel/engine/server/task/SeaTunnelTask.java": "8fdef7d0e2e9283f6100a82f45a9205f875e9bff",
+    "seatunnel-api/src/main/java/org/apache/seatunnel/api/sink/multitablesink/MultiTableSinkWriter.java": "1b7558e0b87d36c1556a527bbb7022cf85090001",
+    "seatunnel-cli/seatunnel_cli/agents.py": "1fab83423701d760fdbefd4ac254cf7f3f9c3b33"
+   }
+  },
+  "apache/seatunnel#12120": {
+   "path": "keyword/apache__seatunnel/12120.json",
+   "commitSha": "5f9c6d42c13ead3ba0854e170fa00ba8ac2e02ae",
+   "createdAt": "2026-12-29T04:20:04.813747Z",
+   "blobs": {
+    "seatunnel-engine/seatunnel-engine-server/src/main/java/org/apache/seatunnel/engine/server/CoordinatorService.java": "c610a7e5acc1d6b7ea45c966da590d61542c837b",
+    "seatunnel-engine/seatunnel-engine-server/src/main/java/org/apache/seatunnel/engine/server/utils/PeekBlockingQueue.java": "bc6d6500edd66c14193a1185f0883cf45df946b8",
+    "seatunnel-engine/seatunnel-engine-server/src/main/java/org/apache/seatunnel/engine/server/checkpoint/CheckpointCoordinator.java": "ecb4e2c6fc9b134bc54e903e05d4ebec0ec70303"
+   }
+  },
+  "apache/seatunnel#12121": {
+   "path": "keyword/apache__seatunnel/12121.json",
+   "commitSha": "5f9c6d42c13ead3ba0854e170fa00ba8ac2e02ae",
+   "createdAt": "2026-12-29T04:20:06.901582Z",
+   "blobs": {
+    "seatunnel-engine/seatunnel-engine-server/src/main/java/org/apache/seatunnel/engine/server/TaskExecutionService.java": "94b52b55e8b340b8afea43d4ef52f5a67346f24a",
+    "seatunnel-engine/seatunnel-engine-server/src/main/java/org/apache/seatunnel/engine/server/execution/TaskCallTimer.java": "a69d5525437d012db804be902fbee519cb76d4d5",
+    "seatunnel-engine/seatunnel-engine-common/src/main/java/org/apache/seatunnel/engine/common/config/server/ServerConfigOptions.java": "a55ae2430ebb2fb1432e30b89f4e84451d6c72c0"
+   }
+  },
+  "apache/seatunnel#12117": {
+   "path": "keyword/apache__seatunnel/12117.json",
+   "commitSha": "5f9c6d42c13ead3ba0854e170fa00ba8ac2e02ae",
+   "createdAt": "2026-12-29T04:20:09.025424Z",
+   "blobs": {
+    "seatunnel-engine/seatunnel-engine-server/src/main/java/org/apache/seatunnel/engine/server/CoordinatorService.java": "c610a7e5acc1d6b7ea45c966da590d61542c837b",
+    "seatunnel-benchmarks/src/main/java/org/apache/seatunnel/benchmark/checkpoint/CheckpointSchedulingFixture.java": "0ebe7b0153264746367ca1b53a12d6247833ceaa",
+    "seatunnel-engine/seatunnel-engine-server/src/main/java/org/apache/seatunnel/engine/server/dag/physical/SubPlan.java": "008d2314da577a785640aa4b733c8e224bcb94cf"
+   }
+  },
+  "apache/seatunnel#12225": {
+   "path": "keyword/apache__seatunnel/12225.json",
+   "commitSha": "5f9c6d42c13ead3ba0854e170fa00ba8ac2e02ae",
+   "createdAt": "2026-12-29T04:20:11.168799Z",
+   "blobs": {
+    "seatunnel-engine/seatunnel-engine-server/src/main/java/org/apache/seatunnel/engine/server/observability/ObservabilityConfig.java": "9e0bb4fbbdf2f083fa741c0f57a3c038659a820b",
+    "seatunnel-cli/seatunnel_cli/diagnostics/jobs.py": "122213898d3809f8950cf5e29906288d45a5be46",
+    "seatunnel-cli/seatunnel_cli/agents.py": "1fab83423701d760fdbefd4ac254cf7f3f9c3b33"
+   }
+  },
+  "apache/seatunnel#12118": {
+   "path": "keyword/apache__seatunnel/12118.json",
+   "commitSha": "5f9c6d42c13ead3ba0854e170fa00ba8ac2e02ae",
+   "createdAt": "2026-12-29T04:20:13.279900Z",
+   "blobs": {
+    "seatunnel-engine/seatunnel-engine-server/src/main/java/org/apache/seatunnel/engine/server/TaskExecutionService.java": "94b52b55e8b340b8afea43d4ef52f5a67346f24a",
+    "seatunnel-cli/seatunnel_cli/diagnostics/jobs.py": "122213898d3809f8950cf5e29906288d45a5be46",
+    "seatunnel-engine/seatunnel-engine-server/src/main/java/org/apache/seatunnel/engine/server/dag/physical/SubPlan.java": "008d2314da577a785640aa4b733c8e224bcb94cf"
+   }
+  },
+  "apache/seatunnel#12124": {
+   "path": "keyword/apache__seatunnel/12124.json",
+   "commitSha": "5f9c6d42c13ead3ba0854e170fa00ba8ac2e02ae",
+   "createdAt": "2026-12-29T04:20:15.376071Z",
+   "blobs": {
+    "seatunnel-engine/seatunnel-engine-server/src/main/java/org/apache/seatunnel/engine/server/dag/physical/PhysicalPlan.java": "0ae9d98dcf0d9304fe8f065dcf8338979f03e260",
+    "seatunnel-cli/seatunnel_cli/diagnostics/jobs.py": "122213898d3809f8950cf5e29906288d45a5be46",
+    "seatunnel-engine/seatunnel-engine-server/src/main/java/org/apache/seatunnel/engine/server/diagnostic/JobRuntimeDiagnostics.java": "215e4b669f6be11adf24c5136c6de9f7e163486d"
+   }
+  },
+  "apache/seatunnel#12086": {
+   "path": "keyword/apache__seatunnel/12086.json",
+   "commitSha": "5f9c6d42c13ead3ba0854e170fa00ba8ac2e02ae",
+   "createdAt": "2026-12-29T04:20:17.534857Z",
+   "blobs": {
+    "seatunnel-cli/seatunnel_cli/diagnostics/checkpoints.py": "cedea727728d9cdf7425c74b6226cb1f6bf1a3f0",
+    "seatunnel-cli/seatunnel_cli/diagnostics/jobs.py": "122213898d3809f8950cf5e29906288d45a5be46",
+    "seatunnel-cli/seatunnel_cli/agents.py": "1fab83423701d760fdbefd4ac254cf7f3f9c3b33"
+   }
+  },
+  "apache/seatunnel#12122": {
+   "path": "keyword/apache__seatunnel/12122.json",
+   "commitSha": "5f9c6d42c13ead3ba0854e170fa00ba8ac2e02ae",
+   "createdAt": "2026-12-29T04:20:19.641921Z",
+   "blobs": {
+    "seatunnel-engine/seatunnel-engine-server/src/main/java/org/apache/seatunnel/engine/server/checkpoint/CheckpointCoordinator.java": "ecb4e2c6fc9b134bc54e903e05d4ebec0ec70303",
+    "seatunnel-benchmarks/src/main/java/org/apache/seatunnel/benchmark/checkpoint/CheckpointSchedulingFixture.java": "0ebe7b0153264746367ca1b53a12d6247833ceaa",
+    "seatunnel-engine/seatunnel-engine-server/src/main/java/org/apache/seatunnel/engine/server/TaskExecutionService.java": "94b52b55e8b340b8afea43d4ef52f5a67346f24a"
+   }
+  },
+  "apache/seatunnel#12126": {
+   "path": "keyword/apache__seatunnel/12126.json",
+   "commitSha": "5f9c6d42c13ead3ba0854e170fa00ba8ac2e02ae",
+   "createdAt": "2026-12-29T04:20:21.792474Z",
+   "blobs": {
+    "seatunnel-engine/seatunnel-engine-server/src/main/java/org/apache/seatunnel/engine/server/CoordinatorService.java": "c610a7e5acc1d6b7ea45c966da590d61542c837b",
+    "seatunnel-cli/seatunnel_cli/diagnostics/jobs.py": "122213898d3809f8950cf5e29906288d45a5be46",
+    "seatunnel-engine/seatunnel-engine-server/src/main/java/org/apache/seatunnel/engine/server/TaskExecutionService.java": "94b52b55e8b340b8afea43d4ef52f5a67346f24a"
+   }
+  },
+  "apache/seatunnel#11663": {
+   "path": "keyword/apache__seatunnel/11663.json",
+   "commitSha": "5f9c6d42c13ead3ba0854e170fa00ba8ac2e02ae",
+   "createdAt": "2026-12-29T04:20:23.927258Z",
+   "blobs": {
+    "seatunnel-engine/seatunnel-engine-server/src/main/java/org/apache/seatunnel/engine/server/resourcemanager/ResourceManager.java": "067941efe2199f84f7d3ff87d31e8eac5ce73d7e",
+    "seatunnel-cli/seatunnel_cli/agents.py": "1fab83423701d760fdbefd4ac254cf7f3f9c3b33",
+    "seatunnel-engine/seatunnel-engine-common/src/main/java/org/apache/seatunnel/engine/common/config/server/ServerConfigOptions.java": "a55ae2430ebb2fb1432e30b89f4e84451d6c72c0"
+   }
+  },
+  "apache/seatunnel#10172": {
+   "path": "keyword/apache__seatunnel/10172.json",
+   "commitSha": "5f9c6d42c13ead3ba0854e170fa00ba8ac2e02ae",
+   "createdAt": "2026-12-29T04:20:26.065528Z",
+   "blobs": {
+    "seatunnel-cli/seatunnel_cli/agents.py": "1fab83423701d760fdbefd4ac254cf7f3f9c3b33",
+    "seatunnel-cli/seatunnel_cli/connectors.py": "5cc6c1717f5940490197a9599c122b39b1821f36",
+    "seatunnel-cli/benchmark/execution.py": "66175179afb27cc2a720a3e0957f06f8667e9adf"
+   }
+  },
+  "apache/seatunnel#5830": {
+   "path": "keyword/apache__seatunnel/5830.json",
+   "commitSha": "5f9c6d42c13ead3ba0854e170fa00ba8ac2e02ae",
+   "createdAt": "2026-12-29T04:20:28.197724Z",
+   "blobs": {
+    "seatunnel-api/src/main/java/org/apache/seatunnel/api/sink/multitablesink/MultiTableSinkWriter.java": "1b7558e0b87d36c1556a527bbb7022cf85090001",
+    "seatunnel-cli/seatunnel_cli/agents.py": "1fab83423701d760fdbefd4ac254cf7f3f9c3b33",
+    "seatunnel-engine/seatunnel-engine-server/src/main/java/org/apache/seatunnel/engine/server/CoordinatorService.java": "c610a7e5acc1d6b7ea45c966da590d61542c837b"
+   }
+  },
+  "apache/seatunnel#11638": {
+   "path": "keyword/apache__seatunnel/11638.json",
+   "commitSha": "5f9c6d42c13ead3ba0854e170fa00ba8ac2e02ae",
+   "createdAt": "2026-12-29T04:20:30.312114Z",
+   "blobs": {
+    "seatunnel-formats/seatunnel-format-protobuf/src/main/java/org/apache/seatunnel/format/protobuf/CompileDescriptor.java": "280f1ccf1fd6e539cab02b34923388854bd790e1",
+    "seatunnel-cli/benchmark/execution.py": "66175179afb27cc2a720a3e0957f06f8667e9adf",
+    "seatunnel-cli/seatunnel_cli/agents.py": "1fab83423701d760fdbefd4ac254cf7f3f9c3b33"
+   }
+  },
+  "apache/seatunnel#11667": {
+   "path": "keyword/apache__seatunnel/11667.json",
+   "commitSha": "5f9c6d42c13ead3ba0854e170fa00ba8ac2e02ae",
+   "createdAt": "2026-12-29T04:20:32.460755Z",
+   "blobs": {
+    "seatunnel-cli/seatunnel_cli/diagnostics/jobs.py": "122213898d3809f8950cf5e29906288d45a5be46",
+    "seatunnel-engine/seatunnel-engine-server/src/main/java/org/apache/seatunnel/engine/server/dag/physical/SubPlan.java": "008d2314da577a785640aa4b733c8e224bcb94cf",
+    "seatunnel-engine/seatunnel-engine-server/src/main/java/org/apache/seatunnel/engine/server/dag/physical/PhysicalPlan.java": "0ae9d98dcf0d9304fe8f065dcf8338979f03e260"
+   }
+  },
+  "apache/seatunnel#11784": {
+   "path": "keyword/apache__seatunnel/11784.json",
+   "commitSha": "5f9c6d42c13ead3ba0854e170fa00ba8ac2e02ae",
+   "createdAt": "2026-12-29T04:20:34.586776Z",
+   "blobs": {
+    "seatunnel-cli/seatunnel_cli/diagnostics/checkpoints.py": "cedea727728d9cdf7425c74b6226cb1f6bf1a3f0",
+    "seatunnel-cli/seatunnel_cli/diagnostics/jobs.py": "122213898d3809f8950cf5e29906288d45a5be46",
+    "seatunnel-cli/seatunnel_cli/agents.py": "1fab83423701d760fdbefd4ac254cf7f3f9c3b33"
+   }
+  },
+  "apache/seatunnel#11352": {
+   "path": "keyword/apache__seatunnel/11352.json",
+   "commitSha": "5f9c6d42c13ead3ba0854e170fa00ba8ac2e02ae",
+   "createdAt": "2026-12-29T04:20:36.760202Z",
+   "blobs": {
+    "seatunnel-cli/seatunnel_cli/diagnostics/checkpoints.py": "cedea727728d9cdf7425c74b6226cb1f6bf1a3f0",
+    "seatunnel-cli/seatunnel_cli/diagnostics/jobs.py": "122213898d3809f8950cf5e29906288d45a5be46",
+    "seatunnel-cli/seatunnel_cli/agents.py": "1fab83423701d760fdbefd4ac254cf7f3f9c3b33"
+   }
+  },
+  "apache/seatunnel#9192": {
+   "path": "keyword/apache__seatunnel/9192.json",
+   "commitSha": "5f9c6d42c13ead3ba0854e170fa00ba8ac2e02ae",
+   "createdAt": "2026-12-29T04:20:38.884795Z",
+   "blobs": {
+    "seatunnel-cli/seatunnel_cli/agents.py": "1fab83423701d760fdbefd4ac254cf7f3f9c3b33",
+    "seatunnel-connectors-v2/connector-doris/src/main/java/org/apache/seatunnel/connectors/doris/sink/writer/DorisStreamLoad.java": "9d69e679519350e2ab08903af54ec4a89b200e98",
+    "seatunnel-engine/seatunnel-engine-server/src/main/java/org/apache/seatunnel/engine/server/task/SeaTunnelTask.java": "8fdef7d0e2e9283f6100a82f45a9205f875e9bff"
+   }
+  },
+  "apache/seatunnel#10533": {
+   "path": "keyword/apache__seatunnel/10533.json",
+   "commitSha": "5f9c6d42c13ead3ba0854e170fa00ba8ac2e02ae",
+   "createdAt": "2026-12-29T04:20:40.993970Z",
+   "blobs": {
+    "seatunnel-api/src/main/java/org/apache/seatunnel/api/sink/multitablesink/MultiTableSink.java": "d468ef3899331853fb4880aaab01b68a493b093b",
+    "seatunnel-api/src/main/java/org/apache/seatunnel/api/sink/multitablesink/MultiTableSinkWriter.java": "1b7558e0b87d36c1556a527bbb7022cf85090001",
+    "seatunnel-api/src/main/java/org/apache/seatunnel/api/sink/SupportResourceShare.java": "7db6077b2316359c8845aa658e04ccfda986cb39"
+   }
+  },
+  "apache/seatunnel#11356": {
+   "path": "keyword/apache__seatunnel/11356.json",
+   "commitSha": "5f9c6d42c13ead3ba0854e170fa00ba8ac2e02ae",
+   "createdAt": "2026-12-29T04:20:43.117791Z",
+   "blobs": {
+    "seatunnel-cli/seatunnel_cli/diagnostics/checkpoints.py": "cedea727728d9cdf7425c74b6226cb1f6bf1a3f0",
+    "seatunnel-cli/seatunnel_cli/diagnostics/jobs.py": "122213898d3809f8950cf5e29906288d45a5be46",
+    "seatunnel-cli/seatunnel_cli/agents.py": "1fab83423701d760fdbefd4ac254cf7f3f9c3b33"
+   }
+  },
+  "apache/seatunnel#11355": {
+   "path": "keyword/apache__seatunnel/11355.json",
+   "commitSha": "5f9c6d42c13ead3ba0854e170fa00ba8ac2e02ae",
+   "createdAt": "2026-12-29T04:20:45.231237Z",
+   "blobs": {
+    "seatunnel-cli/seatunnel_cli/agents.py": "1fab83423701d760fdbefd4ac254cf7f3f9c3b33",
+    "seatunnel-cli/seatunnel_cli/diagnostics/jobs.py": "122213898d3809f8950cf5e29906288d45a5be46",
+    "seatunnel-cli/seatunnel_cli/diagnostics/checkpoints.py": "cedea727728d9cdf7425c74b6226cb1f6bf1a3f0"
+   }
+  },
+  "apache/seatunnel#10227": {
+   "path": "keyword/apache__seatunnel/10227.json",
+   "commitSha": "5f9c6d42c13ead3ba0854e170fa00ba8ac2e02ae",
+   "createdAt": "2026-12-29T04:20:47.384949Z",
+   "blobs": {
+    "seatunnel-cli/seatunnel_cli/agents.py": "1fab83423701d760fdbefd4ac254cf7f3f9c3b33",
+    "seatunnel-cli/seatunnel_cli/connectors.py": "5cc6c1717f5940490197a9599c122b39b1821f36",
+    "seatunnel-connectors-v2/connector-file/connector-file-base/src/main/java/org/apache/seatunnel/connectors/seatunnel/file/config/FileBaseSourceOptions.java": "85e134bf9b4f278cc14a9e05caa91895bab75fd3"
+   }
+  },
+  "apache/seatunnel#11587": {
+   "path": "keyword/apache__seatunnel/11587.json",
+   "commitSha": "5f9c6d42c13ead3ba0854e170fa00ba8ac2e02ae",
+   "createdAt": "2026-12-29T04:20:49.505840Z",
+   "blobs": {
+    "seatunnel-engine/seatunnel-engine-server/src/main/java/org/apache/seatunnel/engine/server/resourcemanager/ResourceManager.java": "067941efe2199f84f7d3ff87d31e8eac5ce73d7e",
+    "seatunnel-engine/seatunnel-engine-server/src/main/java/org/apache/seatunnel/engine/server/CoordinatorService.java": "c610a7e5acc1d6b7ea45c966da590d61542c837b",
+    "seatunnel-engine/seatunnel-engine-server/src/main/java/org/apache/seatunnel/engine/server/master/JobMaster.java": "9f806fd45241214a4803e1fc075966d8862e787e"
+   }
+  },
+  "apache/seatunnel#10784": {
+   "path": "keyword/apache__seatunnel/10784.json",
+   "commitSha": "5f9c6d42c13ead3ba0854e170fa00ba8ac2e02ae",
+   "createdAt": "2026-12-29T04:20:51.661517Z",
+   "blobs": {
+    "seatunnel-cli/seatunnel_cli/agents.py": "1fab83423701d760fdbefd4ac254cf7f3f9c3b33",
+    "seatunnel-cli/seatunnel_cli/diagnostics/jobs.py": "122213898d3809f8950cf5e29906288d45a5be46",
+    "seatunnel-engine/seatunnel-engine-common/src/main/java/org/apache/seatunnel/engine/common/config/server/ServerConfigOptions.java": "a55ae2430ebb2fb1432e30b89f4e84451d6c72c0"
+   }
+  },
+  "apache/seatunnel#10978": {
+   "path": "keyword/apache__seatunnel/10978.json",
+   "commitSha": "5f9c6d42c13ead3ba0854e170fa00ba8ac2e02ae",
+   "createdAt": "2026-12-29T04:20:53.801744Z",
+   "blobs": {
+    "seatunnel-cli/seatunnel_cli/agents.py": "1fab83423701d760fdbefd4ac254cf7f3f9c3b33",
+    "seatunnel-cli/seatunnel_cli/connectors.py": "5cc6c1717f5940490197a9599c122b39b1821f36",
+    "seatunnel-connectors-v2/connector-paimon/src/main/java/org/apache/seatunnel/connectors/seatunnel/paimon/sink/PaimonSinkWriter.java": "117cb97d8fd07995121884cbabb0bdff91c13bf6"
+   }
+  },
+  "apache/seatunnel#8815": {
+   "path": "keyword/apache__seatunnel/8815.json",
+   "commitSha": "5f9c6d42c13ead3ba0854e170fa00ba8ac2e02ae",
+   "createdAt": "2026-12-29T04:20:55.914156Z",
+   "blobs": {
+    "seatunnel-cli/seatunnel_cli/agents.py": "1fab83423701d760fdbefd4ac254cf7f3f9c3b33",
+    "seatunnel-connectors-v2/connector-prometheus/src/main/java/org/apache/seatunnel/connectors/seatunnel/prometheus/sink/PrometheusWriter.java": "7b2ea0dcc9b8be6e0c3c828787d7aabfdf6e6c34",
+    "seatunnel-connectors-v2/connector-cdc/connector-cdc-tidb/src/main/java/org/tikv/common/iterator/ScanIterator.java": "cb38cfbade6b29f4cff734641e9c721b891ca69f"
+   }
+  },
+  "apache/seatunnel#10921": {
+   "path": "keyword/apache__seatunnel/10921.json",
+   "commitSha": "5f9c6d42c13ead3ba0854e170fa00ba8ac2e02ae",
+   "createdAt": "2026-12-29T04:20:57.978264Z",
+   "blobs": {
+    "seatunnel-api/src/main/java/org/apache/seatunnel/api/table/type/KnowledgeSyncMetadataField.java": "5ba464198b60708d6fe5aa6f6e69d256371d01c6",
+    "seatunnel-connectors-v2/connector-file/connector-file-base/src/main/java/org/apache/seatunnel/connectors/seatunnel/file/source/reader/MarkdownReadStrategy.java": "aa065b24661d5a6d1ac346d640c910550d8b5ea2",
+    "tools/architecture/check_connector_registration.py": "acec110d495a7b330a2d0af22eaad140ecb4cc2c"
+   }
+  },
+  "apache/seatunnel#10309": {
+   "path": "keyword/apache__seatunnel/10309.json",
+   "commitSha": "5f9c6d42c13ead3ba0854e170fa00ba8ac2e02ae",
+   "createdAt": "2026-12-29T04:21:00.108148Z",
+   "blobs": {
+    "seatunnel-cli/seatunnel_cli/agents.py": "1fab83423701d760fdbefd4ac254cf7f3f9c3b33",
+    "seatunnel-cli/seatunnel_cli/cli.py": "c0d3f28777ec1c0840e11377feb5eece3b419c9c",
+    "seatunnel-cli/seatunnel_cli/memory.py": "d06107d8167e45a524caf4a704dc539a1f661994"
+   }
+  },
+  "apache/seatunnel#10792": {
+   "path": "keyword/apache__seatunnel/10792.json",
+   "commitSha": "5f9c6d42c13ead3ba0854e170fa00ba8ac2e02ae",
+   "createdAt": "2026-12-29T04:21:02.180489Z",
+   "blobs": {
+    "seatunnel-cli/seatunnel_cli/agents.py": "1fab83423701d760fdbefd4ac254cf7f3f9c3b33",
+    "seatunnel-cli/seatunnel_cli/connectors.py": "5cc6c1717f5940490197a9599c122b39b1821f36",
+    "seatunnel-cli/seatunnel_cli/skills.py": "c27f2cc907be4f03156b9251696c203eae65a9ac"
+   }
+  },
+  "apache/seatunnel#2649": {
+   "path": "keyword/apache__seatunnel/2649.json",
+   "commitSha": "5f9c6d42c13ead3ba0854e170fa00ba8ac2e02ae",
+   "createdAt": "2026-12-29T04:21:04.240205Z",
+   "blobs": {
+    "seatunnel-cli/seatunnel_cli/agents.py": "1fab83423701d760fdbefd4ac254cf7f3f9c3b33",
+    "seatunnel-cli/seatunnel_cli/skills.py": "c27f2cc907be4f03156b9251696c203eae65a9ac",
+    "tools/dependencies/license.py": "87d1098bbb61463b996c5309e068bf261491678c"
+   }
+  },
+  "apache/seatunnel#10538": {
+   "path": "keyword/apache__seatunnel/10538.json",
+   "commitSha": "5f9c6d42c13ead3ba0854e170fa00ba8ac2e02ae",
+   "createdAt": "2026-12-29T04:21:06.369549Z",
+   "blobs": {
+    "seatunnel-api/src/main/java/org/apache/seatunnel/api/sink/multitablesink/MultiTableSinkWriter.java": "1b7558e0b87d36c1556a527bbb7022cf85090001",
+    "seatunnel-api/src/main/java/org/apache/seatunnel/api/sink/multitablesink/MultiTableWriterRunnable.java": "014525aa92625dbc33674a69cd3d616f0eef6b67",
+    "seatunnel-api/src/main/java/org/apache/seatunnel/api/sink/multitablesink/MultiTableSink.java": "d468ef3899331853fb4880aaab01b68a493b093b"
+   }
+  },
+  "apache/seatunnel#10403": {
+   "path": "keyword/apache__seatunnel/10403.json",
+   "commitSha": "5f9c6d42c13ead3ba0854e170fa00ba8ac2e02ae",
+   "createdAt": "2026-12-29T04:21:08.524785Z",
+   "blobs": {
+    "seatunnel-cli/seatunnel_cli/agents.py": "1fab83423701d760fdbefd4ac254cf7f3f9c3b33",
+    "seatunnel-cli/seatunnel_cli/connectors.py": "5cc6c1717f5940490197a9599c122b39b1821f36",
+    "seatunnel-cli/benchmark/execution.py": "66175179afb27cc2a720a3e0957f06f8667e9adf"
+   }
+  },
+  "apache/seatunnel#10357": {
+   "path": "keyword/apache__seatunnel/10357.json",
+   "commitSha": "5f9c6d42c13ead3ba0854e170fa00ba8ac2e02ae",
+   "createdAt": "2026-12-29T04:21:10.683339Z",
+   "blobs": {
+    "seatunnel-cli/seatunnel_cli/agents.py": "1fab83423701d760fdbefd4ac254cf7f3f9c3b33",
+    "seatunnel-cli/seatunnel_cli/connectors.py": "5cc6c1717f5940490197a9599c122b39b1821f36",
+    "seatunnel-connectors-v2/connector-cdc/connector-cdc-mysql/src/main/java/io/debezium/connector/mysql/legacy/SnapshotReader.java": "4eb15b7afa76d4c31cfa0eaa292695b50fa4169c"
+   }
+  },
+  "apache/seatunnel#8558": {
+   "path": "keyword/apache__seatunnel/8558.json",
+   "commitSha": "5f9c6d42c13ead3ba0854e170fa00ba8ac2e02ae",
+   "createdAt": "2026-12-29T04:21:12.788654Z",
+   "blobs": {
+    "seatunnel-cli/seatunnel_cli/agents.py": "1fab83423701d760fdbefd4ac254cf7f3f9c3b33",
+    "seatunnel-engine/seatunnel-engine-common/src/main/java/org/apache/seatunnel/engine/common/config/server/ServerConfigOptions.java": "a55ae2430ebb2fb1432e30b89f4e84451d6c72c0",
+    "seatunnel-cli/benchmark/execution.py": "66175179afb27cc2a720a3e0957f06f8667e9adf"
+   }
+  },
+  "apache/seatunnel#10140": {
+   "path": "keyword/apache__seatunnel/10140.json",
+   "commitSha": "5f9c6d42c13ead3ba0854e170fa00ba8ac2e02ae",
+   "createdAt": "2026-12-29T04:21:14.920365Z",
+   "blobs": {
+    "seatunnel-cli/seatunnel_cli/agents.py": "1fab83423701d760fdbefd4ac254cf7f3f9c3b33",
+    "seatunnel-core/seatunnel-starter/src/main/java/org/apache/seatunnel/core/starter/seatunnel/command/SeaTunnelConfValidateCommand.java": "4788d1139a65eca772f011feaf1d6769fd5ca9aa",
+    "seatunnel-cli/seatunnel_cli/cli.py": "c0d3f28777ec1c0840e11377feb5eece3b419c9c"
+   }
+  },
+  "apache/seatunnel#9713": {
+   "path": "keyword/apache__seatunnel/9713.json",
+   "commitSha": "5f9c6d42c13ead3ba0854e170fa00ba8ac2e02ae",
+   "createdAt": "2026-12-29T04:21:17.057426Z",
+   "blobs": {
+    "seatunnel-cli/seatunnel_cli/agents.py": "1fab83423701d760fdbefd4ac254cf7f3f9c3b33",
+    "seatunnel-cli/seatunnel_cli/skills.py": "c27f2cc907be4f03156b9251696c203eae65a9ac",
+    "seatunnel-cli/seatunnel_cli/connectors.py": "5cc6c1717f5940490197a9599c122b39b1821f36"
+   }
+  },
+  "apache/seatunnel#9843": {
+   "path": "keyword/apache__seatunnel/9843.json",
+   "commitSha": "5f9c6d42c13ead3ba0854e170fa00ba8ac2e02ae",
+   "createdAt": "2026-12-29T04:21:19.135819Z",
+   "blobs": {
+    "seatunnel-cli/seatunnel_cli/agents.py": "1fab83423701d760fdbefd4ac254cf7f3f9c3b33",
+    "seatunnel-core/seatunnel-spark-starter/seatunnel-spark-starter-common/src/main/java/org/apache/seatunnel/core/starter/spark/SparkStarter.java": "55fab9d774eeda60b1be5c8537ce615389752a7e",
+    "seatunnel-cli/seatunnel_cli/cli.py": "c0d3f28777ec1c0840e11377feb5eece3b419c9c"
+   }
+  },
+  "apache/seatunnel#9744": {
+   "path": "keyword/apache__seatunnel/9744.json",
+   "commitSha": "5f9c6d42c13ead3ba0854e170fa00ba8ac2e02ae",
+   "createdAt": "2026-12-29T04:21:21.230329Z",
+   "blobs": {
+    "tools/dependencies/license.py": "87d1098bbb61463b996c5309e068bf261491678c",
+    "seatunnel-cli/seatunnel_cli/agents.py": "1fab83423701d760fdbefd4ac254cf7f3f9c3b33",
+    "seatunnel-cli/seatunnel_cli/skills.py": "c27f2cc907be4f03156b9251696c203eae65a9ac"
    }
   }
  },

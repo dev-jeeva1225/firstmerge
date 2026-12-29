@@ -4,8 +4,8 @@
  "repo": "OpenAPITools/openapi-generator",
  "issue": 634,
  "title": "[Java] Add proper support for allOf anyOf oneOf",
- "commitSha": "8cb07af927c214cc8499296338e5a503f411130e",
- "createdAt": "2026-12-28T19:50:38.566510Z",
+ "commitSha": "0ece7c41dfc516e9941d9e9e815d67d85ddd56de",
+ "createdAt": "2026-12-29T03:46:46.446271Z",
  "files": [
   {
    "path": "modules/openapi-generator/src/main/java/org/openapitools/codegen/InlineModelResolver.java",
@@ -19,7 +19,7 @@
     "two",
     "paths"
    ],
-   "blobOid": "7b4d4a135ef48edc6dfd49237eedd1b4614dc22e",
+   "blobOid": "25272a76bf0471a580fccd766e53fcc10ce62352",
    "snippet": [
     "    private Set<String> uniqueNames = new HashSet<>();",
     "",

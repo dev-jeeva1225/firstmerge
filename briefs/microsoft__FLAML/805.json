@@ -4,23 +4,22 @@
  "repo": "microsoft/FLAML",
  "issue": 805,
  "title": "how to pass categorical features names or indices to learner",
- "commitSha": "64de70b336812937b50f70e26982b18c916b5813",
+ "commitSha": "12f09e6aea335bc4456f79913585902118be056d",
  "promptVersion": "brief-1.1.0",
  "provider": "groq",
  "model": "openai/gpt-oss-120b",
- "createdAt": "2026-12-28T19:35:13.577098Z",
+ "createdAt": "2026-12-29T03:36:48.449249Z",
  "issueUpdatedAt": "2023-11-16T17:15:03Z",
- "summary": "The error occurs because FLAML already injects a cat_features argument when calling the estimator’s fit, causing a conflict with the user‑provided cat_features in fit_kwargs_by_estimator.",
+ "summary": "The error occurs because FLAML's internal wrapper already passes a 'cat_features' argument to CatBoost, so adding it again via fit_kwargs creates a conflict. The relevant code is in the model wrapper that merges fit_kwargs with internal parameters.",
  "files": [
   {
    "path": "flaml/automl/model.py",
    "role": "read",
-   "startLine": 150,
-   "endLine": 170,
-   "why": "Lines 159‑168 show the wrapper that forwards fit calls and merges user‑provided fit_kwargs, where cat_features may be added automatically for certain learners.",
-   "blobOid": "978795b150a301c826f31da884036dfc188f4e53",
+   "startLine": 160,
+   "endLine": 180,
+   "why": "Lines 168‑172 show the wrapper that injects fit_kwargs_by_estimator into the estimator's fit call, which can cause duplicate 'cat_features' arguments.",
+   "blobOid": "a917e31e1260a64618d48963971c4d65cc0a58ca",
    "snippet": [
-    "",
     "def _consume_gpu_per_trial(fit):",
     "    \"\"\"Wrap an estimator's ``fit`` so that ``gpu_per_trial`` is handled by FLAML.",
     "",
@@ -40,51 +39,38 @@
     "        try:",
     "            default = getattr(self, \"_gpu_per_trial_default\", None)",
     "            if \"gpu_per_trial\" not in kwargs and default is not None:",
-    "                kwargs[\"gpu_per_trial\"] = default"
+    "                kwargs[\"gpu_per_trial\"] = default",
+    "            if type(self).GPU_PER_TRIAL_PASSTHROUGH:"
    ]
   },
   {
    "path": "flaml/automl/model.py",
    "role": "read",
-   "startLine": 210,
-   "endLine": 230,
-   "why": "Further down, the code that actually calls the estimator’s fit (around line 218) reveals how FLAML passes arguments like cat_features, leading to the duplicate keyword error.",
-   "blobOid": "978795b150a301c826f31da884036dfc188f4e53",
+   "startLine": 306,
+   "endLine": 312,
+   "why": "Line 306 sets the estimator type; later code decides which learner receives categorical feature handling.",
+   "blobOid": "a917e31e1260a64618d48963971c4d65cc0a58ca",
    "snippet": [
-    "        finally:",
-    "            self._restore_gpu_params()",
-    "            self._gpu_fit_active = False",
+    "            self._estimator_type = \"classifier\" if self._task.is_classification() else \"regressor\"",
     "",
-    "    wrapper._gpu_wrapped = True",
-    "    return wrapper",
-    "",
-    "",
-    "def _forward_gpu_per_trial(fit):",
-    "    \"\"\"For a ``fit`` defined outside FLAML: only hand it the remembered ``gpu_per_trial``, which sklearn's stacking",
-    "    does not pass. Nothing else is changed.\"\"\"",
-    "    if not callable(fit):  # e.g. functools.partialmethod: leave it as it is",
-    "        return fit",
-    "    parameters = inspect.signature(fit).parameters.values()",
-    "    if not any(p.name == \"gpu_per_trial\" or p.kind == p.VAR_KEYWORD for p in parameters):",
-    "        return fit",
-    "",
-    "    @wraps(fit)",
-    "    def wrapper(self, *args, **kwargs):",
-    "        default = getattr(self, \"_gpu_per_trial_default\", None)",
-    "        if \"gpu_per_trial\" not in kwargs and default is not None and not self.__dict__.get(\"_gpu_fit_active\"):"
+    "    def get_params(self, deep=False):",
+    "        params = self.params.copy()",
+    "        params[\"task\"] = self._task",
+    "        if getattr(self, \"_gpu_per_trial_default\", None) is not None:",
+    "            params[\"gpu_per_trial\"] = self._gpu_per_trial_default"
    ]
   }
  ],
  "flow": [
-  "User calls automl.fit with fit_kwargs_by_estimator containing cat_features for CatBoost.",
-  "AutoML builds the estimator and reaches the fit wrapper in model.py.",
-  "The wrapper merges internal kwargs (including cat_features for CatBoost) with the user‑provided ones.",
-  "The merged kwargs are passed to CatBoostClassifier.fit, causing duplicate cat_features arguments."
+  "User calls automl.fit with fit_kwargs_by_estimator",
+  "AutoML creates the learner instance",
+  "model.py wrapper merges user-provided fit_kwargs with internal arguments",
+  "The merged kwargs are passed to CatBoost.fit, causing duplicate 'cat_features'"
  ],
  "steps": [
-  "Open model.py and locate the wrapper function around line 159 to see how fit_kwargs are combined.",
-  "Check where FLAML adds cat_features for CatBoost (look for conditional logic that inserts this argument).",
-  "Modify the wrapper or the internal logic to avoid adding cat_features when the user already supplies it, or remove cat_features from fit_kwargs_by_estimator and let FLAML handle it automatically.",
-  "Run the script again to verify the duplicate‑argument error is resolved."
+  "Open flaml/automl/model.py and locate the wrapper function around lines 168‑172.",
+  "Observe how fit_kwargs_by_estimator is merged with existing arguments before calling the learner's fit method.",
+  "Check where CatBoost-specific parameters are added internally (e.g., in the learner registration or default config).",
+  "Modify your call to avoid passing 'cat_features' twice, e.g., remove it from fit_kwargs_by_estimator and let FLAML infer categorical columns automatically or set it in the dataset preprocessing step."
  ]
 }

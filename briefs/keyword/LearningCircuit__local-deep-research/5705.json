@@ -4,13 +4,13 @@
  "repo": "LearningCircuit/local-deep-research",
  "issue": 5705,
  "title": "openai_base duplicates the timeout/retry wiring in two construction paths",
- "commitSha": "5dd219ff2c576d0c64990548d90475ecbdff2b2a",
- "createdAt": "2026-12-28T19:48:28.632984Z",
+ "commitSha": "61a3a9a6727f8dbacef7e6a4743a0032cf8f04b6",
+ "createdAt": "2026-12-29T03:46:11.092716Z",
  "files": [
   {
    "path": "src/local_deep_research/web/routers/api_v1.py",
-   "startLine": 360,
-   "endLine": 383,
+   "startLine": 393,
+   "endLine": 416,
    "terms": [
     "unconditional",
     "forwards",
@@ -19,7 +19,7 @@
     "know",
     "third"
    ],
-   "blobOid": "1163fb2cddad7e32846d3a07486c7a10d1315010",
+   "blobOid": "0b3490e81b85cee91cacf66d0cceee628fc665f0",
    "snippet": [
     "#   package, imported into ``config/search_config.py`` as",
     "#   ``factory_get_search`` — also defaults ``max_results`` to 10, and IS",

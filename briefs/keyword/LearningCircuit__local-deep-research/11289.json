@@ -4,8 +4,8 @@
  "repo": "LearningCircuit/local-deep-research",
  "issue": 11289,
  "title": "results.js changes the report toolbar’s PDF label after export",
- "commitSha": "5dd219ff2c576d0c64990548d90475ecbdff2b2a",
- "createdAt": "2026-12-28T19:48:19.038252Z",
+ "commitSha": "61a3a9a6727f8dbacef7e6a4743a0032cf8f04b6",
+ "createdAt": "2026-12-29T03:46:05.816654Z",
  "files": [
   {
    "path": "src/local_deep_research/web/static/js/components/citation_excerpts.js",
@@ -52,14 +52,14 @@
    "startLine": 769,
    "endLine": 792,
    "terms": [
-    "indicator",
     "succeeds",
+    "indicator",
     "completes",
     "compact",
     "px",
     "navigation"
    ],
-   "blobOid": "ec43cb7ce5626996ec6982e4b0103fc54985e030",
+   "blobOid": "e55434c5fd3e11c21676ecd5de5e13322bbe7062",
    "snippet": [
     "                err.error || err.detail || `Request failed (${r.status})`",
     "            );",

@@ -4,20 +4,20 @@
  "repo": "microsoft/FLAML",
  "issue": 413,
  "title": "support anomaly detection",
- "commitSha": "64de70b336812937b50f70e26982b18c916b5813",
+ "commitSha": "12f09e6aea335bc4456f79913585902118be056d",
  "promptVersion": "brief-1.1.0",
  "provider": "groq",
  "model": "openai/gpt-oss-120b",
- "createdAt": "2026-12-28T19:34:39.223077Z",
+ "createdAt": "2026-12-29T03:36:13.028141Z",
  "issueUpdatedAt": "2026-07-01T14:22:30Z",
- "summary": "The issue requires adding a new task type 'anomaly_detection' and registering a learner for it. Task definitions live in flaml/automl/task/task.py and learner handling is in flaml/automl/model.py.",
+ "summary": "The issue wants a new task type 'anomaly_detection' and a learner. Task types are defined in flaml/automl/task/task.py and learners are referenced via Task.is_classification() and model setup in flaml/automl/model.py.",
  "files": [
   {
    "path": "flaml/automl/task/task.py",
    "role": "change",
    "startLine": 52,
-   "endLine": 60,
-   "why": "These lines define task‑type helpers and the Task class where a new enum or string for 'anomaly_detection' should be introduced.",
+   "endLine": 74,
+   "why": "This file defines task utilities and the Task class where new task identifiers are handled; adding 'anomaly_detection' here is needed.",
    "blobOid": "87ff2a6f2477c720fe9298bdb1632eedc3afad16",
    "snippet": [
     "def get_classification_objective(num_labels: int) -> str:",
@@ -28,16 +28,30 @@
     "    return objective_name",
     "",
     "",
-    "class Task(ABC):"
+    "class Task(ABC):",
+    "    \"\"\"",
+    "    Abstract base class for a machine learning task.",
+    "",
+    "    Class definitions should implement abstract methods and provide a non-empty dictionary of estimator classes.",
+    "    A Task can be suitable to be used for multiple machine-learning tasks (e.g. classification or regression) or be",
+    "    implemented specifically for a single one depending on the generality of data validation and model evaluation methods",
+    "    implemented. The implementation of a Task may optionally use the training data and labels to determine data and task",
+    "    specific details, such as in determining if a problem is single-label or multi-label.",
+    "",
+    "    FLAML evaluates at runtime how to behave exactly, relying on the task instance to provide implementations of",
+    "    operations which vary between tasks.",
+    "    \"\"\"",
+    "",
+    "    def __init__("
    ]
   },
   {
    "path": "flaml/automl/model.py",
    "role": "read",
-   "startLine": 293,
-   "endLine": 301,
-   "why": "This section sets the estimator type based on the task; it needs to be extended to recognize anomaly_detection and map to appropriate learner logic.",
-   "blobOid": "978795b150a301c826f31da884036dfc188f4e53",
+   "startLine": 306,
+   "endLine": 314,
+   "why": "Model initialization sets estimator type based on task classification; you need to understand how to integrate a new task without breaking this logic.",
+   "blobOid": "a917e31e1260a64618d48963971c4d65cc0a58ca",
    "snippet": [
     "            self._estimator_type = \"classifier\" if self._task.is_classification() else \"regressor\"",
     "",
@@ -52,16 +66,16 @@
   }
  ],
  "flow": [
-  "User calls suggest_learner or runs AutoML with a task string.",
-  "The task string is parsed into a Task object (Task.__init__ in task.py).",
-  "Model initialization checks task.is_classification() to set estimator type (model.py).",
-  "Learners are selected based on the task's type."
+  "User calls suggest_learner or suggest_hyperparams with a task name.",
+  "The task name is resolved to a Task instance via get_classification_objective or similar logic.",
+  "Task instance is used in model initialization to set estimator type.",
+  "Learners are selected based on the task's properties."
  ],
  "steps": [
-  "Open flaml/automl/task/task.py and locate the section defining supported task names.",
-  "Add 'anomaly_detection' to the list or handling logic, ensuring Task can recognize it.",
-  "In flaml/automl/model.py, extend the conditional that sets self._estimator_type to handle the new task, possibly adding a new branch for anomaly detection learners.",
-  "Create or register an anomaly detection learner class (e.g., in the learners registry) and ensure it is referenced when the task is 'anomaly_detection'.",
-  "Run the test suite to verify the new task is accepted and the learner can be instantiated."
+  "Open flaml/automl/task/task.py and locate where task strings are validated or used.",
+  "Add a constant or entry for 'anomaly_detection' and ensure any helper functions treat it appropriately.",
+  "Check flaml/automl/model.py around line 306 to see how task.is_classification() influences estimator type; add a branch for the new task if needed.",
+  "Identify an existing learner (e.g., IsolationForest) that can handle anomaly detection and register it in the appropriate learner registry.",
+  "Run the library's test suite to confirm the new task is recognized and the learner can be suggested."
  ]
 }

@@ -4,8 +4,8 @@
  "repo": "optiland/optiland",
  "issue": 459,
  "title": "Physical Optics (Gaussian Beam Propagation)",
- "commitSha": "e85a39ad5d623fa96f89085088ba874927842e6d",
- "createdAt": "2026-12-28T19:44:48.309839Z",
+ "commitSha": "79fb5291cf3aac5b8b839e620aa195003b09be03",
+ "createdAt": "2026-12-29T03:45:54.562515Z",
  "files": [
   {
    "path": "optiland/physical_optics/propagation.py",
@@ -48,46 +48,6 @@
    ]
   },
   {
-   "path": "optiland/psf/fft.py",
-   "startLine": 23,
-   "endLine": 46,
-   "terms": [
-    "en",
-    "account",
-    "capabilities",
-    "taking",
-    "com",
-    "applying"
-   ],
-   "blobOid": "33fac01caf56d142f70904f5bfea75f656ae571e",
-   "snippet": [
-    "def calculate_grid_size(num_rays) -> tuple[int, int]:",
-    "    \"\"\"Calculates the effective pupil sampling and grid size based on the number of",
-    "    rays.",
-    "",
-    "    See https://ansyshelp.ansys.com/public/account/secured?returnurl=/Views/Secured/Zemax/v251/en/OpticStudio_User_Guide/OpticStudio_Help/topics/FFT_PSF.html",
-    "    for details on OpticStudio's FFT PSF sampling behavior.",
-    "",
-    "    Args:",
-    "        num_rays (int): The number of rays used to sample the pupil.",
-    "",
-    "    Returns:",
-    "        tuple[int, int]: A two-element tuple of",
-    "",
-    "        - the effective pupil sampling size, i.e. the number of rays used to",
-    "          sample the pupil in one dimension, and",
-    "        - the grid size used for FFT computation.",
-    "    \"\"\"",
-    "    effective_pupil_sampling = np.floor(32 * 2 ** ((np.log2(num_rays) - 5) / 2)).astype(",
-    "        int",
-    "    )",
-    "    grid_size = num_rays * 2",
-    "",
-    "    return effective_pupil_sampling, grid_size",
-    ""
-   ]
-  },
-  {
    "path": "optiland/nonsequential/__init__.py",
    "startLine": 211,
    "endLine": 234,
@@ -125,6 +85,46 @@
     "",
     "# Components -- raw",
     "# Components -- compound"
+   ]
+  },
+  {
+   "path": "optiland/psf/fft.py",
+   "startLine": 25,
+   "endLine": 48,
+   "terms": [
+    "en",
+    "account",
+    "capabilities",
+    "taking",
+    "com",
+    "applying"
+   ],
+   "blobOid": "97ade87fb99fd573131848e09a525ac9930b5391",
+   "snippet": [
+    "def calculate_grid_size(num_rays) -> tuple[int, int]:",
+    "    \"\"\"Calculates the effective pupil sampling and grid size based on the number of",
+    "    rays.",
+    "",
+    "    See https://ansyshelp.ansys.com/public/account/secured?returnurl=/Views/Secured/Zemax/v251/en/OpticStudio_User_Guide/OpticStudio_Help/topics/FFT_PSF.html",
+    "    for details on OpticStudio's FFT PSF sampling behavior.",
+    "",
+    "    Args:",
+    "        num_rays (int): The number of rays used to sample the pupil.",
+    "",
+    "    Returns:",
+    "        tuple[int, int]: A two-element tuple of",
+    "",
+    "        - the effective pupil sampling size, i.e. the number of rays used to",
+    "          sample the pupil in one dimension, and",
+    "        - the grid size used for FFT computation.",
+    "    \"\"\"",
+    "    effective_pupil_sampling = np.floor(32 * 2 ** ((np.log2(num_rays) - 5) / 2)).astype(",
+    "        int",
+    "    )",
+    "    grid_size = num_rays * 2",
+    "",
+    "    return effective_pupil_sampling, grid_size",
+    ""
    ]
   }
  ]

@@ -1,0 +1,93 @@
+{
+ "schemaVersion": 1,
+ "kind": "full",
+ "repo": "apache/druid",
+ "issue": 8979,
+ "title": "Sampler should be able to accept type == index_parallel",
+ "commitSha": "34f68813d0b678e4e44ce6b40035ec3328de1d67",
+ "promptVersion": "brief-1.1.0",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "createdAt": "2026-12-29T03:42:41.419108Z",
+ "issueUpdatedAt": "2020-01-24T01:47:03Z",
+ "summary": "The sampler currently only handles the legacy 'index' type; the code that maps query results to an InputFormat (input-format-step.tsx) and the ingestion type conversion (ingestion-spec.tsx) need to be examined to add support for 'index_parallel'.",
+ "files": [
+  {
+   "path": "web-console/src/views/workbench-view/input-source-step/input-source-step.tsx",
+   "role": "read",
+   "startLine": 65,
+   "endLine": 78,
+   "why": "resultToInputFormat converts a QueryResult to an InputFormat and currently only knows about the old 'index' type; extending it to handle 'index_parallel' is required.",
+   "blobOid": "41e2ac67f2fb7eb7ed5a68a9cb6c04ccafbac73d",
+   "snippet": [
+    "function resultToInputFormat(result: QueryResult): InputFormat {",
+    "  if (!result.rows.length) throw new Error('No data returned from sample query');",
+    "  return guessSimpleInputFormat(result.rows.map((r: any) => r[0]));",
+    "}",
+    "",
+    "export interface InputSourceStepProps {",
+    "  initInputSource: Partial<InputSource> | undefined;",
+    "  onSet(",
+    "    inputSource: InputSource,",
+    "    inputFormat: InputFormat,",
+    "    partitionedByHint: string | undefined,",
+    "  ): void;",
+    "}",
+    ""
+   ]
+  },
+  {
+   "path": "web-console/src/druid-models/ingestion-spec/ingestion-spec.tsx",
+   "role": "read",
+   "startLine": 100,
+   "endLine": 129,
+   "why": "ingestionTypeToIoAndTuningConfigType switches on IngestionType and throws for unknown types; adding 'index_parallel' here lets the rest of the system recognise the new type.",
+   "blobOid": "2ada7a29a773a36f270659201a6c72cd1e1cd2c3",
+   "snippet": [
+    "export type IngestionType = 'kafka' | 'kinesis' | 'index_parallel';",
+    "const KNOWN_TYPES = ['kafka', 'kinesis', 'index_parallel'];",
+    "",
+    "// A combination of IngestionType and inputSourceType",
+    "export type IngestionComboType =",
+    "  | 'kafka'",
+    "  | 'kinesis'",
+    "  | 'index_parallel:http'",
+    "  | 'index_parallel:local'",
+    "  | 'index_parallel:druid'",
+    "  | 'index_parallel:inline'",
+    "  | 'index_parallel:s3'",
+    "  | 'index_parallel:azureStorage'",
+    "  | 'index_parallel:delta'",
+    "  | 'index_parallel:google'",
+    "  | 'index_parallel:hdfs';",
+    "",
+    "// Some extra values that can be selected in the initial screen",
+    "export type IngestionComboTypeWithExtra =",
+    "  IngestionComboType | 'azure-event-hubs' | 'hadoop' | 'example' | 'other';",
+    "",
+    "function ingestionTypeToIoAndTuningConfigType(ingestionType: IngestionType): string {",
+    "  switch (ingestionType) {",
+    "    case 'kafka':",
+    "    case 'kinesis':",
+    "    case 'index_parallel':",
+    "      return ingestionType;",
+    "",
+    "    default:",
+    "      throw new Error(`unknown type '${ingestionType}'`);"
+   ]
+  }
+ ],
+ "flow": [
+  "User triggers the sampler endpoint from the UI.",
+  "The UI code builds a QueryResult and passes it to resultToInputFormat.",
+  "resultToInputFormat decides which InputFormat to use based on the result type.",
+  "The chosen InputFormat is later validated against ingestion-spec type handling."
+ ],
+ "steps": [
+  "Open input-source-step.tsx and locate the resultToInputFormat function (around line 65).",
+  "Observe the switch/cases that map result.type to an InputFormat; note the missing case for 'index_parallel'.",
+  "Open ingestion-spec.tsx and find ingestionTypeToIoAndTuningConfigType (around line 121).",
+  "Check the switch for supported ingestion types and the default error; confirm 'index_parallel' is not listed.",
+  "Plan to add a case for 'index_parallel' in both places so the sampler can accept that type."
+ ]
+}

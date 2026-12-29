@@ -1,0 +1,114 @@
+{
+ "schemaVersion": 1,
+ "kind": "keyword",
+ "repo": "elastic/kibana",
+ "issue": 179086,
+ "title": "[Response Ops][Alerting] Restructure actions FT route definition",
+ "commitSha": "85924c56ce9f01dd84bb5860c359ce9c98eb946a",
+ "createdAt": "2026-12-29T04:12:31.895286Z",
+ "files": [
+  {
+   "path": "x-pack/platform/test_plugins/response_ops/alerting_api_integration/actions_simulators/server/pagerduty_simulation.ts",
+   "startLine": 84,
+   "endLine": 90,
+   "terms": [
+    "simulators",
+    "pagerduty",
+    "posted",
+    "simulation",
+    "ops",
+    "integration"
+   ],
+   "blobOid": "a90e0d94e0141c999d16e39e323813dbffbaf596",
+   "snippet": [
+    ") {",
+    "  return res.custom<Record<string, unknown>>({ body: object, statusCode: code });",
+    "}",
+    "",
+    "function jsonErrorResponse(res: KibanaResponseFactory, code: number, object: Error) {",
+    "  return res.custom<Error>({ body: object, statusCode: code });",
+    "}"
+   ]
+  },
+  {
+   "path": "x-pack/platform/test_plugins/response_ops/alerting_api_integration/actions_simulators/server/plugin.ts",
+   "startLine": 15,
+   "endLine": 38,
+   "terms": [
+    "simulators",
+    "pagerduty",
+    "unsecured",
+    "simulation",
+    "issue",
+    "ops"
+   ],
+   "blobOid": "17aeef8d3b6ee7a2f9f5d473a00c44be5a8d54b6",
+   "snippet": [
+    "  PluginSetupContract as ActionsPluginSetupContract,",
+    "  PluginStartContract as ActionsPluginStartContract,",
+    "} from '@kbn/actions-plugin/server/plugin';",
+    "import type { ActionType } from '@kbn/actions-plugin/server';",
+    "import { createConnectorTypeFromSpec } from '@kbn/actions-plugin/server/lib';",
+    "import { initPlugin as initPagerduty } from './pagerduty_simulation';",
+    "import { initPlugin as initSwimlane } from './swimlane_simulation';",
+    "import { initPlugin as initServiceNow } from './servicenow_simulation';",
+    "import { initPlugin as initServiceNowOAuth } from './servicenow_oauth_simulation';",
+    "import { initPlugin as initJira } from './jira_simulation';",
+    "import { initPlugin as initResilient } from './resilient_simulation';",
+    "import { initPlugin as initSlack } from './slack_simulation';",
+    "import { initPlugin as initWebhook } from './webhook_simulation';",
+    "import { initPlugin as initHttp } from './http_simulation';",
+    "import { initPlugin as initSFCServer } from './single_file_connector_simulation';",
+    "import { initPlugin as initMSExchange } from './ms_exchage_server_simulation';",
+    "import { initPlugin as initXmatters } from './xmatters_simulation';",
+    "import { initPlugin as initTorq } from './torq_simulation';",
+    "import { initPlugin as initUnsecuredAction } from './unsecured_actions_simulation';",
+    "import { initPlugin as initTines } from './tines_simulation';",
+    "import { TestSingleFileConnector } from './test_spec_connector';",
+    "",
+    "export const NAME = 'actions-FTS-external-service-simulators';",
+    ""
+   ]
+  },
+  {
+   "path": "x-pack/platform/test_plugins/response_ops/alerting_api_integration/actions_simulators/server/ms_exchage_server_simulation.ts",
+   "startLine": 37,
+   "endLine": 60,
+   "terms": [
+    "simulators",
+    "simulation",
+    "ops",
+    "com",
+    "integration",
+    "https"
+   ],
+   "blobOid": "c0218a16ce851fbcf146b03847b9f6443e2f1f58",
+   "snippet": [
+    "    ): Promise<IKibanaResponse<any>> {",
+    "      return jsonResponse(res, 200, {",
+    "        envelope: {",
+    "          from: 'bob@example.com',",
+    "          to: ['kibana-action-test@elastic.co'],",
+    "        },",
+    "        message: {",
+    "          from: { address: 'bob@example.com', name: '' },",
+    "          to: [",
+    "            {",
+    "              address: 'kibana-action-test@elastic.co',",
+    "              name: '',",
+    "            },",
+    "          ],",
+    "          cc: null,",
+    "          bcc: null,",
+    "          subject: 'email-subject',",
+    "          html: `<p>email-message</p>\\n<hr>\\n<p>This message was sent by Elastic. <a href=\\\"https://localhost:5601\\\">Go to Elastic</a>.</p>\\n`,",
+    "          text: 'email-message\\n\\n--\\n\\nThis message was sent by Elastic. [Go to Elastic](https://localhost:5601).',",
+    "          headers: {},",
+    "        },",
+    "      });",
+    "    }",
+    "  );"
+   ]
+  }
+ ]
+}

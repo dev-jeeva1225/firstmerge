@@ -4,8 +4,8 @@
  "repo": "jeremyckahn/chitchatter",
  "issue": 54,
  "title": "Private Rooms not working on Firefox on Android (but work on Brave mobile browser)",
- "commitSha": "a466014cb1fdd9100221709d23718c055d3ddc62",
- "createdAt": "2026-12-28T18:33:10.537273Z",
+ "commitSha": "0b186f62ead71a3f4ecca36e4fe2ea1aad7f124a",
+ "createdAt": "2026-12-29T03:45:43.904803Z",
  "files": [
   {
    "path": "playwright.config.ts",
@@ -47,46 +47,6 @@
    ]
   },
   {
-   "path": "scripts/tui-spike.ts",
-   "startLine": 15,
-   "endLine": 38,
-   "terms": [
-    "working",
-    "work",
-    "rooms",
-    "browser",
-    "join",
-    "other"
-   ],
-   "blobOid": "72ca110ffd9c852d4636d653cbcbf807bded64bb",
-   "snippet": [
-    " * Not yet working: peer discovery between two Node processes. The tracker",
-    " * socket reaches readyState OPEN but Trystero never reports a peer, so no",
-    " * WebRTC connection is established and no messages cross. That is a",
-    " * Trystero/node-datachannel interop gap underneath the transport rather than",
-    " * anything the core affects — the same code paths work in a browser, which the",
-    " * Playwright suite covers. Running it down means digging into Trystero's",
-    " * torrent strategy against node-datachannel's polyfill, and is left for",
-    " * whoever builds the real TUI.",
-    " *",
-    " * The headlessness of the core itself is proven independently of this script,",
-    " * and without that caveat, by the `core` Vitest project:",
-    " * `npx vitest run --project core` runs the full protocol between several",
-    " * clients over InMemoryTransport with `environment: 'node'` and no DOM.",
-    " *",
-    " * Run it with:",
-    " *",
-    " *   npm run spike:tui -- <room-id>",
-    " *",
-    " * then open http://localhost:3000/public/<room-id> in a browser (`npm run dev`)",
-    " * and type in both. Point it at a local tracker with",
-    " * CHITCHATTER_TRACKER_URL=ws://localhost:8000 to match `npm run dev`.",
-    " */",
-    "import { createInterface } from 'node:readline/promises'",
-    "import { stdin, stdout } from 'node:process'"
-   ]
-  },
-  {
    "path": "src/models/settingsLocation.ts",
    "startLine": 7,
    "endLine": 30,
@@ -124,6 +84,46 @@
     "   * another's, so nothing is kept.",
     "   */",
     "  EPHEMERAL = 'ephemeral',"
+   ]
+  },
+  {
+   "path": "scripts/tui-spike.ts",
+   "startLine": 5,
+   "endLine": 28,
+   "terms": [
+    "browser",
+    "join",
+    "other",
+    "cannot",
+    "see",
+    "same"
+   ],
+   "blobOid": "72842dd8b907afb1c47eda13e241d34be9e6babe",
+   "snippet": [
+    " * outside a browser: it builds a real ChatRoom over the real TrysteroTransport",
+    " * and runs the whole chat protocol without importing a line of React, MUI or",
+    " * DOM code.",
+    " *",
+    " * Two of these in the same room exchange messages with each other and with a",
+    " * browser tab. `scripts/tui-spike.test.ts` covers the former and",
+    " * `e2e/tests/tui-spike.test.ts` the latter.",
+    " *",
+    " * The headlessness of the core itself is proven independently of this script",
+    " * by the `core` Vitest project:",
+    " * `npx vitest run --project core` runs the full protocol between several",
+    " * clients over InMemoryTransport with `environment: 'node'` and no DOM.",
+    " *",
+    " * Run it with:",
+    " *",
+    " *   npm run spike:tui -- <room-id>",
+    " *",
+    " * then open http://localhost:3000/public/<room-id> in a browser (`npm run dev`)",
+    " * and type in both. To chat with another instance of the web app, name it:",
+    " *",
+    " *   npm run spike:tui -- <room-id> --url https://chitchatter.im",
+    " *",
+    " * Point it at a local tracker with",
+    " * CHITCHATTER_TRACKER_URL=ws://localhost:8000 to match `npm run dev`. Set"
    ]
   }
  ]

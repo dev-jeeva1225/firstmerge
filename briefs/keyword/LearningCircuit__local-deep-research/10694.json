@@ -4,13 +4,13 @@
  "repo": "LearningCircuit/local-deep-research",
  "issue": 10694,
  "title": "test(wikinews): the publication-month live test pins live ranking and a single search page; the month names are a further hard-coded copy",
- "commitSha": "5dd219ff2c576d0c64990548d90475ecbdff2b2a",
- "createdAt": "2026-12-28T19:48:30.248407Z",
+ "commitSha": "61a3a9a6727f8dbacef7e6a4743a0032cf8f04b6",
+ "createdAt": "2026-12-29T03:46:12.413411Z",
  "files": [
   {
    "path": "src/local_deep_research/web_search_engines/engines/search_engine_wikinews.py",
-   "startLine": 159,
-   "endLine": 182,
+   "startLine": 165,
+   "endLine": 188,
    "terms": [
     "sroffset",
     "mediawiki",
@@ -19,7 +19,7 @@
     "dated",
     "months"
    ],
-   "blobOid": "06193ec73ee9b9d0d423483813ccd9f04da24197",
+   "blobOid": "54624e2de6637b37414b08ae39a4886db56a182c",
    "snippet": [
     "# nor reset the run; a successful content request or a collected article",
     "# resets it.",

@@ -4,8 +4,8 @@
  "repo": "LearningCircuit/local-deep-research",
  "issue": 11946,
  "title": "test_standalone_identifier_search misses copied arXiv citations split across lines",
- "commitSha": "5dd219ff2c576d0c64990548d90475ecbdff2b2a",
- "createdAt": "2026-12-28T19:48:14.261279Z",
+ "commitSha": "61a3a9a6727f8dbacef7e6a4743a0032cf8f04b6",
+ "createdAt": "2026-12-29T03:46:01.847598Z",
  "files": [
   {
    "path": ".pre-commit-hooks/check-email-domains.py",
@@ -49,8 +49,8 @@
   },
   {
    "path": "src/local_deep_research/research_library/downloaders/arxiv.py",
-   "startLine": 311,
-   "endLine": 334,
+   "startLine": 315,
+   "endLine": 338,
    "terms": [
     "unversioned",
     "cells",
@@ -59,7 +59,7 @@
     "term",
     "xiv"
    ],
-   "blobOid": "002dd02469e262ccf20206f098ae3a269030bf18",
+   "blobOid": "05c8d0cac84540c6c3ec4d2ab86571d9d32d62ea",
    "snippet": [
     "                    if revision",
     "                    else None,",
@@ -92,14 +92,14 @@
    "startLine": 13,
    "endLine": 36,
    "terms": [
-    "uppercase",
     "cite",
+    "uppercase",
     "ar",
     "prefixes",
     "cases",
     "preserves"
    ],
-   "blobOid": "72f1690a2c60258dddebb8ab91270e34dfbc265b",
+   "blobOid": "49380fc697b30381657172a0154f2bf31f0f4d97",
    "snippet": [
     "from markdown_it.rules_block.state_block import StateBlock",
     "from markdown_it.token import Token",

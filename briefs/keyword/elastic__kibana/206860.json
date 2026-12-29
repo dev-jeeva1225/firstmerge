@@ -1,0 +1,116 @@
+{
+ "schemaVersion": 1,
+ "kind": "keyword",
+ "repo": "elastic/kibana",
+ "issue": 206860,
+ "title": "[ResponseOps] delete old docs in x-pack/platform/plugins/shared/rule_registry/docs",
+ "commitSha": "85924c56ce9f01dd84bb5860c359ce9c98eb946a",
+ "createdAt": "2026-12-29T04:09:09.731944Z",
+ "files": [
+  {
+   "path": "packages/kbn-relocate/constants.ts",
+   "startLine": 96,
+   "endLine": 104,
+   "terms": [
+    "sustainable",
+    "architecture",
+    "github",
+    "files",
+    "com",
+    "been"
+   ],
+   "blobOid": "69d066b501027b2dee274d4c4f0c8614ba7ce70a",
+   "snippet": [
+    "> [!NOTE]",
+    "> * This PR has been auto-generated.",
+    "> * Any manual contributions will be lost if the 'relocate' script is re-run.",
+    "> * Try to obtain the missing reviews / approvals before applying manual fixes, and/or keep your changes in a .patch / git stash.",
+    "> * Please use [#sustainable_kibana_architecture](https://elastic.slack.com/archives/C07TCKTA22E) Slack channel for feedback.",
+    "",
+    "Are you trying to rebase this PR to solve merge conflicts? Please follow the steps describe [here](https://elastic.slack.com/archives/C07TCKTA22E/p1734019532879269?thread_ts=1734019339.935419&cid=C07TCKTA22E).",
+    "",
+    "`;"
+   ]
+  },
+  {
+   "path": "packages/kbn-generate/src/commands/codeowners_command.ts",
+   "startLine": 41,
+   "endLine": 64,
+   "terms": [
+    "old",
+    "longer",
+    "github",
+    "files",
+    "com",
+    "main"
+   ],
+   "blobOid": "4c73460caddb7fc0e390d0df871f40bc1610db99",
+   "snippet": [
+    "####",
+    "`;",
+    "",
+    "const ULTIMATE_PRIORITY_KIBANAMACHINE = `",
+    "# See https://github.com/elastic/kibana/pull/199404",
+    "# Prevent backport assignments",
+    "* @kibanamachine",
+    "`;",
+    "",
+    "const ULTIMATE_PRIORITY_RULES =",
+    "  kibanaPackageJson.branch === 'main'",
+    "    ? ULTIMATE_PRIORITY_RULES_COMMENT",
+    "    : ULTIMATE_PRIORITY_RULES_COMMENT + ULTIMATE_PRIORITY_KIBANAMACHINE;",
+    "",
+    "export const CodeownersCommand: GenerateCommand = {",
+    "  name: 'codeowners',",
+    "  description: 'Update the codeowners file based on the package manifest files',",
+    "  usage: 'node scripts/generate codeowners [--clean-empty]',",
+    "  flags: {",
+    "    boolean: ['clean-empty'],",
+    "    help: `",
+    "      --clean-empty  Remove entries from the overrides section whose path no longer exists in the repo",
+    "    `,",
+    "  },"
+   ]
+  },
+  {
+   "path": "src/platform/packages/shared/kbn-kibana-utils-browser/src/state_sync/index.ts",
+   "startLine": 10,
+   "endLine": 33,
+   "terms": [
+    "tree",
+    "github",
+    "com",
+    "main",
+    "https",
+    "docs"
+   ],
+   "blobOid": "76095990a6adcca6f77bf7e64cb7da869bca6738",
+   "snippet": [
+    "/**",
+    " * State syncing utilities are a set of helpers for syncing your application state",
+    " * with browser URL or browser storage.",
+    " *",
+    " * They are designed to work together with {@link https://github.com/elastic/kibana/tree/main/src/platform/plugins/shared/kibana_utils/docs/state_containers | state containers}. But state containers are not required.",
+    " *",
+    " * State syncing utilities include:",
+    " *",
+    " * *{@link syncState} util which:",
+    " *   * Subscribes to state changes and pushes them to state storage.",
+    " *   * Optionally subscribes to state storage changes and pushes them to state.",
+    " *   * Two types of storages compatible with `syncState`:",
+    " *   * {@link IKbnUrlStateStorage} - Serializes state and persists it to URL's query param in rison or hashed format.",
+    " * Listens for state updates in the URL and pushes them back to state.",
+    " *   * {@link ISessionStorageStateStorage} - Serializes state and persists it to browser storage.",
+    " *",
+    " * Refer {@link https://github.com/elastic/kibana/tree/main/src/platform/plugins/shared/kibana_utils/docs/state_sync | here} for a complete guide and examples.",
+    " * @packageDocumentation",
+    " */",
+    "",
+    "export type {",
+    "  IKbnUrlStateStorage,",
+    "  ISessionStorageStateStorage,",
+    "  IStateStorage,"
+   ]
+  }
+ ]
+}

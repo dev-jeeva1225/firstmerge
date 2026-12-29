@@ -1,0 +1,115 @@
+{
+ "schemaVersion": 1,
+ "kind": "keyword",
+ "repo": "elastic/kibana",
+ "issue": 138547,
+ "title": "[Home] Disable sample data actions for non-privileged users",
+ "commitSha": "85924c56ce9f01dd84bb5860c359ce9c98eb946a",
+ "createdAt": "2026-12-29T04:09:34.961623Z",
+ "files": [
+  {
+   "path": "x-pack/platform/plugins/shared/maps/server/plugin.ts",
+   "startLine": 108,
+   "endLine": 131,
+   "terms": [
+    "ecommerce",
+    "web",
+    "home",
+    "deprecated",
+    "sample",
+    "com"
+   ],
+   "blobOid": "dd18c3d31a642e4d09c0ab66756fdceb83f5eb06",
+   "snippet": [
+    "        openTOCDetails: [],",
+    "      },",
+    "    });",
+    "",
+    "    home.sampleData.addSavedObjectsToSampleDataset('logs', getWebLogsSavedObjects());",
+    "    home.sampleData.addAppLinksToSampleDataset('logs', [",
+    "      {",
+    "        sampleObject: {",
+    "          type: MAP_SAVED_OBJECT_TYPE,",
+    "          id: 'de71f4f0-1902-11e9-919b-ffe5949a18d2',",
+    "        },",
+    "        getPath: getFullPath,",
+    "        label: sampleDataLinkLabel,",
+    "        icon: 'map',",
+    "      },",
+    "    ]);",
+    "    home.sampleData.replacePanelInSampleDatasetDashboard({",
+    "      sampleDataId: 'logs',",
+    "      dashboardId: 'edf84fe0-e1a0-11e7-b6d5-4dc382ef7f5b',",
+    "      oldEmbeddableId: '06cf9c40-9ee8-11e7-8711-e7a007dcef99',",
+    "      embeddableId: 'de71f4f0-1902-11e9-919b-ffe5949a18d2',",
+    "      embeddableType: MAP_SAVED_OBJECT_TYPE,",
+    "      embeddableConfig: {",
+    "        isLayerTOCOpen: false,"
+   ]
+  },
+  {
+   "path": "x-pack/platform/packages/shared/agent-builder-dashboards/kbn-evals-suite-agent-builder-dashboards/evals/dashboards/datasets/creation.ts",
+   "startLine": 48,
+   "endLine": 55,
+   "terms": [
+    "images",
+    "png",
+    "web",
+    "home",
+    "sample",
+    "screen"
+   ],
+   "blobOid": "4bb0904e10e2a2e6fd1be09946b74d5c27540bf9",
+   "snippet": [
+    "    },",
+    "  }),",
+    "  dashboardExample({",
+    "    question:",
+    "      \"Create a dashboard using kibana_sample_data_logs with a header at the top showing our logo from https://www.elastic.co/static-res/images/elastic-logo-200.png and the title 'Web traffic', and below it a panel showing requests over time.\",",
+    "    structure: { panelKinds: { markdown: 1, custom_content: 0, xy: 1 } },",
+    "  }),",
+    "];"
+   ]
+  },
+  {
+   "path": "src/platform/packages/shared/kbn-synthtrace/src/scenarios/helpers/digital_experience_apps.ts",
+   "startLine": 71,
+   "endLine": 94,
+   "terms": [
+    "52",
+    "img",
+    "images",
+    "flight",
+    "web",
+    "sets"
+   ],
+   "blobOid": "96c136df9eb9bae07fabf5a28cf351e3969a7126",
+   "snippet": [
+    "   * it before, and it takes `weightAfterDeploy` of them after.",
+    "   */",
+    "  deployedMidRun?: boolean;",
+    "  /**",
+    "   * The version's share of the sessions once the deploy happened, relative to the other versions'.",
+    "   * Its `weight` when unset.",
+    "   */",
+    "  weightAfterDeploy?: number;",
+    "}",
+    "",
+    "/** What a variant of a feature flag changes in the app for the sessions that get it. */",
+    "export interface DigitalExperienceFlagEffect {",
+    "  /** Resources every full page load loads on top of the site's, like the script of a third party. */",
+    "  resources?: readonly EdotBrowserResource[];",
+    "  /** Uncaught exceptions that clicking an element throws, by the element's CSS selector. */",
+    "  clickExceptions?: Readonly<Record<string, readonly EdotBrowserRatedException[]>>;",
+    "  /** Multiplies the app's LCP. */",
+    "  lcpFactor?: number;",
+    "  /** Multiplies the app's INP. */",
+    "  inpFactor?: number;",
+    "}",
+    "",
+    "/** A feature flag of the app, with what each of its variants changes, if anything. */",
+    "export interface DigitalExperienceFeatureFlag extends FeatureFlag {"
+   ]
+  }
+ ]
+}

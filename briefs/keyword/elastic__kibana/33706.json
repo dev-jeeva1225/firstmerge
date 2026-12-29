@@ -1,0 +1,119 @@
+{
+ "schemaVersion": 1,
+ "kind": "keyword",
+ "repo": "elastic/kibana",
+ "issue": 33706,
+ "title": "Add API integration tests for Logstash Monitoring APIs",
+ "commitSha": "85924c56ce9f01dd84bb5860c359ce9c98eb946a",
+ "createdAt": "2026-12-29T04:16:42.170977Z",
+ "files": [
+  {
+   "path": "x-pack/platform/plugins/private/monitoring/server/lib/elasticsearch/nodes/lookups.ts",
+   "startLine": 6,
+   "endLine": 29,
+   "terms": [
+    "master",
+    "currently",
+    "github",
+    "monitoring",
+    "com",
+    "https"
+   ],
+   "blobOid": "04c051812047f33edcd89d6e9404f9aa0a967d00",
+   "snippet": [
+    " */",
+    "",
+    "/*",
+    " * Note: currently only `node` and `master` are supported due to",
+    " * https://github.com/elastic/x-pack-kibana/issues/608",
+    " */",
+    "",
+    "import { i18n } from '@kbn/i18n';",
+    "",
+    "export const nodeTypeClass = {",
+    "  invalid: 'warning',",
+    "  node: 'storage',",
+    "  master: 'starFill',",
+    "  master_only: 'star',",
+    "  data: 'database',",
+    "  client: 'readOnly',",
+    "};",
+    "",
+    "export const nodeTypeLabel = {",
+    "  invalid: i18n.translate('xpack.monitoring.es.nodeType.invalidNodeLabel', {",
+    "    defaultMessage: 'Invalid Node',",
+    "  }),",
+    "  node: i18n.translate('xpack.monitoring.es.nodeType.nodeLabel', {",
+    "    defaultMessage: 'Node',"
+   ]
+  },
+  {
+   "path": "x-pack/platform/plugins/private/monitoring/public/application/pages/logstash/logstash_template.tsx",
+   "startLine": 76,
+   "endLine": 87,
+   "terms": [
+    "logstash",
+    "github",
+    "monitoring",
+    "com",
+    "https",
+    "add"
+   ],
+   "blobOid": "a025871d93dfd4b6d2dcd21c38522d5a3936f0d1",
+   "snippet": [
+    "    }",
+    "  }",
+    "",
+    "  if (pipelineVersions && pipelineVersions.length) {",
+    "    // todo add this in: https://github.com/elastic/kibana/blob/4584a8b570402aa07832cf3e5b520e5d2cfa7166/x-pack/plugins/monitoring/public/directives/main/index.js#L36, https://github.com/elastic/kibana/blob/c07a512e4647a40d8e891eb24f5912783b561fba/x-pack/plugins/monitoring/public/directives/main/ind",
+    "    // tabs.push({",
+    "    //   id: 'dropdown-elm',",
+    "    // })",
+    "  }",
+    "",
+    "  return <PageTemplate {...props} tabs={tabs} product=\"logstash\" />;",
+    "};"
+   ]
+  },
+  {
+   "path": "packages/kbn-failed-test-reporter-cli/flaky_test_issues/test_fixtures.ts",
+   "startLine": 172,
+   "endLine": 195,
+   "terms": [
+    "issue",
+    "github",
+    "tests",
+    "com",
+    "https",
+    "kibana"
+   ],
+   "blobOid": "6650141bab18789cbf04cda32d5044514a842629",
+   "snippet": [
+    "});",
+    "",
+    "export const githubIssue = (overrides: Partial<GithubIssue> & { number: number }): GithubIssue => ({",
+    "  id: 1000 + overrides.number,",
+    "  html_url: `https://github.com/elastic/kibana/issues/${overrides.number}`,",
+    "  node_id: `node-${overrides.number}`,",
+    "  title: `Issue #${overrides.number}`,",
+    "  labels: [],",
+    "  body: '',",
+    "  state: 'open',",
+    "  ...overrides,",
+    "});",
+    "",
+    "/** A suite issue about every suite of a file: `flaky-test-suite` metadata without a suite title. */",
+    "export const fileWideIssue = (",
+    "  number: number,",
+    "  overrides: Partial<GithubIssue> & { filePath?: string; framework?: string } = {}",
+    "): GithubIssue => {",
+    "  const { filePath = SUITE_PATH, framework = 'playwright', ...issue } = overrides;",
+    "  return githubIssue({",
+    "    number,",
+    "    title: `Flaky Scout suite: ${filePath}`,",
+    "    body: updateIssueMetadata(",
+    "      'Filed for the whole file',"
+   ]
+  }
+ ]
+}

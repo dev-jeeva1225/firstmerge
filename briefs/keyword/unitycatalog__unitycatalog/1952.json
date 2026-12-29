@@ -4,9 +4,49 @@
  "repo": "unitycatalog/unitycatalog",
  "issue": 1952,
  "title": "[UI] BugBash and road to Deprecation of the 1.0 UI.",
- "commitSha": "d82e6479be3860e98ebac04b54d6e4e9e169fcda",
- "createdAt": "2026-12-28T18:31:51.605233Z",
+ "commitSha": "5f259af17c08c644371419ff516423f480cbcea2",
+ "createdAt": "2026-12-29T03:45:36.489805Z",
  "files": [
+  {
+   "path": "server/src/main/java/io/unitycatalog/server/migrate/SchemaMigrator.java",
+   "startLine": 421,
+   "endLine": 444,
+   "terms": [
+    "console",
+    "steps",
+    "db",
+    "go",
+    "cases",
+    "running"
+   ],
+   "blobOid": "eced6f9baf7498fa30412969739a668e176243f9",
+   "snippet": [
+    "  }",
+    "",
+    "  /**",
+    "   * H2's run lock holds only within this process, because it opens a database file in one process.",
+    "   * Its server mode lets several processes open the database, so they could run steps twice at",
+    "   * once. Read from the configuration, before any connection: the connection's URL leaves {@code",
+    "   * AUTO_SERVER} out.",
+    "   */",
+    "  private static void refuseH2ServerMode(HikariConfig config) {",
+    "    Properties driver = config.getDataSourceProperties();",
+    "    // Hikari uses the data source class's URL when it has a class; check both URLs.",
+    "    for (String url : new String[] {config.getJdbcUrl(), property(driver, \"url\")}) {",
+    "      String lower = url == null ? \"\" : url.toLowerCase(Locale.ROOT);",
+    "      if (lower.contains(\":h2:\")",
+    "          && (lower.contains(\":h2:tcp:\")",
+    "              || lower.contains(\":h2:ssl:\")",
+    "              || isOn(setting(lower, \"auto_server\"))",
+    "              || isOn(property(driver, \"auto_server\")))) {",
+    "        throw new IllegalStateException(",
+    "            \"H2 in server mode is not supported: the schema migration needs one server per H2\"",
+    "                + \" file. Use a jdbc:h2:file: URL without AUTO_SERVER.\");",
+    "      }",
+    "    }",
+    "  }"
+   ]
+  },
   {
    "path": "connectors/spark/src/main/scala/io/unitycatalog/spark/UCSingleCatalog.scala",
    "startLine": 337,
@@ -14,8 +54,8 @@
    "terms": [
     "capabilities",
     "formats",
-    "look",
     "go",
+    "look",
     "parquet",
     "testing"
    ],
@@ -48,53 +88,13 @@
    ]
   },
   {
-   "path": "server/src/main/java/io/unitycatalog/server/migrate/SchemaMigrator.java",
-   "startLine": 410,
-   "endLine": 433,
-   "terms": [
-    "console",
-    "steps",
-    "db",
-    "go",
-    "cases",
-    "running"
-   ],
-   "blobOid": "c5417162e1c20ee23df40fde731d75470aaf1593",
-   "snippet": [
-    "  }",
-    "",
-    "  /**",
-    "   * H2's run lock holds only within this process, because it opens a database file in one process.",
-    "   * Its server mode lets several processes open the database, so they could run steps twice at",
-    "   * once. Read from the configuration, before any connection: the connection's URL leaves {@code",
-    "   * AUTO_SERVER} out.",
-    "   */",
-    "  private static void refuseH2ServerMode(HikariConfig config) {",
-    "    Properties driver = config.getDataSourceProperties();",
-    "    // Hikari uses the data source class's URL when it has a class; check both URLs.",
-    "    for (String url : new String[] {config.getJdbcUrl(), property(driver, \"url\")}) {",
-    "      String lower = url == null ? \"\" : url.toLowerCase(Locale.ROOT);",
-    "      if (lower.contains(\":h2:\")",
-    "          && (lower.contains(\":h2:tcp:\")",
-    "              || lower.contains(\":h2:ssl:\")",
-    "              || isOn(setting(lower, \"auto_server\"))",
-    "              || isOn(property(driver, \"auto_server\")))) {",
-    "        throw new IllegalStateException(",
-    "            \"H2 in server mode is not supported: the schema migration needs one server per H2\"",
-    "                + \" file. Use a jdbc:h2:file: URL without AUTO_SERVER.\");",
-    "      }",
-    "    }",
-    "  }"
-   ]
-  },
-  {
    "path": "server/src/main/java/io/unitycatalog/server/utils/ServerProperties.java",
    "startLine": 341,
    "endLine": 364,
    "terms": [
     "deprecation",
-    "look",
     "db",
+    "look",
     "environment",
     "work",
     "running"

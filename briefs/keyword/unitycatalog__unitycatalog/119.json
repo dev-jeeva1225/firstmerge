@@ -4,13 +4,13 @@
  "repo": "unitycatalog/unitycatalog",
  "issue": 119,
  "title": "`bin` files do not check if there are any changes to the source code",
- "commitSha": "d82e6479be3860e98ebac04b54d6e4e9e169fcda",
- "createdAt": "2026-12-28T18:31:51.923680Z",
+ "commitSha": "5f259af17c08c644371419ff516423f480cbcea2",
+ "createdAt": "2026-12-29T03:45:36.871383Z",
  "files": [
   {
    "path": "server/src/main/java/io/unitycatalog/server/migrate/SchemaMigrator.java",
-   "startLine": 681,
-   "endLine": 704,
+   "startLine": 692,
+   "endLine": 715,
    "terms": [
     "steps",
     "folder",
@@ -19,7 +19,7 @@
     "running",
     "those"
    ],
-   "blobOid": "c5417162e1c20ee23df40fde731d75470aaf1593",
+   "blobOid": "eced6f9baf7498fa30412969739a668e176243f9",
    "snippet": [
     "    }",
     "  }",
@@ -59,7 +59,7 @@
     "folder",
     "bin"
    ],
-   "blobOid": "4ec4a8569dc9a75dac0c5cda30c457daa8525ad9",
+   "blobOid": "6eb877fb8ec3fe120a2c7b02ceb37e762d668499",
    "snippet": [
     "Run the sbt test suites in parallel forked JVMs (see project/TestParallelization.scala).",
     "",
@@ -67,6 +67,7 @@
     "    dev/run-tests.py                                  # same tests as `build/sbt test`",
     "    dev/run-tests.py server/test cli/test             # specific sbt commands",
     "    dev/run-tests.py \"server/testOnly *Catalog*\"",
+    "    dev/run-tests.py testAllDatabases                 # on H2, PostgreSQL and MySQL at once",
     "    dev/run-tests.py -p 8                             # at most 8 concurrent test JVMs",
     "    dev/run-tests.py --jvm-heap 4g                    # max heap of each test JVM",
     "    dev/run-tests.py -v                               # stream the full sbt output",
@@ -83,8 +84,7 @@
     "import argparse",
     "import csv",
     "import glob",
-    "import os",
-    "import re"
+    "import os"
    ]
   },
   {

@@ -4,8 +4,8 @@
  "repo": "LearningCircuit/local-deep-research",
  "issue": 6636,
  "title": "test: deflake sibling wall-clock perf-budget tests (pubmed / sqlcipher / alembic)",
- "commitSha": "5dd219ff2c576d0c64990548d90475ecbdff2b2a",
- "createdAt": "2026-12-28T19:48:27.008077Z",
+ "commitSha": "61a3a9a6727f8dbacef7e6a4743a0032cf8f04b6",
+ "createdAt": "2026-12-29T03:46:09.778571Z",
  "files": [
   {
    "path": "src/local_deep_research/database/sqlcipher_utils.py",
@@ -19,7 +19,7 @@
     "consider",
     "assert"
    ],
-   "blobOid": "6b3e6a82ccdf0c0ca9e2a547a8217d137910fbff",
+   "blobOid": "bdd135701be88b3e18ba1543464b6b1f5096bd43",
    "snippet": [
     "    return _BUSY_TIMEOUT_PRAGMA.format(timeout_ms)",
     "",
@@ -99,7 +99,7 @@
     "took",
     "elapsed"
    ],
-   "blobOid": "ebcfaabd6b7f3084f0799a2723094cf056448360",
+   "blobOid": "116c3319593c79b1bd4cfaf59592dbb0bdd80d28",
    "snippet": [
     "    MAX_USERNAME_LENGTH,",
     "    get_account_lockout_manager,",

@@ -4,8 +4,8 @@
  "repo": "LearningCircuit/local-deep-research",
  "issue": 6303,
  "title": "coverage: include supported research strategies in the measured source",
- "commitSha": "5dd219ff2c576d0c64990548d90475ecbdff2b2a",
- "createdAt": "2026-12-28T19:48:33.449343Z",
+ "commitSha": "61a3a9a6727f8dbacef7e6a4743a0032cf8f04b6",
+ "createdAt": "2026-12-29T03:46:13.719641Z",
  "files": [
   {
    "path": "src/local_deep_research/constants.py",
@@ -19,7 +19,7 @@
     "lightweight",
     "learning"
    ],
-   "blobOid": "cc1677fbac5fd6586c71809e1cf0eb0b68110a1b",
+   "blobOid": "512201cdb0c10530894ee64d881282d946442a43",
    "snippet": [
     "from enum import StrEnum",
     "from typing import Dict, List",
@@ -89,8 +89,8 @@
   },
   {
    "path": "src/local_deep_research/web/routers/api_v1.py",
-   "startLine": 287,
-   "endLine": 310,
+   "startLine": 320,
+   "endLine": 343,
    "terms": [
     "advertises",
     "advertised",
@@ -99,7 +99,7 @@
     "omits",
     "specifically"
    ],
-   "blobOid": "1163fb2cddad7e32846d3a07486c7a10d1315010",
+   "blobOid": "0b3490e81b85cee91cacf66d0cceee628fc665f0",
    "snippet": [
     "#   caller-supplied value can reach that ``setdefault`` at all.",
     "#   ``AdvancedSearchSystem.__init__`` logs",

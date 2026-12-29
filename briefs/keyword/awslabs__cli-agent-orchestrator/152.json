@@ -4,8 +4,8 @@
  "repo": "awslabs/cli-agent-orchestrator",
  "issue": 152,
  "title": "[feat] Non-interactive / headless mode for containerized deployments",
- "commitSha": "e40a70b9648b83728cf72aba3374203431cd4d0d",
- "createdAt": "2026-12-28T18:32:00.360390Z",
+ "commitSha": "5d731c5b2d99ded0cebeaa6b03f36247b91e11f0",
+ "createdAt": "2026-12-29T03:45:41.939030Z",
  "files": [
   {
    "path": "src/cli_agent_orchestrator/providers/cursor_cli.py",
@@ -59,7 +59,7 @@
     "containerized",
     "cl"
    ],
-   "blobOid": "7d5661737f011f82ae426cedb78706f609d457bf",
+   "blobOid": "d41cc606ff5936460c5e9d51b2a72ab03875d340",
    "snippet": [
     "- KiroCliProvider: For Kiro CLI (kiro-cli chat)",
     "- ClaudeCodeProvider: For Claude Code (claude)",

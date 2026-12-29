@@ -4,22 +4,22 @@
  "repo": "optiland/optiland",
  "issue": 1056,
  "title": "Add first-order tolerance sensitivities from a single Jacobian",
- "commitSha": "e85a39ad5d623fa96f89085088ba874927842e6d",
- "createdAt": "2026-12-28T19:44:49.315016Z",
+ "commitSha": "79fb5291cf3aac5b8b839e620aa195003b09be03",
+ "createdAt": "2026-12-29T03:45:55.361863Z",
  "files": [
   {
    "path": "optiland/tolerancing/sensitivity_analysis.py",
-   "startLine": 176,
-   "endLine": 199,
+   "startLine": 189,
+   "endLine": 212,
    "terms": [
     "rangesampler",
     "sweep",
     "sensitivityanalysis",
     "modify",
-    "sampler",
-    "compensators"
+    "compensation",
+    "sampler"
    ],
-   "blobOid": "3101815ba846bdc6ad80c6bb962726abf8f96d49",
+   "blobOid": "81e9d195ac4608af94561ceab6c013584a08a457",
    "snippet": [
     "    def get_results(self):",
     "        \"\"\"Returns the results of the sensitivity analysis.",
@@ -49,17 +49,17 @@
   },
   {
    "path": "optiland/tolerancing/monte_carlo.py",
-   "startLine": 37,
-   "endLine": 60,
+   "startLine": 41,
+   "endLine": 64,
    "terms": [
     "heatmap",
+    "exceptions",
     "sweeps",
     "sensitivityanalysis",
     "tested",
-    "modify",
-    "wait"
+    "modify"
    ],
-   "blobOid": "0e3b0c69f0394d93a99be8d259875258847b5ca9",
+   "blobOid": "26171322a37b662db1fa9c51689f3602f1b5b336",
    "snippet": [
     "",
     "class MonteCarlo:",

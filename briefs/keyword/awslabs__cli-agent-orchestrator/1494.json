@@ -4,8 +4,8 @@
  "repo": "awslabs/cli-agent-orchestrator",
  "issue": 1494,
  "title": "Inbox submit recovery: add a composer reader for the providers that have none (#78 follow-up)",
- "commitSha": "e40a70b9648b83728cf72aba3374203431cd4d0d",
- "createdAt": "2026-12-28T18:32:02.136692Z",
+ "commitSha": "5d731c5b2d99ded0cebeaa6b03f36247b91e11f0",
+ "createdAt": "2026-12-29T03:45:42.982647Z",
  "files": [
   {
    "path": "src/cli_agent_orchestrator/constants.py",
@@ -59,7 +59,7 @@
     "captures",
     "transcript"
    ],
-   "blobOid": "7d5661737f011f82ae426cedb78706f609d457bf",
+   "blobOid": "d41cc606ff5936460c5e9d51b2a72ab03875d340",
    "snippet": [
     "\"\"\"Base provider interface for CLI tool abstraction.",
     "",
@@ -99,7 +99,7 @@
     "captures",
     "delay"
    ],
-   "blobOid": "d8555531387d9b7eca9c10379fd405c0de1ceb94",
+   "blobOid": "500602fa0c3a6f91583baf4c6f0f134c8d14cf80",
    "snippet": [
     "    \"\"\"The stored text, with a note in front when the message is late (issue #1904).",
     "",

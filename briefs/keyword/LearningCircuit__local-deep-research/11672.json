@@ -4,22 +4,22 @@
  "repo": "LearningCircuit/local-deep-research",
  "issue": 11672,
  "title": "test_chat_report_content_refactor.js stops the Chat welcome check at a removed icon",
- "commitSha": "5dd219ff2c576d0c64990548d90475ecbdff2b2a",
- "createdAt": "2026-12-28T19:48:17.442172Z",
+ "commitSha": "61a3a9a6727f8dbacef7e6a4743a0032cf8f04b6",
+ "createdAt": "2026-12-29T03:46:04.490252Z",
  "files": [
   {
    "path": "src/local_deep_research/web/static/js/components/chat.js",
-   "startLine": 1587,
-   "endLine": 1610,
+   "startLine": 1595,
+   "endLine": 1618,
    "terms": [
     "welcome",
     "suggestion",
-    "screen",
     "buttons",
+    "screen",
     "signed",
     "heading"
    ],
-   "blobOid": "ec43cb7ce5626996ec6982e4b0103fc54985e030",
+   "blobOid": "e55434c5fd3e11c21676ecd5de5e13322bbe7062",
    "snippet": [
     "    /**",
     "     * Create a step message element (used both live and from DB).",
@@ -49,8 +49,8 @@
   },
   {
    "path": "src/local_deep_research/web/static/js/components/logpanel.js",
-   "startLine": 1014,
-   "endLine": 1037,
+   "startLine": 1023,
+   "endLine": 1046,
    "terms": [
     "throws",
     "buttons",
@@ -59,7 +59,7 @@
     "review",
     "least"
    ],
-   "blobOid": "0efcc208eb1d4ad250b42d93e9aca32c96bad519",
+   "blobOid": "dd69e2f52494200b64276d97ed8b8fc0a1326476",
    "snippet": [
     "                    // If socket events populated logs while this fetch was",
     "                    // in flight, don't clobber them with the empty placeholder.",
@@ -96,8 +96,8 @@
     "omits",
     "heading",
     "icon",
-    "hidden",
-    "button"
+    "button",
+    "hidden"
    ],
    "blobOid": "1d7858cd0e38e89d5957ff36482a477981035a60",
    "snippet": [

@@ -4,8 +4,8 @@
  "repo": "bazel-contrib/rules_python",
  "issue": 3633,
  "title": "Loading rules_python should not depend on known python versions",
- "commitSha": "397ed52befa783b5a7fe534f3071f611d078592b",
- "createdAt": "2026-12-28T19:59:59.000565Z",
+ "commitSha": "c63860a08e5cdbe94e24c23ac70b8976ba1abc61",
+ "createdAt": "2026-12-29T03:46:47.736753Z",
  "files": [
   {
    "path": "python/private/stage2_bootstrap_template.py",
@@ -13,9 +13,9 @@
    "endLine": 629,
    "terms": [
     "likely",
-    "analysis",
     "due",
     "loading",
+    "analysis",
     "depend",
     "report"
    ],
@@ -45,6 +45,46 @@
     "def _add_site_packages(site_packages):",
     "    if sys.prefix != sys.base_prefix:",
     "        venv_root = sys.prefix + os.sep"
+   ]
+  },
+  {
+   "path": "dev/buildkite/verify_release_artifacts.py",
+   "startLine": 202,
+   "endLine": 225,
+   "terms": [
+    "toolchains",
+    "analysis",
+    "extensions",
+    "86",
+    "dictionary",
+    "x86"
+   ],
+   "blobOid": "b702105e4add64c176059e7717184ccc7beca7d7",
+   "snippet": [
+    "        repo_root / \".bazelversion\",",
+    "        staged_consumer / \".bazelversion\",",
+    "    )",
+    "",
+    "    # Expose every manifest-generated toolchain repo via apparent repo names so",
+    "    # `--nobuild` analyzes all platform toolchains and verifies every file URI",
+    "    # and SHA-256 without hardcoding Bzlmod canonical repo separators.",
+    "    toolchain_repos = [f\"rules_python_{name}_toolchain\" for name in entry_names]",
+    "    use_repo_args = \"\\n\".join(",
+    "        f'    \"{repo}\",' for repo in (\"rules_python_tools\", *toolchain_repos)",
+    "    )",
+    "    consumer_module = staged_consumer / \"MODULE.bazel\"",
+    "    consumer_module.write_text(",
+    "        consumer_module.read_text(encoding=\"utf-8\")",
+    "        + \"\\n_verify_config = use_extension(\"",
+    "        '\"@rules_python//python/extensions:config.bzl\", \"config\")\\n'",
+    "        f\"use_repo(\\n    _verify_config,\\n{use_repo_args}\\n)\\n\",",
+    "        encoding=\"utf-8\",",
+    "    )",
+    "    return staged_rules_python, staged_consumer",
+    "",
+    "",
+    "def _run_bazel(",
+    "    args: list[str],"
    ]
   },
   {
@@ -85,46 +125,6 @@
     "        versions: Sequence[str | None] = [None]",
     "        if task.get(\"bazel\") == _BAZEL_PLACEHOLDER:",
     "            versions = matrix[\"bazel\"]"
-   ]
-  },
-  {
-   "path": "dev/buildkite/setup_python.py",
-   "startLine": 74,
-   "endLine": 97,
-   "terms": [
-    "gnu",
-    "well",
-    "tried",
-    "86",
-    "x86",
-    "below"
-   ],
-   "blobOid": "e6e8c25949637b9aa93aa345c1bc83b6df23438a",
-   "snippet": [
-    "        ),",
-    "    ],",
-    "    \"linux-amd64\": [",
-    "        (",
-    "            f\"https://github.com/astral-sh/python-build-standalone/releases/download/{_PBS_RELEASE}/cpython-{PYTHON_VERSION}+{_PBS_RELEASE}-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz\",",
-    "            \"af8720bd1e0d71d84f3da6cbf0d8ac93fc1bc381e868f173c880a3f134bd0b19\",",
-    "            \"\",",
-    "        ),",
-    "        (",
-    "            f\"https://releases.astral.sh/github/python-build-standalone/releases/download/{_PBS_RELEASE}/cpython-{PYTHON_VERSION}+{_PBS_RELEASE}-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz\",",
-    "            \"af8720bd1e0d71d84f3da6cbf0d8ac93fc1bc381e868f173c880a3f134bd0b19\",",
-    "            \"\",",
-    "        ),",
-    "    ],",
-    "    \"linux-arm64\": [",
-    "        (",
-    "            f\"https://github.com/astral-sh/python-build-standalone/releases/download/{_PBS_RELEASE}/cpython-{PYTHON_VERSION}+{_PBS_RELEASE}-aarch64-unknown-linux-gnu-install_only_stripped.tar.gz\",",
-    "            \"0d5e1d3b73331d78d11d2d8653f20fb6efb1ac2fac62845cd7fdd87dc2da2758\",",
-    "            \"\",",
-    "        ),",
-    "        (",
-    "            f\"https://releases.astral.sh/github/python-build-standalone/releases/download/{_PBS_RELEASE}/cpython-{PYTHON_VERSION}+{_PBS_RELEASE}-aarch64-unknown-linux-gnu-install_only_stripped.tar.gz\",",
-    "            \"0d5e1d3b73331d78d11d2d8653f20fb6efb1ac2fac62845cd7fdd87dc2da2758\",",
-    "            \"\","
    ]
   }
  ]

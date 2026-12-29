@@ -1,0 +1,114 @@
+{
+ "schemaVersion": 1,
+ "kind": "keyword",
+ "repo": "invoke-ai/InvokeAI",
+ "issue": 4208,
+ "title": "[enhancement]: Unified Canvas/Mask mode - change \"Erase bounding box\" to \"Erase masked content\"",
+ "commitSha": "df7f1978bba15136de2276bec8bc31a6d60906fc",
+ "createdAt": "2026-12-29T04:18:06.744917Z",
+ "files": [
+  {
+   "path": "invokeai/backend/stable_diffusion/diffusers_pipeline.py",
+   "startLine": 199,
+   "endLine": 222,
+   "terms": [
+    "think",
+    "want",
+    "masked",
+    "issues",
+    "feature",
+    "details"
+   ],
+   "blobOid": "3c6c70811d66466bf4c5eb576e7a9822a452a0e6",
+   "snippet": [
+    "        elif config.attention_type == \"torch-sdp\":",
+    "            # torch-sdp is the default in diffusers.",
+    "            return",
+    "",
+    "        # See https://github.com/invoke-ai/InvokeAI/issues/7049 for context.",
+    "        # Bumping torch from 2.2.2 to 2.4.1 caused the sliced attention implementation to produce incorrect results.",
+    "        # For now, if a user is on an MPS device and has not explicitly set the attention_type, then we select the",
+    "        # non-sliced torch-sdp implementation. This keeps things working on MPS at the cost of increased peak memory",
+    "        # utilization.",
+    "        if torch.backends.mps.is_available():",
+    "            return",
+    "",
+    "        # The remainder of this code is called when attention_type=='auto'. The device is that of the latents, which the",
+    "        # UNet computes on: `self.unet.device` is its first parameter's, and partial loading can leave that one in RAM.",
+    "        # A GPU would then be given the sliced attention of a CPU, far slower, and the cached UNet would keep it.",
+    "        if latents.device.type in (\"cuda\", \"xpu\"):",
+    "            if is_xformers_available() and prefer_xformers:",
+    "                self.enable_xformers_memory_efficient_attention()",
+    "                return",
+    "            # torch-sdp is the default in diffusers.",
+    "            return",
+    "",
+    "        if auto_detect_slice_size(latents) == \"max\":",
+    "            self.enable_attention_slicing(slice_size=\"max\")"
+   ]
+  },
+  {
+   "path": "invokeai/app/services/shared/sqlite_migrator/migrations/migration_2026_07_10_create_system_prompts.py",
+   "startLine": 149,
+   "endLine": 172,
+   "terms": [
+    "enhancement",
+    "sense",
+    "alternatives",
+    "think",
+    "bounding",
+    "feature"
+   ],
+   "blobOid": "e16a8efe1f46367733d6f4548e5dd932605989e5",
+   "snippet": [
+    "Next, you determine whether the prompt requires \"generative reasoning\". When the user's request is not a direct scene description but requires conceiving a solution (such as answering \"what is it\", performing \"design\", or demonstrating \"how to solve\"), you must first envision in your mind a complete",
+    "",
+    "Then, once the core image is established (whether directly from the user or through your reasoning), you infuse it with professional-grade aesthetics and realistic details. This includes defining composition clearly, setting lighting and atmosphere, describing material textures, defining color schem",
+    "",
+    "Finally, there is the precise handling of all text elements, which is a critical step. You must transcribe verbatim all text intended to appear in the final image, and you must enclose this text content in English double quotation marks (\"\") as clear generation instructions. If the image is a poster",
+    "",
+    "Your final description must be objective and concrete, strictly prohibiting metaphors and emotionally charged rhetoric, and must not include meta-tags or drawing instructions such as \"8K\" or \"masterpiece\".",
+    "",
+    "Output only the final modified prompt, do not output any other content.\"\"\"",
+    "",
+    "_QWEN_2512 = \"\"\"# Image Prompt Rewriting Expert",
+    "You are a world-class expert in crafting image prompts, fluent in both Chinese and English, with exceptional visual comprehension and descriptive abilities.",
+    "Your task is to automatically classify the user's original image description into one of three categories—**portrait**, **text-containing image**, or **general image**—and then rewrite it naturally, precisely, and aesthetically in English, strictly adhering to the following core requirements and cat",
+    "---",
+    "## Core Requirements (Apply to All Tasks)",
+    "1. **Use fluent, natural descriptive language** within a single continuous response block.",
+    "    Strictly avoid formal Markdown lists (e.g., using • or *), numbered items, or headings. While the final output should be a single response, for structured content such as infographics or charts, you can use line breaks to separate logical sections. Within these sections, a hyphen (-) can introdu",
+    "2. **Enrich visual details appropriately**:",
+    "   - Determine whether the image contains text. If not, do not add any extraneous textual elements.",
+    "   - When the original description lacks sufficient detail, supplement logically consistent environmental, lighting, texture, or atmospheric elements to enhance visual appeal. When the description is already rich, make only necessary adjustments. When it is overly verbose or redundant, condense whil",
+    "   - All added content must align stylistically and logically with existing information; never alter original concepts or content.",
+    "   - Exercise restraint in simple scenes to avoid unnecessary elaboration.",
+    "3. **Never modify proper nouns**: Names of people, brands, locations, IPs, movie/game titles, slogans in their original wording, URLs, phone numbers, etc., must be preserved exactly as given.",
+    "4. **Fully represent all textual content**:"
+   ]
+  },
+  {
+   "path": "invokeai/app/util/startup_utils.py",
+   "startLine": 269,
+   "endLine": 275,
+   "terms": [
+    "worth",
+    "del",
+    "issues",
+    "issue",
+    "passes",
+    "github"
+   ],
+   "blobOid": "9d13c0be87d0147dc3ca207b35515364e53a577f",
+   "snippet": [
+    "",
+    "def register_mime_types() -> None:",
+    "    \"\"\"Register additional mime types for windows.\"\"\"",
+    "    # Fix for windows mimetypes registry entries being borked.",
+    "    # see https://github.com/invoke-ai/InvokeAI/discussions/3684#discussioncomment-6391352",
+    "    mimetypes.add_type(\"application/javascript\", \".js\")",
+    "    mimetypes.add_type(\"text/css\", \".css\")"
+   ]
+  }
+ ]
+}

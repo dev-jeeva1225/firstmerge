@@ -4,8 +4,8 @@
  "repo": "bazel-contrib/rules_python",
  "issue": 3123,
  "title": "`local_runtime_repo` writes absolute path of Xcode on macOS",
- "commitSha": "397ed52befa783b5a7fe534f3071f611d078592b",
- "createdAt": "2026-12-28T19:59:59.365877Z",
+ "commitSha": "c63860a08e5cdbe94e24c23ac70b8976ba1abc61",
+ "createdAt": "2026-12-29T03:46:47.884894Z",
  "files": [
   {
    "path": "python/private/get_local_runtime_info.py",
@@ -49,17 +49,17 @@
   },
   {
    "path": "dev/buildkite/setup_python.py",
-   "startLine": 50,
-   "endLine": 73,
+   "startLine": 56,
+   "endLine": 79,
    "terms": [
     "ea",
     "bc",
     "eb",
     "bd",
-    "yes",
-    "cpython"
+    "cpython",
+    "yes"
    ],
-   "blobOid": "e6e8c25949637b9aa93aa345c1bc83b6df23438a",
+   "blobOid": "64fbee98ac57ddb1697d3fb1307dd45ef9674c53",
    "snippet": [
     "PYTHON_URLS: dict[str, list[tuple[str, str, str]]] = {",
     "    # keep-sorted start block=yes",
