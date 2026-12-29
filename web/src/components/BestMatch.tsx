@@ -7,7 +7,7 @@ import { buttonVariants } from '@/components/ui/button-variants'
 import { briefKey, type Tours } from '@/lib/brief'
 import { type Issue, issueUrl, type Repo, type Stack } from '@/lib/catalog'
 import { bestIssue, formatAgo, formatHours, formatRate } from '@/lib/health'
-import { onLinkClick, understandPath } from '@/lib/route'
+import { buildPath, onLinkClick, understandPath } from '@/lib/route'
 import { cn, magnetic, tiltPointer, trackPointer, untilt } from '@/lib/utils'
 
 type Props = { repo?: Repo; stacks: ReadonlySet<Stack>; tours: Tours; className?: string }
@@ -138,21 +138,31 @@ function Panel({ repo, stacks, tours }: Props & { repo: Repo }) {
             </>
           ) : (
             <>
+              {/* No tour yet: the journey still goes on, to Build (claim, checklist, tracking). */}
               <a
-                href={issueUrl(repo, best)}
-                target="_blank"
-                rel="noopener noreferrer"
+                href={buildPath(repo.fullName, best.number)}
+                onClick={onLinkClick}
                 {...magnetic}
                 className={cn(buttonVariants(), 'shine magnetic group')}
               >
-                Open the issue on GitHub{' '}
-                <ArrowUpRight
+                Start on this issue{' '}
+                <ArrowRight
                   aria-hidden
-                  className="size-4 transition-transform duration-300 ease-out-soft group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  className="size-4 transition-transform duration-300 ease-out-soft group-hover:translate-x-0.5"
                 />
               </a>
               <p className="mt-2.5 text-xs text-mute">
-                The Understand page for this issue is not built yet. Pages are built every few hours.
+                No code tour for this issue yet; new ones are added every few hours. You can still claim it, plan it
+                and track your PR here.{' '}
+                <a
+                  href={issueUrl(repo, best)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-soft underline-offset-2 hover:underline"
+                >
+                  Read it on GitHub
+                  <ArrowUpRight aria-hidden className="ml-0.5 inline size-3" />
+                </a>
               </p>
             </>
           )}
@@ -251,9 +261,8 @@ function MoreIssues({ repo, issues, tourFor }: MoreProps) {
             transition={{ duration: 0.35, delay: Math.min(0.2 + i * 0.05, 0.6), ease: [0.2, 0.8, 0.2, 1] }}
           >
             <a
-              {...(tourFor(issue)
-                ? { href: understandPath(repo.fullName, issue.number), onClick: onLinkClick }
-                : { href: issueUrl(repo, issue), target: '_blank', rel: 'noopener noreferrer' })}
+              href={tourFor(issue) ? understandPath(repo.fullName, issue.number) : buildPath(repo.fullName, issue.number)}
+              onClick={onLinkClick}
               className="group relative grid gap-0.5 rounded-xl border border-line bg-bg2 py-[11px] pr-8 pl-3 transition duration-200 ease-out-soft hover:-translate-y-0.5 hover:border-line2 hover:bg-card2 hover:shadow-[0_10px_24px_-14px_#000] focus-visible:outline-2 focus-visible:outline-mint"
             >
               <ChevronRight

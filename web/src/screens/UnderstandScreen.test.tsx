@@ -95,6 +95,8 @@ describe('UnderstandScreen', () => {
     serve(404)
     renderTour()
     expect(await screen.findByRole('heading', { name: 'No tour for this issue yet' })).toBeInTheDocument()
+    // The journey goes on to Build instead of leaving the site.
+    expect(screen.getByRole('link', { name: /start on this issue/i }).getAttribute('href')).toMatch(/^\/build\//)
   })
 
   it('falls back to an honest keyword page when there is no AI tour', async () => {

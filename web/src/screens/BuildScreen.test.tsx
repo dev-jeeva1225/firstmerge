@@ -3,12 +3,13 @@ import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { BuildScreen } from '@/screens/BuildScreen'
-import { trackedPrJson } from '@/test/fixtures'
+import { CATALOG_REPOS, trackedPrJson } from '@/test/fixtures'
 
-function renderBuild() {
+function renderBuild(seed?: (client: QueryClient) => void) {
   const client = new QueryClient({
     defaultOptions: { queries: { retry: false }, mutations: { retry: false } },
   })
+  seed?.(client)
   return render(
     <QueryClientProvider client={client}>
       <BuildScreen repo="acme/fast-java" issue={11} />
@@ -25,6 +26,14 @@ afterEach(() => {
 })
 
 describe('BuildScreen', () => {
+  it('works without a tour: back to all issues, the title from the loaded catalogue', async () => {
+    vi.stubGlobal('fetch', vi.fn(async () => new Response(null, { status: 404 })))
+    renderBuild((c) => c.setQueryData(['catalog'], { generatedAt: '2026-12-29T00:00:00Z', repos: CATALOG_REPOS, dropped: 0 }))
+    expect(screen.getByText('Quiet issue')).toBeInTheDocument()
+    expect(await screen.findByRole('link', { name: 'All issues' })).toHaveAttribute('href', expect.stringMatching(/^\/(\?|$)/))
+    expect(screen.getByText(/search the repo for its error message/)).toBeInTheDocument()
+  })
+
   it('leaves the plan to the user and asks to sign in before tracking', async () => {
     vi.stubGlobal(
       'fetch',
