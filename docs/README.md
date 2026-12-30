@@ -4,7 +4,7 @@ Everything needed to understand, run, change and operate FirstMerge, from the pr
 
 ## Start here
 
-If you are new, read in this order. It takes about an hour and covers every part of the system.
+If you are new, read in this order. It takes about two hours and covers the whole system, plus one part in depth.
 
 1. [PRODUCT.md](PRODUCT.md): what FirstMerge does, for whom, and how every screen behaves.
 2. [architecture/HLD.md](architecture/HLD.md): the system on one page. Parts, data flows, deployment, security and failure modes.
@@ -12,7 +12,7 @@ If you are new, read in this order. It takes about an hour and covers every part
 4. The low-level design of the part you will work on (below).
 5. [DEVELOPMENT.md](DEVELOPMENT.md): set up, run the checks, and make your first change.
 
-To learn the system design ideas behind each part, read [LEARNING.md](LEARNING.md) alongside the HLD. Each design document ends with a table that links its concepts there.
+To learn the system design ideas behind each part, read [LEARNING.md](LEARNING.md) alongside the HLD. The HLD and each LLD have a "System design concepts in this document" table that links there.
 
 ## All documents
 
@@ -57,5 +57,5 @@ To learn the system design ideas behind each part, read [LEARNING.md](LEARNING.m
 
 - A PR that changes behaviour updates the matching document in the same PR.
 - A new architectural or AI decision adds a `DECISIONS.md` entry and, if it changes a summary row, updates `DESIGN-DECISIONS.md`.
-- Numbers in these documents come from `evals/results/` and `loadtest/results/` only, with the source file named.
+- AI quality and load numbers come from `evals/results/` and `loadtest/results/`. Any other number names its source and date.
 - The code is the source of truth. If a document and the code disagree, fix the document.

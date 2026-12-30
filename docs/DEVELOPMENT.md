@@ -49,8 +49,12 @@ cd api && ./mvnw -B verify            # build and run all tests (Docker must run
 To run the web server against a local database:
 
 1. Start Postgres in Docker with the defaults from `application.yaml`: `localhost:5432`, database, user and password all `firstmerge`. Flyway creates the tables on start.
+   ```bash
+   docker run -d --name firstmerge-pg -p 5432:5432 -e POSTGRES_USER=firstmerge \
+     -e POSTGRES_PASSWORD=firstmerge -e POSTGRES_DB=firstmerge postgres:17-alpine
+   ```
 2. For sign-in, create a GitHub OAuth App with homepage `http://localhost:5173` and callback `http://localhost:5173/login/oauth2/code/github`. Export `GITHUB_CLIENT_ID` and `GITHUB_CLIENT_SECRET` in your shell.
-3. Run `cd api && ./mvnw spring-boot:run`. It is ready when `curl -s localhost:8080/livez` answers. Tracking a PR also needs `GITHUB_TOKEN` (for example `export GITHUB_TOKEN=$(gh auth token)`).
+3. Run `cd api && ./mvnw spring-boot:run`. It is ready when `curl -s localhost:8080/livez` answers. Tracking a PR also needs `GITHUB_TOKEN` (for example `export GITHUB_TOKEN=$(gh auth token)`), and the PR's repo must be in your local `repo` table, which starts empty. The `sync` job below fills it. All 315 repos take about 2 hours, so point `FIRSTMERGE_REPOS_FILE` at a shorter copy of `data/repos.json` for a quick start.
 
 The Vite dev server forwards `/api`, `/oauth2` and `/login/oauth2` to the API, so cookies stay on one origin. Test sign-in in Chrome or Firefox: the cookies are always `Secure`, and Safari may refuse them on `http://localhost`.
 
@@ -78,9 +82,9 @@ The `run-local` skill in `.claude/skills/` starts Postgres, the API, the FastAPI
 These are the same checks CI runs (`.github/workflows/ci.yml`):
 
 ```bash
-cd api && ./mvnw -B verify
-cd ai && uv run ruff check . && uv run ruff format --check . && uv run pytest -q
-cd web && npm run lint && npm test && npm run build
+(cd api && ./mvnw -B verify)
+(cd ai && uv run ruff check . && uv run ruff format --check . && uv run pytest -q)
+(cd web && npm run lint && npm test && npm run build)
 ```
 
 | CI job | What it runs |
@@ -112,7 +116,7 @@ CodeQL (`.github/workflows/codeql.yml`) also runs on every PR and weekly, for Ja
 | Add an API endpoint | Add a rate-limit rule, cover it in delete-my-data if it stores user data, return ProblemDetail errors, log with the request id and never log tokens | [LLD-api.md](architecture/LLD-api.md) |
 | Change the schema | Add a new Flyway migration. Never edit one already on `main`. Use the `new-migration` skill | [LLD-api.md](architecture/LLD-api.md) |
 | Change a prompt or retrieval | Bump `PROMPT_VERSION`, run dev evals, commit the results. Never tune on holdout. Use the `prompt-change` skill | [LLD-ai.md](architecture/LLD-ai.md) |
-| Change the catalogue format | Bump `ExportJob.SCHEMA_VERSION` and `SCHEMA_VERSION` in `web/src/lib/catalog.ts` together | [LLD-api.md](architecture/LLD-api.md), [LLD-web.md](architecture/LLD-web.md) |
+| Change the catalogue format | Bump `ExportJob.SCHEMA_VERSION` and `SCHEMA_VERSION` in `web/src/lib/catalog.ts`, only for a shape old clients cannot read. First ship a client that accepts both versions: a web deploy reuses the last Sync's file | [LLD-api.md](architecture/LLD-api.md), [LLD-web.md](architecture/LLD-web.md) |
 | Change the brief format | Bump `SCHEMA_VERSION` in `store.py` and `BRIEF_SCHEMA_VERSION` in `web/src/lib/brief.ts` together | [LLD-ai.md](architecture/LLD-ai.md) |
 | Add a screen | Add the route in `route.ts`, a lazy chunk in `chunks` in `App.tsx`, and the path in `vercel.json` | [LLD-web.md](architecture/LLD-web.md) |
 | Store or send new user data | Update the privacy page in the same PR | [PRODUCT.md](PRODUCT.md#8-data-privacy-and-deletion) |

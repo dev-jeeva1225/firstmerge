@@ -30,7 +30,7 @@ Rule for new work: any change that alters architecture or AI behaviour adds a ne
 
 | Decision | Why | Main alternative rejected | Entry |
 |---|---|---|---|
-| Static read path: visitors read JSON from a CDN | Render free sleeps and starts in about a minute; data changes only every 4 hours | Keep-alive pings (burn shared free hours) | [D11](../../DECISIONS.md#d11-static-read-path-for-anonymous-users) |
+| Static read path: visitors read JSON from a CDN | Render free sleeps and starts in one to two minutes; data changes only every 4 hours | Keep-alive pings (burn shared free hours) | [D11](../../DECISIONS.md#d11-static-read-path-for-anonymous-users) |
 | One jar, two entry points: web server and job mode | Sync takes minutes to hours; Actions minutes are free; no second codebase | `@Scheduled` inside the API; a separate Python sync | [D13](../../DECISIONS.md#d13-the-sync-runs-as-a-job-in-github-actions-not-inside-the-web-server) |
 | Java for the platform, Python for AI | Each ecosystem where it is strongest | One Spring Boot service with Spring AI | [D4](../../DECISIONS.md#d4-two-services-spring-boot-platform--fastapi-ai) |
 | AI as batch jobs in Actions, not a live service | No AI server to keep awake; cost grows with issues, not visitors | Generate on click; an always-on FastAPI service | [D9](../../DECISIONS.md#d9-precompute-briefs-in-a-batch-job), [D24](../../DECISIONS.md#d24-review-explainer-plain-words-in-a-batch-job-never-the-reviewers-code-phase-4c) |
@@ -117,11 +117,11 @@ The plan in [PLAN.md](../../PLAN.md) was written before the build. These parts c
 
 ## 9. Known trade-offs we accept
 
-- **Freshness for cost:** data can be up to about 4 hours old.
-- **Latency for signed-in users:** the first action after a sleep waits about a minute.
+- **Freshness for cost:** data is usually up to about 5 hours old, and older when a scheduled run starts late.
+- **Latency for signed-in users:** the first action after a sleep waits one to two minutes.
 - **Keyword pages are wrong about 4 times in 10.** They are labelled and replaced by tours.
 - **Rate limits cannot protect a 0.1 CPU core** from a flood; anonymous traffic avoids the API for this reason.
-- **Profile changes and deletions reach public pages at the next deploy,** usually within 5 hours.
+- **Profile changes and deletions reach public pages at the deploy after the next sync,** usually within 5 hours.
 - **Daily uptime checks** find an outage within 24 hours, not minutes.
 - **The LLM budget is per run in Actions, not per day.** The daily budget file lives in the runner's temp folder, which starts empty each run. `--max-new` (15 briefs, 20 reviews), the time limit and the providers' own quotas are the real caps.
 - **One catalogue file** grows with the number of issues; a split is planned.

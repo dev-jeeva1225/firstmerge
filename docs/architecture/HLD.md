@@ -41,7 +41,7 @@ The reasoning behind each choice is summarised in [DESIGN-DECISIONS.md](DESIGN-D
 | Constraint | Consequence |
 |---|---|
 | Zero cost: no card, no paid plan | Free tiers only: Render (API), Neon (Postgres), Vercel Hobby (site), GitHub Actions (all batch work), free LLM tiers. |
-| Render free sleeps after 15 minutes and starts in about a minute | Anonymous visitors must never call the API. |
+| Render free sleeps after 15 minutes and starts in one to two minutes (99 s measured locally at 0.1 CPU) | Anonymous visitors must never call the API. |
 | Render free is 0.1 CPU and 512 MB | No heavy work in the web server. Sync, AI and exports run as jobs elsewhere. |
 | Render free hours are shared with another project | No keep-alive pings. |
 | Free LLM quotas are small and change without notice | AI runs in batch jobs with a provider fallback chain and a cap on work per run (`--max-new`, a time limit). The product must work when every provider is down. |
@@ -62,7 +62,7 @@ flowchart LR
 FirstMerge depends on two external systems:
 
 - **GitHub** is the source of every fact: repos, issues, comments, PR history, reviews and code. FirstMerge reads it with its own token and uses GitHub OAuth only to know who a user is.
-- **LLM providers** receive only public text. No user data is ever sent to a model.
+- **LLM providers** receive only public GitHub text: issues, code, and reviews on tracked PRs with the reviewer's login. No account data is ever sent.
 
 ## 3. Containers
 
@@ -305,7 +305,7 @@ Full details: [LLD-pipelines.md](LLD-pipelines.md) and [docs/DEPLOY.md](../DEPLO
 | Browser into the API | Requests from anyone | Session auth for `/api/me` and `/api/me/**`, CSRF token on writes, Bucket4j rate limits per user, per IP and global, ProblemDetail errors, no CORS |
 | Repo into Actions secrets | Workflow code | Data jobs never run on pull requests; each secret set only on the step that uses it; third-party actions pinned by SHA; gitleaks in CI |
 
-**Identity.** GitHub OAuth with no scope. Sessions are stored in Postgres with Spring Session JDBC and expire after 30 days without use. Three cookies, all on the site's own origin:
+**Identity.** GitHub OAuth with no scope. Sessions are stored in Postgres with Spring Session JDBC. A row expires after 30 days without use, but the `fm_signed_in` hint cookie is set once, at sign-in, so the site asks a user to sign in again after 30 days even if active. Three cookies, all on the site's own origin:
 
 | Cookie | Readable by the page | Purpose |
 |---|---|---|
@@ -319,13 +319,13 @@ Full details: [LLD-pipelines.md](LLD-pipelines.md) and [docs/DEPLOY.md](../DEPLO
 
 | Failure | Effect on users | Recovery |
 |---|---|---|
-| Render asleep | Signed-in actions wait about a minute; the app shows "waking up" | Automatic |
+| Render asleep | Signed-in actions wait one to two minutes; the app shows "waking up" | Automatic |
 | Render down or out of hours | Signed-in features fail; browsing works | Fix on Render; the uptime issue opens if `API_URL` is set |
 | Neon down | Same as above; sync fails and publishes nothing | Automatic when Neon returns |
 | Sync fails | Nothing is published; the catalogue goes stale | Next run; runbook |
 | Sync partial (some repos failed, or the GraphQL budget ran low) | The run still counts as a success and publishes; failed repos keep their old data | Next run continues |
 | All LLM providers down | No new tours or explanations; keyword pages still built | Next run |
-| A tour fails checks | Not shown; a good older tour stays | Retried once, a day later, unless the code or prompt changes |
+| A tour fails checks | Not shown; a good older tour stays | Retried once, a day later. After that, only a new prompt version tries it again |
 | Deploy fails | Previous deployment stays live | Rerun Deploy |
 | Database lost | Signed-in data lost | Restore from the encrypted backup ([RUNBOOK.md](../RUNBOOK.md)) |
 
@@ -365,7 +365,7 @@ A learning aid. Each concept links to its explanation in [LEARNING.md](../LEARNI
 | [Designing for cost and free-tier limits](../LEARNING.md#c23-designing-for-cost-and-free-tier-limits) | Section 1: every constraint row | Zero cost is a requirement that shapes the whole architecture. |
 | [Cold starts and scale to zero](../LEARNING.md#c24-cold-starts-and-scale-to-zero) | Sections 1, 4 and 10: Render sleeps after 15 minutes; the hint cookie keeps visitors away | A free server that sleeps must never sit on a visitor's path. |
 | [Graceful degradation and fallbacks](../LEARNING.md#c25-graceful-degradation-and-fallbacks) | Section 10: keyword pages, the last good catalogue, "waking up" states | Each failure removes one feature, not the product. |
-| [Eventual consistency and freshness](../LEARNING.md#c27-eventual-consistency-and-freshness) | Sections 5.1 and 13: data up to about 4 hours old; profiles change at the next deploy | Accepting stale data is what makes the read path free. |
+| [Eventual consistency and freshness](../LEARNING.md#c27-eventual-consistency-and-freshness) | Sections 5.1 and 13: data usually up to about 5 hours old; profiles change at the deploy after the next sync | Accepting stale data is what makes the read path free. |
 | [Pipelines as a chain of jobs](../LEARNING.md#c28-pipelines-as-a-chain-of-jobs) | Section 5.1: Sync, then Briefs and Reviews, then Deploy, linked by `workflow_run` | Each job can fail, retry and be switched off on its own. |
 | [Immutable builds and deploys](../LEARNING.md#c29-immutable-builds-and-deploys) | Section 7: `vercel build` then `deploy --prebuilt`; older deployments removed | What was built is exactly what goes live, and rollback is a redeploy. |
 | [Defense in depth](../LEARNING.md#c30-defense-in-depth) | Section 9: trust-boundary table, startup checks, secrets per step | No single missed check exposes users or secrets. |
@@ -378,7 +378,7 @@ A learning aid. Each concept links to its explanation in [LEARNING.md](../LEARNI
 ## 13. Limits and future work
 
 - **Catalogue size.** The catalogue is one file that every visitor downloads whole. Measured on the live site on 2026-12-29: 315 repos and 8,462 issues in 2.2 MB, about 510 kB gzip. (The committed 60-repo sample used for local work is 345 kB.) Splitting it into a repo list plus one issue file per repo is planned.
-- **Freshness.** Data is at most about 4 hours old, and a review explanation can lag by the same.
+- **Freshness.** A sync is scheduled every 4 hours, and its data goes live after Briefs and Deploy finish. The site is usually up to about 5 hours behind, and longer if GitHub starts a run late or a run fails. A review explanation lags in a similar way.
 - **Coverage.** Only curated repos, and tours only for issues the batch job has reached.
 - **Single API instance.** Rate-limit counters are in memory, which is correct only with one instance.
 - **LLM budget per run, not per day.** The client keeps a daily call budget in a file under `FIRSTMERGE_CACHE`. In Actions that folder is the runner's temp folder, so it starts empty each run. The real limits are `--max-new`, the time limit and the providers' own quotas.

@@ -85,17 +85,17 @@ The tour's first file is right almost twice as often as search's. Search catches
 **Review explanations** ([review-1.1.0, holdout](evals/results/reviews-review-1.1.0-holdout-2026-12-24.md)):
 - Shown for 16 of 17 answered reviews: each passed every check.
 - Copied the reviewer's code in 0 of 7 reviews that had code.
-- 90% of actions point to the comment they come from.
+- 90% of the reviewers' inline comments (26 of 29) are pointed to by an action.
 
 **One API instance under Render free's limits** (0.1 CPU, 512 MB; [results](loadtest/results/2026-12-26-0.1cpu/summary.md), [method](loadtest/README.md)):
 - Memory: 266 MiB at peak, 0 failed requests.
-- Throughput: 24.6 requests a second on average while ramping from 5 to 20 users (catalogue queries plus `/livez`). The median is about 400 ms, and the p95 for catalogue queries is about 1.1 s, over the 1 s target.
+- Throughput: 24.6 requests a second on average while ramping from 1 to 20 users (catalogue queries plus `/livez`). The median is about 400 ms, and the p95 for catalogue queries is about 1.1 s, over the 1 s target.
 - Rate limiting: a flood from one client gets 429s with `Retry-After`. But at 0.1 CPU the refusals still use the CPU, so allowed requests slow to about 6.5 s. Visitors are not affected: they read static files.
 - Start: 99 s from container start to ready, which is why visitors only ever read static files.
 - The same image at 1 CPU serves about 1,350 requests a second ([results](loadtest/results/2026-12-26-1cpu/summary.md)).
 
 **Accessibility** ([how it was checked](docs/ACCESSIBILITY.md)):
-- axe finds 0 violations on every screen at desktop and phone widths.
+- axe found 0 violations on every screen at desktop and phone widths on 26 December 2026. The globe and motion added since are not re-checked yet.
 - The whole journey works with the keyboard alone.
 
 ## Run locally

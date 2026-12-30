@@ -160,7 +160,7 @@ The low-level design documents link back here from a "System design concepts in 
 
 Strictly, CQRS means separate models for commands and queries. FirstMerge goes further than most CQRS systems: the query side is not even a server, only files.
 
-**Trade-off.** Reads become instant and free at any traffic, but the read model lags behind the database by up to a few hours ([C27](#c27-eventual-consistency-and-freshness)).
+**Trade-off.** Reads become fast and need no server, up to the CDN plan's transfer quota (100 GB a month on Vercel Hobby), but the read model lags behind the database by up to a few hours ([C27](#c27-eventual-consistency-and-freshness)).
 
 **Go deeper.** In larger systems the read model is a search index, a cache or a read replica, updated from a change stream. The pattern is the same: one source of truth, one or more read-optimised copies.
 
@@ -179,7 +179,7 @@ Strictly, CQRS means separate models for commands and queries. FirstMerge goes f
 
 **Go deeper.** Learn when to precompute (read-heavy, slowly changing, expensive to compute) and when not to (personalised, fast-changing, rarely read). Look up Postgres `MATERIALIZED VIEW` and incremental view maintenance.
 
-**Interview question.** "Why are tours precomputed for every issue, instead of generated when someone opens one?"
+**Interview question.** "Why are tours built ahead of time in a batch job, instead of generated when someone opens one?"
 
 ### C11. Batch jobs and scheduling
 
@@ -189,7 +189,7 @@ Strictly, CQRS means separate models for commands and queries. FirstMerge goes f
 
 **Trade-off.** Running jobs on free CI runners keeps the 0.1 CPU web server free for users. The cost is latency: new data appears on the next run, not at once.
 
-**Go deeper.** Learn job isolation (one failing repo must not stop the others; `SyncService` isolates each repo), checkpointing (the briefs job saves its index after every brief), overlapping runs (each data workflow has a `concurrency` group, so a new run waits for the old one), and time limits (`timeout-minutes` on every job; the briefs job also stops itself after 45 minutes).
+**Go deeper.** Learn job isolation (one failing repo must not stop the others; `SyncService` isolates each repo), checkpointing (the briefs job saves its index after every brief), overlapping runs (Sync, Briefs and Reviews each have a `concurrency` group, so a new run waits for the old one; Deploy cancels the old run instead, because only the newest data matters), and time limits (`timeout-minutes` on every job; the briefs job also stops itself after 45 minutes).
 
 **Interview question.** "A sync of 315 repos takes over an hour. What happens if one repo throws an error halfway?"
 
@@ -197,7 +197,7 @@ Strictly, CQRS means separate models for commands and queries. FirstMerge goes f
 
 **The idea.** An operation is idempotent if running it twice has the same effect as running it once. An upsert ("insert or update") is the database tool for this: insert a row, or update it if the key already exists.
 
-**In FirstMerge.** The sync writes every repo and issue with `INSERT ... ON CONFLICT (id) DO UPDATE` (`catalog/CatalogDao.java`). Rerunning a sync, or retrying after a crash, cannot create duplicates. Review explanations are upserted on `(tracked_pr_id, review_url)`, and each row stores a hash of the review text. The job explains a review again only when that hash changes (`ai/src/firstmerge_ai/review/batch.py`).
+**In FirstMerge.** The sync writes every repo and issue with `INSERT ... ON CONFLICT (id) DO UPDATE` (`catalog/CatalogDao.java`). Rerunning a sync, or retrying after a crash, cannot create duplicates. Review explanations are upserted on `(tracked_pr_id, review_url)`, and each row stores a hash of the review text. The job explains a review again when that hash changes, or once more a day later if the first attempt failed a check (`ai/src/firstmerge_ai/review/batch.py`).
 
 **Trade-off.** Idempotent writes make retries safe, which is what makes scheduled jobs and retries ([C15](#c15-timeouts-retries-and-backoff)) reliable. The cost is thinking about keys up front.
 
@@ -275,7 +275,7 @@ Strictly, CQRS means separate models for commands and queries. FirstMerge goes f
 
 The client rejects other versions, so an old cached app never misreads a new file.
 
-**Trade-off.** A version bump must ship on both sides together, which is easy in a monorepo and hard across teams.
+**Trade-off.** A version bump must ship on both sides together, which is hard across teams. Even in a monorepo the two sides do not go live together: a web deploy reuses the last Sync's catalogue. For a breaking change, first ship a client that accepts both versions, then change the export.
 
 **Go deeper.** Learn backward and forward compatibility (add optional fields; never change a field's meaning), and schema registries (Avro, Protobuf) used with event streams.
 
@@ -319,7 +319,7 @@ The client rejects other versions, so an old cached app never misreads a new fil
 
 **The idea.** Deleting a user must remove everything that belongs to them. Foreign keys with `ON DELETE CASCADE` let one delete remove dependent rows. Retention is how long each copy of data (backups, logs, caches) survives.
 
-**In FirstMerge.** `DELETE /api/me` removes the `app_user` row. Tracked PRs and review explanations go by cascade. Every session of the user, on every device, is deleted (D28). Copies elsewhere have their own retention: the public profile file disappears at the next deploy, the catalogue artifact expires in 2 days, and encrypted backups in 14 days. The privacy page states each one.
+**In FirstMerge.** `DELETE /api/me` removes the `app_user` row. Tracked PRs and review explanations go by cascade. Every session of the user, on every device, is deleted (D28). Copies elsewhere have their own retention: the public profile file disappears at the deploy that follows the next Sync, the catalogue artifact expires in 2 days, and encrypted backups in 14 days. The privacy page states each one.
 
 **Trade-off.** Hard delete means no undo. A soft delete (`deleted_at`) would keep data the user asked to remove, so it was rejected.
 
@@ -333,7 +333,7 @@ The client rejects other versions, so an old cached app never misreads a new fil
 
 **In FirstMerge.** `/livez` (`health/LivenessController.java`) returns OK without touching the database, so Render's health check (`healthCheckPath: /livez` in `render.yaml`) never wakes Neon. Spring Boot's `/actuator/health/readiness` is turned on by `management.endpoint.health.probes.enabled` in `application.yaml`. The daily uptime check calls both and reports them separately (`ai/src/firstmerge_ai/ops/uptime.py`).
 
-Be precise about what readiness checks here. By default Spring Boot's readiness group holds only the app's own readiness state, and `application.yaml` adds nothing to it. Readiness turns UP once startup finishes, and startup runs Flyway against the database, so the first "ready" proves the database was reachable at start. Later calls do not query the database again. `docs/RUNBOOK.md` reads "ready failed, live passed" as "cannot reach Neon"; for readiness to detect a database outage at run time, the group would need `management.endpoint.health.group.readiness.include: readinessState,db`.
+Be precise about what readiness checks here. By default Spring Boot's readiness group holds only the app's own readiness state, and `application.yaml` adds nothing to it. Readiness turns UP once startup finishes, and startup runs Flyway against the database, so the first "ready" proves the database was reachable at start. Later calls do not query the database again. `docs/RUNBOOK.md` explains this too: a Neon outage after startup shows as errors in the Render logs, not as a failed readiness check. For readiness to detect a database outage at run time, the group would need `management.endpoint.health.group.readiness.include: readinessState,db`.
 
 **Trade-off.** A liveness check that touches the database would restart a healthy server whenever the database blinks. Keeping them separate gives clearer signals. A readiness check that queries the database gives a truer signal, but each check then wakes Neon.
 
@@ -369,7 +369,7 @@ Be precise about what readiness checks here. By default Spring Boot's readiness 
 
 **Trade-off.** Free tiers bring sleeping servers, small quotas and limits that change without notice. Each became a design input rather than a surprise.
 
-**Go deeper.** Learn unit economics (cost per user, per request, per GB), and how to find the variable that cost scales with. A design that costs the same for ten visitors or ten thousand is robust to sudden traffic.
+**Go deeper.** Learn unit economics (cost per user, per request, per GB), and how to find the variable that cost scales with. A design that costs the same for ten visitors or ten thousand is robust to sudden traffic, until it reaches a quota.
 
 **Interview question.** "Your post goes viral. What does it cost you, and why?"
 
@@ -425,10 +425,10 @@ Be precise about what readiness checks here. By default Spring Boot's readiness 
 
 **The idea.** In an eventually consistent system, copies of the data may disagree for a while, but converge if no new changes arrive. The design question is how stale is acceptable, and where.
 
-**In FirstMerge.** The database is the source of truth. The static site is a copy that is up to about 4 hours behind. Specific lags:
-- New issues and health scores: the next sync, every 4 hours.
-- New tours: after the briefs run that follows.
-- Profile switched on or off: the next deploy.
+**In FirstMerge.** The database is the source of truth. The static site is a copy that is usually up to about 5 hours behind, and longer when GitHub starts a scheduled run late. Specific lags:
+- New issues and health scores: the next sync (scheduled every 4 hours), then the deploy.
+- New tours: after the briefs run that follows, then the deploy.
+- Profile switched on or off: the deploy that follows the next sync.
 - A deleted account's public page: usually within 5 hours (the privacy page says "usually").
 
 The Merge screen also has a manual Refresh for when a user wants news now. If the PR was fetched less than 2 minutes ago, Refresh returns the stored state without calling GitHub (`MIN_REFRESH` in `track/TrackService.java`), and a rate limit allows 30 refreshes an hour per user. Between refreshes, the `track` step of the Sync workflow refreshes open PRs not fetched in the last hour.
@@ -487,9 +487,9 @@ The pipelines add more: data jobs never run on pull requests, secrets are scoped
 
 **The idea.** An LLM cannot read a whole codebase in one request. Retrieval finds the few most relevant pieces first; grounding makes the model answer only from what it was shown. This is the core of retrieval-augmented generation (RAG).
 
-**In FirstMerge.** For each issue, BM25 keyword search ranks the repo's source files. The top 10 candidates are shown to the model only as outlines: definitions with line numbers plus the lines that share the most words with the issue (`ai/src/firstmerge_ai/brief/context.py`). The model must cite files and line ranges from what it was shown, and the validator checks this (D17).
+**In FirstMerge.** For each issue, BM25 keyword search ranks the repo's source files. The top 20 non-test candidates are shown to the model only as outlines: up to 12 definition lines each, plus up to 4 lines that share the most words with the issue (`ai/src/firstmerge_ai/brief/context.py`; limits set per prompt version in `prompts/__init__.py`). The model must cite files and line ranges from what it was shown, and the validator checks this (D17).
 
-**Trade-off.** Outlines keep a request near 5k tokens, inside Groq's free per-minute limit. The model sees less context than whole files would give. The first prompt lost to plain BM25; widening the candidate pool, not loosening the checks, fixed it (D18).
+**Trade-off.** Outlines keep a request near 6.5k input tokens, inside Groq's free per-minute limit. The model sees less context than whole files would give. The first prompt lost to plain BM25; widening the candidate pool, not loosening the checks, fixed it (D18).
 
 **Go deeper.** Learn dense retrieval with embeddings, hybrid search (BM25 plus embeddings), reranking, chunking strategies, and why retrieval quality usually limits a RAG system more than the model does.
 
@@ -526,7 +526,7 @@ Every system is compared with a BM25 baseline. Results: on 54 holdout issues, th
 
 **Trade-off.** Building the eval set before the first prompt delayed the AI work, and it is what made every later decision measurable.
 
-**Go deeper.** Learn recall@k and MRR (both used here), LLM-as-judge and its biases (rejected here, D24), contamination from training data, and confidence intervals on small eval sets.
+**Go deeper.** Learn recall@k and MRR (both used here). FirstMerge's `recall@k` is the share of issues where at least one top-k file is gold, often called hit rate or success@k; textbook recall@k is the share of all gold files found in the top k. Also learn LLM-as-judge and its biases (rejected here, D24), contamination from training data, and confidence intervals on small eval sets.
 
 **Interview question.** "Your eval score went up after a prompt change. How do you know it is real?"
 
@@ -552,7 +552,7 @@ The review eval includes 6 hand-written adversarial reviews with a canary word; 
 
 **The idea.** External APIs have quotas. A budget is your own cap below the provider's limit. A provider chain tries several providers in order, so one exhausted quota does not stop the system.
 
-**In FirstMerge.** All LLM calls go through one client (`ai/src/firstmerge_ai/llm/client.py`): Groq, then Gemini, then GitHub Models, then an optional local Ollama model. A provider without a key is skipped. The `Budget` class counts calls per provider per UTC day in a small JSON file, against a daily cap set by environment variables (defaults: Groq 95, Gemini 200, GitHub Models 100). A 429 is not counted, because a refused request uses no quota. A short 429 waits once; a provider that keeps answering 429 twice in a row is skipped for the rest of the run. A quota or auth error, an empty reply or a cut-off reply moves to the next provider (D17). The batch job also caps work per run: by default at most 15 new tours, 3 per repo, and 45 minutes (`--max-new`, `--per-repo`, `--max-minutes`; D19).
+**In FirstMerge.** All LLM calls go through one client (`ai/src/firstmerge_ai/llm/client.py`): Groq, then Gemini, then GitHub Models, then an optional local Ollama model. A provider without a key is skipped. The `Budget` class counts calls per provider per UTC day in a small JSON file, against a daily cap set by environment variables (defaults: Groq 95, Gemini 200, GitHub Models 100). In Actions this file starts empty on every run, so the real caps there are the per-run limits and the providers' own quotas. A 429 is not counted, because a refused request uses no quota. A short 429 waits once; a provider that keeps answering 429 twice in a row is skipped for the rest of the run. A quota or auth error, an empty reply or a cut-off reply moves to the next provider (D17). The batch job also caps work per run: at most 15 new tours, 3 per repo, and 45 minutes in the workflow (`--max-new`, `--per-repo`, `--max-minutes`, whose code default is 40; D19).
 
 **Trade-off.** Different providers answer differently, so eval numbers describe the model that answered, which is reported. Budgets leave quota unused on quiet days.
 
@@ -570,7 +570,7 @@ The review eval includes 6 hand-written adversarial reviews with a canary word; 
 - the p95 was about 1.1 s for `issues` and 1.0 s for `repos`, both over the 1 s target set before the run;
 - the same image at 1 CPU served 1,351 requests a second (`loadtest/results/2026-12-26-1cpu/summary.md`), so CPU is the limit.
 
-**Trade-off.** Docker's CPU quota on a laptop only approximates Render's, and the local database has no network latency to Neon, so the numbers are an order of magnitude, as the README says.
+**Trade-off.** Docker's CPU quota on a laptop only approximates Render's, and the local database has no network latency to Neon, so the numbers are an order of magnitude, as D30 says.
 
 **Go deeper.** Learn Little's law (concurrency = throughput × latency), percentiles vs averages, the knee of a latency curve, and soak tests for leaks.
 
@@ -580,7 +580,7 @@ The review eval includes 6 hand-written adversarial reviews with a canary word; 
 
 **The idea.** RPO (recovery point objective) is how much data you can afford to lose. RTO (recovery time objective) is how long recovery may take. A backup is only proven by a tested restore.
 
-**In FirstMerge.** A nightly `pg_dump` without session rows, encrypted with gpg (AES-256), is kept 14 days as an Actions artifact (`scripts/backup.sh`, `.github/workflows/backup.yml`). `scripts/restore.sh` and `docs/RUNBOOK.md` describe the restore. So the RPO is up to a day. Testing the restore found two real problems: a `pg_dump` version mismatch, and a restore that could drop tables before gpg detected a corrupt file. The restore now decrypts to a temp file first (D29).
+**In FirstMerge.** A nightly `pg_dump` without session rows, encrypted with gpg (AES-256), is kept 14 days as an Actions artifact (`scripts/backup.sh`, `.github/workflows/backup.yml`). `scripts/restore.sh` and `docs/RUNBOOK.md` describe the restore. So the RPO is up to a day. Testing the restore found a `pg_dump` version mismatch. A review then found that the restore could drop tables before gpg detected a corrupt file, so it now decrypts to a temp file first (D29). No RTO has been set or measured: the restore is manual, so its time depends on when the owner notices and follows the runbook.
 
 **Trade-off.** Encryption is needed because artifacts on a public repo are downloadable, but a lost passphrase makes every backup useless. Retention is short on purpose, because a backup also keeps deleted accounts ([C20](#c20-deleting-data-cascades-and-retention)).
 
@@ -600,7 +600,7 @@ The review eval includes 6 hand-written adversarial reviews with a canary word; 
 - The privacy page is a contract: any change that stores or sends user data updates it in the same PR (`web/CLAUDE.md`).
 - Maintainers can remove their repo through a committed opt-out file (D28).
 
-**Trade-off.** Some features get harder: profile changes take effect at the next deploy, and there is no email for notifications.
+**Trade-off.** Some features get harder: profile changes take effect at the deploy that follows the next sync, and there is no email for notifications.
 
 **Go deeper.** Learn data minimisation, purpose limitation, data maps, and the GDPR rights to access and erasure.
 
@@ -614,7 +614,7 @@ The review eval includes 6 hand-written adversarial reviews with a canary word; 
 - rate-limit buckets live in memory ([C14](#c14-rate-limiting-with-token-buckets));
 - the sync and track jobs assume one runner at a time. Both are steps of the Sync workflow, whose `concurrency: sync` group queues a new run behind the old one; Briefs, Reviews and Deploy have their own groups.
 
-Sessions are already in Postgres, so they would work across instances. Anonymous traffic already scales without limit, because it is static.
+Sessions are already in Postgres, so they would work across instances. Anonymous traffic needs no API instance, because it is static. Its limit is Vercel Hobby's 100 GB of transfer a month, which is another reason to split the catalogue.
 
 **What would change at 10x or 100x:**
 
@@ -653,9 +653,9 @@ Each exercise is small and practises one concept. Do them on a branch.
 
 | Exercise | Concept | Start in |
 |---|---|---|
-| Add a new field to `catalog.json` and show it on Pick. Bump both schema versions. | [C17](#c17-data-contracts-and-schema-versioning) | `catalog/ExportJob.java`, `web/src/lib/catalog.ts` |
-| Write a test that sends a request with no CSRF header to `POST /api/me/prs` and expects 403. | [C19](#c19-web-security-xss-csrf-and-csp) | `api/src/test` |
-| Add a rate-limit rule for `POST /api/logout`, with a test. | [C14](#c14-rate-limiting-with-token-buckets) | `limit/RateLimits.java` |
+| Add a new optional field to `catalog.json` and show it on Pick. Decide whether the schema version needs a bump, and explain why. | [C17](#c17-data-contracts-and-schema-versioning) | `catalog/ExportJob.java`, `web/src/lib/catalog.ts` |
+| Remove `.with(csrf())` from a tracking test and explain the 403. Then write the same check for `DELETE /api/me/prs/{id}`, which has none. | [C19](#c19-web-security-xss-csrf-and-csp) | `api/src/test` |
+| Add a rate-limit rule for `POST /api/logout`, with a test. Hint: a `USER` rule will not work. Read the comments on the two filters in `RateLimits.java` to see why. | [C14](#c14-rate-limiting-with-token-buckets) | `limit/RateLimits.java` |
 | Make the briefs job's daily LLM budget survive between runs. | [C35](#c35-quotas-budgets-and-provider-chains) | `llm/client.py`, `.github/workflows/briefs.yml` |
 | Run the BM25 eval on dev and read which cases it misses. | [C31](#c31-retrieval-and-grounding-for-llms), [C33](#c33-evaluating-ai-without-leakage) | `ai/src/firstmerge_ai/evals/` |
 | Kill the export job during a write and confirm `catalog.json` is intact. | [C18](#c18-atomic-writes) | `catalog/ExportJob.java` |

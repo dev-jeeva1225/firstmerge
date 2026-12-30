@@ -21,7 +21,7 @@ The API is one Spring Boot jar with two jobs. As a **web server** on Render, it 
 15. [Cross-cutting concerns](#15-cross-cutting-concerns)
 16. [Testing](#16-testing)
 17. [How to extend](#17-how-to-extend)
-18. [System design concepts in this document](#system-design-concepts-in-this-document)
+18. [System design concepts in this document](#18-system-design-concepts-in-this-document)
 19. [Known gaps and oddities](#19-known-gaps-and-oddities)
 
 Related documents: [HLD.md](HLD.md), [LLD-web.md](LLD-web.md), [LLD-ai.md](LLD-ai.md), [LLD-pipelines.md](LLD-pipelines.md), [DESIGN-DECISIONS.md](DESIGN-DECISIONS.md), [../DEPLOY.md](../DEPLOY.md), [../RUNBOOK.md](../RUNBOOK.md), [../../DECISIONS.md](../../DECISIONS.md). Module rules: `api/CLAUDE.md`.
@@ -45,7 +45,7 @@ Related documents: [HLD.md](HLD.md), [LLD-web.md](LLD-web.md), [LLD-ai.md](LLD-a
 
 | Not done here | Where it happens | Why |
 |---|---|---|
-| Serve pages or catalogue data to anonymous visitors | Vercel CDN serves `catalog.json` and profile files | Render free sleeps after 15 minutes and a cold start takes about a minute (D11) |
+| Serve pages or catalogue data to anonymous visitors | Vercel CDN serves `catalog.json` and profile files | Render free sleeps after 15 minutes and a cold start takes one to two minutes (D11, D30) |
 | Build briefs or code tours | Python batch job in `ai/`, stored as static JSON on the `data` branch (D19) | Keeps LLM calls in one client and the API small |
 | Write review explanations | Python job `ai/src/firstmerge_ai/review/batch.py` is the only writer of `review_explanation` (D24) | One LLM client; avoids two writers on one column |
 | Call any LLM | Nowhere in `api/` | AI rule 7 in the root `CLAUDE.md` |
@@ -195,7 +195,7 @@ java -jar target/firstmerge-api-*.jar --firstmerge.job=sync --spring.main.web-ap
 
 `--spring.main.web-application-type=none` means no web server. `SecurityConfig` (marked `@ConditionalOnWebApplication`) does not load. The filter beans (`RequestIdFilter`, the two rate-limit registrations in `RateLimits`) are still created, but with no servlet container they never run. The workflow sets `JAVA_TOOL_OPTIONS: -Xmx512m` for jobs. After the context starts and the runner finishes, `FirstMergeApplication.main` sees `firstmerge.job` and calls `System.exit(SpringApplication.exit(context))`.
 
-Flyway runs at start-up in every mode, so the first job after a merge applies new migrations to Neon.
+Flyway runs at start-up in every mode, so whichever starts first after a merge, Render's new server or the next job, applies new migrations to Neon.
 
 Each job needs these environment variables (names only): `SPRING_DATASOURCE_URL`, `SPRING_DATASOURCE_USERNAME`, `SPRING_DATASOURCE_PASSWORD`; plus `GITHUB_TOKEN` for sync and track; `FIRSTMERGE_REPOS_FILE` and `FIRSTMERGE_OPT_OUT_FILE` for sync; `FIRSTMERGE_EXPORT_DIR` for export. See [LLD-pipelines.md](LLD-pipelines.md) for the full workflow.
 
@@ -414,7 +414,7 @@ Deleting an `app_user` row therefore removes tracked PRs and their explanations.
 | `pr_history_author_idx` | `(repo_id, author, created_at)` | Per-author history and the prior-contributor query |
 | `issue_open_idx` | `(state, claimed) WHERE state = 'OPEN'` | Open, unclaimed issue lists |
 | `issue_repo_idx` | `(repo_id)` | Issues per repo, close-missing update |
-| `app_user_login_idx` | `(lower(login))` | Case-insensitive login lookup |
+| `app_user_login_idx` | `(lower(login))` | Nothing yet: no query looks a user up by login |
 | `spring_session_ix1` | unique `(session_id)` | Session lookup |
 | `spring_session_ix2` | `(expiry_time)` | Expired-session cleanup |
 | `spring_session_ix3` | `(principal_name)` | Delete all sessions of a user |
@@ -510,7 +510,7 @@ sequenceDiagram
 |---|---|---|
 | First run (`prs_synced_until` is null) | now minus `pr-backfill` (365 days) | Advance to the newest `updatedAt` seen, even if the page cap stopped the fetch. The cap only limits backfill depth |
 | Incremental, reached the old cursor or the last page | `prs_synced_until` | Advance to the newest `updatedAt` seen |
-| Incremental, stopped by the page cap | `prs_synced_until` | Keep the old cursor, so PRs between it and the last page are fetched next time |
+| Incremental, stopped by the page cap | `prs_synced_until` | Keep the old cursor, so the gap is not silently marked as done. The next run starts again from the newest PR, so it closes the gap only if it can reach the old cursor within `max-pr-pages`. Otherwise the cursor stays where it is until the cap is raised |
 
 The cursor update uses `GREATEST(COALESCE(prs_synced_until, :until), :until)`, so it never moves backwards. The upsert on `(repo_id, number)` makes the run idempotent.
 
@@ -647,18 +647,18 @@ A comment claims when it contains:
 | `I'd like to` / `I'd love to` / `Id like to` + action | "I'd like to work on this" |
 | `I would like to` / `I would love to` + action | "I would like to tackle this" |
 | `I want to` + action | "I want to fix this" |
-| `can|could|may I (please)` + action | "Can I work on this?" |
-| `can|could` + `I|you` + `(please)` + `be assigned` or `assign this|it|me` | "Could you assign me?" |
-| `assign this|it|this issue to me` | "Please assign this to me" |
+| `can` / `could` / `may` + `I (please)` + action | "Can I work on this?" |
+| `can` / `could` + `I` / `you` + `(please)` + `be assigned` or `assign this` / `it` / `me` | "Could you assign me?" |
+| `assign this` / `it` / `this issue` + `to me` | "Please assign this to me" |
 | `please assign me` | |
 | `I'll` / `Ill` + action | "I'll take this" |
-| `I'm (currently) working on this|it`, `I am (currently) working on this|it` | |
+| `I'm` / `I am` + `(currently) working on` + `this` / `it` | |
 | `I will` + action | |
 | `let me` + action | "Let me fix it" |
 | `interested in working on` | |
 | A line starting with `/assign` or `/take` | "/assign" |
 
-Curly apostrophes (`’`) are accepted. "I'll take a look" and a bare "try" do not count. Tests: `sync/ClaimDetectorTest.java`. Precision and recall are measured by the evals (`evals` skill).
+Curly apostrophes (`’`) are accepted. "I'll take a look" and a bare "try" do not count. Tests: `sync/ClaimDetectorTest.java`. Precision and recall are not measured yet: `evals/` has no claim dataset.
 
 Claimed issues stay in the database and in `catalog.json` with `claimed: true`, but claimers' logins are never exported (D14). The catalogue API lists only unclaimed issues.
 
@@ -711,7 +711,7 @@ Everything under `/api/**` returns errors as RFC 9457 `ProblemDetail` (`applicat
 
 | Method, path | Auth | Rate rule | Request | Response | Errors |
 |---|---|---|---|---|---|
-| `GET /api/v1/repos` | none | `catalog` | none | 200: array of `{ fullName, stack[], description, stars, medianFirstReplyHours, newcomerMergeRate, newcomerPrCount, score, openIssues }`. Only active, not opted-out, not closed repos. Ordered by score (nulls last), then stars | 429 |
+| `GET /api/v1/repos` | none | `catalog` | none | 200: array of `{ fullName, stack[], description, stars, medianFirstReplyHours, newcomerMergeRate, newcomerPrCount, score, openIssues }`. `openIssues` counts open, unclaimed issues only. Only active, not opted-out, not closed repos. Ordered by score (nulls last), then stars | 429 |
 | `GET /api/v1/issues` | none | `catalog` | `stack` (optional): one of `Java`, `Spring Boot`, `Python`, `FastAPI`, `TypeScript`, `React`. `limit` (default 50, 1–100) | 200: array of `{ repo, stack[], number, title, labels[], commentCount, createdAt, updatedAt, repoScore, medianFirstReplyHours }`. Open, unclaimed issues from repos that are active, not opted out and not closed to outsiders (any score, including none). Ordered by repo score (nulls last), then `updatedAt` | 400 "Unknown stack. Use one of: ..." or "limit must be between 1 and 100."; 400 for a non-numeric `limit` (Spring's handler); 429 |
 
 The web app never calls these (D11). It reads `catalog.json`.
@@ -723,13 +723,15 @@ The web app never calls these (D11). It reads `catalog.json`.
 | `GET /api/me` | session | `me-read` | none | 200 `{ login, name, avatarUrl }` | 401 "Sign in with GitHub first." |
 | `DELETE /api/me` | session + CSRF | `me-write` | none | 204. Clears `fm_signed_in` (Max-Age 0) | 401; 403 "Request refused. Reload the page and try again." |
 | `GET /api/me/profile` | session | `me-read` | none | 200 `{ isPublic, profile }` (section 13) | 401; 404 "No profile for this account." |
-| `PUT /api/me/profile` | session + CSRF | `me-write` | `{ "isPublic": true|false }` (required) | 200 `{ isPublic, profile }` | 400 validation; 401; 403; 404 |
+| `PUT /api/me/profile` | session + CSRF | `me-write` | `{ "isPublic": true }` or `{ "isPublic": false }` (required) | 200 `{ isPublic, profile }` | 400 validation; 401; 403; 404 |
 | `GET /api/me/prs` | session | `me-read` | none | 200 array of `TrackedPr`, newest added first | 401 |
 | `POST /api/me/prs` | session + CSRF | `track-add` | `{ "url": "https://github.com/o/r/pull/1" }`, not blank, at most 300 characters | 201 `TrackedPr` | See below |
 | `POST /api/me/prs/{id}/refresh` | session + CSRF | `track-refresh` | none | 200 `TrackedPr` | 401; 403; 404 "You are not tracking that pull request." or "That pull request is no longer on GitHub."; 502; 503 |
 | `DELETE /api/me/prs/{id}` | session + CSRF | `me-write` | none | 204 | 401; 403; 404 "You are not tracking that pull request." |
 
-`POST /api/me/prs` errors (`track/TrackService.add`), in check order:
+Every endpoint in this table can also return 429 (section 14).
+
+`POST /api/me/prs` errors. CSRF (403), sign-in (401) and the rate limit (429) are checked before these. Then, in order (`track/TrackService.add`):
 
 | Status | Message | When |
 |---|---|---|
@@ -893,7 +895,7 @@ Code: `track/*`. Decisions: D23, D24, D28.
 | Path | Trigger | Rules |
 |---|---|---|
 | Manual | `POST /api/me/prs/{id}/refresh` | Returns the stored copy without a GitHub call if it was synced less than 2 minutes ago (`MIN_REFRESH`), or if its repo is opted out. Otherwise fetches and saves |
-| Job | `--firstmerge.job=track` | `TrackedPrDao.staleOpen`: `OPEN` PRs with `last_synced_at` older than 1 hour, not in an opted-out repo, oldest first, at most 500 (`TrackJob.MAX_PER_RUN`). Each is fetched and saved. A 503 (rate limit low) stops the loop. Other refusals are logged and skipped |
+| Job | `--firstmerge.job=track` | `TrackedPrDao.staleOpen`: `OPEN` PRs with `last_synced_at` older than 1 hour, not in an opted-out repo, oldest first, at most 500 (`TrackJob.MAX_PER_RUN`). Each is fetched and saved. A 503 (rate limit low) stops the loop. Other refusals are logged and skipped. A skipped PR keeps its old `last_synced_at`, so the next run tries it first again |
 
 Saving is an upsert on `(user_id, repo, number)` that replaces the GitHub fields, including `reviews`, and sets `last_synced_at`. It keeps the original `created_at` and `added_at`. Merged and closed PRs are not refreshed by the job.
 
@@ -1112,12 +1114,12 @@ The full suite runs in CI and in the `firstmerge:verify` skill.
 
 ### Add a job
 
-1. Create a `@Component` `ApplicationRunner` with `@ConditionalOnProperty(name = "firstmerge.job", havingValue = "<name>")`. Implement `ExitCodeGenerator` if partial failure should still exit 0.
+1. Create a `@Component` `ApplicationRunner` with `@ConditionalOnProperty(name = "firstmerge.job", havingValue = "<name>")`. A job that returns normally exits 0, and one that throws exits non-zero. Implement `ExitCodeGenerator` only to exit non-zero without throwing, as `SyncJob` does for `FAILED`.
 2. Add a step to the workflow with `--firstmerge.job=<name> --spring.main.web-application-type=none`, with only the secrets that step needs.
 
 ---
 
-## System design concepts in this document
+## 18. System design concepts in this document
 
 A learning aid. Each concept links to the shared guide, [../LEARNING.md](../LEARNING.md), which explains it from the basics.
 
@@ -1132,7 +1134,7 @@ A learning aid. Each concept links to the shared guide, [../LEARNING.md](../LEAR
 | [C10. Precomputation and materialized views](../LEARNING.md#c10-precomputation-and-materialized-views) | Health scores stored in `repo_health`; the export job writes the catalogue and profiles ahead of time (sections 7 and 9) | Expensive work happens once per run, not once per visitor. |
 | [C11. Batch jobs and scheduling](../LEARNING.md#c11-batch-jobs-and-scheduling) | The same jar runs `sync`, `track` and `export` jobs from the Actions cron (section 4) | Scheduled work costs no server hours and exits cleanly with a code. |
 | [C12. Idempotency and upserts](../LEARNING.md#c12-idempotency-and-upserts) | `ON CONFLICT` upserts for repos, issues, PRs, health, users and tracked PRs (sections 5, 6, 12) | Rerunning a job or retrying a request stores the same rows. |
-| [C13. Pagination and cursors](../LEARNING.md#c13-pagination-and-cursors) | GraphQL `endCursor` paging with page caps; `prs_synced_until` cursor that never moves back (section 6) | Large lists are read in bounded steps without skipping items. |
+| [C13. Pagination and cursors](../LEARNING.md#c13-pagination-and-cursors) | GraphQL `endCursor` paging with page caps; `prs_synced_until` cursor that never moves back (section 6) | Large lists are read in bounded steps. A page cap can leave older items unread (section 6). |
 | [C14. Rate limiting with token buckets](../LEARNING.md#c14-rate-limiting-with-token-buckets) | Bucket4j rules per IP or user, plus global ceilings; 429 with `Retry-After` (section 14) | One client cannot exhaust the server or the shared GitHub token. |
 | [C15. Timeouts, retries and backoff](../LEARNING.md#c15-timeouts-retries-and-backoff) | 10 s connect and 30 s read timeouts, 3 attempts, linear backoff, `Retry-After` on secondary limits (section 6) | Short outages heal on their own and hung calls cannot block a job. |
 | [C16. Validating data at trust boundaries](../LEARNING.md#c16-validating-data-at-trust-boundaries) | `PrRef` strict link parser, seed and opt-out name patterns, login checks before query building, Bean Validation (sections 6 and 12) | Untrusted input is rejected before it reaches GitHub or SQL. |
@@ -1162,9 +1164,13 @@ These are behaviours in the current code that a new owner should know. None is f
 
 - **No ETag or REST client.** `api/CLAUDE.md` asks for conditional requests (ETag) for REST, but the API has no REST GitHub client; all reads are GraphQL (section 6).
 - **`POST /api/logout` has no rate-limit rule.** `api/CLAUDE.md` says every new endpoint gets one. Logout matches none.
-- **`brief` table and `issue.difficulty_est` are unused.** No code in `api/` or `ai/` reads or writes them. Briefs live on the `data` branch (D19).
+- **`brief` table and `issue.difficulty_est` are unused.** No code in `api/` or `ai/` reads or writes them. Briefs live on the `data` branch (D19). `app_user_login_idx` is also unused.
 - **`repo_health.newcomer_pr_count` counts only decided newcomer PRs** in the window, not all newcomer PRs. The web app's "fewer than 3 newcomer PRs" hint matches that meaning.
 - **The track job's 1-hour staleness** (`Duration.ofHours(1)` in `TrackService.refreshOpen`) is hard-coded, as are `MAX_PER_USER`, `MIN_REFRESH` and `MAX_PER_RUN`. They are not configuration properties.
 - **Tracked PRs in inactive repos** (dropped from `repos.json` but not opted out) are still refreshed by the job. Only opt-out stops refreshes.
 - **A killed sync process** leaves its `sync_run` row at `RUNNING`; the `finally` block covers exceptions only.
 - **`AuthIntegrationTest.theCatalogueStaysOpen`** only calls `/livez`, not a catalogue endpoint.
+- **A repo with more PR updates than one run can read gets stuck.** If more than `max-pr-pages` × 50 PRs (500 by default) were updated since the cursor, each run rereads the newest ones and never reaches the older ones (section 6). The comment in `SyncService` says they are fetched next time, which is not what happens.
+- **Claim detection has no eval.** The `evals` skill and the `ClaimDetector` Javadoc mention one, but no dataset or result exists.
+- **GitHub retries also run inside web requests.** Adding or refreshing a tracked PR uses the same client as the jobs. On a secondary rate limit it sleeps 60 s (up to 300 s with `Retry-After`) between attempts, up to twice. That can exceed the 120 s Vercel waits for a response (D31).
+- **Repo renames are not handled.** If GitHub's name differs from `repos.json`, even in case, a complete sync updates the repo and then deactivates it. Refreshing a tracked PR in a renamed repo creates a second row and leaves the old one stale. Update `repos.json` after a rename.

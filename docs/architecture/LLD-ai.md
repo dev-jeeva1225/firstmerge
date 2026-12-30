@@ -4,6 +4,8 @@ The `ai/` module is the Python half of FirstMerge. It owns everything that reads
 
 Related documents: [HLD.md](HLD.md), [LLD-api.md](LLD-api.md), [LLD-web.md](LLD-web.md), [LLD-pipelines.md](LLD-pipelines.md), [DESIGN-DECISIONS.md](DESIGN-DECISIONS.md), [../../DECISIONS.md](../../DECISIONS.md), [../../evals/results/](../../evals/results/).
 
+Codes such as D17 are entries in DECISIONS.md. A *free* issue is one nobody has claimed, in a repo that is not closed to outsiders.
+
 ## Contents
 
 1. [Purpose and the AI product rules](#1-purpose-and-the-ai-product-rules)
@@ -19,7 +21,7 @@ Related documents: [HLD.md](HLD.md), [LLD-api.md](LLD-api.md), [LLD-web.md](LLD-
 11. [Security and safety](#11-security-and-safety)
 12. [Testing](#12-testing)
 13. [How to extend](#13-how-to-extend)
-14. [System design concepts in this document](#system-design-concepts-in-this-document)
+14. [System design concepts in this document](#14-system-design-concepts-in-this-document)
 15. [Known gaps and inconsistencies](#15-known-gaps-and-inconsistencies)
 
 ---
@@ -85,7 +87,7 @@ In production, two GitHub Actions workflows run the batch jobs (details in [LLD-
 - `.github/workflows/briefs.yml` runs `brief.batch` after each successful Sync run, when the repository variable `BRIEFS_ENABLED` is `true`.
 - `.github/workflows/reviews.yml` runs `review.batch` after each successful Sync run, when the repository variable `REVIEWS_ENABLED` is `true`.
 
-Both workflows can also be started by hand (`workflow_dispatch`) with the inputs `max_new` and `dry_run`.
+Both workflows can also be started by hand (`workflow_dispatch`) with the inputs `max_new` and `dry_run`. A manual run needs the same repository variable; without it the job is skipped.
 
 ---
 
@@ -96,8 +98,8 @@ All paths are under `ai/src/firstmerge_ai/`.
 | Module | Responsibility |
 |---|---|
 | `main.py` | FastAPI stub with one route, `GET /livez`, returning `{"status": "ok"}`. It is not deployed. No AI is served over HTTP. |
-| `github.py` | GitHub token (from `GITHUB_TOKEN`, else `gh auth token`; never printed), an `httpx.Client` factory, and a `graphql()` helper that makes up to 3 attempts on 502/503/504, waiting 2 s then 4 s. Returns `None` when the API keeps failing. |
-| `curation.py` | Scores candidate repos with one GraphQL call each (its own `fetch()` with the same 3-attempt rule), applies gates, writes `data/repos.json` and `data/curation-report.md`. Reads the maintainer opt-out list. |
+| `github.py` | GitHub token (from `GITHUB_TOKEN`, else `gh auth token`; never printed), an `httpx.Client` factory, and a `graphql()` helper that makes up to 3 attempts on 502/503/504, waiting 2 s then 4 s. If the third attempt also fails, it raises `httpx.HTTPStatusError`. Transport errors are not retried. It returns `None` only when the reply has no `data`. |
+| `curation.py` | Scores candidate repos with one GraphQL call each (its own `fetch()`, also 3 attempts on 502/503/504, but it returns `None` after the last one, which is logged as `not found`), applies gates, writes `data/repos.json` and `data/curation-report.md`. Reads the maintainer opt-out list. |
 | `llm/__init__.py` | Public exports of the LLM client. |
 | `llm/client.py` | The only LLM client: provider chain, timeouts, retries, 429 handling, daily budget file. |
 | `prompts/__init__.py` | Prompt registry: `PromptSpec`, `VERSIONS`, `PROMPT_VERSION`, `REVIEW_VERSIONS`, `REVIEW_PROMPT_VERSION`, `load()`, `load_review()`, `spec()`. |
@@ -123,7 +125,7 @@ All paths are under `ai/src/firstmerge_ai/`.
 | `ops/uptime.py` | Daily check of the live site and API. |
 | `ops/coldstart.py` | Manual measurement of the API's cold start on Render. |
 
-Dependency direction: `brief` and `evals` depend on `llm`, `prompts` and `github`. `review` depends on `llm` and `prompts`, and reuses `patch_problem()` from `brief/validate.py`; it does not call GitHub. `curation` uses only `github_token()` from `github`. `brief` reuses `evals/source.py`, `evals/files.py` and `evals/bm25.py`, so production and evals see the same files and the same ranking.
+Dependency direction: `brief` and `evals` depend on `llm`, `prompts` and `github`. `review` depends on `llm` and `prompts`, and reuses `patch_problem()` from `brief/validate.py`; it does not call GitHub. `curation` uses only `github_token()` from `github`. `brief` reuses `evals/source.py`, `evals/files.py` and `evals/bm25.py`, so production and evals see the same files and the same ranking. `evals` also imports `brief` and `review`, because it runs the production code.
 
 ---
 
@@ -174,17 +176,17 @@ Used only to order accepted repos:
 
 ```
 score = 50 * outside_merge_rate
-      + 35 * 1 / (1 + median_first_reply_h / 24)     (999 h when unknown)
+      + 35 * 1 / (1 + median_first_reply_h / 24)     (999 h when unknown or 0.0)
       + 10 * min(unassigned_beginner_issues, 10) / 10
       +  5 * has_contributing
 ```
 
-The brief batch job later reads this score from the catalogue to put welcoming repos first (section 6).
+The brief batch job does not use this score. It orders repos by the `score` in `catalog.json`, which is the health score the API computes during sync (section 6.2 and [LLD-api.md](LLD-api.md)).
 
 ### Outputs
 
 - `data/repos.json`: accepted repos, sorted by score, with all `RepoScore` fields except `accepted` and `reasons`.
-- `data/curation-report.md`: every candidate, accepted first, with stack, score, reply time, merge rate, unassigned beginner issues (the column is headed "Open beginner"), and the verdict or the failed gates. The latest report (generated 2026-12-23) says "Accepted 315 of 730 candidates."
+- `data/curation-report.md`: every candidate that was fetched, accepted first (opted-out repos, repos not found and failed requests are left out), with stack, score, reply time, merge rate, unassigned beginner issues (the column is headed "Open beginner"), and the verdict or the failed gates. The latest report (generated 2026-12-23) says "Accepted 315 of 730 candidates."
 
 Opted-out repos are skipped before any request.
 
@@ -464,7 +466,7 @@ At the start of a run, for each repo with `ok` briefs or keyword pages, `GitHubS
 - its `commit_sha` differs from the new head, and
 - any cited path's blob id differs, or the path is gone (`None`).
 
-Stale briefs become `code changed` jobs. Stale keyword pages are rewritten in the keyword phase. A repo whose check fails is logged and left out of the staleness check for this run. Its other jobs still run: the head is fetched again when its briefs are built.
+Stale briefs of free issues become `code changed` jobs. Stale keyword pages of free issues are rewritten in the keyword phase. Pages of claimed issues, or of repos closed to outsiders, stay as they are until the issue is free again; their links still point to the commit they were built from. A repo whose check fails is logged and left out of the staleness check for this run. Its other jobs still run: the head is fetched again when its briefs are built.
 
 ### 6.4 Pruning
 
@@ -535,7 +537,7 @@ All JSON is written with camelCase keys (Pydantic `alias_generator=to_camel`), i
 - `brief/store.py: SCHEMA_VERSION = 1` is written into every stored file.
 - `web/src/lib/brief.ts: BRIEF_SCHEMA_VERSION = 1`. The web app's Zod schemas use `z.literal(BRIEF_SCHEMA_VERSION)`, so a file with any other version fails to parse and is not shown. The comment there says "Must match SCHEMA_VERSION in store.py."
 - A breaking change to a stored shape needs both constants bumped together, and the store rebuilt. A new optional field can keep the version (the Python models ignore extra fields; check the web Zod schemas).
-- `PROMPT_VERSION` is separate. A prompt change makes every brief a `prompt` job, so the store rebuilds over the following runs. Old briefs stay shown until replaced.
+- `PROMPT_VERSION` is separate. A prompt change makes every stored brief of a free issue a `prompt` job, so the store rebuilds over the following runs. Old briefs stay shown until replaced.
 
 ### 6.10 Sequence of one repo's work
 
@@ -658,7 +660,7 @@ Verdicts map `APPROVED`, `CHANGES_REQUESTED`, `COMMENTED`, `DISMISSED` to plain 
 
 `PostgresStore.save()` upserts into `review_explanation` on `(tracked_pr_id, review_url)`: `content_hash`, `prompt_version`, `status` (`ok` or `failed`), `attempts`, `explanation` (the `Explanation` as JSON, null when failed), `created_at`. The table is created by the API's Flyway migration V5. This job is its only writer; the API attaches `ok` rows when it reads a PR. A foreign key violation (the user stopped tracking the PR mid-run) is ignored.
 
-An LLM outage stores nothing, so the review is picked again next run. Two outages in a row stop the run. The process exits with code 1 only when it stopped for provider failures and explained nothing.
+An LLM outage stores nothing, so the review is picked again next run. Two outages in a row stop the run. Provider failures give exit code 1 only when the run stopped for them and explained nothing. Missing database settings or a failed connection also end the run with an error.
 
 ---
 
@@ -785,7 +787,7 @@ Files: `evals/briefs/dev.jsonl` (105 cases), `evals/briefs/holdout.jsonl` (54 ca
 Systems (`evals/__main__.py run --system`):
 
 - `bm25`: `Bm25(files).rank(title + body, k=10)` over the base-commit snapshot. No LLM. The baseline to beat.
-- `brief`: `make_brief()` with the chosen `--prompt`. The ranking is the brief's files, then the other BM25 candidates. A dropped (`invalid`) brief counts as a miss. A provider failure, a snapshot with no candidate files, or a failed download is "not scored", not a miss (for `bm25` too, a failed download is not scored).
+- `brief`: `make_brief()` with the chosen `--prompt`. The ranking is the brief's files, then the other BM25 candidates. A dropped (`invalid`) brief counts as a miss. A provider failure, a case where BM25 finds no candidate file, or a failed download is "not scored", not a miss (for `bm25` too, a failed download is not scored).
 
 Each report also gives slices: issues that name a gold file (the easy cases) and issues that do not (where a tour helps most), using `dataset.names_a_gold_file()`. It also reports drops, how often a gold file was among the candidates, providers, calls and tokens.
 
@@ -815,7 +817,7 @@ Other facts from the same files:
 
 - dev: 7 of 104 briefs dropped (all `invalid`); a gold file was among the candidates in 85 of 104 cases; models used: Groq `openai/gpt-oss-120b` x5, Gemini `gemini-flash-lite-latest` x99 (`briefs-brief-brief-1.1.0-dev-2026-12-23.md`).
 - holdout: 5 of 54 dropped; gold among candidates in 45 of 54; 54 calls, 358,894 input and 19,856 output tokens (`briefs-brief-brief-1.1.0-holdout-2026-12-23.md`).
-- The 20-case comparison that drove the 1.1.0 change: brief-v1 recall@3 0.474 on 19 scored cases (`briefs-brief-brief-v1-dev-n20-2026-12-23.md`), brief-1.1.0 0.529 on 17 scored cases (`briefs-brief-brief-1.1.0-dev-n20-2026-12-23.md`).
+- The 20-case runs before and after the 1.1.0 change: brief-v1 recall@3 0.474 on 19 scored cases (`briefs-brief-brief-v1-dev-n20-2026-12-23.md`), brief-1.1.0 0.529 on 17 scored cases (`briefs-brief-brief-1.1.0-dev-n20-2026-12-23.md`). The scored cases differ. On the 17 cases both scored, v1 hit 8 and 1.1.0 hit 9 (D18).
 
 ### 9.4 Review eval
 
@@ -848,7 +850,7 @@ uv run python -m firstmerge_ai.evals.reviews run --split adversarial
 uv run python -m firstmerge_ai.evals.reviews run --split holdout --final                       # once, at the end
 ```
 
-Brief reports are written to `evals/results/<suite>-<system>[-<prompt>]-<split>[-n<N>]-<date>.md`; review reports to `evals/results/reviews-<prompt>-<split>-<date>.md`. A run on the same day overwrites the file of the same name. The `evals` skill wraps these steps.
+Brief reports are written to `evals/results/<suite>-<system>[-<prompt>]-<split>[-n<N>]-<date>.md`; review reports to `evals/results/reviews-<prompt>-<split>-<date>.md`. A run on the same day overwrites the file of the same name. Review reports carry no `-n<N>` suffix, so a review run with `--limit` overwrites that day's full report. The `evals` skill wraps these steps.
 
 ---
 
@@ -948,14 +950,14 @@ Follow the `prompt-change` skill (`.claude/skills/prompt-change/SKILL.md`):
 5. Run dev again; iterate on dev only.
 6. Run holdout once with `--final`, and report it whether it improved or not.
 7. Commit the new `evals/results/*.md` files with the change. Add a DECISIONS.md entry if users see different behaviour.
-8. Note in the PR that a new brief prompt version makes every stored brief a `prompt` job, so the batch job rebuilds them over the next runs (at most 15 per run by default). A new review prompt version does not re-explain stored reviews: `review/batch.py` plans on content hash and failure only.
+8. Note in the PR that a new brief prompt version makes every stored brief of a free issue a `prompt` job, so the batch job rebuilds them over the next runs (at most 15 per run by default). A new review prompt version does not re-explain stored reviews: `review/batch.py` plans on content hash and failure only.
 
 ### Add a validation check
 
 - Brief checks go in `brief/validate.py`, called from `validate()`. Raise `InvalidBrief` with a message that names the rule.
 - Checks for every newcomer-facing text go in `patch_problem()`, so briefs and reviews share them.
 - Review-only checks go in `review/explain.py: check()`, raising `InvalidExplanation`.
-- Add tests in `test_brief.py` or `test_review.py`. Re-run the dev evals with `--resume`: saved replies are validated again, so the new drop rate shows without new LLM calls.
+- Add tests in `test_brief.py` or `test_review.py`. Re-run the dev evals. For briefs pass `--resume`; the review eval replays saved replies by default (`--fresh` turns that off). Saved replies are validated again, so the new drop rate shows without new LLM calls.
 - Never relax an existing check to raise recall (D18).
 
 ### Add a provider
@@ -980,7 +982,7 @@ Follow the `prompt-change` skill (`.claude/skills/prompt-change/SKILL.md`):
 
 ---
 
-## System design concepts in this document
+## 14. System design concepts in this document
 
 A learning aid. Each concept links to its explanation in the shared guide, [LEARNING.md](../LEARNING.md). The middle column says where this module uses it.
 
@@ -996,7 +998,7 @@ A learning aid. Each concept links to its explanation in the shared guide, [LEAR
 | [C17. Data contracts and schema versioning](../LEARNING.md#c17-data-contracts-and-schema-versioning) | `SCHEMA_VERSION` in `store.py` matched by `BRIEF_SCHEMA_VERSION` in the web app; `PROMPT_VERSION` recorded on every output (6.9) | Producer and consumer agree on the shape, and a breaking change is visible. |
 | [C18. Atomic writes](../LEARNING.md#c18-atomic-writes) | `Store._write()` writes a temp file and renames it; snapshots are published by rename with a `.complete` marker (5.2, 6.8) | A killed job never leaves half a file for readers. |
 | [C20. Deleting data: cascades and retention](../LEARNING.md#c20-deleting-data-cascades-and-retention) | `prune()` deletes pages for issues that left the catalogue; a foreign key violation on a stopped PR is ignored (6.4, 7.6) | Stale data is removed, with a guard so a bad input cannot delete everything. |
-| [C21. Health checks: liveness and readiness](../LEARNING.md#c21-health-checks-liveness-and-readiness) | `ops/uptime.py` checks `/livez` and `/actuator/health/readiness`; `main.py` has `/livez` (10) | Liveness says the process runs; readiness says it can serve, database included. |
+| [C21. Health checks: liveness and readiness](../LEARNING.md#c21-health-checks-liveness-and-readiness) | `ops/uptime.py` checks `/livez` and `/actuator/health/readiness`; `main.py` has `/livez` (10) | Liveness says the process runs; readiness says startup finished, which includes Flyway reaching the database. It does not query the database again after that. |
 | [C23. Designing for cost and free-tier limits](../LEARNING.md#c23-designing-for-cost-and-free-tier-limits) | Daily call caps below the free tier, per-run job caps, outlines instead of whole files to keep requests small (5.4, 8.3) | The product runs at zero cost and stops before a provider does. |
 | [C24. Cold starts and scale to zero](../LEARNING.md#c24-cold-starts-and-scale-to-zero) | `ops/coldstart.py` measures wake-up and time until ready; it is never scheduled (10) | Measuring the cold start honestly beats hiding it with keep-alive pings. |
 | [C25. Graceful degradation and fallbacks](../LEARNING.md#c25-graceful-degradation-and-fallbacks) | Provider chain; keyword pages with no LLM; an older good brief stays shown when a rebuild fails (6.5, 6.6, 8.1) | Users still get a useful page when a dependency is down. |
@@ -1023,3 +1025,4 @@ These are differences between the code and the written rules or decisions, found
 - **A failed rebuild can keep a stale brief.** When a `code changed` rebuild fails validation, the old brief stays shown, and the entry becomes `failed`. Failed entries are not checked for staleness again, and after 2 attempts they are not retried. The old brief then stays until the prompt version changes or the issue leaves the catalogue.
 - **Repo list size.** D2 says about 150 repos. The latest curation report accepted 315 of 730.
 - **Curation merge rate.** `outside_merge_rate` divides by all outside PRs in the window, including ones still open. The variable is named `decided`.
+- **Curation penalises the fastest repos.** `curation.py` uses `median_first_reply_h or 999`, so a median of 0.0 h is scored like an unknown one. Ten accepted repos are affected. Only the order of `data/repos.json` and the report changes, not acceptance.

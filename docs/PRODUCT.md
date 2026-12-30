@@ -96,7 +96,7 @@ The home page. Its job is one decision: which issue to open first.
 
 The rules are checked in this order, so "Closed to outsiders" wins over any score. The score is 60 × newcomer merge rate + 40 × reply speed, over newcomer PRs opened in the last 90 days. The merge rate is smoothed (one virtual merged and one virtual rejected PR), so 1 of 1 does not read as 100%. Reply speed is 1 / (1 + median hours to first reply / 24), so a one-day median gives half the speed points; a PR with no reply counts with the time it has waited. A "newcomer" is an author with no earlier merged PR in that repo, computed by FirstMerge from PR history, because GitHub's own label shows today's status, not the status when the PR was opened ([D6](../DECISIONS.md#d6-health-score-from-real-pr-history-not-stars)). The full formula is in [architecture/LLD-api.md](architecture/LLD-api.md).
 
-**Which repos are listed.** The curation tool looks at each candidate's last 60 PRs and keeps those from the last 120 days. A repo is listed only if it is not archived or a fork, was pushed to in the last 45 days, uses a supported stack, has at least 3 outside PRs from at least 4 different outside authors with at least one merged, has a median first maintainer reply of 7 days or less (bots do not count), at least 2 unassigned beginner issues, 500+ stars, and is more than one year old. The tool is run by hand, not on a schedule. The current list and the reasons for each repo are in [data/curation-report.md](../data/curation-report.md).
+**Which repos are listed.** The curation tool looks at each candidate's last 60 PRs and keeps those from the last 120 days. A repo is listed only if it is not archived or a fork, was pushed to in the last 45 days, uses a supported stack, has outside PRs from at least 4 different authors with at least one merged, has a median first maintainer reply of 7 days or less (bots do not count), at least 2 unassigned beginner issues, 500+ stars, and is more than one year old. The tool is run by hand, not on a schedule. The current list and the reasons for each repo are in [data/curation-report.md](../data/curation-report.md).
 
 ### Understand (`/understand/<owner>/<repo>/<n>`)
 
@@ -120,11 +120,11 @@ The step where the user does the work.
 
 ### Merge (`/merge`, signed in)
 
-One timeline per tracked PR: opened, checks, each review with the maintainer's words, then merged or closed.
+One timeline per tracked PR: opened, checks, each review with the reviewer's words, then merged or closed. A review can come from anyone except the PR's author, including bots.
 
 - **In plain words:** with each review, a short AI explanation (a 1 to 3 sentence summary and up to 5 actions; an action can name the inline comment it comes from). It is labelled "Written by AI from the review. If they differ, the review wins."
 - **Refresh:** shown for open PRs. It fetches the PR again from GitHub, at most once every 2 minutes per PR (a sooner press returns the stored copy), and at most 30 times an hour per user. The scheduled track step also refreshes open PRs not synced in the last hour, every 4 hours.
-- **Stop tracking:** removes the PR from FirstMerge.
+- **Stop tracking:** removes the PR and its explanations from FirstMerge. A merged PR also leaves the user's profile; the public page follows at the next site update.
 - **First merge:** confetti plays once per PR per browser (not with reduced motion), and "Share your merge" opens the share card.
 
 **Rules for tracking a PR:** it must be a `github.com/<owner>/<repo>/pull/<n>` link, the repo must be one FirstMerge lists (and not opted out), the signed-in user must be the PR's author, and a user can track at most 10 PRs. A user can add at most 10 PRs an hour.
@@ -154,21 +154,21 @@ The contract with users. It lists exactly what is stored, where, for how long, w
 
 Sign-in uses GitHub and asks for **no permissions** (no scope). GitHub then shares only the public profile. FirstMerge never stores the user's GitHub token ([D22](../DECISIONS.md#d22-github-login-no-scope-no-stored-token-sessions-in-postgres-phase-4a)).
 
-The API runs on a free server that sleeps after 15 minutes. The first signed-in request after a sleep can take about a minute, and the site shows "waking up the server" meanwhile. Signed-out visitors never trigger this.
+The API runs on a free server that sleeps after 15 minutes. The first signed-in request after a sleep can take one to two minutes, and the site shows "waking up the server" meanwhile. Signed-out visitors never trigger this.
 
 ## 7. What the AI does and does not do
 
 | AI feature | Input | Output | Checks before anyone sees it |
 |---|---|---|---|
 | Code tour | Public issue text (up to 4,000 characters) and outlines of 20 candidate source files (tests left out) at a fixed commit | Up to 4 files with line ranges and reasons, a flow, a plan | Valid schema; every cited file and line exists and was shown to the model; no code to paste |
-| Review explanation | A maintainer's review text and inline comments on a tracked PR | 1–3 sentence summary, up to 5 actions | Valid schema; every comment number it names exists; no code to paste; no copy of the reviewer's own code |
+| Review explanation | A review's text, verdict and inline comments (with file and line), and the reviewer's login, on a tracked PR | 1–3 sentence summary, up to 5 actions | Valid schema; every comment number it names exists; no code to paste; no copy of the reviewer's own code |
 | Keyword page | Issue text and the repo's files | Top 3 files and line windows | No AI is used |
 
 What the AI never does:
 
 - It never writes the fix, as a diff or as code to paste.
 - It never runs on a click. All AI work runs in scheduled batch jobs, so an AI outage never breaks a page.
-- It never sees user data. Prompts contain only public issue text, public code and public review text.
+- It never sees a FirstMerge user's account details. Prompts contain only public GitHub data: issue text, code, and reviews (the text, the reviewer's login and verdict, and the file paths and lines commented on).
 
 Quality is measured, not judged by eye. On 54 held-out real issues, the tour's first file is right 63% of the time, against 32% for keyword search. The numbers and method are in [architecture/LLD-ai.md](architecture/LLD-ai.md) and the [README](../README.md#measured).
 
@@ -176,9 +176,9 @@ Quality is measured, not judged by eye. On 54 held-out real issues, the tour's f
 
 | Who | What FirstMerge keeps |
 |---|---|
-| Visitor | Nothing on the server. Chosen stacks and checklist ticks stay in the browser. |
-| Signed-in user | GitHub id, login, name, avatar link, first and last sign-in times, whether the profile is public, and a session in the database (expires after 30 days without use). |
-| Tracked PRs | Public GitHub data about the PR, including review text. |
+| Visitor | Nothing in FirstMerge's database, and no cookies or analytics. Vercel, the host, keeps short-lived server logs. Chosen stacks, checklist ticks, which merges already had confetti, and the page to return to after sign-in stay in the browser. |
+| Signed-in user | GitHub id, login, name, avatar link, first and last sign-in times, whether the profile is public, and a session in the database (expires after 30 days without use). Three cookies: the session (unreadable by the page), `fm_signed_in` and `XSRF-TOKEN`. `fm_signed_in` lasts 30 days from sign-in, so users sign in again about once a month. |
+| Tracked PRs | Public GitHub data about the PR, including review text, and the AI explanation of each review. |
 | Public profile | Only what the page shows. Never the GitHub id or open PRs. |
 
 - **Delete my data:** one button on the privacy page (linked from the footer and the account menu). It removes the account, its tracked PRs and review explanations, and signs out every device at once. A public profile page disappears with the next site update, usually within 5 hours. The Sync run's artifact that holds public profiles expires after 2 days. Encrypted backups keep a deleted account for at most 14 days.
@@ -194,7 +194,7 @@ Quality is measured, not judged by eye. On 54 held-out real issues, the tour's f
 | Review explanations | After each sync | Reviews job |
 | The live site | After each briefs run, and on each push to `main` that changes `web/` | Deploy job |
 
-A new review can take up to about 4 hours to get an explanation. Profile visibility changes take effect at the next site update.
+A new review usually waits for the next sync, scheduled every 4 hours, to get an explanation. It takes longer when GitHub starts the run late. Profile visibility changes take effect at the next site update.
 
 ## 10. Honest states and edge cases
 

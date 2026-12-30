@@ -2,6 +2,8 @@
 
 How the journey was checked, and what is still open. DECISIONS D30.
 
+These results are from 26 December 2026. The Pick globe (D32), page transitions and motion (D33) and the no-tour path to Build (D34) came later and are not covered.
+
 ## What was run
 
 - **axe-core** (WCAG 2.0/2.1 A and AA, plus best practices) on every route: Pick (map and list), Understand (tour and keyword page), Build, Merge (signed out, empty, with PRs), profile (visitor and missing), the account menu, the share dialog and the privacy page. Desktop (1,280–1,440 px) and phone (390 px). Signed-in screens used mocked API answers.
@@ -13,7 +15,7 @@ How the journey was checked, and what is still open. DECISIONS D30.
 
 - axe: **0 violations** on every route at both widths, after one fix: two links inside sentences (privacy page, profile page) were told apart by colour only. They are now underlined.
 - Keyboard:
-  - The first Tab reaches "Skip to content", and Enter on it moves focus into the main content.
+  - The first Tab reaches "Skip to content", and Enter on it jumps to the main content.
   - All 110 Tab stops across 7 pages have a visible focus ring, a name, and are on screen.
   - Pick to Understand works with the keyboard only.
 - Structure:
@@ -26,3 +28,4 @@ How the journey was checked, and what is still open. DECISIONS D30.
 ## Still open
 
 - **A pass with a real screen reader** (VoiceOver on macOS, NVDA on Windows). The structure checks above read the same tree a screen reader reads, but they do not hear the result. Ten minutes with VoiceOver (Cmd+F5): headings rotor, landmarks rotor, the tour with arrow keys, the delete dialog.
+- **Re-run axe, the keyboard walkthrough and the reduced-motion check** on the current site (globe, paged list, motion, no-tour Build).

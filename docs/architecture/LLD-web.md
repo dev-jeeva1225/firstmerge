@@ -19,7 +19,7 @@ Related documents: [HLD.md](HLD.md) (the whole system), [LLD-api.md](LLD-api.md)
 11. [Testing](#11-testing)
 12. [How to extend](#12-how-to-extend)
 13. [Browser storage and cookies reference](#13-browser-storage-and-cookies-reference)
-14. [System design concepts in this document](#system-design-concepts-in-this-document)
+14. [System design concepts in this document](#14-system-design-concepts-in-this-document)
 
 ---
 
@@ -133,7 +133,7 @@ web/
     favicon.svg, og.png
     data/catalog.json            Committed snapshot for local work
     data/briefs/ready.json       Which issues have a tour or keyword page
-    data/briefs/index.json       The batch job's own index; the web app never reads it
+    data/briefs/index.json       The batch job's own index. Git-ignored on `main`, copied in at deploy; the web app never reads it
     data/briefs/<owner>__<repo>/<n>.json          Full AI tours
     data/briefs/keyword/<owner>__<repo>/<n>.json  Keyword pages
     data/profiles/<login>.json   Production only; git-ignored by rule, never committed
@@ -234,7 +234,7 @@ Path builders: `understandPath(repo, n)`, `buildPath(repo, n)`, `MERGE_PATH`, `p
 
 ### The host side
 
-Every route must serve `index.html`. Vite does this in dev. In production `web/vercel.json` has a rewrite to `/index.html` for `/understand/:path*`, `/build/:path*`, `/merge`, `/u/:path*` and `/privacy`. `/` is `index.html` already. The three API rewrites come first.
+Every route must serve `index.html`. Vite does this in dev. In production `web/vercel.json` has a rewrite to `/index.html` for `/understand/:path*`, `/build/:path*`, `/merge`, `/u/:path*` and `/privacy`. `/` is `index.html` already. There is no catch-all rewrite, so in production a path outside this list is not served by the app. The Pick fallback applies to malformed paths under a listed prefix (such as `/understand/x`) and to local dev. The three API rewrites come first.
 
 ### Route state and `useRoute()`
 
@@ -381,7 +381,7 @@ One `QueryClient` in `App.tsx`: `staleTime` 10 minutes, `retry: 2`, `refetchOnWi
 
 | Query key | Fetcher | Source | Overrides | Used by |
 |---|---|---|---|---|
-| `['catalog']` | `fetchCatalog` | static | defaults | `App` (Pick, header "Data updated"), read from cache by `BuildScreen` |
+| `['catalog']` | `fetchCatalog` | static | defaults | `Shell` in `App.tsx` on every route (header "Data updated", Pick); read from cache by `BuildScreen` |
 | `['tours']` | `fetchReady` | static | `retry: 1` | `Pick` wrapper |
 | `['tour', repo, issue]` | `fetchTour` | static | defaults | `UnderstandScreen`, `BuildScreen`, `preload()` |
 | `['tokens', cacheKey, path, startLine]` | `tokenize` (Shiki) | in-browser | `staleTime: Infinity` | `CodeView` |
@@ -392,7 +392,7 @@ One `QueryClient` in `App.tsx`: `staleTime` 10 minutes, `retry: 2`, `refetchOnWi
 
 Mutations: `trackPr` (then invalidate `['prs']` and `navigate('/merge')`), `refreshPr` and `stopTracking` (both write the result into `['prs']` with `setQueryData`), `setProfilePublic` (writes `['my-profile']`).
 
-`BuildScreen` reads the catalogue with `getQueryData(['catalog'])` only. It never fetches the catalogue itself: the title comes from it only if Pick already loaded it.
+`BuildScreen` reads the catalogue with `getQueryData(['catalog'])` and does not fetch it itself. `Shell` in `App.tsx` fetches it on every route, for the header's "Data updated", so it is usually in the cache soon after a direct visit to Build.
 
 ### Which file each screen reads
 
@@ -412,6 +412,7 @@ flowchart TB
         DEL["DELETE /api/me"]
         OUT["POST /api/logout"]
     end
+    Shell["Shell (every route)"] --> CAT
     Pick --> CAT
     Pick --> READY
     Understand --> BRIEF
@@ -475,7 +476,7 @@ See section 7 for ranking and the globe. In short:
 
 ### 6.3 Build (`/build/<owner>/<repo>/<n>`)
 
-- **Reads:** `['tour', repo, issue]` (for the title and to know whether a tour exists) and the cached `['catalog']` (title fallback, never fetched).
+- **Reads:** `['tour', repo, issue]` (for the title and to know whether a tour exists) and the cached `['catalog']` (title fallback, fetched by `Shell`, not by this screen).
 - **Back link:** "Back to the code tour" when a tour exists; "All issues" (`pickPath()`) when the tour query succeeded with `null` (D34).
 - **Claim card:** a fixed comment, "Hi! I would like to work on #N. My plan: [one sentence in your own words]. Is it OK if I take it?". The plan is left for the user (D23). "Copy comment" uses `navigator.clipboard`; the button shows "Copied" for 2 s, and a blocked clipboard leaves the text on screen to select. An `aria-live` region says "Comment copied".
 - **Checklist:** six steps from `STEPS(issue, hasTour)`. Step 4 changes with `hasTour`: "Make the change in the files from the Understand step…" or "Find the code the issue talks about (search the repo…)…".
@@ -492,7 +493,7 @@ See section 7 for ranking and the globe. In short:
   - Empty: "No pull requests tracked yet", a link to pick an issue, and `TrackForm`.
   - Data: one `PrCard` per PR, then "Track another pull request" (reveals a non-primary `TrackForm`).
 - **PrCard timeline:** opened (size, linked issue, draft), checks (`SUCCESS`, `FAILURE`/`ERROR`, otherwise running), each review, merged ("by @user") or closed. `StateBadge`: Merged, Closed, Changes requested, Approved, Open.
-- **Reviews:** the maintainer's body and inline comments are shown in `Said` blocks as plain text (`whitespace-pre-wrap`), numbered "Comment N · path:line" to match the explainer. Above them, `PlainWords` shows the LLM explanation, labelled "In plain words" and "Written by AI from the review. If they differ, the review wins." `WithNames` splits on backticks and renders odd parts as `<code>` text; nothing else is interpreted (D24).
+- **Reviews:** the reviewer's body and inline comments are shown in `Said` blocks as plain text (`whitespace-pre-wrap`), numbered "Comment N · path:line" to match the explainer. Above them, `PlainWords` shows the LLM explanation, labelled "In plain words" and "Written by AI from the review. If they differ, the review wins." `WithNames` splits on backticks and renders odd parts as `<code>` text; nothing else is interpreted (D24).
 - **Actions:** Refresh (open PRs only, `POST /api/me/prs/{id}/refresh`), Stop tracking (`DELETE /api/me/prs/{id}`), Share your merge (merged PRs, once `['me']` has loaded) → `ShareDialog`. Errors show inline as `role="alert"`.
 - **Confetti:** when the list contains a merged PR this browser has not celebrated, `confetti()` runs once. IDs are stored in `fm_celebrated` (last 50) by `firstTimeMerged()`. Under reduced motion the IDs are still recorded, but nothing is drawn.
 - **First merge:** the earliest `mergedAt` gets `first` on the share card ("First merged PR").
@@ -510,7 +511,7 @@ See section 7 for ranking and the globe. In short:
 
 - **Static content** that states what is kept, for visitors, signed-in users, tracked PRs, the AI provider, public profiles, hosting and backups. It is the contract with users (D28). `UPDATED` holds the date shown.
 - **API use:** only "Delete my data", and only when signed in. Signed out, it shows `SignInLink` instead.
-- **Delete flow:** a ghost danger button opens `ConfirmDelete`, a native `<dialog>` opened with `showModal()` on mount. Focus starts on Cancel, so a stray Enter never deletes. Confirm calls `deleteMyData()` (`DELETE /api/me` with the CSRF header), clears the hint cookie, then does a full load to `/privacy?deleted=1`, so every cached query and the header forget the account. With `?deleted`, the page shows a confirmation and hides the delete section.
+- **Delete flow:** a ghost danger button opens `ConfirmDelete`, a native `<dialog>` opened with `showModal()` on mount. Focus starts on Cancel, so a stray Enter never deletes. Confirm calls `deleteMyData()` (`DELETE /api/me` with the CSRF header), clears the hint cookie, then does a full load to `/privacy?deleted=1`, so every cached query and the header forget the account. With `?deleted`, the page shows a confirmation and hides the delete button; the section's text stays.
 - **Maintainers:** "Remove my repo" links to the opt-out issue template (`OPT_OUT_URL`).
 - **Document title:** `Privacy · FirstMerge`.
 
@@ -678,7 +679,7 @@ The single wrapper for signed-in calls:
 ### Account menu (`web/src/components/Account.tsx`)
 
 - Loaded only when the hint is set. While `['me']` is pending, or retrying after `ServerAsleep`, it shows "Waking up the server…" with a spinner (no spin under reduced motion).
-- If `fetchMe` returns `null` (session gone), it shows `SignInLink`.
+- If `fetchMe` returns `null` (session gone), it shows `SignInLink`. It shows the same link if the request fails for good, for example when the server is still asleep after the retries.
 - Otherwise an avatar button (`aria-expanded`, `aria-controls`) opens a disclosure, not an ARIA menu: "My PRs", "Profile", "Privacy and data", "Sign out". Esc closes it and returns focus to the button; a pointer down outside closes it (D26).
 - Sign out: `signOut()` sends `POST /api/logout` with the CSRF header if the cookie exists (a plain `fetch`, not `api()`; 401 also counts as signed out), clears the hint, and the menu sets `['me']` to `null`. A failure shows "Sign-out failed. Try again."
 
@@ -809,12 +810,12 @@ Every animation must stop under `prefers-reduced-motion: reduce`:
 Rules from `web/CLAUDE.md` and D15, D26, D30:
 
 - **Keyboard:** everything is reachable. A "Skip to content" link targets `#main`. The globe is one tab stop with arrow keys; the tour uses `←`/`→`; pagers move focus when a button disables; dialogs are native `<dialog>` (focus trap, Esc).
-- **Focus:** visible `focus-visible` outlines in mint on every interactive element.
+- **Focus:** every interactive element shows a focus ring. Buttons, inputs and most cards use a mint `focus-visible` outline; some plain links keep the browser's default ring.
 - **Structure:** one `h1` per screen, labelled sections, `aria-current="step"` in the header stepper and the tour stops, `aria-pressed` on toggles, `role="status"` and `role="alert"` for loading and errors, `aria-live` regions placed outside re-mounting blocks.
 - **The list is the accessible path:** the table shows every repo, it is the default on small screens, and it has the same selection as the globe.
 - **Reading order:** the best match is first in the DOM, not moved with CSS `order` (D26).
-- **Names:** the logo link text is `sr-only sm:not-sr-only`, never `display: none`. Icon-only buttons have `sr-only` names. External links carry an `sr-only` note such as "(opens GitHub)" or "(opens in a new tab)".
-- **Checked:** axe on every route at two widths with 0 violations, 110 Tab stops with a visible ring and a name, keyboard-only Pick to Understand (D30). Open items are in [../ACCESSIBILITY.md](../ACCESSIBILITY.md).
+- **Names:** the logo link text is `sr-only sm:not-sr-only`, never `display: none`. Icon-only buttons have `sr-only` names. Some external links carry an `sr-only` note such as "(opens GitHub)" or "(opens in a new tab)"; others rely on their visible text.
+- **Checked on 26 December 2026, before the globe and motion work (D32, D33):** axe on every route at two widths with 0 violations, 110 Tab stops with a visible ring and a name, keyboard-only Pick to Understand (D30). Open items are in [../ACCESSIBILITY.md](../ACCESSIBILITY.md).
 
 ---
 
@@ -909,7 +910,7 @@ The API paths in `server.proxy` (`web/vite.config.ts`) and the `__API_ORIGIN__` 
 |---|---|---|---|---|
 | `fm_signed_in` | Cookie (readable; `Path=/`, `Secure`, `SameSite=Lax`) | API after login (and cleared by the API on logout); cleared by `auth.ts` on 401, sign-out and delete | `1`: a session may exist | `hasSessionHint()` |
 | `XSRF-TOKEN` | Cookie (readable) | API | CSRF token, sent back as `X-XSRF-TOKEN` | `api()`, `signOut()` |
-| Session cookie | Cookie (`HttpOnly`) | API | Session id | never readable by the app |
+| `fm_session` | Cookie (`HttpOnly`, `Secure`, `SameSite=Lax`, `Path=/`, 30 days) | API | Session id | never readable by the app |
 | `fm.stacks` | `localStorage` | `writeState` (`lib/urlState.ts`) | Chosen stacks | `readStacks` |
 | `fm_build:<owner>/<repo>#<n>` | `localStorage` | Build checklist | Ticked steps (JSON booleans) | Build checklist |
 | `fm_celebrated` | `localStorage` | `firstTimeMerged` (`lib/confetti.ts`) | IDs of celebrated merged PRs (last 50) | `firstTimeMerged` |
@@ -921,7 +922,7 @@ Only `urlState.ts` wraps every storage call in `try`. The Build checklist and `f
 
 ---
 
-## System design concepts in this document
+## 14. System design concepts in this document
 
 A learning aid. Each concept links to its entry in the shared [learning guide](../LEARNING.md).
 

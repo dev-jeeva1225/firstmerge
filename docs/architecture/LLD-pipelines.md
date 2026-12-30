@@ -21,7 +21,7 @@ Related: [`HLD.md`](HLD.md) (system view), [`LLD-api.md`](LLD-api.md) (job mode,
 13. [Security in the pipeline](#13-security-in-the-pipeline)
 14. [Operating it](#14-operating-it)
 15. [Free-tier limits and cost model](#15-free-tier-limits-and-cost-model)
-16. [System design concepts in this document](#system-design-concepts-in-this-document)
+16. [System design concepts in this document](#16-system-design-concepts-in-this-document)
 
 ---
 
@@ -77,6 +77,8 @@ How to read it:
 
 All cron times are UTC. Sync's schedule means 00:17, 04:17, 08:17, 12:17, 16:17 and 20:17 UTC.
 
+This is the requested schedule. GitHub starts scheduled runs late and drops some: from 24 to 29 December 2026 Sync started 2–4 times a day, often hours off these times. Figures in this document based on six runs a day are upper bounds.
+
 ### The gate pattern
 
 Every data and operations workflow has one job with an `if:` on a repository variable, for example `if: ${{ vars.SYNC_ENABLED == 'true' }}`. Any other value, or no variable, skips the job. The run still appears in the Actions tab, with a skipped job. This lets the code merge before the accounts exist, and lets the owner turn each job on in order ([`../DEPLOY.md`](../DEPLOY.md), "Turning it on": Sync, Briefs, Deploy, then Reviews, Backup, Uptime).
@@ -97,7 +99,7 @@ Syncs the curated repos, issues, claims, PR history and health scores into Neon,
 | Concurrency | group `sync`, `cancel-in-progress: false` (a new run waits; it never kills a running sync) |
 | Runner, timeout | `ubuntu-latest`, 300 minutes |
 | Artifact | `catalog` (the whole `$RUNNER_TEMP/export/` folder), `retention-days: 2` |
-| Typical duration | "10–20 minutes the first time" ([`../DEPLOY.md`](../DEPLOY.md)); PLAN §8 estimates "sync + briefs ≈ 10–20 min per run" |
+| Typical duration | First run 1 h 48 min (2026-12-28); later runs 31–38 min. PLAN §8's estimate of 10–20 min is out of date |
 
 Steps, in order:
 
@@ -114,7 +116,7 @@ Steps, in order:
 Failure behaviour:
 
 - **Step 5** has `if: ${{ !cancelled() }}` and `continue-on-error: true`. It runs even if the sync failed part way, and its failure never blocks the export.
-- **Step 6** has no condition, so it is skipped when step 4 failed. A failed sync therefore produces no new artifact, and the job fails. Briefs and Reviews only start on `conclusion == 'success'`, so nothing downstream runs.
+- **Step 6** has no condition, so it is skipped when step 4 failed. A failed sync therefore produces no new artifact, and the job fails. Briefs and Reviews do no work, because their jobs need `conclusion == 'success'`. Their runs still appear as skipped, and the skipped Briefs run still triggers Deploy, which republishes the newest successful Sync artifact. If that artifact is older than 2 days it has expired, and Deploy fails.
 - **The export refuses an empty catalogue** (D29). An empty export means a broken database or sync, and publishing it would blank the site.
 - **Why 2 days of retention:** the artifact holds public profiles, which are user data. Two days means a deleted profile leaves all artifacts within 2 days (D31, privacy page).
 
@@ -139,7 +141,7 @@ Steps, in order:
 2. **`astral-sh/setup-uv`** (pinned by SHA), then `uv sync --locked` in `ai/`.
 3. **Get the catalogue.**
    - On `workflow_run`: `actions/download-artifact@v8` downloads artifact `catalog` from the triggering run id, with `github.token`.
-   - On manual dispatch: copies the committed `web/public/data/catalog.json`.
+   - On manual dispatch: copies the committed `web/public/data/catalog.json`, a 60-repo sample. Against a filled `data` branch this makes most stored pages look gone (see [section 14](#14-operating-it)).
 4. **Check out the brief store.** `git ls-remote --exit-code --heads <repo> data`:
    - exit 0: shallow clone of `data` into `$RUNNER_TEMP/store`;
    - exit 2 (no branch yet): `git init -b data`, an empty store;
@@ -347,7 +349,7 @@ The step lists up to 100 production deployments (`/v6/deployments?projectId=...&
 
 ### 4.5 Data freshness
 
-The privacy page promise, as D31 states it: deleted data usually leaves public pages within 5 hours (sync every 4 hours, briefs up to 45 minutes, then the deploy). The `catalog` artifact is kept 2 days.
+D31 and the privacy page say deleted data usually leaves public pages within 5 hours (sync every 4 hours, briefs up to 45 minutes, then the deploy). That assumes every scheduled Sync starts on time. On 2026-12-29 Sync runs started 9–10 hours apart, so allow about 10 hours. The `catalog` artifact is kept 2 days.
 
 ---
 
@@ -573,7 +575,7 @@ The passphrase is the only protection against offline guessing. Generate it with
 
 Details:
 
-- **12 hours** is three missed syncs in a row, which means the data job is broken (`CATALOG_MAX_AGE`).
+- **12 hours** is three missed syncs on the requested schedule (`CATALOG_MAX_AGE`). With the 9–10 hour gaps seen in practice, one dropped run can trigger it.
 - **120 s** covers a sleeping Render instance (`API_TIMEOUT`).
 - Site requests use a 30 s timeout, follow redirects, and send `User-Agent: firstmerge-uptime`.
 - A network error becomes a failed check with a short text; it never crashes the run.
@@ -754,13 +756,13 @@ The settings also deny reading `.env` files and `*.pem`, `git push origin main`,
 | Task | How | Reference |
 |---|---|---|
 | Turn a job on or off | Settings → Secrets and variables → Actions → Variables: set `<NAME>_ENABLED` to `true`, or anything else to stop it. Turn on in order: Sync, Briefs, Deploy, then the rest. | [`../DEPLOY.md`](../DEPLOY.md) "Turning it on" |
-| Run a job now | Actions → the workflow → Run workflow. Briefs and Reviews accept `max_new` and `dry_run`. | this file, section 2 |
+| Run a job now | Actions → the workflow → Run workflow. Briefs and Reviews accept `max_new` and `dry_run`. **Do not start Briefs by hand once the `data` branch is filled:** a manual run reads the committed 60-repo sample, so most stored pages look gone. The batch stops with an error when that is more than half of them, and deletes them when it is less. To rebuild briefs, run Sync; Briefs follows it. | this file, section 2 |
 | Rerun a failed job | Actions → the failed run → Re-run jobs. A failed Sync publishes nothing; the site keeps the last good catalogue. | [`../RUNBOOK.md`](../RUNBOOK.md) "Where to look" |
 | Publish the site without new data | Run Deploy by hand. It uses the newest successful Sync artifact; artifacts expire after 2 days, after which Deploy fails until Sync runs again. | section 4 |
 | React to an uptime issue | Read the failed row and follow the runbook entry. The issue closes itself on the next passing run. | [`../RUNBOOK.md`](../RUNBOOK.md) "The uptime issue says…" |
-| Roll back the site | Roll back to the previous deployment in Vercel. Note that Deploy deletes older production deployments, so only the current one may remain; otherwise rerun Deploy from a good state. | [`../RUNBOOK.md`](../RUNBOOK.md) |
+| Roll back the site | Revert the bad change on `main` through a PR, then let Deploy run or start it by hand. Vercel's rollback usually has no target: Deploy deletes older production deployments. | [`../RUNBOOK.md`](../RUNBOOK.md) |
 | Rotate a token or key | Create the new value at the provider, then `gh secret set NAME` (or the Render dashboard for Render values). `FIRSTMERGE_GH_TOKEN` and Render's `GITHUB_TOKEN` hold the same value; update both. | [`../DEPLOY.md`](../DEPLOY.md) steps 2–6 |
-| Restore a backup | Download the `backup` artifact, restore into a throwaway database, check, then restore to a new Neon branch. | [`../RUNBOOK.md`](../RUNBOOK.md) "Restore the database from a backup" |
+| Restore a backup | Download the `backup` artifact, restore into a throwaway database, check, then restore to a new Neon branch. Then update both Render's `SPRING_DATASOURCE_*` and the `NEON_*` repository secrets. | [`../RUNBOOK.md`](../RUNBOOK.md) "Restore the database from a backup" |
 | Change the Render host or site domain | Update `API_ORIGIN`, `API_URL`, `SITE_URL`, the OAuth App, `FIRSTMERGE_PUBLIC_URL` and the Open Graph tags. | [`../DEPLOY.md`](../DEPLOY.md) step 5 |
 | Measure the cold start | Run `ops/coldstart.py` by hand after 30 idle minutes, three times. Never schedule it. | [`../DEPLOY.md`](../DEPLOY.md) "Checks after the first deploy" |
 | Find an error a user reports | Search Render logs for `"requestId":"<code>"`. | [`../RUNBOOK.md`](../RUNBOOK.md) |
@@ -797,7 +799,7 @@ Limits as stated in the repo (PLAN §8 table and §9, D13, D19, D31). Free tiers
 
 ---
 
-## System design concepts in this document
+## 16. System design concepts in this document
 
 A learning aid. Each concept links to its explanation in [`../LEARNING.md`](../LEARNING.md).
 
@@ -811,7 +813,7 @@ A learning aid. Each concept links to its explanation in [`../LEARNING.md`](../L
 | [C18. Atomic writes](../LEARNING.md#c18-atomic-writes) | Brief store writes through a temp file and a rename ([5](#5-the-data-branch)) | A killed job never leaves half a file, so a partial run can still be pushed. |
 | [C19. Web security: XSS, CSRF and CSP](../LEARNING.md#c19-web-security-xss-csrf-and-csp) | `vercel.json` headers and the same-origin rewrite ([7](#7-vercel-site)) | One origin and a strict CSP keep cookies and CSRF protection working without CORS. |
 | [C20. Deleting data: cascades and retention](../LEARNING.md#c20-deleting-data-cascades-and-retention) | 2-day catalogue artifact, 14-day backups, old deployments deleted ([4.4](#44-old-deployment-deletion), [9](#9-backups-and-restore)) | Retention decides how long "delete my data" really takes. |
-| [C21. Health checks: liveness and readiness](../LEARNING.md#c21-health-checks-liveness-and-readiness) | `/livez` for Render and Docker, readiness in the uptime check ([6](#6-render-api), [10](#10-uptime-checks-and-alerting)) | Liveness restarts a dead process; readiness also proves the database answers. |
+| [C21. Health checks: liveness and readiness](../LEARNING.md#c21-health-checks-liveness-and-readiness) | `/livez` for Render and Docker, readiness in the uptime check ([6](#6-render-api), [10](#10-uptime-checks-and-alerting)) | Liveness restarts a dead process; readiness says startup finished (Flyway reached the database), but it does not query the database again. |
 | [C22. Logging and correlation ids](../LEARNING.md#c22-logging-and-correlation-ids) | ECS JSON logs with `requestId`; searching Render logs for a user's code ([14](#14-operating-it)) | One id turns a user's report into one log line. |
 | [C23. Designing for cost and free-tier limits](../LEARNING.md#c23-designing-for-cost-and-free-tier-limits) | Free-tier table, shared Render hours, no keep-alive ([15](#15-free-tier-limits-and-cost-model)) | Each limit shaped where work runs and how often. |
 | [C24. Cold starts and scale to zero](../LEARNING.md#c24-cold-starts-and-scale-to-zero) | Render sleeps after 15 minutes, Neon after 5; measured start times ([6](#cold-starts)) | Scale to zero is free, but the first request pays the wake-up. |
