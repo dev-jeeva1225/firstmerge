@@ -1,0 +1,123 @@
+{
+ "schemaVersion": 1,
+ "kind": "keyword",
+ "repo": "adobe/react-spectrum",
+ "issue": 8228,
+ "title": "Cannot Access isInvalid Prop from DateRangePicker onChange Handler",
+ "commitSha": "5b5b089cd856dbf76a2b893fb75a588fb381838c",
+ "createdAt": "2026-12-30T17:53:33.084819Z",
+ "files": [
+  {
+   "path": "packages/react-aria-components/src/Calendar.tsx",
+   "startLine": 808,
+   "endLine": 823,
+   "terms": [
+    "calendargridbody",
+    "calendargridheader",
+    "calendarheadercell",
+    "calendarheading",
+    "calendargrid",
+    "calendarcell"
+   ],
+   "blobOid": "b6573a380d73fcebdfc507656118bdee439ede9b",
+   "snippet": [
+    "export const CalendarHeading = forwardRef(function CalendarHeading(",
+    "  props: CalendarHeadingProps,",
+    "  ref: ForwardedRef<HTMLHeadingElement>",
+    ") {",
+    "  let {offset, format, className = 'react-aria-CalendarHeading', ...headingProps} = props;",
+    "  let calendarState = React.useContext(CalendarStateContext);",
+    "  let rangeCalendarState = React.useContext(RangeCalendarStateContext);",
+    "  let state = calendarState || rangeCalendarState!;",
+    "  let aria = useCalendarHeading({offset, format}, state);",
+    "",
+    "  return (",
+    "    <Heading {...headingProps} className={className} ref={ref}>",
+    "      {aria}",
+    "    </Heading>",
+    "  );",
+    "});"
+   ]
+  },
+  {
+   "path": "starters/tailwind/src/RangeCalendar.tsx",
+   "startLine": 85,
+   "endLine": 108,
+   "terms": [
+    "calendargridbody",
+    "calendargridheader",
+    "calendarheading",
+    "calendargrid",
+    "calendarcell",
+    "rangecalendar"
+   ],
+   "blobOid": "b035691ec63a5c8953090d2e887cd04ef54196ec",
+   "snippet": [
+    "            <CalendarGridBody>",
+    "              {date => (",
+    "                <CalendarCell",
+    "                  date={date}",
+    "                  className=\"group w-[calc(100cqw/7)] aspect-square text-sm outline outline-0 cursor-default outside-month:text-neutral-300 selected:bg-blue-100 dark:selected:bg-blue-700/30 forced-colors:selected:bg-[Highlight] invalid:selected:bg-red-100 dark:invalid:selected:bg-red-700/30 forced-c",
+    "                  {({",
+    "                    formattedDate,",
+    "                    isSelected,",
+    "                    isSelectionStart,",
+    "                    isSelectionEnd,",
+    "                    isFocusVisible,",
+    "                    isDisabled",
+    "                  }) => (",
+    "                    <span",
+    "                      className={cell({",
+    "                        selectionState:",
+    "                          isSelected && (isSelectionStart || isSelectionEnd)",
+    "                            ? 'cap'",
+    "                            : isSelected",
+    "                              ? 'middle'",
+    "                              : 'none',",
+    "                        isDisabled,",
+    "                        isFocusVisible",
+    "                      })}>"
+   ]
+  },
+  {
+   "path": "packages/@react-spectrum/s2/src/DateRangePicker.tsx",
+   "startLine": 137,
+   "endLine": 160,
+   "terms": [
+    "fieldgroup",
+    "dateinput",
+    "logic",
+    "however",
+    "daterangepicker",
+    "rangecalendar"
+   ],
+   "blobOid": "53f4826426066070dec4a8d3b9bd3bd60d6c7ca6",
+   "snippet": [
+    "              ? state.granularity",
+    "              : undefined;",
+    "          let showTimeField = !!timeGranularity;",
+    "",
+    "          // Ideally, we could omit errorMessage here and let S2 Calendar read it from RAC's CalendarContext which already contains the resolved value via calendarProps from useDatePicker.",
+    "          // However, RAC's CalendarProps omits errorMessage, so reading it back from the context would require an unsafe cast. Instead, we resolve it here using the same logic as useDatePicker.",
+    "          let resolvedErrorMessage =",
+    "            typeof errorMessage === 'function'",
+    "              ? errorMessage(state.displayValidation)",
+    "              : errorMessage || state.displayValidation.validationErrors.join(' ');",
+    "          return (",
+    "            <>",
+    "              <FieldLabel",
+    "                isDisabled={isDisabled}",
+    "                isRequired={isRequired}",
+    "                size={size}",
+    "                labelPosition={labelPosition}",
+    "                labelAlign={labelAlign}",
+    "                necessityIndicator={necessityIndicator}",
+    "                contextualHelp={contextualHelp}>",
+    "                {label}",
+    "              </FieldLabel>",
+    "              <FieldGroup",
+    "                role=\"presentation\""
+   ]
+  }
+ ]
+}

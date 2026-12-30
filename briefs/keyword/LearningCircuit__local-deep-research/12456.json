@@ -1,0 +1,123 @@
+{
+ "schemaVersion": 1,
+ "kind": "keyword",
+ "repo": "LearningCircuit/local-deep-research",
+ "issue": 12456,
+ "title": "test_benchmark_functions misses dropped questions_per_iteration overrides on the three dataset entry points",
+ "commitSha": "8107b5d7d9dee110f2da67146810c1d5b5610875",
+ "createdAt": "2026-12-30T17:49:46.102217Z",
+ "files": [
+  {
+   "path": "src/local_deep_research/benchmarks/runners.py",
+   "startLine": 656,
+   "endLine": 671,
+   "terms": [
+    "deepsearch",
+    "xbench",
+    "runners",
+    "qa",
+    "runner",
+    "comp"
+   ],
+   "blobOid": "3c354c5ba412d3c1b5181635b0f42afcf9e0a8bf",
+   "snippet": [
+    "def run_xbench_deepsearch_benchmark(",
+    "    num_examples: int = 100, **kwargs",
+    ") -> Dict[str, Any]:",
+    "    \"\"\"",
+    "    Run xbench-DeepSearch benchmark with default settings.",
+    "",
+    "    Args:",
+    "        num_examples: Number of examples to process",
+    "        **kwargs: Additional arguments to pass to run_benchmark",
+    "",
+    "    Returns:",
+    "        Dictionary with benchmark results",
+    "    \"\"\"",
+    "    return run_benchmark(",
+    "        dataset_type=\"xbench_deepsearch\", num_examples=num_examples, **kwargs",
+    "    )"
+   ]
+  },
+  {
+   "path": "src/local_deep_research/api/benchmark_functions.py",
+   "startLine": 136,
+   "endLine": 159,
+   "terms": [
+    "deepsearch",
+    "xbench",
+    "qa",
+    "runner",
+    "comp",
+    "simpleqa"
+   ],
+   "blobOid": "0caeda01b7dac2346559e0bbe6c902dc50674ec7",
+   "snippet": [
+    "    evaluation_provider: str | None = None,",
+    "    output_dir: str = \"benchmark_results\",",
+    ") -> dict[str, Any]:",
+    "    \"\"\"",
+    "    Run xbench-DeepSearch benchmark evaluation.",
+    "",
+    "    Args:",
+    "        num_examples: Number of examples to evaluate (default 100 - full dataset)",
+    "        search_iterations: Number of search iterations per query",
+    "            (default 4)",
+    "        questions_per_iteration: Number of questions per iteration",
+    "            (default 3)",
+    "        search_tool: Search engine to use (e.g., 'searxng', 'wikipedia';",
+    "            default 'searxng'). A default is not applied to a setting an",
+    "            ``LDR_*`` variable sets, and an argument that asks for another",
+    "            value than such a variable is refused. The strategy is",
+    "            ``langgraph-agent``, or ``LDR_SEARCH_SEARCH_STRATEGY`` when it is",
+    "            set.",
+    "        human_evaluation: Whether to use human evaluation",
+    "        evaluation_model: Grader model. Automated evaluation requires",
+    "            this option or a configured benchmark.evaluation.model.",
+    "        evaluation_provider: Optional custom provider for evaluation",
+    "        output_dir: Directory to save results",
+    ""
+   ]
+  },
+  {
+   "path": "src/local_deep_research/benchmarks/benchmark_functions.py",
+   "startLine": 7,
+   "endLine": 30,
+   "terms": [
+    "deepsearch",
+    "xbench",
+    "qa",
+    "runner",
+    "comp",
+    "simpleqa"
+   ],
+   "blobOid": "1c7bc81c304541a8e104ceab2b9816be2136d079",
+   "snippet": [
+    "from typing import Any, Dict, List, Optional",
+    "",
+    "from loguru import logger",
+    "",
+    "from local_deep_research.constants import DEFAULT_SEARCH_STRATEGY",
+    "",
+    "from ..config.thread_settings import get_setting_from_snapshot",
+    "from .graders import normalize_grader_provider",
+    "",
+    "from ..benchmarks import (",
+    "    calculate_metrics,",
+    "    generate_report,",
+    "    run_benchmark,",
+    "    run_browsecomp_benchmark,",
+    "    run_simpleqa_benchmark,",
+    "    run_xbench_deepsearch_benchmark,",
+    ")",
+    "from .dataset_comparison import run_dataset_comparison",
+    "from .run_settings import with_unlocked_defaults",
+    "",
+    "",
+    "def _build_benchmark_configs(",
+    "    *,",
+    "    default_iterations: int,"
+   ]
+  }
+ ]
+}

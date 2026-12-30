@@ -4,8 +4,8 @@
  "repo": "meshery/meshery",
  "issue": 11869,
  "title": "Create kubectl (krew) Plugin for MeshSync Integration",
- "commitSha": "c59faa905a4e0f0c41bae1174df0a8e40d7be03f",
- "createdAt": "2026-12-29T13:21:40.428227Z",
+ "commitSha": "597222f555c6e69a83babf2ad43790f84c736084",
+ "createdAt": "2026-12-30T17:49:17.332702Z",
  "files": [
   {
    "path": "ui/pages/extensions.tsx",
@@ -14,10 +14,10 @@
    "terms": [
     "integrates",
     "networking",
-    "requiring",
     "explore",
+    "requiring",
     "extensibility",
-    "offline"
+    "visual"
    ],
    "blobOid": "d00691ad6c72348d2caf3ca12d80141465c70f62",
    "snippet": [
@@ -99,7 +99,7 @@
     "issue",
     "namespaces"
    ],
-   "blobOid": "652aa1fadb26410b178667b10cffd5b3848752bf",
+   "blobOid": "3c3b9ea8c9f9c4d5c2c994b56f00310449193ba3",
    "snippet": [
     "",
     "\t// Flush only when no other active context references this Kubernetes server.",

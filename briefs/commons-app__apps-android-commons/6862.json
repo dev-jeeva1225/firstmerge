@@ -4,40 +4,43 @@
  "repo": "commons-app/apps-android-commons",
  "issue": 6862,
  "title": "Upgrade Android SDK to 17",
- "commitSha": "f3ed4c11e9ca6c783922df5018cd7b24d1bb11b2",
+ "commitSha": "6fd6c61479ab2245f0b1be74d5e2a82ab43c9252",
  "promptVersion": "brief-1.1.0",
  "provider": "groq",
  "model": "openai/gpt-oss-120b",
- "createdAt": "2026-12-30T07:15:22.579951Z",
+ "createdAt": "2026-12-30T17:45:17.916108Z",
  "issueUpdatedAt": "2026-10-19T12:59:56Z",
- "summary": "The issue is about raising the app's compile/target SDK version to API 37 for the new Location Button. This setting lives in the Gradle build file.",
+ "summary": "The issue is about raising the Android SDK version to API 37 for the new location button. The SDK version is defined in the Gradle build script.",
  "files": [
   {
    "path": "app/build.gradle.kts",
    "role": "change",
-   "startLine": 5,
-   "endLine": 11,
-   "why": "This file defines the Android plugin configuration, including compileSdk and targetSdk versions that need to be increased to 37.",
-   "blobOid": "86ee0951f46eee5c725584bbffcb9c1d8b4cdb31",
+   "startLine": 58,
+   "endLine": 65,
+   "why": "This file contains the Android compileSdkVersion/minSdkVersion settings; updating them to 37 will satisfy the new requirement.",
+   "blobOid": "5d5f4d4bc4e1a817a97b632f18308f64503d10e5",
    "snippet": [
-    "    alias(libs.plugins.android.application)",
-    "    alias(libs.plugins.jetbrains.kotlin.android)",
-    "    alias(libs.plugins.kotlin.kapt)",
-    "    alias(libs.plugins.kotlin.parcelize)",
-    "    alias(libs.plugins.compose.compiler)",
-    "    alias(libs.plugins.ktlint)",
-    "    alias(libs.plugins.detekt)"
+    "    defaultConfig {",
+    "        applicationId = \"fr.free.nrw.commons\"",
+    "        minSdk = 21",
+    "        targetSdk = 36",
+    "        versionCode = 1070",
+    "        versionName = \"6.9.0\"",
+    "",
+    "        setProperty(\"archivesBaseName\", \"app-commons-v$versionName-\" + getBranchName())"
    ]
   }
  ],
  "flow": [
-  "Gradle reads app/build.gradle.kts → determines compileSdkVersion/targetSdkVersion → builds the app with that SDK level."
+  "Gradle reads app/build.gradle.kts during project sync",
+  "The compileSdkVersion/minSdkVersion values are applied to the Android build",
+  "The app is compiled against the specified SDK level"
  ],
  "steps": [
   "Open app/build.gradle.kts in the project.",
-  "Find the lines that set compileSdk (or compileSdkVersion) and targetSdk (or targetSdkVersion).",
-  "Change their numeric values to 37.",
-  "Sync the Gradle project so the new SDK level is applied.",
-  "Rebuild and run the app to verify the Location Button works with the updated SDK."
+  "Find the line that sets compileSdkVersion (or similar) and change its value to 37.",
+  "If present, also update targetSdkVersion/minSdkVersion if needed.",
+  "Sync the Gradle project to apply the changes.",
+  "Rebuild the app to ensure the new SDK level is used."
  ]
 }

@@ -4,49 +4,9 @@
  "repo": "LearningCircuit/local-deep-research",
  "issue": 5819,
  "title": "save_settings: sentinel-rejected settings don't increment any counter, so the summary flash overreports success",
- "commitSha": "5dd219ff2c576d0c64990548d90475ecbdff2b2a",
- "createdAt": "2026-12-28T19:48:31.862751Z",
+ "commitSha": "8107b5d7d9dee110f2da67146810c1d5b5610875",
+ "createdAt": "2026-12-30T17:49:59.938140Z",
  "files": [
-  {
-   "path": "src/local_deep_research/settings/manager.py",
-   "startLine": 1594,
-   "endLine": 1617,
-   "terms": [
-    "accounts",
-    "went",
-    "bypasses",
-    "redaction",
-    "bug",
-    "edit"
-   ],
-   "blobOid": "dbb2d94ef33c9a5de7b29fb9fa93e4c6020e5c44",
-   "snippet": [
-    "",
-    "        if is_retired_auto_search_setting(key):",
-    "            return default",
-    "",
-    "        def shown(setting_key: str, ui_element: Any, value: Any) -> Any:",
-    "            if not for_display:",
-    "                return value",
-    "            return redact_setting_for_display(",
-    "                self.default_settings, setting_key, ui_element, value",
-    "            )",
-    "",
-    "        def row_value(setting: Setting) -> Any:",
-    "            setting_key = str(setting.key)",
-    "            if for_display:",
-    "                env_value = _undeclared_environment_value(",
-    "                    self.default_settings, setting_key",
-    "                )",
-    "                if env_value is not None:",
-    "                    from ..security.data_sanitizer import DataSanitizer",
-    "",
-    "                    # The account chose this row's control. Converting the",
-    "                    # operator value with it would report whether that value",
-    "                    # parses as a number, flag or JSON, and the response is",
-    "                    # the sentinel either way, so neither the value nor the"
-   ]
-  },
   {
    "path": "src/local_deep_research/web/services/socketio_asgi.py",
    "startLine": 731,
@@ -96,8 +56,8 @@
     "benign",
     "whoever",
     "landed",
-    "counters",
-    "embeds"
+    "embeds",
+    "counters"
    ],
    "blobOid": "1a7c5a9b4cf9a216af920bd2810e324157e95f52",
    "snippet": [
@@ -125,6 +85,46 @@
     "                    .replace(\"]\", \"\")",
     "                    .partition(\"|\")[0]",
     "                    .split()"
+   ]
+  },
+  {
+   "path": "src/local_deep_research/settings/manager.py",
+   "startLine": 1614,
+   "endLine": 1637,
+   "terms": [
+    "went",
+    "bypasses",
+    "redaction",
+    "edit",
+    "sentinel",
+    "namespace"
+   ],
+   "blobOid": "f6ec222273a8314ea989305be813b69d52df3786",
+   "snippet": [
+    "",
+    "        if is_retired_auto_search_setting(key):",
+    "            return default",
+    "",
+    "        def shown(setting_key: str, ui_element: Any, value: Any) -> Any:",
+    "            if not for_display:",
+    "                return value",
+    "            return redact_setting_for_display(",
+    "                self.default_settings, setting_key, ui_element, value",
+    "            )",
+    "",
+    "        def row_value(setting: Setting) -> Any:",
+    "            setting_key = str(setting.key)",
+    "            if for_display:",
+    "                env_value = _undeclared_environment_value(",
+    "                    self.default_settings, setting_key",
+    "                )",
+    "                if env_value is not None:",
+    "                    from ..security.data_sanitizer import DataSanitizer",
+    "",
+    "                    # The account chose this row's control. Converting the",
+    "                    # operator value with it would report whether that value",
+    "                    # parses as a number, flag or JSON, and the response is",
+    "                    # the sentinel either way, so neither the value nor the"
    ]
   }
  ]

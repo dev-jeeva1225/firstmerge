@@ -1,0 +1,59 @@
+{
+ "schemaVersion": 1,
+ "kind": "full",
+ "repo": "meshery/meshery",
+ "issue": 23163,
+ "title": "[CI] Docs deploy (hugo.yml) can be rejected by a concurrent PR-preview push to gh-pages",
+ "commitSha": "597222f555c6e69a83babf2ad43790f84c736084",
+ "promptVersion": "brief-1.1.0",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "createdAt": "2026-12-30T17:43:12.003294Z",
+ "issueUpdatedAt": "2026-12-30T16:10:45Z",
+ "summary": "The issue is about GitHub Actions workflows that both push to the gh-pages branch and can conflict. No workflow files are in the provided candidate list, so the fix will involve editing the CI YAML files, not Go code.",
+ "files": [
+  {
+   "path": "server/models/meshery_controllers.go",
+   "role": "read",
+   "startLine": 42,
+   "endLine": 63,
+   "why": "Reading this file shows the overall project structure and where CI‑related code might be referenced, helping the newcomer locate the correct workflow directory.",
+   "blobOid": "94da7c5cd38d1cba5f8c6e86d8162356d5014832",
+   "snippet": [
+    "type MesheryControllerStatusAndVersion struct {",
+    "\tStatus  controllers.MesheryControllerStatus",
+    "\tVersion string",
+    "}",
+    "",
+    "type MesheryController int",
+    "",
+    "const (",
+    "\tMesheryBroker MesheryController = iota",
+    "\tMeshsync",
+    "\tMesheryOperator",
+    ")",
+    "",
+    "// MesheryControllers is every controller Meshery manages on a Kubernetes",
+    "// connection, in enum order. It is the authoritative set: AddCtxControllerHandlers",
+    "// attaches a handler for each of these, so a caller that must account for every",
+    "// controller - whether or not a handler could be attached - iterates this rather",
+    "// than the handler map, which is missing entries precisely when something went",
+    "// wrong.",
+    "var MesheryControllers = []MesheryController{MesheryBroker, Meshsync, MesheryOperator}",
+    "",
+    "type lifecycleCtxKey struct{}"
+   ]
+  }
+ ],
+ "flow": [
+  "GitHub Actions triggers the hugo.yml workflow on pushes to master.",
+  "A separate preview workflow runs on PR events and also pushes to gh-pages.",
+  "Both workflows attempt to push without a shared lock, causing a race condition."
+ ],
+ "steps": [
+  "Open the .github/workflows directory in the repository.",
+  "Locate hugo.yml and deploy-docs-preview.yml.",
+  "Add a common concurrency group (e.g., gh-pages-write) to both jobs to serialize pushes.",
+  "Commit and push the changes; the CI will now ensure only one job writes to gh-pages at a time."
+ ]
+}

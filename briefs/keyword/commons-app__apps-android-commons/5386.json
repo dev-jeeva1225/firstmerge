@@ -4,22 +4,22 @@
  "repo": "commons-app/apps-android-commons",
  "issue": 5386,
  "title": "Create Kotlin Multiplatform (KMP) package of jpegtran (lossless JPEG transformations)",
- "commitSha": "f3ed4c11e9ca6c783922df5018cd7b24d1bb11b2",
- "createdAt": "2026-12-28T18:30:28.702468Z",
+ "commitSha": "6fd6c61479ab2245f0b1be74d5e2a82ab43c9252",
+ "createdAt": "2026-12-30T17:49:25.979502Z",
  "files": [
   {
    "path": "app/build.gradle.kts",
    "startLine": 175,
    "endLine": 198,
    "terms": [
+    "studio",
     "git",
     "jpegtran",
     "project",
     "library",
-    "compile",
-    "task"
+    "compile"
    ],
-   "blobOid": "86ee0951f46eee5c725584bbffcb9c1d8b4cdb31",
+   "blobOid": "5d5f4d4bc4e1a817a97b632f18308f64503d10e5",
    "snippet": [
     "            )",
     "            buildConfigField(",

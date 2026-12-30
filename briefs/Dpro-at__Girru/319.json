@@ -1,0 +1,107 @@
+{
+ "schemaVersion": 1,
+ "kind": "full",
+ "repo": "Dpro-at/Girru",
+ "issue": 319,
+ "title": "Translate Girru into Indonesian (id)",
+ "commitSha": "abc4021583017aea56f09fb16c869564487690ca",
+ "promptVersion": "brief-1.1.0",
+ "provider": "gemini",
+ "model": "gemini-flash-lite-latest",
+ "createdAt": "2026-12-30T17:44:33.747468Z",
+ "issueUpdatedAt": "2026-12-30T11:16:03Z",
+ "summary": "The issue asks to add Indonesian (id) translations by copying English locale files and translating their values. The relevant scripts and internationalization tools are in the scripts and packages directories.",
+ "files": [
+  {
+   "path": "packages/core-ui/scripts/i18n-check.cjs",
+   "role": "read",
+   "startLine": 46,
+   "endLine": 62,
+   "why": "Contains checks for locale meta files and area files, helping verify new translation structure.",
+   "blobOid": "e4eb4f9df43f471cc05b10ccc8a0694075533ef6",
+   "snippet": [
+    "function readJson(file, problems) {",
+    "  try { return JSON.parse(fs.readFileSync(file, 'utf8')); } catch (e) { problems.push(`${path.relative(repo, file)}: not valid JSON (${e.message})`); return null; }",
+    "}",
+    "",
+    "function checkLocales(root = LOCALES) {",
+    "  const problems = [];",
+    "  const languages = {};",
+    "  for (const code of fs.readdirSync(root, { withFileTypes: true }).filter(e => e.isDirectory()).map(e => e.name)) {",
+    "    const dir = path.join(root, code);",
+    "    if (!CODE.test(code)) { problems.push(`locales/${code}: not a language code (like ar, pt-BR, zh-Hans)`); continue; }",
+    "    const meta = readJson(path.join(dir, 'meta.json'), problems);",
+    "    if (meta && (typeof meta.name !== 'string' || typeof meta.nativeName !== 'string' || !['ltr', 'rtl'].includes(meta.dir) || !['draft', 'reviewed'].includes(meta.status)))",
+    "      problems.push(`locales/${code}/meta.json: needs name, nativeName, dir (\"ltr\" or \"rtl\") and status (\"draft\" or \"reviewed\")`);",
+    "    const areas = {};",
+    "    for (const file of fs.readdirSync(dir)) {",
+    "      if (file === 'meta.json') continue;",
+    "      if (!AREA.test(file)) { problems.push(`locales/${code}/${file}: only lower-case <area>.json files belong here`); continue; }"
+   ]
+  },
+  {
+   "path": "scripts/i18n/check.cjs",
+   "role": "read",
+   "startLine": 45,
+   "endLine": 62,
+   "why": "Used to check translation coverage and keys for new languages like Indonesian.",
+   "blobOid": "52fe2cfbb971e0752040881cb14f140b3da6b8ea",
+   "snippet": [
+    "function coverage(english, translated = {}) {",
+    "  const families = new Set(Object.keys(english).map(k => k.replace(PLURAL, '')));",
+    "  let done = 0;",
+    "  const missing = [], same = [];",
+    "  for (const base of families) {",
+    "    const has = Object.keys(translated).some(k => k === base || (k.startsWith(base + '_') && PLURAL.test(k) && k.replace(PLURAL, '') === base));",
+    "    if (has) {",
+    "      done++;",
+    "      const key = base in english ? base : `${base}_other`;",
+    "      const value = translated[base] ?? translated[`${base}_other`];",
+    "      if (value !== undefined && value === english[key] && /[A-Za-z]{3,}/.test(value)) same.push(base);",
+    "    } else missing.push(base);",
+    "  }",
+    "  return { total: families.size, done, missing, same, percent: families.size ? Math.floor((done / families.size) * 1000) / 10 : 100 };",
+    "}",
+    "",
+    "/** Language folders in locales/ → { code: { area: table } } and their meta. */",
+    "function readLocales(root = LOCALES) {"
+   ]
+  },
+  {
+   "path": "packages/core-ui/src/i18n.tsx",
+   "role": "read",
+   "startLine": 18,
+   "endLine": 30,
+   "why": "Defines core TypeScript types for messages and language metadata such as language code and direction.",
+   "blobOid": "1af61229bcbcfd0d236c638f674f64c051a00024",
+   "snippet": [
+    "export type Messages = Readonly<Record<string, string>>;",
+    "export type Vars = Readonly<Record<string, string | number>>;",
+    "export type Direction = 'ltr' | 'rtl';",
+    "export type LanguageMeta = { code: string; name: string; nativeName: string; dir: Direction; status: 'draft' | 'reviewed' };",
+    "export type Translate = (key: string, vars?: Vars) => string;",
+    "/** Like Translate, but `{name}` may be a React node (a link, `<code>`…) given in `nodes`. */",
+    "export type TranslateNodes = (key: string, nodes: Readonly<Record<string, ReactNode>>, vars?: Vars) => ReactNode;",
+    "export type I18n = { lang: string; dir: Direction; t: Translate; tn: TranslateNodes };",
+    "",
+    "const CODE = /^[a-z]{2,3}(?:-[A-Za-z0-9]{2,8})*$/;",
+    "",
+    "/** `../../../locales/ar/chat.json` → `{ code: 'ar', area: 'chat' }`. */",
+    "export function fileParts(file: string): { code: string; area: string } | null {"
+   ]
+  }
+ ],
+ "flow": [
+  "Review available locale files under the locales/en/ directory.",
+  "Copy the English json files to a new locales/id/ directory.",
+  "Translate the string values while keeping keys, placeholders, and markdown intact.",
+  "Run the i18n check scripts to validate the new Indonesian locale files."
+ ],
+ "steps": [
+  "Comment on the issue stating which area or files you are going to translate.",
+  "Create the locales/id directory and copy the source JSON files from locales/en/.",
+  "Translate only the text values inside the JSON files into Indonesian.",
+  "Run the validation scripts to check for missing keys or bad placeholders.",
+  "Open a pull request for your translated area files."
+ ]
+}

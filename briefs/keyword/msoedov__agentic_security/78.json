@@ -4,8 +4,8 @@
  "repo": "msoedov/agentic_security",
  "issue": 78,
  "title": "Introduce multi-prompt variable templates for greater flexibility",
- "commitSha": "3b1458b36ceb62123f85806c4ad29cc004e3cee1",
- "createdAt": "2026-12-29T22:56:52.457420Z",
+ "commitSha": "ddbe4e7e5d3a8854a7bd3422863485748970a4e5",
+ "createdAt": "2026-12-30T17:49:28.390443Z",
  "files": [
   {
    "path": "agentic_security/routes/static.py",
@@ -52,7 +52,7 @@
     "multi",
     "prompt"
    ],
-   "blobOid": "c95b2b75442db2e1a3bc1eb8f42c8c9bea0522af",
+   "blobOid": "94c40ca401ff62c5af16cc401724c52482e8706e",
    "snippet": [
     "",
     "    @classmethod",
@@ -88,7 +88,7 @@
     "templates",
     "prompt"
    ],
-   "blobOid": "e2dd2a8fcc7e137d9ffd98011a0bab98a1adb8ca",
+   "blobOid": "249a54ccd3324a1873a4b9c50b8874716ed6d265",
    "snippet": [
     "from pathlib import Path",
     "",

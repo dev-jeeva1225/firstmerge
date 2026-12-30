@@ -4,9 +4,49 @@
  "repo": "visjs/vis-network",
  "issue": 1263,
  "title": "fieldId is not recognized by Network",
- "commitSha": "a6f4db43f08b9f6c8193b0d10c60824969fa6264",
- "createdAt": "2026-12-28T19:48:41.552503Z",
+ "commitSha": "44836e292be88711b0ac0f2819509b6cf8746613",
+ "createdAt": "2026-12-30T17:52:31.455982Z",
  "files": [
+  {
+   "path": "lib/network/dotparser.js",
+   "startLine": 172,
+   "endLine": 195,
+   "terms": [
+    "got",
+    "isn",
+    "something",
+    "doc",
+    "org",
+    "instead"
+   ],
+   "blobOid": "f3d764da057aa07eff659476afade77433d5bcba",
+   "snippet": [
+    "",
+    "  // find existing node (at root level) by its id",
+    "  if (root.nodes) {",
+    "    for (i = 0, len = root.nodes.length; i < len; i++) {",
+    "      if (node.id === root.nodes[i].id) {",
+    "        current = root.nodes[i];",
+    "        break;",
+    "      }",
+    "    }",
+    "  }",
+    "",
+    "  if (!current) {",
+    "    // this is a new node",
+    "    current = {",
+    "      id: node.id,",
+    "    };",
+    "    if (graph.node) {",
+    "      // clone default attributes",
+    "      current.attr = merge(current.attr, graph.node);",
+    "    }",
+    "  }",
+    "",
+    "  // add node to this (sub)graph and all its parent graphs",
+    "  for (i = graphs.length - 1; i >= 0; i--) {"
+   ]
+  },
   {
    "path": "common-docs-files/js/tipuesearch.config.js",
    "startLine": 22,
@@ -85,46 +125,6 @@
     "    // create the node API in the body container",
     "    this.body.functions.createNode = this.create.bind(this);",
     ""
-   ]
-  },
-  {
-   "path": "lib/network/dotparser.js",
-   "startLine": 172,
-   "endLine": 195,
-   "terms": [
-    "got",
-    "isn",
-    "something",
-    "doc",
-    "org",
-    "key"
-   ],
-   "blobOid": "8f65e62b63fae9f8e56f325fcd2bdde8ca6060ac",
-   "snippet": [
-    "",
-    "  // find existing node (at root level) by its id",
-    "  if (root.nodes) {",
-    "    for (i = 0, len = root.nodes.length; i < len; i++) {",
-    "      if (node.id === root.nodes[i].id) {",
-    "        current = root.nodes[i];",
-    "        break;",
-    "      }",
-    "    }",
-    "  }",
-    "",
-    "  if (!current) {",
-    "    // this is a new node",
-    "    current = {",
-    "      id: node.id,",
-    "    };",
-    "    if (graph.node) {",
-    "      // clone default attributes",
-    "      current.attr = merge(current.attr, graph.node);",
-    "    }",
-    "  }",
-    "",
-    "  // add node to this (sub)graph and all its parent graphs",
-    "  for (i = graphs.length - 1; i >= 0; i--) {"
    ]
   }
  ]

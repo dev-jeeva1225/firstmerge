@@ -1,0 +1,123 @@
+{
+ "schemaVersion": 1,
+ "kind": "keyword",
+ "repo": "MovingBlocks/Terasology",
+ "issue": 1514,
+ "title": "Item tooltip on tool changing",
+ "commitSha": "75fbe9e5c283686e29913332e8b1c88186e69f5a",
+ "createdAt": "2026-12-30T17:52:11.520328Z",
+ "files": [
+  {
+   "path": "config/groovy/util.groovy",
+   "startLine": 91,
+   "endLine": 114,
+   "terms": [
+    "would",
+    "item",
+    "see",
+    "name"
+   ],
+   "blobOid": "5b2794c70bc146d7619f5ab7d6365a4294cb5c00",
+   "snippet": [
+    "            // User already submitted the name of what they want to create",
+    "            name = cleanerArgs[1]",
+    "        } else {",
+    "            // User hasn't entered a name yet so request it",
+    "            name = getUserString(\"Enter $itemType name: \")",
+    "        }",
+    "        println \"User wants to create a $itemType named: $name\"",
+    "        common.createItem(name)",
+    "        println \"Created $itemType named $name\"",
+    "        break",
+    "",
+    "    case \"update\":",
+    "        println \"We're updating $itemType\"",
+    "        String[] itemList",
+    "        if (cleanerArgs.length == 1) {",
+    "            def itemString = common.getUserString(\"Enter what to update - separate multiple with spaces, CapiTaliZation MatterS): \")",
+    "            itemList = itemString.split(\"\\\\s+\")",
+    "        } else {",
+    "            itemList = cleanerArgs.drop(1)",
+    "        }",
+    "        println \"List of items to update: $itemList\"",
+    "        for (String item : itemList) {",
+    "            common.updateItem(item)",
+    "        }"
+   ]
+  },
+  {
+   "path": "engine/src/main/java/org/terasology/engine/rendering/dag/stateChanges/SetInputTexture2D.java",
+   "startLine": 21,
+   "endLine": 44,
+   "terms": [
+    "slot",
+    "see",
+    "name"
+   ],
+   "blobOid": "ebed2d3454acb4b39aa12c1b008372bb85dee8b5",
+   "snippet": [
+    "     *",
+    "     * Sample use:",
+    "     *      addDesiredStateChange(new SetInputTexture2D(0, water.getId(), \"engine:prog.chunk\", \"textureWater\"));",
+    "     *",
+    "     * @param textureSlot a 0-based integer. Notice that textureUnit = GL_TEXTURE0 + textureSlot. See OpenGL spects for maximum allowed values.",
+    "     * @param textureId an integer representing the opengl name of a texture. This is usually the return value of glGenTexture().",
+    "     * @param materialUrn a ResourceURN object uniquely identifying a Material asset.",
+    "     * @param materialParameter a String representing the variable within the shader holding the texture.",
+    "     */",
+    "    public SetInputTexture2D(int textureSlot, int textureId, ResourceUrn materialUrn, String materialParameter) {",
+    "        super(GL_TEXTURE_2D, textureSlot, textureId, materialUrn, materialParameter);",
+    "    }",
+    "",
+    "    /**",
+    "     * Constructs an instance of this class, to be used in the constructor of a node.",
+    "     *",
+    "     * Sample use:",
+    "     *      addDesiredStateChange(new SetInputTexture2D(0, \"engine:water\", \"engine:prog.chunk\", \"textureWater\"));",
+    "     *",
+    "     * @param textureSlot a 0-based integer. Notice that textureUnit = GL_TEXTURE0 + textureSlot. See OpenGL spects for maximum allowed values.",
+    "     * @param textureUrn a String identifying a loaded texture, whose id will then be used by this StateChange.",
+    "     * @param materialUrn a ResourceURN object uniquely identifying a Material asset.",
+    "     * @param materialParameter a String representing the variable within the shader holding the texture.",
+    "     */"
+   ]
+  },
+  {
+   "path": "engine/src/main/java/org/terasology/engine/rendering/dag/stateChanges/SetInputTexture3D.java",
+   "startLine": 22,
+   "endLine": 45,
+   "terms": [
+    "slot",
+    "see",
+    "name"
+   ],
+   "blobOid": "fa1a47d43fcbfeffdeae0cb13368d9c164d6b5b5",
+   "snippet": [
+    "     *",
+    "     * Sample use:",
+    "     *      addDesiredStateChange(new SetInputTexture3D(0, water.getId(), \"engine:prog.chunk\", \"textureWater\"));",
+    "     *",
+    "     * @param textureSlot a 0-based integer. Notice that textureUnit = GL_TEXTURE0 + textureSlot. See OpenGL spects for maximum allowed values.",
+    "     * @param textureId an integer representing the opengl name of a texture. This is usually the return value of glGenTexture().",
+    "     * @param materialUrn a ResourceURN object uniquely identifying a Material asset.",
+    "     * @param materialParameter a String representing the variable within the shader holding the texture.",
+    "     */",
+    "    public SetInputTexture3D(int textureSlot, int textureId, ResourceUrn materialUrn, String materialParameter) {",
+    "        super(GL_TEXTURE_3D, textureSlot, textureId, materialUrn, materialParameter);",
+    "    }",
+    "",
+    "    /**",
+    "     * Constructs an instance of this class, to be used in the constructor of a node.",
+    "     *",
+    "     * Sample use:",
+    "     *      addDesiredStateChange(new SetInputTexture3D(0, \"engine:water\", \"engine:prog.chunk\", \"textureWater\"));",
+    "     *",
+    "     * @param textureSlot a 0-based integer. Notice that textureUnit = GL_TEXTURE0 + textureSlot. See OpenGL spects for maximum allowed values.",
+    "     * @param textureUrn a String identifying a loaded texture, whose id will then be used by this StateChange.",
+    "     * @param materialUrn a ResourceURN object uniquely identifying a Material asset.",
+    "     * @param materialParameter a String representing the variable within the shader holding the texture.",
+    "     */"
+   ]
+  }
+ ]
+}

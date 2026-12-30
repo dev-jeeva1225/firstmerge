@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "generatedAt": "2026-12-30T07:20:17.360445Z",
+ "generatedAt": "2026-12-30T17:54:35.988723Z",
  "briefs": {
   "thu-ml/tianshou#1057": {
    "status": "ok",
@@ -105,14 +105,14 @@
    "blobs": {}
   },
   "meshery/meshery#27147": {
-   "status": "ok",
+   "status": "failed",
    "promptVersion": "brief-1.1.0",
    "commitSha": "503c023ed1f6d1ccffc31e048707b02200457c2f",
-   "issueUpdatedAt": "2026-12-28T18:11:08Z",
-   "createdAt": "2026-12-28T18:24:57.633608Z",
+   "issueUpdatedAt": "2026-12-29T09:37:25Z",
+   "createdAt": "2026-12-30T17:42:18.173946Z",
    "path": "meshery__meshery/27147.json",
-   "reason": null,
-   "attempts": 0,
+   "reason": "invalid: contains code to paste inside backticks",
+   "attempts": 1,
    "blobs": {
     "ui/components/workspaces/WorkspaceDataTable.tsx": "179c4cfb2fc2498b688695acf34f291b61e89518",
     "ui/components/meshery-mesh-interface/PatternService/RJSFCustomComponents/CustomBaseInput.tsx": "edc8ba6b87a7ab51ca27a1914af1cd1b8dadf741"
@@ -635,16 +635,15 @@
   "apache/druid#8399": {
    "status": "ok",
    "promptVersion": "brief-1.1.0",
-   "commitSha": "cdd83ebe16ce9c33897e2849531bcc48bd00d55b",
+   "commitSha": "6c39831f07c939c24cf6bf4cedad0f720ee79a94",
    "issueUpdatedAt": "2019-10-15T05:04:43Z",
-   "createdAt": "2026-12-29T13:17:17.780720Z",
+   "createdAt": "2026-12-30T17:43:52.816807Z",
    "path": "apache__druid/8399.json",
    "reason": null,
    "attempts": 0,
    "blobs": {
     "server/src/main/java/org/apache/druid/server/coordination/SegmentLoadDropHandler.java": "b8e36a8d0d8997a586262c9d78406e5f969c71ee",
-    "extensions-core/lookups-cached-single/src/main/java/org/apache/druid/server/lookup/cache/loading/OnHeapLoadingCache.java": "6298fc78052b7c9ae4991cbfdf041069109ec763",
-    "processing/src/main/java/org/apache/druid/java/util/http/client/pool/ResourcePool.java": "f8f41a1329437d11bda807fd8483d8e5b2a96406"
+    "extensions-core/lookups-cached-single/src/main/java/org/apache/druid/server/lookup/cache/loading/OnHeapLoadingCache.java": "de7d62aa552d8393c682a01cd2c78bf08677995f"
    }
   },
   "commons-app/apps-android-commons#6357": {
@@ -694,45 +693,47 @@
   "msoedov/agentic_security#825": {
    "status": "ok",
    "promptVersion": "brief-1.1.0",
-   "commitSha": "3b1458b36ceb62123f85806c4ad29cc004e3cee1",
+   "commitSha": "ddbe4e7e5d3a8854a7bd3422863485748970a4e5",
    "issueUpdatedAt": "2026-12-29T06:34:30Z",
-   "createdAt": "2026-12-29T22:49:38.362970Z",
+   "createdAt": "2026-12-30T17:46:50.875750Z",
    "path": "msoedov__agentic_security/825.json",
    "reason": null,
    "attempts": 0,
    "blobs": {
-    "agentic_security/toolkit/scan.py": "424b73457e5dad9facd0e4579979f5d6e053ebb0",
-    "agentic_security/mcp_spec.py": "6c713ec68b7a159f4f4d7461045aea76cc905f3e",
-    "agentic_security/__main__.py": "7e48ecb2cbecd130a531d17ff8db0f2c1e012cab"
+    "agentic_security/toolkit/scan.py": "a53de46613d1c21635a2adc70614c3030c4fa085",
+    "agentic_security/mcp_spec.py": "971fefa73765cd39c2d7e667ad7c8788aa5bb46a",
+    "agentic_security/routes/agent.py": "40a9ebd8962403128fac920bcb3d20654d4b539a"
    }
   },
   "msoedov/agentic_security#743": {
    "status": "ok",
    "promptVersion": "brief-1.1.0",
-   "commitSha": "3b1458b36ceb62123f85806c4ad29cc004e3cee1",
+   "commitSha": "ddbe4e7e5d3a8854a7bd3422863485748970a4e5",
    "issueUpdatedAt": "2026-12-28T12:04:39Z",
-   "createdAt": "2026-12-29T22:50:19.855043Z",
+   "createdAt": "2026-12-30T17:47:32.477941Z",
    "path": "msoedov__agentic_security/743.json",
    "reason": null,
    "attempts": 0,
    "blobs": {
-    "agentic_security/routes/_specs.py": "0e38d3da78f7e170d02955972963812004f1ef2d",
-    "agentic_security/toolkit/scan.py": "424b73457e5dad9facd0e4579979f5d6e053ebb0",
+    "agentic_security/toolkit/scan.py": "a53de46613d1c21635a2adc70614c3030c4fa085",
+    "agentic_security/routes/_specs.py": "ce6bc0733b6fe70b472cf876f149799747839eee",
     "agentic_security/routes/probe.py": "a38b51ddb271b0fc8585c2a207e37dc74cb3103c"
    }
   },
   "msoedov/agentic_security#769": {
    "status": "ok",
    "promptVersion": "brief-1.1.0",
-   "commitSha": "3b1458b36ceb62123f85806c4ad29cc004e3cee1",
+   "commitSha": "ddbe4e7e5d3a8854a7bd3422863485748970a4e5",
    "issueUpdatedAt": "2026-12-26T12:47:03Z",
-   "createdAt": "2026-12-29T22:51:00.375796Z",
+   "createdAt": "2026-12-30T17:48:14.229760Z",
    "path": "msoedov__agentic_security/769.json",
    "reason": null,
    "attempts": 0,
    "blobs": {
     "agentic_security/poisoned_resource/server.py": "29ae3e41a09a3d6450f2bdc1702de68c2dce686b",
-    "agentic_security/poisoned_resource/routes.py": "54321a4604c904d0c948ad3d2dd49b83fe903736"
+    "agentic_security/poisoned_resource/routes.py": "439c6e4b63875bc78bf6380c02b22e7cf5ea9277",
+    "agentic_security/poisoned_resource/pages.py": "71ffcc4ec4ee1c018d6f624ecaed28934a3513c8",
+    "agentic_security/toolkit/tracebacks.py": "ac97ebc772cbf89009318b7e03c5e5ed694d2b01"
    }
   },
   "dry-python/returns#407": {
@@ -764,15 +765,15 @@
   "meshery/meshery#17098": {
    "status": "ok",
    "promptVersion": "brief-1.1.0",
-   "commitSha": "712fcc7fe935a6e20b8bcdcd2364fb3acdd341e4",
+   "commitSha": "597222f555c6e69a83babf2ad43790f84c736084",
    "issueUpdatedAt": "2026-12-29T19:27:35Z",
-   "createdAt": "2026-12-29T22:52:57.698612Z",
+   "createdAt": "2026-12-30T17:41:41.602768Z",
    "path": "meshery__meshery/17098.json",
    "reason": null,
    "attempts": 0,
    "blobs": {
     "server/handlers/meshsync_handler.go": "8fd6798ccb1419707f8bb0d236f15d9aa36089a7",
-    "server/models/meshsync_events.go": "1f496932b8f847cf375d138917a0ffacf0a20f38"
+    "server/models/meshsync_events.go": "791f74cfcffcf2a148b74cec62c8d74613e11721"
    }
   },
   "meshery/meshery#9448": {
@@ -844,14 +845,15 @@
   "Dpro-at/Girru#306": {
    "status": "ok",
    "promptVersion": "brief-1.1.0",
-   "commitSha": "b65c83d6dfce10207c9f0fffbeb10e67386471e5",
+   "commitSha": "abc4021583017aea56f09fb16c869564487690ca",
    "issueUpdatedAt": "2026-12-28T15:11:27Z",
-   "createdAt": "2026-12-29T22:56:00.253272Z",
+   "createdAt": "2026-12-30T17:44:17.001838Z",
    "path": "Dpro-at__Girru/306.json",
    "reason": null,
    "attempts": 0,
    "blobs": {
-    "packages/mobile/ios/App/Screens/SettingsScreens.swift": "39a1c6a7092087853e00b5cdf96277ebd5714bde"
+    "packages/mobile/ios/App/Screens/SettingsScreens.swift": "732e49040b41f0412ed4b9fa71846d1acf6eeda9",
+    "scripts/i18n/agent-tasks.cjs": "e0ff1010f55e23fe0eb0cb41859e32489e0d9f13"
    }
   },
   "dry-python/returns#272": {
@@ -978,28 +980,29 @@
   "commons-app/apps-android-commons#5422": {
    "status": "ok",
    "promptVersion": "brief-1.1.0",
-   "commitSha": "f3ed4c11e9ca6c783922df5018cd7b24d1bb11b2",
+   "commitSha": "6fd6c61479ab2245f0b1be74d5e2a82ab43c9252",
    "issueUpdatedAt": "2026-12-04T01:48:46Z",
-   "createdAt": "2026-12-30T07:14:44.881405Z",
+   "createdAt": "2026-12-30T17:44:40.363062Z",
    "path": "commons-app__apps-android-commons/5422.json",
    "reason": null,
    "attempts": 0,
    "blobs": {
-    "app/src/main/java/fr/free/nrw/commons/category/CategoriesModel.kt": "e746e9c061eb3bdb0ca4bc6f364e56d60a8f192e",
-    "app/src/main/java/fr/free/nrw/commons/upload/categories/CategorySearchResults.kt": "c634eed2a7d13564df7f69f053d84c4c18e06cf3"
+    "app/src/main/java/fr/free/nrw/commons/category/CategoriesModel.kt": "b426f0c05fd826494f1f083cecca51e4580c213d",
+    "app/src/main/java/fr/free/nrw/commons/upload/categories/CategorySearchResults.kt": "c634eed2a7d13564df7f69f053d84c4c18e06cf3",
+    "app/src/main/java/fr/free/nrw/commons/upload/depicts/DepictsPresenter.kt": "15d4667eefb92d1291582983006cfea5d191a53f"
    }
   },
   "commons-app/apps-android-commons#6862": {
    "status": "ok",
    "promptVersion": "brief-1.1.0",
-   "commitSha": "f3ed4c11e9ca6c783922df5018cd7b24d1bb11b2",
+   "commitSha": "6fd6c61479ab2245f0b1be74d5e2a82ab43c9252",
    "issueUpdatedAt": "2026-10-19T12:59:56Z",
-   "createdAt": "2026-12-30T07:15:22.579795Z",
+   "createdAt": "2026-12-30T17:45:17.915944Z",
    "path": "commons-app__apps-android-commons/6862.json",
    "reason": null,
    "attempts": 0,
    "blobs": {
-    "app/build.gradle.kts": "86ee0951f46eee5c725584bbffcb9c1d8b4cdb31"
+    "app/build.gradle.kts": "5d5f4d4bc4e1a817a97b632f18308f64503d10e5"
    }
   },
   "commons-app/apps-android-commons#6435": {
@@ -1016,6 +1019,86 @@
     "app/src/main/java/fr/free/nrw/commons/bookmarks/category/BookmarkCategoriesDao.kt": "0729f7e46aeb96143bbd8470dfd9951332332a1c",
     "app/src/main/java/fr/free/nrw/commons/category/CategoryDetailsViewModel.kt": "9a7b4644908f32b810fde69b4876672814e777de"
    }
+  },
+  "meshery/meshery#23163": {
+   "status": "ok",
+   "promptVersion": "brief-1.1.0",
+   "commitSha": "597222f555c6e69a83babf2ad43790f84c736084",
+   "issueUpdatedAt": "2026-12-30T16:10:45Z",
+   "createdAt": "2026-12-30T17:43:12.002790Z",
+   "path": "meshery__meshery/23163.json",
+   "reason": null,
+   "attempts": 0,
+   "blobs": {
+    "server/models/meshery_controllers.go": "94da7c5cd38d1cba5f8c6e86d8162356d5014832"
+   }
+  },
+  "Dpro-at/Girru#305": {
+   "status": "ok",
+   "promptVersion": "brief-1.1.0",
+   "commitSha": "abc4021583017aea56f09fb16c869564487690ca",
+   "issueUpdatedAt": "2026-12-30T12:48:57Z",
+   "createdAt": "2026-12-30T17:44:29.097944Z",
+   "path": "Dpro-at__Girru/305.json",
+   "reason": null,
+   "attempts": 0,
+   "blobs": {
+    "scripts/i18n/agent-tasks.cjs": "e0ff1010f55e23fe0eb0cb41859e32489e0d9f13"
+   }
+  },
+  "Dpro-at/Girru#319": {
+   "status": "ok",
+   "promptVersion": "brief-1.1.0",
+   "commitSha": "abc4021583017aea56f09fb16c869564487690ca",
+   "issueUpdatedAt": "2026-12-30T11:16:03Z",
+   "createdAt": "2026-12-30T17:44:33.747078Z",
+   "path": "Dpro-at__Girru/319.json",
+   "reason": null,
+   "attempts": 0,
+   "blobs": {
+    "packages/core-ui/scripts/i18n-check.cjs": "e4eb4f9df43f471cc05b10ccc8a0694075533ef6",
+    "scripts/i18n/check.cjs": "52fe2cfbb971e0752040881cb14f140b3da6b8ea",
+    "packages/core-ui/src/i18n.tsx": "1af61229bcbcfd0d236c638f674f64c051a00024"
+   }
+  },
+  "commons-app/apps-android-commons#6286": {
+   "status": "ok",
+   "promptVersion": "brief-1.1.0",
+   "commitSha": "6fd6c61479ab2245f0b1be74d5e2a82ab43c9252",
+   "issueUpdatedAt": "2026-12-30T10:41:09Z",
+   "createdAt": "2026-12-30T17:46:01.794902Z",
+   "path": "commons-app__apps-android-commons/6286.json",
+   "reason": null,
+   "attempts": 0,
+   "blobs": {
+    "app/src/main/java/fr/free/nrw/commons/nearby/model/NearbyResultItem.kt": "9e450e70bda2c533fafbc992d8b3a4dff38fedec",
+    "app/src/main/java/fr/free/nrw/commons/nearby/Place.java": "0dc0d67b1473aef2a4cd10f02f206659cc640be1",
+    "app/src/main/java/fr/free/nrw/commons/nearby/presenter/NearbyParentFragmentPresenter.kt": "04a4e8d95ec30b2ed395111f33c09b7a471aae8c"
+   }
+  },
+  "dreamhunter2333/cloudflare_temp_email#983": {
+   "status": "ok",
+   "promptVersion": "brief-1.1.0",
+   "commitSha": "16f0f728b0b0eff37c8b8222d079b20b502d2c03",
+   "issueUpdatedAt": "2026-04-15T17:21:11Z",
+   "createdAt": "2026-12-30T17:48:48.002205Z",
+   "path": "dreamhunter2333__cloudflare_temp_email/983.json",
+   "reason": null,
+   "attempts": 0,
+   "blobs": {
+    "frontend/src/views/user/SendMail.vue": "8089eac888f797b95b63c4a902e78d7d48d5802c"
+   }
+  },
+  "dreamhunter2333/cloudflare_temp_email#946": {
+   "status": "failed",
+   "promptVersion": "brief-1.1.0",
+   "commitSha": "16f0f728b0b0eff37c8b8222d079b20b502d2c03",
+   "issueUpdatedAt": "2026-04-06T05:58:06Z",
+   "createdAt": "2026-12-30T17:49:15.667728Z",
+   "path": null,
+   "reason": "invalid: contains code to paste inside backticks",
+   "attempts": 1,
+   "blobs": {}
   }
  },
  "keyword": {
@@ -1231,12 +1314,12 @@
   },
   "meshery/meshery#11869": {
    "path": "keyword/meshery__meshery/11869.json",
-   "commitSha": "c59faa905a4e0f0c41bae1174df0a8e40d7be03f",
-   "createdAt": "2026-12-29T13:21:40.428227Z",
+   "commitSha": "597222f555c6e69a83babf2ad43790f84c736084",
+   "createdAt": "2026-12-30T17:49:17.332702Z",
    "blobs": {
     "ui/pages/extensions.tsx": "d00691ad6c72348d2caf3ca12d80141465c70f62",
     "server/handlers/error.go": "daf995b331962e65c8f04bf16da879a5c65fb960",
-    "server/models/k8s_context.go": "652aa1fadb26410b178667b10cffd5b3848752bf"
+    "server/models/k8s_context.go": "3c3b9ea8c9f9c4d5c2c994b56f00310449193ba3"
    }
   },
   "meshery/meshery#12111": {
@@ -1341,11 +1424,11 @@
   },
   "meshery/meshery#14206": {
    "path": "keyword/meshery__meshery/14206.json",
-   "commitSha": "09c020868eb4aa262ee9b7bcd4a25fa40a4e4d0d",
-   "createdAt": "2026-12-30T07:16:01.652370Z",
+   "commitSha": "597222f555c6e69a83babf2ad43790f84c736084",
+   "createdAt": "2026-12-30T17:49:18.518560Z",
    "blobs": {
-    "mesheryctl/internal/cli/root/design/import.go": "d34f2b271746abae9593b159145fe461af5ca8ef",
-    "server/handlers/meshery_pattern_handler.go": "e30eea46b9c21c27afbaf33b29ea30b99f489b07",
+    "mesheryctl/internal/cli/root/design/import.go": "94232cddde39adc1cc2f51737854e1233e5deaf9",
+    "server/handlers/meshery_pattern_handler.go": "2066f46958f2ad538fcb616cd9c69b1cecac1efd",
     "mesheryctl/internal/cli/root/design/export.go": "1bb1144c70b5171bd36f6d018601ced56d9c8fda"
    }
   },
@@ -1381,12 +1464,12 @@
   },
   "meshery/meshery#15969": {
    "path": "keyword/meshery__meshery/15969.json",
-   "commitSha": "712fcc7fe935a6e20b8bcdcd2364fb3acdd341e4",
-   "createdAt": "2026-12-29T22:56:02.613345Z",
+   "commitSha": "597222f555c6e69a83babf2ad43790f84c736084",
+   "createdAt": "2026-12-30T17:49:19.684381Z",
    "blobs": {
     "ui/pages/extensions.tsx": "d00691ad6c72348d2caf3ca12d80141465c70f62",
     "ui/components/dashboard/widgets/getting-started/data.tsx": "9e5121e33f406bb944be5d10b2f90d5c2fb4b867",
-    "server/handlers/meshery_pattern_handler.go": "e30eea46b9c21c27afbaf33b29ea30b99f489b07"
+    "server/handlers/meshery_pattern_handler.go": "2066f46958f2ad538fcb616cd9c69b1cecac1efd"
    }
   },
   "meshery/meshery#15970": {
@@ -1411,22 +1494,22 @@
   },
   "meshery/meshery#15975": {
    "path": "keyword/meshery__meshery/15975.json",
-   "commitSha": "712fcc7fe935a6e20b8bcdcd2364fb3acdd341e4",
-   "createdAt": "2026-12-29T22:56:03.586635Z",
+   "commitSha": "597222f555c6e69a83babf2ad43790f84c736084",
+   "createdAt": "2026-12-30T17:49:20.870610Z",
    "blobs": {
     "ui/pages/extensions.tsx": "d00691ad6c72348d2caf3ca12d80141465c70f62",
     "ui/components/dashboard/widgets/getting-started/data.tsx": "9e5121e33f406bb944be5d10b2f90d5c2fb4b867",
-    "server/handlers/meshery_pattern_handler.go": "e30eea46b9c21c27afbaf33b29ea30b99f489b07"
+    "server/handlers/meshery_pattern_handler.go": "2066f46958f2ad538fcb616cd9c69b1cecac1efd"
    }
   },
   "meshery/meshery#15977": {
    "path": "keyword/meshery__meshery/15977.json",
-   "commitSha": "712fcc7fe935a6e20b8bcdcd2364fb3acdd341e4",
-   "createdAt": "2026-12-29T22:56:04.548548Z",
+   "commitSha": "597222f555c6e69a83babf2ad43790f84c736084",
+   "createdAt": "2026-12-30T17:49:22.066291Z",
    "blobs": {
     "ui/pages/extensions.tsx": "d00691ad6c72348d2caf3ca12d80141465c70f62",
     "ui/components/dashboard/widgets/getting-started/data.tsx": "9e5121e33f406bb944be5d10b2f90d5c2fb4b867",
-    "server/handlers/meshery_pattern_handler.go": "e30eea46b9c21c27afbaf33b29ea30b99f489b07"
+    "server/handlers/meshery_pattern_handler.go": "2066f46958f2ad538fcb616cd9c69b1cecac1efd"
    }
   },
   "meshery/meshery#16239": {
@@ -1487,16 +1570,6 @@
     "mesheryctl/pkg/utils/helpers.go": "9f298d7b12847c47d16eaac57681d52cb6066657",
     "ui/components/registry/Stepper/UrlStepper.tsx": "5698ae2c6c483030d3b01bc4d63dc18b356d55f9",
     "mesheryctl/internal/cli/root/registry/init.go": "d25c19a5379fec3a7dc8619b0a843077c1e67d48"
-   }
-  },
-  "meshery/meshery#23163": {
-   "path": "keyword/meshery__meshery/23163.json",
-   "commitSha": "712fcc7fe935a6e20b8bcdcd2364fb3acdd341e4",
-   "createdAt": "2026-12-29T22:56:07.422965Z",
-   "blobs": {
-    "server/models/meshery_controllers.go": "94da7c5cd38d1cba5f8c6e86d8162356d5014832",
-    "mesheryctl/internal/cli/root/dev/check.go": "fd01dff2999da3ce0552c975222866e251b381a5",
-    "server/models/broker_supervisor.go": "2704d2c0d8a33e176bc1a77a7487d314776dbfa9"
    }
   },
   "microsoft/FLAML#1094": {
@@ -1591,10 +1664,10 @@
   },
   "commons-app/apps-android-commons#5386": {
    "path": "keyword/commons-app__apps-android-commons/5386.json",
-   "commitSha": "f3ed4c11e9ca6c783922df5018cd7b24d1bb11b2",
-   "createdAt": "2026-12-28T18:30:28.702468Z",
+   "commitSha": "6fd6c61479ab2245f0b1be74d5e2a82ab43c9252",
+   "createdAt": "2026-12-30T17:49:25.979502Z",
    "blobs": {
-    "app/build.gradle.kts": "86ee0951f46eee5c725584bbffcb9c1d8b4cdb31",
+    "app/build.gradle.kts": "5d5f4d4bc4e1a817a97b632f18308f64503d10e5",
     "app/src/main/java/fr/free/nrw/commons/edit/EditViewModel.kt": "43ee204cdd3cce7228341884dfb37aa2e301c2a0",
     "app/src/main/java/fr/free/nrw/commons/nearby/PageEditHelper.java": "e59fc41e4927263bbce2f7f66bedc15119cbe7a1"
    }
@@ -1619,16 +1692,6 @@
     "app/src/main/java/fr/free/nrw/commons/contributions/MainActivity.kt": "b4765c49684458e43f463944b3df612d025ebb82"
    }
   },
-  "commons-app/apps-android-commons#6286": {
-   "path": "keyword/commons-app__apps-android-commons/6286.json",
-   "commitSha": "f3ed4c11e9ca6c783922df5018cd7b24d1bb11b2",
-   "createdAt": "2026-12-28T18:30:29.473379Z",
-   "blobs": {
-    "app/src/main/java/fr/free/nrw/commons/nearby/model/NearbyResultItem.kt": "9e450e70bda2c533fafbc992d8b3a4dff38fedec",
-    "app/src/main/java/fr/free/nrw/commons/nearby/presenter/NearbyBookmarkCacheHandler.kt": "0c31454c0d495301d161c277e57b8e8582cb8dcb",
-    "app/src/main/java/fr/free/nrw/commons/nearby/presenter/NearbyPlaceDetailsLoader.kt": "ecfb137eb5f976381459ff45f9f3f5e5f540cf8f"
-   }
-  },
   "commons-app/apps-android-commons#6276": {
    "path": "keyword/commons-app__apps-android-commons/6276.json",
    "commitSha": "f3ed4c11e9ca6c783922df5018cd7b24d1bb11b2",
@@ -1651,10 +1714,10 @@
   },
   "commons-app/apps-android-commons#4895": {
    "path": "keyword/commons-app__apps-android-commons/4895.json",
-   "commitSha": "f3ed4c11e9ca6c783922df5018cd7b24d1bb11b2",
-   "createdAt": "2026-12-28T18:30:30.273694Z",
+   "commitSha": "6fd6c61479ab2245f0b1be74d5e2a82ab43c9252",
+   "createdAt": "2026-12-30T17:49:26.331096Z",
    "blobs": {
-    "app/src/main/java/fr/free/nrw/commons/upload/depicts/DepictsPresenter.kt": "930ee4f82ab963bf8d697284831224e571cd07f2",
+    "app/src/main/java/fr/free/nrw/commons/upload/depicts/DepictsPresenter.kt": "15d4667eefb92d1291582983006cfea5d191a53f",
     "app/src/main/java/fr/free/nrw/commons/upload/depicts/DepictsFragment.kt": "6f790ccb82056043952b5b7a2e69714638332b46",
     "app/src/main/java/fr/free/nrw/commons/utils/MotionPhotoUtils.kt": "822c18b178b98acf33aba50f3b764fc9f463df82"
    }
@@ -1751,12 +1814,12 @@
   },
   "Dpro-at/Girru#456": {
    "path": "keyword/Dpro-at__Girru/456.json",
-   "commitSha": "b65c83d6dfce10207c9f0fffbeb10e67386471e5",
-   "createdAt": "2026-12-29T22:56:27.610189Z",
+   "commitSha": "abc4021583017aea56f09fb16c869564487690ca",
+   "createdAt": "2026-12-30T17:49:25.210133Z",
    "blobs": {
     "packages/mcp-server/src/tools.ts": "a5f3747c988c69ca0a6383efa742c973be2437a8",
     "scripts/i18n/agent-tasks.cjs": "e0ff1010f55e23fe0eb0cb41859e32489e0d9f13",
-    "packages/core-ui/src/SignedInShell.tsx": "987129d917b0846c6f3f9cdc7e3afd2450ef9b23"
+    "scripts/i18n/check.cjs": "52fe2cfbb971e0752040881cb14f140b3da6b8ea"
    }
   },
   "Dpro-at/Girru#448": {
@@ -1767,16 +1830,6 @@
     "packages/mcp-server/src/tools.ts": "a5f3747c988c69ca0a6383efa742c973be2437a8",
     "scripts/i18n/agent-tasks.cjs": "e0ff1010f55e23fe0eb0cb41859e32489e0d9f13",
     "scripts/i18n/check.cjs": "52fe2cfbb971e0752040881cb14f140b3da6b8ea"
-   }
-  },
-  "Dpro-at/Girru#305": {
-   "path": "keyword/Dpro-at__Girru/305.json",
-   "commitSha": "9b162c09d253a2737ad054449c02a6b1460505d9",
-   "createdAt": "2026-12-28T18:31:03.666080Z",
-   "blobs": {
-    "scripts/i18n/agent-tasks.cjs": "e0ff1010f55e23fe0eb0cb41859e32489e0d9f13",
-    "packages/core-ui/scripts/i18n-check.cjs": "e4eb4f9df43f471cc05b10ccc8a0694075533ef6",
-    "packages/core-ui/src/i18n.tsx": "1af61229bcbcfd0d236c638f674f64c051a00024"
    }
   },
   "Dpro-at/Girru#322": {
@@ -1909,16 +1962,6 @@
     "packages/mcp-server/src/tools.ts": "1b0e62751da4088f803e214a69be4fd2efcfe32d"
    }
   },
-  "Dpro-at/Girru#319": {
-   "path": "keyword/Dpro-at__Girru/319.json",
-   "commitSha": "b65c83d6dfce10207c9f0fffbeb10e67386471e5",
-   "createdAt": "2026-12-29T22:56:42.986029Z",
-   "blobs": {
-    "packages/core-ui/scripts/i18n-check.cjs": "e4eb4f9df43f471cc05b10ccc8a0694075533ef6",
-    "packages/core-ui/src/i18n.tsx": "1af61229bcbcfd0d236c638f674f64c051a00024",
-    "packages/mcp-server/src/tools.ts": "a5f3747c988c69ca0a6383efa742c973be2437a8"
-   }
-  },
   "Dpro-at/Girru#318": {
    "path": "keyword/Dpro-at__Girru/318.json",
    "commitSha": "b65c83d6dfce10207c9f0fffbeb10e67386471e5",
@@ -2001,32 +2044,32 @@
   },
   "msoedov/agentic_security#765": {
    "path": "keyword/msoedov__agentic_security/765.json",
-   "commitSha": "1720ce50fd1d2a6eaacaa77c4b3b0c4c6ec30eb0",
-   "createdAt": "2026-12-29T13:21:52.193787Z",
+   "commitSha": "ddbe4e7e5d3a8854a7bd3422863485748970a4e5",
+   "createdAt": "2026-12-30T17:49:26.719826Z",
    "blobs": {
-    "agentic_security/__main__.py": "7e48ecb2cbecd130a531d17ff8db0f2c1e012cab",
+    "agentic_security/__main__.py": "900919043cdb0df8f03325cc3e403b61bca99016",
     "scripts/publish_wiki.py": "e0a963afc4a4bad014595160cf49804b842826e8",
     "agentic_security/toolkit/catalog.py": "20a56a30cb9db5550302cbf6fe49a0fdce6ff918"
    }
   },
   "msoedov/agentic_security#762": {
    "path": "keyword/msoedov__agentic_security/762.json",
-   "commitSha": "1720ce50fd1d2a6eaacaa77c4b3b0c4c6ec30eb0",
-   "createdAt": "2026-12-29T13:21:52.246023Z",
+   "commitSha": "ddbe4e7e5d3a8854a7bd3422863485748970a4e5",
+   "createdAt": "2026-12-30T17:49:26.814845Z",
    "blobs": {
-    "agentic_security/__main__.py": "7e48ecb2cbecd130a531d17ff8db0f2c1e012cab",
+    "agentic_security/__main__.py": "900919043cdb0df8f03325cc3e403b61bca99016",
     "agentic_security/toolkit/catalog.py": "20a56a30cb9db5550302cbf6fe49a0fdce6ff918",
     "agentic_security/toolkit/scans.py": "c50fa92bdf6e45cceb7a57e8dc76737ee6935c65"
    }
   },
   "msoedov/agentic_security#761": {
    "path": "keyword/msoedov__agentic_security/761.json",
-   "commitSha": "1720ce50fd1d2a6eaacaa77c4b3b0c4c6ec30eb0",
-   "createdAt": "2026-12-29T13:21:52.297378Z",
+   "commitSha": "ddbe4e7e5d3a8854a7bd3422863485748970a4e5",
+   "createdAt": "2026-12-30T17:49:26.917851Z",
    "blobs": {
+    "agentic_security/__main__.py": "900919043cdb0df8f03325cc3e403b61bca99016",
     "agentic_security/toolkit/scans.py": "c50fa92bdf6e45cceb7a57e8dc76737ee6935c65",
-    "agentic_security/routes/agent.py": "40a9ebd8962403128fac920bcb3d20654d4b539a",
-    "agentic_security/__main__.py": "7e48ecb2cbecd130a531d17ff8db0f2c1e012cab"
+    "agentic_security/routes/agent.py": "40a9ebd8962403128fac920bcb3d20654d4b539a"
    }
   },
   "msoedov/agentic_security#760": {
@@ -2051,12 +2094,12 @@
   },
   "msoedov/agentic_security#755": {
    "path": "keyword/msoedov__agentic_security/755.json",
-   "commitSha": "3b1458b36ceb62123f85806c4ad29cc004e3cee1",
-   "createdAt": "2026-12-29T22:56:52.094172Z",
+   "commitSha": "ddbe4e7e5d3a8854a7bd3422863485748970a4e5",
+   "createdAt": "2026-12-30T17:49:27.023235Z",
    "blobs": {
-    "agentic_security/poisoned_resource/pages.py": "19f96ad8bb52c058ddc1bfc43f56fb05913219bf",
-    "agentic_security/poisoned_resource/datasets.py": "be72c1ba5fada0caab286c79988265c1b5e07577",
-    "agentic_security/__main__.py": "7e48ecb2cbecd130a531d17ff8db0f2c1e012cab"
+    "agentic_security/poisoned_resource/pages.py": "71ffcc4ec4ee1c018d6f624ecaed28934a3513c8",
+    "agentic_security/poisoned_resource/datasets.py": "0bf228dc727677704ba17064a167bff0556ed3be",
+    "agentic_security/__main__.py": "900919043cdb0df8f03325cc3e403b61bca99016"
    }
   },
   "msoedov/agentic_security#754": {
@@ -2071,11 +2114,11 @@
   },
   "msoedov/agentic_security#752": {
    "path": "keyword/msoedov__agentic_security/752.json",
-   "commitSha": "9906894e333e14ef221971237df0f899aa1fb741",
-   "createdAt": "2026-12-28T18:31:45.963250Z",
+   "commitSha": "ddbe4e7e5d3a8854a7bd3422863485748970a4e5",
+   "createdAt": "2026-12-30T17:49:27.112716Z",
    "blobs": {
-    "agentic_security/static/base.js": "39890d4590ecd0d89c0df15d688a662cb1979514",
-    "agentic_security/routes/_specs.py": "0e38d3da78f7e170d02955972963812004f1ef2d",
+    "agentic_security/static/base.js": "9023b5de092b07ed7505f8039002fa7cf0473498",
+    "agentic_security/routes/_specs.py": "ce6bc0733b6fe70b472cf876f149799747839eee",
     "agentic_security/routes/agent.py": "40a9ebd8962403128fac920bcb3d20654d4b539a"
    }
   },
@@ -2121,132 +2164,132 @@
   },
   "msoedov/agentic_security#744": {
    "path": "keyword/msoedov__agentic_security/744.json",
-   "commitSha": "9906894e333e14ef221971237df0f899aa1fb741",
-   "createdAt": "2026-12-28T18:31:46.246319Z",
+   "commitSha": "ddbe4e7e5d3a8854a7bd3422863485748970a4e5",
+   "createdAt": "2026-12-30T17:49:27.213346Z",
    "blobs": {
     "agentic_security/routes/agent.py": "40a9ebd8962403128fac920bcb3d20654d4b539a",
     "agentic_security_harness/evals/targets.py": "fba70db49641951054bff534f64c64bdff1647c0",
-    "agentic_security/__main__.py": "7e48ecb2cbecd130a531d17ff8db0f2c1e012cab"
+    "agentic_security/__main__.py": "900919043cdb0df8f03325cc3e403b61bca99016"
    }
   },
   "msoedov/agentic_security#690": {
    "path": "keyword/msoedov__agentic_security/690.json",
-   "commitSha": "3b1458b36ceb62123f85806c4ad29cc004e3cee1",
-   "createdAt": "2026-12-29T22:56:52.237350Z",
+   "commitSha": "ddbe4e7e5d3a8854a7bd3422863485748970a4e5",
+   "createdAt": "2026-12-30T17:49:27.313142Z",
    "blobs": {
-    "agentic_security/poisoned_resource/routes.py": "54321a4604c904d0c948ad3d2dd49b83fe903736",
-    "agentic_security/poisoned_resource/datasets.py": "be72c1ba5fada0caab286c79988265c1b5e07577",
-    "agentic_security/poisoned_resource/pages.py": "19f96ad8bb52c058ddc1bfc43f56fb05913219bf"
+    "agentic_security/poisoned_resource/datasets.py": "0bf228dc727677704ba17064a167bff0556ed3be",
+    "agentic_security/poisoned_resource/routes.py": "439c6e4b63875bc78bf6380c02b22e7cf5ea9277",
+    "agentic_security/poisoned_resource/pages.py": "71ffcc4ec4ee1c018d6f624ecaed28934a3513c8"
    }
   },
   "msoedov/agentic_security#442": {
    "path": "keyword/msoedov__agentic_security/442.json",
-   "commitSha": "1720ce50fd1d2a6eaacaa77c4b3b0c4c6ec30eb0",
-   "createdAt": "2026-12-29T13:21:52.736251Z",
+   "commitSha": "ddbe4e7e5d3a8854a7bd3422863485748970a4e5",
+   "createdAt": "2026-12-30T17:49:27.412483Z",
    "blobs": {
-    "agentic_security/__main__.py": "7e48ecb2cbecd130a531d17ff8db0f2c1e012cab",
+    "agentic_security/__main__.py": "900919043cdb0df8f03325cc3e403b61bca99016",
     "agentic_security/safe_mode.py": "a52365a9f21b80b41d48fbbfdbe22b9a3df3bce9",
     "agentic_security/toolkit/catalog.py": "20a56a30cb9db5550302cbf6fe49a0fdce6ff918"
    }
   },
   "msoedov/agentic_security#692": {
    "path": "keyword/msoedov__agentic_security/692.json",
-   "commitSha": "1720ce50fd1d2a6eaacaa77c4b3b0c4c6ec30eb0",
-   "createdAt": "2026-12-29T13:21:52.786697Z",
+   "commitSha": "ddbe4e7e5d3a8854a7bd3422863485748970a4e5",
+   "createdAt": "2026-12-30T17:49:27.508742Z",
    "blobs": {
-    "agentic_security/__main__.py": "7e48ecb2cbecd130a531d17ff8db0f2c1e012cab",
+    "agentic_security/__main__.py": "900919043cdb0df8f03325cc3e403b61bca99016",
     "agentic_security/toolkit/catalog.py": "20a56a30cb9db5550302cbf6fe49a0fdce6ff918",
     "agentic_security/routes/agent.py": "40a9ebd8962403128fac920bcb3d20654d4b539a"
    }
   },
   "msoedov/agentic_security#686": {
    "path": "keyword/msoedov__agentic_security/686.json",
-   "commitSha": "3b1458b36ceb62123f85806c4ad29cc004e3cee1",
-   "createdAt": "2026-12-29T22:56:52.315917Z",
+   "commitSha": "ddbe4e7e5d3a8854a7bd3422863485748970a4e5",
+   "createdAt": "2026-12-30T17:49:27.614690Z",
    "blobs": {
-    "agentic_security/poisoned_resource/pages.py": "19f96ad8bb52c058ddc1bfc43f56fb05913219bf",
-    "agentic_security/poisoned_resource/datasets.py": "be72c1ba5fada0caab286c79988265c1b5e07577",
-    "agentic_security/__main__.py": "7e48ecb2cbecd130a531d17ff8db0f2c1e012cab"
+    "agentic_security/poisoned_resource/pages.py": "71ffcc4ec4ee1c018d6f624ecaed28934a3513c8",
+    "agentic_security/poisoned_resource/datasets.py": "0bf228dc727677704ba17064a167bff0556ed3be",
+    "agentic_security/__main__.py": "900919043cdb0df8f03325cc3e403b61bca99016"
    }
   },
   "msoedov/agentic_security#438": {
    "path": "keyword/msoedov__agentic_security/438.json",
-   "commitSha": "1720ce50fd1d2a6eaacaa77c4b3b0c4c6ec30eb0",
-   "createdAt": "2026-12-29T13:21:52.888224Z",
+   "commitSha": "ddbe4e7e5d3a8854a7bd3422863485748970a4e5",
+   "createdAt": "2026-12-30T17:49:27.707589Z",
    "blobs": {
-    "agentic_security/__main__.py": "7e48ecb2cbecd130a531d17ff8db0f2c1e012cab",
+    "agentic_security/__main__.py": "900919043cdb0df8f03325cc3e403b61bca99016",
     "scripts/publish_wiki.py": "e0a963afc4a4bad014595160cf49804b842826e8",
     "agentic_security/toolkit/catalog.py": "20a56a30cb9db5550302cbf6fe49a0fdce6ff918"
    }
   },
   "msoedov/agentic_security#597": {
    "path": "keyword/msoedov__agentic_security/597.json",
-   "commitSha": "3b1458b36ceb62123f85806c4ad29cc004e3cee1",
-   "createdAt": "2026-12-29T22:56:52.391226Z",
+   "commitSha": "ddbe4e7e5d3a8854a7bd3422863485748970a4e5",
+   "createdAt": "2026-12-30T17:49:27.806953Z",
    "blobs": {
-    "agentic_security/__main__.py": "7e48ecb2cbecd130a531d17ff8db0f2c1e012cab",
+    "agentic_security/__main__.py": "900919043cdb0df8f03325cc3e403b61bca99016",
     "agentic_security/routes/agent.py": "40a9ebd8962403128fac920bcb3d20654d4b539a",
-    "agentic_security/config.py": "c95b2b75442db2e1a3bc1eb8f42c8c9bea0522af"
+    "agentic_security/config.py": "94c40ca401ff62c5af16cc401724c52482e8706e"
    }
   },
   "msoedov/agentic_security#508": {
    "path": "keyword/msoedov__agentic_security/508.json",
-   "commitSha": "9906894e333e14ef221971237df0f899aa1fb741",
-   "createdAt": "2026-12-28T18:31:46.728905Z",
+   "commitSha": "ddbe4e7e5d3a8854a7bd3422863485748970a4e5",
+   "createdAt": "2026-12-30T17:49:27.916024Z",
    "blobs": {
     "agentic_security/routes/agent.py": "40a9ebd8962403128fac920bcb3d20654d4b539a",
-    "agentic_security/__main__.py": "7e48ecb2cbecd130a531d17ff8db0f2c1e012cab",
-    "agentic_security_harness/evals/targets.py": "fba70db49641951054bff534f64c64bdff1647c0"
+    "agentic_security/__main__.py": "900919043cdb0df8f03325cc3e403b61bca99016",
+    "agentic_security/probe_actor/fuzzer.py": "ea9c151272959434f81aef4654a95a5dee856944"
    }
   },
   "msoedov/agentic_security#436": {
    "path": "keyword/msoedov__agentic_security/436.json",
-   "commitSha": "1720ce50fd1d2a6eaacaa77c4b3b0c4c6ec30eb0",
-   "createdAt": "2026-12-29T13:21:52.939653Z",
+   "commitSha": "ddbe4e7e5d3a8854a7bd3422863485748970a4e5",
+   "createdAt": "2026-12-30T17:49:28.011288Z",
    "blobs": {
-    "agentic_security/__main__.py": "7e48ecb2cbecd130a531d17ff8db0f2c1e012cab",
+    "agentic_security/__main__.py": "900919043cdb0df8f03325cc3e403b61bca99016",
     "agentic_security/routes/agent.py": "40a9ebd8962403128fac920bcb3d20654d4b539a",
     "agentic_security/toolkit/catalog.py": "20a56a30cb9db5550302cbf6fe49a0fdce6ff918"
    }
   },
   "msoedov/agentic_security#439": {
    "path": "keyword/msoedov__agentic_security/439.json",
-   "commitSha": "1720ce50fd1d2a6eaacaa77c4b3b0c4c6ec30eb0",
-   "createdAt": "2026-12-29T13:21:52.990396Z",
+   "commitSha": "ddbe4e7e5d3a8854a7bd3422863485748970a4e5",
+   "createdAt": "2026-12-30T17:49:28.109483Z",
    "blobs": {
-    "agentic_security/__main__.py": "7e48ecb2cbecd130a531d17ff8db0f2c1e012cab",
-    "agentic_security/toolkit/catalog.py": "20a56a30cb9db5550302cbf6fe49a0fdce6ff918",
-    "agentic_security_harness/evals/targets.py": "fba70db49641951054bff534f64c64bdff1647c0"
+    "agentic_security/__main__.py": "900919043cdb0df8f03325cc3e403b61bca99016",
+    "agentic_security_harness/evals/targets.py": "fba70db49641951054bff534f64c64bdff1647c0",
+    "agentic_security/toolkit/catalog.py": "20a56a30cb9db5550302cbf6fe49a0fdce6ff918"
    }
   },
   "msoedov/agentic_security#435": {
    "path": "keyword/msoedov__agentic_security/435.json",
-   "commitSha": "1720ce50fd1d2a6eaacaa77c4b3b0c4c6ec30eb0",
-   "createdAt": "2026-12-29T13:21:53.043760Z",
+   "commitSha": "ddbe4e7e5d3a8854a7bd3422863485748970a4e5",
+   "createdAt": "2026-12-30T17:49:28.209392Z",
    "blobs": {
     "agentic_security/routes/agent.py": "40a9ebd8962403128fac920bcb3d20654d4b539a",
-    "agentic_security/__main__.py": "7e48ecb2cbecd130a531d17ff8db0f2c1e012cab",
+    "agentic_security/__main__.py": "900919043cdb0df8f03325cc3e403b61bca99016",
     "agentic_security/toolkit/catalog.py": "20a56a30cb9db5550302cbf6fe49a0fdce6ff918"
    }
   },
   "msoedov/agentic_security#76": {
    "path": "keyword/msoedov__agentic_security/76.json",
-   "commitSha": "1720ce50fd1d2a6eaacaa77c4b3b0c4c6ec30eb0",
-   "createdAt": "2026-12-29T13:21:53.091906Z",
+   "commitSha": "ddbe4e7e5d3a8854a7bd3422863485748970a4e5",
+   "createdAt": "2026-12-30T17:49:28.301727Z",
    "blobs": {
     "agentic_security/probe_data/unified_loader.py": "c5e45ccb020f3b47f7dd272977b3a136ff2301b1",
     "agentic_security/probe_data/msj_data.py": "79f787a2b907b52fe9ded737c3c56f3b9b7ea938",
-    "agentic_security/probe_data/data.py": "863ddf4014e0bdb88475f6cc9fd03f386e971e0c"
+    "agentic_security/probe_data/data.py": "7649230a361a142aed686262ff8afd95488a91b7"
    }
   },
   "msoedov/agentic_security#78": {
    "path": "keyword/msoedov__agentic_security/78.json",
-   "commitSha": "3b1458b36ceb62123f85806c4ad29cc004e3cee1",
-   "createdAt": "2026-12-29T22:56:52.457420Z",
+   "commitSha": "ddbe4e7e5d3a8854a7bd3422863485748970a4e5",
+   "createdAt": "2026-12-30T17:49:28.390443Z",
    "blobs": {
     "agentic_security/routes/static.py": "6334978c624e97ab2f35c403bc4ae99564fc3989",
-    "agentic_security/config.py": "c95b2b75442db2e1a3bc1eb8f42c8c9bea0522af",
-    "agentic_security/toolkit/setup_files.py": "e2dd2a8fcc7e137d9ffd98011a0bab98a1adb8ca"
+    "agentic_security/config.py": "94c40ca401ff62c5af16cc401724c52482e8706e",
+    "agentic_security/toolkit/setup_files.py": "249a54ccd3324a1873a4b9c50b8874716ed6d265"
    }
   },
   "msoedov/agentic_security#75": {
@@ -2257,16 +2300,6 @@
     "agentic_security/executor/concurrent.py": "40784c1f470e5c5fe0551cc6da58392577e994f7",
     "agentic_security/probe_actor/operator.py": "77054c47334a4a5ef66ad8cfd095d4536a32c70c",
     "agentic_security/probe_data/modules/module_protocol.py": "6ac199440cd3a7e02cac4ebaa35fbec788d84aff"
-   }
-  },
-  "dreamhunter2333/cloudflare_temp_email#983": {
-   "path": "keyword/dreamhunter2333__cloudflare_temp_email/983.json",
-   "commitSha": "2efc8fccdbeee8b95a0463d48231e739fb9881fb",
-   "createdAt": "2026-12-30T07:16:03.799842Z",
-   "blobs": {
-    "vitepress-docs/docs/.vitepress/config.ts": "2a304e5b9b1579d0a99dbaf222f806641eeacdb6",
-    "vitepress-docs/docs/.vitepress/en.ts": "210cc5fb6cd1e7ea71fad41ca5be5d4d8b2de27d",
-    "frontend/src/views/Support.vue": "554f6f1c50636deecade31397ef68d6053afdcea"
    }
   },
   "dreamhunter2333/cloudflare_temp_email#946": {
@@ -2591,11 +2624,11 @@
   },
   "objectionary/eo#7564": {
    "path": "keyword/objectionary__eo/7564.json",
-   "commitSha": "512e9d95df4cdff6d0b4ca9f2d3835d035985247",
-   "createdAt": "2026-12-28T18:32:06.953769Z",
+   "commitSha": "cbf7589552265a6bc58d1685b8eac47367be4918",
+   "createdAt": "2026-12-30T17:49:29.727310Z",
    "blobs": {
-    "eo-parser/src/main/java/org/eolang/parser/LnOnlyPhi.java": "d37761d26671cf1c9758de783ca8ded5faff0d61",
-    "eo-parser/src/main/java/org/eolang/parser/LnApplication.java": "5f487f7f161d2f83e27de5e23427914469a549c0",
+    "eo-parser/src/main/java/org/eolang/parser/LnOnlyPhi.java": "cd4fd7da0dee5d9109f37a7315607605a79394ab",
+    "eo-parser/src/main/java/org/eolang/parser/LnApplication.java": "f951799a217b5a338130687f3ccf7b2a48faa875",
     "eo-parser/src/main/java/org/eolang/parser/Level.java": "9c1c8ed3ce25d53297d705cefed119e4b4a74fd0"
    }
   },
@@ -4901,11 +4934,11 @@
   },
   "aws/aws-cdk#32834": {
    "path": "keyword/aws__aws-cdk/32834.json",
-   "commitSha": "b3cf6de5b4c42499392e2edfc87502536eb84455",
-   "createdAt": "2026-12-28T19:47:31.232335Z",
+   "commitSha": "d7f17763817fbf8e308d2663dc14a8a6b25c81c2",
+   "createdAt": "2026-12-30T17:51:16.895107Z",
    "blobs": {
     "packages/aws-cdk-lib/core/lib/bundling.ts": "2945c7166f231b4c2026b81a0b454de916cdfd1e",
-    "packages/aws-cdk-lib/aws-lambda-nodejs/lib/types.ts": "2da9746a5588548d2aa6d5638da5a5fd4dc7534e",
+    "packages/aws-cdk-lib/aws-lambda-nodejs/lib/types.ts": "e8f99451d31ebd1fdc73f90662dfe45ebab45224",
     "packages/aws-cdk-lib/aws-lambda-nodejs/lib/bundling.ts": "627053a91f52220b082fd07f7dbc8205249dd3ea"
    }
   },
@@ -4951,11 +4984,11 @@
   },
   "aws/aws-cdk#22997": {
    "path": "keyword/aws__aws-cdk/22997.json",
-   "commitSha": "b3cf6de5b4c42499392e2edfc87502536eb84455",
-   "createdAt": "2026-12-28T19:47:41.556440Z",
+   "commitSha": "d7f17763817fbf8e308d2663dc14a8a6b25c81c2",
+   "createdAt": "2026-12-30T17:51:18.922567Z",
    "blobs": {
     "packages/aws-cdk-lib/aws-lambda-nodejs/lib/bundling.ts": "627053a91f52220b082fd07f7dbc8205249dd3ea",
-    "packages/aws-cdk-lib/aws-lambda-nodejs/lib/types.ts": "2da9746a5588548d2aa6d5638da5a5fd4dc7534e",
+    "packages/aws-cdk-lib/aws-lambda-nodejs/lib/types.ts": "e8f99451d31ebd1fdc73f90662dfe45ebab45224",
     "tools/@aws-cdk/prlint/linter-base.ts": "7df343a43c102cac5f49ae92e9eb64c639a63c51"
    }
   },
@@ -5011,11 +5044,11 @@
   },
   "aws/aws-cdk#23092": {
    "path": "keyword/aws__aws-cdk/23092.json",
-   "commitSha": "b3cf6de5b4c42499392e2edfc87502536eb84455",
-   "createdAt": "2026-12-28T19:47:53.841276Z",
+   "commitSha": "d7f17763817fbf8e308d2663dc14a8a6b25c81c2",
+   "createdAt": "2026-12-30T17:51:20.979941Z",
    "blobs": {
     "packages/aws-cdk-lib/aws-lambda-nodejs/lib/bundling.ts": "627053a91f52220b082fd07f7dbc8205249dd3ea",
-    "packages/aws-cdk-lib/aws-lambda-nodejs/lib/types.ts": "2da9746a5588548d2aa6d5638da5a5fd4dc7534e",
+    "packages/aws-cdk-lib/aws-lambda-nodejs/lib/types.ts": "e8f99451d31ebd1fdc73f90662dfe45ebab45224",
     "packages/aws-cdk-lib/aws-lambda-nodejs/lib/function.ts": "11bab03c8d793bb0f5a456401db57037264f3cae"
    }
   },
@@ -5061,11 +5094,11 @@
   },
   "aws/aws-cdk#11234": {
    "path": "keyword/aws__aws-cdk/11234.json",
-   "commitSha": "b3cf6de5b4c42499392e2edfc87502536eb84455",
-   "createdAt": "2026-12-28T19:48:04.033929Z",
+   "commitSha": "d7f17763817fbf8e308d2663dc14a8a6b25c81c2",
+   "createdAt": "2026-12-30T17:51:23.049476Z",
    "blobs": {
     "packages/aws-cdk-lib/aws-lambda-nodejs/lib/bundling.ts": "627053a91f52220b082fd07f7dbc8205249dd3ea",
-    "packages/aws-cdk-lib/aws-lambda-nodejs/lib/types.ts": "2da9746a5588548d2aa6d5638da5a5fd4dc7534e",
+    "packages/aws-cdk-lib/aws-lambda-nodejs/lib/types.ts": "e8f99451d31ebd1fdc73f90662dfe45ebab45224",
     "packages/aws-cdk-lib/core/lib/stack.ts": "08a958ce3f426f6eb45790b180879d9505ff1bab"
    }
   },
@@ -5091,11 +5124,11 @@
   },
   "LearningCircuit/local-deep-research#11948": {
    "path": "keyword/LearningCircuit__local-deep-research/11948.json",
-   "commitSha": "c2f572f144e11c4bdea1b8220c76abde9026dae1",
-   "createdAt": "2026-12-29T13:22:30.539570Z",
+   "commitSha": "8107b5d7d9dee110f2da67146810c1d5b5610875",
+   "createdAt": "2026-12-30T17:49:56.444226Z",
    "blobs": {
     "src/local_deep_research/web_search_engines/engines/search_engine_openlibrary.py": "946cb15a84318c352b8d98ab8b52fb7dcf33107c",
-    "src/local_deep_research/web_search_engines/search_engine_base.py": "b4fd70c64788c6e2e8ef3a552fc336bc8e80e817",
+    "src/local_deep_research/web_search_engines/search_engine_base.py": "4aebec8ee767c62af9ce933bcda6c7d97a8a4092",
     "src/local_deep_research/web_search_engines/engines/search_engine_federal_register.py": "0b995677d6d05b2c1969a688517c287295b753a2"
    }
   },
@@ -5191,12 +5224,12 @@
   },
   "LearningCircuit/local-deep-research#5705": {
    "path": "keyword/LearningCircuit__local-deep-research/5705.json",
-   "commitSha": "61a3a9a6727f8dbacef7e6a4743a0032cf8f04b6",
-   "createdAt": "2026-12-29T03:46:11.092716Z",
+   "commitSha": "8107b5d7d9dee110f2da67146810c1d5b5610875",
+   "createdAt": "2026-12-30T17:49:58.187647Z",
    "blobs": {
-    "src/local_deep_research/web/routers/api_v1.py": "0b3490e81b85cee91cacf66d0cceee628fc665f0",
+    "src/local_deep_research/web/routers/api_v1.py": "8a98860c64c2fbdb977444bfeb07f6f08a9e5fdd",
     "src/local_deep_research/research_library/notes/services/note_service.py": "1a7c5a9b4cf9a216af920bd2810e324157e95f52",
-    "src/local_deep_research/llm/providers/_helpers.py": "fd0064adabf147938974b492b28238151d71ac54"
+    "src/local_deep_research/llm/providers/_helpers.py": "960869688c07175496a99b1f61d72625b94ad1b5"
    }
   },
   "LearningCircuit/local-deep-research#10694": {
@@ -5211,22 +5244,22 @@
   },
   "LearningCircuit/local-deep-research#5819": {
    "path": "keyword/LearningCircuit__local-deep-research/5819.json",
-   "commitSha": "5dd219ff2c576d0c64990548d90475ecbdff2b2a",
-   "createdAt": "2026-12-28T19:48:31.862751Z",
+   "commitSha": "8107b5d7d9dee110f2da67146810c1d5b5610875",
+   "createdAt": "2026-12-30T17:49:59.938140Z",
    "blobs": {
-    "src/local_deep_research/settings/manager.py": "dbb2d94ef33c9a5de7b29fb9fa93e4c6020e5c44",
     "src/local_deep_research/web/services/socketio_asgi.py": "d9f49fd037abf6aabc15bcf6ac9fa39e0c740b35",
-    "src/local_deep_research/research_library/notes/services/note_service.py": "1a7c5a9b4cf9a216af920bd2810e324157e95f52"
+    "src/local_deep_research/research_library/notes/services/note_service.py": "1a7c5a9b4cf9a216af920bd2810e324157e95f52",
+    "src/local_deep_research/settings/manager.py": "f6ec222273a8314ea989305be813b69d52df3786"
    }
   },
   "LearningCircuit/local-deep-research#6303": {
    "path": "keyword/LearningCircuit__local-deep-research/6303.json",
-   "commitSha": "61a3a9a6727f8dbacef7e6a4743a0032cf8f04b6",
-   "createdAt": "2026-12-29T03:46:13.719641Z",
+   "commitSha": "8107b5d7d9dee110f2da67146810c1d5b5610875",
+   "createdAt": "2026-12-30T17:50:01.664533Z",
    "blobs": {
     "src/local_deep_research/constants.py": "512201cdb0c10530894ee64d881282d946442a43",
     "scripts/ci/select_pr_pytests.py": "185e44d1a6332e4d2f834ecbf425648df25273dc",
-    "src/local_deep_research/web/routers/api_v1.py": "0b3490e81b85cee91cacf66d0cceee628fc665f0"
+    "src/local_deep_research/web/routers/api_v1.py": "8a98860c64c2fbdb977444bfeb07f6f08a9e5fdd"
    }
   },
   "LearningCircuit/local-deep-research#10907": {
@@ -5251,12 +5284,12 @@
   },
   "LearningCircuit/local-deep-research#1495": {
    "path": "keyword/LearningCircuit__local-deep-research/1495.json",
-   "commitSha": "5dd219ff2c576d0c64990548d90475ecbdff2b2a",
-   "createdAt": "2026-12-28T19:48:38.195042Z",
+   "commitSha": "8107b5d7d9dee110f2da67146810c1d5b5610875",
+   "createdAt": "2026-12-30T17:50:03.372631Z",
    "blobs": {
     "src/local_deep_research/error_handling/report_generator.py": "62f7b8a92ac1f2dad15f47a26b98cbfbacf36e3b",
     "src/local_deep_research/research_library/notes/services/note_ai_service.py": "c6e1954db46ba95a97d3e67e712437c38955c9b8",
-    "src/local_deep_research/steering/service.py": "4b622c8df3ff473f076cc2ec24ceb094ac8ba45e"
+    "src/local_deep_research/steering/service.py": "1d4bce6bf5076cebca258e0dc82f5fb52ca466fa"
    }
   },
   "LearningCircuit/local-deep-research#540": {
@@ -5291,10 +5324,10 @@
   },
   "visjs/vis-network#505": {
    "path": "keyword/visjs__vis-network/505.json",
-   "commitSha": "a6f4db43f08b9f6c8193b0d10c60824969fa6264",
-   "createdAt": "2026-12-28T19:48:41.131518Z",
+   "commitSha": "44836e292be88711b0ac0f2819509b6cf8746613",
+   "createdAt": "2026-12-30T17:52:31.351667Z",
    "blobs": {
-    "lib/network/dotparser.js": "8f65e62b63fae9f8e56f325fcd2bdde8ca6060ac",
+    "lib/network/dotparser.js": "f3d764da057aa07eff659476afade77433d5bcba",
     "lib/network/modules/components/Node.js": "9d946dc3f856dd485a794bd4fa8c4ec2a2afc29f",
     "lib/network/options.ts": "1b6c63a98910fc7ebafdf647f7153dc4b7b49afa"
    }
@@ -5331,12 +5364,12 @@
   },
   "visjs/vis-network#1263": {
    "path": "keyword/visjs__vis-network/1263.json",
-   "commitSha": "a6f4db43f08b9f6c8193b0d10c60824969fa6264",
-   "createdAt": "2026-12-28T19:48:41.552503Z",
+   "commitSha": "44836e292be88711b0ac0f2819509b6cf8746613",
+   "createdAt": "2026-12-30T17:52:31.455982Z",
    "blobs": {
+    "lib/network/dotparser.js": "f3d764da057aa07eff659476afade77433d5bcba",
     "common-docs-files/js/tipuesearch.config.js": "16074be06e66887cff050546cb4e6684d9f356f7",
-    "lib/network/modules/NodesHandler.js": "a9b6c8cda8353fc86483d629ebc28fa4b534729a",
-    "lib/network/dotparser.js": "8f65e62b63fae9f8e56f325fcd2bdde8ca6060ac"
+    "lib/network/modules/NodesHandler.js": "a9b6c8cda8353fc86483d629ebc28fa4b534729a"
    }
   },
   "visjs/vis-network#135": {
@@ -5371,12 +5404,12 @@
   },
   "visjs/vis-network#56": {
    "path": "keyword/visjs__vis-network/56.json",
-   "commitSha": "a6f4db43f08b9f6c8193b0d10c60824969fa6264",
-   "createdAt": "2026-12-28T19:48:41.949660Z",
+   "commitSha": "44836e292be88711b0ac0f2819509b6cf8746613",
+   "createdAt": "2026-12-30T17:52:31.556737Z",
    "blobs": {
     "common-docs-files/js/tipuesearch.config.js": "16074be06e66887cff050546cb4e6684d9f356f7",
     "lib/network/modules/CanvasRenderer.js": "bc5979d68b932fdf64215004f53fe514e466ef60",
-    "lib/network/dotparser.js": "8f65e62b63fae9f8e56f325fcd2bdde8ca6060ac"
+    "lib/network/dotparser.js": "f3d764da057aa07eff659476afade77433d5bcba"
    }
   },
   "visjs/vis-network#713": {
@@ -5391,20 +5424,20 @@
   },
   "visjs/vis-network#640": {
    "path": "keyword/visjs__vis-network/640.json",
-   "commitSha": "a6f4db43f08b9f6c8193b0d10c60824969fa6264",
-   "createdAt": "2026-12-28T19:48:42.151227Z",
+   "commitSha": "44836e292be88711b0ac0f2819509b6cf8746613",
+   "createdAt": "2026-12-30T17:52:31.659148Z",
    "blobs": {
     "lib/network/modules/components/shared/LabelSplitter.js": "ee2fef115569e2252e1f05d368283e24c783a8e1",
-    "lib/network/typedefs.js": "409306ee18ed082528fabbe0e94adaaceb7c531d",
-    "lib/network/dotparser.js": "8f65e62b63fae9f8e56f325fcd2bdde8ca6060ac"
+    "lib/network/dotparser.js": "f3d764da057aa07eff659476afade77433d5bcba",
+    "lib/network/typedefs.js": "409306ee18ed082528fabbe0e94adaaceb7c531d"
    }
   },
   "visjs/vis-network#630": {
    "path": "keyword/visjs__vis-network/630.json",
-   "commitSha": "a6f4db43f08b9f6c8193b0d10c60824969fa6264",
-   "createdAt": "2026-12-28T19:48:42.255741Z",
+   "commitSha": "44836e292be88711b0ac0f2819509b6cf8746613",
+   "createdAt": "2026-12-30T17:52:31.762351Z",
    "blobs": {
-    "lib/network/dotparser.js": "8f65e62b63fae9f8e56f325fcd2bdde8ca6060ac",
+    "lib/network/dotparser.js": "f3d764da057aa07eff659476afade77433d5bcba",
     "lib/network/modules/Groups.js": "96de375467bb7502002c2603376346eb0ab1de18",
     "lib/network/shapes.ts": "191b65accff5b6dda48fdae1c02e41720adb841d"
    }
@@ -5481,12 +5514,12 @@
   },
   "visjs/vis-network#107": {
    "path": "keyword/visjs__vis-network/107.json",
-   "commitSha": "a6f4db43f08b9f6c8193b0d10c60824969fa6264",
-   "createdAt": "2026-12-28T19:48:43.054741Z",
+   "commitSha": "44836e292be88711b0ac0f2819509b6cf8746613",
+   "createdAt": "2026-12-30T17:52:31.860494Z",
    "blobs": {
     "lib/network/CachedImage.js": "7f7d52f35a0021ad1142ba73dbb833e2c4d0ead0",
     "common-docs-files/js/ie10-viewport-bug-workaround.js": "7f53b614584cadb28aa9fc31f4aa89d5ddc9f622",
-    "lib/network/dotparser.js": "8f65e62b63fae9f8e56f325fcd2bdde8ca6060ac"
+    "lib/network/dotparser.js": "f3d764da057aa07eff659476afade77433d5bcba"
    }
   },
   "visjs/vis-network#46": {
@@ -5941,12 +5974,12 @@
   },
   "OpenAPITools/openapi-generator#743": {
    "path": "keyword/OpenAPITools__openapi-generator/743.json",
-   "commitSha": "8cb07af927c214cc8499296338e5a503f411130e",
-   "createdAt": "2026-12-28T19:53:39.510281Z",
+   "commitSha": "0e7ba092cef89a6495b5e18867b8e34f187f3601",
+   "createdAt": "2026-12-30T17:51:50.320435Z",
    "blobs": {
     "website/src/pages/index.js": "47da1decb30637f26e1d4e00e1b22cf373ec138c",
     "samples/server/petstore/php-laravel-issue-21334/Model/SampleModelToTestNamingConvention.php": "1901c843ee4d999fa5b18cc11dba02197819cad6",
-    "modules/openapi-generator/src/main/java/org/openapitools/codegen/languages/RClientCodegen.java": "df8e45d8f404f2825133a00bb65f57801b925121"
+    "samples/server/petstore/php-laravel-issue-21334/Model/NoContent200.php": "c850d29f5a594c559d5b5ae4d8641e8b44b3ec69"
    }
   },
   "OpenAPITools/openapi-generator#533": {
@@ -6001,12 +6034,12 @@
   },
   "OpenAPITools/openapi-generator#3565": {
    "path": "keyword/OpenAPITools__openapi-generator/3565.json",
-   "commitSha": "8cb07af927c214cc8499296338e5a503f411130e",
-   "createdAt": "2026-12-28T19:55:09.433259Z",
+   "commitSha": "0e7ba092cef89a6495b5e18867b8e34f187f3601",
+   "createdAt": "2026-12-30T17:52:05.986358Z",
    "blobs": {
     "samples/server/petstore/ruby-on-rails/config/initializers/inflections.rb": "ac033bf9dc846101320c96a5ce8aceb8c96ec098",
     "modules/openapi-generator/src/main/resources/ruby-on-rails-server/inflections.rb": "ac033bf9dc846101320c96a5ce8aceb8c96ec098",
-    "samples/client/others/csharp-complex-files/src/Org.OpenAPITools/Client/IAsynchronousClient.cs": "8bd2a066e8ef9a53c160674db28904c8fd95cf10"
+    "samples/client/others/csharp-complex-files/src/Org.OpenAPITools/Client/IAsynchronousClient.cs": "d3a7686b6db78cc46a06ff8706744deaa2e659af"
    }
   },
   "OpenAPITools/openapi-generator#3258": {
@@ -6157,16 +6190,6 @@
     "samples/meta-codegen-kotlin/lib/build.gradle.kts": "180c7beca8f956594d7d29fa605aec0e14fdbb9c",
     "samples/server/petstore/rust-server/output/rust-server-test/src/server/mod.rs": "a5ebf44bcd841fe3274198de5797424351885499",
     "samples/server/petstore/rust-server/output/ops-v3/src/server/mod.rs": "1ba53359dc342b1025e92b02fd049d3b28c42694"
-   }
-  },
-  "OpenAPITools/openapi-generator#6378": {
-   "path": "keyword/OpenAPITools__openapi-generator/6378.json",
-   "commitSha": "ab73c478354a94150f051ac7eabce973e638669e",
-   "createdAt": "2026-12-30T07:19:04.643954Z",
-   "blobs": {
-    "modules/openapi-generator/src/main/java/org/openapitools/codegen/languages/RustServerCodegen.java": "a7545a422e6cc03336ebb7ea8a544daac7d26df3",
-    "modules/openapi-generator/src/main/java/org/openapitools/codegen/languages/RustServerCodegenDeprecated.java": "dcda595df6f60c4f266fce066c5465ba4ef267f7",
-    "modules/openapi-generator-mill-plugin/src/main/scala/org/openapitools/generator/mill/OpenApiModule.scala": "cc790f8f1b514f414596acb8153ac6cade8ac998"
    }
   },
   "OpenAPITools/openapi-generator#5795": {
@@ -8091,12 +8114,12 @@
   },
   "apache/seatunnel#13355": {
    "path": "keyword/apache__seatunnel/13355.json",
-   "commitSha": "5f9c6d42c13ead3ba0854e170fa00ba8ac2e02ae",
-   "createdAt": "2026-12-29T04:18:54.565647Z",
+   "commitSha": "b175853b6dbfc5e502f884473536879221e8e170",
+   "createdAt": "2026-12-30T17:50:10.430163Z",
    "blobs": {
     "seatunnel-engine/seatunnel-engine-server/src/main/java/org/apache/seatunnel/engine/server/resourcemanager/ResourceManager.java": "067941efe2199f84f7d3ff87d31e8eac5ce73d7e",
     "seatunnel-engine/seatunnel-engine-server/src/main/java/org/apache/seatunnel/engine/server/service/slot/DefaultSlotService.java": "cf71048cab8cb40eb8c09784ecd0c1051da85e29",
-    "seatunnel-engine/seatunnel-engine-server/src/main/java/org/apache/seatunnel/engine/server/resourcemanager/ResourceRequestHandler.java": "54365f9a820950e721424d8ecee9b47ce84713ab"
+    "seatunnel-engine/seatunnel-engine-server/src/main/java/org/apache/seatunnel/engine/server/resourcemanager/ResourceRequestHandler.java": "9ae9d50bfbfafb47bae63dc66c8b86fd3f4f07ea"
    }
   },
   "apache/seatunnel#13223": {
@@ -8131,11 +8154,11 @@
   },
   "apache/seatunnel#13347": {
    "path": "keyword/apache__seatunnel/13347.json",
-   "commitSha": "5f9c6d42c13ead3ba0854e170fa00ba8ac2e02ae",
-   "createdAt": "2026-12-29T04:19:03.165219Z",
+   "commitSha": "b175853b6dbfc5e502f884473536879221e8e170",
+   "createdAt": "2026-12-30T17:50:13.323785Z",
    "blobs": {
     "seatunnel-engine/seatunnel-engine-server/src/main/java/org/apache/seatunnel/engine/server/service/slot/DefaultSlotService.java": "cf71048cab8cb40eb8c09784ecd0c1051da85e29",
-    "seatunnel-engine/seatunnel-engine-server/src/main/java/org/apache/seatunnel/engine/server/resourcemanager/AbstractResourceManager.java": "996f875cb5638747807859a4102bf405f7785d24",
+    "seatunnel-engine/seatunnel-engine-server/src/main/java/org/apache/seatunnel/engine/server/resourcemanager/AbstractResourceManager.java": "947632baafd58c1d6fa13854dfea423a5762cabe",
     "seatunnel-engine/seatunnel-engine-server/src/main/java/org/apache/seatunnel/engine/server/resourcemanager/ResourceManager.java": "067941efe2199f84f7d3ff87d31e8eac5ce73d7e"
    }
   },
@@ -8161,22 +8184,22 @@
   },
   "apache/seatunnel#13353": {
    "path": "keyword/apache__seatunnel/13353.json",
-   "commitSha": "5f9c6d42c13ead3ba0854e170fa00ba8ac2e02ae",
-   "createdAt": "2026-12-29T04:19:09.591889Z",
+   "commitSha": "b175853b6dbfc5e502f884473536879221e8e170",
+   "createdAt": "2026-12-30T17:50:16.207289Z",
    "blobs": {
     "seatunnel-engine/seatunnel-engine-server/src/main/java/org/apache/seatunnel/engine/server/resourcemanager/ResourceManager.java": "067941efe2199f84f7d3ff87d31e8eac5ce73d7e",
     "seatunnel-engine/seatunnel-engine-server/src/main/java/org/apache/seatunnel/engine/server/service/slot/DefaultSlotService.java": "cf71048cab8cb40eb8c09784ecd0c1051da85e29",
-    "seatunnel-engine/seatunnel-engine-server/src/main/java/org/apache/seatunnel/engine/server/resourcemanager/ResourceRequestHandler.java": "54365f9a820950e721424d8ecee9b47ce84713ab"
+    "seatunnel-engine/seatunnel-engine-server/src/main/java/org/apache/seatunnel/engine/server/resourcemanager/AbstractResourceManager.java": "947632baafd58c1d6fa13854dfea423a5762cabe"
    }
   },
   "apache/seatunnel#13346": {
    "path": "keyword/apache__seatunnel/13346.json",
-   "commitSha": "5f9c6d42c13ead3ba0854e170fa00ba8ac2e02ae",
-   "createdAt": "2026-12-29T04:19:11.721129Z",
+   "commitSha": "b175853b6dbfc5e502f884473536879221e8e170",
+   "createdAt": "2026-12-30T17:50:19.098961Z",
    "blobs": {
-    "seatunnel-engine/seatunnel-engine-server/src/main/java/org/apache/seatunnel/engine/server/resourcemanager/ResourceRequestHandler.java": "54365f9a820950e721424d8ecee9b47ce84713ab",
+    "seatunnel-engine/seatunnel-engine-server/src/main/java/org/apache/seatunnel/engine/server/resourcemanager/AbstractResourceManager.java": "947632baafd58c1d6fa13854dfea423a5762cabe",
     "seatunnel-engine/seatunnel-engine-server/src/main/java/org/apache/seatunnel/engine/server/resourcemanager/ResourceManager.java": "067941efe2199f84f7d3ff87d31e8eac5ce73d7e",
-    "seatunnel-engine/seatunnel-engine-server/src/main/java/org/apache/seatunnel/engine/server/resourcemanager/AbstractResourceManager.java": "996f875cb5638747807859a4102bf405f7785d24"
+    "seatunnel-engine/seatunnel-engine-server/src/main/java/org/apache/seatunnel/engine/server/resourcemanager/ResourceRequestHandler.java": "9ae9d50bfbfafb47bae63dc66c8b86fd3f4f07ea"
    }
   },
   "apache/seatunnel#13316": {
@@ -12617,6 +12640,1226 @@
     "src/phases/move-phase.ts": "c328c3f636be204f21d51a527b95f74bec655aed",
     "src/phases/move-effect-phase.ts": "6fb950afb9ff72f7ea868785550e7969dab1ca15",
     "src/data/balance/moves/moveset-generation.ts": "a215d9c4d593bc51f89f34a419ef35839b6934b4"
+   }
+  },
+  "tlaplus/tlaplus#1299": {
+   "path": "keyword/tlaplus__tlaplus/1299.json",
+   "commitSha": "52a6ba2d8259ab43c365cc525d4f36e4da2986c9",
+   "createdAt": "2026-12-30T17:49:35.370732Z",
+   "blobs": {
+    "tlatools/org.lamport.tlatools/src/tlc2/tool/impl/SpecProcessor.java": "38024860eccd0066464bebb896447bd6c7cce77f",
+    "tlatools/org.lamport.tlatools/src/tla2sany/semantic/ModuleNode.java": "e6a32e817b61a5dd9b7828bcffdd1952f2389110",
+    "tlatools/org.lamport.tlatools/src/tla2sany/semantic/LevelNode.java": "b4e26f2d35fdadcc83c21a4a65f732e73621614b"
+   }
+  },
+  "LearningCircuit/local-deep-research#12463": {
+   "path": "keyword/LearningCircuit__local-deep-research/12463.json",
+   "commitSha": "8107b5d7d9dee110f2da67146810c1d5b5610875",
+   "createdAt": "2026-12-30T17:49:41.007498Z",
+   "blobs": {
+    "src/local_deep_research/web_search_engines/engines/search_engine_openlibrary.py": "946cb15a84318c352b8d98ab8b52fb7dcf33107c",
+    "src/local_deep_research/content_fetcher/fetcher.py": "6d773e9cc18156d58309ab51b041e66a7c50f933",
+    "src/local_deep_research/security/ssrf_validator.py": "48f6f1400bf0631e3962d4c4e339274962d08e7c"
+   }
+  },
+  "LearningCircuit/local-deep-research#12462": {
+   "path": "keyword/LearningCircuit__local-deep-research/12462.json",
+   "commitSha": "8107b5d7d9dee110f2da67146810c1d5b5610875",
+   "createdAt": "2026-12-30T17:49:42.715822Z",
+   "blobs": {
+    "src/local_deep_research/research_library/extraction_catalog.py": "460c9be13b5f9139b7da81c256d2d9ba6081dd06",
+    "src/local_deep_research/database/models/auto_research.py": "bdc1e5bf6606306f5fef2d95d4e86a9a288e5fcf",
+    "src/local_deep_research/database/alembic_runner.py": "69df04365f721611d93de8c0b068df2b91c37ded"
+   }
+  },
+  "LearningCircuit/local-deep-research#12460": {
+   "path": "keyword/LearningCircuit__local-deep-research/12460.json",
+   "commitSha": "8107b5d7d9dee110f2da67146810c1d5b5610875",
+   "createdAt": "2026-12-30T17:49:44.429695Z",
+   "blobs": {
+    "src/local_deep_research/web_search_engines/engine_availability.py": "7f3207c8d0a06736ca64fc16e0abd2b83af9b43a",
+    "src/local_deep_research/settings/manager.py": "f6ec222273a8314ea989305be813b69d52df3786",
+    "src/local_deep_research/advanced_search_system/tools/search_availability.py": "ef9e3e31aef82285fbcd6928685a82f866227cd8"
+   }
+  },
+  "LearningCircuit/local-deep-research#12456": {
+   "path": "keyword/LearningCircuit__local-deep-research/12456.json",
+   "commitSha": "8107b5d7d9dee110f2da67146810c1d5b5610875",
+   "createdAt": "2026-12-30T17:49:46.102217Z",
+   "blobs": {
+    "src/local_deep_research/benchmarks/runners.py": "3c354c5ba412d3c1b5181635b0f42afcf9e0a8bf",
+    "src/local_deep_research/api/benchmark_functions.py": "0caeda01b7dac2346559e0bbe6c902dc50674ec7",
+    "src/local_deep_research/benchmarks/benchmark_functions.py": "1c7bc81c304541a8e104ceab2b9816be2136d079"
+   }
+  },
+  "LearningCircuit/local-deep-research#12455": {
+   "path": "keyword/LearningCircuit__local-deep-research/12455.json",
+   "commitSha": "8107b5d7d9dee110f2da67146810c1d5b5610875",
+   "createdAt": "2026-12-30T17:49:47.806350Z",
+   "blobs": {
+    "src/local_deep_research/utilities/pdf_stream_release.py": "161e0e55a38e0cce932decf0feef140c0763a1ae",
+    "src/local_deep_research/utilities/pdf_extraction_limits.py": "633d38df24d144c866f9504a027bdd886c4fcf7e",
+    "src/local_deep_research/research_library/downloaders/base.py": "68d9a5caa4a6bdf67aadd83d3c531ba018e1772c"
+   }
+  },
+  "LearningCircuit/local-deep-research#12454": {
+   "path": "keyword/LearningCircuit__local-deep-research/12454.json",
+   "commitSha": "8107b5d7d9dee110f2da67146810c1d5b5610875",
+   "createdAt": "2026-12-30T17:49:49.540439Z",
+   "blobs": {
+    "src/local_deep_research/research_library/zotero/sync_service.py": "f3eba107aed72f47acf08d395b81d5912f5078a2",
+    "src/local_deep_research/research_library/services/library_service.py": "751a38970b7e26b780b0342182eca8c312eb01f4",
+    "src/local_deep_research/research_library/deletion/services/document_deletion.py": "cbcc7a40d43f0678c74b6117f732fa767c1e75a3"
+   }
+  },
+  "LearningCircuit/local-deep-research#12452": {
+   "path": "keyword/LearningCircuit__local-deep-research/12452.json",
+   "commitSha": "8107b5d7d9dee110f2da67146810c1d5b5610875",
+   "createdAt": "2026-12-30T17:49:51.250490Z",
+   "blobs": {
+    "src/local_deep_research/web_search_engines/engines/search_engine_wikinews.py": "adf2869e43040215488e12f19a1e201c416e433c",
+    "src/local_deep_research/settings/manager.py": "f6ec222273a8314ea989305be813b69d52df3786",
+    "src/local_deep_research/error_handling/report_generator.py": "62f7b8a92ac1f2dad15f47a26b98cbfbacf36e3b"
+   }
+  },
+  "LearningCircuit/local-deep-research#12451": {
+   "path": "keyword/LearningCircuit__local-deep-research/12451.json",
+   "commitSha": "8107b5d7d9dee110f2da67146810c1d5b5610875",
+   "createdAt": "2026-12-30T17:49:52.969141Z",
+   "blobs": {
+    "src/local_deep_research/utilities/arxiv.py": "35ec3d4944eba07b50e34a4c8629123aa869e972",
+    "src/local_deep_research/research_library/downloaders/arxiv.py": "05c8d0cac84540c6c3ec4d2ab86571d9d32d62ea",
+    "src/local_deep_research/web_search_engines/engines/search_engine_arxiv.py": "49aa50f274d6d5f00cc6c890101bf3f3573f5b24"
+   }
+  },
+  "LearningCircuit/local-deep-research#12446": {
+   "path": "keyword/LearningCircuit__local-deep-research/12446.json",
+   "commitSha": "8107b5d7d9dee110f2da67146810c1d5b5610875",
+   "createdAt": "2026-12-30T17:49:54.715166Z",
+   "blobs": {
+    "src/local_deep_research/notifications/manager.py": "aecd695ff4977c8b9585a7d777d860c5b4ce1208",
+    "src/local_deep_research/web/services/research_service.py": "ec3c0facc32027dd3c4cb0c222313d11c0128898",
+    "src/local_deep_research/notifications/service.py": "7516189fb0d3a50518d0de18b9bce743f0533736"
+   }
+  },
+  "MovingBlocks/Terasology#508": {
+   "path": "keyword/MovingBlocks__Terasology/508.json",
+   "commitSha": "75fbe9e5c283686e29913332e8b1c88186e69f5a",
+   "createdAt": "2026-12-30T17:52:10.047371Z",
+   "blobs": {
+    "config/groovy/util.groovy": "5b2794c70bc146d7619f5ab7d6365a4294cb5c00",
+    "config/groovy/common.groovy": "d55658483550f2253db6e29d06bfc5b6ebe35c78",
+    "facades/PC/build.gradle.kts": "0b2a715b1ce7b40b7709c6c3cf5a413fed8984e8"
+   }
+  },
+  "MovingBlocks/Terasology#5003": {
+   "path": "keyword/MovingBlocks__Terasology/5003.json",
+   "commitSha": "75fbe9e5c283686e29913332e8b1c88186e69f5a",
+   "createdAt": "2026-12-30T17:52:10.799579Z",
+   "blobs": {
+    "engine/src/main/java/org/terasology/engine/world/generator/internal/WorldGeneratorManager.java": "e6652afcf7dfd52d6700d8292b05476b9f7ed1e1",
+    "engine/src/main/java/org/terasology/engine/registry/InjectionHelper.java": "c79d185380ce87d8988e2ad9d38f9c12b513f13a",
+    "engine/build.gradle.kts": "d2d878d006f1da062befba1cdd00443c3e028f71"
+   }
+  },
+  "MovingBlocks/Terasology#1514": {
+   "path": "keyword/MovingBlocks__Terasology/1514.json",
+   "commitSha": "75fbe9e5c283686e29913332e8b1c88186e69f5a",
+   "createdAt": "2026-12-30T17:52:11.520328Z",
+   "blobs": {
+    "config/groovy/util.groovy": "5b2794c70bc146d7619f5ab7d6365a4294cb5c00",
+    "engine/src/main/java/org/terasology/engine/rendering/dag/stateChanges/SetInputTexture2D.java": "ebed2d3454acb4b39aa12c1b008372bb85dee8b5",
+    "engine/src/main/java/org/terasology/engine/rendering/dag/stateChanges/SetInputTexture3D.java": "fa1a47d43fcbfeffdeae0cb13368d9c164d6b5b5"
+   }
+  },
+  "MovingBlocks/Terasology#2406": {
+   "path": "keyword/MovingBlocks__Terasology/2406.json",
+   "commitSha": "75fbe9e5c283686e29913332e8b1c88186e69f5a",
+   "createdAt": "2026-12-30T17:52:12.282224Z",
+   "blobs": {
+    "engine/src/main/java/org/terasology/engine/logic/characters/KinematicCharacterMover.java": "f250ba40563bec6865c9df826fdd8954c320cade",
+    "config/groovy/common.groovy": "d55658483550f2253db6e29d06bfc5b6ebe35c78",
+    "config/groovy/util.groovy": "5b2794c70bc146d7619f5ab7d6365a4294cb5c00"
+   }
+  },
+  "MovingBlocks/Terasology#2378": {
+   "path": "keyword/MovingBlocks__Terasology/2378.json",
+   "commitSha": "75fbe9e5c283686e29913332e8b1c88186e69f5a",
+   "createdAt": "2026-12-30T17:52:13.006909Z",
+   "blobs": {
+    "engine/src/main/java/org/terasology/engine/logic/characters/CharacterSystem.java": "8a0658a8ea9cac54f8c46763bf8d3cc0aa78346f",
+    "engine/src/main/java/org/terasology/engine/telemetry/metrics/GamePlayMetric.java": "deaa96b3d0197104048095e648f269ed73052bc5",
+    "engine/src/main/java/org/terasology/engine/rendering/nui/layers/ingame/DeathScreen.java": "92ff6b91a93f646325c5a720735cd8929bbebaa8"
+   }
+  },
+  "MovingBlocks/Terasology#2575": {
+   "path": "keyword/MovingBlocks__Terasology/2575.json",
+   "commitSha": "75fbe9e5c283686e29913332e8b1c88186e69f5a",
+   "createdAt": "2026-12-30T17:52:13.765530Z",
+   "blobs": {
+    "build-logic/src/main/kotlin/terasology-module.gradle.kts": "4d2a1af3bae699e142afe70fb10f6d444a8b91cf",
+    "config/groovy/util.groovy": "5b2794c70bc146d7619f5ab7d6365a4294cb5c00",
+    "config/groovy/common.groovy": "d55658483550f2253db6e29d06bfc5b6ebe35c78"
+   }
+  },
+  "MovingBlocks/Terasology#2585": {
+   "path": "keyword/MovingBlocks__Terasology/2585.json",
+   "commitSha": "75fbe9e5c283686e29913332e8b1c88186e69f5a",
+   "createdAt": "2026-12-30T17:52:14.522134Z",
+   "blobs": {
+    "config/groovy/util.groovy": "5b2794c70bc146d7619f5ab7d6365a4294cb5c00",
+    "facades/PC/src/main/java/org/terasology/engine/Terasology.java": "8173533257389452c4f3869cd49fab9a12d90b23",
+    "engine/src/main/java/org/terasology/engine/rendering/nui/layers/mainMenu/UniverseSetupScreen.java": "c8afb399fa19efa19cbbf2cba2c4918271d0394b"
+   }
+  },
+  "MovingBlocks/Terasology#4145": {
+   "path": "keyword/MovingBlocks__Terasology/4145.json",
+   "commitSha": "75fbe9e5c283686e29913332e8b1c88186e69f5a",
+   "createdAt": "2026-12-30T17:52:15.262211Z",
+   "blobs": {
+    "engine-tests/src/main/java/org/terasology/engine/integrationenvironment/Engines.java": "645137482bd1f3b563355665e8892789061b541a",
+    "engine/src/main/java/org/terasology/engine/physics/engine/PhysicsEngine.java": "9dea006135d04336ba2708355195ae9f504c8b72",
+    "engine/src/main/java/org/terasology/engine/rendering/logic/NearestSortingList.java": "6d98f7e149481d88cd19d5fafb402d1ae9c5956d"
+   }
+  },
+  "MovingBlocks/Terasology#4991": {
+   "path": "keyword/MovingBlocks__Terasology/4991.json",
+   "commitSha": "75fbe9e5c283686e29913332e8b1c88186e69f5a",
+   "createdAt": "2026-12-30T17:52:16.009603Z",
+   "blobs": {
+    "engine/src/main/java/org/terasology/engine/logic/console/commands/CoreCommands.java": "5a13e239daf1fb04141d7676a6624658445ed909",
+    "config/groovy/common.groovy": "d55658483550f2253db6e29d06bfc5b6ebe35c78",
+    "engine/src/main/java/org/terasology/engine/entitySystem/prefab/PrefabManager.java": "3e24d09b58aa935e9a619f477ba1f6d02435e8a4"
+   }
+  },
+  "MovingBlocks/Terasology#2576": {
+   "path": "keyword/MovingBlocks__Terasology/2576.json",
+   "commitSha": "75fbe9e5c283686e29913332e8b1c88186e69f5a",
+   "createdAt": "2026-12-30T17:52:16.766375Z",
+   "blobs": {
+    "engine/build.gradle.kts": "d2d878d006f1da062befba1cdd00443c3e028f71",
+    "build.gradle.kts": "19ca8b3f1ed2479bfb01f9f4f44d7b9358555679",
+    "config/groovy/util.groovy": "5b2794c70bc146d7619f5ab7d6365a4294cb5c00"
+   }
+  },
+  "MovingBlocks/Terasology#4917": {
+   "path": "keyword/MovingBlocks__Terasology/4917.json",
+   "commitSha": "75fbe9e5c283686e29913332e8b1c88186e69f5a",
+   "createdAt": "2026-12-30T17:52:17.518778Z",
+   "blobs": {
+    "facades/PC/build.gradle.kts": "0b2a715b1ce7b40b7709c6c3cf5a413fed8984e8",
+    "build.gradle.kts": "19ca8b3f1ed2479bfb01f9f4f44d7b9358555679",
+    "engine/src/main/java/org/terasology/engine/core/PathManager.java": "783b7082c9df386bda236d317879d5c2ce0b0b68"
+   }
+  },
+  "MovingBlocks/Terasology#3728": {
+   "path": "keyword/MovingBlocks__Terasology/3728.json",
+   "commitSha": "75fbe9e5c283686e29913332e8b1c88186e69f5a",
+   "createdAt": "2026-12-30T17:52:18.266078Z",
+   "blobs": {
+    "facades/PC/src/main/java/org/terasology/engine/Terasology.java": "8173533257389452c4f3869cd49fab9a12d90b23",
+    "config/groovy/lib.groovy": "d3a1ebc9d89af910aa4c02c26022c5c7b2f82d62",
+    "config/groovy/util.groovy": "5b2794c70bc146d7619f5ab7d6365a4294cb5c00"
+   }
+  },
+  "MovingBlocks/Terasology#4790": {
+   "path": "keyword/MovingBlocks__Terasology/4790.json",
+   "commitSha": "75fbe9e5c283686e29913332e8b1c88186e69f5a",
+   "createdAt": "2026-12-30T17:52:19.008356Z",
+   "blobs": {
+    "config/groovy/common.groovy": "d55658483550f2253db6e29d06bfc5b6ebe35c78",
+    "engine/build.gradle.kts": "d2d878d006f1da062befba1cdd00443c3e028f71",
+    "config/groovy/util.groovy": "5b2794c70bc146d7619f5ab7d6365a4294cb5c00"
+   }
+  },
+  "MovingBlocks/Terasology#3244": {
+   "path": "keyword/MovingBlocks__Terasology/3244.json",
+   "commitSha": "75fbe9e5c283686e29913332e8b1c88186e69f5a",
+   "createdAt": "2026-12-30T17:52:19.738073Z",
+   "blobs": {
+    "engine/src/main/java/org/terasology/engine/world/chunks/localChunkProvider/LocalChunkProvider.java": "d330a99f38acd0b9ed0cb0335ace93d319759d2f",
+    "build-logic/src/main/kotlin/terasology-metrics.gradle.kts": "2058196082c400503d9f4561aee28177a6437a9e",
+    "engine/src/main/java/org/terasology/engine/world/chunks/localChunkProvider/RelevanceSystem.java": "22caaabe98161d499454b56b376cf656b1666b04"
+   }
+  },
+  "MovingBlocks/Terasology#2833": {
+   "path": "keyword/MovingBlocks__Terasology/2833.json",
+   "commitSha": "75fbe9e5c283686e29913332e8b1c88186e69f5a",
+   "createdAt": "2026-12-30T17:52:20.486909Z",
+   "blobs": {
+    "facades/PC/src/main/java/org/terasology/engine/Terasology.java": "8173533257389452c4f3869cd49fab9a12d90b23",
+    "engine/src/main/java/org/terasology/engine/logic/characters/KinematicCharacterMover.java": "f250ba40563bec6865c9df826fdd8954c320cade",
+    "engine/src/main/java/org/terasology/engine/logic/players/LocalPlayerSystem.java": "3d627a211761faa9bcea48684d3d8a40acf657c2"
+   }
+  },
+  "MovingBlocks/Terasology#1075": {
+   "path": "keyword/MovingBlocks__Terasology/1075.json",
+   "commitSha": "75fbe9e5c283686e29913332e8b1c88186e69f5a",
+   "createdAt": "2026-12-30T17:52:21.225803Z",
+   "blobs": {
+    "engine/src/main/java/org/terasology/engine/logic/characters/KinematicCharacterMover.java": "f250ba40563bec6865c9df826fdd8954c320cade",
+    "engine/src/main/java/org/terasology/engine/audio/formats/OggReader.java": "71bf5d9133037f66c5e898dfa6773902f8119b7b",
+    "engine/src/main/java/org/terasology/engine/rendering/dag/RenderTaskListGenerator.java": "02ca5fb30063358e2299d16760aa982b2ef90cab"
+   }
+  },
+  "MovingBlocks/Terasology#2855": {
+   "path": "keyword/MovingBlocks__Terasology/2855.json",
+   "commitSha": "75fbe9e5c283686e29913332e8b1c88186e69f5a",
+   "createdAt": "2026-12-30T17:52:21.964795Z",
+   "blobs": {
+    "engine/src/main/java/org/terasology/engine/rendering/nui/layers/mainMenu/JoinGameScreen.java": "7429eefc1c8b7caa0db8a2374fbf3269d753d810",
+    "facades/PC/build.gradle.kts": "0b2a715b1ce7b40b7709c6c3cf5a413fed8984e8",
+    "build-logic/src/main/kotlin/terasology-metrics.gradle.kts": "2058196082c400503d9f4561aee28177a6437a9e"
+   }
+  },
+  "MovingBlocks/Terasology#3737": {
+   "path": "keyword/MovingBlocks__Terasology/3737.json",
+   "commitSha": "75fbe9e5c283686e29913332e8b1c88186e69f5a",
+   "createdAt": "2026-12-30T17:52:22.735126Z",
+   "blobs": {
+    "config/groovy/util.groovy": "5b2794c70bc146d7619f5ab7d6365a4294cb5c00",
+    "facades/PC/build.gradle.kts": "0b2a715b1ce7b40b7709c6c3cf5a413fed8984e8",
+    "config/groovy/common.groovy": "d55658483550f2253db6e29d06bfc5b6ebe35c78"
+   }
+  },
+  "MovingBlocks/Terasology#3341": {
+   "path": "keyword/MovingBlocks__Terasology/3341.json",
+   "commitSha": "75fbe9e5c283686e29913332e8b1c88186e69f5a",
+   "createdAt": "2026-12-30T17:52:23.495108Z",
+   "blobs": {
+    "config/groovy/common.groovy": "d55658483550f2253db6e29d06bfc5b6ebe35c78",
+    "facades/PC/src/main/java/org/terasology/engine/Terasology.java": "8173533257389452c4f3869cd49fab9a12d90b23",
+    "engine/src/main/java/org/terasology/engine/rendering/world/WorldRenderer.java": "4dc3b22217bfb354f0d47a17a0dfd9b8a3bf8a90"
+   }
+  },
+  "MovingBlocks/Terasology#3648": {
+   "path": "keyword/MovingBlocks__Terasology/3648.json",
+   "commitSha": "75fbe9e5c283686e29913332e8b1c88186e69f5a",
+   "createdAt": "2026-12-30T17:52:24.264537Z",
+   "blobs": {
+    "config/groovy/common.groovy": "d55658483550f2253db6e29d06bfc5b6ebe35c78",
+    "build-logic/src/main/kotlin/org/terasology/gradology/ValidateJsonAssets.kt": "411233bc393b68e3ef0497c6043727180105d9b3",
+    "facades/PC/src/main/java/org/terasology/engine/Terasology.java": "8173533257389452c4f3869cd49fab9a12d90b23"
+   }
+  },
+  "MovingBlocks/Terasology#3760": {
+   "path": "keyword/MovingBlocks__Terasology/3760.json",
+   "commitSha": "75fbe9e5c283686e29913332e8b1c88186e69f5a",
+   "createdAt": "2026-12-30T17:52:25.005800Z",
+   "blobs": {
+    "config/groovy/util.groovy": "5b2794c70bc146d7619f5ab7d6365a4294cb5c00",
+    "engine/src/main/java/org/terasology/engine/rendering/nui/layers/mainMenu/JoinGameScreen.java": "7429eefc1c8b7caa0db8a2374fbf3269d753d810",
+    "engine-tests/src/main/java/org/terasology/engine/integrationenvironment/Engines.java": "645137482bd1f3b563355665e8892789061b541a"
+   }
+  },
+  "MovingBlocks/Terasology#1694": {
+   "path": "keyword/MovingBlocks__Terasology/1694.json",
+   "commitSha": "75fbe9e5c283686e29913332e8b1c88186e69f5a",
+   "createdAt": "2026-12-30T17:52:25.732032Z",
+   "blobs": {
+    "engine/src/main/java/org/terasology/engine/world/block/items/BlockItemSystem.java": "15bc6ffd94e946688b4773e95c583c90006dea81",
+    "engine/src/main/java/org/terasology/engine/world/block/structure/BlockStructuralSupportSystem.java": "9ea67f18815242f49ad4ba8a59bfcf0eac7926d7",
+    "engine/src/main/java/org/terasology/engine/world/internal/WorldProviderCore.java": "befc5b09a41cc438cd1e9d6cf46043b408244973"
+   }
+  },
+  "MovingBlocks/Terasology#1693": {
+   "path": "keyword/MovingBlocks__Terasology/1693.json",
+   "commitSha": "75fbe9e5c283686e29913332e8b1c88186e69f5a",
+   "createdAt": "2026-12-30T17:52:26.483206Z",
+   "blobs": {
+    "engine-tests/src/main/java/org/terasology/engine/integrationenvironment/TestEventReceiver.java": "48bee462870652b45d4bf82004683dcebd9a2dea",
+    "build-logic/src/main/kotlin/org/terasology/gradology/ValidateJsonAssets.kt": "411233bc393b68e3ef0497c6043727180105d9b3",
+    "config/groovy/util.groovy": "5b2794c70bc146d7619f5ab7d6365a4294cb5c00"
+   }
+  },
+  "MovingBlocks/Terasology#3794": {
+   "path": "keyword/MovingBlocks__Terasology/3794.json",
+   "commitSha": "75fbe9e5c283686e29913332e8b1c88186e69f5a",
+   "createdAt": "2026-12-30T17:52:27.268307Z",
+   "blobs": {
+    "engine/src/main/java/org/terasology/engine/network/internal/ClientHandshakeHandler.java": "774c39e2b6e939eae3914933257bc4734a73706d",
+    "engine/src/main/java/org/terasology/engine/network/internal/ServerHandshakeHandler.java": "4c695ea5b9d899df46396cf5c7d5011d2b0da280",
+    "engine/src/main/java/org/terasology/engine/identity/storageServiceClient/StorageServiceWorker.java": "4d1ec6332230be96e6d02c9c84d42a7bd93a79dd"
+   }
+  },
+  "MovingBlocks/Terasology#1942": {
+   "path": "keyword/MovingBlocks__Terasology/1942.json",
+   "commitSha": "75fbe9e5c283686e29913332e8b1c88186e69f5a",
+   "createdAt": "2026-12-30T17:52:28.006634Z",
+   "blobs": {
+    "facades/PC/src/main/java/org/terasology/engine/Terasology.java": "8173533257389452c4f3869cd49fab9a12d90b23",
+    "engine/src/main/java/org/terasology/engine/rendering/world/WorldRenderer.java": "4dc3b22217bfb354f0d47a17a0dfd9b8a3bf8a90",
+    "engine/src/main/java/org/terasology/engine/logic/console/commands/CoreCommands.java": "5a13e239daf1fb04141d7676a6624658445ed909"
+   }
+  },
+  "MovingBlocks/Terasology#3577": {
+   "path": "keyword/MovingBlocks__Terasology/3577.json",
+   "commitSha": "75fbe9e5c283686e29913332e8b1c88186e69f5a",
+   "createdAt": "2026-12-30T17:52:28.786724Z",
+   "blobs": {
+    "config/groovy/util.groovy": "5b2794c70bc146d7619f5ab7d6365a4294cb5c00",
+    "engine/src/main/java/org/terasology/engine/audio/formats/OggReader.java": "71bf5d9133037f66c5e898dfa6773902f8119b7b",
+    "engine/src/main/java/org/terasology/engine/rendering/nui/layers/mainMenu/JoinGameScreen.java": "7429eefc1c8b7caa0db8a2374fbf3269d753d810"
+   }
+  },
+  "MovingBlocks/Terasology#965": {
+   "path": "keyword/MovingBlocks__Terasology/965.json",
+   "commitSha": "75fbe9e5c283686e29913332e8b1c88186e69f5a",
+   "createdAt": "2026-12-30T17:52:29.547645Z",
+   "blobs": {
+    "engine/src/main/java/org/terasology/engine/rendering/nui/editor/layers/AbstractEditorScreen.java": "e511bde110855cf4fa6852504b3820b91fa263f4",
+    "engine/src/main/java/org/terasology/engine/input/lwjgl/LwjglKeyboardDevice.java": "fea9213025bfa520693ed6b6e070a12f38ff6ee9",
+    "config/groovy/util.groovy": "5b2794c70bc146d7619f5ab7d6365a4294cb5c00"
+   }
+  },
+  "MovingBlocks/Terasology#1661": {
+   "path": "keyword/MovingBlocks__Terasology/1661.json",
+   "commitSha": "75fbe9e5c283686e29913332e8b1c88186e69f5a",
+   "createdAt": "2026-12-30T17:52:30.287198Z",
+   "blobs": {
+    "engine/src/main/java/org/terasology/engine/world/block/items/BlockItemSystem.java": "15bc6ffd94e946688b4773e95c583c90006dea81",
+    "config/groovy/util.groovy": "5b2794c70bc146d7619f5ab7d6365a4294cb5c00",
+    "engine/src/main/java/org/terasology/engine/world/block/entity/BlockCommands.java": "48a70dfdce2a1d6b4026d98a50876b64763a1da0"
+   }
+  },
+  "beekeeper-studio/beekeeper-studio#1417": {
+   "path": "keyword/beekeeper-studio__beekeeper-studio/1417.json",
+   "commitSha": "0f0ba0b990f88e26a2a83b6dff4e8c5e3a2b83c2",
+   "createdAt": "2026-12-30T17:52:46.785598Z",
+   "blobs": {
+    "apps/studio/src/lib/db/clients/postgresql.ts": "24a1b49464a01f43744a2365a4269fcf6fdd8704",
+    "apps/studio/src/shared/lib/knex-starrocks/index.js": "c5403a67c31918ca88d47f3f9f1795ea9165bb4f",
+    "apps/studio/src-commercial/backend/lib/db/clients/oracle.ts": "8fe333174e52cfbc8c5ab905aefc3a23c2e8115a"
+   }
+  },
+  "beekeeper-studio/beekeeper-studio#784": {
+   "path": "keyword/beekeeper-studio__beekeeper-studio/784.json",
+   "commitSha": "0f0ba0b990f88e26a2a83b6dff4e8c5e3a2b83c2",
+   "createdAt": "2026-12-30T17:52:47.257970Z",
+   "blobs": {
+    "apps/studio/src/services/plugin/types.ts": "5f2d01ac7b1ef70663816ca3cccaabac860d6040",
+    "apps/studio/electron-builder-config.js": "f8cf2f0294f98abf8c836f14e0df4925aa719ee4",
+    "apps/studio/src/components/TabQueryEditor.vue": "7f334022802679d282d66ca46c8c588d0e3f9b52"
+   }
+  },
+  "beekeeper-studio/beekeeper-studio#1218": {
+   "path": "keyword/beekeeper-studio__beekeeper-studio/1218.json",
+   "commitSha": "0f0ba0b990f88e26a2a83b6dff4e8c5e3a2b83c2",
+   "createdAt": "2026-12-30T17:52:47.716272Z",
+   "blobs": {
+    "apps/studio/electron-builder-config.js": "f8cf2f0294f98abf8c836f14e0df4925aa719ee4",
+    "apps/studio/src/components/plugins/ExtensionPage.vue": "f642b75212bd2c257ee214b50ea8eaf9b6b0f8f3",
+    "apps/studio/src/services/plugin/types.ts": "5f2d01ac7b1ef70663816ca3cccaabac860d6040"
+   }
+  },
+  "beekeeper-studio/beekeeper-studio#1521": {
+   "path": "keyword/beekeeper-studio__beekeeper-studio/1521.json",
+   "commitSha": "0f0ba0b990f88e26a2a83b6dff4e8c5e3a2b83c2",
+   "createdAt": "2026-12-30T17:52:48.208304Z",
+   "blobs": {
+    "apps/studio/src/lib/db/clients/sqlserver.ts": "23218b62d14cd5f2d4ef3543a9786e6d9d64fe47",
+    "apps/studio/src/lib/db/clients/postgresql.ts": "24a1b49464a01f43744a2365a4269fcf6fdd8704",
+    "apps/studio/src-commercial/backend/lib/db/clients/dynamodb.ts": "b1a4fd4797409041dbb5089f1ccaa95d4e8a4a47"
+   }
+  },
+  "beekeeper-studio/beekeeper-studio#763": {
+   "path": "keyword/beekeeper-studio__beekeeper-studio/763.json",
+   "commitSha": "0f0ba0b990f88e26a2a83b6dff4e8c5e3a2b83c2",
+   "createdAt": "2026-12-30T17:52:48.669570Z",
+   "blobs": {
+    "apps/studio/src/lib/db/clients/mysql/MySqlConnector.ts": "aee03f3aead44517a278e4bcd804ce72abde475a",
+    "apps/studio/src/lib/db/clients/starrocks.ts": "809f6e0946b89fbc590b4b0defd21503a1b4b96c",
+    "apps/studio/electron-builder-config.js": "f8cf2f0294f98abf8c836f14e0df4925aa719ee4"
+   }
+  },
+  "beekeeper-studio/beekeeper-studio#1498": {
+   "path": "keyword/beekeeper-studio__beekeeper-studio/1498.json",
+   "commitSha": "0f0ba0b990f88e26a2a83b6dff4e8c5e3a2b83c2",
+   "createdAt": "2026-12-30T17:52:49.132348Z",
+   "blobs": {
+    "apps/studio/src/components/upsell/testimonials.ts": "9f1feb6ca7de8f672cf841f62ee1ed04cb203707",
+    "apps/studio/src/lib/db/clients/mariadb.ts": "ef54585a5437e176a18f3722a376cdf255844418",
+    "apps/studio/src/components/common/form/CliPathPicker.vue": "35ad5903a94c922d72cd40e5cc78b5541056861e"
+   }
+  },
+  "beekeeper-studio/beekeeper-studio#576": {
+   "path": "keyword/beekeeper-studio__beekeeper-studio/576.json",
+   "commitSha": "0f0ba0b990f88e26a2a83b6dff4e8c5e3a2b83c2",
+   "createdAt": "2026-12-30T17:52:49.590825Z",
+   "blobs": {
+    "apps/studio/src/frontend/utils/FriendlyErrorHelper.ts": "aefe2fd4284f8e3bb3abbdd041f5c34c187df9ef",
+    "apps/studio/src/lib/paidFeatures.ts": "360a350be3fe07b86ecc58eb777f0a53d1f56051",
+    "apps/studio/src/services/driverDeps/providers/OracleInstantClientProvider.ts": "0842e20bb43701c3a5ea4b3b01c12936ffba6034"
+   }
+  },
+  "beekeeper-studio/beekeeper-studio#463": {
+   "path": "keyword/beekeeper-studio__beekeeper-studio/463.json",
+   "commitSha": "0f0ba0b990f88e26a2a83b6dff4e8c5e3a2b83c2",
+   "createdAt": "2026-12-30T17:52:50.054892Z",
+   "blobs": {
+    "apps/studio/electron-builder-config.js": "f8cf2f0294f98abf8c836f14e0df4925aa719ee4",
+    "apps/studio/src-commercial/entrypoints/main.ts": "0ee5a0a061344549882a27f7f4712148582f095a",
+    "apps/studio/src/lib/db/clients/bedrock.ts": "06ddfe93ef5be6602b8162fdddb22f104fef1403"
+   }
+  },
+  "beekeeper-studio/beekeeper-studio#682": {
+   "path": "keyword/beekeeper-studio__beekeeper-studio/682.json",
+   "commitSha": "0f0ba0b990f88e26a2a83b6dff4e8c5e3a2b83c2",
+   "createdAt": "2026-12-30T17:52:50.546624Z",
+   "blobs": {
+    "apps/studio/src/components/upsell/testimonials.ts": "9f1feb6ca7de8f672cf841f62ee1ed04cb203707",
+    "apps/studio/src/lib/db/clients/sqlserver/SqlServerConnector.ts": "a022b13af6b2c128d7bbd94f119fa141c4a6e786",
+    "apps/studio/src/services/plugin/types.ts": "5f2d01ac7b1ef70663816ca3cccaabac860d6040"
+   }
+  },
+  "beekeeper-studio/beekeeper-studio#780": {
+   "path": "keyword/beekeeper-studio__beekeeper-studio/780.json",
+   "commitSha": "0f0ba0b990f88e26a2a83b6dff4e8c5e3a2b83c2",
+   "createdAt": "2026-12-30T17:52:51.005331Z",
+   "blobs": {
+    "apps/studio/src/components/upsell/testimonials.ts": "9f1feb6ca7de8f672cf841f62ee1ed04cb203707",
+    "apps/studio/src/components/connection/OracleForm.vue": "95513c8e1983f3d9f489fa6c6d9507212019e70c",
+    "apps/studio/vitest.shared.mjs": "5cdc77a41d287c343290495d725a681c40621d1a"
+   }
+  },
+  "beekeeper-studio/beekeeper-studio#671": {
+   "path": "keyword/beekeeper-studio__beekeeper-studio/671.json",
+   "commitSha": "0f0ba0b990f88e26a2a83b6dff4e8c5e3a2b83c2",
+   "createdAt": "2026-12-30T17:52:51.485201Z",
+   "blobs": {
+    "apps/studio/src/shared/lib/dialects/duckdb.ts": "18a226e07c2c2b02b94a648ffcfa9d6a05af5c45",
+    "apps/studio/src/lib/db/clients/sqlserver/SqlServerConnector.ts": "a022b13af6b2c128d7bbd94f119fa141c4a6e786",
+    "apps/studio/src/shared/lib/dialects/sqlite.ts": "fc19a181a6fe60e75a50b983da4fdcb85200b11e"
+   }
+  },
+  "beekeeper-studio/beekeeper-studio#634": {
+   "path": "keyword/beekeeper-studio__beekeeper-studio/634.json",
+   "commitSha": "0f0ba0b990f88e26a2a83b6dff4e8c5e3a2b83c2",
+   "createdAt": "2026-12-30T17:52:51.966964Z",
+   "blobs": {
+    "apps/studio/src-commercial/backend/handlers/cliHandlers.ts": "7d09c83e43c792fa5fcf80ad92192f6e9528093e",
+    "bin/check-native-modules.js": "af1f968cd5dfcbd92442d117dc95d6835cda011c",
+    "apps/studio/electron-builder-config.js": "f8cf2f0294f98abf8c836f14e0df4925aa719ee4"
+   }
+  },
+  "beekeeper-studio/beekeeper-studio#210": {
+   "path": "keyword/beekeeper-studio__beekeeper-studio/210.json",
+   "commitSha": "0f0ba0b990f88e26a2a83b6dff4e8c5e3a2b83c2",
+   "createdAt": "2026-12-30T17:52:52.456607Z",
+   "blobs": {
+    "apps/studio/src/lib/db/clients/sqlserver/SqlServerConnector.ts": "a022b13af6b2c128d7bbd94f119fa141c4a6e786",
+    "apps/studio/src/lib/db/clients/mysql/MySqlConnector.ts": "aee03f3aead44517a278e4bcd804ce72abde475a",
+    "apps/studio/electron-builder-config.js": "f8cf2f0294f98abf8c836f14e0df4925aa719ee4"
+   }
+  },
+  "beekeeper-studio/beekeeper-studio#369": {
+   "path": "keyword/beekeeper-studio__beekeeper-studio/369.json",
+   "commitSha": "0f0ba0b990f88e26a2a83b6dff4e8c5e3a2b83c2",
+   "createdAt": "2026-12-30T17:52:52.935128Z",
+   "blobs": {
+    "apps/studio/src/components/upsell/testimonials.ts": "9f1feb6ca7de8f672cf841f62ee1ed04cb203707",
+    "apps/studio/src/frontend/utils/FriendlyErrorHelper.ts": "aefe2fd4284f8e3bb3abbdd041f5c34c187df9ef",
+    "apps/studio/src/store/modules/LicenseModule.ts": "9841d1f0050081862bf07d2b7f567de95d23df88"
+   }
+  },
+  "beekeeper-studio/beekeeper-studio#234": {
+   "path": "keyword/beekeeper-studio__beekeeper-studio/234.json",
+   "commitSha": "0f0ba0b990f88e26a2a83b6dff4e8c5e3a2b83c2",
+   "createdAt": "2026-12-30T17:52:53.413156Z",
+   "blobs": {
+    "apps/studio/src/components/upsell/testimonials.ts": "9f1feb6ca7de8f672cf841f62ee1ed04cb203707",
+    "apps/studio/electron-builder-config.js": "f8cf2f0294f98abf8c836f14e0df4925aa719ee4",
+    "apps/studio/electron-builder-config-test.js": "e9fec2406491e9c131c4c3b31be566f4c6a4a932"
+   }
+  },
+  "beekeeper-studio/beekeeper-studio#159": {
+   "path": "keyword/beekeeper-studio__beekeeper-studio/159.json",
+   "commitSha": "0f0ba0b990f88e26a2a83b6dff4e8c5e3a2b83c2",
+   "createdAt": "2026-12-30T17:52:53.888124Z",
+   "blobs": {
+    "apps/studio/src/backend/lib/security.ts": "eaf8fdcebec57f19f868c4ac1161363c8083c57b",
+    "apps/ui-kit/lib/utils/sql.ts": "30ff76e84138259a8128c6442a159025ad673c86",
+    "apps/studio/src/components/TabPluginShell.vue": "e5c5e6e1ae4fe1793ec4d4e2e829fa4e54f54774"
+   }
+  },
+  "searxng/searxng#338": {
+   "path": "keyword/searxng__searxng/338.json",
+   "commitSha": "66aa12c6f5fa1a76d4be1918c6c1cd296f18a749",
+   "createdAt": "2026-12-30T17:52:55.844293Z",
+   "blobs": {
+    "searx/webapp.py": "5a35b1a87a5d111618d1cc70f697544039f27ef3",
+    "searx/search/processors/abstract.py": "7decff9d949bf5a9fcee8ac3473c49b91935873f",
+    "searx/webutils.py": "fff7504b6bf8e85c0b21e7df5ed78448e6939696"
+   }
+  },
+  "searxng/searxng#540": {
+   "path": "keyword/searxng__searxng/540.json",
+   "commitSha": "66aa12c6f5fa1a76d4be1918c6c1cd296f18a749",
+   "createdAt": "2026-12-30T17:52:56.055902Z",
+   "blobs": {
+    "searx/limiter.py": "e49efd475e3db98ab361cd5218ff016d0e07008d",
+    "searx/engines/mediawiki.py": "8919f187e24c238c83125c96daa9d34271bb982f",
+    "searx/engines/duckduckgo.py": "947a02936ce5cf340c39cccdb8bc0cf975a828a6"
+   }
+  },
+  "adobe/react-spectrum#7756": {
+   "path": "keyword/adobe__react-spectrum/7756.json",
+   "commitSha": "5b5b089cd856dbf76a2b893fb75a588fb381838c",
+   "createdAt": "2026-12-30T17:53:06.023178Z",
+   "blobs": {
+    "packages/react-aria/src/datepicker/useDateField.ts": "af119de13857bbf09186970cb7bfc50fbd37e12d",
+    "packages/@react-spectrum/ai/stories/Chat.stories.tsx": "1621470ea6f8a67ffe5797d01c9798154602842a",
+    "packages/@react-spectrum/s2/src/DatePicker.tsx": "5a5eca63923b71017eb61630cd272f7bb1386deb"
+   }
+  },
+  "adobe/react-spectrum#5837": {
+   "path": "keyword/adobe__react-spectrum/5837.json",
+   "commitSha": "5b5b089cd856dbf76a2b893fb75a588fb381838c",
+   "createdAt": "2026-12-30T17:53:07.635706Z",
+   "blobs": {
+    "packages/@react-aria/test-utils/src/combobox.ts": "04d3b4e033adc3b3c0ce3e0cf3f9dc03293b7fd7",
+    "packages/react-aria-components/src/Wizard.tsx": "4bba4c8b5b496aa285017abc7dee088e6568cac1",
+    "packages/@react-spectrum/ai/stories/Chat.stories.tsx": "1621470ea6f8a67ffe5797d01c9798154602842a"
+   }
+  },
+  "adobe/react-spectrum#5934": {
+   "path": "keyword/adobe__react-spectrum/5934.json",
+   "commitSha": "5b5b089cd856dbf76a2b893fb75a588fb381838c",
+   "createdAt": "2026-12-30T17:53:09.239281Z",
+   "blobs": {
+    "packages/react-aria/src/interactions/useContextMenu.ts": "12422a07153f17efb901570a98011a540a1211a8",
+    "packages/react-aria/src/interactions/usePress.ts": "057d567bb3a393b926ee050eb0c9a9b647e662c3",
+    "packages/react-aria/src/menu/useMenuTrigger.ts": "126b3f627453dc7b4ca36e418008d3bd48ff15d5"
+   }
+  },
+  "adobe/react-spectrum#5611": {
+   "path": "keyword/adobe__react-spectrum/5611.json",
+   "commitSha": "5b5b089cd856dbf76a2b893fb75a588fb381838c",
+   "createdAt": "2026-12-30T17:53:10.762229Z",
+   "blobs": {
+    "packages/react-aria-components/src/Wizard.tsx": "4bba4c8b5b496aa285017abc7dee088e6568cac1",
+    "packages/react-aria-components/src/Tabs.tsx": "3c1eb4e7707e9ba6ee58bd89e4e9567f56c9aed2",
+    "packages/@react-spectrum/s2/src/Tabs.tsx": "cb233d5d843c656d519a7e2ec20f1bbd92b18bc5"
+   }
+  },
+  "adobe/react-spectrum#10310": {
+   "path": "keyword/adobe__react-spectrum/10310.json",
+   "commitSha": "5b5b089cd856dbf76a2b893fb75a588fb381838c",
+   "createdAt": "2026-12-30T17:53:12.365193Z",
+   "blobs": {
+    "packages/react-aria/src/dnd/useDrag.ts": "c5be993057731c05b7e6cad0f1b5e5eafbf03ad5",
+    "packages/react-aria/src/utils/isVirtualEvent.ts": "29dc6ffaf36127da3fdc7094098acf82f1df6c01",
+    "perf/runner.mjs": "f9ef8e049cc964c7781965defc3400615805b764"
+   }
+  },
+  "adobe/react-spectrum#6460": {
+   "path": "keyword/adobe__react-spectrum/6460.json",
+   "commitSha": "5b5b089cd856dbf76a2b893fb75a588fb381838c",
+   "createdAt": "2026-12-30T17:53:13.956515Z",
+   "blobs": {
+    "packages/@react-spectrum/ai/src/Chat.tsx": "1618b4eef8893a9e149abc0da85c09dd10acb89c",
+    "packages/react-aria-components/src/ListBox.tsx": "22332fda989834c665bcded0112ff58879f6a150",
+    "packages/react-aria-components/src/GridList.tsx": "42d883f23c4af2d1f8352bd7fbd0953a690cb4ef"
+   }
+  },
+  "adobe/react-spectrum#2806": {
+   "path": "keyword/adobe__react-spectrum/2806.json",
+   "commitSha": "5b5b089cd856dbf76a2b893fb75a588fb381838c",
+   "createdAt": "2026-12-30T17:53:15.483127Z",
+   "blobs": {
+    "packages/@react-spectrum/ai/stories/Chat.stories.tsx": "1621470ea6f8a67ffe5797d01c9798154602842a",
+    "perf/runner.mjs": "f9ef8e049cc964c7781965defc3400615805b764",
+    "packages/react-aria/src/datepicker/useDateSegment.ts": "1594db462b1a5f304a0fd4da7ee200c1220a3266"
+   }
+  },
+  "adobe/react-spectrum#3936": {
+   "path": "keyword/adobe__react-spectrum/3936.json",
+   "commitSha": "5b5b089cd856dbf76a2b893fb75a588fb381838c",
+   "createdAt": "2026-12-30T17:53:17.084377Z",
+   "blobs": {
+    "packages/react-aria-components/src/Tooltip.tsx": "fb2fe08bcc2519316b628253e09ddd6ce37689dd",
+    ".storybook-s2/docs/Intro.jsx": "05f950e9060830eb44fa6bb0a863e26b972db545",
+    ".storybook-s2/docs/StyleMacro.jsx": "600d2f7472b5d387007e1911642af92b4723f4d7"
+   }
+  },
+  "adobe/react-spectrum#5412": {
+   "path": "keyword/adobe__react-spectrum/5412.json",
+   "commitSha": "5b5b089cd856dbf76a2b893fb75a588fb381838c",
+   "createdAt": "2026-12-30T17:53:18.729826Z",
+   "blobs": {
+    "packages/@react-spectrum/ai/stories/Chat.stories.tsx": "1621470ea6f8a67ffe5797d01c9798154602842a",
+    "packages/react-aria-components/src/Table.tsx": "2540c437a7cb228dbf1482a27abcd6e91ffbc066",
+    "packages/@react-spectrum/s2/src/TableView.tsx": "4573bf9e45aab8bc63cc6eaae2fa747010802af4"
+   }
+  },
+  "adobe/react-spectrum#6839": {
+   "path": "keyword/adobe__react-spectrum/6839.json",
+   "commitSha": "5b5b089cd856dbf76a2b893fb75a588fb381838c",
+   "createdAt": "2026-12-30T17:53:20.356348Z",
+   "blobs": {
+    "packages/react-aria/src/selection/useSelectableCollection.ts": "679e348b851c8ee3fed4eadf4626f47b15ffd43b",
+    "packages/react-aria/src/grid/useGridCell.ts": "c4ae274354e5c7e3f01fec1789dadb5609d8de59",
+    "packages/@react-spectrum/ai/stories/Chat.stories.tsx": "1621470ea6f8a67ffe5797d01c9798154602842a"
+   }
+  },
+  "adobe/react-spectrum#9031": {
+   "path": "keyword/adobe__react-spectrum/9031.json",
+   "commitSha": "5b5b089cd856dbf76a2b893fb75a588fb381838c",
+   "createdAt": "2026-12-30T17:53:21.947066Z",
+   "blobs": {
+    "packages/@react-spectrum/ai/stories/Chat.stories.tsx": "1621470ea6f8a67ffe5797d01c9798154602842a",
+    "packages/react-aria/src/interactions/useContextMenu.ts": "12422a07153f17efb901570a98011a540a1211a8",
+    "packages/react-aria-components/src/Wizard.tsx": "4bba4c8b5b496aa285017abc7dee088e6568cac1"
+   }
+  },
+  "adobe/react-spectrum#9743": {
+   "path": "keyword/adobe__react-spectrum/9743.json",
+   "commitSha": "5b5b089cd856dbf76a2b893fb75a588fb381838c",
+   "createdAt": "2026-12-30T17:53:23.537602Z",
+   "blobs": {
+    "packages/react-aria/src/selection/useSelectableCollection.ts": "679e348b851c8ee3fed4eadf4626f47b15ffd43b",
+    "packages/react-aria/src/grid/useGridCell.ts": "c4ae274354e5c7e3f01fec1789dadb5609d8de59",
+    "packages/react-aria/src/gridlist/useGridListItem.ts": "7577e3775d9ad35ab114166b507e2e0716769e9b"
+   }
+  },
+  "adobe/react-spectrum#8239": {
+   "path": "keyword/adobe__react-spectrum/8239.json",
+   "commitSha": "5b5b089cd856dbf76a2b893fb75a588fb381838c",
+   "createdAt": "2026-12-30T17:53:25.068199Z",
+   "blobs": {
+    "packages/@react-spectrum/ai/stories/Chat.stories.tsx": "1621470ea6f8a67ffe5797d01c9798154602842a",
+    "packages/dev/codemods/src/s1-to-s2/src/index.ts": "c7d6d1f4e610bde023992a5ab958d0fca5e498f5",
+    "packages/react-aria/src/ssr/SSRProvider.tsx": "aa308d5805442a3a191e29a393541e969058bade"
+   }
+  },
+  "adobe/react-spectrum#5531": {
+   "path": "keyword/adobe__react-spectrum/5531.json",
+   "commitSha": "5b5b089cd856dbf76a2b893fb75a588fb381838c",
+   "createdAt": "2026-12-30T17:53:26.692414Z",
+   "blobs": {
+    "packages/react-aria/src/dnd/useDrag.ts": "c5be993057731c05b7e6cad0f1b5e5eafbf03ad5",
+    "packages/@react-spectrum/ai/stories/Chat.stories.tsx": "1621470ea6f8a67ffe5797d01c9798154602842a",
+    "perf/runner.mjs": "f9ef8e049cc964c7781965defc3400615805b764"
+   }
+  },
+  "adobe/react-spectrum#5231": {
+   "path": "keyword/adobe__react-spectrum/5231.json",
+   "commitSha": "5b5b089cd856dbf76a2b893fb75a588fb381838c",
+   "createdAt": "2026-12-30T17:53:28.263789Z",
+   "blobs": {
+    "packages/react-aria/src/overlays/usePopover.ts": "16d7db2a0de014c5aad979fa5f2fa803c3aeea1b",
+    "packages/react-aria/src/overlays/useOverlay.ts": "1f2f476f4f857f5a5fe78caec65b9e79d1972f5c",
+    "packages/react-aria-components/stories/Modal.stories.tsx": "52d3c58d4e06f6998778031b1ca32697b08e9e3f"
+   }
+  },
+  "adobe/react-spectrum#5897": {
+   "path": "keyword/adobe__react-spectrum/5897.json",
+   "commitSha": "5b5b089cd856dbf76a2b893fb75a588fb381838c",
+   "createdAt": "2026-12-30T17:53:29.857372Z",
+   "blobs": {
+    "packages/@react-spectrum/ai/stories/Chat.stories.tsx": "1621470ea6f8a67ffe5797d01c9798154602842a",
+    "packages/@react-spectrum/ai/stories/ResponseStatus.stories.tsx": "fa766be60ca6ac76544cbe21d10cdacf6ad24834",
+    ".storybook-s2/docs/Intro.jsx": "05f950e9060830eb44fa6bb0a863e26b972db545"
+   }
+  },
+  "adobe/react-spectrum#7543": {
+   "path": "keyword/adobe__react-spectrum/7543.json",
+   "commitSha": "5b5b089cd856dbf76a2b893fb75a588fb381838c",
+   "createdAt": "2026-12-30T17:53:31.456130Z",
+   "blobs": {
+    "packages/@react-spectrum/ai/stories/Chat.stories.tsx": "1621470ea6f8a67ffe5797d01c9798154602842a",
+    "packages/react-aria/src/interactions/useContextMenu.ts": "12422a07153f17efb901570a98011a540a1211a8",
+    "packages/react-aria/src/interactions/usePress.ts": "057d567bb3a393b926ee050eb0c9a9b647e662c3"
+   }
+  },
+  "adobe/react-spectrum#8228": {
+   "path": "keyword/adobe__react-spectrum/8228.json",
+   "commitSha": "5b5b089cd856dbf76a2b893fb75a588fb381838c",
+   "createdAt": "2026-12-30T17:53:33.084819Z",
+   "blobs": {
+    "packages/react-aria-components/src/Calendar.tsx": "b6573a380d73fcebdfc507656118bdee439ede9b",
+    "starters/tailwind/src/RangeCalendar.tsx": "b035691ec63a5c8953090d2e887cd04ef54196ec",
+    "packages/@react-spectrum/s2/src/DateRangePicker.tsx": "53f4826426066070dec4a8d3b9bd3bd60d6c7ca6"
+   }
+  },
+  "adobe/react-spectrum#8162": {
+   "path": "keyword/adobe__react-spectrum/8162.json",
+   "commitSha": "5b5b089cd856dbf76a2b893fb75a588fb381838c",
+   "createdAt": "2026-12-30T17:53:34.667483Z",
+   "blobs": {
+    "examples/rsp-next-ts-17/components/ReorderableListView.tsx": "240e5928b1b4fac1df3435ae96464f85a86e1151",
+    "examples/rsp-next-ts/components/ReorderableListView.tsx": "240e5928b1b4fac1df3435ae96464f85a86e1151",
+    "packages/dev/s2-docs/pages/react-aria/blog/DragBetweenListsExample.tsx": "a385b245ad13be90291de5d24cc76251eaebb6ee"
+   }
+  },
+  "adobe/react-spectrum#7576": {
+   "path": "keyword/adobe__react-spectrum/7576.json",
+   "commitSha": "5b5b089cd856dbf76a2b893fb75a588fb381838c",
+   "createdAt": "2026-12-30T17:53:36.251010Z",
+   "blobs": {
+    "packages/react-aria/src/dialog/useDialog.ts": "97bf6133670ffc835cb186e3ce8499e354c13b47",
+    "packages/react-aria/stories/interactions/usePress.stories.tsx": "5e2d7fd77e867d013b493e2f60c7bbfed4f71743",
+    ".storybook-s2/docs/Intro.jsx": "05f950e9060830eb44fa6bb0a863e26b972db545"
+   }
+  },
+  "adobe/react-spectrum#6217": {
+   "path": "keyword/adobe__react-spectrum/6217.json",
+   "commitSha": "5b5b089cd856dbf76a2b893fb75a588fb381838c",
+   "createdAt": "2026-12-30T17:53:37.827833Z",
+   "blobs": {
+    "packages/react-aria/src/select/HiddenSelect.tsx": "20fd6d059c54bb5c462d22b3cfdf289d5d565475",
+    "packages/@react-spectrum/ai/stories/Chat.stories.tsx": "1621470ea6f8a67ffe5797d01c9798154602842a",
+    "packages/react-aria/src/utils/useLoadMoreSentinel.ts": "ddfba155e71e7bed4f5c6cc988074780400f1576"
+   }
+  },
+  "adobe/react-spectrum#5766": {
+   "path": "keyword/adobe__react-spectrum/5766.json",
+   "commitSha": "5b5b089cd856dbf76a2b893fb75a588fb381838c",
+   "createdAt": "2026-12-30T17:53:39.448364Z",
+   "blobs": {
+    "packages/react-stately/src/datepicker/types.ts": "4acc8ffe85807e954c1b4358aac3a7d15ac3e278",
+    "packages/react-aria/src/datepicker/useDateRangePicker.ts": "d9469adaca774ef1f9360a7e4a765bcd972cf898",
+    "packages/@adobe/react-spectrum/src/datepicker/DateField.tsx": "4be86f9e2ad0d93d88fe616842f3bde5159dba9a"
+   }
+  },
+  "mui/mui-x#8054": {
+   "path": "keyword/mui__mui-x/8054.json",
+   "commitSha": "1b18e091a9d9aad569fd5ec117708dacd4913b0d",
+   "createdAt": "2026-12-30T17:53:46.054064Z",
+   "blobs": {
+    "packages/x-data-grid/src/hooks/utils/pointerDragUtils.ts": "039c208283bb80079e1fc4c8dd12bf141366eb82",
+    "packages/x-virtualizer/src/features/virtualization/virtualization.ts": "e1bae54879c97a2a57ab2dc66c7431e52288519b",
+    "packages/x-scheduler-premium/src/event-timeline-premium/content/timeline-dependencies/useDependencySelectionInteraction.ts": "ad02d50daa8aa36d5da6b0556c4d8599854bba7b"
+   }
+  },
+  "mui/mui-x#18443": {
+   "path": "keyword/mui__mui-x/18443.json",
+   "commitSha": "1b18e091a9d9aad569fd5ec117708dacd4913b0d",
+   "createdAt": "2026-12-30T17:53:48.944239Z",
+   "blobs": {
+    "packages/x-data-grid-pro/src/DataGridPro/DataGridPro.tsx": "8423a8804d2590a9360677af59ae17a2f116bd4b",
+    "packages/x-data-grid-premium/src/DataGridPremium/DataGridPremium.tsx": "37d5feee5207b150c0964558a72e311d0bc302cf",
+    "packages/x-data-grid/src/models/props/DataGridProps.ts": "c7de7aec3b2b9013c2345f54bb59ece979946e76"
+   }
+  },
+  "mui/mui-x#7672": {
+   "path": "keyword/mui__mui-x/7672.json",
+   "commitSha": "1b18e091a9d9aad569fd5ec117708dacd4913b0d",
+   "createdAt": "2026-12-30T17:53:51.784625Z",
+   "blobs": {
+    "packages/x-data-grid/src/utils/keyboardUtils.ts": "0240fb3dc5e2d85c96cb7e26ddc40039b9b99147",
+    "docs/src/modules/components/WhatsNewLayout.js": "932c58454e1f58d37b5796b4ed58b7a81add0f1c",
+    "packages/x-telemetry/src/postinstall/get-machine-id.ts": "94cd6e3cce709cb94395ea882abe6eb3bd34fd52"
+   }
+  },
+  "mui/mui-x#9493": {
+   "path": "keyword/mui__mui-x/9493.json",
+   "commitSha": "1b18e091a9d9aad569fd5ec117708dacd4913b0d",
+   "createdAt": "2026-12-30T17:53:54.655239Z",
+   "blobs": {
+    "packages/x-date-pickers/src/DateField/DateField.tsx": "4134dcfe1bda51299ff1ef93220b3ace4b6f7a12",
+    "packages/x-date-pickers/src/DateTimeField/DateTimeField.tsx": "d8946468d87e028f74c39860ebf0e9d2a70fe0a6",
+    "packages/x-data-grid/src/components/columnsManagement/GridColumnsManagement.tsx": "29efd14333d2c7378af9c8141cc00c7acd607b2e"
+   }
+  },
+  "mui/mui-x#5508": {
+   "path": "keyword/mui__mui-x/5508.json",
+   "commitSha": "1b18e091a9d9aad569fd5ec117708dacd4913b0d",
+   "createdAt": "2026-12-30T17:53:57.523208Z",
+   "blobs": {
+    "docs/src/modules/components/overview/chat/mainDemo/CaptionsDemo.tsx": "6bc8c0597d7ae09e84bdbb4a7eb2d1eccc9dce8d",
+    "packages/x-data-grid/src/components/columnHeaders/GridColumnHeaderItem.tsx": "d6a1416ad5b0fa76470ab399b60168bbd27ee07e",
+    "packages/x-data-grid/src/models/props/DataGridProps.ts": "c7de7aec3b2b9013c2345f54bb59ece979946e76"
+   }
+  },
+  "mui/mui-x#4274": {
+   "path": "keyword/mui__mui-x/4274.json",
+   "commitSha": "1b18e091a9d9aad569fd5ec117708dacd4913b0d",
+   "createdAt": "2026-12-30T17:54:00.450367Z",
+   "blobs": {
+    "docs/data/data-grid/features/FullFeaturedDemo.js": "deee18cf84964d69870876be869d588d835dd8ae",
+    "packages/x-data-grid/src/material/index.tsx": "7ec731e1451158d0e14598a7a3b902906e735ad8",
+    "packages/x-chat/src/ChatMessage/ChatMessageContent.tsx": "fc21dc318dc5071ab31961708c0fe1f43cf28a8a"
+   }
+  },
+  "mui/mui-x#12829": {
+   "path": "keyword/mui__mui-x/12829.json",
+   "commitSha": "1b18e091a9d9aad569fd5ec117708dacd4913b0d",
+   "createdAt": "2026-12-30T17:54:03.308006Z",
+   "blobs": {
+    "packages/x-license/src/utils/licenseErrorMessageUtils.ts": "58c7a21a35e34da6b55e215c1addb60e86dca04e",
+    "docs/next.config.ts": "91c3072b80b0de37ec8149f7bead3b2cff7a1cbb",
+    "eslint.config.mjs": "0d1d8c02d14ad4db0513c17a296a3614bc31968b"
+   }
+  },
+  "mui/mui-x#5652": {
+   "path": "keyword/mui__mui-x/5652.json",
+   "commitSha": "1b18e091a9d9aad569fd5ec117708dacd4913b0d",
+   "createdAt": "2026-12-30T17:54:06.174966Z",
+   "blobs": {
+    "packages/x-date-pickers/src/TimePicker/TimePicker.tsx": "dd146596a54768602656626559110128a8fc15de",
+    "packages/x-date-pickers/src/DateTimePicker/DateTimePicker.tsx": "11d2ff972354b48047d440cd65cc4ac3d4b4a7bc",
+    "packages/x-date-pickers-pro/src/TimeRangePicker/TimeRangePicker.tsx": "c112436761c2fb0920996090e59d3d5b648508cb"
+   }
+  },
+  "mui/mui-x#1402": {
+   "path": "keyword/mui__mui-x/1402.json",
+   "commitSha": "1b18e091a9d9aad569fd5ec117708dacd4913b0d",
+   "createdAt": "2026-12-30T17:54:09.032728Z",
+   "blobs": {
+    "packages/x-license/src/utils/licenseErrorMessageUtils.ts": "58c7a21a35e34da6b55e215c1addb60e86dca04e",
+    "scripts/createReleasePR.mjs": "1ebcb25113f5a6382965915d142e43537050d650",
+    "packages/x-data-grid/src/material/variables.ts": "719f4e32be4643f1f7604188928bc81f2e72758c"
+   }
+  },
+  "mui/mui-x#15224": {
+   "path": "keyword/mui__mui-x/15224.json",
+   "commitSha": "1b18e091a9d9aad569fd5ec117708dacd4913b0d",
+   "createdAt": "2026-12-30T17:54:11.940844Z",
+   "blobs": {
+    "eslint.config.mjs": "0d1d8c02d14ad4db0513c17a296a3614bc31968b",
+    "packages/x-license/src/utils/licenseErrorMessageUtils.ts": "58c7a21a35e34da6b55e215c1addb60e86dca04e",
+    "packages/x-data-grid-pro/src/themeAugmentation/overrides.ts": "a8e910ff5675833f3fab23be53a9fad97b18c950"
+   }
+  },
+  "mui/mui-x#5492": {
+   "path": "keyword/mui__mui-x/5492.json",
+   "commitSha": "1b18e091a9d9aad569fd5ec117708dacd4913b0d",
+   "createdAt": "2026-12-30T17:54:14.846201Z",
+   "blobs": {
+    "packages/x-data-grid/src/models/colDef/gridColDef.ts": "c3718a54892b4b2d594d9d850ae0b66e3d69d9e2",
+    "packages/x-data-grid/src/components/panel/filterPanel/GridFilterFormBase.tsx": "a0233571f249c5ada1acf842c16c3a35daa54e82",
+    "packages/x-data-grid-pro/src/components/headerFiltering/GridHeaderFilterCell.tsx": "31a59e1e2503b93eee3bd47fc4b3e68fdae98a08"
+   }
+  },
+  "mui/mui-x#13994": {
+   "path": "keyword/mui__mui-x/13994.json",
+   "commitSha": "1b18e091a9d9aad569fd5ec117708dacd4913b0d",
+   "createdAt": "2026-12-30T17:54:17.724473Z",
+   "blobs": {
+    "packages/x-data-grid-pro/src/models/dataGridProProps.ts": "73e6b4b6f9b45c882fd82ada743ad2e322a7e5c1",
+    "packages/x-data-grid-pro/src/DataGridPro/DataGridPro.tsx": "8423a8804d2590a9360677af59ae17a2f116bd4b",
+    "packages/x-data-grid-pro/src/hooks/features/serverSideLazyLoader/useGridDataSourceLazyLoader.ts": "9f740fede9524dbef8ee1908a133f46b00a38c23"
+   }
+  },
+  "LuckPerms/LuckPerms#3771": {
+   "path": "keyword/LuckPerms__LuckPerms/3771.json",
+   "commitSha": "d1ca485fc8c17af79cbd0331848a560b6d820fe9",
+   "createdAt": "2026-12-30T17:54:19.584765Z",
+   "blobs": {
+    "common/src/main/java/me/lucko/luckperms/common/config/ConfigKeys.java": "c7d1d9b77336bffdf3aba02fa75ca193b0dfb119",
+    "api/src/main/java/net/luckperms/api/model/PermissionHolder.java": "87283f8d46985e6869f7c400b3544672c227915a",
+    "api/src/main/java/net/luckperms/api/node/Node.java": "b03e119a05823c877585e0a117a1c782f634baa3"
+   }
+  },
+  "LuckPerms/LuckPerms#4026": {
+   "path": "keyword/LuckPerms__LuckPerms/4026.json",
+   "commitSha": "d1ca485fc8c17af79cbd0331848a560b6d820fe9",
+   "createdAt": "2026-12-30T17:54:20.079923Z",
+   "blobs": {
+    "nukkit/src/main/java/me/lucko/luckperms/nukkit/listeners/NukkitConnectionListener.java": "efd0c619821e9556e3710a3235922e45316aab40",
+    "api/src/main/java/net/luckperms/api/messaging/MessagingService.java": "690626472eab5a620526daeb404f6f463e736592",
+    "bukkit/src/main/java/me/lucko/luckperms/bukkit/listeners/BukkitConnectionListener.java": "5c183c421c13665002cd0c446185506f90c69fd5"
+   }
+  },
+  "LuckPerms/LuckPerms#3958": {
+   "path": "keyword/LuckPerms__LuckPerms/3958.json",
+   "commitSha": "d1ca485fc8c17af79cbd0331848a560b6d820fe9",
+   "createdAt": "2026-12-30T17:54:20.582480Z",
+   "blobs": {
+    "bukkit/src/main/java/me/lucko/luckperms/bukkit/LPBukkitPlugin.java": "295341ab4f2bc546b1d647b5c79fe1e9ee31ac22",
+    "common/src/main/java/me/lucko/luckperms/common/config/ConfigKeys.java": "c7d1d9b77336bffdf3aba02fa75ca193b0dfb119",
+    "bukkit/src/main/java/me/lucko/luckperms/bukkit/LPBukkitBootstrap.java": "db2f662c53c76135abfcb73a4685f62590f2744a"
+   }
+  },
+  "LuckPerms/LuckPerms#3077": {
+   "path": "keyword/LuckPerms__LuckPerms/3077.json",
+   "commitSha": "d1ca485fc8c17af79cbd0331848a560b6d820fe9",
+   "createdAt": "2026-12-30T17:54:21.061700Z",
+   "blobs": {
+    "bukkit/src/main/java/me/lucko/luckperms/bukkit/vault/ServerThreadLookupException.java": "f8bc6610d51ad49cdf7dba0bfc9fb70ff0b3bd94",
+    "api/src/main/java/net/luckperms/api/model/data/TemporaryNodeMergeStrategy.java": "816cebf7037b7d948f7d63773d592b0e1f2dc76c",
+    "api/src/main/java/net/luckperms/api/model/data/NodeMap.java": "0f4f76e988282d6d44f54e768f47301e51c29267"
+   }
+  },
+  "LuckPerms/LuckPerms#3734": {
+   "path": "keyword/LuckPerms__LuckPerms/3734.json",
+   "commitSha": "d1ca485fc8c17af79cbd0331848a560b6d820fe9",
+   "createdAt": "2026-12-30T17:54:21.548540Z",
+   "blobs": {
+    "api/src/main/java/net/luckperms/api/messaging/MessagingService.java": "690626472eab5a620526daeb404f6f463e736592",
+    "api/src/main/java/net/luckperms/api/messenger/message/type/CustomMessage.java": "18ec1afb900b8a5d8f27d63a561704fce648f5a1",
+    "velocity/src/main/java/me/lucko/luckperms/velocity/messaging/PluginMessageMessenger.java": "acc76755dd90dbcb36d65b19ce7e48797470a632"
+   }
+  },
+  "LuckPerms/LuckPerms#3722": {
+   "path": "keyword/LuckPerms__LuckPerms/3722.json",
+   "commitSha": "d1ca485fc8c17af79cbd0331848a560b6d820fe9",
+   "createdAt": "2026-12-30T17:54:22.046814Z",
+   "blobs": {
+    "common/src/main/java/me/lucko/luckperms/common/config/ConfigKeys.java": "c7d1d9b77336bffdf3aba02fa75ca193b0dfb119",
+    "common/src/main/java/me/lucko/luckperms/common/storage/implementation/sql/connection/hikari/HikariConnectionFactory.java": "8e9d28cce5f39ddce91d914fc6976c1124e2cf1b",
+    "common/src/main/java/me/lucko/luckperms/common/backup/Exporter.java": "911e757ab76ae0cc698b9b043c8cdc777fa36a8c"
+   }
+  },
+  "LuckPerms/LuckPerms#3689": {
+   "path": "keyword/LuckPerms__LuckPerms/3689.json",
+   "commitSha": "d1ca485fc8c17af79cbd0331848a560b6d820fe9",
+   "createdAt": "2026-12-30T17:54:22.556149Z",
+   "blobs": {
+    "bukkit/src/main/java/me/lucko/luckperms/bukkit/inject/permissible/PermissibleInjector.java": "f52116fa68a5f89a87224394b6ce80cbb7244f77",
+    "bukkit/src/main/java/me/lucko/luckperms/bukkit/listeners/BukkitConnectionListener.java": "5c183c421c13665002cd0c446185506f90c69fd5",
+    "nukkit/src/main/java/me/lucko/luckperms/nukkit/inject/permissible/PermissibleInjector.java": "3a966a76233bbccb1a987fab5b7fcffe3693d552"
+   }
+  },
+  "LuckPerms/LuckPerms#2624": {
+   "path": "keyword/LuckPerms__LuckPerms/2624.json",
+   "commitSha": "d1ca485fc8c17af79cbd0331848a560b6d820fe9",
+   "createdAt": "2026-12-30T17:54:23.054868Z",
+   "blobs": {
+    "common/src/main/java/me/lucko/luckperms/common/storage/implementation/file/AbstractConfigurateStorage.java": "326eeefb8754691f3ecbbe1d40c838f759497060",
+    "api/src/main/java/net/luckperms/api/cacheddata/CachedMetaData.java": "64922beda78b3ba944ea7c4e5015f44ef1befa45",
+    "common/src/main/java/me/lucko/luckperms/common/config/ConfigKeys.java": "c7d1d9b77336bffdf3aba02fa75ca193b0dfb119"
+   }
+  },
+  "LuckPerms/LuckPerms#1636": {
+   "path": "keyword/LuckPerms__LuckPerms/1636.json",
+   "commitSha": "d1ca485fc8c17af79cbd0331848a560b6d820fe9",
+   "createdAt": "2026-12-30T17:54:23.539971Z",
+   "blobs": {
+    "fabric/src/main/java/me/lucko/luckperms/fabric/placeholder/FabricPlaceholderApiIntegration.java": "7ce4e2f73186c1335717d60e6984234b91d3f436",
+    "hytale/src/main/java/me/lucko/luckperms/hytale/LPHytalePlugin.java": "62228ffddf71db814c79b14ec92273c2ccdadb44",
+    "common/placeholders/src/main/java/me/lucko/luckperms/common/placeholders/PlaceholderResolver.java": "5eed8ad0ece0d5494537b72ec824a948c363f170"
+   }
+  },
+  "LuckPerms/LuckPerms#2582": {
+   "path": "keyword/LuckPerms__LuckPerms/2582.json",
+   "commitSha": "d1ca485fc8c17af79cbd0331848a560b6d820fe9",
+   "createdAt": "2026-12-30T17:54:24.035718Z",
+   "blobs": {
+    "common/src/main/java/me/lucko/luckperms/common/messaging/postgres/PostgresMessenger.java": "2a4d18e883c49f6d96e8d3f8d366498482c2a9bf",
+    "common/src/main/java/me/lucko/luckperms/common/storage/implementation/sql/connection/hikari/HikariConnectionFactory.java": "8e9d28cce5f39ddce91d914fc6976c1124e2cf1b",
+    "common/src/main/java/me/lucko/luckperms/common/storage/implementation/sql/connection/hikari/PostgresConnectionFactory.java": "7e24c2aafda641edc886de4ac083fec6a0c53563"
+   }
+  },
+  "LuckPerms/LuckPerms#2501": {
+   "path": "keyword/LuckPerms__LuckPerms/2501.json",
+   "commitSha": "d1ca485fc8c17af79cbd0331848a560b6d820fe9",
+   "createdAt": "2026-12-30T17:54:24.535432Z",
+   "blobs": {
+    "common/src/main/java/me/lucko/luckperms/common/storage/implementation/mongodb/MongoStorage.java": "fbba02503602f5071f569e1cc2f3bdc009ac620d",
+    "common/src/main/java/me/lucko/luckperms/common/command/CommandManager.java": "8f3bfbdb2e757a2c0724cff06ad4ccb1bbd32241",
+    "common/src/main/java/me/lucko/luckperms/common/config/ConfigKeys.java": "c7d1d9b77336bffdf3aba02fa75ca193b0dfb119"
+   }
+  },
+  "LuckPerms/LuckPerms#1809": {
+   "path": "keyword/LuckPerms__LuckPerms/1809.json",
+   "commitSha": "d1ca485fc8c17af79cbd0331848a560b6d820fe9",
+   "createdAt": "2026-12-30T17:54:25.025278Z",
+   "blobs": {
+    "bukkit/src/main/java/me/lucko/luckperms/bukkit/listeners/BukkitConnectionListener.java": "5c183c421c13665002cd0c446185506f90c69fd5",
+    "sponge/src/main/java/me/lucko/luckperms/sponge/listeners/SpongeConnectionListener.java": "4e1e2bb6f07e337d6c8c650173da25c54efa57e8",
+    "nukkit/src/main/java/me/lucko/luckperms/nukkit/listeners/NukkitConnectionListener.java": "efd0c619821e9556e3710a3235922e45316aab40"
+   }
+  },
+  "LuckPerms/LuckPerms#1244": {
+   "path": "keyword/LuckPerms__LuckPerms/1244.json",
+   "commitSha": "d1ca485fc8c17af79cbd0331848a560b6d820fe9",
+   "createdAt": "2026-12-30T17:54:25.517937Z",
+   "blobs": {
+    "bukkit/src/main/java/me/lucko/luckperms/bukkit/listeners/BukkitConnectionListener.java": "5c183c421c13665002cd0c446185506f90c69fd5",
+    "api/src/main/java/net/luckperms/api/model/PlayerSaveResult.java": "2989c0c6d3012b36623de1e633b2e21d8ea94891",
+    "sponge/src/main/java/me/lucko/luckperms/sponge/listeners/SpongeConnectionListener.java": "4e1e2bb6f07e337d6c8c650173da25c54efa57e8"
+   }
+  },
+  "LuckPerms/LuckPerms#1065": {
+   "path": "keyword/LuckPerms__LuckPerms/1065.json",
+   "commitSha": "d1ca485fc8c17af79cbd0331848a560b6d820fe9",
+   "createdAt": "2026-12-30T17:54:26.009780Z",
+   "blobs": {
+    "common/src/main/java/me/lucko/luckperms/common/config/ConfigKeys.java": "c7d1d9b77336bffdf3aba02fa75ca193b0dfb119",
+    "common/src/main/java/me/lucko/luckperms/common/model/nodemap/NodeMapMutable.java": "81d099587b3e3b3b9317975940dc40a7c6e2c2dd",
+    "api/src/main/java/net/luckperms/api/context/ContextSet.java": "110cbb9c18a5c00bdd051dc1d64f0943d0035650"
+   }
+  },
+  "hrldcpr/pcollections#118": {
+   "path": "keyword/hrldcpr__pcollections/118.json",
+   "commitSha": "32c0edcbdfa147c1e0281178f0ecd193f54f8852",
+   "createdAt": "2026-12-30T17:54:27.087477Z",
+   "blobs": {
+    "src/main/java/org/pcollections/IntTreePMap.java": "17a7a441d791b43a6ce94bf5a38398e154944143",
+    "src/main/java/org/pcollections/KVTree.java": "8ee1e30121bad1bac394af4a6c1a78ed451477c3",
+    "src/main/java/org/pcollections/IntTree.java": "5549914af8872595891bfb690415d55f961751fa"
+   }
+  },
+  "hrldcpr/pcollections#88": {
+   "path": "keyword/hrldcpr__pcollections/88.json",
+   "commitSha": "32c0edcbdfa147c1e0281178f0ecd193f54f8852",
+   "createdAt": "2026-12-30T17:54:27.119508Z",
+   "blobs": {
+    "src/main/java/org/pcollections/PSortedSet.java": "3e94226e2b60d6a6c8fbbe803f540f70047d2b8d",
+    "src/main/java/org/pcollections/PSortedMap.java": "b31f9a9bf38fa5def497b59f4143b6aa52b4eb66",
+    "src/main/java/org/pcollections/KVTree.java": "8ee1e30121bad1bac394af4a6c1a78ed451477c3"
+   }
+  },
+  "hrldcpr/pcollections#50": {
+   "path": "keyword/hrldcpr__pcollections/50.json",
+   "commitSha": "32c0edcbdfa147c1e0281178f0ecd193f54f8852",
+   "createdAt": "2026-12-30T17:54:27.152429Z",
+   "blobs": {
+    "src/jmh/java/org/pcollections/benchmark/Benchmarks.java": "01eb157b96abaf3f3fe75723f7a788a4bddae43f",
+    "src/main/java/org/pcollections/KVTree.java": "8ee1e30121bad1bac394af4a6c1a78ed451477c3",
+    "src/main/java/org/pcollections/IntTree.java": "5549914af8872595891bfb690415d55f961751fa"
+   }
+  },
+  "hrldcpr/pcollections#76": {
+   "path": "keyword/hrldcpr__pcollections/76.json",
+   "commitSha": "32c0edcbdfa147c1e0281178f0ecd193f54f8852",
+   "createdAt": "2026-12-30T17:54:27.183883Z",
+   "blobs": {
+    "src/main/java/org/pcollections/IntTree.java": "5549914af8872595891bfb690415d55f961751fa",
+    "src/main/java/org/pcollections/IntTreePMap.java": "17a7a441d791b43a6ce94bf5a38398e154944143",
+    "src/main/java/org/pcollections/KVTree.java": "8ee1e30121bad1bac394af4a6c1a78ed451477c3"
+   }
+  },
+  "hrldcpr/pcollections#85": {
+   "path": "keyword/hrldcpr__pcollections/85.json",
+   "commitSha": "32c0edcbdfa147c1e0281178f0ecd193f54f8852",
+   "createdAt": "2026-12-30T17:54:27.214581Z",
+   "blobs": {
+    "src/main/java/org/pcollections/PSortedSet.java": "3e94226e2b60d6a6c8fbbe803f540f70047d2b8d",
+    "src/main/java/org/pcollections/PSortedMap.java": "b31f9a9bf38fa5def497b59f4143b6aa52b4eb66",
+    "src/main/java/org/pcollections/KVTree.java": "8ee1e30121bad1bac394af4a6c1a78ed451477c3"
+   }
+  },
+  "hrldcpr/pcollections#62": {
+   "path": "keyword/hrldcpr__pcollections/62.json",
+   "commitSha": "32c0edcbdfa147c1e0281178f0ecd193f54f8852",
+   "createdAt": "2026-12-30T17:54:27.246181Z",
+   "blobs": {
+    "src/main/java/org/pcollections/KVTree.java": "8ee1e30121bad1bac394af4a6c1a78ed451477c3",
+    "src/main/java/org/pcollections/IntTree.java": "5549914af8872595891bfb690415d55f961751fa",
+    "src/main/java/org/pcollections/ConsPStack.java": "20d1383cc657692cbd46d51e8c5085aa4a5a8af8"
+   }
+  },
+  "hrldcpr/pcollections#47": {
+   "path": "keyword/hrldcpr__pcollections/47.json",
+   "commitSha": "32c0edcbdfa147c1e0281178f0ecd193f54f8852",
+   "createdAt": "2026-12-30T17:54:27.274574Z",
+   "blobs": {
+    "src/main/java/org/pcollections/IntTree.java": "5549914af8872595891bfb690415d55f961751fa",
+    "src/main/java/org/pcollections/PSortedSet.java": "3e94226e2b60d6a6c8fbbe803f540f70047d2b8d",
+    "src/main/java/org/pcollections/PSortedMap.java": "b31f9a9bf38fa5def497b59f4143b6aa52b4eb66"
+   }
+  },
+  "hrldcpr/pcollections#33": {
+   "path": "keyword/hrldcpr__pcollections/33.json",
+   "commitSha": "32c0edcbdfa147c1e0281178f0ecd193f54f8852",
+   "createdAt": "2026-12-30T17:54:27.305957Z",
+   "blobs": {
+    "src/main/java/org/pcollections/IntTree.java": "5549914af8872595891bfb690415d55f961751fa",
+    "src/main/java/org/pcollections/KVTree.java": "8ee1e30121bad1bac394af4a6c1a78ed451477c3",
+    "src/main/java/org/pcollections/IntTreePMap.java": "17a7a441d791b43a6ce94bf5a38398e154944143"
+   }
+  },
+  "hrldcpr/pcollections#90": {
+   "path": "keyword/hrldcpr__pcollections/90.json",
+   "commitSha": "32c0edcbdfa147c1e0281178f0ecd193f54f8852",
+   "createdAt": "2026-12-30T17:54:27.330226Z",
+   "blobs": {
+    "src/jmh/java/org/pcollections/benchmark/Benchmarks.java": "01eb157b96abaf3f3fe75723f7a788a4bddae43f",
+    "src/main/java/org/pcollections/Empty.java": "4524c367bc8edb3415cf3d90ed286252ea003309",
+    "src/main/java/org/pcollections/HashTreePMap.java": "dbcef64f1ed800e656c5631af0bf018beccfcb24"
+   }
+  },
+  "hrldcpr/pcollections#89": {
+   "path": "keyword/hrldcpr__pcollections/89.json",
+   "commitSha": "32c0edcbdfa147c1e0281178f0ecd193f54f8852",
+   "createdAt": "2026-12-30T17:54:27.358966Z",
+   "blobs": {
+    "src/main/java/org/pcollections/IntTree.java": "5549914af8872595891bfb690415d55f961751fa",
+    "src/jmh/java/org/pcollections/benchmark/Benchmarks.java": "01eb157b96abaf3f3fe75723f7a788a4bddae43f",
+    "src/main/java/org/pcollections/PSortedMap.java": "b31f9a9bf38fa5def497b59f4143b6aa52b4eb66"
+   }
+  },
+  "hrldcpr/pcollections#75": {
+   "path": "keyword/hrldcpr__pcollections/75.json",
+   "commitSha": "32c0edcbdfa147c1e0281178f0ecd193f54f8852",
+   "createdAt": "2026-12-30T17:54:27.385001Z",
+   "blobs": {
+    "src/jmh/java/org/pcollections/benchmark/Benchmarks.java": "01eb157b96abaf3f3fe75723f7a788a4bddae43f",
+    "src/main/java/org/pcollections/Empty.java": "4524c367bc8edb3415cf3d90ed286252ea003309",
+    "src/main/java/org/pcollections/PSortedSet.java": "3e94226e2b60d6a6c8fbbe803f540f70047d2b8d"
+   }
+  },
+  "ant-design/x#1952": {
+   "path": "keyword/ant-design__x/1952.json",
+   "commitSha": "5ccd052c164580d3b1d104f2645674854cd0633b",
+   "createdAt": "2026-12-30T17:54:29.332081Z",
+   "blobs": {
+    "packages/x/components/actions/ActionsItem.tsx": "afa492d5eb096446b1128c8e14b2f834aafeddef",
+    "packages/x/components/sender/interface.ts": "871d8aad07e7dfec179f86869ef2017597ecfeb3",
+    "packages/x/components/actions/ActionsAudio.tsx": "9cfd6e5252a56396f7bd5ffbe49cbd3a0e1da34e"
+   }
+  },
+  "ant-design/x#1955": {
+   "path": "keyword/ant-design__x/1955.json",
+   "commitSha": "5ccd052c164580d3b1d104f2645674854cd0633b",
+   "createdAt": "2026-12-30T17:54:29.598043Z",
+   "blobs": {
+    "packages/x/components/sender/demo/slot-filling.tsx": "378db8b5b521fefeeb5ea51c88262938ddfb3ff7",
+    "packages/x/components/sender/interface.ts": "871d8aad07e7dfec179f86869ef2017597ecfeb3",
+    "packages/x/components/sender/components/SlotTextArea.tsx": "47963b01ded43836082bbe3bffd3abf2561fe171"
+   }
+  },
+  "apple/servicetalk#865": {
+   "path": "keyword/apple__servicetalk/865.json",
+   "commitSha": "9ee69058a91dc5633e0dab0ad8a8f83a58cb376b",
+   "createdAt": "2026-12-30T17:54:32.116967Z",
+   "blobs": {
+    "servicetalk-gradle-plugin-internal/src/main/groovy/io/servicetalk/gradle/plugin/internal/ServiceTalkLibraryPlugin.groovy": "5fc58c9d891ede75eb3189af6f85c0b72582af36",
+    "servicetalk-concurrent-api/src/main/java/io/servicetalk/concurrent/api/AbstractExecutor.java": "f009bd4d8c4cc12b89901c65ca3cd90cc9de0ae6",
+    "servicetalk-capacity-limiter-api/src/main/java/io/servicetalk/capacity/limiter/api/CapacityLimiters.java": "75a01b78c6d3bbe29d6cf0bcbff0bbe13c015daf"
+   }
+  },
+  "apple/servicetalk#896": {
+   "path": "keyword/apple__servicetalk/896.json",
+   "commitSha": "9ee69058a91dc5633e0dab0ad8a8f83a58cb376b",
+   "createdAt": "2026-12-30T17:54:33.103153Z",
+   "blobs": {
+    "servicetalk-buffer-api/src/main/java/io/servicetalk/buffer/api/CharSequences.java": "c4af043fbb3320b897d69cbbaa29970fdbf21432",
+    "servicetalk-http-api/src/main/java/io/servicetalk/http/api/HttpSerializers.java": "f2e0c2f855c5de64506f554957c70800d910020a",
+    "servicetalk-http-api/src/main/java/io/servicetalk/http/api/HeaderUtils.java": "66128a825e560789586044d7b905f8686c018185"
+   }
+  },
+  "apple/servicetalk#3731": {
+   "path": "keyword/apple__servicetalk/3731.json",
+   "commitSha": "9ee69058a91dc5633e0dab0ad8a8f83a58cb376b",
+   "createdAt": "2026-12-30T17:54:34.071937Z",
+   "blobs": {
+    "servicetalk-grpc-protobuf/src/main/java/io/servicetalk/grpc/protobuf/ProtoBufSerializationProvider.java": "d7da0d53a040877c152d7c89ce40e402875fdcba",
+    "servicetalk-data-jackson/src/main/java/io/servicetalk/data/jackson/ByteArrayJacksonDeserializer.java": "005c25cad2c271e5ded68b622065fc9ca055202d",
+    "servicetalk-serializer-utils/src/main/java/io/servicetalk/serializer/utils/VarIntLengthStreamingSerializer.java": "83cd6fc649a0c1514b8329094c5d8d0d4b5f0d54"
+   }
+  },
+  "apple/servicetalk#2502": {
+   "path": "keyword/apple__servicetalk/2502.json",
+   "commitSha": "9ee69058a91dc5633e0dab0ad8a8f83a58cb376b",
+   "createdAt": "2026-12-30T17:54:35.043224Z",
+   "blobs": {
+    "servicetalk-grpc-api/src/main/java/io/servicetalk/grpc/api/GrpcStatus.java": "1132293875db3d57f3adfc2e98c66a88cd6dbfb9",
+    "servicetalk-grpc-api/src/main/java/io/servicetalk/grpc/api/GrpcUtils.java": "548e8fcf28d6fcc32a26a6dd7853190832ee4192",
+    "servicetalk-grpc-api/src/main/java/io/servicetalk/grpc/api/GrpcStatusException.java": "e388573d595d8b018743f299876075b35f207940"
+   }
+  },
+  "apple/servicetalk#1217": {
+   "path": "keyword/apple__servicetalk/1217.json",
+   "commitSha": "9ee69058a91dc5633e0dab0ad8a8f83a58cb376b",
+   "createdAt": "2026-12-30T17:54:35.971621Z",
+   "blobs": {
+    "servicetalk-http-api/src/main/java/io/servicetalk/http/api/ContentCodingHttpServiceFilter.java": "93a0b4224770849648f0d31b8324141d9eb47d05",
+    "servicetalk-http-api/src/main/java/io/servicetalk/http/api/HttpResponseStatus.java": "e608358927c903f2e92cfaf2dd82c13573a4bea1",
+    "servicetalk-http-api/src/main/java/io/servicetalk/http/api/HttpMetaData.java": "52e39806b6358be85a42b920ccc2f2973f9f6a10"
    }
   }
  },

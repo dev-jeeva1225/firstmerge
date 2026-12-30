@@ -4,8 +4,8 @@
  "repo": "LearningCircuit/local-deep-research",
  "issue": 11948,
  "title": "OpenLibrarySearchEngine tests miss provider failures after a work redirect",
- "commitSha": "c2f572f144e11c4bdea1b8220c76abde9026dae1",
- "createdAt": "2026-12-29T13:22:30.539570Z",
+ "commitSha": "8107b5d7d9dee110f2da67146810c1d5b5610875",
+ "createdAt": "2026-12-30T17:49:56.444226Z",
  "files": [
   {
    "path": "src/local_deep_research/web_search_engines/engines/search_engine_openlibrary.py",
@@ -59,7 +59,7 @@
     "miss",
     "delay"
    ],
-   "blobOid": "b4fd70c64788c6e2e8ef3a552fc336bc8e80e817",
+   "blobOid": "4aebec8ee767c62af9ce933bcda6c7d97a8a4092",
    "snippet": [
     "            result = operation(*args, **kwargs)",
     "        except Exception as error:",

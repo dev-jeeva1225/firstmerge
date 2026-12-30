@@ -4,21 +4,21 @@
  "repo": "commons-app/apps-android-commons",
  "issue": 5422,
  "title": "Use caption to suggest depictions",
- "commitSha": "f3ed4c11e9ca6c783922df5018cd7b24d1bb11b2",
+ "commitSha": "6fd6c61479ab2245f0b1be74d5e2a82ab43c9252",
  "promptVersion": "brief-1.1.0",
  "provider": "groq",
  "model": "openai/gpt-oss-120b",
- "createdAt": "2026-12-30T07:14:44.881602Z",
+ "createdAt": "2026-12-30T17:44:40.363392Z",
  "issueUpdatedAt": "2026-12-04T01:48:46Z",
- "summary": "The request is about extracting terms from the image caption and turning them into depiction suggestions. The current suggestion pipeline lives in CategoriesModel and CategorySearchResults, which take a list of image titles and selected depictions to produce CategoryItem results.",
+ "summary": "The request is to generate depiction suggestions from a photo caption. The current suggestion pipeline lives in the upload flow: categories are fetched via UploadRepository → CategoriesModel → CategorySearchResults, and depictions are shown by DepictsPresenter/DepictsFragment.",
  "files": [
   {
    "path": "app/src/main/java/fr/free/nrw/commons/category/CategoriesModel.kt",
    "role": "read",
    "startLine": 44,
-   "endLine": 127,
-   "why": "This file contains the core searchAll method that builds the suggestion list from image titles and selected depictions; understanding its inputs helps decide where to inject caption‑derived terms.",
-   "blobOid": "e746e9c061eb3bdb0ca4bc6f364e56d60a8f192e",
+   "endLine": 161,
+   "why": "CategoriesModel.searchAll and searchMore are the entry points for fetching category suggestions; understanding them shows where new caption‑derived terms could be injected.",
+   "blobOid": "b426f0c05fd826494f1f083cecca51e4580c213d",
    "snippet": [
     "        fun isSpammyCategory(item: String): Boolean {",
     "            val spammyCategory = isUnwantedCategory(item)",
@@ -38,11 +38,7 @@
     "                    ).toRegex(),",
     "                )",
     "",
-    "            if (spammyCategory) {",
-    "                return true",
-    "            }",
-    "",
-    "            if (isIrrelevantCategory) {",
+    "            if (spammyCategory || isIrrelevantCategory) {",
     "                return true",
     "            }",
     "",
@@ -99,7 +95,11 @@
     "                val lookups = SuggestionLookups()",
     "                Observable",
     "                    .combineLatest(",
-    "                        categoriesFromDepiction(selectedDepictions, lookups),"
+    "                        categoriesFromDepiction(selectedDepictions, lookups),",
+    "                        gpsCategoryModel.categoriesFromLocation,",
+    "                        titleCategories(imageTitleList, lookups),",
+    "                        Observable.just(categoryDao.recentCategories(SEARCH_CATS_LIMIT)),",
+    "                        Function4(::combine),"
    ]
   },
   {
@@ -107,7 +107,7 @@
    "role": "read",
    "startLine": 24,
    "endLine": 112,
-   "why": "This class calls repository.searchAll and later filters results; it is the place where the list of CategoryItem objects is finally delivered to the UI.",
+   "why": "CategorySearchResults orchestrates the observable chain that receives results from the repository and applies filtering (e.g., removeSpam); this is where caption‑based items would be merged with existing results.",
    "blobOid": "c634eed2a7d13564df7f69f053d84c4c18e06cf3",
    "snippet": [
     "    fun searchResults(",
@@ -191,20 +191,69 @@
     "     * place. Results arrive in pieces (first search, then next pages), so this is also applied to",
     "     * the whole list once a next page is added."
    ]
+  },
+  {
+   "path": "app/src/main/java/fr/free/nrw/commons/upload/depicts/DepictsPresenter.kt",
+   "role": "read",
+   "startLine": 76,
+   "endLine": 115,
+   "why": "DepictsPresenter connects the view to the repository and handles user actions; it ultimately provides the list of depictions shown in the UI, so any new suggestions must reach this layer.",
+   "blobOid": "15d4667eefb92d1291582983006cfea5d191a53f",
+   "snippet": [
+    "            DepictsSearchHandler(repository, { controller }, { depictsDao }, ioScheduler)",
+    "",
+    "        override fun onAttachView(view: DepictsContract.View) {",
+    "            this.view = view",
+    "            compositeDisposable.add(",
+    "                searchTerm",
+    "                    .observeOn(mainThreadScheduler)",
+    "                    .doOnNext { view.showProgress(true) }",
+    "                    .switchMap { term -> searchHandler.searchResultsWithTerm(term, media) }",
+    "                    .observeOn(mainThreadScheduler)",
+    "                    .subscribe(",
+    "                        { (results, term) ->",
+    "                            view.showProgress(false)",
+    "                            view.showError(results.isEmpty() && term.isNotEmpty())",
+    "                            depictedItems.value = results",
+    "                        },",
+    "                        { t: Throwable? ->",
+    "                            view.showProgress(false)",
+    "                            view.showError(true)",
+    "                            Timber.e(t)",
+    "                        },",
+    "                    ),",
+    "            )",
+    "        }",
+    "",
+    "        override fun onDetachView() {",
+    "            view = DUMMY",
+    "            media = null",
+    "            compositeDisposable.clear()",
+    "            session.isPlaceLoading = false",
+    "            session.onPlaceLoaded = null",
+    "        }",
+    "",
+    "        override fun getUploads(): List<UploadItem> = repository.getUploads()",
+    "",
+    "        override fun onPreviousButtonClicked() {",
+    "            view.goToPreviousScreen()",
+    "        }",
+    "",
+    "        override fun onSetAsLocationOfCreation(depictedItem: DepictedItem) {"
+   ]
   }
  ],
  "flow": [
-  "User enters a caption in the upload UI.",
-  "The caption text should be turned into a list of token strings.",
-  "Those tokens are added to the list passed to UploadRepository.searchAll (via CategoriesModel.searchAll).",
-  "CategoriesModel.searchAll combines image titles, selected depictions, and the new tokens to query the backend.",
-  "CategorySearchResults receives the Observable of CategoryItem and displays the suggestions."
+  "Upload UI triggers a search via DepictsPresenter",
+  "DepictsPresenter calls repository.searchAll (UploadRepository) which forwards to CategoriesModel.searchAll",
+  "CategoriesModel returns an Observable of CategoryItem objects",
+  "CategorySearchResults receives the stream, filters spam, and emits the final list to the view"
  ],
  "steps": [
-  "Open CategoriesModel.kt and locate the searchAll function (around line 44). Note how it receives imageTitleList and selectedDepictions.",
-  "Open CategorySearchResults.kt and find where repository.searchAll is called (around line 29). Observe how the result is processed.",
-  "Identify where the caption text is stored (likely in the upload UI view model) and add a step that tokenizes the caption into a List<String>.",
-  "Pass that token list into the repository.searchAll call, either by extending the existing parameters or by merging it with imageTitleList before the call.",
-  "Ensure the new tokens are filtered for spam using isSpammyCategory (see UploadRepository.kt line 89) if needed."
+  "Read CategoriesModel.searchAll to see how query strings are built and sent.",
+  "Inspect CategorySearchResults to understand how the result list is processed before display.",
+  "Look at DepictsPresenter to see where the search request originates and where the final list is handed to the UI.",
+  "Identify the place where the query string is constructed (likely in UploadRepository or CategoriesModel) and plan to augment it with tokens extracted from the caption.",
+  "Add a helper that tokenizes the caption (fallback to simple split) and merges those tokens into the list of search terms before calling the repository."
  ]
 }

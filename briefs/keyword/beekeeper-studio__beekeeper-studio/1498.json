@@ -1,0 +1,121 @@
+{
+ "schemaVersion": 1,
+ "kind": "keyword",
+ "repo": "beekeeper-studio/beekeeper-studio",
+ "issue": 1498,
+ "title": "FEAT: Pinned Tables Sorting",
+ "commitSha": "0f0ba0b990f88e26a2a83b6dff4e8c5e3a2b83c2",
+ "createdAt": "2026-12-30T17:52:49.132348Z",
+ "files": [
+  {
+   "path": "apps/studio/src/components/upsell/testimonials.ts",
+   "startLine": 13,
+   "endLine": 36,
+   "terms": [
+    "am",
+    "entire",
+    "very",
+    "me",
+    "feature",
+    "my"
+   ],
+   "blobOid": "9f1feb6ca7de8f672cf841f62ee1ed04cb203707",
+   "snippet": [
+    "// paraphrase or invent titles.",
+    "export const TESTIMONIALS: Testimonial[] = [",
+    "  {",
+    "    // Enterprise connectivity (Entra ID)",
+    "    quote: 'I am in the process of migrating my entire team away from SQL Server authentication and user/pass for pg to now use Entra SSO.',",
+    "    name: 'Austin Wilcox',",
+    "  },",
+    "  {",
+    "    // Paid connection (MongoDB)",
+    "    quote: 'I had been using the free version of Beekeeper studio for a while, but when I needed to work with some MongoDB databases I upgraded to the paid version. And honestly, I was up and running in no time.',",
+    "    name: 'Neal',",
+    "  },",
+    "  {",
+    "    // Export",
+    "    quote: 'Beekeeper has been essential in helping us generate and download extensive custom reports for our largest clients — often involving millions of transactions and records.',",
+    "    name: 'Sara M',",
+    "    title: 'Customer Support Manager, Perkville Inc',",
+    "  },",
+    "  {",
+    "    // SQL AI shell",
+    "    quote: 'I just paid for a license, and this software is amazing. I just tried the AI Shell just now, and the amount of tech built into a SQL client is just amazing!',",
+    "    name: 'Aaron Olin',",
+    "    title: 'Senior Full-Stack Engineer',",
+    "  },"
+   ]
+  },
+  {
+   "path": "apps/studio/src/lib/db/clients/mariadb.ts",
+   "startLine": 14,
+   "endLine": 27,
+   "terms": [
+    "maria",
+    "even",
+    "mariadb",
+    "two",
+    "ends",
+    "my"
+   ],
+   "blobOid": "ef54585a5437e176a18f3722a376cdf255844418",
+   "snippet": [
+    "      defaultValue.startsWith(\"'\") &&",
+    "      defaultValue.endsWith(\"'\") &&",
+    "      defaultValue.length >= 2",
+    "    ) {",
+    "      // MariaDb escapes all single quotes with two single quotes in default value strings, even if they are",
+    "      // escaped with backslashes in the original `CREATE TABLE` statement.",
+    "      return defaultValue",
+    "        .substring(1, defaultValue.length - 1)",
+    "        .replaceAll(\"''\", \"'\");",
+    "    }",
+    "",
+    "    return defaultValue;",
+    "  }",
+    "}"
+   ]
+  },
+  {
+   "path": "apps/studio/src/components/common/form/CliPathPicker.vue",
+   "startLine": 175,
+   "endLine": 198,
+   "terms": [
+    "tool",
+    "manually",
+    "clicked",
+    "two",
+    "help",
+    "through"
+   ],
+   "blobOid": "35ad5903a94c922d72cd40e5cc78b5541056861e",
+   "snippet": [
+    "          this.$emit('input', result);",
+    "          if (force) this.$noty.success(`Found ${this.toolName} at ${result}`);",
+    "        } else {",
+    "          this.cliError = true;",
+    "          if (force) this.$noty.error(`Unable to find \"${this.toolName}\", please select it manually`);",
+    "        }",
+    "      } catch (_e) {",
+    "        if (this.value !== initial) return;",
+    "        this.cliError = true;",
+    "        if (force) this.$noty.error(`Unable to find \"${this.toolName}\", please select it manually`);",
+    "      }",
+    "    },",
+    "  },",
+    "  mounted() {",
+    "    if (this.autoDiscoverOnMount) this.findCli();",
+    "  },",
+    "};",
+    "</script>",
+    "",
+    "<style lang=\"scss\" scoped>",
+    ".cli-binary-hint {",
+    "  margin-left: 0.35rem;",
+    "  padding: 0.05rem 0.3rem;",
+    "  border-radius: 3px;"
+   ]
+  }
+ ]
+}

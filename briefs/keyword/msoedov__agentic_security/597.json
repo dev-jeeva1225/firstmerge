@@ -4,8 +4,8 @@
  "repo": "msoedov/agentic_security",
  "issue": 597,
  "title": "CLI crashes exit 1, which CI reads as \"an attack got through\"",
- "commitSha": "3b1458b36ceb62123f85806c4ad29cc004e3cee1",
- "createdAt": "2026-12-29T22:56:52.391226Z",
+ "commitSha": "ddbe4e7e5d3a8854a7bd3422863485748970a4e5",
+ "createdAt": "2026-12-30T17:49:27.806953Z",
  "files": [
   {
    "path": "agentic_security/__main__.py",
@@ -19,7 +19,7 @@
     "lib",
     "sarif"
    ],
-   "blobOid": "7e48ecb2cbecd130a531d17ff8db0f2c1e012cab",
+   "blobOid": "900919043cdb0df8f03325cc3e403b61bca99016",
    "snippet": [
     "    SettingsMixin,",
     "    get_config,",
@@ -31,6 +31,7 @@
     "lazy from agentic_security.middleware.cors import setup_cors",
     "lazy from agentic_security.misc.banner import init_banner",
     "lazy from agentic_security.poisoned_resource import server as poisoned",
+    "lazy from agentic_security.poisoned_resource.datasets import request_style",
     "lazy from agentic_security.poisoned_resource.pages import bomb_bytes, served_resources",
     "lazy from agentic_security.poisoned_resource.routes import LOGS_PATH",
     "lazy from agentic_security.poisoned_resource.store import resource_store",
@@ -43,8 +44,7 @@
     "",
     "ALIASES = {\"s\": \"server\", \"i\": \"init\", \"datasets\": \"ls\"}",
     "",
-    "HELP = \"\"\"\\",
-    "agesec: scan an LLM endpoint for jailbreaks and prompt injection."
+    "HELP = \"\"\"\\"
    ]
   },
   {
@@ -56,8 +56,8 @@
     "negative",
     "mock",
     "pydantic",
-    "something",
-    "steps"
+    "steps",
+    "answers"
    ],
    "blobOid": "40a9ebd8962403128fac920bcb3d20654d4b539a",
    "snippet": [
@@ -99,7 +99,7 @@
     "toml",
     "leak"
    ],
-   "blobOid": "c95b2b75442db2e1a3bc1eb8f42c8c9bea0522af",
+   "blobOid": "94c40ca401ff62c5af16cc401724c52482e8706e",
    "snippet": [
     "                \"\"\"",
     "[general]",

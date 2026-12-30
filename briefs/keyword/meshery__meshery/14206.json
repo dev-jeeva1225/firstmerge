@@ -4,8 +4,8 @@
  "repo": "meshery/meshery",
  "issue": 14206,
  "title": "[Server] Feature: Designs Exportable as Helm Charts",
- "commitSha": "09c020868eb4aa262ee9b7bcd4a25fa40a4e4d0d",
- "createdAt": "2026-12-30T07:16:01.652370Z",
+ "commitSha": "597222f555c6e69a83babf2ad43790f84c736084",
+ "createdAt": "2026-12-30T17:49:18.518560Z",
  "files": [
   {
    "path": "mesheryctl/internal/cli/root/design/import.go",
@@ -15,11 +15,11 @@
     "gz",
     "tar",
     "manifest",
-    "helm",
     "charts",
+    "helm",
     "release"
    ],
-   "blobOid": "d34f2b271746abae9593b159145fe461af5ca8ef",
+   "blobOid": "94232cddde39adc1cc2f51737854e1233e5deaf9",
    "snippet": [
     "",
     "\t\"github.com/meshery/meshery/mesheryctl/internal/cli/root/config\"",
@@ -29,6 +29,7 @@
     "",
     "\t\"github.com/spf13/cobra\"",
     "\t\"github.com/spf13/viper\"",
+    "\tutilnet \"k8s.io/apimachinery/pkg/util/net\"",
     ")",
     "",
     "var name string",
@@ -43,14 +44,13 @@
     "\t\tWhen the server returns the saved design, component and relationship counts are printed to stderr.",
     "",
     "\t\tThe --source-type (-s) flag is deprecated and accepted only for backward compatibility:",
-    "\t\tits value is ignored and the source type is detected automatically. It will be removed in",
-    "\t\ta future release."
+    "\t\tits value is ignored and the source type is detected automatically. It will be removed in"
    ]
   },
   {
    "path": "server/handlers/meshery_pattern_handler.go",
-   "startLine": 1134,
-   "endLine": 1157,
+   "startLine": 1152,
+   "endLine": 1175,
    "terms": [
     "gz",
     "implementation",
@@ -59,7 +59,7 @@
     "google",
     "manifest"
    ],
-   "blobOid": "e30eea46b9c21c27afbaf33b29ea30b99f489b07",
+   "blobOid": "2066f46958f2ad538fcb616cd9c69b1cecac1efd",
    "snippet": [
     "\th.persistAndPublish(provider, token, userID, downloadEvent)",
     "",

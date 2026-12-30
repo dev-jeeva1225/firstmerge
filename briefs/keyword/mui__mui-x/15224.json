@@ -1,0 +1,113 @@
+{
+ "schemaVersion": 1,
+ "kind": "keyword",
+ "repo": "mui/mui-x",
+ "issue": 15224,
+ "title": "[data grid] `MuiDataGrid` key  is missing in `@mui/x-data-grid-pro/themeAugmentation` for module augmentation",
+ "commitSha": "1b18e091a9d9aad569fd5ec117708dacd4913b0d",
+ "createdAt": "2026-12-30T17:54:11.940844Z",
+ "files": [
+  {
+   "path": "eslint.config.mjs",
+   "startLine": 216,
+   "endLine": 239,
+   "terms": [
+    "getting",
+    "browsers",
+    "img",
+    "license",
+    "project",
+    "imports"
+   ],
+   "blobOid": "0d1d8c02d14ad4db0513c17a296a3614bc31968b",
+   "snippet": [
+    "      // existing code that needs to be addressed separately.",
+    "      'react-hooks/set-state-in-effect': 'off',",
+    "",
+    "      // Modern browsers imply rel=\"noopener\" for target=\"_blank\", so no rel is required.",
+    "      // See https://github.com/mui/material-ui/pull/40447",
+    "      // TODO move to mui/mui-public.",
+    "      'react/jsx-no-target-blank': 'off',",
+    "",
+    "      'import/no-relative-packages': 'error',",
+    "      'import/no-restricted-paths': [",
+    "        'error',",
+    "        {",
+    "          zones: [...INTERNALS_INDEX_RESTRICTED_ZONES, ...BASE_TEMPORAL_COPY_RESTRICTED_ZONES],",
+    "        },",
+    "      ],",
+    "      'no-restricted-imports': 'off',",
+    "      // TODO move to @mui/internal-code-infra/eslint",
+    "      'jsdoc/require-param': ['error', { contexts: ['TSFunctionType'] }],",
+    "      'jsdoc/require-param-type': ['error', { contexts: ['TSFunctionType'] }],",
+    "      'jsdoc/require-param-name': ['error', { contexts: ['TSFunctionType'] }],",
+    "      'jsdoc/require-param-description': ['error', { contexts: ['TSFunctionType'] }],",
+    "      'jsdoc/require-returns': ['error', { contexts: ['TSFunctionType'] }],",
+    "      'jsdoc/require-returns-type': ['error', { contexts: ['TSFunctionType'] }],",
+    "      'jsdoc/require-returns-description': ['error', { contexts: ['TSFunctionType'] }],"
+   ]
+  },
+  {
+   "path": "packages/x-license/src/utils/licenseErrorMessageUtils.ts",
+   "startLine": 39,
+   "endLine": 62,
+   "terms": [
+    "trying",
+    "npm",
+    "depending",
+    "versions",
+    "license",
+    "might"
+   ],
+   "blobOid": "58c7a21a35e34da6b55e215c1addb60e86dca04e",
+   "snippet": [
+    "  const rootPackageName = packageName.replace(/-(premium|pro)$/, '');",
+    "  showError([",
+    "    'MUI X: License key plan mismatch.',",
+    "    '',",
+    "    'Your use of MUI X is not compatible with the plan of your license key. The feature you are trying to use is not included in the plan of your license key. This happens if you try to use Data Grid Premium with a license key for the Pro plan.',",
+    "    '',",
+    "    'To solve the issue, you can upgrade your plan from Pro to Premium at https://mui.com/r/x-get-license?scope=premium.',",
+    "    `Or if you didn't intend to use Premium features, you can replace the import of \\`${rootPackageName}-premium\\` with \\`${rootPackageName}-pro\\`.`,",
+    "  ]);",
+    "}",
+    "",
+    "export function showNotAvailableInInitialProPlanError() {",
+    "  showError([",
+    "    'MUI X: Component not included in your license.',",
+    "    '',",
+    "    'The component you are trying to use is not included in the Pro Plan you purchased.',",
+    "    '',",
+    "    'Your license is from an old version of the Pro Plan that is only compatible with the `@mui/x-data-grid-pro` and `@mui/x-date-pickers-pro` commercial packages.',",
+    "    '',",
+    "    'To start using another Pro package, please consider reaching to our sales team to upgrade your license or visit https://mui.com/r/x-get-license to get a new license key.',",
+    "  ]);",
+    "}",
+    "",
+    "export function showLicenseKeyVersionMismatchError({"
+   ]
+  },
+  {
+   "path": "packages/x-data-grid-pro/src/themeAugmentation/overrides.ts",
+   "startLine": 4,
+   "endLine": 9,
+   "terms": [
+    "datagridprocomponentnametoclasskey",
+    "gridclasskey",
+    "componentnametoclasskey",
+    "themeaugmentation",
+    "augmentation",
+    "muidatagrid"
+   ],
+   "blobOid": "a8e910ff5675833f3fab23be53a9fad97b18c950",
+   "snippet": [
+    "  MuiDataGrid: GridClassKey;",
+    "}",
+    "",
+    "declare module '@mui/material/styles' {",
+    "  interface ComponentNameToClassKey extends DataGridProComponentNameToClassKey {}",
+    "}"
+   ]
+  }
+ ]
+}

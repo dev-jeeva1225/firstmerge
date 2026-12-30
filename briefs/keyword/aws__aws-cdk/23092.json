@@ -4,8 +4,8 @@
  "repo": "aws/aws-cdk",
  "issue": 23092,
  "title": "(core): (asset bundling message is printed to stderr)",
- "commitSha": "b3cf6de5b4c42499392e2edfc87502536eb84455",
- "createdAt": "2026-12-28T19:47:53.841276Z",
+ "commitSha": "d7f17763817fbf8e308d2663dc14a8a6b25c81c2",
+ "createdAt": "2026-12-30T17:51:20.979941Z",
  "files": [
   {
    "path": "packages/aws-cdk-lib/aws-lambda-nodejs/lib/bundling.ts",
@@ -59,7 +59,7 @@
     "loglevel",
     "bundling"
    ],
-   "blobOid": "2da9746a5588548d2aa6d5638da5a5fd4dc7534e",
+   "blobOid": "e8f99451d31ebd1fdc73f90662dfe45ebab45224",
    "snippet": [
     "import type { BundlingFileAccess, DockerImage, DockerRunOptions } from '../../core';",
     "",

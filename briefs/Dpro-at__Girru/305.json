@@ -1,0 +1,41 @@
+{
+ "schemaVersion": 1,
+ "kind": "full",
+ "repo": "Dpro-at/Girru",
+ "issue": 305,
+ "title": "Translate Girru into Spanish (es)",
+ "commitSha": "abc4021583017aea56f09fb16c869564487690ca",
+ "promptVersion": "brief-1.1.0",
+ "provider": "gemini",
+ "model": "gemini-flash-lite-latest",
+ "createdAt": "2026-12-30T17:44:29.098052Z",
+ "issueUpdatedAt": "2026-12-30T12:48:57Z",
+ "summary": "The newcomer wants to translate Girru into Spanish (es), which involves creating or updating files under the locales/es/ directory corresponding to English source files in locales/en/.",
+ "files": [
+  {
+   "path": "scripts/i18n/agent-tasks.cjs",
+   "role": "read",
+   "startLine": 23,
+   "endLine": 27,
+   "why": "Shows how translation tasks reference English files under locales/en/ and map them to target languages.",
+   "blobOid": "e0ff1010f55e23fe0eb0cb41859e32489e0d9f13",
+   "snippet": [
+    "function instructions(lang, file, part) {",
+    "  const name = NAMES[lang] ?? lang;",
+    "  const keys = part ? ` (keys ${part.from + 1}–${part.to} of ${part.total}, in the order of the English file)` : '';",
+    "  return [",
+    "    `Translate locales/en/${file}.json into ${name}${keys} and save it as locales/${lang}/${file}.json in the Girru repository.`,"
+   ]
+  }
+ ],
+ "flow": [
+  "Identify the English source files in locales/en/",
+  "Create or copy corresponding files under locales/es/",
+  "Translate the text values while keeping keys and placeholders intact"
+ ],
+ "steps": [
+  "Choose an area from the issue description to translate",
+  "Copy the corresponding JSON file from locales/en/ to locales/es/",
+  "Translate only the string values inside the JSON file"
+ ]
+}

@@ -1,0 +1,59 @@
+{
+ "schemaVersion": 1,
+ "kind": "full",
+ "repo": "dreamhunter2333/cloudflare_temp_email",
+ "issue": 983,
+ "title": "[Feature] 账号设置邮件黑名单垃圾箱",
+ "commitSha": "16f0f728b0b0eff37c8b8222d079b20b502d2c03",
+ "promptVersion": "brief-1.1.0",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "createdAt": "2026-12-30T17:48:48.002387Z",
+ "issueUpdatedAt": "2026-04-15T17:21:11Z",
+ "summary": "The feature request is about adding a trash folder for emails blocked by a sender blacklist. The relevant code that decides whether an incoming email is blocked lives in the mail processing utilities, so you need to read the filter logic to add a trash‑folder action.",
+ "files": [
+  {
+   "path": "frontend/src/views/user/SendMail.vue",
+   "role": "read",
+   "startLine": 70,
+   "endLine": 90,
+   "why": "Lines 75‑79 show where the email content is sanitized and where the code checks for blocked senders; understanding this flow is needed before adding a trash‑folder step",
+   "blobOid": "8089eac888f797b95b63c4a902e78d7d48d5802c",
+   "snippet": [
+    "])",
+    "",
+    "const previewContent = computed(() => {",
+    "    const content = `${sendMailModel.value.content ?? ''}`",
+    "    return autoLoadRemoteImages.value",
+    "        ? sanitizeHtml(content)",
+    "        : blockRemoteContent(content).html",
+    "})",
+    "",
+    "const normalizeSendMailText = (content: string) => {",
+    "    return content",
+    "        .replace(/[\\u00AD\\u200B-\\u200D\\u2060\\uFEFF]/g, '')",
+    "        .replace(/\\s+/g, ' ')",
+    "        .trim()",
+    "}",
+    "",
+    "const hasSendMailContent = (content: string, contentType: string) => {",
+    "    if (typeof content !== 'string' || !content) {",
+    "        return false",
+    "    }",
+    ""
+   ]
+  }
+ ],
+ "flow": [
+  "User opens the SendMail view",
+  "The component calls sanitizeHtml on the email content",
+  "A helper function checks if the sender matches blacklist rules",
+  "If matched, the email is currently dropped"
+ ],
+ "steps": [
+  "Open SendMail.vue and locate the sanitizeHtml call",
+  "Find the function that determines if an email should be blocked",
+  "Read how the blacklist is applied to the sender address",
+  "Plan to modify that logic to move blocked messages to a trash folder instead of discarding them"
+ ]
+}

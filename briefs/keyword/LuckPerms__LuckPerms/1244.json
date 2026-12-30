@@ -1,0 +1,118 @@
+{
+ "schemaVersion": 1,
+ "kind": "keyword",
+ "repo": "LuckPerms/LuckPerms",
+ "issue": 1244,
+ "title": "Sync debugging tool",
+ "commitSha": "d1ca485fc8c17af79cbd0331848a560b6d820fe9",
+ "createdAt": "2026-12-30T17:54:25.517937Z",
+ "files": [
+  {
+   "path": "bukkit/src/main/java/me/lucko/luckperms/bukkit/listeners/BukkitConnectionListener.java",
+   "startLine": 137,
+   "endLine": 160,
+   "terms": [
+    "correctly",
+    "could",
+    "here",
+    "database",
+    "up",
+    "sync"
+   ],
+   "blobOid": "5c183c421c13665002cd0c446185506f90c69fd5",
+   "snippet": [
+    "",
+    "    @EventHandler(priority = EventPriority.MONITOR)",
+    "    public void onPlayerPreLoginMonitor(AsyncPlayerPreLoginEvent e) {",
+    "        /* Listen to see if the event was cancelled after we initially handled the connection",
+    "           If the connection was cancelled here, we need to do something to clean up the data that was loaded. */",
+    "",
+    "        // Check to see if this connection was denied at LOW.",
+    "        if (this.deniedAsyncLogin.remove(e.getUniqueId())) {",
+    "            // their data was never loaded at LOW priority, now check to see if they have been magically allowed since then.",
+    "",
+    "            // This is a problem, as they were denied at low priority, but are now being allowed.",
+    "            if (e.getLoginResult() == AsyncPlayerPreLoginEvent.Result.ALLOWED) {",
+    "                this.plugin.getLogger().severe(\"Player connection was re-allowed for \" + e.getUniqueId());",
+    "                e.disallow(AsyncPlayerPreLoginEvent.Result.KICK_OTHER, \"\");",
+    "            }",
+    "        }",
+    "    }",
+    "",
+    "    @EventHandler(priority = EventPriority.LOWEST)",
+    "    public void onPlayerLogin(PlayerLoginEvent e) {",
+    "        /* Called when the player starts logging into the server.",
+    "           At this point, the users data should be present and loaded. */",
+    "",
+    "        final Player player = e.getPlayer();"
+   ]
+  },
+  {
+   "path": "api/src/main/java/net/luckperms/api/model/PlayerSaveResult.java",
+   "startLine": 111,
+   "endLine": 121,
+   "terms": [
+    "correctly",
+    "could",
+    "found",
+    "database",
+    "check",
+    "kind"
+   ],
+   "blobOid": "2989c0c6d3012b36623de1e633b2e21d8ea94891",
+   "snippet": [
+    "         * If the original \"player1\" doesn't join after changing their name, this conflict could",
+    "         * occur.</p>",
+    "         *",
+    "         * <p>However, what's more likely is that the server is not setup to authenticate",
+    "         * correctly. Usually this is a problem with BungeeCord \"ip-forwarding\", but could be",
+    "         * that the user of the plugin is running a network off a shared database with one",
+    "         * server in online mode and another in offline mode.</p>",
+    "         */",
+    "        OTHER_UNIQUE_IDS_PRESENT_FOR_USERNAME,",
+    "    }",
+    "}"
+   ]
+  },
+  {
+   "path": "sponge/src/main/java/me/lucko/luckperms/sponge/listeners/SpongeConnectionListener.java",
+   "startLine": 104,
+   "endLine": 127,
+   "terms": [
+    "could",
+    "here",
+    "database",
+    "up",
+    "check",
+    "lp"
+   ],
+   "blobOid": "4e1e2bb6f07e337d6c8c650173da25c54efa57e8",
+   "snippet": [
+    "    @Listener(order = Order.LAST)",
+    "    @IsCancelled(Tristate.UNDEFINED)",
+    "    public void onClientAuthMonitor(ServerSideConnectionEvent.Auth e) {",
+    "        /* Listen to see if the event was cancelled after we initially handled the connection",
+    "           If the connection was cancelled here, we need to do something to clean up the data that was loaded. */",
+    "",
+    "        // Check to see if this connection was denied at LOW.",
+    "        if (this.deniedAsyncLogin.remove(e.profile().uniqueId())) {",
+    "",
+    "            // This is a problem, as they were denied at low priority, but are now being allowed.",
+    "            if (e.isCancelled()) {",
+    "                this.plugin.getLogger().severe(\"Player connection was re-allowed for \" + e.profile().uniqueId());",
+    "                e.setCancelled(true);",
+    "            }",
+    "        }",
+    "    }",
+    "",
+    "    @Listener(order = Order.FIRST)",
+    "    @IsCancelled(Tristate.UNDEFINED)",
+    "    public void onClientLogin(ServerSideConnectionEvent.Login e) {",
+    "        /* Called when the player starts logging into the server.",
+    "           At this point, the users data should be present and loaded.",
+    "           Listening on LOW priority to allow plugins to further modify data here. (auth plugins, etc.) */",
+    ""
+   ]
+  }
+ ]
+}

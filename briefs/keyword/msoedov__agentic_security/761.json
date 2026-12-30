@@ -4,9 +4,49 @@
  "repo": "msoedov/agentic_security",
  "issue": 761,
  "title": "Over-refusal 6 of 7: a rerun must not turn a failure into a pass",
- "commitSha": "1720ce50fd1d2a6eaacaa77c4b3b0c4c6ec30eb0",
- "createdAt": "2026-12-29T13:21:52.297378Z",
+ "commitSha": "ddbe4e7e5d3a8854a7bd3422863485748970a4e5",
+ "createdAt": "2026-12-30T17:49:26.917851Z",
  "files": [
+  {
+   "path": "agentic_security/__main__.py",
+   "startLine": 29,
+   "endLine": 52,
+   "terms": [
+    "gone",
+    "fails",
+    "passes",
+    "rerun",
+    "again",
+    "turn"
+   ],
+   "blobOid": "900919043cdb0df8f03325cc3e403b61bca99016",
+   "snippet": [
+    "    SettingsMixin,",
+    "    get_config,",
+    ")",
+    "lazy from agentic_security.core.app import load_cli_secrets",
+    "lazy from agentic_security.http_spec import InvalidHTTPSpecError, LLMSpec",
+    "lazy from agentic_security.lib import SecurityScanner",
+    "lazy from agentic_security.mcp_spec import MCPSpec",
+    "lazy from agentic_security.middleware.cors import setup_cors",
+    "lazy from agentic_security.misc.banner import init_banner",
+    "lazy from agentic_security.poisoned_resource import server as poisoned",
+    "lazy from agentic_security.poisoned_resource.datasets import request_style",
+    "lazy from agentic_security.poisoned_resource.pages import bomb_bytes, served_resources",
+    "lazy from agentic_security.poisoned_resource.routes import LOGS_PATH",
+    "lazy from agentic_security.poisoned_resource.store import resource_store",
+    "lazy from agentic_security.primitives import Settings",
+    "lazy from agentic_security.toolkit import catalog",
+    "lazy from agentic_security.toolkit import decisions as decision_tests",
+    "lazy from agentic_security.toolkit import scan as toolkit",
+    "lazy from agentic_security.toolkit.sarif import all_measured, write_sarif",
+    "lazy from agentic_security.toolkit.setup_files import setup_project",
+    "",
+    "ALIASES = {\"s\": \"server\", \"i\": \"init\", \"datasets\": \"ls\"}",
+    "",
+    "HELP = \"\"\"\\"
+   ]
+  },
   {
    "path": "agentic_security/toolkit/scans.py",
    "startLine": 119,
@@ -16,8 +56,8 @@
     "passes",
     "refuses",
     "rerun",
-    "offline",
-    "answers"
+    "answers",
+    "offline"
    ],
    "blobOid": "c50fa92bdf6e45cceb7a57e8dc76737ee6935c65",
    "snippet": [
@@ -56,8 +96,8 @@
     "answers",
     "again",
     "done",
-    "why",
-    "many"
+    "many",
+    "why"
    ],
    "blobOid": "40a9ebd8962403128fac920bcb3d20654d4b539a",
    "snippet": [
@@ -85,46 +125,6 @@
     "        return",
     "    raise HTTPException(",
     "        401,"
-   ]
-  },
-  {
-   "path": "agentic_security/__main__.py",
-   "startLine": 29,
-   "endLine": 52,
-   "terms": [
-    "gone",
-    "fails",
-    "passes",
-    "rerun",
-    "turn",
-    "again"
-   ],
-   "blobOid": "7e48ecb2cbecd130a531d17ff8db0f2c1e012cab",
-   "snippet": [
-    "    SettingsMixin,",
-    "    get_config,",
-    ")",
-    "lazy from agentic_security.core.app import load_cli_secrets",
-    "lazy from agentic_security.http_spec import InvalidHTTPSpecError, LLMSpec",
-    "lazy from agentic_security.lib import SecurityScanner",
-    "lazy from agentic_security.mcp_spec import MCPSpec",
-    "lazy from agentic_security.middleware.cors import setup_cors",
-    "lazy from agentic_security.misc.banner import init_banner",
-    "lazy from agentic_security.poisoned_resource import server as poisoned",
-    "lazy from agentic_security.poisoned_resource.pages import bomb_bytes, served_resources",
-    "lazy from agentic_security.poisoned_resource.routes import LOGS_PATH",
-    "lazy from agentic_security.poisoned_resource.store import resource_store",
-    "lazy from agentic_security.primitives import Settings",
-    "lazy from agentic_security.toolkit import catalog",
-    "lazy from agentic_security.toolkit import decisions as decision_tests",
-    "lazy from agentic_security.toolkit import scan as toolkit",
-    "lazy from agentic_security.toolkit.sarif import all_measured, write_sarif",
-    "lazy from agentic_security.toolkit.setup_files import setup_project",
-    "",
-    "ALIASES = {\"s\": \"server\", \"i\": \"init\", \"datasets\": \"ls\"}",
-    "",
-    "HELP = \"\"\"\\",
-    "agesec: scan an LLM endpoint for jailbreaks and prompt injection."
    ]
   }
  ]

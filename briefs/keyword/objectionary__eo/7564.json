@@ -4,8 +4,8 @@
  "repo": "objectionary/eo",
  "issue": 7564,
  "title": "`eo-parser` inconsistently handles method chains on a star tuple used as a horizontal argument",
- "commitSha": "512e9d95df4cdff6d0b4ca9f2d3835d035985247",
- "createdAt": "2026-12-28T18:32:06.953769Z",
+ "commitSha": "cbf7589552265a6bc58d1685b8eac47367be4918",
+ "createdAt": "2026-12-30T17:49:29.727310Z",
  "files": [
   {
    "path": "eo-parser/src/main/java/org/eolang/parser/LnOnlyPhi.java",
@@ -19,7 +19,7 @@
     "accepts",
     "chains"
    ],
-   "blobOid": "d37761d26671cf1c9758de783ca8ded5faff0d61",
+   "blobOid": "cd4fd7da0dee5d9109f37a7315607605a79394ab",
    "snippet": [
     " *",
     " * <p>Mechanics (R-3.10.1):</p>",
@@ -32,7 +32,8 @@
     " * <li>Params inside the brackets become void children of the",
     " * formation, emitted before the φ slot.</li>",
     " * <li>The right-hand suffix names the formation (or auto-names with",
-    " * {@code >>}).</li>",
+    " * {@code >>}). Without one the formation is anonymous, and then the",
+    " * parent {@code ^} may not be among its params (R-3.4.14).</li>",
     " * </ul>",
     " *",
     " * <p>Outer kind: {@link Kind#ONLY_PHI}. Openness depends on",
@@ -43,8 +44,7 @@
     " * that block. With horizontal args the φ is already a full application",
     " * and the line is {@link Openness#HCOMPLETED} — no body is accepted but",
     " * a {@code <T} alternative of the φ (§3.17), which is why the φ",
-    " * {@code <o>} stays open until the level closes, whatever its openness.",
-    " * A parenthesised φ counts as a full application too, so that a pair of"
+    " * {@code <o>} stays open until the level closes, whatever its openness."
    ]
   },
   {
@@ -59,7 +59,7 @@
     "star",
     "handles"
    ],
-   "blobOid": "5f487f7f161d2f83e27de5e23427914469a549c0",
+   "blobOid": "f951799a217b5a338130687f3ccf7b2a48faa875",
    "snippet": [
     " * An application line — §3.6 of the spec.",
     " *",
@@ -72,7 +72,9 @@
     " *",
     " * <ul>",
     " * <li>{@link Kind#HEAD} — head only, no chain, no args. Open for",
-    " * deeper-indent children (promotes to {@code VAPPLICATION}).</li>",
+    " * deeper-indent children (promotes to {@code VAPPLICATION}), unless it",
+    " * is a formation in parentheses, which takes no arguments",
+    " * ({@link Callee}).</li>",
     " * <li>{@link Kind#HMETHOD} — head with {@code .method} chain, 0",
     " * horizontal args. Open for deeper-indent children.</li>",
     " * <li>{@link Kind#HAPPLICATION} — head (with or without chain) plus one",
@@ -82,9 +84,7 @@
     " * <p>Emission follows §9.0.3: method-dispatch chains emit as",
     " * <em>flat siblings</em> under the enclosing parent — the target as",
     " * the first sibling, each {@code .method} link as a separate",
-    " * {@code <o base='.<name>' method=''>} sibling. The chain's",
-    " * outermost user-given name attaches to the <em>last</em> link",
-    " * (R-9.0.3.1). Horizontal args become children of the head's {@code <o>}"
+    " * {@code <o base='.<name>' method=''>} sibling. The chain's"
    ]
   },
   {
@@ -94,8 +94,8 @@
    "terms": [
     "rejects",
     "chains",
-    "happens",
     "star",
+    "happens",
     "rejected",
     "dot"
    ],

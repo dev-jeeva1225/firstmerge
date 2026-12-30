@@ -4,8 +4,8 @@
  "repo": "commons-app/apps-android-commons",
  "issue": 4895,
  "title": "[Bug]: Only one category shows for a depicted item if it has several values on P373",
- "commitSha": "f3ed4c11e9ca6c783922df5018cd7b24d1bb11b2",
- "createdAt": "2026-12-28T18:30:30.273694Z",
+ "commitSha": "6fd6c61479ab2245f0b1be74d5e2a82ab43c9252",
+ "createdAt": "2026-12-30T17:49:26.331096Z",
  "files": [
   {
    "path": "app/src/main/java/fr/free/nrw/commons/upload/depicts/DepictsPresenter.kt",
@@ -19,7 +19,7 @@
     "depicted",
     "select"
    ],
-   "blobOid": "930ee4f82ab963bf8d697284831224e571cd07f2",
+   "blobOid": "15d4667eefb92d1291582983006cfea5d191a53f",
    "snippet": [
     "import fr.free.nrw.commons.di.CommonsApplicationModule.Companion.MAIN_THREAD",
     "import fr.free.nrw.commons.nearby.Place",
@@ -28,6 +28,7 @@
     "import fr.free.nrw.commons.upload.structure.depictions.DepictedItem",
     "import fr.free.nrw.commons.wikidata.WikidataConstants.PENDING_WIKIDATA_PLACE_ID",
     "import fr.free.nrw.commons.wikidata.WikidataDisambiguationItems",
+    "import io.reactivex.Completable",
     "import io.reactivex.Flowable",
     "import io.reactivex.Scheduler",
     "import io.reactivex.disposables.CompositeDisposable",
@@ -35,6 +36,7 @@
     "import kotlinx.coroutines.runBlocking",
     "import timber.log.Timber",
     "import java.lang.reflect.Proxy",
+    "import java.util.concurrent.TimeUnit",
     "import javax.inject.Inject",
     "import javax.inject.Named",
     "import javax.inject.Singleton",
@@ -42,9 +44,7 @@
     "/**",
     " * presenter for DepictsFragment",
     " */",
-    "@Singleton",
-    "class DepictsPresenter",
-    "    @Inject"
+    "@Singleton"
    ]
   },
   {

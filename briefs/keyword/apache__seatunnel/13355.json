@@ -4,8 +4,8 @@
  "repo": "apache/seatunnel",
  "issue": 13355,
  "title": "[Improve][Zeta] Fixed-slot heartbeat and allocation do not scale with large slot-num",
- "commitSha": "5f9c6d42c13ead3ba0854e170fa00ba8ac2e02ae",
- "createdAt": "2026-12-29T04:18:54.565647Z",
+ "commitSha": "b175853b6dbfc5e502f884473536879221e8e170",
+ "createdAt": "2026-12-30T17:50:10.430163Z",
  "files": [
   {
    "path": "seatunnel-engine/seatunnel-engine-server/src/main/java/org/apache/seatunnel/engine/server/resourcemanager/ResourceManager.java",
@@ -89,8 +89,8 @@
   },
   {
    "path": "seatunnel-engine/seatunnel-engine-server/src/main/java/org/apache/seatunnel/engine/server/resourcemanager/ResourceRequestHandler.java",
-   "startLine": 23,
-   "endLine": 46,
+   "startLine": 22,
+   "endLine": 45,
    "terms": [
     "rpcs",
     "cs",
@@ -99,10 +99,10 @@
     "getworkerprofile",
     "requestslotoperation"
    ],
-   "blobOid": "54365f9a820950e721424d8ecee9b47ce84713ab",
+   "blobOid": "9ae9d50bfbfafb47bae63dc66c8b86fd3f4f07ea",
    "snippet": [
+    "import org.apache.seatunnel.engine.common.Constant;",
     "import org.apache.seatunnel.engine.common.config.server.AllocateStrategy;",
-    "import org.apache.seatunnel.engine.common.runtime.DeployType;",
     "import org.apache.seatunnel.engine.common.utils.concurrent.CompletableFuture;",
     "import org.apache.seatunnel.engine.server.resourcemanager.allocation.strategy.SlotAllocationStrategy;",
     "import org.apache.seatunnel.engine.server.resourcemanager.opeartion.RequestSlotOperation;",

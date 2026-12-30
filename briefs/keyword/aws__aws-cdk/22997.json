@@ -4,8 +4,8 @@
  "repo": "aws/aws-cdk",
  "issue": 22997,
  "title": "(cdk synth): incorrect and confused message about `spawnSync docker ENOENT`",
- "commitSha": "b3cf6de5b4c42499392e2edfc87502536eb84455",
- "createdAt": "2026-12-28T19:47:41.556440Z",
+ "commitSha": "d7f17763817fbf8e308d2663dc14a8a6b25c81c2",
+ "createdAt": "2026-12-30T17:51:18.922567Z",
  "files": [
   {
    "path": "packages/aws-cdk-lib/aws-lambda-nodejs/lib/bundling.ts",
@@ -59,13 +59,13 @@
     "docker",
     "my"
    ],
-   "blobOid": "2da9746a5588548d2aa6d5638da5a5fd4dc7534e",
+   "blobOid": "e8f99451d31ebd1fdc73f90662dfe45ebab45224",
    "snippet": [
     "   *",
     "   * This image should have esbuild installed globally. If you plan to use `nodeModules`",
     "   * it should also have `npm`, `yarn`, `bun` or `pnpm` depending on the lock file you're using.",
     "   *",
-    "   * See https://github.com/aws/aws-cdk/blob/main/packages/aws-cdk-lib/aws-lambda-nodejs/lib/Dockerfile",
+    "   * See https://github.com/aws/aws-cdk/blob/main/packages/aws-cdk-lib/aws-lambda-nodejs/lib/docker/Dockerfile",
     "   * for the default image provided by aws-cdk-lib/aws-lambda-nodejs.",
     "   *",
     "   * @default - use the Docker image provided by aws-cdk-lib/aws-lambda-nodejs",

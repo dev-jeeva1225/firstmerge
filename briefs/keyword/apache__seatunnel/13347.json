@@ -4,8 +4,8 @@
  "repo": "apache/seatunnel",
  "issue": 13347,
  "title": "[Bug][Zeta] DefaultSlotService#reset() lifecycle flag is inverted and can wipe live fixed-slot state",
- "commitSha": "5f9c6d42c13ead3ba0854e170fa00ba8ac2e02ae",
- "createdAt": "2026-12-29T04:19:03.165219Z",
+ "commitSha": "b175853b6dbfc5e502f884473536879221e8e170",
+ "createdAt": "2026-12-30T17:50:13.323785Z",
  "files": [
   {
    "path": "seatunnel-engine/seatunnel-engine-server/src/main/java/org/apache/seatunnel/engine/server/service/slot/DefaultSlotService.java",
@@ -49,8 +49,8 @@
   },
   {
    "path": "seatunnel-engine/seatunnel-engine-server/src/main/java/org/apache/seatunnel/engine/server/resourcemanager/AbstractResourceManager.java",
-   "startLine": 25,
-   "endLine": 48,
+   "startLine": 28,
+   "endLine": 51,
    "terms": [
     "syncexistingworkerprofiles",
     "resetresourceoperation",
@@ -59,7 +59,7 @@
     "syncworkerprofileoperation",
     "abstractresourcemanager"
    ],
-   "blobOid": "996f875cb5638747807859a4102bf405f7785d24",
+   "blobOid": "947632baafd58c1d6fa13854dfea423a5762cabe",
    "snippet": [
     "import org.apache.seatunnel.engine.server.resourcemanager.allocation.strategy.SlotRatioStrategy;",
     "import org.apache.seatunnel.engine.server.resourcemanager.allocation.strategy.SystemLoadStrategy;",
@@ -83,8 +83,8 @@
     "import java.util.ArrayList;",
     "import java.util.Arrays;",
     "import java.util.Collections;",
-    "import java.util.List;",
-    "import java.util.Map;"
+    "import java.util.HashMap;",
+    "import java.util.HashSet;"
    ]
   },
   {

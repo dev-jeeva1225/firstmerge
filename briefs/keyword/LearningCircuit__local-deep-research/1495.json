@@ -4,8 +4,8 @@
  "repo": "LearningCircuit/local-deep-research",
  "issue": 1495,
  "title": "💡 Share Your Ideas - What Would Make This Tool Better For You?",
- "commitSha": "5dd219ff2c576d0c64990548d90475ecbdff2b2a",
- "createdAt": "2026-12-28T19:48:38.195042Z",
+ "commitSha": "8107b5d7d9dee110f2da67146810c1d5b5610875",
+ "createdAt": "2026-12-30T17:50:03.372631Z",
  "files": [
   {
    "path": "src/local_deep_research/error_handling/report_generator.py",
@@ -96,10 +96,10 @@
     "keyboard",
     "moment",
     "directions",
-    "project",
-    "com"
+    "com",
+    "project"
    ],
-   "blobOid": "4b622c8df3ff473f076cc2ec24ceb094ac8ba45e",
+   "blobOid": "1d4bce6bf5076cebca258e0dc82f5fb52ca466fa",
    "snippet": [
     "    # has nowhere to land yet. See docs/steering.md, \"News",
     "    # subscriptions\", for what a fuller consumer would need.",

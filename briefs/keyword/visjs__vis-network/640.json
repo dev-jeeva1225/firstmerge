@@ -4,8 +4,8 @@
  "repo": "visjs/vis-network",
  "issue": 640,
  "title": "DOT language doesn't work with multiline markdown",
- "commitSha": "a6f4db43f08b9f6c8193b0d10c60824969fa6264",
- "createdAt": "2026-12-28T19:48:42.151227Z",
+ "commitSha": "44836e292be88711b0ac0f2819509b6cf8746613",
+ "createdAt": "2026-12-30T17:52:31.659148Z",
  "files": [
   {
    "path": "lib/network/modules/components/shared/LabelSplitter.js",
@@ -48,6 +48,46 @@
    ]
   },
   {
+   "path": "lib/network/dotparser.js",
+   "startLine": 1047,
+   "endLine": 1070,
+   "terms": [
+    "language",
+    "dot",
+    "face",
+    "instead",
+    "empty",
+    "font"
+   ],
+   "blobOid": "f3d764da057aa07eff659476afade77433d5bcba",
+   "snippet": [
+    "      // nodes by their name, so the attribute must not replace it.",
+    "      graphNode.id = dotNode.id;",
+    "",
+    "      if (typeof graphNode.label === \"string\") {",
+    "        // In DOT, \"\\N\" in a node label stands for the node's name.",
+    "        // Backslash pairs (\"\\\\\") are escaped backslashes, so only an",
+    "        // unpaired backslash followed by \"N\" is replaced.",
+    "        graphNode.label = graphNode.label.replace(",
+    "          /\\\\(\\\\|N)/g,",
+    "          (match, escaped) => (escaped === \"N\" ? String(dotNode.id) : match),",
+    "        );",
+    "      } else {",
+    "        graphNode.label ??= String(dotNode.id);",
+    "      }",
+    "",
+    "      if (graphNode.image) {",
+    "        graphNode.shape = \"image\";",
+    "      }",
+    "",
+    "      // Without a fillcolor, the node is filled with its color.",
+    "      if (graphNode.color && !graphNode.color.background) {",
+    "        graphNode.color.background = graphNode.color.border;",
+    "      }",
+    ""
+   ]
+  },
+  {
    "path": "lib/network/typedefs.js",
    "startLine": 79,
    "endLine": 100,
@@ -83,46 +123,6 @@
     " *  - prototypes are totally ignored. The idea is to add option objects used as prototypes",
     " *    to the pile, in the correct order.",
     " */"
-   ]
-  },
-  {
-   "path": "lib/network/dotparser.js",
-   "startLine": 1040,
-   "endLine": 1063,
-   "terms": [
-    "language",
-    "dot",
-    "face",
-    "empty",
-    "font",
-    "text"
-   ],
-   "blobOid": "8f65e62b63fae9f8e56f325fcd2bdde8ca6060ac",
-   "snippet": [
-    "      // nodes by their name, so the attribute must not replace it.",
-    "      graphNode.id = dotNode.id;",
-    "",
-    "      if (typeof graphNode.label === \"string\") {",
-    "        // In DOT, \"\\N\" in a node label stands for the node's name.",
-    "        // Backslash pairs (\"\\\\\") are escaped backslashes, so only an",
-    "        // unpaired backslash followed by \"N\" is replaced.",
-    "        graphNode.label = graphNode.label.replace(",
-    "          /\\\\(\\\\|N)/g,",
-    "          (match, escaped) => (escaped === \"N\" ? String(dotNode.id) : match),",
-    "        );",
-    "      } else {",
-    "        graphNode.label ??= String(dotNode.id);",
-    "      }",
-    "",
-    "      if (graphNode.image) {",
-    "        graphNode.shape = \"image\";",
-    "      }",
-    "",
-    "      // Without a fillcolor, the node is filled with its color.",
-    "      if (graphNode.color && !graphNode.color.background) {",
-    "        graphNode.color.background = graphNode.color.border;",
-    "      }",
-    ""
    ]
   }
  ]

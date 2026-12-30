@@ -4,8 +4,8 @@
  "repo": "msoedov/agentic_security",
  "issue": 438,
  "title": "Dogfooding: developer experience (install, CLI, config, docs)",
- "commitSha": "1720ce50fd1d2a6eaacaa77c4b3b0c4c6ec30eb0",
- "createdAt": "2026-12-29T13:21:52.888224Z",
+ "commitSha": "ddbe4e7e5d3a8854a7bd3422863485748970a4e5",
+ "createdAt": "2026-12-30T17:49:27.707589Z",
  "files": [
   {
    "path": "agentic_security/__main__.py",
@@ -16,10 +16,10 @@
     "flags",
     "toml",
     "ci",
-    "keys",
-    "point"
+    "point",
+    "cli"
    ],
-   "blobOid": "7e48ecb2cbecd130a531d17ff8db0f2c1e012cab",
+   "blobOid": "900919043cdb0df8f03325cc3e403b61bca99016",
    "snippet": [
     "",
     "from cyclopts import App, CycloptsError, Parameter",
@@ -94,10 +94,10 @@
    "terms": [
     "developer",
     "flags",
-    "keys",
-    "tell",
     "follow",
-    "help"
+    "tell",
+    "keys",
+    "anything"
    ],
    "blobOid": "20a56a30cb9db5550302cbf6fe49a0fdce6ff918",
    "snippet": [

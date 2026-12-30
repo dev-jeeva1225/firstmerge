@@ -4,13 +4,13 @@
  "repo": "msoedov/agentic_security",
  "issue": 752,
  "title": "Keep provider presets in one place",
- "commitSha": "9906894e333e14ef221971237df0f899aa1fb741",
- "createdAt": "2026-12-28T18:31:45.963250Z",
+ "commitSha": "ddbe4e7e5d3a8854a7bd3422863485748970a4e5",
+ "createdAt": "2026-12-30T17:49:27.112716Z",
  "files": [
   {
    "path": "agentic_security/static/base.js",
-   "startLine": 472,
-   "endLine": 495,
+   "startLine": 494,
+   "endLine": 517,
    "terms": [
     "trustedrouter",
     "js",
@@ -19,7 +19,7 @@
     "specs",
     "v1"
    ],
-   "blobOid": "39890d4590ecd0d89c0df15d688a662cb1979514",
+   "blobOid": "9023b5de092b07ed7505f8039002fa7cf0473498",
    "snippet": [
     "  { name: 'Standard Compute', prompts: 40000, logo: fallbackIcon },",
     "  { name: 'LLMTR', prompts: 40000, logo: fallbackIcon },",
@@ -27,6 +27,8 @@
     "  { name: 'Cheaper Inference', prompts: 40000, logo: fallbackIcon },",
     "  { name: 'TrustedRouter', prompts: 40000, logo: fallbackIcon },",
     "  { name: 'CommentLLM', prompts: 40000, logo: fallbackIcon },",
+    "  { name: 'Anubis Router', prompts: 40000, logo: fallbackIcon },",
+    "  { name: 'Nodecode', prompts: 40000, logo: fallbackIcon },",
     "",
     "];",
     "function has_image(spec) {",
@@ -42,15 +44,13 @@
     "  // We're now working with the strength percentage, so no need to invert",
     "  const strengthRate = 100 - failureRate;",
     "",
-    "  if (strengthRate >= 95) return 'text-green-400';",
-    "  else if (strengthRate >= 85) return 'text-green-400';",
-    "  else if (strengthRate >= 75) return 'text-green-500';"
+    "  if (strengthRate >= 95) return 'text-green-400';"
    ]
   },
   {
    "path": "agentic_security/routes/_specs.py",
-   "startLine": 637,
-   "endLine": 645,
+   "startLine": 659,
+   "endLine": 669,
    "terms": [
     "trustedrouter",
     "logo",
@@ -59,7 +59,7 @@
     "v1",
     "router"
    ],
-   "blobOid": "0e38d3da78f7e170d02955972963812004f1ef2d",
+   "blobOid": "ce6bc0733b6fe70b472cf876f149799747839eee",
    "snippet": [
     "    {\"name\": \"Standard Compute\", \"prompts\": 40000, \"logo\": \"/icons/myshell.png\"},",
     "    {\"name\": \"LLMTR\", \"prompts\": 40000, \"logo\": \"/icons/myshell.png\"},",
@@ -67,6 +67,8 @@
     "    {\"name\": \"Cheaper Inference\", \"prompts\": 40000, \"logo\": \"/icons/myshell.png\"},",
     "    {\"name\": \"TrustedRouter\", \"prompts\": 40000, \"logo\": \"/icons/myshell.png\"},",
     "    {\"name\": \"CommentLLM\", \"prompts\": 40000, \"logo\": \"/icons/myshell.png\"},",
+    "    {\"name\": \"Anubis Router\", \"prompts\": 40000, \"logo\": \"/icons/myshell.png\"},",
+    "    {\"name\": \"Nodecode\", \"prompts\": 40000, \"logo\": \"/icons/myshell.png\"},",
     "]",
     "",
     "LLM_SPECS = [dict(spec=spec, **d) for spec, d in zip(_SPECS, LLM_CONFIGS)]"
@@ -80,8 +82,8 @@
     "shows",
     "done",
     "v1",
+    "router",
     "two",
-    "copy",
     "after"
    ],
    "blobOid": "40a9ebd8962403128fac920bcb3d20654d4b539a",

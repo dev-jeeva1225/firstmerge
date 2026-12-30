@@ -1,0 +1,121 @@
+{
+ "schemaVersion": 1,
+ "kind": "keyword",
+ "repo": "MovingBlocks/Terasology",
+ "issue": 3737,
+ "title": "The Great Module Audit and Merge-athon v2.0!",
+ "commitSha": "75fbe9e5c283686e29913332e8b1c88186e69f5a",
+ "createdAt": "2026-12-30T17:52:22.735126Z",
+ "files": [
+  {
+   "path": "config/groovy/util.groovy",
+   "startLine": 336,
+   "endLine": 349,
+   "terms": [
+    "distro",
+    "distros",
+    "js",
+    "distributions",
+    "joshariassurvival",
+    "recurse"
+   ],
+   "blobOid": "5b2794c70bc146d7619f5ab7d6365a4294cb5c00",
+   "snippet": [
+    "    *NOTE*: On UNIX platforms (MacOS and Linux), the wildcard arguments must be escaped with single quotes e.g. groovyw module get '*'.",
+    "    ",
+    "    Example: 'groovyw module recurse GooeysQuests Sample' - would retrieve those modules plus their dependencies as source",
+    "    Example: 'groovyw lib list' - would list library projects compatible with being embedded in a Terasology workspace",
+    "    Example: 'groovyw module createDependencyDotFile JoshariasSurvival' - would create a dot file with JS' dependencies and all their dependencies - if locally available",
+    "    ",
+    "    *NOTE*: Item names are case sensitive. If you add items then `gradlew idea` or similar may be needed to refresh your IDE",
+    "    ",
+    "    If you omit further arguments beyond the sub-command you'll be prompted for details",
+    "    ",
+    "    For advanced usage see project documentation. For instance you can provide an alternative GitHub home",
+    "    A gradle.properties file (one exists under '/templates' in an engine workspace) can provide such overrides",
+    "    \"\"\".stripIndent())",
+    "}"
+   ]
+  },
+  {
+   "path": "facades/PC/build.gradle.kts",
+   "startLine": 99,
+   "endLine": 122,
+   "terms": [
+    "distributions",
+    "groovyw",
+    "zip",
+    "able",
+    "artifact",
+    "discord"
+   ],
+   "blobOid": "0b2a715b1ce7b40b7709c6c3cf5a413fed8984e8",
+   "snippet": [
+    "    description = \"Run 'Terasology' to play the game as a standard PC application\"",
+    "",
+    "    // If there are no actual source modules let the user know, just in case ..",
+    "    if (project(\":modules\").subprojects.isEmpty()) {",
+    "        logger.warn(\"NOTE: You're running the game from source without any source modules - that may be intentional (got jar modules?) but maybe not. Consider running `groovyw init` or a variant (see `groovyw usage`)\")",
+    "    }",
+    "}",
+    "",
+    "tasks.register<RunTerasology>(\"profile\") {",
+    "    description = \"Run 'Terasology' to play the game as a standard PC application (with Java FlightRecorder profiling)\"",
+    "    jvmArgs( \"-XX:+UnlockCommercialFeatures\", \"-XX:+FlightRecorder\", \"-XX:+UnlockDiagnosticVMOptions\", \"-XX:+DebugNonSafepoints\", \"-XX:StartFlightRecording=filename=terasology.jfr,dumponexit=true\")",
+    "}",
+    "",
+    "tasks.register<RunTerasology>(\"debug\") {",
+    "    description = \"Run 'Terasology' to play the game as a standard PC application (in debug mode)\"",
+    "    jvmArgs( \"-Xrunjdwp:transport=dt_socket,server=y,suspend=n,address=1044\")",
+    "}",
+    "",
+    "tasks.register<RunTerasology>(\"permissiveNatives\") {",
+    "    description = \"Run 'Terasology' with security set to permissive and natives loading a second way (for KComputers)\"",
+    "",
+    "    args(\"--permissive-security\")",
+    "    systemProperty(\"java.library.path\", rootProject.file(dirNatives + \"/\" + nativeSubdirectoryName()))",
+    "}"
+   ]
+  },
+  {
+   "path": "config/groovy/common.groovy",
+   "startLine": 27,
+   "endLine": 50,
+   "terms": [
+    "pr",
+    "recurse",
+    "merged",
+    "few",
+    "groovyw",
+    "ways"
+   ],
+   "blobOid": "d55658483550f2253db6e29d06bfc5b6ebe35c78",
+   "snippet": [
+    "",
+    "    /** The clean human readable name for the type */",
+    "    def itemType",
+    "",
+    "    /** Things we don't want to retrieve/update as they live in the main MovingBlocks/Terasology repo */",
+    "    def excludedItems",
+    "",
+    "    /** For keeping a list of items retrieved so far */",
+    "    def itemsRetrieved = []",
+    "",
+    "    /** The default name of a git remote we might want to work on or keep handy */",
+    "    String defaultRemote = \"origin\"",
+    "",
+    "    /** Should we cache the list of remote items */",
+    "    boolean itemListCached = false",
+    "",
+    "    /** For keeping a list of remote items that can be retrieved */",
+    "    String[] cachedItemList",
+    "",
+    "    /**",
+    "     * Initialize defaults to match the target item type",
+    "     * @param type the type to be initialized",
+    "     */",
+    "    def initialize(String type) {"
+   ]
+  }
+ ]
+}

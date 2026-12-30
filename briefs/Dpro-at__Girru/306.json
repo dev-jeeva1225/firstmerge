@@ -4,21 +4,21 @@
  "repo": "Dpro-at/Girru",
  "issue": 306,
  "title": "Translate Girru into French (fr)",
- "commitSha": "b65c83d6dfce10207c9f0fffbeb10e67386471e5",
+ "commitSha": "abc4021583017aea56f09fb16c869564487690ca",
  "promptVersion": "brief-1.1.0",
  "provider": "gemini",
  "model": "gemini-flash-lite-latest",
- "createdAt": "2026-12-29T22:56:00.253477Z",
+ "createdAt": "2026-12-30T17:44:17.002121Z",
  "issueUpdatedAt": "2026-12-28T15:11:27Z",
- "summary": "The issue is about translating Girru into French (fr), adding locales/fr/ files and updating language metadata where necessary. The files involved include meta.json and screen settings in iOS or locale definitions.",
+ "summary": "The issue is about translating Girru into French (fr) by copying the English locale files from locales/en/ to locales/fr/ and translating their string values. The mobile settings file also contains French metadata and strings as an example of localized text.",
  "files": [
   {
    "path": "packages/mobile/ios/App/Screens/SettingsScreens.swift",
    "role": "read",
    "startLine": 455,
    "endLine": 465,
-   "why": "Shows where supported languages and their display names (such as French) are registered in the iOS app.",
-   "blobOid": "39a1c6a7092087853e00b5cdf96277ebd5714bde",
+   "why": "Shows existing French translations and language metadata used within the mobile settings screen.",
+   "blobOid": "732e49040b41f0412ed4b9fa71846d1acf6eeda9",
    "snippet": [
     "    /// The languages Girru has (locales/<code>/meta.json): code, own name, English name.",
     "    /// `node scripts/i18n/phone.cjs --check` fails when this list and locales/ differ.",
@@ -32,17 +32,32 @@
     "        (\"fil\", \"Filipino\", \"Filipino\"),",
     "        (\"fr\", \"Français\", \"French\"),"
    ]
+  },
+  {
+   "path": "scripts/i18n/agent-tasks.cjs",
+   "role": "read",
+   "startLine": 23,
+   "endLine": 27,
+   "why": "Demonstrates how translation instructions reference English JSON files under locales/en/ and target new language directories.",
+   "blobOid": "e0ff1010f55e23fe0eb0cb41859e32489e0d9f13",
+   "snippet": [
+    "function instructions(lang, file, part) {",
+    "  const name = NAMES[lang] ?? lang;",
+    "  const keys = part ? ` (keys ${part.from + 1}–${part.to} of ${part.total}, in the order of the English file)` : '';",
+    "  return [",
+    "    `Translate locales/en/${file}.json into ${name}${keys} and save it as locales/${lang}/${file}.json in the Girru repository.`,"
+   ]
   }
  ],
  "flow": [
-  "Identify the target language code 'fr' and its metadata.",
-  "Copy English locale files to the new French locale directory.",
-  "Translate the values in the JSON files while keeping keys and placeholders intact."
+  "Identify the English locale files located in locales/en/ for each area mentioned in the issue.",
+  "Create corresponding French locale files under locales/fr/ for the selected area.",
+  "Translate only the text values inside the JSON files while preserving keys and placeholders."
  ],
  "steps": [
-  "Choose one of the untranslated areas listed in the issue description.",
-  "Copy the corresponding JSON files from locales/en/ to locales/fr/.",
-  "Translate only the text values in the copied files, preserving all keys and placeholders.",
-  "Verify your translations against the original English source files."
+  "Choose an area from the issue checklist to translate.",
+  "Copy the corresponding English JSON file from locales/en/ into locales/fr/.",
+  "Translate the string values into French without altering keys or placeholders.",
+  "Submit a pull request for the translated area file."
  ]
 }

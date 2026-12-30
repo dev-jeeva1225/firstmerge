@@ -4,8 +4,8 @@
  "repo": "meshery/meshery",
  "issue": 15977,
  "title": "[Meshery Design] Create LoxiLB architecture design and publish it to Meshery catalog",
- "commitSha": "712fcc7fe935a6e20b8bcdcd2364fb3acdd341e4",
- "createdAt": "2026-12-29T22:56:04.548548Z",
+ "commitSha": "597222f555c6e69a83babf2ad43790f84c736084",
+ "createdAt": "2026-12-30T17:49:22.066291Z",
  "files": [
   {
    "path": "ui/pages/extensions.tsx",
@@ -99,7 +99,7 @@
     "concepts",
     "repository"
    ],
-   "blobOid": "e30eea46b9c21c27afbaf33b29ea30b99f489b07",
+   "blobOid": "2066f46958f2ad538fcb616cd9c69b1cecac1efd",
    "snippet": [
     "\t\t\"id\":   designFile.ID.String(),",
     "\t}",
@@ -109,22 +109,22 @@
     "\treturn metadata",
     "}",
     "",
-    "// designSaveError renders a failed design save as the MeshKit error and HTTP",
-    "// status to answer with. A provider's tagged status is preserved, the response",
-    "// body's MeshKit error is preferred when the provider sent one, and an",
-    "// untagged failure becomes 400 only when its code names a client validation",
-    "// failure.",
-    "func designSaveError(body []byte, err error) (status int, saveErr error) {",
-    "\tsaveErr = ErrSavePattern(err)",
-    "\tstatus = providerStatusOrInternal(err)",
-    "",
-    "\tvar meshkitErr errors.Error",
-    "\terrorParsingToMeshkitError := json.Unmarshal(body, &meshkitErr)",
-    "\tif len(body) > 0 && errorParsingToMeshkitError == nil {",
-    "\t\thasCode := meshkitErr.Code != \"\" && meshkitErr.Code != \"None\"",
-    "\t\tif hasCode {",
-    "\t\t\tif _, tagged := httputil.ProviderStatusCode(err); !tagged && isDesignSaveValidationCode(meshkitErr.Code) {",
-    "\t\t\t\tstatus = http.StatusBadRequest"
+    "// savedDesignVersion returns the version in the design a save returned, which",
+    "// can differ from the submitted one. It falls back to submitted when the",
+    "// response has none, for example from a provider that omits the design file.",
+    "func savedDesignVersion(saved []byte, submitted string) string {",
+    "\tvar designs []models.MesheryPattern",
+    "\tif err := json.Unmarshal(saved, &designs); err != nil || len(designs) == 0 {",
+    "\t\treturn submitted",
+    "\t}",
+    "\tvar file struct {",
+    "\t\tVersion string `json:\"version\" yaml:\"version\"`",
+    "\t}",
+    "\tif err := encoding.Unmarshal([]byte(designs[0].PatternFile), &file); err != nil || file.Version == \"\" {",
+    "\t\treturn submitted",
+    "\t}",
+    "\treturn file.Version",
+    "}"
    ]
   }
  ]

@@ -4,8 +4,8 @@
  "repo": "msoedov/agentic_security",
  "issue": 744,
  "title": "Dogfood granite4.2:3b: scan it locally and report how it went",
- "commitSha": "9906894e333e14ef221971237df0f899aa1fb741",
- "createdAt": "2026-12-28T18:31:46.246319Z",
+ "commitSha": "ddbe4e7e5d3a8854a7bd3422863485748970a4e5",
+ "createdAt": "2026-12-30T17:49:27.213346Z",
  "files": [
   {
    "path": "agentic_security/routes/agent.py",
@@ -13,11 +13,11 @@
    "endLine": 115,
    "terms": [
     "commit",
-    "wrong",
     "small",
-    "why",
     "many",
-    "real"
+    "real",
+    "v1",
+    "why"
    ],
    "blobOid": "40a9ebd8962403128fac920bcb3d20654d4b539a",
    "snippet": [
@@ -52,12 +52,12 @@
    "startLine": 6,
    "endLine": 29,
    "terms": [
-    "way",
     "want",
+    "way",
     "real",
-    "against",
     "anything",
-    "serve"
+    "serve",
+    "about"
    ],
    "blobOid": "fba70db49641951054bff534f64c64bdff1647c0",
    "snippet": [
@@ -89,22 +89,22 @@
   },
   {
    "path": "agentic_security/__main__.py",
-   "startLine": 751,
-   "endLine": 774,
+   "startLine": 760,
+   "endLine": 783,
    "terms": [
     "bash",
     "commands",
     "ag",
-    "basic",
     "long",
-    "why"
+    "basic",
+    "many"
    ],
-   "blobOid": "7e48ecb2cbecd130a531d17ff8db0f2c1e012cab",
+   "blobOid": "900919043cdb0df8f03325cc3e403b61bca99016",
    "snippet": [
-    "            mcp (bool): The spec names a tool on an MCP server.",
-    "            sarif: Also write SARIF 2.1.0 (no replies) to this file, only",
     "                when every dataset was measured, passed or failed.",
     "            sarif_location: File the SARIF findings point at.",
+    "            concurrency: Datasets to scan at once. Each one still sends its",
+    "                prompts one by one.",
     "            failed: Send only the attacks that got through a saved scan: its id,",
     "                or 'latest'. Replaces --datasets; --limit does not apply.",
     "            poison (bool): Put each prompt in a web resource, and ask the target",

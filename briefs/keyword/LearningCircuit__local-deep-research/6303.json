@@ -4,8 +4,8 @@
  "repo": "LearningCircuit/local-deep-research",
  "issue": 6303,
  "title": "coverage: include supported research strategies in the measured source",
- "commitSha": "61a3a9a6727f8dbacef7e6a4743a0032cf8f04b6",
- "createdAt": "2026-12-29T03:46:13.719641Z",
+ "commitSha": "8107b5d7d9dee110f2da67146810c1d5b5610875",
+ "createdAt": "2026-12-30T17:50:01.664533Z",
  "files": [
   {
    "path": "src/local_deep_research/constants.py",
@@ -57,7 +57,7 @@
     "baseline",
     "enforcement",
     "coverage",
-    "tracked"
+    "repository"
    ],
    "blobOid": "185e44d1a6332e4d2f834ecbf425648df25273dc",
    "snippet": [
@@ -89,17 +89,17 @@
   },
   {
    "path": "src/local_deep_research/web/routers/api_v1.py",
-   "startLine": 320,
-   "endLine": 343,
+   "startLine": 321,
+   "endLine": 344,
    "terms": [
     "advertises",
     "advertised",
-    "omitting",
     "deciding",
+    "omitting",
     "omits",
     "specifically"
    ],
-   "blobOid": "0b3490e81b85cee91cacf66d0cceee628fc665f0",
+   "blobOid": "8a98860c64c2fbdb977444bfeb07f6f08a9e5fdd",
    "snippet": [
     "#   caller-supplied value can reach that ``setdefault`` at all.",
     "#   ``AdvancedSearchSystem.__init__`` logs",

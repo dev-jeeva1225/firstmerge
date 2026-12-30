@@ -1,0 +1,110 @@
+{
+ "schemaVersion": 1,
+ "kind": "keyword",
+ "repo": "MovingBlocks/Terasology",
+ "issue": 1693,
+ "title": "Any inventory changes should be going through InventoryManager",
+ "commitSha": "75fbe9e5c283686e29913332e8b1c88186e69f5a",
+ "createdAt": "2026-12-30T17:52:26.483206Z",
+ "files": [
+  {
+   "path": "engine-tests/src/main/java/org/terasology/engine/integrationenvironment/TestEventReceiver.java",
+   "startLine": 151,
+   "endLine": 162,
+   "terms": [
+    "inventory",
+    "modify",
+    "would",
+    "through",
+    "some",
+    "sent"
+   ],
+   "blobOid": "48bee462870652b45d4bf82004683dcebd9a2dea",
+   "snippet": [
+    "     * Records the event.",
+    "     * <p>",
+    "     * Note that this doesn't put the entity in an inventory or otherwise interfere with the event itself, but it does",
+    "     * store a reference to the entity and event.  Consequently, the entity still exists in the world, and if other",
+    "     * actors modify or destroy it, those changes would be reflected in the list of entityRefs.",
+    "     */",
+    "    public void onEvent(T event, EntityRef entity) {",
+    "        handler.accept(event, entity);",
+    "        events.add(event);",
+    "        entityRefs.add(entity);",
+    "    }",
+    "}"
+   ]
+  },
+  {
+   "path": "build-logic/src/main/kotlin/org/terasology/gradology/ValidateJsonAssets.kt",
+   "startLine": 68,
+   "endLine": 91,
+   "terms": [
+    "rather",
+    "directly",
+    "example",
+    "would",
+    "than",
+    "through"
+   ],
+   "blobOid": "411233bc393b68e3ef0497c6043727180105d9b3",
+   "snippet": [
+    "                    reader.peek() != JsonToken.END_DOCUMENT",
+    "                } catch (e: MalformedJsonException) {",
+    "                    // Only malformed trailing bytes count as trailing content. A read failure is",
+    "                    // not a verdict about the file, so it falls through to the outer handler and",
+    "                    // is reported as an error rather than being swallowed as a passing warning.",
+    "                    true",
+    "                }",
+    "",
+    "                if (hasTrailingContent) {",
+    "                    warnings.add(",
+    "                        \"unexpected content after the root value\" +",
+    "                            \" - the engine reads the first value and silently ignores the rest\"",
+    "                    )",
+    "                }",
+    "            }",
+    "            AssetInspection(null, warnings)",
+    "        } catch (e: Exception) {",
+    "            AssetInspection(e.message ?: e.javaClass.simpleName, warnings)",
+    "        }",
+    "    }",
+    "",
+    "    /**",
+    "     * Walk the whole token stream. Reading every token is what proves the document parses;",
+    "     * tracking the names seen per object is what surfaces duplicate keys."
+   ]
+  },
+  {
+   "path": "config/groovy/util.groovy",
+   "startLine": 335,
+   "endLine": 349,
+   "terms": [
+    "example",
+    "would",
+    "than",
+    "through",
+    "some",
+    "being"
+   ],
+   "blobOid": "5b2794c70bc146d7619f5ab7d6365a4294cb5c00",
+   "snippet": [
+    "    ",
+    "    *NOTE*: On UNIX platforms (MacOS and Linux), the wildcard arguments must be escaped with single quotes e.g. groovyw module get '*'.",
+    "    ",
+    "    Example: 'groovyw module recurse GooeysQuests Sample' - would retrieve those modules plus their dependencies as source",
+    "    Example: 'groovyw lib list' - would list library projects compatible with being embedded in a Terasology workspace",
+    "    Example: 'groovyw module createDependencyDotFile JoshariasSurvival' - would create a dot file with JS' dependencies and all their dependencies - if locally available",
+    "    ",
+    "    *NOTE*: Item names are case sensitive. If you add items then `gradlew idea` or similar may be needed to refresh your IDE",
+    "    ",
+    "    If you omit further arguments beyond the sub-command you'll be prompted for details",
+    "    ",
+    "    For advanced usage see project documentation. For instance you can provide an alternative GitHub home",
+    "    A gradle.properties file (one exists under '/templates' in an engine workspace) can provide such overrides",
+    "    \"\"\".stripIndent())",
+    "}"
+   ]
+  }
+ ]
+}

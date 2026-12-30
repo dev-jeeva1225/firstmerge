@@ -1,0 +1,115 @@
+{
+ "schemaVersion": 1,
+ "kind": "keyword",
+ "repo": "adobe/react-spectrum",
+ "issue": 5231,
+ "title": "Ability to style the Popover overlay",
+ "commitSha": "5b5b089cd856dbf76a2b893fb75a588fb381838c",
+ "createdAt": "2026-12-30T17:53:28.263789Z",
+ "files": [
+  {
+   "path": "packages/react-aria/src/overlays/usePopover.ts",
+   "startLine": 40,
+   "endLine": 63,
+   "terms": [
+    "interact",
+    "useful",
+    "way",
+    "modal",
+    "outside",
+    "popover"
+   ],
+   "blobOid": "16d7db2a0de014c5aad979fa5f2fa803c3aeea1b",
+   "snippet": [
+    "   * and hiding elements from assistive technologies instead of the popoverRef.",
+    "   */",
+    "  groupRef?: RefObject<Element | null>;",
+    "  /**",
+    "   * Whether the popover is non-modal, i.e. elements outside the popover may be",
+    "   * interacted with by assistive technologies.",
+    "   *",
+    "   * Most popovers should not use this option as it may negatively impact the screen",
+    "   * reader experience. Only use with components such as combobox, which are designed",
+    "   * to handle this situation carefully.",
+    "   */",
+    "  isNonModal?: boolean;",
+    "  /**",
+    "   * Whether pressing the escape key to close the popover should be disabled.",
+    "   *",
+    "   * Most popovers should not use this option. When set to true, an alternative",
+    "   * way to close the popover with a keyboard must be provided.",
+    "   *",
+    "   * @default false",
+    "   */",
+    "  isKeyboardDismissDisabled?: boolean;",
+    "  /**",
+    "   * When user interacts with the argument element outside of the popover ref,",
+    "   * return true if onClose should be called. This gives you a chance to filter"
+   ]
+  },
+  {
+   "path": "packages/react-aria/src/overlays/useOverlay.ts",
+   "startLine": 149,
+   "endLine": 172,
+   "terms": [
+    "interact",
+    "clicking",
+    "due",
+    "still",
+    "outside",
+    "already"
+   ],
+   "blobOid": "1f2f476f4f857f5a5fe78caec65b9e79d1972f5c",
+   "snippet": [
+    "    isDisabled: !shouldCloseOnBlur,",
+    "    onBlurWithin: e => {",
+    "      // Do not close if relatedTarget is null, which means focus is lost to the body.",
+    "      // That can happen when switching tabs, or due to a VoiceOver/Chrome bug with Control+Option+Arrow navigation.",
+    "      // Clicking on the body to close the overlay should already be handled by useInteractOutside.",
+    "      // https://github.com/adobe/react-spectrum/issues/4130",
+    "      // https://github.com/adobe/react-spectrum/issues/4922",
+    "      //",
+    "      // If focus is moving into a child focus scope (e.g. menu inside a dialog),",
+    "      // do not close the outer overlay. At this point, the active scope should",
+    "      // still be the outer overlay, since blur events run before focus.",
+    "      if (!e.relatedTarget || isElementInChildOfActiveScope(e.relatedTarget)) {",
+    "        return;",
+    "      }",
+    "",
+    "      if (",
+    "        !shouldCloseOnInteractOutside ||",
+    "        shouldCloseOnInteractOutside(e.relatedTarget as Element)",
+    "      ) {",
+    "        onClose?.();",
+    "      }",
+    "    }",
+    "  });",
+    ""
+   ]
+  },
+  {
+   "path": "packages/react-aria-components/stories/Modal.stories.tsx",
+   "startLine": 264,
+   "endLine": 271,
+   "terms": [
+    "modaloverlay",
+    "able",
+    "clicking",
+    "zindex",
+    "modal",
+    "outside"
+   ],
+   "blobOid": "52d3c58d4e06f6998778031b1ca32697b08e9e3f",
+   "snippet": [
+    "export const DateRangePickerInsideModalStory = {",
+    "  render: () => <DateRangePickerInsideModal />,",
+    "  parameters: {",
+    "    description: {",
+    "      data: 'Open the Modal, then open the DateRangePicker and select a start date. Clicking outside the Modal should close the picker but keep the Modal open.'",
+    "    }",
+    "  }",
+    "};"
+   ]
+  }
+ ]
+}
