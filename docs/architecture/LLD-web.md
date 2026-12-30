@@ -618,7 +618,7 @@ Six toggle buttons in a group labelled "What do you know?". Each has `aria-press
   - **Best issue exists:** "BEST MATCH FOR YOU" card (tilts towards the mouse, border beam) with three reasons: stack match, reply time and merge rate (or "too few newcomer PRs"), "Nobody has claimed it · N comments · updated X". The primary action:
     - With a full tour or keyword page: "Understand this issue" → Understand, with a note on which kind it is and "Or open it on GitHub".
     - With neither: "Start on this issue" → Build, with "No code tour for this issue yet…" and "Read it on GitHub" as a side link (D34).
-  - **No issues:** "NO ISSUES". **All claimed:** "ALL CLAIMED" ("Claims expire after 21 days without activity").
+  - **No issues:** "NO ISSUES". **All claimed:** "ALL CLAIMED" ("Someone is assigned, has an open PR or asked to work on each one.").
 - **More in this repo:** every other issue of the repo, claimed ones included, 5 a page (`PAGE_SIZE`), local state keyed by repo. Each links to Understand if it has any tour, else Build (a claimed issue always goes to Build, because `tourOf` returns `null` for it). Tags: `#n`, claimed/unclaimed, "guided tour" for full tours. Same pager pattern as the list.
 - **Announcement:** a `sr-only` `role="status"` line, such as "owner/repo: best issue #12, title", instead of a live region over the whole panel (D15 review).
 

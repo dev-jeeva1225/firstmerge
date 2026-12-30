@@ -31,6 +31,9 @@ public final class Queries {
                     updatedAt
                     labels(first: 10) { nodes { name } }
                     assignees(first: 3) { nodes { login } }
+                    closedByPullRequestsReferences(first: 10) {
+                      nodes { url state author { login } repository { databaseId } }
+                    }
                     comments(last: 15) {
                       totalCount
                       nodes { url createdAt body authorAssociation author { login __typename } }

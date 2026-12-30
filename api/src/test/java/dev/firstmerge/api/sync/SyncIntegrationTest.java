@@ -2,7 +2,9 @@ package dev.firstmerge.api.sync;
 
 import static com.github.tomakehurst.wiremock.client.WireMock.aResponse;
 import static com.github.tomakehurst.wiremock.client.WireMock.containing;
+import static com.github.tomakehurst.wiremock.client.WireMock.matching;
 import static com.github.tomakehurst.wiremock.client.WireMock.matchingJsonPath;
+import static com.github.tomakehurst.wiremock.client.WireMock.postRequestedFor;
 import static com.github.tomakehurst.wiremock.client.WireMock.post;
 import static com.github.tomakehurst.wiremock.client.WireMock.urlEqualTo;
 import static com.github.tomakehurst.wiremock.core.WireMockConfiguration.wireMockConfig;
@@ -103,12 +105,16 @@ class SyncIntegrationTest {
                "stargazerCount": 900, "pushedAt": "2026-12-22T00:00:00Z", "isArchived": false,
                "defaultBranchRef": {"name": "main"},
                "contributingRoot": {"id": "x"}, "contributingGithub": null, "contributingDocs": null,
-               "issues": {"pageInfo": {"hasNextPage": false, "endCursor": null}, "nodes": [%s, %s, %s, %s]}}}}
+               "issues": {"pageInfo": {"hasNextPage": false, "endCursor": null}, "nodes": [%s, %s, %s, %s, %s]}}}}
             """.formatted(
             issue(10, 10, "Return 400 for negative quantity", null, comment("x", "NONE", "Also on Windows", "2026-12-20T00:00:00Z")),
             issue(11, 11, "Assigned\\u0000 issue", "bob", comment("x", "NONE", "ok", "2026-12-20T00:00:00Z")),
             issue(12, 12, "Claimed in a comment", null, comment("carol", "NONE", "Can I work on this?", "2026-12-21T00:00:00Z")),
-            issue(13, 13, "Stale claim", null, comment("dave", "NONE", "Can I work on this?", "2026-10-01T00:00:00Z")));
+            issue(13, 13, "Stale claim", null, comment("dave", "NONE", "Can I work on this?", "2026-10-01T00:00:00Z")),
+            issue(14, 14, "Open PR", null, "").replaceFirst("\\{", """
+                    {"closedByPullRequestsReferences": {"nodes": [{"url": "https://github.com/acme/shop/pull/90",
+                     "state": "OPEN", "author": {"login": "erin"}, "repository": {"databaseId": 1001}}]},
+                    """));
 
     static final String PRS = """
             {"data": {"rateLimit": {"remaining": 4890, "resetAt": "2026-12-23T01:00:00Z"},
@@ -143,7 +149,13 @@ class SyncIntegrationTest {
         assertThat(result.status()).isEqualTo("OK");
 
         var claimed = jdbc.sql("SELECT number FROM issue WHERE claimed ORDER BY number").query(Integer.class).list();
-        assertThat(claimed).containsExactly(11, 12);
+        assertThat(claimed).containsExactly(11, 12, 14);
+        assertThat(jdbc.sql("SELECT claim_evidence FROM issue WHERE number = 14").query(String.class).single())
+                .isEqualTo("https://github.com/acme/shop/pull/90");
+        // The mapper reads a missing field as "no PR", so the query itself must ask for it.
+        gh.verify(postRequestedFor(urlEqualTo("/graphql")).withRequestBody(matchingJsonPath("$.query", matching(
+                "(?s).*closedByPullRequestsReferences\\(first: 10\\) \\{\\s*"
+                        + "nodes \\{ url state author \\{ login } repository \\{ databaseId } }.*"))));
         assertThat(jdbc.sql("SELECT count(*) FROM pr_history").query(Long.class).single())
                 .as("bot PR skipped").isEqualTo(5L);
         assertThat(jdbc.sql("SELECT newcomer_pr_count FROM repo_health").query(Integer.class).single()).isEqualTo(3);
@@ -165,7 +177,7 @@ class SyncIntegrationTest {
 
         // Second run is idempotent: same rows, no duplicates.
         sync.syncAll(List.of(SHOP));
-        assertThat(jdbc.sql("SELECT count(*) FROM issue").query(Long.class).single()).isEqualTo(4L);
+        assertThat(jdbc.sql("SELECT count(*) FROM issue").query(Long.class).single()).isEqualTo(5L);
         // A NUL in GitHub's text (first production sync, mattermost) is dropped, not a failed repo.
         assertThat(jdbc.sql("SELECT title FROM issue WHERE number = 11").query(String.class).single())
                 .isEqualTo("Assigned issue");
@@ -273,13 +285,13 @@ class SyncIntegrationTest {
         assertThat(repo.path("fullName").asString()).isEqualTo("acme/shop");
         assertThat(repo.path("newcomerMergeRate").asDouble()).isEqualTo(0.8);
         var issues = repo.path("issues");
-        assertThat(issues.size()).isEqualTo(4);
+        assertThat(issues.size()).isEqualTo(5);
         long claimed = 0;
         for (var issue : issues) {
             claimed += issue.path("claimed").asBoolean() ? 1 : 0;
             assertThat(issue.has("claimedBy")).as("no claimer logins in public files").isFalse();
         }
-        assertThat(claimed).isEqualTo(2);
+        assertThat(claimed).isEqualTo(3);
         assertThat(issues.get(0).path("claimed").asBoolean()).as("unclaimed first").isFalse();
         try (var files = java.nio.file.Files.list(dir)) {
             assertThat(files.map(f -> f.getFileName().toString()).toList())

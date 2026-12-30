@@ -3,6 +3,7 @@ package dev.firstmerge.api.sync;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import dev.firstmerge.api.catalog.Records.Comment;
+import dev.firstmerge.api.catalog.Records.LinkedPr;
 import java.time.Duration;
 import java.time.Instant;
 import java.util.List;
@@ -22,10 +23,20 @@ class ClaimDetectorTest {
 
     @Test
     void assigneeAlwaysClaims() {
-        var claim = detector.detect("bob", List.of(), NOW);
+        var claim = detector.detect("bob", null, List.of(), NOW);
         assertThat(claim.claimed()).isTrue();
         assertThat(claim.by()).isEqualTo("bob");
         assertThat(claim.evidence()).isEqualTo("assignee");
+    }
+
+    @Test
+    void anOpenPrThatClosesTheIssueClaims() {
+        var pr = new LinkedPr("https://github.com/a/b/pull/9", "erin");
+        var claim = detector.detect(null, pr, List.of(by("carol", "Can I work on this?", 2)), NOW);
+        assertThat(claim.claimed()).isTrue();
+        assertThat(claim.by()).isEqualTo("erin");
+        assertThat(claim.evidence()).isEqualTo("https://github.com/a/b/pull/9");
+        assertThat(detector.detect("bob", pr, List.of(), NOW).evidence()).as("assignee first").isEqualTo("assignee");
     }
 
     @ParameterizedTest
@@ -47,7 +58,7 @@ class ClaimDetectorTest {
         "I'd like to try to fix this"
     })
     void recentClaimCommentsClaim(String body) {
-        var claim = detector.detect(null, List.of(by("carol", body, 2)), NOW);
+        var claim = detector.detect(null, null, List.of(by("carol", body, 2)), NOW);
         assertThat(claim.claimed()).as(body).isTrue();
         assertThat(claim.by()).isEqualTo("carol");
     }
@@ -65,24 +76,24 @@ class ClaimDetectorTest {
         "Let me try it again on main"
     })
     void ordinaryCommentsDoNotClaim(String body) {
-        assertThat(detector.detect(null, List.of(by("carol", body, 2)), NOW).claimed()).as(body).isFalse();
+        assertThat(detector.detect(null, null, List.of(by("carol", body, 2)), NOW).claimed()).as(body).isFalse();
     }
 
     @Test
     void oldClaimsExpire() {
-        assertThat(detector.detect(null, List.of(by("carol", "Can I work on this?", 40)), NOW).claimed()).isFalse();
+        assertThat(detector.detect(null, null, List.of(by("carol", "Can I work on this?", 40)), NOW).claimed()).isFalse();
     }
 
     @Test
     void maintainerAndBotCommentsAreIgnored() {
         var maintainer = new Comment("u", NOW.minus(Duration.ofDays(1)), "I'll take this", "maint", true, false);
         var bot = new Comment("u", NOW.minus(Duration.ofDays(1)), "/assign", "bot", false, true);
-        assertThat(detector.detect(null, List.of(maintainer, bot), NOW).claimed()).isFalse();
+        assertThat(detector.detect(null, null, List.of(maintainer, bot), NOW).claimed()).isFalse();
     }
 
     @Test
     void latestClaimantWins() {
-        var claim = detector.detect(null,
+        var claim = detector.detect(null, null,
                 List.of(by("carol", "Can I work on this?", 10), by("dave", "Can I take this?", 3)), NOW);
         assertThat(claim.by()).isEqualTo("dave");
     }

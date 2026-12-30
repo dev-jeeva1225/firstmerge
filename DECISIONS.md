@@ -749,3 +749,17 @@ Each entry: what we chose, why, what else we considered, and how to say it in an
 - **Why:** at launch no tours existed, so every card sent people straight to GitHub and skipped Understand, Build and Merge. Even with Briefs running, a new issue waits a few hours for its page. Claiming, the checklist and PR tracking do not need a tour, so the journey can go on.
 - **Alternatives:** hide issues without a tour (most of the catalogue would vanish); build tours on demand (an LLM call per visitor breaks the zero-cost design, D11).
 - **Interview:** "Missing AI output should degrade the experience, not end it. Without a tour you still get the claim template, the checklist and PR tracking; the tour is an extra, not a gate."
+
+## D35. An open PR that closes an issue claims it
+
+- **What:** the sync asks GitHub, for each open beginner issue, which PRs will close it (`closedByPullRequestsReferences`). An open PR in the same repo, drafts included, marks the issue as claimed. An assignee still comes first, and a claim comment last.
+- **Why:** while looking for issues to work on with FirstMerge itself, two of the first four checked already had an open PR (`apache/druid#9285`, `dry-python/returns#1920`), but the catalogue showed them as free. In the 40 best-ranked repos on 2026-12-30, 130 of 646 issues shown as free (20%) had one. The first version read only assignees and comments, and many people open a PR without either.
+- **What does not count:** merged and closed PRs, PRs inside a fork (GitHub returns those too), and PRs that only mention the issue.
+- **No expiry:** a comment claim expires after 21 days, but an open PR counts at any age. A second PR next to an open one is likely to be wasted work, even if the first is slow.
+- **Cost:** no extra requests. The issue query cost 2 points before and after on 8 repos, including the busiest ones.
+- **Alternatives:**
+  - Cross-reference events in the timeline: they include every mention, so many free issues would be hidden.
+  - Search for PRs per issue: thousands of extra requests per sync.
+  - Expire old PRs: frees issues behind abandoned PRs, but needs a guess about when a PR is dead. A maintainer who closes the PR frees the issue at the next sync.
+- **Trade-off:** issues behind an abandoned open PR stay hidden, and a PR that does not use a closing keyword or a manual link is missed.
+- **Interview:** "I used my own product to find an issue to fix, and half of the first ones I checked were already taken. GitHub knows which PRs will close an issue, so one more field in a query I already ran removed them: a fifth of the issues we showed as free in the best repos, at no extra cost."

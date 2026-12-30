@@ -198,7 +198,7 @@ A new review usually waits for the next sync, scheduled every 4 hours, to get an
 
 ## 10. Honest states and edge cases
 
-- **Claimed issue:** shown as "claimed", never suggested as the best match. An issue is claimed when it has an assignee, or when a non-maintainer, non-bot comment from the last 21 days says something like "can I work on this" or "/assign". Comment claims older than 21 days expire; an assignee always counts.
+- **Claimed issue:** shown as "claimed", never suggested as the best match. An issue is claimed when it has an assignee, when an open PR in the repo will close it, or when a non-maintainer, non-bot comment from the last 21 days says something like "can I work on this" or "/assign". Comment claims older than 21 days expire; an assignee or an open PR always counts.
 - **Repo closed to outsiders:** shown dimmed, with no issues and the reason.
 - **No tour:** the journey continues to Build (see above).
 - **Tour fails the checks:** it is dropped, never shown. A good older tour stays until a new one replaces it.
