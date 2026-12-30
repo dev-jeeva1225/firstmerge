@@ -177,7 +177,7 @@ function Panel({ repo, stacks, tours }: Props & { repo: Repo }) {
         <Card ribbon="ALL CLAIMED" muted>
           <p className="font-mono text-[12.5px] text-soft">{repo.fullName}</p>
           <h2 className="mt-1 text-base font-bold">Every beginner issue here is taken right now.</h2>
-          <p className="mt-2 text-[13px] text-mute">Claims expire after 21 days without activity. Try another repo.</p>
+          <p className="mt-2 text-[13px] text-mute">Someone is assigned, has an open PR or asked to work on each one. Try another repo.</p>
         </Card>
       )}
       {others.length > 0 && <MoreIssues key={repo.fullName} repo={repo} issues={others} tourFor={tourFor} />}

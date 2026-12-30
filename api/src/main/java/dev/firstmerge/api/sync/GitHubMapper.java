@@ -3,6 +3,7 @@ package dev.firstmerge.api.sync;
 import dev.firstmerge.api.catalog.Records.Claim;
 import dev.firstmerge.api.catalog.Records.Comment;
 import dev.firstmerge.api.catalog.Records.Issue;
+import dev.firstmerge.api.catalog.Records.LinkedPr;
 import dev.firstmerge.api.catalog.Records.PullRequest;
 import dev.firstmerge.api.catalog.Records.Repo;
 import dev.firstmerge.api.catalog.Records.SeedRepo;
@@ -47,7 +48,7 @@ final class GitHubMapper {
         String assignee = assignees.isArray() && !assignees.isEmpty() ? assignees.get(0).path("login").asString() : null;
         List<Comment> comments = new ArrayList<>();
         n.path("comments").path("nodes").forEach(c -> comments.add(comment(c)));
-        Claim claim = claims.detect(assignee, comments, now);
+        Claim claim = claims.detect(assignee, openPr(n, repoId), comments, now);
         String body = text(n, "body");
         return new Issue(
                 n.path("databaseId").asLong(),
@@ -61,6 +62,20 @@ final class GitHubMapper {
                 n.path("comments").path("totalCount").asInt(),
                 time(n, "createdAt"),
                 time(n, "updatedAt"));
+    }
+
+    /**
+     * The first open PR that will close this issue, or null. GitHub also returns merged PRs and PRs
+     * inside forks here: a fork's own PR never reaches this repo, so neither kind counts.
+     */
+    private static LinkedPr openPr(JsonNode issue, long repoId) {
+        for (JsonNode pr : issue.path("closedByPullRequestsReferences").path("nodes")) {
+            if ("OPEN".equals(pr.path("state").asString(""))
+                    && pr.path("repository").path("databaseId").asLong(-1) == repoId) {
+                return new LinkedPr(text(pr, "url"), text(pr.path("author"), "login"));
+            }
+        }
+        return null;
     }
 
     /** Empty for bot-authored PRs and PRs whose author account was deleted. */

@@ -138,7 +138,7 @@ All code is under `api/src/main/java/dev/firstmerge/api/`.
 | `auth` | `UserDao` | Upsert `app_user` on sign-in; delete user and every session |
 | `catalog` | `CatalogDao` | All catalogue SQL: sync writes, health writes, `sync_run`, catalogue reads, the export query |
 | `catalog` | `ExportJob` | Job `export`: writes `catalog.json` and `profiles/<login>.json` |
-| `catalog` | `Records` | Plain records: `SeedRepo`, `Repo`, `Comment`, `Claim`, `Issue`, `PullRequest`, `Health` |
+| `catalog` | `Records` | Plain records: `SeedRepo`, `Repo`, `Comment`, `LinkedPr`, `Claim`, `Issue`, `PullRequest`, `Health` |
 | `config` | `AppConfig` | Enables `FirstMergeProperties`; provides a UTC `Clock` bean |
 | `config` | `FirstMergeProperties` | Typed `firstmerge.*` settings with defaults (`github`, `sync`, `health`, `auth`) |
 | `config` | `ProductionSettings` | Under `prod`, refuses to start on unsafe settings (D31) |
@@ -158,7 +158,7 @@ All code is under `api/src/main/java/dev/firstmerge/api/`.
 | `sync` | `SyncJob` | Job `sync`: loads opt-outs, marks opted-out repos, runs the sync, sets the exit code |
 | `sync` | `SyncService` | One sync run over all seed repos: issues, PRs, prior contributors, health |
 | `sync` | `GitHubMapper` | Pure mapping from GraphQL JSON to records; bot and insider detection |
-| `sync` | `ClaimDetector` | Rule-based claim detection (assignee or claim phrase within the TTL) |
+| `sync` | `ClaimDetector` | Rule-based claim detection (assignee, open PR that closes the issue, or claim phrase within the TTL) |
 | `sync` | `SeedRepos` | Reads and validates `data/repos.json` |
 | `sync` | `OptOuts` | Parses `data/opt-out.txt` (`owner/name` or `owner/*`) |
 | `track` | `TrackController` | `/api/me/prs` endpoints; maps `TrackException` to ProblemDetail |
@@ -383,7 +383,7 @@ Dotted lines are logical links with no foreign key:
 | `repo` | Sync (`CatalogDao.upsertRepo`, `markOptedOut`, `deactivateReposNotIn`, `saveHealth` sets `closed_to_outsiders`) | Catalogue API, export, tracking (`TrackService.listedRepo`, `TrackedPrDao` opt-out checks) | `id` is GitHub's `databaseId`. `active` is false when archived or not in the seed list the run used. That list has opted-out repos removed, so an opted-out repo also becomes inactive; it turns active again at its next sync after the opt-out line is removed. `opted_out` comes from `data/opt-out.txt`. `prs_synced_until` is the incremental PR cursor |
 | `pr_history` | Sync (`upsertPullRequests`) | `HealthScorer`, prior-contributor check | One row per PR, no bot PRs. `author_is_insider` = GitHub association OWNER, MEMBER or COLLABORATOR. `first_maintainer_reply_at` is set once and kept (`COALESCE` in the upsert) |
 | `repo_health` | Sync (`saveHealth`) | Catalogue API, export | One row per repo. `newcomer_pr_count` stores the number of **decided** newcomer PRs in the window (see section 7) |
-| `issue` | Sync (`replaceOpenIssues`) | Catalogue API, export | Open beginner issues only. Upserted as `OPEN`; issues not seen in a complete fetch become `CLOSED`. `body_excerpt` is the first 600 characters. `claim_evidence` is a comment URL or `assignee` |
+| `issue` | Sync (`replaceOpenIssues`) | Catalogue API, export | Open beginner issues only. Upserted as `OPEN`; issues not seen in a complete fetch become `CLOSED`. `body_excerpt` is the first 600 characters. `claim_evidence` is a comment URL, a PR URL or `assignee` |
 | `brief` | Nothing in the current code | Nothing in the current code | Created in V1. Briefs are stored as static JSON on the `data` branch instead (D19) |
 | `prior_contributor` | Sync (`savePriorContributors`) | `HealthScorer` (through `CatalogDao.priorContributors`), `CatalogDao.uncheckedOutsideAuthors` | Cache: did this outside author merge a PR in this repo before their first stored PR? Checked once per author and repo |
 | `sync_run` | Sync (`startRun`, `finishRun`) | Monitoring by hand | Status `RUNNING`, `OK`, `PARTIAL` or `FAILED`; GraphQL points left |
@@ -532,6 +532,7 @@ The query string is built by concatenation, but only from validated logins, date
 | Repository | `databaseId`, `nameWithOwner`, `description`, `stargazerCount`, `pushedAt` (as `last_activity_at`), `isArchived`, default branch name, whether `CONTRIBUTING.md` exists at the root, `.github/` or `docs/` |
 | Issue | `databaseId`, `number`, `title`, first 600 characters of `body`, up to 10 labels, first assignee, comment total, `createdAt`, `updatedAt`, and the claim result |
 | Issue comments | The last 15 are read for claim detection and **not stored**, except the URL of the winning claim comment and its author in `claimed_by` |
+| Linked PRs | The first 10 that will close the issue are read for claim detection and **not stored**, except the winning PR's URL and its author in `claimed_by` |
 | Pull request | `number`, author login, insider flag, `createdAt`, `mergedAt`, `closedAt`, first maintainer reply time. Bot PRs and PRs by deleted accounts are skipped |
 
 **Bots** (`GitHubMapper.isBot`): `__typename` is `Bot`, the login ends with `[bot]`, or the login is one of `dependabot`, `renovate`, `github-actions`, `changeset-bot`, `codecov`, `netlify`, `vercel`.
@@ -629,12 +630,13 @@ Code: `sync/ClaimDetector.java`, called from `GitHubMapper.issue` during the syn
 An issue is **claimed** when:
 
 1. It has an assignee (the first of up to 3). Evidence is the string `assignee`, and `claimed_by` is the assignee. Or:
-2. A comment among the last 15 matches the claim pattern, and:
+2. An open PR in the same repo will close it when merged (GitHub's `closedByPullRequestsReferences`, first 10). Evidence is the PR's URL, and `claimed_by` is its author. Merged PRs, closed PRs, PRs inside forks and PRs that only mention the issue do not count. An open PR counts at any age ([D35](../../DECISIONS.md#d35-an-open-pr-that-closes-an-issue-claims-it)). Or:
+3. A comment among the last 15 matches the claim pattern, and:
    - its author is not an insider (OWNER, MEMBER, COLLABORATOR);
    - its author is not a bot and not a deleted account;
    - it was created within `claim-ttl` (21 days) of now.
 
-If several comments match, the most recent wins. Evidence is that comment's URL. Claims older than 21 days expire, because abandoned claims are common on beginner issues.
+If several comments match, the most recent wins. Evidence is that comment's URL. Comment claims older than 21 days expire, because abandoned claims are common on beginner issues.
 
 ### Phrases
 
@@ -1067,7 +1069,8 @@ Run from `api/` with Docker running:
 | `FirstMergeApplicationTests` | Context starts; migrations create the core tables |
 | `github/GitHubGraphQlClientTest` | Bearer token and rate-limit recording; retries on 5xx; no retry on 401 and no token in the message; low budget; errors without data; primary and `RATE_LIMITED` limits stop without retry; no sleep after the last attempt; refusal without a token |
 | `sync/SyncIntegrationTest` | Full sync against WireMock: issues, claims, history, health, served by `/api/v1`; disappearing issues closed; dropped repos hidden; cursor rules on page caps; low budget gives `PARTIAL`; one failing repo isolated; archived repos hidden; ProblemDetail for bad parameters; export content with claimed issues flagged; opt-out list hides and restores repos; missing repo counted as failed |
-| `sync/ClaimDetectorTest` | Assignee; claim phrases; ordinary comments that must not claim; expiry; insiders and bots ignored; latest claimant wins |
+| `sync/GitHubMapperTest` | Which linked PRs claim an issue: open in the same repo, not merged, closed or in a fork |
+| `sync/ClaimDetectorTest` | Assignee; open PR; claim phrases; ordinary comments that must not claim; expiry; insiders and bots ignored; latest claimant wins |
 | `sync/OptOutsTest` | Repos, owners, comments, case; filtering; malformed line fails; missing file |
 | `health/HealthScorerTest` | Merge rate and reply time; too few PRs gives no score; closed to outsiders; window; open PRs; prior contributors; unanswered PRs |
 | `health/LivenessControllerTest` | `/livez` answers without the database |
@@ -1171,6 +1174,6 @@ These are behaviours in the current code that a new owner should know. None is f
 - **A killed sync process** leaves its `sync_run` row at `RUNNING`; the `finally` block covers exceptions only.
 - **`AuthIntegrationTest.theCatalogueStaysOpen`** only calls `/livez`, not a catalogue endpoint.
 - **A repo with more PR updates than one run can read gets stuck.** If more than `max-pr-pages` × 50 PRs (500 by default) were updated since the cursor, each run rereads the newest ones and never reaches the older ones (section 6). The comment in `SyncService` says they are fetched next time, which is not what happens.
-- **Claim detection has no eval.** The `evals` skill and the `ClaimDetector` Javadoc mention one, but no dataset or result exists.
+- **Claim detection has no eval.** The `evals` skill mentions one, but no dataset or result exists.
 - **GitHub retries also run inside web requests.** Adding or refreshing a tracked PR uses the same client as the jobs. On a secondary rate limit it sleeps 60 s (up to 300 s with `Retry-After`) between attempts, up to twice. That can exceed the 120 s Vercel waits for a response (D31).
 - **Repo renames are not handled.** If GitHub's name differs from `repos.json`, even in case, a complete sync updates the repo and then deactivates it. Refreshing a tracked PR in a renamed repo creates a second row and leaves the old one stale. Update `repos.json` after a rename.

@@ -2,6 +2,7 @@ package dev.firstmerge.api.sync;
 
 import dev.firstmerge.api.catalog.Records.Claim;
 import dev.firstmerge.api.catalog.Records.Comment;
+import dev.firstmerge.api.catalog.Records.LinkedPr;
 import java.time.Duration;
 import java.time.Instant;
 import java.util.Comparator;
@@ -11,10 +12,10 @@ import java.util.regex.Pattern;
 /**
  * Decides whether someone already took an issue (v0, rule-based).
  *
- * <p>An issue is claimed when it has an assignee, or when a non-maintainer, non-bot comment
- * within the claim TTL says they are taking it. Claims older than the TTL expire: abandoned
- * claims are common on beginner issues. Precision and recall are measured in the evals
- * (PLAN.md section 6).
+ * <p>An issue is claimed when it has an assignee, when an open PR will close it (D35), or when a
+ * non-maintainer, non-bot comment within the claim TTL says they are taking it. Comment claims
+ * older than the TTL expire: abandoned claims are common on beginner issues. An open PR counts at
+ * any age, and stops counting when it is closed.
  */
 public final class ClaimDetector {
 
@@ -48,9 +49,12 @@ public final class ClaimDetector {
         this.ttl = ttl;
     }
 
-    public Claim detect(String assignee, List<Comment> comments, Instant now) {
+    public Claim detect(String assignee, LinkedPr openPr, List<Comment> comments, Instant now) {
         if (assignee != null && !assignee.isBlank()) {
             return new Claim(true, assignee, "assignee");
+        }
+        if (openPr != null) {
+            return new Claim(true, openPr.author(), openPr.url());
         }
         Instant cutoff = now.minus(ttl);
         return comments.stream()

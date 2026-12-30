@@ -31,6 +31,9 @@ public final class Records {
 
     public record Comment(String url, Instant createdAt, String body, String author, boolean insider, boolean bot) {}
 
+    /** An open PR in the issue's own repo that will close the issue when it merges. */
+    public record LinkedPr(String url, String author) {}
+
     public record Claim(boolean claimed, String by, String evidence) {
         public static final Claim NONE = new Claim(false, null, null);
     }
