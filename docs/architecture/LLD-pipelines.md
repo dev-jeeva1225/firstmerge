@@ -141,7 +141,7 @@ Steps, in order:
 2. **`astral-sh/setup-uv`** (pinned by SHA), then `uv sync --locked` in `ai/`.
 3. **Get the catalogue.**
    - On `workflow_run`: `actions/download-artifact@v8` downloads artifact `catalog` from the triggering run id, with `github.token`.
-   - On manual dispatch: copies the committed `web/public/data/catalog.json`, a 60-repo sample. Against a filled `data` branch this makes most stored pages look gone (see [section 14](#14-operating-it)).
+   - On manual dispatch: downloads the `catalog` artifact of the newest successful Sync run on `main`, as Deploy does. It fails, with the store unchanged, when there is none or it has expired (2 days). It never uses the committed `web/public/data/catalog.json`: that is a 60-repo sample, so pruning would treat most stored pages as gone.
 4. **Check out the brief store.** `git ls-remote --exit-code --heads <repo> data`:
    - exit 0: shallow clone of `data` into `$RUNNER_TEMP/store`;
    - exit 2 (no branch yet): `git init -b data`, an empty store;
@@ -756,7 +756,7 @@ The settings also deny reading `.env` files and `*.pem`, `git push origin main`,
 | Task | How | Reference |
 |---|---|---|
 | Turn a job on or off | Settings → Secrets and variables → Actions → Variables: set `<NAME>_ENABLED` to `true`, or anything else to stop it. Turn on in order: Sync, Briefs, Deploy, then the rest. | [`../DEPLOY.md`](../DEPLOY.md) "Turning it on" |
-| Run a job now | Actions → the workflow → Run workflow. Briefs and Reviews accept `max_new` and `dry_run`. **Do not start Briefs by hand once the `data` branch is filled:** a manual run reads the committed 60-repo sample, so most stored pages look gone. The batch stops with an error when that is more than half of them, and deletes them when it is less. To rebuild briefs, run Sync; Briefs follows it. | this file, section 2 |
+| Run a job now | Actions → the workflow → Run workflow. Briefs and Reviews accept `max_new` and `dry_run`. A manual Briefs run uses the newest Sync artifact, so it needs a successful Sync from the last 2 days. | this file, section 2 |
 | Rerun a failed job | Actions → the failed run → Re-run jobs. A failed Sync publishes nothing; the site keeps the last good catalogue. | [`../RUNBOOK.md`](../RUNBOOK.md) "Where to look" |
 | Publish the site without new data | Run Deploy by hand. It uses the newest successful Sync artifact; artifacts expire after 2 days, after which Deploy fails until Sync runs again. | section 4 |
 | React to an uptime issue | Read the failed row and follow the runbook entry. The issue closes itself on the next passing run. | [`../RUNBOOK.md`](../RUNBOOK.md) "The uptime issue says…" |
