@@ -35,7 +35,7 @@ Read `PLAN.md` (scope, architecture, phases, production at ₹0) and `DECISIONS.
 | `evals/` | Datasets (`dev`, `holdout`) and `results/` reports |
 | `prototype/` | Static UI prototypes (v2 = `index.html`), the visual target |
 | `scripts/` | `backup.sh` and `restore.sh` for the nightly encrypted database backup (D29) |
-| `docs/` | `RUNBOOK.md`: what to do when the uptime check or a job fails, and how to restore. `ACCESSIBILITY.md`: what was checked and what is open. `DEPLOY.md`: going live (D31) |
+| `docs/` | The handbook: `README.md` (index and reading order), `PRODUCT.md`, `DEVELOPMENT.md`, and `architecture/` (HLD, LLDs for api, ai, web and pipelines, DESIGN-DECISIONS). A change in behaviour updates the matching document in the same PR. `RUNBOOK.md`: what to do when the uptime check or a job fails, and how to restore. `ACCESSIBILITY.md`: what was checked and what is open. `DEPLOY.md`: going live (D31) |
 | `loadtest/` | k6 load test of the API image under Render free's limits; `results/` feeds the README (D30) |
 | `render.yaml` | Render Blueprint for the API (D31) |
 | `.claude/` | Agent setup: `settings.json` (permissions, hooks), `hooks/`, `skills/`, `agents/` |

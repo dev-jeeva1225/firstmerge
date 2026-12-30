@@ -262,7 +262,7 @@ Each entry: what we chose, why, what else we considered, and how to say it in an
   - A dropped brief (failed citations or no-patch check) is recorded as failed and never stored. A good older brief stays shown until a new one replaces it.
   - A provider outage records nothing, so the issue is tried again next run. Two outages in a row stop the run early, so a dead quota does not burn 45 minutes.
   - Briefs for issues that leave the catalogue (closed, or the repo dropped) are deleted. Claimed issues keep theirs, since a claim can lapse.
-  - The index is saved after every brief, so a killed run keeps its work. A failed run pushes nothing.
+  - The index is saved after every brief, so a killed run keeps its work. A failed run pushes nothing. (Updated later: the workflow now commits on any run that was not cancelled, so a run that fails part-way still keeps the briefs that passed every check. See `briefs.yml`.)
 - **Not a trigger:** issue edits. `updatedAt` also moves on every comment ("can I take this?"), so rebuilding on it would spend the quota on unchanged briefs.
 - **Security:**
   - The job only runs on `workflow_run` from Sync or manual dispatch, never on pull requests, so secrets never meet untrusted code.
@@ -693,7 +693,7 @@ Each entry: what we chose, why, what else we considered, and how to say it in an
     - nothing is deleted unless the new deployment is in the list;
     - the token goes to curl on stdin.
   - **Secrets were set for the whole job,** within reach of `npm ci` and `uv sync` install scripts. Each secret is now set only on the step that uses it.
-  - **The catalogue could come from a Sync run on any branch.** It is now pinned to `main`. `docs/DEPLOY.md` adds a ruleset so only Actions writes the `data` branch.
+  - **The catalogue could come from a Sync run on any branch.** It is now pinned to `main`. `docs/DEPLOY.md` adds a ruleset so only Actions writes the `data` branch. (Updated later: personal repositories may not offer a GitHub Actions bypass, so the ruleset as set up restricts deletions and blocks force pushes only. Anyone with write access can still push to `data`; see `docs/DEPLOY.md`.)
   - **The localhost check missed some forms.** It now covers multi-host JDBC URLs, a missing host (which pgjdbc reads as localhost), all of 127.0.0.0/8 and 0.0.0.0.
   - **"Within 5 hours" was a best case.** The privacy page now says "usually", and says the owner is alerted if a data job fails.
 - **Interview:** "Anonymous traffic is static files on a CDN; only signed-in actions reach a sleeping free server, through a same-origin rewrite. I build the site in Actions instead of git-triggered builds because public profiles are user data, and git history would outlive a deletion. The server refuses to start on a localhost setting, so a missing secret is a failed deploy, not a silent bug."

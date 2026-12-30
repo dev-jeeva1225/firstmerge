@@ -61,7 +61,7 @@ Keep the client id and secret for Render only. They are not GitHub secrets.
    | `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET` | from step 3 |
    | `GITHUB_TOKEN` | the token from step 2 |
 
-3. Wait for the first deploy. Then `https://<service>.onrender.com/livez` answers `{"status":"UP"}`.
+3. Wait for the first deploy. Then `https://<service>.onrender.com/livez` answers `{"status":"ok"}`.
    - The server refuses to start with a missing or localhost setting, and the log names it.
    - The first start also creates the tables (Flyway).
 
@@ -100,10 +100,12 @@ The `data` branch feeds the live site. The Briefs job only adds commits to it wi
 
 Set each repository variable to `true`, in this order, and wait for each check.
 
-1. `SYNC_ENABLED`, then run Sync by hand (Actions → Sync → Run workflow). It takes 10–20 minutes the first time.
+1. `SYNC_ENABLED`, then run Sync by hand (Actions → Sync → Run workflow). The first run takes about 2 hours for 315 repos; later runs take 30–40 minutes.
 2. `BRIEFS_ENABLED`. Briefs then runs after each sync.
 3. `DEPLOY_ENABLED`, then run Deploy by hand. It ends by checking the live site.
 4. `REVIEWS_ENABLED`, `BACKUP_ENABLED`, `UPTIME_ENABLED`.
+
+Optional: `PG_VERSION` (default `17`) sets the `pg_dump` major version the Backup job uses. It must match the Neon project's Postgres version.
 
 ## Checks after the first deploy
 
