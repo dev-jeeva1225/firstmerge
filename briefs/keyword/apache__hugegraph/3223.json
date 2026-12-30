@@ -4,8 +4,8 @@
  "repo": "apache/hugegraph",
  "issue": 3223,
  "title": "[Rust roadmap] OLTP and storage workload baselines plus rolling-upgrade/rollback requirements for HStore and PD",
- "commitSha": "b1ff9e470311c6120a4bbcbdaf1372d88a8b8383",
- "createdAt": "2026-12-29T13:21:59.860036Z",
+ "commitSha": "8c879da1b0eab7f8ba53bae3366a88efdfdf20a1",
+ "createdAt": "2026-12-30T22:52:22.944930Z",
  "files": [
   {
    "path": "hugegraph-server/hugegraph-test/scripts/gremlin-rest-rocksdb-benchmark.py",
@@ -48,18 +48,58 @@
    ]
   },
   {
+   "path": "hugegraph-store/hg-store-core/src/main/java/org/apache/hugegraph/store/upgrade/GraphIdUpgrade.java",
+   "startLine": 15,
+   "endLine": 38,
+   "terms": [
+    "recorded",
+    "sibling",
+    "against",
+    "replica",
+    "plan",
+    "versions"
+   ],
+   "blobOid": "e3de55eac90373d7ea29152930f1e207db10b4bb",
+   "snippet": [
+    " * limitations under the License.",
+    " */",
+    "package org.apache.hugegraph.store.upgrade;",
+    "",
+    "import static org.apache.hugegraph.store.upgrade.GraphIdPlan.require;",
+    "",
+    "import java.io.IOException;",
+    "import java.nio.file.Files;",
+    "import java.nio.file.LinkOption;",
+    "import java.nio.file.Path;",
+    "import java.util.ArrayList;",
+    "import java.util.Arrays;",
+    "import java.util.HashSet;",
+    "import java.util.List;",
+    "import java.util.Map;",
+    "import java.util.Set;",
+    "import java.util.TreeMap;",
+    "import java.util.stream.Collectors;",
+    "",
+    "import org.apache.hugegraph.pd.grpc.Metapb;",
+    "import org.apache.hugegraph.store.constant.HugeServerTables;",
+    "import org.apache.hugegraph.store.meta.MetadataKeyHelper;",
+    "import org.apache.hugegraph.store.upgrade.GraphIdPlan.Image;",
+    "import org.apache.hugegraph.store.upgrade.GraphIdPlan.Store;"
+   ]
+  },
+  {
    "path": "hugegraph-pd/hg-pd-core/src/main/java/org/apache/hugegraph/pd/raft/RaftEngine.java",
-   "startLine": 151,
-   "endLine": 174,
+   "startLine": 152,
+   "endLine": 175,
    "terms": [
     "acknowledged",
     "replication",
     "published",
     "quorum",
-    "separate",
-    "election"
+    "election",
+    "separate"
    ],
-   "blobOid": "f0f1a36382ff023317deed65abe647474e5dc6ab",
+   "blobOid": "8f600d384143ee2d52e09ca43e8272d47b5ec536",
    "snippet": [
     "        // Snapshot interval",
     "        nodeOptions.setSnapshotIntervalSecs(config.getSnapshotInterval());",
@@ -85,46 +125,6 @@
     "    /**",
     "     * Wire the three raft rpc timeouts from their own options. jraft pings a peer to open a",
     "     * connection, and a candidate does so for every peer while it holds the node lock, so a"
-   ]
-  },
-  {
-   "path": "hugegraph-store/hg-store-core/src/main/java/org/apache/hugegraph/store/PartitionEngine.java",
-   "startLine": 502,
-   "endLine": 525,
-   "terms": [
-    "replication",
-    "loses",
-    "election",
-    "logs",
-    "disk",
-    "writes"
-   ],
-   "blobOid": "e110e552210432bf908508eb8acdb3432bb6c682",
-   "snippet": [
-    "                         status.getErrorMsg());",
-    "                return status;",
-    "            }",
-    "        }",
-    "        doSnapshot(status -> log.info(\"Raft {} snapshot after create raft node, result:{}\",",
-    "                                      getGroupId(), status));",
-    "",
-    "        List<Long> peerIds = new ArrayList<>();",
-    "        for (String peer : RaftUtils.getPeerEndpoints(raftNode)) {",
-    "            Long id = pdIds.getOrDefault(peer.toLowerCase(), localIds.get(peer.toLowerCase()));",
-    "            if (id != null) {",
-    "                peerIds.add(id);",
-    "            }",
-    "        }",
-    "        List<Long> learners = new ArrayList<>();",
-    "        for (String learner : RaftUtils.getLearnerEndpoints(raftNode)) {",
-    "            Long id = pdIds.getOrDefault(learner.toLowerCase(),",
-    "                                         localIds.get(learner.toLowerCase()));",
-    "            if (id != null) {",
-    "                learners.add(id);",
-    "            }",
-    "        }",
-    "        shardGroup.changeShardList(peerIds, learners, partitionManager.getStore().getId());",
-    "        partitionManager.updateShardGroup(shardGroup);"
    ]
   }
  ]

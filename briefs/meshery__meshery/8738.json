@@ -1,0 +1,47 @@
+{
+ "schemaVersion": 1,
+ "kind": "full",
+ "repo": "meshery/meshery",
+ "issue": 8738,
+ "title": "[MeshModel] [UX]: Icon for Kubernetes Component - Binding",
+ "commitSha": "79f802ef1270e7fee8997be64a5cfacae1925401",
+ "promptVersion": "brief-1.1.0",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "createdAt": "2026-12-30T22:45:16.978566Z",
+ "issueUpdatedAt": "2026-12-27T09:33:51Z",
+ "summary": "The issue is about adding a new SVG icon for the Kubernetes Binding component in MeshMap. No code change is required; you need to place the SVG files in the UI assets folder and ensure the UI can load them.",
+ "files": [
+  {
+   "path": "ui/components/layout/Navigator/NavigatorExtension.tsx",
+   "role": "read",
+   "startLine": 232,
+   "endLine": 240,
+   "why": "This file shows how extensions load icons; understanding it helps you know where the UI expects icon assets.",
+   "blobOid": "39bb55e703ca00f111211f08ccddf10057b5c444",
+   "snippet": [
+    "function NavigatorExtensionError({ error }: { error: unknown }) {",
+    "  return (",
+    "    <div role=\"alert\">",
+    "      <h2>Uh-oh!😔 Please pardon our mesh.</h2>",
+    "      <div",
+    "        style={{",
+    "          backgroundColor: '#1E2117',",
+    "          color: '#FFFFFF',",
+    "          padding: '.85rem',"
+   ]
+  }
+ ],
+ "flow": [
+  "User opens MeshMap UI",
+  "NavigatorExtension component renders and looks for icon assets",
+  "Icon files are loaded from the ui/assets/new-icons directory",
+  "If the icon exists, it is displayed for the component"
+ ],
+ "steps": [
+  "Create two SVG files (white and colored) for the Binding component.",
+  "Add the SVG files to the repository under ui/assets/new-icons.",
+  "Commit and push the new files; no code modification is needed.",
+  "Run the UI locally or deploy to verify the icon appears for the Binding component."
+ ]
+}

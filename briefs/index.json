@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "generatedAt": "2026-12-30T17:54:35.988723Z",
+ "generatedAt": "2026-12-30T22:55:27.808107Z",
  "briefs": {
   "thu-ml/tianshou#1057": {
    "status": "ok",
@@ -765,15 +765,15 @@
   "meshery/meshery#17098": {
    "status": "ok",
    "promptVersion": "brief-1.1.0",
-   "commitSha": "597222f555c6e69a83babf2ad43790f84c736084",
+   "commitSha": "79f802ef1270e7fee8997be64a5cfacae1925401",
    "issueUpdatedAt": "2026-12-29T19:27:35Z",
-   "createdAt": "2026-12-30T17:41:41.602768Z",
+   "createdAt": "2026-12-30T22:43:48.770579Z",
    "path": "meshery__meshery/17098.json",
    "reason": null,
    "attempts": 0,
    "blobs": {
-    "server/handlers/meshsync_handler.go": "8fd6798ccb1419707f8bb0d236f15d9aa36089a7",
-    "server/models/meshsync_events.go": "791f74cfcffcf2a148b74cec62c8d74613e11721"
+    "server/models/meshsync_events.go": "70bbd0888bcec1ce899e97b1bc2848db7c167453",
+    "server/handlers/meshsync_handler.go": "8fd6798ccb1419707f8bb0d236f15d9aa36089a7"
    }
   },
   "meshery/meshery#9448": {
@@ -939,28 +939,29 @@
   "msoedov/agentic_security#768": {
    "status": "ok",
    "promptVersion": "brief-1.1.0",
-   "commitSha": "3b1458b36ceb62123f85806c4ad29cc004e3cee1",
+   "commitSha": "ddbe4e7e5d3a8854a7bd3422863485748970a4e5",
    "issueUpdatedAt": "2026-12-26T12:47:02Z",
-   "createdAt": "2026-12-30T07:12:39.222151Z",
+   "createdAt": "2026-12-30T22:45:58.848052Z",
    "path": "msoedov__agentic_security/768.json",
    "reason": null,
    "attempts": 0,
    "blobs": {
-    "agentic_security/__main__.py": "7e48ecb2cbecd130a531d17ff8db0f2c1e012cab"
+    "agentic_security/toolkit/catalog.py": "20a56a30cb9db5550302cbf6fe49a0fdce6ff918",
+    "agentic_security/config.py": "94c40ca401ff62c5af16cc401724c52482e8706e"
    }
   },
   "msoedov/agentic_security#767": {
    "status": "ok",
    "promptVersion": "brief-1.1.0",
-   "commitSha": "3b1458b36ceb62123f85806c4ad29cc004e3cee1",
+   "commitSha": "ddbe4e7e5d3a8854a7bd3422863485748970a4e5",
    "issueUpdatedAt": "2026-12-26T12:47:00Z",
-   "createdAt": "2026-12-30T07:13:23.896107Z",
+   "createdAt": "2026-12-30T22:46:44.517160Z",
    "path": "msoedov__agentic_security/767.json",
    "reason": null,
    "attempts": 0,
    "blobs": {
-    "agentic_security/poisoned_resource/routes.py": "54321a4604c904d0c948ad3d2dd49b83fe903736",
-    "agentic_security/poisoned_resource/store.py": "816db9ba280efdf7d60d4ad0713cf3ed00e42262"
+    "agentic_security/poisoned_resource/routes.py": "439c6e4b63875bc78bf6380c02b22e7cf5ea9277",
+    "agentic_security/poisoned_resource/store.py": "4819fff9f0ebb74e7f99478465d0f3dbffe5228d"
    }
   },
   "msoedov/agentic_security#766": {
@@ -1099,6 +1100,162 @@
    "reason": "invalid: contains code to paste inside backticks",
    "attempts": 1,
    "blobs": {}
+  },
+  "meshery/meshery#8735": {
+   "status": "ok",
+   "promptVersion": "brief-1.1.0",
+   "commitSha": "79f802ef1270e7fee8997be64a5cfacae1925401",
+   "issueUpdatedAt": "2026-12-27T09:34:01Z",
+   "createdAt": "2026-12-30T22:44:31.402290Z",
+   "path": "meshery__meshery/8735.json",
+   "reason": null,
+   "attempts": 0,
+   "blobs": {
+    "ui/components/layout/Navigator/NavigatorExtension.tsx": "39bb55e703ca00f111211f08ccddf10057b5c444"
+   }
+  },
+  "meshery/meshery#8738": {
+   "status": "ok",
+   "promptVersion": "brief-1.1.0",
+   "commitSha": "79f802ef1270e7fee8997be64a5cfacae1925401",
+   "issueUpdatedAt": "2026-12-27T09:33:51Z",
+   "createdAt": "2026-12-30T22:45:16.978408Z",
+   "path": "meshery__meshery/8738.json",
+   "reason": null,
+   "attempts": 0,
+   "blobs": {
+    "ui/components/layout/Navigator/NavigatorExtension.tsx": "39bb55e703ca00f111211f08ccddf10057b5c444"
+   }
+  },
+  "msoedov/agentic_security#762": {
+   "status": "ok",
+   "promptVersion": "brief-1.1.0",
+   "commitSha": "ddbe4e7e5d3a8854a7bd3422863485748970a4e5",
+   "issueUpdatedAt": "2026-12-26T12:46:53Z",
+   "createdAt": "2026-12-30T22:47:29.090728Z",
+   "path": "msoedov__agentic_security/762.json",
+   "reason": null,
+   "attempts": 0,
+   "blobs": {
+    "agentic_security/toolkit/controls.py": "85adca3cc9b1ffb1dbea2a3d30306e3be191282d",
+    "agentic_security/routes/agent.py": "40a9ebd8962403128fac920bcb3d20654d4b539a"
+   }
+  },
+  "Dpro-at/Girru#321": {
+   "status": "ok",
+   "promptVersion": "brief-1.1.0",
+   "commitSha": "b3cb13ea1991e3a842ee847e6de7ea7547a1097b",
+   "issueUpdatedAt": "2026-12-30T11:12:12Z",
+   "createdAt": "2026-12-30T22:47:50.828561Z",
+   "path": "Dpro-at__Girru/321.json",
+   "reason": null,
+   "attempts": 0,
+   "blobs": {
+    "packages/mobile/ios/App/Screens/SettingsScreens.swift": "732e49040b41f0412ed4b9fa71846d1acf6eeda9",
+    "packages/core-ui/src/i18n.tsx": "1af61229bcbcfd0d236c638f674f64c051a00024"
+   }
+  },
+  "Dpro-at/Girru#318": {
+   "status": "ok",
+   "promptVersion": "brief-1.1.0",
+   "commitSha": "b3cb13ea1991e3a842ee847e6de7ea7547a1097b",
+   "issueUpdatedAt": "2026-12-30T11:06:40Z",
+   "createdAt": "2026-12-30T22:48:04.022233Z",
+   "path": "Dpro-at__Girru/318.json",
+   "reason": null,
+   "attempts": 0,
+   "blobs": {
+    "packages/core-ui/src/i18n.tsx": "1af61229bcbcfd0d236c638f674f64c051a00024",
+    "packages/core-ui/scripts/i18n-check.cjs": "e4eb4f9df43f471cc05b10ccc8a0694075533ef6"
+   }
+  },
+  "Dpro-at/Girru#313": {
+   "status": "ok",
+   "promptVersion": "brief-1.1.0",
+   "commitSha": "b3cb13ea1991e3a842ee847e6de7ea7547a1097b",
+   "issueUpdatedAt": "2026-12-30T11:01:47Z",
+   "createdAt": "2026-12-30T22:48:14.308768Z",
+   "path": "Dpro-at__Girru/313.json",
+   "reason": null,
+   "attempts": 0,
+   "blobs": {
+    "packages/mobile/ios/App/Screens/SettingsScreens.swift": "732e49040b41f0412ed4b9fa71846d1acf6eeda9"
+   }
+  },
+  "commons-app/apps-android-commons#6380": {
+   "status": "ok",
+   "promptVersion": "brief-1.1.0",
+   "commitSha": "6fd6c61479ab2245f0b1be74d5e2a82ab43c9252",
+   "issueUpdatedAt": "2026-09-21T15:34:21Z",
+   "createdAt": "2026-12-30T22:48:17.388771Z",
+   "path": "commons-app__apps-android-commons/6380.json",
+   "reason": null,
+   "attempts": 0,
+   "blobs": {
+    "app/build.gradle.kts": "5d5f4d4bc4e1a817a97b632f18308f64503d10e5",
+    "app/src/main/java/fr/free/nrw/commons/nearby/fragments/NearbyParentFragment.kt": "9ca1905e7b8c4384cfd45ee6938791e4d7526f79",
+    "app/src/main/java/fr/free/nrw/commons/explore/map/ExploreMapViewportHelper.kt": "9eccebae7e33da69d9ea2fbdafce764e011429fa"
+   }
+  },
+  "commons-app/apps-android-commons#171": {
+   "status": "ok",
+   "promptVersion": "brief-1.1.0",
+   "commitSha": "6fd6c61479ab2245f0b1be74d5e2a82ab43c9252",
+   "issueUpdatedAt": "2025-11-07T01:14:51Z",
+   "createdAt": "2026-12-30T22:48:33.993039Z",
+   "path": "commons-app__apps-android-commons/171.json",
+   "reason": null,
+   "attempts": 0,
+   "blobs": {
+    "app/src/main/java/fr/free/nrw/commons/upload/worker/UploadErrors.kt": "ac72a9f27fd7ec4f6f573fb58d1bf291564c37fe"
+   }
+  },
+  "commons-app/apps-android-commons#2852": {
+   "status": "failed",
+   "promptVersion": "brief-1.1.0",
+   "commitSha": "6fd6c61479ab2245f0b1be74d5e2a82ab43c9252",
+   "issueUpdatedAt": "2025-11-07T01:10:35Z",
+   "createdAt": "2026-12-30T22:49:10.750114Z",
+   "path": null,
+   "reason": "invalid: line 196 is past the end of app/src/main/java/fr/free/nrw/commons/profile/achievements/AchievementsStatsBinder.kt",
+   "attempts": 1,
+   "blobs": {}
+  },
+  "dreamhunter2333/cloudflare_temp_email#279": {
+   "status": "failed",
+   "promptVersion": "brief-1.1.0",
+   "commitSha": "16f0f728b0b0eff37c8b8222d079b20b502d2c03",
+   "issueUpdatedAt": "2026-03-15T10:48:49Z",
+   "createdAt": "2026-12-30T22:49:49.676402Z",
+   "path": null,
+   "reason": "invalid: contains code to paste inside backticks",
+   "attempts": 1,
+   "blobs": {}
+  },
+  "KusionStack/karpor#463": {
+   "status": "failed",
+   "promptVersion": "brief-1.1.0",
+   "commitSha": "6c022c7040944494f4bcc519fda734eb1187883d",
+   "issueUpdatedAt": "2026-10-20T03:20:13Z",
+   "createdAt": "2026-12-30T22:50:38.850256Z",
+   "path": null,
+   "reason": "invalid: line 210 is past the end of pkg/core/manager/ai/prompt.go",
+   "attempts": 1,
+   "blobs": {}
+  },
+  "KusionStack/karpor#860": {
+   "status": "ok",
+   "promptVersion": "brief-1.1.0",
+   "commitSha": "6c022c7040944494f4bcc519fda734eb1187883d",
+   "issueUpdatedAt": "2026-10-15T10:26:23Z",
+   "createdAt": "2026-12-30T22:51:20.298789Z",
+   "path": "KusionStack__karpor/860.json",
+   "reason": null,
+   "attempts": 0,
+   "blobs": {
+    "pkg/core/manager/ai/prompt.go": "a731c8490520c996a669d9670d11faad02b5a9b7",
+    "pkg/core/manager/insight/util.go": "72a716ca23ac353eef06da248e5a87659be89b3b"
+   }
   }
  },
  "keyword": {
@@ -1160,26 +1317,6 @@
     "ui/components/layout/Navigator/Navigator.tsx": "5d2dda0fefaf60ae62de8b023baa15550c888084",
     "ui/components/dashboard/widgets/getting-started/data.tsx": "9e5121e33f406bb944be5d10b2f90d5c2fb4b867",
     "ui/pages/extensions.tsx": "d00691ad6c72348d2caf3ca12d80141465c70f62"
-   }
-  },
-  "meshery/meshery#8735": {
-   "path": "keyword/meshery__meshery/8735.json",
-   "commitSha": "c59faa905a4e0f0c41bae1174df0a8e40d7be03f",
-   "createdAt": "2026-12-29T13:21:32.767682Z",
-   "blobs": {
-    "mesheryctl/internal/cli/root/system/error.go": "f99f684d292869d01e7913a8731bff3a56c779f4",
-    "mesheryctl/pkg/utils/error.go": "4550fe1e6877322cf88314947bcc89fc7c6bdeb2",
-    "mesheryctl/pkg/utils/helpers.go": "9f298d7b12847c47d16eaac57681d52cb6066657"
-   }
-  },
-  "meshery/meshery#8738": {
-   "path": "keyword/meshery__meshery/8738.json",
-   "commitSha": "c59faa905a4e0f0c41bae1174df0a8e40d7be03f",
-   "createdAt": "2026-12-29T13:21:33.486533Z",
-   "blobs": {
-    "mesheryctl/internal/cli/root/system/error.go": "f99f684d292869d01e7913a8731bff3a56c779f4",
-    "mesheryctl/pkg/utils/error.go": "4550fe1e6877322cf88314947bcc89fc7c6bdeb2",
-    "mesheryctl/pkg/utils/helpers.go": "9f298d7b12847c47d16eaac57681d52cb6066657"
    }
   },
   "meshery/meshery#8751": {
@@ -1424,11 +1561,11 @@
   },
   "meshery/meshery#14206": {
    "path": "keyword/meshery__meshery/14206.json",
-   "commitSha": "597222f555c6e69a83babf2ad43790f84c736084",
-   "createdAt": "2026-12-30T17:49:18.518560Z",
+   "commitSha": "79f802ef1270e7fee8997be64a5cfacae1925401",
+   "createdAt": "2026-12-30T22:51:21.698475Z",
    "blobs": {
     "mesheryctl/internal/cli/root/design/import.go": "94232cddde39adc1cc2f51737854e1233e5deaf9",
-    "server/handlers/meshery_pattern_handler.go": "2066f46958f2ad538fcb616cd9c69b1cecac1efd",
+    "server/handlers/meshery_pattern_handler.go": "83074afb4aa0e32940926a73d4e29cedf829d9db",
     "mesheryctl/internal/cli/root/design/export.go": "1bb1144c70b5171bd36f6d018601ced56d9c8fda"
    }
   },
@@ -1464,12 +1601,12 @@
   },
   "meshery/meshery#15969": {
    "path": "keyword/meshery__meshery/15969.json",
-   "commitSha": "597222f555c6e69a83babf2ad43790f84c736084",
-   "createdAt": "2026-12-30T17:49:19.684381Z",
+   "commitSha": "79f802ef1270e7fee8997be64a5cfacae1925401",
+   "createdAt": "2026-12-30T22:51:22.717949Z",
    "blobs": {
     "ui/pages/extensions.tsx": "d00691ad6c72348d2caf3ca12d80141465c70f62",
     "ui/components/dashboard/widgets/getting-started/data.tsx": "9e5121e33f406bb944be5d10b2f90d5c2fb4b867",
-    "server/handlers/meshery_pattern_handler.go": "2066f46958f2ad538fcb616cd9c69b1cecac1efd"
+    "server/handlers/meshery_pattern_handler.go": "83074afb4aa0e32940926a73d4e29cedf829d9db"
    }
   },
   "meshery/meshery#15970": {
@@ -1494,22 +1631,22 @@
   },
   "meshery/meshery#15975": {
    "path": "keyword/meshery__meshery/15975.json",
-   "commitSha": "597222f555c6e69a83babf2ad43790f84c736084",
-   "createdAt": "2026-12-30T17:49:20.870610Z",
+   "commitSha": "79f802ef1270e7fee8997be64a5cfacae1925401",
+   "createdAt": "2026-12-30T22:51:23.732757Z",
    "blobs": {
     "ui/pages/extensions.tsx": "d00691ad6c72348d2caf3ca12d80141465c70f62",
     "ui/components/dashboard/widgets/getting-started/data.tsx": "9e5121e33f406bb944be5d10b2f90d5c2fb4b867",
-    "server/handlers/meshery_pattern_handler.go": "2066f46958f2ad538fcb616cd9c69b1cecac1efd"
+    "server/handlers/meshery_pattern_handler.go": "83074afb4aa0e32940926a73d4e29cedf829d9db"
    }
   },
   "meshery/meshery#15977": {
    "path": "keyword/meshery__meshery/15977.json",
-   "commitSha": "597222f555c6e69a83babf2ad43790f84c736084",
-   "createdAt": "2026-12-30T17:49:22.066291Z",
+   "commitSha": "79f802ef1270e7fee8997be64a5cfacae1925401",
+   "createdAt": "2026-12-30T22:51:24.738779Z",
    "blobs": {
     "ui/pages/extensions.tsx": "d00691ad6c72348d2caf3ca12d80141465c70f62",
     "ui/components/dashboard/widgets/getting-started/data.tsx": "9e5121e33f406bb944be5d10b2f90d5c2fb4b867",
-    "server/handlers/meshery_pattern_handler.go": "2066f46958f2ad538fcb616cd9c69b1cecac1efd"
+    "server/handlers/meshery_pattern_handler.go": "83074afb4aa0e32940926a73d4e29cedf829d9db"
    }
   },
   "meshery/meshery#16239": {
@@ -1624,32 +1761,12 @@
   },
   "microsoft/FLAML#355": {
    "path": "keyword/microsoft__FLAML/355.json",
-   "commitSha": "91a79fa3a4243fabb9e7fbe84796298b5c677887",
-   "createdAt": "2026-12-30T07:16:06.193124Z",
+   "commitSha": "59dcc0f71fe0268978c3478f9d61db8e697f24bd",
+   "createdAt": "2026-12-30T22:52:07.108402Z",
    "blobs": {
     "flaml/automl/contrib/sefr.py": "314a95b751b01cf712579b4a3d516e8e29449c36",
     "flaml/automl/model.py": "6ea356412018142705e47ec802c01e5573520331",
-    "flaml/automl/ml.py": "ab718db24384a2543c0cb660b02b5fbe9a5edfe0"
-   }
-  },
-  "commons-app/apps-android-commons#6380": {
-   "path": "keyword/commons-app__apps-android-commons/6380.json",
-   "commitSha": "f3ed4c11e9ca6c783922df5018cd7b24d1bb11b2",
-   "createdAt": "2026-12-28T18:30:27.940721Z",
-   "blobs": {
-    "app/src/main/java/fr/free/nrw/commons/wikidata/model/WikiSite.kt": "5e57879f5cecf06f84af30835012ef8bc1258277",
-    "app/src/main/java/fr/free/nrw/commons/AboutActivity.kt": "62eebbd8967a780437f6c993468d8e2ba1d2a471",
-    "app/src/main/java/fr/free/nrw/commons/media/zoomControllers/zoomable/AbstractAnimatedZoomableController.kt": "a2460f5bda7a30f2af5486f4bf83dbf530c974cb"
-   }
-  },
-  "commons-app/apps-android-commons#171": {
-   "path": "keyword/commons-app__apps-android-commons/171.json",
-   "commitSha": "f3ed4c11e9ca6c783922df5018cd7b24d1bb11b2",
-   "createdAt": "2026-12-28T18:30:28.188318Z",
-   "blobs": {
-    "app/src/main/java/fr/free/nrw/commons/upload/worker/UploadErrors.kt": "ac72a9f27fd7ec4f6f573fb58d1bf291564c37fe",
-    "app/src/main/java/fr/free/nrw/commons/actions/CaptchaSolver.kt": "936659b9756774406d30b3f9f6314d2589b0b7d9",
-    "app/src/main/java/fr/free/nrw/commons/upload/conversion/EncoderOutput.kt": "9bdb39484a5dc13204e8d0aecb4f91da30da58b6"
+    "flaml/automl/ml.py": "aa60f9f8fdef8e4de7d0acb7cba71b03dd250fe8"
    }
   },
   "commons-app/apps-android-commons#2852": {
@@ -1734,122 +1851,112 @@
   },
   "Dpro-at/Girru#455": {
    "path": "keyword/Dpro-at__Girru/455.json",
-   "commitSha": "b65c83d6dfce10207c9f0fffbeb10e67386471e5",
-   "createdAt": "2026-12-29T22:56:09.946253Z",
+   "commitSha": "b3cb13ea1991e3a842ee847e6de7ea7547a1097b",
+   "createdAt": "2026-12-30T22:51:29.607509Z",
    "blobs": {
-    "packages/mcp-server/src/tools.ts": "a5f3747c988c69ca0a6383efa742c973be2437a8",
+    "packages/mcp-server/src/tools.ts": "1732f7c8f2daf503697d49f12159a3e460af4976",
     "scripts/i18n/agent-tasks.cjs": "e0ff1010f55e23fe0eb0cb41859e32489e0d9f13",
     "scripts/i18n/check.cjs": "52fe2cfbb971e0752040881cb14f140b3da6b8ea"
    }
   },
   "Dpro-at/Girru#454": {
    "path": "keyword/Dpro-at__Girru/454.json",
-   "commitSha": "b65c83d6dfce10207c9f0fffbeb10e67386471e5",
-   "createdAt": "2026-12-29T22:56:12.172593Z",
+   "commitSha": "b3cb13ea1991e3a842ee847e6de7ea7547a1097b",
+   "createdAt": "2026-12-30T22:51:31.834523Z",
    "blobs": {
-    "packages/mcp-server/src/tools.ts": "a5f3747c988c69ca0a6383efa742c973be2437a8",
+    "packages/mcp-server/src/tools.ts": "1732f7c8f2daf503697d49f12159a3e460af4976",
     "scripts/i18n/agent-tasks.cjs": "e0ff1010f55e23fe0eb0cb41859e32489e0d9f13",
     "scripts/i18n/check.cjs": "52fe2cfbb971e0752040881cb14f140b3da6b8ea"
    }
   },
   "Dpro-at/Girru#453": {
    "path": "keyword/Dpro-at__Girru/453.json",
-   "commitSha": "b65c83d6dfce10207c9f0fffbeb10e67386471e5",
-   "createdAt": "2026-12-29T22:56:14.348026Z",
+   "commitSha": "b3cb13ea1991e3a842ee847e6de7ea7547a1097b",
+   "createdAt": "2026-12-30T22:51:34.070793Z",
    "blobs": {
-    "packages/mcp-server/src/tools.ts": "a5f3747c988c69ca0a6383efa742c973be2437a8",
+    "packages/mcp-server/src/tools.ts": "1732f7c8f2daf503697d49f12159a3e460af4976",
     "scripts/i18n/agent-tasks.cjs": "e0ff1010f55e23fe0eb0cb41859e32489e0d9f13",
     "scripts/i18n/check.cjs": "52fe2cfbb971e0752040881cb14f140b3da6b8ea"
    }
   },
   "Dpro-at/Girru#452": {
    "path": "keyword/Dpro-at__Girru/452.json",
-   "commitSha": "b65c83d6dfce10207c9f0fffbeb10e67386471e5",
-   "createdAt": "2026-12-29T22:56:16.538305Z",
+   "commitSha": "b3cb13ea1991e3a842ee847e6de7ea7547a1097b",
+   "createdAt": "2026-12-30T22:51:36.312608Z",
    "blobs": {
-    "packages/mcp-server/src/tools.ts": "a5f3747c988c69ca0a6383efa742c973be2437a8",
+    "packages/mcp-server/src/tools.ts": "1732f7c8f2daf503697d49f12159a3e460af4976",
     "scripts/i18n/agent-tasks.cjs": "e0ff1010f55e23fe0eb0cb41859e32489e0d9f13",
     "scripts/i18n/check.cjs": "52fe2cfbb971e0752040881cb14f140b3da6b8ea"
    }
   },
   "Dpro-at/Girru#451": {
    "path": "keyword/Dpro-at__Girru/451.json",
-   "commitSha": "b65c83d6dfce10207c9f0fffbeb10e67386471e5",
-   "createdAt": "2026-12-29T22:56:18.759571Z",
+   "commitSha": "b3cb13ea1991e3a842ee847e6de7ea7547a1097b",
+   "createdAt": "2026-12-30T22:51:38.559696Z",
    "blobs": {
-    "packages/mcp-server/src/tools.ts": "a5f3747c988c69ca0a6383efa742c973be2437a8",
+    "packages/mcp-server/src/tools.ts": "1732f7c8f2daf503697d49f12159a3e460af4976",
     "scripts/i18n/agent-tasks.cjs": "e0ff1010f55e23fe0eb0cb41859e32489e0d9f13",
     "scripts/i18n/check.cjs": "52fe2cfbb971e0752040881cb14f140b3da6b8ea"
    }
   },
   "Dpro-at/Girru#450": {
    "path": "keyword/Dpro-at__Girru/450.json",
-   "commitSha": "b65c83d6dfce10207c9f0fffbeb10e67386471e5",
-   "createdAt": "2026-12-29T22:56:20.966424Z",
+   "commitSha": "b3cb13ea1991e3a842ee847e6de7ea7547a1097b",
+   "createdAt": "2026-12-30T22:51:40.814213Z",
    "blobs": {
-    "packages/mcp-server/src/tools.ts": "a5f3747c988c69ca0a6383efa742c973be2437a8",
+    "packages/mcp-server/src/tools.ts": "1732f7c8f2daf503697d49f12159a3e460af4976",
     "scripts/i18n/agent-tasks.cjs": "e0ff1010f55e23fe0eb0cb41859e32489e0d9f13",
     "packages/core-ui/src/AppSettings.tsx": "6c01a158abad67a011559e19e4ea6e38064c819c"
    }
   },
   "Dpro-at/Girru#457": {
    "path": "keyword/Dpro-at__Girru/457.json",
-   "commitSha": "b65c83d6dfce10207c9f0fffbeb10e67386471e5",
-   "createdAt": "2026-12-29T22:56:23.172968Z",
+   "commitSha": "b3cb13ea1991e3a842ee847e6de7ea7547a1097b",
+   "createdAt": "2026-12-30T22:51:43.052874Z",
    "blobs": {
-    "packages/mcp-server/src/tools.ts": "a5f3747c988c69ca0a6383efa742c973be2437a8",
+    "packages/mcp-server/src/tools.ts": "1732f7c8f2daf503697d49f12159a3e460af4976",
     "scripts/i18n/agent-tasks.cjs": "e0ff1010f55e23fe0eb0cb41859e32489e0d9f13",
     "scripts/i18n/check.cjs": "52fe2cfbb971e0752040881cb14f140b3da6b8ea"
    }
   },
   "Dpro-at/Girru#449": {
    "path": "keyword/Dpro-at__Girru/449.json",
-   "commitSha": "b65c83d6dfce10207c9f0fffbeb10e67386471e5",
-   "createdAt": "2026-12-29T22:56:25.401773Z",
+   "commitSha": "b3cb13ea1991e3a842ee847e6de7ea7547a1097b",
+   "createdAt": "2026-12-30T22:51:49.765860Z",
    "blobs": {
-    "packages/mcp-server/src/tools.ts": "a5f3747c988c69ca0a6383efa742c973be2437a8",
+    "packages/mcp-server/src/tools.ts": "1732f7c8f2daf503697d49f12159a3e460af4976",
     "scripts/i18n/agent-tasks.cjs": "e0ff1010f55e23fe0eb0cb41859e32489e0d9f13",
     "scripts/i18n/check.cjs": "52fe2cfbb971e0752040881cb14f140b3da6b8ea"
    }
   },
   "Dpro-at/Girru#456": {
    "path": "keyword/Dpro-at__Girru/456.json",
-   "commitSha": "abc4021583017aea56f09fb16c869564487690ca",
-   "createdAt": "2026-12-30T17:49:25.210133Z",
+   "commitSha": "b3cb13ea1991e3a842ee847e6de7ea7547a1097b",
+   "createdAt": "2026-12-30T22:51:47.534749Z",
    "blobs": {
-    "packages/mcp-server/src/tools.ts": "a5f3747c988c69ca0a6383efa742c973be2437a8",
+    "packages/mcp-server/src/tools.ts": "1732f7c8f2daf503697d49f12159a3e460af4976",
     "scripts/i18n/agent-tasks.cjs": "e0ff1010f55e23fe0eb0cb41859e32489e0d9f13",
     "scripts/i18n/check.cjs": "52fe2cfbb971e0752040881cb14f140b3da6b8ea"
    }
   },
   "Dpro-at/Girru#448": {
    "path": "keyword/Dpro-at__Girru/448.json",
-   "commitSha": "b65c83d6dfce10207c9f0fffbeb10e67386471e5",
-   "createdAt": "2026-12-29T22:56:29.818293Z",
+   "commitSha": "b3cb13ea1991e3a842ee847e6de7ea7547a1097b",
+   "createdAt": "2026-12-30T22:51:45.293153Z",
    "blobs": {
-    "packages/mcp-server/src/tools.ts": "a5f3747c988c69ca0a6383efa742c973be2437a8",
+    "packages/mcp-server/src/tools.ts": "1732f7c8f2daf503697d49f12159a3e460af4976",
     "scripts/i18n/agent-tasks.cjs": "e0ff1010f55e23fe0eb0cb41859e32489e0d9f13",
     "scripts/i18n/check.cjs": "52fe2cfbb971e0752040881cb14f140b3da6b8ea"
    }
   },
   "Dpro-at/Girru#322": {
    "path": "keyword/Dpro-at__Girru/322.json",
-   "commitSha": "b65c83d6dfce10207c9f0fffbeb10e67386471e5",
-   "createdAt": "2026-12-29T22:56:32.020539Z",
+   "commitSha": "b3cb13ea1991e3a842ee847e6de7ea7547a1097b",
+   "createdAt": "2026-12-30T22:51:51.992157Z",
    "blobs": {
     "packages/core-ui/scripts/i18n-check.cjs": "e4eb4f9df43f471cc05b10ccc8a0694075533ef6",
     "packages/core-ui/src/i18n.tsx": "1af61229bcbcfd0d236c638f674f64c051a00024",
-    "packages/mcp-server/src/tools.ts": "a5f3747c988c69ca0a6383efa742c973be2437a8"
-   }
-  },
-  "Dpro-at/Girru#321": {
-   "path": "keyword/Dpro-at__Girru/321.json",
-   "commitSha": "b65c83d6dfce10207c9f0fffbeb10e67386471e5",
-   "createdAt": "2026-12-29T22:56:34.216778Z",
-   "blobs": {
-    "packages/core-ui/scripts/i18n-check.cjs": "e4eb4f9df43f471cc05b10ccc8a0694075533ef6",
-    "packages/core-ui/src/i18n.tsx": "1af61229bcbcfd0d236c638f674f64c051a00024",
-    "packages/mcp-server/src/tools.ts": "a5f3747c988c69ca0a6383efa742c973be2437a8"
+    "packages/mcp-server/src/tools.ts": "1732f7c8f2daf503697d49f12159a3e460af4976"
    }
   },
   "Dpro-at/Girru#331": {
@@ -1864,12 +1971,12 @@
   },
   "Dpro-at/Girru#315": {
    "path": "keyword/Dpro-at__Girru/315.json",
-   "commitSha": "b65c83d6dfce10207c9f0fffbeb10e67386471e5",
-   "createdAt": "2026-12-29T22:56:36.417448Z",
+   "commitSha": "b3cb13ea1991e3a842ee847e6de7ea7547a1097b",
+   "createdAt": "2026-12-30T22:51:54.216895Z",
    "blobs": {
     "packages/core-ui/scripts/i18n-check.cjs": "e4eb4f9df43f471cc05b10ccc8a0694075533ef6",
     "packages/core-ui/src/i18n.tsx": "1af61229bcbcfd0d236c638f674f64c051a00024",
-    "packages/mcp-server/src/tools.ts": "a5f3747c988c69ca0a6383efa742c973be2437a8"
+    "packages/mcp-server/src/tools.ts": "1732f7c8f2daf503697d49f12159a3e460af4976"
    }
   },
   "Dpro-at/Girru#310": {
@@ -1884,12 +1991,12 @@
   },
   "Dpro-at/Girru#317": {
    "path": "keyword/Dpro-at__Girru/317.json",
-   "commitSha": "b65c83d6dfce10207c9f0fffbeb10e67386471e5",
-   "createdAt": "2026-12-29T22:56:38.615756Z",
+   "commitSha": "b3cb13ea1991e3a842ee847e6de7ea7547a1097b",
+   "createdAt": "2026-12-30T22:51:56.466244Z",
    "blobs": {
     "packages/core-ui/scripts/i18n-check.cjs": "e4eb4f9df43f471cc05b10ccc8a0694075533ef6",
     "packages/core-ui/src/i18n.tsx": "1af61229bcbcfd0d236c638f674f64c051a00024",
-    "packages/mcp-server/src/tools.ts": "a5f3747c988c69ca0a6383efa742c973be2437a8"
+    "packages/mcp-server/src/tools.ts": "1732f7c8f2daf503697d49f12159a3e460af4976"
    }
   },
   "Dpro-at/Girru#307": {
@@ -1924,12 +2031,12 @@
   },
   "Dpro-at/Girru#323": {
    "path": "keyword/Dpro-at__Girru/323.json",
-   "commitSha": "b65c83d6dfce10207c9f0fffbeb10e67386471e5",
-   "createdAt": "2026-12-29T22:56:40.800889Z",
+   "commitSha": "b3cb13ea1991e3a842ee847e6de7ea7547a1097b",
+   "createdAt": "2026-12-30T22:51:58.676354Z",
    "blobs": {
     "packages/core-ui/scripts/i18n-check.cjs": "e4eb4f9df43f471cc05b10ccc8a0694075533ef6",
     "packages/core-ui/src/i18n.tsx": "1af61229bcbcfd0d236c638f674f64c051a00024",
-    "packages/mcp-server/src/tools.ts": "a5f3747c988c69ca0a6383efa742c973be2437a8"
+    "packages/mcp-server/src/tools.ts": "1732f7c8f2daf503697d49f12159a3e460af4976"
    }
   },
   "Dpro-at/Girru#330": {
@@ -1962,44 +2069,24 @@
     "packages/mcp-server/src/tools.ts": "1b0e62751da4088f803e214a69be4fd2efcfe32d"
    }
   },
-  "Dpro-at/Girru#318": {
-   "path": "keyword/Dpro-at__Girru/318.json",
-   "commitSha": "b65c83d6dfce10207c9f0fffbeb10e67386471e5",
-   "createdAt": "2026-12-29T22:56:45.176696Z",
-   "blobs": {
-    "packages/core-ui/scripts/i18n-check.cjs": "e4eb4f9df43f471cc05b10ccc8a0694075533ef6",
-    "packages/core-ui/src/i18n.tsx": "1af61229bcbcfd0d236c638f674f64c051a00024",
-    "packages/mcp-server/src/tools.ts": "a5f3747c988c69ca0a6383efa742c973be2437a8"
-   }
-  },
   "Dpro-at/Girru#316": {
    "path": "keyword/Dpro-at__Girru/316.json",
-   "commitSha": "b65c83d6dfce10207c9f0fffbeb10e67386471e5",
-   "createdAt": "2026-12-29T22:56:47.386240Z",
+   "commitSha": "b3cb13ea1991e3a842ee847e6de7ea7547a1097b",
+   "createdAt": "2026-12-30T22:52:00.899074Z",
    "blobs": {
     "packages/core-ui/scripts/i18n-check.cjs": "e4eb4f9df43f471cc05b10ccc8a0694075533ef6",
     "packages/core-ui/src/i18n.tsx": "1af61229bcbcfd0d236c638f674f64c051a00024",
-    "packages/mcp-server/src/tools.ts": "a5f3747c988c69ca0a6383efa742c973be2437a8"
+    "packages/mcp-server/src/tools.ts": "1732f7c8f2daf503697d49f12159a3e460af4976"
    }
   },
   "Dpro-at/Girru#314": {
    "path": "keyword/Dpro-at__Girru/314.json",
-   "commitSha": "b65c83d6dfce10207c9f0fffbeb10e67386471e5",
-   "createdAt": "2026-12-29T22:56:49.575977Z",
+   "commitSha": "b3cb13ea1991e3a842ee847e6de7ea7547a1097b",
+   "createdAt": "2026-12-30T22:52:03.098760Z",
    "blobs": {
     "packages/core-ui/scripts/i18n-check.cjs": "e4eb4f9df43f471cc05b10ccc8a0694075533ef6",
     "packages/core-ui/src/i18n.tsx": "1af61229bcbcfd0d236c638f674f64c051a00024",
-    "packages/mcp-server/src/tools.ts": "a5f3747c988c69ca0a6383efa742c973be2437a8"
-   }
-  },
-  "Dpro-at/Girru#313": {
-   "path": "keyword/Dpro-at__Girru/313.json",
-   "commitSha": "9b162c09d253a2737ad054449c02a6b1460505d9",
-   "createdAt": "2026-12-28T18:31:36.583077Z",
-   "blobs": {
-    "scripts/i18n/agent-tasks.cjs": "e0ff1010f55e23fe0eb0cb41859e32489e0d9f13",
-    "packages/core-ui/scripts/i18n-check.cjs": "e4eb4f9df43f471cc05b10ccc8a0694075533ef6",
-    "packages/core-ui/src/i18n.tsx": "1af61229bcbcfd0d236c638f674f64c051a00024"
+    "packages/mcp-server/src/tools.ts": "1732f7c8f2daf503697d49f12159a3e460af4976"
    }
   },
   "Dpro-at/Girru#312": {
@@ -2034,10 +2121,10 @@
   },
   "Dpro-at/Girru#299": {
    "path": "keyword/Dpro-at__Girru/299.json",
-   "commitSha": "b65c83d6dfce10207c9f0fffbeb10e67386471e5",
-   "createdAt": "2026-12-29T22:56:51.796918Z",
+   "commitSha": "b3cb13ea1991e3a842ee847e6de7ea7547a1097b",
+   "createdAt": "2026-12-30T22:52:05.334324Z",
    "blobs": {
-    "packages/mcp-server/src/tools.ts": "a5f3747c988c69ca0a6383efa742c973be2437a8",
+    "packages/mcp-server/src/tools.ts": "1732f7c8f2daf503697d49f12159a3e460af4976",
     "packages/backend/src/api/routes/chat-conversations.ts": "ff1edb486621d59797d347e10eb6d2c1df3128f6",
     "scripts/i18n/find-hardcoded.cjs": "8ca9dd236f797305b141017041242f80d8340e24"
    }
@@ -2050,16 +2137,6 @@
     "agentic_security/__main__.py": "900919043cdb0df8f03325cc3e403b61bca99016",
     "scripts/publish_wiki.py": "e0a963afc4a4bad014595160cf49804b842826e8",
     "agentic_security/toolkit/catalog.py": "20a56a30cb9db5550302cbf6fe49a0fdce6ff918"
-   }
-  },
-  "msoedov/agentic_security#762": {
-   "path": "keyword/msoedov__agentic_security/762.json",
-   "commitSha": "ddbe4e7e5d3a8854a7bd3422863485748970a4e5",
-   "createdAt": "2026-12-30T17:49:26.814845Z",
-   "blobs": {
-    "agentic_security/__main__.py": "900919043cdb0df8f03325cc3e403b61bca99016",
-    "agentic_security/toolkit/catalog.py": "20a56a30cb9db5550302cbf6fe49a0fdce6ff918",
-    "agentic_security/toolkit/scans.py": "c50fa92bdf6e45cceb7a57e8dc76737ee6935c65"
    }
   },
   "msoedov/agentic_security#761": {
@@ -2330,16 +2407,6 @@
     "pkg/core/manager/ai/prompt.go": "a731c8490520c996a669d9670d11faad02b5a9b7",
     "pkg/core/manager/insight/util.go": "72a716ca23ac353eef06da248e5a87659be89b3b",
     "pkg/infra/scanner/kubeaudit/kubeaudit.go": "6587438e44116553251fb8c6530df0f4ee52f654"
-   }
-  },
-  "KusionStack/karpor#860": {
-   "path": "keyword/KusionStack__karpor/860.json",
-   "commitSha": "6c022c7040944494f4bcc519fda734eb1187883d",
-   "createdAt": "2026-12-28T18:31:53.362992Z",
-   "blobs": {
-    "pkg/core/manager/ai/prompt.go": "a731c8490520c996a669d9670d11faad02b5a9b7",
-    "pkg/core/manager/insight/util.go": "72a716ca23ac353eef06da248e5a87659be89b3b",
-    "api/openapispec/docs.go": "d588053b7b21c3e082f91a3ba56b8c5375b05700"
    }
   },
   "KusionStack/karpor#468": {
@@ -3734,12 +3801,12 @@
   },
   "apache/hugegraph#3242": {
    "path": "keyword/apache__hugegraph/3242.json",
-   "commitSha": "5320d4f225ed975d08d8949326eb2e8b18935b64",
-   "createdAt": "2026-12-28T19:43:51.755183Z",
+   "commitSha": "8c879da1b0eab7f8ba53bae3366a88efdfdf20a1",
+   "createdAt": "2026-12-30T22:52:22.033816Z",
    "blobs": {
     "hugegraph-store/hg-store-rocksdb/src/main/java/org/apache/hugegraph/rocksdb/access/util/CRC64.java": "db39ab697cd1a77b7e6b6da16fde5a76a3f24d0e",
     "hugegraph-server/hugegraph-rocksdb/src/main/java/org/apache/hugegraph/backend/store/rocksdb/RocksDBStdSessions.java": "0c84f31694db3d194a3ecaf074edc656aabf6344",
-    "hugegraph-pd/hg-pd-core/src/main/java/org/apache/hugegraph/pd/raft/RaftEngine.java": "f0f1a36382ff023317deed65abe647474e5dc6ab"
+    "hugegraph-pd/hg-pd-core/src/main/java/org/apache/hugegraph/pd/raft/RaftEngine.java": "8f600d384143ee2d52e09ca43e8272d47b5ec536"
    }
   },
   "apache/hugegraph#3090": {
@@ -3754,12 +3821,12 @@
   },
   "apache/hugegraph#3223": {
    "path": "keyword/apache__hugegraph/3223.json",
-   "commitSha": "b1ff9e470311c6120a4bbcbdaf1372d88a8b8383",
-   "createdAt": "2026-12-29T13:21:59.860036Z",
+   "commitSha": "8c879da1b0eab7f8ba53bae3366a88efdfdf20a1",
+   "createdAt": "2026-12-30T22:52:22.944930Z",
    "blobs": {
     "hugegraph-server/hugegraph-test/scripts/gremlin-rest-rocksdb-benchmark.py": "3f02e0cf4d650dcd53aa4acab0cf18b426a4f0be",
-    "hugegraph-pd/hg-pd-core/src/main/java/org/apache/hugegraph/pd/raft/RaftEngine.java": "f0f1a36382ff023317deed65abe647474e5dc6ab",
-    "hugegraph-store/hg-store-core/src/main/java/org/apache/hugegraph/store/PartitionEngine.java": "e110e552210432bf908508eb8acdb3432bb6c682"
+    "hugegraph-store/hg-store-core/src/main/java/org/apache/hugegraph/store/upgrade/GraphIdUpgrade.java": "e3de55eac90373d7ea29152930f1e207db10b4bb",
+    "hugegraph-pd/hg-pd-core/src/main/java/org/apache/hugegraph/pd/raft/RaftEngine.java": "8f600d384143ee2d52e09ca43e8272d47b5ec536"
    }
   },
   "apache/hugegraph#3346": {
@@ -3784,12 +3851,12 @@
   },
   "apache/hugegraph#2212": {
    "path": "keyword/apache__hugegraph/2212.json",
-   "commitSha": "b5fded8ff73fc8c0d6dfc7a220498271bfea3a53",
-   "createdAt": "2026-12-29T22:56:56.154344Z",
+   "commitSha": "8c879da1b0eab7f8ba53bae3366a88efdfdf20a1",
+   "createdAt": "2026-12-30T22:52:23.862067Z",
    "blobs": {
-    "hugegraph-server/hugegraph-api/src/main/java/org/apache/hugegraph/core/GraphManager.java": "5104c9acaae00a98291a5c214059fa3a05ab1b3a",
     "hugegraph-server/hugegraph-api/src/main/java/org/apache/hugegraph/version/ApiVersion.java": "60dfc997ad6334dff59fa5e345e5a5d9621c06c1",
-    "hugegraph-server/hugegraph-api/src/main/java/org/apache/hugegraph/config/ServerOptions.java": "a511ba7cbdfe768645836f59a28360ab164a5c24"
+    "hugegraph-server/hugegraph-api/src/main/java/org/apache/hugegraph/config/ServerOptions.java": "a511ba7cbdfe768645836f59a28360ab164a5c24",
+    "hugegraph-server/hugegraph-api/src/main/java/org/apache/hugegraph/core/GraphManager.java": "77ebbff8f876ec451dde4656c8ba69aadadaa8a3"
    }
   },
   "apache/hugegraph#2764": {
@@ -3914,11 +3981,11 @@
   },
   "ChainSafe/lodestar#4203": {
    "path": "keyword/ChainSafe__lodestar/4203.json",
-   "commitSha": "f11afa9f565b31ac42039bf17119d20b1973f711",
-   "createdAt": "2026-12-28T19:44:08.577110Z",
+   "commitSha": "a74c22733e4c1ef9e27ba19aabc64dc15b258cc7",
+   "createdAt": "2026-12-30T22:53:07.570565Z",
    "blobs": {
     "packages/validator/src/services/attestation.ts": "e0cc32b81d333c24eebc85f1af7b5065ec167500",
-    "packages/fork-choice/src/forkChoice/interface.ts": "f7c27f8d28d14e85253af8aa13b3c32bdc179943",
+    "packages/fork-choice/src/forkChoice/interface.ts": "677043c4e54f36ba72f173e74fee98b16c69faa4",
     "packages/beacon-node/src/api/impl/config/index.ts": "42226e75def2afa4893e3caf2858c67708f1092a"
    }
   },
@@ -4060,76 +4127,6 @@
     "app/[locale]/anki-converter/page.tsx": "1afb6c45dc6951442d14b1772071f361bb7aecac",
     "features/Translator/components/SEOContent.tsx": "5b9d0afc4a82e09520fb33598722b6db69094e40",
     "public/sw.js": "50debfca639b6ea25266c2ec81eb99d48dda7853"
-   }
-  },
-  "lingdojo/kana-dojo#36472": {
-   "path": "keyword/lingdojo__kana-dojo/36472.json",
-   "commitSha": "8accf07a8171b1c6a79384d36d8f2b8114a6b87a",
-   "createdAt": "2026-12-28T19:44:17.183885Z",
-   "blobs": {
-    "app/[locale]/anki-converter/page.tsx": "1afb6c45dc6951442d14b1772071f361bb7aecac",
-    "public/sw.js": "50debfca639b6ea25266c2ec81eb99d48dda7853",
-    "next.config.ts": "a09b8f675d76d64464928e65757c061fc6f09992"
-   }
-  },
-  "lingdojo/kana-dojo#36467": {
-   "path": "keyword/lingdojo__kana-dojo/36467.json",
-   "commitSha": "8accf07a8171b1c6a79384d36d8f2b8114a6b87a",
-   "createdAt": "2026-12-28T19:44:17.545083Z",
-   "blobs": {
-    "features/Translator/components/SEOContent.tsx": "5b9d0afc4a82e09520fb33598722b6db69094e40",
-    "app/[locale]/translate/japanese-to-english/page.tsx": "09accaa4a0e5209dead82a969cc2903173f7963a",
-    "app/[locale]/anki-converter/page.tsx": "1afb6c45dc6951442d14b1772071f361bb7aecac"
-   }
-  },
-  "lingdojo/kana-dojo#36464": {
-   "path": "keyword/lingdojo__kana-dojo/36464.json",
-   "commitSha": "8accf07a8171b1c6a79384d36d8f2b8114a6b87a",
-   "createdAt": "2026-12-28T19:44:17.910213Z",
-   "blobs": {
-    "app/[locale]/anki-converter/page.tsx": "1afb6c45dc6951442d14b1772071f361bb7aecac",
-    "public/sw.js": "50debfca639b6ea25266c2ec81eb99d48dda7853",
-    "next.config.ts": "a09b8f675d76d64464928e65757c061fc6f09992"
-   }
-  },
-  "lingdojo/kana-dojo#36459": {
-   "path": "keyword/lingdojo__kana-dojo/36459.json",
-   "commitSha": "8accf07a8171b1c6a79384d36d8f2b8114a6b87a",
-   "createdAt": "2026-12-28T19:44:18.273500Z",
-   "blobs": {
-    "app/[locale]/anki-converter/page.tsx": "1afb6c45dc6951442d14b1772071f361bb7aecac",
-    "public/sw.js": "50debfca639b6ea25266c2ec81eb99d48dda7853",
-    "features/Translator/components/SEOContent.tsx": "5b9d0afc4a82e09520fb33598722b6db69094e40"
-   }
-  },
-  "lingdojo/kana-dojo#36454": {
-   "path": "keyword/lingdojo__kana-dojo/36454.json",
-   "commitSha": "8accf07a8171b1c6a79384d36d8f2b8114a6b87a",
-   "createdAt": "2026-12-28T19:44:18.639163Z",
-   "blobs": {
-    "app/[locale]/anki-converter/page.tsx": "1afb6c45dc6951442d14b1772071f361bb7aecac",
-    "features/Translator/components/SEOContent.tsx": "5b9d0afc4a82e09520fb33598722b6db69094e40",
-    "public/sw.js": "50debfca639b6ea25266c2ec81eb99d48dda7853"
-   }
-  },
-  "lingdojo/kana-dojo#36452": {
-   "path": "keyword/lingdojo__kana-dojo/36452.json",
-   "commitSha": "8accf07a8171b1c6a79384d36d8f2b8114a6b87a",
-   "createdAt": "2026-12-28T19:44:19.006490Z",
-   "blobs": {
-    "app/[locale]/anki-converter/page.tsx": "1afb6c45dc6951442d14b1772071f361bb7aecac",
-    "features/Conjugator/lib/seo/structuredData.ts": "9b92802ba6d247f1d260fe2a4c678276a2207faa",
-    "public/sw.js": "50debfca639b6ea25266c2ec81eb99d48dda7853"
-   }
-  },
-  "lingdojo/kana-dojo#36429": {
-   "path": "keyword/lingdojo__kana-dojo/36429.json",
-   "commitSha": "8accf07a8171b1c6a79384d36d8f2b8114a6b87a",
-   "createdAt": "2026-12-28T19:44:19.369304Z",
-   "blobs": {
-    "app/[locale]/anki-converter/page.tsx": "1afb6c45dc6951442d14b1772071f361bb7aecac",
-    "public/sw.js": "50debfca639b6ea25266c2ec81eb99d48dda7853",
-    "shared/utils/info.tsx": "ef6377f850a7621fd380050d3a13d07465c97661"
    }
   },
   "lingdojo/kana-dojo#36427": {
@@ -4514,10 +4511,10 @@
   },
   "optiland/optiland#1127": {
    "path": "keyword/optiland__optiland/1127.json",
-   "commitSha": "e85a39ad5d623fa96f89085088ba874927842e6d",
-   "createdAt": "2026-12-28T19:44:47.318993Z",
+   "commitSha": "abe961b050f15e53c437f5cced618d380ee91b08",
+   "createdAt": "2026-12-30T22:52:13.079148Z",
    "blobs": {
-    "optiland/environment/thermal.py": "cdd7594fca66865ce2b27b33cf5cf1d3ecd80d75",
+    "optiland/environment/thermal.py": "a0b24802a0aa058dfdd6353d404450888f344193",
     "optiland/materials/material_file.py": "4fa1face6db77e222d684f7a1ba2d152ca6ac16c",
     "optiland_gui/help/registry.py": "5817cbe4ca5e5ece88c1c7e6b35f15c74c4add49"
    }
@@ -6684,12 +6681,12 @@
   },
   "cpinitiative/usaco-guide#4395": {
    "path": "keyword/cpinitiative__usaco-guide/4395.json",
-   "commitSha": "837fef49abf4e8b8e1c2a7d6d7c25fb609d303e6",
-   "createdAt": "2026-12-28T20:00:20.457698Z",
+   "commitSha": "cb8832fd0b207825c8b1cfe0457c6a880a92d451",
+   "createdAt": "2026-12-30T22:52:49.460006Z",
    "blobs": {
     "src/functions/src/submitContactForm.ts": "299b3d34176bdb3a5ca60c7d6b7d2109353713f4",
     "src/components/ContactUsSlideover/ContactUsSlideover.tsx": "684b9e6010fa581bb676d569e95c702bd6f76d53",
-    "src/models/problem.ts": "23a306891b43f5372f0734f99e1c2ba43d5cda1c"
+    "src/models/problem.ts": "27de1efe697140d9130460cae125f0d3e06db310"
    }
   },
   "cpinitiative/usaco-guide#3712": {
@@ -7014,11 +7011,11 @@
   },
   "elastic/kibana#222795": {
    "path": "keyword/elastic__kibana/222795.json",
-   "commitSha": "85924c56ce9f01dd84bb5860c359ce9c98eb946a",
-   "createdAt": "2026-12-29T03:58:35.719101Z",
+   "commitSha": "efc6abb401769b164d552480ac69590cf801bd13",
+   "createdAt": "2026-12-30T22:54:21.455410Z",
    "blobs": {
     "src/platform/packages/shared/kbn-connector-vendor-api-tooling/src/drift_checking/drift_types.ts": "ef21b3655c7bc76169e990cd55b2812e7a859ad3",
-    "src/platform/packages/shared/kbn-connector-vendor-api-tooling/src/drift_checking/handle_detected_drift/drift_issue/index.ts": "5990b9bd10ada5f7f178c1b99e08f9fa12877735",
+    "src/platform/packages/shared/kbn-connector-vendor-api-tooling/src/drift_checking/handle_detected_drift/drift_issue/index.ts": "7470a988f1aabeba46af4508236182b7653c26c6",
     "src/platform/packages/shared/kbn-search-agent/src/skills/elasticsearch_onboarding.ts": "042ffdb505735f1a2d5c6d8f8f28d429c03cd1e1"
    }
   },
@@ -7104,10 +7101,10 @@
   },
   "elastic/kibana#180992": {
    "path": "keyword/elastic__kibana/180992.json",
-   "commitSha": "4de2bbf2b6c49e365f847834338e027f3b123a70",
-   "createdAt": "2026-12-29T13:23:34.796063Z",
+   "commitSha": "efc6abb401769b164d552480ac69590cf801bd13",
+   "createdAt": "2026-12-30T22:54:50.007592Z",
    "blobs": {
-    "x-pack/platform/plugins/shared/fleet/server/config.ts": "2b5fd41dc3a8f5da11c7cbf9f44b765b77766519",
+    "x-pack/platform/plugins/shared/fleet/server/config.ts": "042b5858dc79759a60e9ef458a6d5de21190c21d",
     "x-pack/platform/plugins/shared/fleet/common/types/index.ts": "ba4c7bac9ec4183f679e28476af10af2753502df",
     "x-pack/solutions/security/packages/test-api-clients/prebuilt_rules_package_generation/generate_prebuilt_rule_assets.ts": "baa63ddb79801efabed6ce1f0754f2df75f22ebd"
    }
@@ -7914,30 +7911,30 @@
   },
   "invoke-ai/InvokeAI#4208": {
    "path": "keyword/invoke-ai__InvokeAI/4208.json",
-   "commitSha": "df7f1978bba15136de2276bec8bc31a6d60906fc",
-   "createdAt": "2026-12-29T04:18:06.744917Z",
+   "commitSha": "c29aba81831375bdd58ee2ab69895cfdd94896cf",
+   "createdAt": "2026-12-30T22:52:59.789735Z",
    "blobs": {
-    "invokeai/backend/stable_diffusion/diffusers_pipeline.py": "3c6c70811d66466bf4c5eb576e7a9822a452a0e6",
+    "invokeai/backend/stable_diffusion/diffusers_pipeline.py": "681e873b963138565eac0adf6bdfa91bd735557a",
     "invokeai/app/services/shared/sqlite_migrator/migrations/migration_2026_07_10_create_system_prompts.py": "e16a8efe1f46367733d6f4548e5dd932605989e5",
     "invokeai/app/util/startup_utils.py": "9d13c0be87d0147dc3ca207b35515364e53a577f"
    }
   },
   "invoke-ai/InvokeAI#5606": {
    "path": "keyword/invoke-ai__InvokeAI/5606.json",
-   "commitSha": "df7f1978bba15136de2276bec8bc31a6d60906fc",
-   "createdAt": "2026-12-29T04:18:09.265256Z",
+   "commitSha": "c29aba81831375bdd58ee2ab69895cfdd94896cf",
+   "createdAt": "2026-12-30T22:53:02.495214Z",
    "blobs": {
     "invokeai/app/services/shared/sqlite_migrator/migrations/migration_2026_07_10_create_system_prompts.py": "e16a8efe1f46367733d6f4548e5dd932605989e5",
-    "invokeai/backend/stable_diffusion/diffusers_pipeline.py": "3c6c70811d66466bf4c5eb576e7a9822a452a0e6",
+    "invokeai/backend/stable_diffusion/diffusers_pipeline.py": "681e873b963138565eac0adf6bdfa91bd735557a",
     "invokeai/backend/model_manager/load/model_cache/model_cache.py": "1541bdaf3c035954cae3aa0c18ca4cd9bab7381c"
    }
   },
   "invoke-ai/InvokeAI#5468": {
    "path": "keyword/invoke-ai__InvokeAI/5468.json",
-   "commitSha": "f7946ad085b5465a543b332ee2301d0fe763ed84",
-   "createdAt": "2026-12-29T13:23:58.830397Z",
+   "commitSha": "c29aba81831375bdd58ee2ab69895cfdd94896cf",
+   "createdAt": "2026-12-30T22:53:05.160185Z",
    "blobs": {
-    "invokeai/backend/stable_diffusion/diffusers_pipeline.py": "3c6c70811d66466bf4c5eb576e7a9822a452a0e6",
+    "invokeai/backend/stable_diffusion/diffusers_pipeline.py": "681e873b963138565eac0adf6bdfa91bd735557a",
     "invokeai/frontend/web/src/features/generation/ui/reference-images/ReferenceImageRow.tsx": "016fad70c7d6ee2a96e02bfba58a6a772b6ad1bb",
     "invokeai/app/util/startup_utils.py": "9d13c0be87d0147dc3ca207b35515364e53a577f"
    }
@@ -8974,11 +8971,11 @@
   },
   "BlueWallet/BlueWallet#6408": {
    "path": "keyword/BlueWallet__BlueWallet/6408.json",
-   "commitSha": "bf854dadbd4e830392248da5a5994f0ad72d01d5",
-   "createdAt": "2026-12-29T13:23:45.360631Z",
+   "commitSha": "c57e34290f28fa901c7d01ff6f3a2d3ae9878017",
+   "createdAt": "2026-12-30T22:52:50.842866Z",
    "blobs": {
     "scripts/find-english-leftovers.js": "c22e0f5f0c4c3b3cecfbc4fc33236f9286868bf0",
-    "class/blue-app.ts": "bdde970f7a6dc3ac97d44fe74f30a02d54aee168",
+    "class/blue-app.ts": "efb8897d4f2c1c8caefe5ae539e8fd19f17a5365",
     "class/wallets/legacy-wallet.ts": "f162597b2947875cef2ac97655343f901e9cc4ea"
    }
   },
@@ -9104,10 +9101,10 @@
   },
   "BlueWallet/BlueWallet#2150": {
    "path": "keyword/BlueWallet__BlueWallet/2150.json",
-   "commitSha": "bf854dadbd4e830392248da5a5994f0ad72d01d5",
-   "createdAt": "2026-12-29T13:23:48.085893Z",
+   "commitSha": "c57e34290f28fa901c7d01ff6f3a2d3ae9878017",
+   "createdAt": "2026-12-30T22:52:51.129986Z",
    "blobs": {
-    "class/blue-app.ts": "bdde970f7a6dc3ac97d44fe74f30a02d54aee168",
+    "class/blue-app.ts": "efb8897d4f2c1c8caefe5ae539e8fd19f17a5365",
     "blue_modules/arkade-adapters/realm/realmInstance.ts": "ff6b43f54b47891f6a4ed1b523823eaadec27bc0",
     "components/Context/StorageProvider.tsx": "c755643c6d13a494a3bc3613b46f96a6168cb876"
    }
@@ -9604,11 +9601,11 @@
   },
   "pyodide/pyodide#646": {
    "path": "keyword/pyodide__pyodide/646.json",
-   "commitSha": "73b596718bcdfd87fd56a08aef3c6e49d5cf8cb6",
-   "createdAt": "2026-12-29T22:58:26.378872Z",
+   "commitSha": "6d6ef603341babc077873a94f2fa3e0de111b983",
+   "createdAt": "2026-12-30T22:52:52.011066Z",
    "blobs": {
     "src/py/pyodide/_package_loader.py": "68fdf1a7bc57ebf04bff431be16247653df27475",
-    "src/js/pyodide.ts": "66df7005daee344c9c8bc6684c82393840042b97",
+    "src/js/pyodide.ts": "67eaea55fffb9f55bb463db2d40bf857cea5347c",
     "src/core/stack_switching/stack_state.mjs": "bf8c7d90670078d9d0787c3ef38ff026fc9906f9"
    }
   },
@@ -9624,10 +9621,10 @@
   },
   "pyodide/pyodide#4775": {
    "path": "keyword/pyodide__pyodide/4775.json",
-   "commitSha": "73b596718bcdfd87fd56a08aef3c6e49d5cf8cb6",
-   "createdAt": "2026-12-29T22:58:26.642006Z",
+   "commitSha": "6d6ef603341babc077873a94f2fa3e0de111b983",
+   "createdAt": "2026-12-30T22:52:52.150173Z",
    "blobs": {
-    "src/js/pyodide.ts": "66df7005daee344c9c8bc6684c82393840042b97",
+    "src/js/pyodide.ts": "67eaea55fffb9f55bb463db2d40bf857cea5347c",
     "src/py/pyodide/webloop.py": "e50574204ee051c0a3424b7b6cadcd436d6f289c",
     "src/js/emscripten-settings.ts": "8a66d810398316969fe453e42dbaf598684a3f44"
    }
@@ -12734,12 +12731,12 @@
   },
   "LearningCircuit/local-deep-research#12446": {
    "path": "keyword/LearningCircuit__local-deep-research/12446.json",
-   "commitSha": "8107b5d7d9dee110f2da67146810c1d5b5610875",
-   "createdAt": "2026-12-30T17:49:54.715166Z",
+   "commitSha": "b2449ca1a0a921955706e1a500f8ee983ba9e1b3",
+   "createdAt": "2026-12-30T22:52:42.402720Z",
    "blobs": {
-    "src/local_deep_research/notifications/manager.py": "aecd695ff4977c8b9585a7d777d860c5b4ce1208",
-    "src/local_deep_research/web/services/research_service.py": "ec3c0facc32027dd3c4cb0c222313d11c0128898",
-    "src/local_deep_research/notifications/service.py": "7516189fb0d3a50518d0de18b9bce743f0533736"
+    "src/local_deep_research/notifications/manager.py": "0637042ccf48528242bc560890c0c2c83a57f9f1",
+    "src/local_deep_research/notifications/service.py": "10f4b0417e6e42ff34bd441acf66f62de10eb63b",
+    "src/local_deep_research/notifications/queue_helpers.py": "e9642bad78f52a20c4d15137c8049088db86e6cb"
    }
   },
   "MovingBlocks/Terasology#508": {
@@ -13860,6 +13857,536 @@
     "servicetalk-http-api/src/main/java/io/servicetalk/http/api/ContentCodingHttpServiceFilter.java": "93a0b4224770849648f0d31b8324141d9eb47d05",
     "servicetalk-http-api/src/main/java/io/servicetalk/http/api/HttpResponseStatus.java": "e608358927c903f2e92cfaf2dd82c13573a4bea1",
     "servicetalk-http-api/src/main/java/io/servicetalk/http/api/HttpMetaData.java": "52e39806b6358be85a42b920ccc2f2973f9f6a10"
+   }
+  },
+  "Dpro-at/Girru#325": {
+   "path": "keyword/Dpro-at__Girru/325.json",
+   "commitSha": "b3cb13ea1991e3a842ee847e6de7ea7547a1097b",
+   "createdAt": "2026-12-30T22:51:27.377530Z",
+   "blobs": {
+    "scripts/i18n/agent-tasks.cjs": "e0ff1010f55e23fe0eb0cb41859e32489e0d9f13",
+    "packages/core-ui/scripts/i18n-check.cjs": "e4eb4f9df43f471cc05b10ccc8a0694075533ef6",
+    "packages/core-ui/src/i18n.tsx": "1af61229bcbcfd0d236c638f674f64c051a00024"
+   }
+  },
+  "lingdojo/kana-dojo#36693": {
+   "path": "keyword/lingdojo__kana-dojo/36693.json",
+   "commitSha": "84065233bd411a0df68ce11e94c18b18a95af7ab",
+   "createdAt": "2026-12-30T22:52:15.576794Z",
+   "blobs": {
+    "app/[locale]/anki-converter/page.tsx": "1afb6c45dc6951442d14b1772071f361bb7aecac",
+    "public/sw.js": "50debfca639b6ea25266c2ec81eb99d48dda7853",
+    "app/[locale]/credits/page.tsx": "f1d128655c8ca8ce8cdea433bfd05d1b24ce3da8"
+   }
+  },
+  "lingdojo/kana-dojo#36691": {
+   "path": "keyword/lingdojo__kana-dojo/36691.json",
+   "commitSha": "84065233bd411a0df68ce11e94c18b18a95af7ab",
+   "createdAt": "2026-12-30T22:52:15.886192Z",
+   "blobs": {
+    "next.config.ts": "a09b8f675d76d64464928e65757c061fc6f09992",
+    "app/[locale]/anki-converter/page.tsx": "1afb6c45dc6951442d14b1772071f361bb7aecac",
+    "public/sw.js": "50debfca639b6ea25266c2ec81eb99d48dda7853"
+   }
+  },
+  "lingdojo/kana-dojo#36689": {
+   "path": "keyword/lingdojo__kana-dojo/36689.json",
+   "commitSha": "84065233bd411a0df68ce11e94c18b18a95af7ab",
+   "createdAt": "2026-12-30T22:52:16.197616Z",
+   "blobs": {
+    "features/Academy/data/hiraganaBlogPost.ts": "e99859112854444f35395a0ad64ac91ae81d9a63",
+    "features/Translator/components/SEOContent.tsx": "5b9d0afc4a82e09520fb33598722b6db69094e40",
+    "app/[locale]/anki-converter/page.tsx": "1afb6c45dc6951442d14b1772071f361bb7aecac"
+   }
+  },
+  "lingdojo/kana-dojo#36687": {
+   "path": "keyword/lingdojo__kana-dojo/36687.json",
+   "commitSha": "84065233bd411a0df68ce11e94c18b18a95af7ab",
+   "createdAt": "2026-12-30T22:52:16.507558Z",
+   "blobs": {
+    "app/[locale]/anki-converter/page.tsx": "1afb6c45dc6951442d14b1772071f361bb7aecac",
+    "public/sw.js": "50debfca639b6ea25266c2ec81eb99d48dda7853",
+    "features/Translator/components/SEOContent.tsx": "5b9d0afc4a82e09520fb33598722b6db69094e40"
+   }
+  },
+  "lingdojo/kana-dojo#36685": {
+   "path": "keyword/lingdojo__kana-dojo/36685.json",
+   "commitSha": "84065233bd411a0df68ce11e94c18b18a95af7ab",
+   "createdAt": "2026-12-30T22:52:16.820964Z",
+   "blobs": {
+    "app/[locale]/anki-converter/page.tsx": "1afb6c45dc6951442d14b1772071f361bb7aecac",
+    "public/sw.js": "50debfca639b6ea25266c2ec81eb99d48dda7853",
+    "features/Translator/components/SEOContent.tsx": "5b9d0afc4a82e09520fb33598722b6db69094e40"
+   }
+  },
+  "lingdojo/kana-dojo#36682": {
+   "path": "keyword/lingdojo__kana-dojo/36682.json",
+   "commitSha": "84065233bd411a0df68ce11e94c18b18a95af7ab",
+   "createdAt": "2026-12-30T22:52:17.129724Z",
+   "blobs": {
+    "app/[locale]/anki-converter/page.tsx": "1afb6c45dc6951442d14b1772071f361bb7aecac",
+    "public/sw.js": "50debfca639b6ea25266c2ec81eb99d48dda7853",
+    "features/Translator/components/SEOContent.tsx": "5b9d0afc4a82e09520fb33598722b6db69094e40"
+   }
+  },
+  "lingdojo/kana-dojo#36679": {
+   "path": "keyword/lingdojo__kana-dojo/36679.json",
+   "commitSha": "84065233bd411a0df68ce11e94c18b18a95af7ab",
+   "createdAt": "2026-12-30T22:52:17.439566Z",
+   "blobs": {
+    "public/sw.js": "50debfca639b6ea25266c2ec81eb99d48dda7853",
+    "app/[locale]/anki-converter/page.tsx": "1afb6c45dc6951442d14b1772071f361bb7aecac",
+    "features/Academy/data/hiraganaBlogPost.ts": "e99859112854444f35395a0ad64ac91ae81d9a63"
+   }
+  },
+  "lingdojo/kana-dojo#36677": {
+   "path": "keyword/lingdojo__kana-dojo/36677.json",
+   "commitSha": "84065233bd411a0df68ce11e94c18b18a95af7ab",
+   "createdAt": "2026-12-30T22:52:17.748232Z",
+   "blobs": {
+    "app/[locale]/anki-converter/page.tsx": "1afb6c45dc6951442d14b1772071f361bb7aecac",
+    "public/sw.js": "50debfca639b6ea25266c2ec81eb99d48dda7853",
+    "app/[locale]/credits/page.tsx": "f1d128655c8ca8ce8cdea433bfd05d1b24ce3da8"
+   }
+  },
+  "lingdojo/kana-dojo#36667": {
+   "path": "keyword/lingdojo__kana-dojo/36667.json",
+   "commitSha": "84065233bd411a0df68ce11e94c18b18a95af7ab",
+   "createdAt": "2026-12-30T22:52:18.056134Z",
+   "blobs": {
+    "app/[locale]/anki-converter/page.tsx": "1afb6c45dc6951442d14b1772071f361bb7aecac",
+    "public/sw.js": "50debfca639b6ea25266c2ec81eb99d48dda7853",
+    "app/[locale]/translate/japanese-to-english/page.tsx": "09accaa4a0e5209dead82a969cc2903173f7963a"
+   }
+  },
+  "lingdojo/kana-dojo#36665": {
+   "path": "keyword/lingdojo__kana-dojo/36665.json",
+   "commitSha": "84065233bd411a0df68ce11e94c18b18a95af7ab",
+   "createdAt": "2026-12-30T22:52:18.364201Z",
+   "blobs": {
+    "app/[locale]/anki-converter/page.tsx": "1afb6c45dc6951442d14b1772071f361bb7aecac",
+    "public/sw.js": "50debfca639b6ea25266c2ec81eb99d48dda7853",
+    "next.config.ts": "a09b8f675d76d64464928e65757c061fc6f09992"
+   }
+  },
+  "lingdojo/kana-dojo#36663": {
+   "path": "keyword/lingdojo__kana-dojo/36663.json",
+   "commitSha": "84065233bd411a0df68ce11e94c18b18a95af7ab",
+   "createdAt": "2026-12-30T22:52:18.673541Z",
+   "blobs": {
+    "app/[locale]/anki-converter/page.tsx": "1afb6c45dc6951442d14b1772071f361bb7aecac",
+    "public/sw.js": "50debfca639b6ea25266c2ec81eb99d48dda7853",
+    "app/[locale]/credits/page.tsx": "f1d128655c8ca8ce8cdea433bfd05d1b24ce3da8"
+   }
+  },
+  "lingdojo/kana-dojo#36660": {
+   "path": "keyword/lingdojo__kana-dojo/36660.json",
+   "commitSha": "84065233bd411a0df68ce11e94c18b18a95af7ab",
+   "createdAt": "2026-12-30T22:52:18.983670Z",
+   "blobs": {
+    "app/[locale]/anki-converter/page.tsx": "1afb6c45dc6951442d14b1772071f361bb7aecac",
+    "public/sw.js": "50debfca639b6ea25266c2ec81eb99d48dda7853",
+    "next.config.ts": "a09b8f675d76d64464928e65757c061fc6f09992"
+   }
+  },
+  "lingdojo/kana-dojo#36656": {
+   "path": "keyword/lingdojo__kana-dojo/36656.json",
+   "commitSha": "84065233bd411a0df68ce11e94c18b18a95af7ab",
+   "createdAt": "2026-12-30T22:52:19.289059Z",
+   "blobs": {
+    "app/[locale]/anki-converter/page.tsx": "1afb6c45dc6951442d14b1772071f361bb7aecac",
+    "public/sw.js": "50debfca639b6ea25266c2ec81eb99d48dda7853",
+    "next.config.ts": "a09b8f675d76d64464928e65757c061fc6f09992"
+   }
+  },
+  "lingdojo/kana-dojo#36654": {
+   "path": "keyword/lingdojo__kana-dojo/36654.json",
+   "commitSha": "84065233bd411a0df68ce11e94c18b18a95af7ab",
+   "createdAt": "2026-12-30T22:52:19.596478Z",
+   "blobs": {
+    "app/[locale]/anki-converter/page.tsx": "1afb6c45dc6951442d14b1772071f361bb7aecac",
+    "public/sw.js": "50debfca639b6ea25266c2ec81eb99d48dda7853",
+    "features/Translator/components/SEOContent.tsx": "5b9d0afc4a82e09520fb33598722b6db69094e40"
+   }
+  },
+  "LearningCircuit/local-deep-research#12529": {
+   "path": "keyword/LearningCircuit__local-deep-research/12529.json",
+   "commitSha": "b2449ca1a0a921955706e1a500f8ee983ba9e1b3",
+   "createdAt": "2026-12-30T22:52:28.842507Z",
+   "blobs": {
+    "src/local_deep_research/research_library/downloaders/playwright_html.py": "d7cd8d78fa76b4de0c6b1a5b21dcb86252b2d10e",
+    "src/local_deep_research/security/dns_pinning.py": "b321655556211cbd6365fd423a9e2aa32bc80bcb",
+    "src/local_deep_research/utilities/log_utils.py": "049bf0ee9f6d3b6337b88711feb24529b6e8869b"
+   }
+  },
+  "LearningCircuit/local-deep-research#12525": {
+   "path": "keyword/LearningCircuit__local-deep-research/12525.json",
+   "commitSha": "b2449ca1a0a921955706e1a500f8ee983ba9e1b3",
+   "createdAt": "2026-12-30T22:52:30.214143Z",
+   "blobs": {
+    "src/local_deep_research/utilities/search_utilities.py": "49380fc697b30381657172a0154f2bf31f0f4d97",
+    "src/local_deep_research/advanced_search_system/tools/fetch/__init__.py": "6a1aac570e6df1c10d2563e2174fdf6a46121434",
+    "src/local_deep_research/web_search_engines/engines/search_engine_wayback.py": "4568704f94ca38c0a0335c6efad355aa31e4dc1e"
+   }
+  },
+  "LearningCircuit/local-deep-research#12524": {
+   "path": "keyword/LearningCircuit__local-deep-research/12524.json",
+   "commitSha": "b2449ca1a0a921955706e1a500f8ee983ba9e1b3",
+   "createdAt": "2026-12-30T22:52:31.558585Z",
+   "blobs": {
+    "src/local_deep_research/research_library/downloaders/base.py": "68d9a5caa4a6bdf67aadd83d3c531ba018e1772c",
+    "src/local_deep_research/utilities/log_utils.py": "049bf0ee9f6d3b6337b88711feb24529b6e8869b",
+    ".pre-commit-hooks/check-email-domains.py": "06aca4999881184547072e456bba58c81868dca5"
+   }
+  },
+  "LearningCircuit/local-deep-research#12502": {
+   "path": "keyword/LearningCircuit__local-deep-research/12502.json",
+   "commitSha": "b2449ca1a0a921955706e1a500f8ee983ba9e1b3",
+   "createdAt": "2026-12-30T22:52:32.886705Z",
+   "blobs": {
+    "scripts/generate_ci_health.py": "ee71432d3a2994ec4d4d3fa72550c41cff11f98e",
+    "scripts/generate_workflow_status.py": "2518d3b49c238d99b3b70b9f013c9b93f90dce40",
+    "scripts/ci/check_fork_ci.py": "fdf1864eb5535cbdd14465b182014bda961e8c76"
+   }
+  },
+  "LearningCircuit/local-deep-research#12498": {
+   "path": "keyword/LearningCircuit__local-deep-research/12498.json",
+   "commitSha": "b2449ca1a0a921955706e1a500f8ee983ba9e1b3",
+   "createdAt": "2026-12-30T22:52:34.224988Z",
+   "blobs": {
+    "src/local_deep_research/web/static/js/pages/notes.js": "1d7858cd0e38e89d5957ff36482a477981035a60",
+    "src/local_deep_research/web/static/js/pages/collection-add-documents.js": "2da175fa267aebe425e215f7e1871f93dcdbe67c",
+    "src/local_deep_research/web/static/js/collection_details.js": "6cdcfe11c7da3fe64e19bc949dfd8e066215efaf"
+   }
+  },
+  "LearningCircuit/local-deep-research#12492": {
+   "path": "keyword/LearningCircuit__local-deep-research/12492.json",
+   "commitSha": "b2449ca1a0a921955706e1a500f8ee983ba9e1b3",
+   "createdAt": "2026-12-30T22:52:35.582204Z",
+   "blobs": {
+    "src/local_deep_research/web_search_engines/engines/search_engine_openlibrary.py": "946cb15a84318c352b8d98ab8b52fb7dcf33107c",
+    "src/local_deep_research/utilities/search_utilities.py": "49380fc697b30381657172a0154f2bf31f0f4d97",
+    "src/local_deep_research/research_library/utils/__init__.py": "9a2aeffaff9f1a52a4d3bc1a3ebdcbac06bf4b7c"
+   }
+  },
+  "LearningCircuit/local-deep-research#12482": {
+   "path": "keyword/LearningCircuit__local-deep-research/12482.json",
+   "commitSha": "b2449ca1a0a921955706e1a500f8ee983ba9e1b3",
+   "createdAt": "2026-12-30T22:52:36.936469Z",
+   "blobs": {
+    ".pre-commit-hooks/check-email-domains.py": "06aca4999881184547072e456bba58c81868dca5",
+    "src/local_deep_research/web/routers/library.py": "985756a89765d11bc2a34482b68835fbd8fddfa3",
+    "src/local_deep_research/constants.py": "512201cdb0c10530894ee64d881282d946442a43"
+   }
+  },
+  "LearningCircuit/local-deep-research#12476": {
+   "path": "keyword/LearningCircuit__local-deep-research/12476.json",
+   "commitSha": "b2449ca1a0a921955706e1a500f8ee983ba9e1b3",
+   "createdAt": "2026-12-30T22:52:38.311404Z",
+   "blobs": {
+    "src/local_deep_research/utilities/search_utilities.py": "49380fc697b30381657172a0154f2bf31f0f4d97",
+    "src/local_deep_research/web/services/report_assembly_service.py": "84fdc830f7679f3a1c0a7bcc408fbf4fffb07fb3",
+    ".pre-commit-hooks/check-email-domains.py": "06aca4999881184547072e456bba58c81868dca5"
+   }
+  },
+  "LearningCircuit/local-deep-research#12474": {
+   "path": "keyword/LearningCircuit__local-deep-research/12474.json",
+   "commitSha": "b2449ca1a0a921955706e1a500f8ee983ba9e1b3",
+   "createdAt": "2026-12-30T22:52:39.689600Z",
+   "blobs": {
+    "src/local_deep_research/utilities/search_utilities.py": "49380fc697b30381657172a0154f2bf31f0f4d97",
+    "src/local_deep_research/web/services/report_assembly_service.py": "84fdc830f7679f3a1c0a7bcc408fbf4fffb07fb3",
+    ".pre-commit-hooks/check-email-domains.py": "06aca4999881184547072e456bba58c81868dca5"
+   }
+  },
+  "LearningCircuit/local-deep-research#12470": {
+   "path": "keyword/LearningCircuit__local-deep-research/12470.json",
+   "commitSha": "b2449ca1a0a921955706e1a500f8ee983ba9e1b3",
+   "createdAt": "2026-12-30T22:52:41.060292Z",
+   "blobs": {
+    "src/local_deep_research/web/routers/notes.py": "8819483474c82ed2658d52508476b7d4399f3ba2",
+    "src/local_deep_research/web/routers/api_v1.py": "8a98860c64c2fbdb977444bfeb07f6f08a9e5fdd",
+    "src/local_deep_research/web_search_engines/engines/search_engine_collection.py": "fbf0dcb7e0904db992559bdc7614cc7dc0f44048"
+   }
+  },
+  "medplum/medplum#8502": {
+   "path": "keyword/medplum__medplum/8502.json",
+   "commitSha": "76eef0b937c0de6fc3135574056e1b227b52e2a5",
+   "createdAt": "2026-12-30T22:54:59.495170Z",
+   "blobs": {
+    "packages/dosespot-react/src/useDoseSpotIFrame.ts": "fb68e5e4071d2061a93d28e5e5ae2599dbe8ee46",
+    "examples/medplum-provider/src/pages/patient/MedicationsPage.tsx": "45cb06e8a9eb7058f7db76980b7d47b6794e8394",
+    "packages/server/src/workers/subscription.ts": "65f53dea7b7831e57ed21c553b9c460b9e855d2e"
+   }
+  },
+  "medplum/medplum#8469": {
+   "path": "keyword/medplum__medplum/8469.json",
+   "commitSha": "76eef0b937c0de6fc3135574056e1b227b52e2a5",
+   "createdAt": "2026-12-30T22:55:00.679257Z",
+   "blobs": {
+    "packages/server/src/config/types.ts": "4a41207ea18a47b66c6e9ce6fc5d7b57cd23c67b",
+    "packages/dosespot-core/src/pharmacy-utils.ts": "1a81a57c19baac0e8167239a547c691c0bbb8d59",
+    "packages/dosespot-react/src/useDoseSpotSelfEnrollment.ts": "a57252ed1394c6f8e76760ed54c2f3db496e3466"
+   }
+  },
+  "soot-oss/soot#892": {
+   "path": "keyword/soot-oss__soot/892.json",
+   "commitSha": "661b162193e4c3f41567c9b3e88ff4d9409c6ca4",
+   "createdAt": "2026-12-30T22:55:04.068150Z",
+   "blobs": {
+    "src/main/java/soot/AbstractASMBackend.java": "eb1a9d2271d0722c2aa5ef88f54a82507be56acd",
+    "src/main/java/soot/asm/AsmMethodSource.java": "75b7243dffa6da3e98522cea81471a01edc07877",
+    "src/main/java/soot/toDex/MultiDexBuilder.java": "b24afe6e611584569eeb69f4bdfac1af3b6f79e6"
+   }
+  },
+  "soot-oss/soot#1053": {
+   "path": "keyword/soot-oss__soot/1053.json",
+   "commitSha": "661b162193e4c3f41567c9b3e88ff4d9409c6ca4",
+   "createdAt": "2026-12-30T22:55:05.140536Z",
+   "blobs": {
+    "src/main/java/soot/jimple/toolkits/typing/fast/DefaultTypingStrategy.java": "835bf793cffe9c612ef32f23923fd676a1457057",
+    "src/main/java/soot/dexpler/DexBody.java": "5a2b535d0f619166c6eb29b7a1e609d626d0cd34",
+    "src/main/java/soot/Scene.java": "50a659cf8ec7120b0ceef046ea7e0603c92802d7"
+   }
+  },
+  "soot-oss/soot#96": {
+   "path": "keyword/soot-oss__soot/96.json",
+   "commitSha": "661b162193e4c3f41567c9b3e88ff4d9409c6ca4",
+   "createdAt": "2026-12-30T22:55:06.165082Z",
+   "blobs": {
+    "src/main/java/soot/dexpler/DexType.java": "3102294b6fb4e1c1eabe031a199c0dedd521a3ba",
+    "src/main/java/soot/baf/BafBody.java": "d9f8860d71eacb25181a9fea06a68881ed850709",
+    "src/main/java/soot/Main.java": "780296504cac406a6d34b17ab13ce9c04be36cc0"
+   }
+  },
+  "soot-oss/soot#652": {
+   "path": "keyword/soot-oss__soot/652.json",
+   "commitSha": "661b162193e4c3f41567c9b3e88ff4d9409c6ca4",
+   "createdAt": "2026-12-30T22:55:07.218090Z",
+   "blobs": {
+    "src/main/java/soot/asm/AsmClassSource.java": "e8dd68a87ad7f7c6e088bedef99aae130cf073b4",
+    "src/main/java/soot/PackManager.java": "123c43c9f934cdf89f88b7450a418ece03c2add1",
+    "src/main/java/soot/asm/AsmModuleClassProvider.java": "641e2556d72b1a584b7f2408815e1c72da9212cc"
+   }
+  },
+  "soot-oss/soot#1018": {
+   "path": "keyword/soot-oss__soot/1018.json",
+   "commitSha": "661b162193e4c3f41567c9b3e88ff4d9409c6ca4",
+   "createdAt": "2026-12-30T22:55:08.279208Z",
+   "blobs": {
+    "src/main/java/soot/PackManager.java": "123c43c9f934cdf89f88b7450a418ece03c2add1",
+    "src/main/java/soot/tools/CFGViewer.java": "cda6ccb47b8a6ffc79585f85d97110c9fcef751e",
+    "src/main/java/soot/Main.java": "780296504cac406a6d34b17ab13ce9c04be36cc0"
+   }
+  },
+  "soot-oss/soot#227": {
+   "path": "keyword/soot-oss__soot/227.json",
+   "commitSha": "661b162193e4c3f41567c9b3e88ff4d9409c6ca4",
+   "createdAt": "2026-12-30T22:55:09.320349Z",
+   "blobs": {
+    "src/main/java/soot/toolkits/exceptions/UnitThrowAnalysis.java": "ea01cf148b9837da39010414274757ce9497db2e",
+    "src/main/java/soot/toolkits/exceptions/AbstractThrowAnalysis.java": "3e1009d0c232999bc8abaa946c996599fce5dcd3",
+    "src/main/java/soot/dexpler/DalvikThrowAnalysis.java": "db12157a046bceb530dc16686c24ff4030b2a96a"
+   }
+  },
+  "soot-oss/soot#1048": {
+   "path": "keyword/soot-oss__soot/1048.json",
+   "commitSha": "661b162193e4c3f41567c9b3e88ff4d9409c6ca4",
+   "createdAt": "2026-12-30T22:55:10.363589Z",
+   "blobs": {
+    "src/main/java/soot/dexpler/instructions/InvokePolymorphicInstruction.java": "75abcebd7c746ba2cc4104f50f27cbdfb0cbb4cf",
+    "src/main/java/soot/toDex/MultiDexBuilder.java": "b24afe6e611584569eeb69f4bdfac1af3b6f79e6",
+    "src/main/java/soot/toDex/ExprVisitor.java": "62c20c016f29a2f933b4db1599ef442770a67a13"
+   }
+  },
+  "apache/storm#7616": {
+   "path": "keyword/apache__storm/7616.json",
+   "commitSha": "f255ea80f5f094bab9b816f7790638e890ae1cea",
+   "createdAt": "2026-12-30T22:55:13.767313Z",
+   "blobs": {
+    "dev-tools/release_notes.py": "9010cd273e4b193a03172bc7bafaa1449cc850d5",
+    "dev-tools/update-license-files.py": "b46cc248c87b4ef4eec2bf9252ed6c3627159d61",
+    "dev-tools/validate-license-files.py": "d10bda620b588205b5b9bfa7c7a35b8c6f69d430"
+   }
+  },
+  "apache/storm#7632": {
+   "path": "keyword/apache__storm/7632.json",
+   "commitSha": "f255ea80f5f094bab9b816f7790638e890ae1cea",
+   "createdAt": "2026-12-30T22:55:14.588950Z",
+   "blobs": {
+    "dev-tools/release_notes.py": "9010cd273e4b193a03172bc7bafaa1449cc850d5",
+    "storm-server/src/main/java/org/apache/storm/DaemonConfig.java": "bf544501e26396277ec879281b0e84c8eb6a3b4f",
+    "dev-tools/report/report.py": "9d9cc90e669b13a4fc7fb3dbd9de9dc3f9bcfd49"
+   }
+  },
+  "apache/storm#7660": {
+   "path": "keyword/apache__storm/7660.json",
+   "commitSha": "f255ea80f5f094bab9b816f7790638e890ae1cea",
+   "createdAt": "2026-12-30T22:55:15.388700Z",
+   "blobs": {
+    "dev-tools/release_notes.py": "9010cd273e4b193a03172bc7bafaa1449cc850d5",
+    "dev-tools/report/report.py": "9d9cc90e669b13a4fc7fb3dbd9de9dc3f9bcfd49",
+    "dev-tools/report/report_builder.py": "fd7d5d479e3ec615ae240cec92de94cb89ff116c"
+   }
+  },
+  "alibaba/spring-cloud-alibaba#4296": {
+   "path": "keyword/alibaba__spring-cloud-alibaba/4296.json",
+   "commitSha": "f244619792a44b2b3d562c903851e7ffbc79f998",
+   "createdAt": "2026-12-30T22:55:16.728410Z",
+   "blobs": {
+    "spring-cloud-alibaba-starters/spring-cloud-starter-alibaba-sentinel/src/main/java/com/alibaba/cloud/sentinel/SentinelProperties.java": "a0a007205d0cf7ad2d41a032b5ff50829b8752bd",
+    "spring-cloud-alibaba-starters/spring-alibaba-nacos-config/src/main/java/com/alibaba/cloud/nacos/client/NacosPropertySource.java": "254454c77612f6ed6a1f3eb813a245db2328169a",
+    "spring-cloud-alibaba-starters/spring-alibaba-nacos-config/src/main/java/com/alibaba/cloud/nacos/annotation/NacosPropertiesKeyListener.java": "5542767ebb9fe7b71ed8c34333f63ab5751f5e86"
+   }
+  },
+  "alibaba/spring-cloud-alibaba#1999": {
+   "path": "keyword/alibaba__spring-cloud-alibaba/1999.json",
+   "commitSha": "f244619792a44b2b3d562c903851e7ffbc79f998",
+   "createdAt": "2026-12-30T22:55:16.859064Z",
+   "blobs": {
+    "spring-cloud-alibaba-starters/spring-cloud-starter-stream-rocketmq/src/main/java/com/alibaba/cloud/stream/binder/rocketmq/properties/RocketMQConsumerProperties.java": "401f7a21824b8300a66069db34b7eba77b7cddab",
+    "spring-cloud-alibaba-starters/spring-cloud-starter-stream-rocketmq/src/main/java/com/alibaba/cloud/stream/binder/rocketmq/integration/inbound/RocketMQInboundChannelAdapter.java": "c3b4840238087446d1ec00fa668fd34cb2e2d461",
+    "spring-cloud-alibaba-starters/spring-cloud-starter-stream-rocketmq/src/main/java/com/alibaba/cloud/stream/binder/rocketmq/integration/inbound/RocketMQConsumerFactory.java": "affc3f17e3c6a6a12668b371ac1cc44ee22ee16a"
+   }
+  },
+  "alibaba/spring-cloud-alibaba#2822": {
+   "path": "keyword/alibaba__spring-cloud-alibaba/2822.json",
+   "commitSha": "f244619792a44b2b3d562c903851e7ffbc79f998",
+   "createdAt": "2026-12-30T22:55:16.984081Z",
+   "blobs": {
+    "spring-cloud-alibaba-starters/spring-cloud-starter-alibaba-schedulerx/src/main/java/com/alibaba/cloud/scheduling/schedulerx/SchedulerxConfigurations.java": "0a0d366bb0fc2760c16b2a7a18bdcd82fa8433fb",
+    "spring-cloud-alibaba-tests/spring-cloud-alibaba-test-support/src/main/java/com/alibaba/cloud/testsupport/SpringCloudAlibaba.java": "50a9c48f9289f1b81c81b39f8bc5dd469ad507f7",
+    "spring-cloud-alibaba-examples/spring-cloud-alibaba-sidecar-examples/spring-cloud-alibaba-sidecar-consul-example/src/main/java/com/alibaba/cloud/sidecar/DemoApplication.java": "45735071d0d9bcd0bba30d8dc9460c32c7bbb93c"
+   }
+  },
+  "alibaba/spring-cloud-alibaba#3115": {
+   "path": "keyword/alibaba__spring-cloud-alibaba/3115.json",
+   "commitSha": "f244619792a44b2b3d562c903851e7ffbc79f998",
+   "createdAt": "2026-12-30T22:55:17.118014Z",
+   "blobs": {
+    "spring-cloud-alibaba-starters/spring-cloud-starter-stream-rocketmq/src/main/java/com/alibaba/cloud/stream/binder/rocketmq/properties/RocketMQConsumerProperties.java": "401f7a21824b8300a66069db34b7eba77b7cddab",
+    "spring-cloud-alibaba-starters/spring-alibaba-nacos-config/src/main/java/com/alibaba/cloud/nacos/client/NacosPropertySource.java": "254454c77612f6ed6a1f3eb813a245db2328169a",
+    "spring-cloud-alibaba-starters/spring-alibaba-nacos-config/src/main/java/com/alibaba/cloud/nacos/configdata/NacosConfigParseException.java": "37dfd41eed6964c99dcb2ff7503f290e0e076782"
+   }
+  },
+  "alibaba/spring-cloud-alibaba#3118": {
+   "path": "keyword/alibaba__spring-cloud-alibaba/3118.json",
+   "commitSha": "f244619792a44b2b3d562c903851e7ffbc79f998",
+   "createdAt": "2026-12-30T22:55:17.248075Z",
+   "blobs": {
+    "spring-cloud-alibaba-examples/seata-example/account-service/src/main/java/com/alibaba/cloud/examples/DatabaseConfiguration.java": "a9aedae429c65fdc463da637378efa61e1fad0f4",
+    "spring-cloud-alibaba-examples/seata-example/order-service/src/main/java/com/alibaba/cloud/examples/DatabaseConfiguration.java": "44b044f1cbdec331736bd9f518df0d83c9c164fe",
+    "spring-cloud-alibaba-examples/seata-example/storage-service/src/main/java/com/alibaba/cloud/examples/config/DatabaseConfiguration.java": "ce3f3d747787bbf9de36f34a69f9eaed1b028b29"
+   }
+  },
+  "alibaba/spring-cloud-alibaba#4100": {
+   "path": "keyword/alibaba__spring-cloud-alibaba/4100.json",
+   "commitSha": "f244619792a44b2b3d562c903851e7ffbc79f998",
+   "createdAt": "2026-12-30T22:55:17.387345Z",
+   "blobs": {
+    "spring-cloud-alibaba-starters/spring-cloud-starter-stream-rocketmq/src/main/java/com/alibaba/cloud/stream/binder/rocketmq/properties/RocketMQConsumerProperties.java": "401f7a21824b8300a66069db34b7eba77b7cddab",
+    "spring-cloud-alibaba-starters/spring-cloud-starter-alibaba-schedulerx/src/main/java/com/alibaba/cloud/scheduling/schedulerx/util/CronExpression.java": "78c2b0d1781e3a361b2e4661e2b96a5ed28f0e42",
+    "spring-cloud-alibaba-starters/spring-alibaba-nacos-config/src/main/java/com/alibaba/cloud/nacos/configdata/ConfigPreference.java": "7d177998fb6f3ac02efbaedbd1641b387dfe5d20"
+   }
+  },
+  "meilisearch/meilisearch-js-plugins#1354": {
+   "path": "keyword/meilisearch__meilisearch-js-plugins/1354.json",
+   "commitSha": "81fb2ea2e395603f253dbe7c188a62a15a557f4b",
+   "createdAt": "2026-12-30T22:55:18.336478Z",
+   "blobs": {
+    "packages/instant-meilisearch/src/adapter/search-response-adapter/search-response-adapter.ts": "c91183cdc889d72b1a16aa822ec46bd233267c7f",
+    "packages/instant-meilisearch/src/client/instant-meilisearch-client.ts": "c97d243aeb8833846b6a9298f2d6e346ac2928fe",
+    "packages/autocomplete-client/src/requesters/createRequester.ts": "aadf6f51995c05e97d348280d88ae360c1b08d70"
+   }
+  },
+  "meilisearch/meilisearch-js-plugins#1059": {
+   "path": "keyword/meilisearch__meilisearch-js-plugins/1059.json",
+   "commitSha": "81fb2ea2e395603f253dbe7c188a62a15a557f4b",
+   "createdAt": "2026-12-30T22:55:18.348585Z",
+   "blobs": {
+    "eslint.config.js": "2d1dd4ed0ae907b51e0c1b8e08b74d8bb9df833e",
+    "playgrounds/javascript/src/app.js": "6634ca4d0482bc81c0c1f9eb7f4a229a07178a5a",
+    "packages/instant-meilisearch/src/adapter/search-response-adapter/format-adapter/format-adapter.ts": "f0c5ecc066974c3129d41671dedb9789de5a44e3"
+   }
+  },
+  "meilisearch/meilisearch-js-plugins#1392": {
+   "path": "keyword/meilisearch__meilisearch-js-plugins/1392.json",
+   "commitSha": "81fb2ea2e395603f253dbe7c188a62a15a557f4b",
+   "createdAt": "2026-12-30T22:55:18.360214Z",
+   "blobs": {
+    "playgrounds/local-react/src/components/SingleIndex.jsx": "20509fdad8caf02d9202a084dd4646706046703b",
+    "playgrounds/react/src/App.jsx": "e7244c69060f297ddc77edee93db06e982a83187",
+    "playgrounds/autocomplete/src/app.js": "24fb2b7b1954b961cd217b832acf04e1186b66a4"
+   }
+  },
+  "RPTools/maptool#4748": {
+   "path": "keyword/RPTools__maptool/4748.json",
+   "commitSha": "46de31dc77f9fa37bff495f698bb5be880e8d845",
+   "createdAt": "2026-12-30T22:55:23.495577Z",
+   "blobs": {
+    "src/main/java/net/rptools/maptool/client/MapToolClient.java": "17908024b6dc20f4e3a2c5f5b341c5148fb9dd29",
+    "src/main/java/net/rptools/maptool/client/ui/assetpanel/ImageFileImagePanelModel.java": "da6382c885576f406bf4f57c50169dd2fb6d4335",
+    "src/main/java/net/rptools/maptool/client/macro/impl/SetTokenStateMacro.java": "bdc97adbb397a2ddee38d2ae09d6890804f7f1b2"
+   }
+  },
+  "RPTools/maptool#4574": {
+   "path": "keyword/RPTools__maptool/4574.json",
+   "commitSha": "46de31dc77f9fa37bff495f698bb5be880e8d845",
+   "createdAt": "2026-12-30T22:55:24.253655Z",
+   "blobs": {
+    "src/main/java/net/rptools/maptool/client/MapToolClient.java": "17908024b6dc20f4e3a2c5f5b341c5148fb9dd29",
+    "src/main/java/net/rptools/maptool/model/player/PasswordFilePlayerDatabase.java": "601b9cd69e44604aec1c531ca6d002a6082717bd",
+    "src/main/java/net/rptools/maptool/model/ModelThread.java": "eb93338451c4dff648745b286a391d2c60abfa52"
+   }
+  },
+  "RPTools/maptool#167": {
+   "path": "keyword/RPTools__maptool/167.json",
+   "commitSha": "46de31dc77f9fa37bff495f698bb5be880e8d845",
+   "createdAt": "2026-12-30T22:55:24.981247Z",
+   "blobs": {
+    "src/main/java/net/rptools/maptool/client/tool/drawing/UndoPerZone.java": "e9517ef0a834391943934b12db11f0f900213064",
+    "clientserver/src/main/java/net/rptools/clientserver/simple/connection/WebRTCConnection.java": "1c9b874596ea9f38642b75652348479bd2c50675",
+    "src/main/java/net/rptools/maptool/client/ui/zone/renderer/GridRenderer.java": "173bb2eb9d0b5e5896edec40dbe348b7f9594fec"
+   }
+  },
+  "RPTools/maptool#2537": {
+   "path": "keyword/RPTools__maptool/2537.json",
+   "commitSha": "46de31dc77f9fa37bff495f698bb5be880e8d845",
+   "createdAt": "2026-12-30T22:55:25.758039Z",
+   "blobs": {
+    "src/main/java/net/rptools/maptool/client/ui/zone/vbl/VisibilityProblem.java": "11ab8443eff84083b27a6cf017bf15c0cf7d1eb4",
+    "src/main/java/net/rptools/maptool/client/AppActions.java": "714d9fdb16468b255e7fd5f634fc1184a1615ed5",
+    "src/main/java/net/rptools/maptool/client/tool/WallTopologyTool.java": "85bf616548c6b841cd62ff87e786cc526f0e35b2"
+   }
+  },
+  "RPTools/maptool#2705": {
+   "path": "keyword/RPTools__maptool/2705.json",
+   "commitSha": "46de31dc77f9fa37bff495f698bb5be880e8d845",
+   "createdAt": "2026-12-30T22:55:26.519587Z",
+   "blobs": {
+    "src/main/java/net/rptools/maptool/client/ui/zone/vbl/VisibilityProblem.java": "11ab8443eff84083b27a6cf017bf15c0cf7d1eb4",
+    "src/main/java/net/rptools/maptool/client/TransferableHelper.java": "77622e6b5700dc33f2406c3c71e3996185bbf63e",
+    "src/main/java/net/rptools/maptool/client/MapToolVariableResolver.java": "4d7d0e6d162c2fda8590a54511ba7c7852dd19f0"
+   }
+  },
+  "jbangdev/jbang#313": {
+   "path": "keyword/jbangdev__jbang/313.json",
+   "commitSha": "a0fe20ee86a542770104f17a97d09d473ebe4d1c",
+   "createdAt": "2026-12-30T22:55:27.670427Z",
+   "blobs": {
+    "misc/jbang_release_checker.java": "15a4f5de467184d24746a2a2d7734b4151f0dafa",
+    "src/main/java/dev/jbang/util/Util.java": "3847b24f64afe87576fc02e6c9a5906e04ef9f7a",
+    "src/main/java/dev/jbang/cli/Edit.java": "d52aef646e32b295e3a202ef1a78257a8582b2ea"
+   }
+  },
+  "jbangdev/jbang#862": {
+   "path": "keyword/jbangdev__jbang/862.json",
+   "commitSha": "a0fe20ee86a542770104f17a97d09d473ebe4d1c",
+   "createdAt": "2026-12-30T22:55:27.791081Z",
+   "blobs": {
+    "src/main/java/dev/jbang/util/Util.java": "3847b24f64afe87576fc02e6c9a5906e04ef9f7a",
+    "src/main/java/dev/jbang/resources/resolvers/RenamingScriptResourceResolver.java": "63f98180a22596cf0bf905ddd787244cc713d853",
+    "src/main/java/dev/jbang/cli/Wrapper.java": "c879e4b54926f5a360d75fbaad9d02f16b43873b"
    }
   }
  },

@@ -1,0 +1,70 @@
+{
+ "schemaVersion": 1,
+ "kind": "full",
+ "repo": "meshery/meshery",
+ "issue": 8735,
+ "title": "[MeshModel] [UX]: Icon for Kubernetes Component - Authorization Policy",
+ "commitSha": "79f802ef1270e7fee8997be64a5cfacae1925401",
+ "promptVersion": "brief-1.1.0",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "createdAt": "2026-12-30T22:44:31.402457Z",
+ "issueUpdatedAt": "2026-12-27T09:34:01Z",
+ "summary": "The issue is about adding a new SVG icon for the Authorization Policy component in MeshMap. The code that loads component icons lives in the UI navigator extension, so you need to understand how icons are referenced there before adding the new file.",
+ "files": [
+  {
+   "path": "ui/components/layout/Navigator/NavigatorExtension.tsx",
+   "role": "read",
+   "startLine": 90,
+   "endLine": 120,
+   "why": "These lines contain the logic that resolves icon URLs for MeshMap components; understanding this helps you know where the new SVG should be placed and how it will be consumed.",
+   "blobOid": "39bb55e703ca00f111211f08ccddf10057b5c444",
+   "snippet": [
+    " * Every key here is part of the host <-> extension contract declared in sistent's",
+    " * `mesheryExtensionContract`: extensions read these off the injected bag, so",
+    " * renaming or dropping one resolves to `undefined` at the extension's use site",
+    " * rather than failing anywhere near here. Kept as a pure factory so a unit test",
+    " * can assert the bag against the contract and catch such a rename before merge.",
+    " */",
+    "export const buildExtensionInjectProps = ({",
+    "  providerCapabilities,",
+    "  selectedK8sContexts,",
+    "  currentOrganization,",
+    "  openWorkspaceModal,",
+    "  openRegistryModal,",
+    "  setCurrentLoadedResourceInOrgWorkspaceSession,",
+    "}: ExtensionInjectPropsDeps) => ({",
+    "  // Lets an extension bundle detect that it was built against a different",
+    "  // contract revision than the host it was loaded into, which no build-time",
+    "  // check can catch: bundles are published artifacts loaded by whatever host",
+    "  // version happens to be deployed.",
+    "  contractVersion: MESHERY_EXTENSION_CONTRACT_VERSION,",
+    "  PatternServiceFormCore,",
+    "  RelationshipEvaluationResponseFormatter: RelationshipEvaluationTraceFormatter,",
+    "  MesheryPerformanceComponent: PerformanceTestComponent,",
+    "  selectedK8sContexts,",
+    "  // Meshery Server no longer exposes any GraphQL subscription. `resolver` is",
+    "  // kept only for backward compatibility with already-published extension",
+    "  // bundles: they call `resolver.subscription.ConfigurationSubscription(cb, vars)`",
+    "  // and later `.dispose()` on the result. Handing them `undefined` would throw",
+    "  // at mount, so we hand them an inert subscription that never emits. New",
+    "  // extensions should read designs/filters from the REST API instead.",
+    "  resolver: {",
+    "    query: {},"
+   ]
+  }
+ ],
+ "flow": [
+  "User opens MeshMap UI",
+  "NavigatorExtension component is rendered",
+  "It fetches component metadata including the icon path",
+  "The icon URL is built and passed to the UI for display"
+ ],
+ "steps": [
+  "Open the file ui/components/layout/Navigator/NavigatorExtension.tsx and locate the function that builds the icon URL.",
+  "Check how the icon filename is derived from the component name or type.",
+  "Add your new SVG file (white and colored versions) to the ui/assets/new-icons directory in the repository.",
+  "Ensure the filename matches the naming convention used in the NavigatorExtension code.",
+  "Run the UI locally to verify the new icon appears for the Authorization Policy component."
+ ]
+}

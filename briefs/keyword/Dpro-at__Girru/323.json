@@ -4,8 +4,8 @@
  "repo": "Dpro-at/Girru",
  "issue": 323,
  "title": "Translate Girru into Filipino (fil)",
- "commitSha": "b65c83d6dfce10207c9f0fffbeb10e67386471e5",
- "createdAt": "2026-12-29T22:56:40.800889Z",
+ "commitSha": "b3cb13ea1991e3a842ee847e6de7ea7547a1097b",
+ "createdAt": "2026-12-30T22:51:58.676354Z",
  "files": [
   {
    "path": "packages/core-ui/scripts/i18n-check.cjs",
@@ -89,8 +89,8 @@
   },
   {
    "path": "packages/mcp-server/src/tools.ts",
-   "startLine": 94,
-   "endLine": 117,
+   "startLine": 96,
+   "endLine": 119,
    "terms": [
     "filled",
     "pull",
@@ -99,10 +99,10 @@
     "footer",
     "marks"
    ],
-   "blobOid": "a5f3747c988c69ca0a6383efa742c973be2437a8",
+   "blobOid": "1732f7c8f2daf503697d49f12159a3e460af4976",
    "snippet": [
-    "    inputSchema:{type:'object',properties:{operation:{type:'string',enum:['mine','home','search','app','updates','install','add_private','uninstall','setups','setup','add_setup','remove_setup']},id:{type:'string',maxLength:320},query:{type:'string',maxLength:120},kind:{type:'string',enum:['app','mcp",
     "  },",
+    "  CONTENT_PLANNER_TOOL,",
     "  {",
     "    name:'agents',title:'Agents and team organization',",
     "    description:'Owner-session only. Read: list (every agent: name, role, department, specialty, model and provider name, main agent, description), read (one agent, id), permissions (what one agent may do: memory and action modes), departments (each department with its agents; the same as Settings ›",

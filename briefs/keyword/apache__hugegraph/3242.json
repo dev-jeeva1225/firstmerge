@@ -4,47 +4,47 @@
  "repo": "apache/hugegraph",
  "issue": 3242,
  "title": "[1.8.0] Release TODOs and cross-repository integration checklist",
- "commitSha": "5320d4f225ed975d08d8949326eb2e8b18935b64",
- "createdAt": "2026-12-28T19:43:51.755183Z",
+ "commitSha": "8c879da1b0eab7f8ba53bae3366a88efdfdf20a1",
+ "createdAt": "2026-12-30T22:52:22.033816Z",
  "files": [
   {
    "path": "hugegraph-store/hg-store-rocksdb/src/main/java/org/apache/hugegraph/rocksdb/access/util/CRC64.java",
-   "startLine": 14,
-   "endLine": 37,
+   "startLine": 125,
+   "endLine": 148,
    "terms": [
     "19",
-    "28",
     "31",
     "44",
     "787",
-    "85"
+    "85",
+    "ddl"
    ],
    "blobOid": "db39ab697cd1a77b7e6b6da16fde5a76a3f24d0e",
    "snippet": [
-    " * See the License for the specific language governing permissions and",
-    " * limitations under the License.",
-    " */",
-    "",
-    "package org.apache.hugegraph.rocksdb.access.util;",
-    "",
-    "import java.util.zip.Checksum;",
-    "",
-    "public class CRC64 implements Checksum {",
-    "",
-    "    private static final long[] CRC_TABLE = new long[]{0x0000000000000000L, 0x42F0E1EBA9EA3693L,",
-    "                                                       0x85E1C3D753D46D26L, 0xC711223CFA3E5BB5L,",
-    "                                                       0x493366450E42ECDFL, 0x0BC387AEA7A8DA4CL,",
-    "                                                       0xCCD2A5925D9681F9L, 0x8E224479F47CB76AL,",
-    "                                                       0x9266CC8A1C85D9BEL, 0xD0962D61B56FEF2DL,",
-    "                                                       0x17870F5D4F51B498L, 0x5577EEB6E6BB820BL,",
-    "                                                       0xDB55AACF12C73561L, 0x99A54B24BB2D03F2L,",
-    "                                                       0x5EB4691841135847L, 0x1C4488F3E8F96ED4L,",
-    "                                                       0x663D78FF90E185EFL, 0x24CD9914390BB37CL,",
-    "                                                       0xE3DCBB28C335E8C9L, 0xA12C5AC36ADFDE5AL,",
-    "                                                       0x2F0E1EBA9EA36930L, 0x6DFEFF5137495FA3L,",
-    "                                                       0xAAEFDD6DCD770416L, 0xE81F3C86649D3285L,",
-    "                                                       0xF45BB4758C645C51L, 0xB6AB559E258E6AC2L,",
-    "                                                       0x71BA77A2DFB03177L, 0x334A9649765A07E4L,"
+    "                                                       0x3B78E888D80FE17AL, 0x7988096371E5D7E9L,",
+    "                                                       0xF7AA4D1A85996083L, 0xB55AACF12C735610L,",
+    "                                                       0x724B8ECDD64D0DA5L, 0x30BB6F267FA73B36L,",
+    "                                                       0x4AC29F2A07BFD00DL, 0x08327EC1AE55E69EL,",
+    "                                                       0xCF235CFD546BBD2BL, 0x8DD3BD16FD818BB8L,",
+    "                                                       0x03F1F96F09FD3CD2L, 0x41011884A0170A41L,",
+    "                                                       0x86103AB85A2951F4L, 0xC4E0DB53F3C36767L,",
+    "                                                       0xD8A453A01B3A09B3L, 0x9A54B24BB2D03F20L,",
+    "                                                       0x5D45907748EE6495L, 0x1FB5719CE1045206L,",
+    "                                                       0x919735E51578E56CL, 0xD367D40EBC92D3FFL,",
+    "                                                       0x1476F63246AC884AL, 0x568617D9EF46BED9L,",
+    "                                                       0xE085162AB69D5E3CL, 0xA275F7C11F7768AFL,",
+    "                                                       0x6564D5FDE549331AL, 0x279434164CA30589L,",
+    "                                                       0xA9B6706FB8DFB2E3L, 0xEB46918411358470L,",
+    "                                                       0x2C57B3B8EB0BDFC5L, 0x6EA7525342E1E956L,",
+    "                                                       0x72E3DAA0AA188782L, 0x30133B4B03F2B111L,",
+    "                                                       0xF7021977F9CCEAA4L, 0xB5F2F89C5026DC37L,",
+    "                                                       0x3BD0BCE5A45A6B5DL, 0x79205D0E0DB05DCEL,",
+    "                                                       0xBE317F32F78E067BL, 0xFCC19ED95E6430E8L,",
+    "                                                       0x86B86ED5267CDBD3L, 0xC4488F3E8F96ED40L,",
+    "                                                       0x0359AD0275A8B6F5L, 0x41A94CE9DC428066L,",
+    "                                                       0xCF8B0890283E370CL, 0x8D7BE97B81D4019FL,",
+    "                                                       0x4A6ACB477BEA5A2AL, 0x089A2AACD2006CB9L,",
+    "                                                       0x14DEA25F3AF9026DL, 0x562E43B4931334FEL,"
    ]
   },
   {
@@ -57,7 +57,7 @@
     "fc",
     "pull",
     "retains",
-    "live"
+    "merged"
    ],
    "blobOid": "0c84f31694db3d194a3ecaf074edc656aabf6344",
    "snippet": [
@@ -97,9 +97,9 @@
     "p2",
     "separate",
     "transport",
-    "refresh"
+    "reconnect"
    ],
-   "blobOid": "f0f1a36382ff023317deed65abe647474e5dc6ab",
+   "blobOid": "8f600d384143ee2d52e09ca43e8272d47b5ec536",
    "snippet": [
     "import org.apache.hugegraph.pd.common.PDException;",
     "import org.apache.hugegraph.pd.config.PDConfig;",

@@ -4,13 +4,13 @@
  "repo": "Dpro-at/Girru",
  "issue": 299,
  "title": "How to take part in Girru",
- "commitSha": "b65c83d6dfce10207c9f0fffbeb10e67386471e5",
- "createdAt": "2026-12-29T22:56:51.796918Z",
+ "commitSha": "b3cb13ea1991e3a842ee847e6de7ea7547a1097b",
+ "createdAt": "2026-12-30T22:52:05.334324Z",
  "files": [
   {
    "path": "packages/mcp-server/src/tools.ts",
-   "startLine": 115,
-   "endLine": 138,
+   "startLine": 117,
+   "endLine": 140,
    "terms": [
     "pull",
     "everyone",
@@ -19,7 +19,7 @@
     "marked",
     "fix"
    ],
-   "blobOid": "a5f3747c988c69ca0a6383efa742c973be2437a8",
+   "blobOid": "1732f7c8f2daf503697d49f12159a3e460af4976",
    "snippet": [
     "    inputSchema:{type:'object',properties:{operation:{type:'string',enum:RULE_OPS},id:{type:'string',maxLength:36},text:{type:'string',maxLength:2000},when:{type:['string','null'],maxLength:300},reason:{type:'string',maxLength:500},projectId:{type:['string','null'],maxLength:64},who:{type:'string',e",
     "  },",

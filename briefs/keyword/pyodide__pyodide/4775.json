@@ -4,22 +4,22 @@
  "repo": "pyodide/pyodide",
  "issue": 4775,
  "title": "NextJS build fails with webpack error due to Pyodide import",
- "commitSha": "73b596718bcdfd87fd56a08aef3c6e49d5cf8cb6",
- "createdAt": "2026-12-29T22:58:26.642006Z",
+ "commitSha": "6d6ef603341babc077873a94f2fa3e0de111b983",
+ "createdAt": "2026-12-30T22:52:52.150173Z",
  "files": [
   {
    "path": "src/js/pyodide.ts",
    "startLine": 414,
    "endLine": 437,
    "terms": [
-    "effect",
     "starting",
+    "effect",
     "indexurl",
     "hook",
-    "loaded",
-    "location"
+    "location",
+    "runner"
    ],
-   "blobOid": "66df7005daee344c9c8bc6684c82393840042b97",
+   "blobOid": "67eaea55fffb9f55bb463db2d40bf857cea5347c",
    "snippet": [
     "",
     "  if (API.version !== version && config.checkAPIVersion) {",

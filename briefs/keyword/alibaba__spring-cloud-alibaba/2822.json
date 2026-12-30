@@ -1,0 +1,118 @@
+{
+ "schemaVersion": 1,
+ "kind": "keyword",
+ "repo": "alibaba/spring-cloud-alibaba",
+ "issue": 2822,
+ "title": "springcloud-tecent技术栈增加了很多cloud-alibaba没有的功能，请问是否有相应的开发计划",
+ "commitSha": "f244619792a44b2b3d562c903851e7ffbc79f998",
+ "createdAt": "2026-12-30T22:55:16.984081Z",
+ "files": [
+  {
+   "path": "spring-cloud-alibaba-starters/spring-cloud-starter-alibaba-schedulerx/src/main/java/com/alibaba/cloud/scheduling/schedulerx/SchedulerxConfigurations.java",
+   "startLine": 13,
+   "endLine": 36,
+   "terms": [
+    "springcloud",
+    "alibaba",
+    "cloud"
+   ],
+   "blobOid": "0a0d366bb0fc2760c16b2a7a18bdcd82fa8433fb",
+   "snippet": [
+    " * See the License for the specific language governing permissions and",
+    " * limitations under the License.",
+    " */",
+    "",
+    "package com.alibaba.cloud.scheduling.schedulerx;",
+    "",
+    "import com.alibaba.cloud.scheduling.schedulerx.service.JobSyncService;",
+    "import com.alibaba.cloud.scheduling.schedulerx.service.ScheduledJobSyncConfigurer;",
+    "import com.alibaba.schedulerx.common.util.ConfigUtil;",
+    "import com.alibaba.schedulerx.common.util.StringUtils;",
+    "import com.alibaba.schedulerx.worker.SchedulerxWorker;",
+    "import com.alibaba.schedulerx.worker.domain.WorkerConstants;",
+    "import com.alibaba.schedulerx.worker.log.LogFactory;",
+    "import com.alibaba.schedulerx.worker.log.Logger;",
+    "import com.alibaba.schedulerx.worker.processor.springscheduling.SchedulerxAnnotationBeanPostProcessor;",
+    "import com.alibaba.schedulerx.worker.processor.springscheduling.SchedulerxSchedulingConfigurer;",
+    "import jakarta.annotation.PostConstruct;",
+    "",
+    "import org.springframework.beans.factory.annotation.Autowired;",
+    "import org.springframework.beans.factory.annotation.Qualifier;",
+    "import org.springframework.boot.autoconfigure.AutoConfigureAfter;",
+    "import org.springframework.boot.autoconfigure.condition.ConditionalOnBean;",
+    "import org.springframework.boot.autoconfigure.condition.ConditionalOnClass;",
+    "import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;"
+   ]
+  },
+  {
+   "path": "spring-cloud-alibaba-tests/spring-cloud-alibaba-test-support/src/main/java/com/alibaba/cloud/testsupport/SpringCloudAlibaba.java",
+   "startLine": 13,
+   "endLine": 36,
+   "terms": [
+    "alibaba",
+    "cloud"
+   ],
+   "blobOid": "50a9c48f9289f1b81c81b39f8bc5dd469ad507f7",
+   "snippet": [
+    " * See the License for the specific language governing permissions and",
+    " * limitations under the License.",
+    " */",
+    "",
+    "package com.alibaba.cloud.testsupport;",
+    "",
+    "",
+    "import java.lang.annotation.ElementType;",
+    "import java.lang.annotation.Inherited;",
+    "import java.lang.annotation.Retention;",
+    "import java.lang.annotation.RetentionPolicy;",
+    "import java.lang.annotation.Target;",
+    "",
+    "import org.junit.jupiter.api.MethodOrderer.OrderAnnotation;",
+    "import org.junit.jupiter.api.TestMethodOrder;",
+    "import org.junit.jupiter.api.extension.ExtendWith;",
+    "import org.testcontainers.junit.jupiter.Testcontainers;",
+    "",
+    "@Inherited",
+    "@Testcontainers",
+    "@Target(ElementType.TYPE)",
+    "@Retention(RetentionPolicy.RUNTIME)",
+    "@TestMethodOrder(OrderAnnotation.class)",
+    "@ExtendWith(SpringCloudAlibabaExtension.class)"
+   ]
+  },
+  {
+   "path": "spring-cloud-alibaba-examples/spring-cloud-alibaba-sidecar-examples/spring-cloud-alibaba-sidecar-consul-example/src/main/java/com/alibaba/cloud/sidecar/DemoApplication.java",
+   "startLine": 13,
+   "endLine": 34,
+   "terms": [
+    "alibaba",
+    "cloud"
+   ],
+   "blobOid": "45735071d0d9bcd0bba30d8dc9460c32c7bbb93c",
+   "snippet": [
+    " * See the License for the specific language governing permissions and",
+    " * limitations under the License.",
+    " */",
+    "",
+    "package com.alibaba.cloud.sidecar;",
+    "",
+    "import org.springframework.boot.SpringApplication;",
+    "import org.springframework.boot.autoconfigure.SpringBootApplication;",
+    "import org.springframework.cloud.loadbalancer.annotation.LoadBalancerClient;",
+    "import org.springframework.cloud.loadbalancer.annotation.LoadBalancerClients;",
+    "",
+    "@SpringBootApplication",
+    "@LoadBalancerClients({",
+    "\t\t@LoadBalancerClient(\"node-service\")",
+    "})",
+    "public class DemoApplication {",
+    "",
+    "\tpublic static void main(String[] args) {",
+    "\t\tSpringApplication.run(DemoApplication.class, args);",
+    "\t}",
+    "",
+    "}"
+   ]
+  }
+ ]
+}

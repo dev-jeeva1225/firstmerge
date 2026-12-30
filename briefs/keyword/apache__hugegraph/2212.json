@@ -4,49 +4,9 @@
  "repo": "apache/hugegraph",
  "issue": 2212,
  "title": "[Doc] Contribution Guidelines & Quick Start for HugeGraph",
- "commitSha": "b5fded8ff73fc8c0d6dfc7a220498271bfea3a53",
- "createdAt": "2026-12-29T22:56:56.154344Z",
+ "commitSha": "8c879da1b0eab7f8ba53bae3366a88efdfdf20a1",
+ "createdAt": "2026-12-30T22:52:23.862067Z",
  "files": [
-  {
-   "path": "hugegraph-server/hugegraph-api/src/main/java/org/apache/hugegraph/core/GraphManager.java",
-   "startLine": 79,
-   "endLine": 102,
-   "terms": [
-    "issue",
-    "computer",
-    "configs",
-    "could",
-    "module",
-    "some"
-   ],
-   "blobOid": "5104c9acaae00a98291a5c214059fa3a05ab1b3a",
-   "snippet": [
-    "import org.apache.hugegraph.event.EventHub.NotifyResult;",
-    "import org.apache.hugegraph.exception.ExistedException;",
-    "import org.apache.hugegraph.exception.NotFoundException;",
-    "import org.apache.hugegraph.exception.NotSupportException;",
-    "import org.apache.hugegraph.io.HugeGraphSONModule;",
-    "import org.apache.hugegraph.k8s.K8sDriver;",
-    "import org.apache.hugegraph.k8s.K8sDriverProxy;",
-    "import org.apache.hugegraph.k8s.K8sManager;",
-    "import org.apache.hugegraph.k8s.K8sRegister;",
-    "import org.apache.hugegraph.kvstore.KvStore;",
-    "import org.apache.hugegraph.kvstore.KvStoreImpl;",
-    "import org.apache.hugegraph.masterelection.GlobalMasterInfo;",
-    "import org.apache.hugegraph.meta.MetaDriver;",
-    "import org.apache.hugegraph.meta.MetaManager;",
-    "import org.apache.hugegraph.meta.PdMetaDriver;",
-    "import org.apache.hugegraph.meta.lock.LockResult;",
-    "import org.apache.hugegraph.metrics.MetricsUtil;",
-    "import org.apache.hugegraph.metrics.ServerReporter;",
-    "import org.apache.hugegraph.pd.client.DiscoveryClientImpl;",
-    "import org.apache.hugegraph.pd.client.PDClient;",
-    "import org.apache.hugegraph.pd.client.PDConfig;",
-    "import org.apache.hugegraph.pd.client.interceptor.Authentication;",
-    "import org.apache.hugegraph.pd.common.PDException;",
-    "import org.apache.hugegraph.pd.grpc.Metapb;"
-   ]
-  },
   {
    "path": "hugegraph-server/hugegraph-api/src/main/java/org/apache/hugegraph/version/ApiVersion.java",
    "startLine": 30,
@@ -125,6 +85,46 @@
     "            );",
     "",
     "    public static final ConfigOption<String> SERVICE_ACCESS_PD_NAME ="
+   ]
+  },
+  {
+   "path": "hugegraph-server/hugegraph-api/src/main/java/org/apache/hugegraph/core/GraphManager.java",
+   "startLine": 79,
+   "endLine": 102,
+   "terms": [
+    "issue",
+    "computer",
+    "configs",
+    "could",
+    "module",
+    "some"
+   ],
+   "blobOid": "77ebbff8f876ec451dde4656c8ba69aadadaa8a3",
+   "snippet": [
+    "import org.apache.hugegraph.event.EventHub.NotifyResult;",
+    "import org.apache.hugegraph.exception.ExistedException;",
+    "import org.apache.hugegraph.exception.NotFoundException;",
+    "import org.apache.hugegraph.exception.NotSupportException;",
+    "import org.apache.hugegraph.io.HugeGraphSONModule;",
+    "import org.apache.hugegraph.k8s.K8sDriver;",
+    "import org.apache.hugegraph.k8s.K8sDriverProxy;",
+    "import org.apache.hugegraph.k8s.K8sManager;",
+    "import org.apache.hugegraph.k8s.K8sRegister;",
+    "import org.apache.hugegraph.kvstore.KvStore;",
+    "import org.apache.hugegraph.kvstore.KvStoreImpl;",
+    "import org.apache.hugegraph.masterelection.GlobalMasterInfo;",
+    "import org.apache.hugegraph.meta.MetaDriver;",
+    "import org.apache.hugegraph.meta.MetaManager;",
+    "import org.apache.hugegraph.meta.PdMetaDriver;",
+    "import org.apache.hugegraph.meta.lock.LockResult;",
+    "import org.apache.hugegraph.metrics.MetricsUtil;",
+    "import org.apache.hugegraph.metrics.ServerReporter;",
+    "import org.apache.hugegraph.pd.client.DiscoveryClientImpl;",
+    "import org.apache.hugegraph.pd.client.PDClient;",
+    "import org.apache.hugegraph.pd.client.PDConfig;",
+    "import org.apache.hugegraph.pd.client.interceptor.Authentication;",
+    "import org.apache.hugegraph.pd.common.PDException;",
+    "import org.apache.hugegraph.pd.grpc.Metapb;"
    ]
   }
  ]

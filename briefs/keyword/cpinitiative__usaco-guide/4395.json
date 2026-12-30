@@ -4,8 +4,8 @@
  "repo": "cpinitiative/usaco-guide",
  "issue": 4395,
  "title": "Contact Form Submission - Other (More Applications of Segment Tree - Plat)",
- "commitSha": "837fef49abf4e8b8e1c2a7d6d7c25fb609d303e6",
- "createdAt": "2026-12-28T20:00:20.457698Z",
+ "commitSha": "cb8832fd0b207825c8b1cfe0457c6a880a92d451",
+ "createdAt": "2026-12-30T22:52:49.460006Z",
  "files": [
   {
    "path": "src/functions/src/submitContactForm.ts",
@@ -99,7 +99,7 @@
     "cses",
     "more"
    ],
-   "blobOid": "23a306891b43f5372f0734f99e1c2ba43d5cda1c",
+   "blobOid": "27de1efe697140d9130460cae125f0d3e06db310",
    "snippet": [
     "    }",
     "    sol = {",

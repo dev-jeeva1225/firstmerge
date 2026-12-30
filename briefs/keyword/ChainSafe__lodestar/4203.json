@@ -4,8 +4,8 @@
  "repo": "ChainSafe/lodestar",
  "issue": 4203,
  "title": "Use INITIAL_EPOCH in fork-choice filter_block_tree",
- "commitSha": "f11afa9f565b31ac42039bf17119d20b1973f711",
- "createdAt": "2026-12-28T19:44:08.577110Z",
+ "commitSha": "a74c22733e4c1ef9e27ba19aabc64dc15b258cc7",
+ "createdAt": "2026-12-30T22:53:07.570565Z",
  "files": [
   {
    "path": "packages/validator/src/services/attestation.ts",
@@ -59,7 +59,7 @@
     "instead",
     "choice"
    ],
-   "blobOid": "f7c27f8d28d14e85253af8aa13b3c32bdc179943",
+   "blobOid": "677043c4e54f36ba72f173e74fee98b16c69faa4",
    "snippet": [
     "   * ## Specification",
     "   *",

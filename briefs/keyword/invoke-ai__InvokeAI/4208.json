@@ -4,13 +4,13 @@
  "repo": "invoke-ai/InvokeAI",
  "issue": 4208,
  "title": "[enhancement]: Unified Canvas/Mask mode - change \"Erase bounding box\" to \"Erase masked content\"",
- "commitSha": "df7f1978bba15136de2276bec8bc31a6d60906fc",
- "createdAt": "2026-12-29T04:18:06.744917Z",
+ "commitSha": "c29aba81831375bdd58ee2ab69895cfdd94896cf",
+ "createdAt": "2026-12-30T22:52:59.789735Z",
  "files": [
   {
    "path": "invokeai/backend/stable_diffusion/diffusers_pipeline.py",
-   "startLine": 199,
-   "endLine": 222,
+   "startLine": 200,
+   "endLine": 223,
    "terms": [
     "think",
     "want",
@@ -19,7 +19,7 @@
     "feature",
     "details"
    ],
-   "blobOid": "3c6c70811d66466bf4c5eb576e7a9822a452a0e6",
+   "blobOid": "681e873b963138565eac0adf6bdfa91bd735557a",
    "snippet": [
     "        elif config.attention_type == \"torch-sdp\":",
     "            # torch-sdp is the default in diffusers.",

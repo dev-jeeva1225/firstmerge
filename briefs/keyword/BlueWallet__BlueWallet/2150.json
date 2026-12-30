@@ -4,20 +4,20 @@
  "repo": "BlueWallet/BlueWallet",
  "issue": 2150,
  "title": "Add support for encrypted electrum-desktop backup files",
- "commitSha": "bf854dadbd4e830392248da5a5994f0ad72d01d5",
- "createdAt": "2026-12-29T13:23:48.085893Z",
+ "commitSha": "c57e34290f28fa901c7d01ff6f3a2d3ae9878017",
+ "createdAt": "2026-12-30T22:52:51.129986Z",
  "files": [
   {
    "path": "class/blue-app.ts",
-   "startLine": 965,
-   "endLine": 988,
+   "startLine": 974,
+   "endLine": 997,
    "terms": [
     "encrypted",
     "backup",
     "files",
     "electrum"
    ],
-   "blobOid": "bdde970f7a6dc3ac97d44fe74f30a02d54aee168",
+   "blobOid": "efb8897d4f2c1c8caefe5ae539e8fd19f17a5365",
    "snippet": [
     "    return new Promise(resolve => setTimeout(resolve, ms));",
     "  };",

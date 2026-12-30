@@ -4,8 +4,8 @@
  "repo": "elastic/kibana",
  "issue": 222795,
  "title": "[APM] Metrics: Dashboard names should be snake_case",
- "commitSha": "85924c56ce9f01dd84bb5860c359ce9c98eb946a",
- "createdAt": "2026-12-29T03:58:35.719101Z",
+ "commitSha": "efc6abb401769b164d552480ac69590cf801bd13",
+ "createdAt": "2026-12-30T22:54:21.455410Z",
  "files": [
   {
    "path": "src/platform/packages/shared/kbn-connector-vendor-api-tooling/src/drift_checking/drift_types.ts",
@@ -49,8 +49,8 @@
   },
   {
    "path": "src/platform/packages/shared/kbn-connector-vendor-api-tooling/src/drift_checking/handle_detected_drift/drift_issue/index.ts",
-   "startLine": 158,
-   "endLine": 181,
+   "startLine": 177,
+   "endLine": 200,
    "terms": [
     "attention",
     "didn",
@@ -59,7 +59,7 @@
     "blob",
     "correct"
    ],
-   "blobOid": "5990b9bd10ada5f7f178c1b99e08f9fa12877735",
+   "blobOid": "7470a988f1aabeba46af4508236182b7653c26c6",
    "snippet": [
     "  } else {",
     "    firstStep = `Check the vendor's docs and changelog for the changes above, then update the connector, or correct the spec in \\`${OVERLAY}\\` where the spec is wrong.`;",

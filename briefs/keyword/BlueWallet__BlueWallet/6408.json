@@ -4,8 +4,8 @@
  "repo": "BlueWallet/BlueWallet",
  "issue": 6408,
  "title": "npm warnings",
- "commitSha": "bf854dadbd4e830392248da5a5994f0ad72d01d5",
- "createdAt": "2026-12-29T13:23:45.360631Z",
+ "commitSha": "c57e34290f28fa901c7d01ff6f3a2d3ae9878017",
+ "createdAt": "2026-12-30T22:52:50.842866Z",
  "files": [
   {
    "path": "scripts/find-english-leftovers.js",
@@ -49,8 +49,8 @@
   },
   {
    "path": "class/blue-app.ts",
-   "startLine": 929,
-   "endLine": 952,
+   "startLine": 938,
+   "endLine": 961,
    "terms": [
     "critical",
     "older",
@@ -59,7 +59,7 @@
     "exclude",
     "handoff"
    ],
-   "blobOid": "bdde970f7a6dc3ac97d44fe74f30a02d54aee168",
+   "blobOid": "efb8897d4f2c1c8caefe5ae539e8fd19f17a5365",
    "snippet": [
     "    return false;",
     "  };",

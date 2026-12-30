@@ -4,8 +4,8 @@
  "repo": "microsoft/FLAML",
  "issue": 355,
  "title": "Make predict() return \"Undetected\" in the classification estimator if confidence is below threshold",
- "commitSha": "91a79fa3a4243fabb9e7fbe84796298b5c677887",
- "createdAt": "2026-12-30T07:16:06.193124Z",
+ "commitSha": "59dcc0f71fe0268978c3478f9d61db8e697f24bd",
+ "createdAt": "2026-12-30T22:52:07.108402Z",
  "files": [
   {
    "path": "flaml/automl/contrib/sefr.py",
@@ -89,8 +89,8 @@
   },
   {
    "path": "flaml/automl/ml.py",
-   "startLine": 345,
-   "endLine": 368,
+   "startLine": 346,
+   "endLine": 369,
    "terms": [
     "accept",
     "produce",
@@ -99,7 +99,7 @@
     "classification",
     "case"
    ],
-   "blobOid": "ab718db24384a2543c0cb660b02b5fbe9a5edfe0",
+   "blobOid": "aa60f9f8fdef8e4de7d0acb7cba71b03dd250fe8",
    "snippet": [
     "",
     "",

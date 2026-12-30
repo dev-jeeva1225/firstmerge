@@ -4,8 +4,8 @@
  "repo": "pyodide/pyodide",
  "issue": 646,
  "title": "Optimize the size of minimal pyodide build",
- "commitSha": "73b596718bcdfd87fd56a08aef3c6e49d5cf8cb6",
- "createdAt": "2026-12-29T22:58:26.378872Z",
+ "commitSha": "6d6ef603341babc077873a94f2fa3e0de111b983",
+ "createdAt": "2026-12-30T22:52:52.011066Z",
  "files": [
   {
    "path": "src/py/pyodide/_package_loader.py",
@@ -59,7 +59,7 @@
     "think",
     "asm"
    ],
-   "blobOid": "66df7005daee344c9c8bc6684c82393840042b97",
+   "blobOid": "67eaea55fffb9f55bb463db2d40bf857cea5347c",
    "snippet": [
     "  jsglobals?: object;",
     "  /**",
@@ -96,8 +96,8 @@
     "total",
     "needed",
     "probably",
-    "removed",
-    "how"
+    "how",
+    "removed"
    ],
    "blobOid": "bf8c7d90670078d9d0787c3ef38ff026fc9906f9",
    "snippet": [
