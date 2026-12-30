@@ -261,7 +261,7 @@ Each entry: what we chose, why, what else we considered, and how to say it in an
 - **Failure rules:**
   - A dropped brief (failed citations or no-patch check) is recorded as failed and never stored. A good older brief stays shown until a new one replaces it.
   - A provider outage records nothing, so the issue is tried again next run. Two outages in a row stop the run early, so a dead quota does not burn 45 minutes.
-  - Briefs for issues that leave the catalogue (closed, or the repo dropped) are deleted. Claimed issues keep theirs, since a claim can lapse.
+  - Briefs for issues that leave the catalogue (closed, or the repo dropped) are deleted. Claimed issues keep theirs, since a claim can lapse. (Updated later: a manual run also uses the newest Sync artifact. It used to read the committed 60-repo sample, where 902 of 1,154 stored pages looked gone on 2026-12-30.)
   - The index is saved after every brief, so a killed run keeps its work. A failed run pushes nothing. (Updated later: the workflow now commits on any run that was not cancelled, so a run that fails part-way still keeps the briefs that passed every check. See `briefs.yml`.)
 - **Not a trigger:** issue edits. `updatedAt` also moves on every comment ("can I take this?"), so rebuilding on it would spend the quota on unchanged briefs.
 - **Security:**

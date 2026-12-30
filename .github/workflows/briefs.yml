@@ -52,11 +52,22 @@ jobs:
           run-id: ${{ github.event.workflow_run.id }}
           github-token: ${{ github.token }}
           path: ${{ runner.temp }}/catalog
-      - name: Use the committed catalogue for a manual run
+      # Never the committed catalogue: it is a small sample, so the batch would see most stored
+      # pages as gone and delete them.
+      - name: Get the newest catalogue for a manual run
         if: github.event_name != 'workflow_run'
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          mkdir -p "$RUNNER_TEMP/catalog"
-          cp web/public/data/catalog.json "$RUNNER_TEMP/catalog/catalog.json"
+          run_id=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow sync.yml --branch main \
+            --status success --limit 1 --json databaseId --jq '.[0].databaseId')
+          if [ -z "$run_id" ]; then
+            echo "::error::No successful Sync run with a catalogue yet. Run Sync first."
+            exit 1
+          fi
+          # Artifacts expire after 2 days. Then this fails, and nothing in the store changes.
+          gh run download "$run_id" --repo "$GITHUB_REPOSITORY" --name catalog --dir "$RUNNER_TEMP/catalog"
+          echo "Catalogue from Sync run $run_id"
 
       - name: Check out the brief store
         run: |
