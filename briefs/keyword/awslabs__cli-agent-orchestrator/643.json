@@ -4,8 +4,8 @@
  "repo": "awslabs/cli-agent-orchestrator",
  "issue": 643,
  "title": "[Feat] Improve Repository Presentation and Developer Experience",
- "commitSha": "65c4e465333893486105acad9801f80bd92a990f",
- "createdAt": "2026-12-29T13:22:05.604357Z",
+ "commitSha": "758ebfd0ab0f442a3056070c6fde551af0abbfd2",
+ "createdAt": "2026-12-30T07:16:11.506337Z",
  "files": [
   {
    "path": "docusaurus/docusaurus.config.ts",
@@ -89,8 +89,8 @@
   },
   {
    "path": "src/cli_agent_orchestrator/constants.py",
-   "startLine": 971,
-   "endLine": 994,
+   "startLine": 977,
+   "endLine": 1000,
    "terms": [
     "docker",
     "strong",
@@ -99,7 +99,7 @@
     "pointing",
     "users"
    ],
-   "blobOid": "e11eb555d4e727ed92841c1c45f130d13abe6a96",
+   "blobOid": "e85322acab141e19a93c1fb45da43d66d4e88351",
    "snippet": [
     "# Only ``supervisor`` widens by default: its job is to launch workers that hold",
     "# tools it does not. Every other role, built-in or custom, defaults to its own",

@@ -4,8 +4,8 @@
  "repo": "lance-format/lance",
  "issue": 1980,
  "title": "Add `n_jobs` parameter to `lance.write_dataset` to speed up writing large in-memory tables",
- "commitSha": "d4225fa9c3e7d24c618e6abe07647943a150e8f2",
- "createdAt": "2026-12-29T13:22:23.066670Z",
+ "commitSha": "41c1a24978804cb6fb46d11d10349eda9ff03751",
+ "createdAt": "2026-12-30T07:16:32.004894Z",
  "files": [
   {
    "path": "python/python/lance/_dataset/optimize.py",
@@ -49,8 +49,8 @@
   },
   {
    "path": "rust/lance/src/io/exec/filtered_read/options.rs",
-   "startLine": 32,
-   "endLine": 55,
+   "startLine": 33,
+   "endLine": 56,
    "terms": [
     "lot",
     "threading",
@@ -59,7 +59,7 @@
     "parameter",
     "want"
    ],
-   "blobOid": "75ca34eceecb21574c9ae2c5f7d676b889d9c4c0",
+   "blobOid": "9d5c66f30cb208bc71efcac52f9e90121c9e591d",
    "snippet": [
     "use super::stream::indexed_fragment_window;",
     "",
@@ -88,43 +88,43 @@
    ]
   },
   {
-   "path": "rust/lance/src/dataset/write/merge_insert.rs",
-   "startLine": 127,
-   "endLine": 150,
+   "path": "python/python/lance/fragment.py",
+   "startLine": 968,
+   "endLine": 991,
    "terms": [
-    "processing",
-    "better",
+    "kwargs",
+    "callable",
     "my",
     "usage",
     "parameter",
-    "df"
+    "obj"
    ],
-   "blobOid": "258f0fd5c1500f38ac49527a298bc7810efdbbe4",
+   "blobOid": "4452dbb74284a751192821f17a3946abc2ba5e54",
    "snippet": [
-    ") -> Result<()> {",
-    "    let source = prepared_to_logical_blob_schema(source)?;",
-    "    source.check_compatible(target, options).or_else(|err| {",
-    "        let (source, target) =",
-    "            lance_table_runtime::write::blob_write_comparison_schemas(&source, target, version)?;",
-    "        source.check_compatible(&target, options).map_err(|_| err)",
-    "    })",
-    "}",
     "",
-    "/// Build a source schema in target field order while preserving the source's",
-    "/// logical leaf types. The latter matters for extension columns such as Arrow",
-    "/// JSON, whose write input is Utf8 while the dataset's physical type is binary.",
-    "pub(crate) fn canonical_source_schema(",
-    "    source: &Schema,",
-    "    target: &Schema,",
-    ") -> std::result::Result<Schema, ArrowError> {",
-    "    fn canonical_field(source: &Field, target: &Field) -> std::result::Result<Field, ArrowError> {",
-    "        // A blob carries what the writer needs beyond the target's columns: a",
-    "        // prepared blob's reference, a logical blob's byte range.",
-    "        if blob_v2_layout(source).is_some() {",
-    "            return Ok(source.clone());",
-    "        }",
-    "        let data_type = match (source.data_type(), target.data_type()) {",
-    "            (DataType::Struct(source_fields), DataType::Struct(target_fields)) => {"
+    "        >>> import lance",
+    "        >>> import pyarrow as pa",
+    "        >>> df = pa.table({'x': [1, 2, 3], 'y': ['a', 'b', 'c']})",
+    "        >>> dataset = lance.write_dataset(df, \"dataset\")",
+    "        >>> dataset.to_table().to_pandas()",
+    "           x  y",
+    "        0  1  a",
+    "        1  2  b",
+    "        2  3  c",
+    "        >>> fragments = dataset.get_fragments()",
+    "        >>> new_df = pa.table({'x': [1, 2, 3], 'z': ['d', 'e', 'f']})",
+    "        >>> merged = []",
+    "        >>> schema = None",
+    "        >>> for f in fragments:",
+    "        ...     f, schema = f.merge(new_df, 'x')",
+    "        ...     merged.append(f)",
+    "        >>> merge = lance.LanceOperation.Merge(merged, schema)",
+    "        >>> dataset = lance.LanceDataset.commit(\"dataset\", merge, read_version=1)",
+    "        >>> dataset.to_table().to_pandas()",
+    "           x  y  z",
+    "        0  1  a  d",
+    "        1  2  b  e",
+    "        2  3  c  f"
    ]
   }
  ]

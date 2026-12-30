@@ -1,0 +1,85 @@
+{
+ "schemaVersion": 1,
+ "kind": "full",
+ "repo": "commons-app/apps-android-commons",
+ "issue": 6435,
+ "title": "no such table bookmarks_categories",
+ "commitSha": "f3ed4c11e9ca6c783922df5018cd7b24d1bb11b2",
+ "promptVersion": "brief-1.1.0",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "createdAt": "2026-12-30T07:16:00.419393Z",
+ "issueUpdatedAt": "2026-10-14T14:39:48Z",
+ "summary": "The crash occurs because the SQLite table `bookmarks_categories` is missing. The table should be created in the database helper when the app's database is first built.",
+ "files": [
+  {
+   "path": "app/src/main/java/fr/free/nrw/commons/data/DBOpenHelper.kt",
+   "role": "change",
+   "startLine": 31,
+   "endLine": 50,
+   "why": "createAllTables is where all SQLite tables are defined; adding the CREATE statement for bookmarks_categories here will ensure the table exists.",
+   "blobOid": "942a25974ec404e507709cf7422298173511c153",
+   "snippet": [
+    "    private fun createAllTables(db: SupportSQLiteDatabase) {",
+    "        CategoryTable.onCreate(db)",
+    "        BookmarksTable.onCreate(db)",
+    "        BookmarkItemsTable.onCreate(db)",
+    "        RecentSearchesTable.onCreate(db)",
+    "        RecentLanguagesTable.onCreate(db)",
+    "    }",
+    "",
+    "    /**",
+    "     *  Delegate to handle database lifecycle",
+    "     *  Used to expose writableDatabase , readableDatabase properties",
+    "     */",
+    "    private val delegate: SupportSQLiteOpenHelper =",
+    "        testDelegate ?: FrameworkSQLiteOpenHelperFactory().create(",
+    "            SupportSQLiteOpenHelper.Configuration",
+    "                .builder(context)",
+    "                .name(DATABASE_NAME)",
+    "                .callback(",
+    "                    object : SupportSQLiteOpenHelper.Callback(DATABASE_VERSION) {",
+    "                        override fun onCreate(db: SupportSQLiteDatabase) {"
+   ]
+  },
+  {
+   "path": "app/src/main/java/fr/free/nrw/commons/bookmarks/category/BookmarkCategoriesDao.kt",
+   "role": "read",
+   "startLine": 39,
+   "endLine": 40,
+   "why": "The DAO runs the SELECT that fails; confirming the table name used matches the one created in DBOpenHelper.",
+   "blobOid": "0729f7e46aeb96143bbd8470dfd9951332332a1c",
+   "snippet": [
+    "    @Query(\"SELECT EXISTS (SELECT 1 FROM bookmarks_categories WHERE categoryName = :categoryName)\")",
+    "    suspend fun doesExist(categoryName: String): Boolean"
+   ]
+  },
+  {
+   "path": "app/src/main/java/fr/free/nrw/commons/category/CategoryDetailsViewModel.kt",
+   "role": "read",
+   "startLine": 28,
+   "endLine": 32,
+   "why": "Shows where the DAO method doesExist is called, helping to trace the flow from UI to the failing query.",
+   "blobOid": "9a7b4644908f32b810fde69b4876672814e777de",
+   "snippet": [
+    "    fun onCheckIfBookmarked(categoryName: String) {",
+    "        viewModelScope.launch {",
+    "            val isBookmarked = bookmarkCategoriesDao.doesExist(categoryName)",
+    "            _bookmarkState.update {",
+    "                isBookmarked"
+   ]
+  }
+ ],
+ "flow": [
+  "App startup → CommonsApplication.onCreate → DBOpenHelper is instantiated",
+  "DBOpenHelper.onCreate calls createAllTables to set up all tables",
+  "BookmarkCategoriesDao.doesExist runs a SELECT on bookmarks_categories",
+  "CategoryDetailsViewModel invokes doesExist when checking bookmark status"
+ ],
+ "steps": [
+  "Open DBOpenHelper.kt and locate the createAllTables function (around line 31).",
+  "Add a SQL CREATE TABLE statement for `bookmarks_categories` matching the columns used by the DAO.",
+  "Rebuild the project so Room generates the updated schema and migrations.",
+  "Run the app and verify the query in BookmarkCategoriesDao now succeeds."
+ ]
+}

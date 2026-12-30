@@ -1,0 +1,50 @@
+{
+ "schemaVersion": 1,
+ "kind": "full",
+ "repo": "meshery/meshery",
+ "issue": 27632,
+ "title": "[mesheryctl] design apply and delete report every file read error as an invalid path",
+ "commitSha": "09c020868eb4aa262ee9b7bcd4a25fa40a4e4d0d",
+ "promptVersion": "brief-1.1.0",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "createdAt": "2026-12-30T07:10:26.833875Z",
+ "issueUpdatedAt": "2026-12-30T06:33:45Z",
+ "summary": "The issue is that design apply/delete wrap any file read error into a generic \"invalid path\" message, losing the original cause. The logic lives in the design error helpers.",
+ "files": [
+  {
+   "path": "mesheryctl/internal/cli/root/design/error.go",
+   "role": "read",
+   "startLine": 55,
+   "endLine": 65,
+   "why": "ErrInvalidDesignFile (lines 61‑62) creates a generic error for any file‑read problem; this is where the message is constructed for apply/delete.",
+   "blobOid": "ff040018b9c82aa756b65e21e67ec6d0e06408f7",
+   "snippet": [
+    "func ErrDesignNotFound(design string) error {",
+    "\treturn errors.New(ErrDesignsNotFoundCode, errors.Fatal,",
+    "\t\t[]string{\"Design Not Found\"},",
+    "\t\t[]string{fmt.Sprintf(\"No Design found with name, ID or at path: %s\", design)}, []string{\"Design with the given name, ID or path is not present\"}, []string{\"Please check if the given design name or ID is present via 'mesheryctl design list' or provide a valid file path\"})",
+    "}",
+    "",
+    "func ErrInvalidDesignFile(err error) error {",
+    "\treturn errors.New(ErrInvalidDesignFileCode, errors.Fatal, []string{err.Error()}, []string{\"Design appears invalid. Could not parse provided design\"}, []string{\"Design file provided is not valid\"}, []string{\"Please check that your design file is a valid yaml file\"})",
+    "}",
+    "",
+    "func ErrImportDesign(err error) error {"
+   ]
+  }
+ ],
+ "flow": [
+  "User runs `mesheryctl design apply -f <path>`",
+  "Root command parses flags and calls the apply implementation",
+  "The apply code attempts to open/read the file",
+  "On failure it returns the error to the caller",
+  "The caller wraps the error with ErrInvalidDesignFile defined in design/error.go"
+ ],
+ "steps": [
+  "Open mesheryctl/internal/cli/root/design/error.go and locate ErrInvalidDesignFile",
+  "Observe that it always returns a generic \"Design appears invalid\" message regardless of the underlying error",
+  "Modify the function to inspect the incoming error: if it is a not‑found error keep the existing message, otherwise include err.Error() in the returned message",
+  "Run the existing design apply/delete commands to verify that permission‑denied or directory‑read errors now surface the original cause while missing‑file errors stay unchanged"
+ ]
+}

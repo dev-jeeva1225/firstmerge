@@ -4,13 +4,13 @@
  "repo": "meshery/meshery",
  "issue": 18535,
  "title": "[RTK Migration] Replace local performance-profile.ts, filter.ts, view.ts, and remaining small RTK clients",
- "commitSha": "712fcc7fe935a6e20b8bcdcd2364fb3acdd341e4",
- "createdAt": "2026-12-29T22:56:05.520240Z",
+ "commitSha": "09c020868eb4aa262ee9b7bcd4a25fa40a4e4d0d",
+ "createdAt": "2026-12-30T07:16:02.517541Z",
  "files": [
   {
    "path": "ui/rtk-query/user.ts",
-   "startLine": 268,
-   "endLine": 291,
+   "startLine": 288,
+   "endLine": 311,
    "terms": [
     "getaccesstoken",
     "getextensionsbytype",
@@ -19,7 +19,7 @@
     "getuserprefwithcontext",
     "getuserprofilesummarybyid"
    ],
-   "blobOid": "b96cf0d93063f3d5c536c067f4ae207255727a47",
+   "blobOid": "60aa61bd79b259abea94075daf7532a761127bbb",
    "snippet": [
     "      }),",
     "      removeUserFromTeam: builder.mutation({",
@@ -37,7 +37,7 @@
     "          method: 'POST',",
     "          body: queryArg.userInvite,",
     "        }),",
-    "        // User_users comes from the generated getUsersForOrg query (@meshery/schemas)",
+    "        // User_users is provided by getUsersForOrg above",
     "        invalidatesTags: ['users', 'User_users'],",
     "      }),",
     "      getAccessToken: builder.query({",

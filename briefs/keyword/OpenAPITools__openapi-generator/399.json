@@ -4,8 +4,8 @@
  "repo": "OpenAPITools/openapi-generator",
  "issue": 399,
  "title": "HMAC Authentication Support",
- "commitSha": "7b07717377e30abe5b62a74ceb90ab2564cdfc1c",
- "createdAt": "2026-12-29T22:58:17.399407Z",
+ "commitSha": "ab73c478354a94150f051ac7eabce973e638669e",
+ "createdAt": "2026-12-30T07:17:54.382896Z",
  "files": [
   {
    "path": "modules/openapi-generator/src/main/java/org/openapitools/codegen/languages/JavaClientCodegen.java",
@@ -19,7 +19,7 @@
     "add",
     "any"
    ],
-   "blobOid": "1da75e2cd2f88c7653e34318c7ef5119453c7d76",
+   "blobOid": "33397739e9c6650297d7ba7a8faca07c01117122",
    "snippet": [
     "        updateOption(CodegenConstants.MODEL_PACKAGE, modelPackage);",
     "",

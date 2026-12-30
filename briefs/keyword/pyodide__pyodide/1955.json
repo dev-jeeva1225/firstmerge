@@ -4,8 +4,8 @@
  "repo": "pyodide/pyodide",
  "issue": 1955,
  "title": "Add more docstring examples",
- "commitSha": "73b596718bcdfd87fd56a08aef3c6e49d5cf8cb6",
- "createdAt": "2026-12-29T22:58:26.128475Z",
+ "commitSha": "e7d554cc430566d93cbad19c0bbd49e4da2d2026",
+ "createdAt": "2026-12-30T07:19:24.802620Z",
  "files": [
   {
    "path": "src/js/api.ts",
@@ -99,7 +99,7 @@
     "unregister",
     "ispyproxy"
    ],
-   "blobOid": "d8dedaa6344ee5007bb574b5fdd04c7ca7c8b8e7",
+   "blobOid": "c064830094ddaf660045dabed6d89e72f36cbbc0",
    "snippet": [
     "    }",
     "    return result;",

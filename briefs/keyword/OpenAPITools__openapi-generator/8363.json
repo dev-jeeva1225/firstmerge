@@ -4,8 +4,8 @@
  "repo": "OpenAPITools/openapi-generator",
  "issue": 8363,
  "title": "Enhancement to the Crystal client generator",
- "commitSha": "8cb07af927c214cc8499296338e5a503f411130e",
- "createdAt": "2026-12-28T19:53:09.566283Z",
+ "commitSha": "ab73c478354a94150f051ac7eabce973e638669e",
+ "createdAt": "2026-12-30T07:17:42.984433Z",
  "files": [
   {
    "path": "website/src/pages/index.js",
@@ -49,8 +49,8 @@
   },
   {
    "path": "modules/openapi-generator/src/main/java/org/openapitools/codegen/languages/RustServerCodegenDeprecated.java",
-   "startLine": 1195,
-   "endLine": 1218,
+   "startLine": 1196,
+   "endLine": 1219,
    "terms": [
     "know",
     "related",
@@ -59,7 +59,7 @@
     "us",
     "these"
    ],
-   "blobOid": "16233fc7eddfa70392da381d638d7904ca0fb1bc",
+   "blobOid": "dcda595df6f60c4f266fce066c5465ba4ef267f7",
    "snippet": [
     "                // `additionalProperties` type ('map') and warn the user. This",
     "                // will produce code that compiles, but won't feature the",

@@ -4,22 +4,30 @@
  "repo": "dry-python/returns",
  "issue": 407,
  "title": "Unit method like `IOResultE.from_value` must return `IOResult[_V, Exception]` type",
- "commitSha": "dd163a15656b13f89a63a5957234ad97fb6d5ffd",
+ "commitSha": "3db3fdd5beaa7754da8f5f7face1ddb1dd6e3863",
  "promptVersion": "brief-1.1.0",
  "provider": "groq",
  "model": "openai/gpt-oss-120b",
- "createdAt": "2026-12-29T22:48:49.273084Z",
+ "createdAt": "2026-12-30T07:07:19.249792Z",
  "issueUpdatedAt": "2020-07-19T22:08:07Z",
- "summary": "The issue is about the type alias IOResultE in returns/io.py returning a generic error type Any instead of Exception when using .from_value. The alias is defined near the end of the file.",
+ "summary": "The issue is about the type alias IOResultE returning IOResult[int, Any] instead of IOResult[int, Exception]. The alias is defined in returns/io.py.",
  "files": [
   {
    "path": "returns/io.py",
-   "role": "read",
-   "startLine": 885,
-   "endLine": 902,
-   "why": "Lines 895‑896 define the IOResultE alias that currently expands to IOResult[_ValueType_co, Any]; understanding this definition is key to fixing the returned error type.",
-   "blobOid": "a3205ea1bd90275b57a40fd9ccc5cd8531da5ec0",
+   "role": "change",
+   "startLine": 880,
+   "endLine": 910,
+   "why": "Lines 898‑899 define IOResultE as a TypeAlias for IOResult[_ValueType_co, Exception]; adjusting this alias will affect the revealed type of IOResultE.from_value.",
+   "blobOid": "c335966a31c8c558a30268df13dd7b81ec8aff92",
    "snippet": [
+    "        \"\"\"Alias for `bind_ioresult` method. Part of the `IOResultBasedN` interface.\"\"\"  # noqa: E501 WPS484",
+    "",
+    "        def bind_result(self, function):",
+    "            \"\"\"Binds ``Result`` returning function to current container.\"\"\"",
+    "            return self.from_result(function(self._inner_value.unwrap()))",
+    "",
+    "        def bind_io(self, function):",
+    "            \"\"\"Binds ``IO`` returning function to current container.\"\"\"",
     "            return self.from_io(function(self._inner_value.unwrap()))",
     "",
     "        def lash(self, function):",
@@ -37,20 +45,24 @@
     "",
     "_ExceptionType = TypeVar('_ExceptionType', bound=Exception)",
     "",
-    ""
+    "",
+    "@overload",
+    "def impure_safe(",
+    "    function: Callable[_FuncParams, _NewValueType],",
+    "    /,",
+    ") -> Callable[_FuncParams, IOResultE[_NewValueType]]: ..."
    ]
   }
  ],
  "flow": [
-  "A user calls IOResultE.from_value(value)",
-  "Python resolves IOResultE to the alias defined in returns/io.py",
-  "The .from_value classmethod is looked up on the underlying IOResult class",
-  "Mypy infers the return type based on the alias definition"
+  "User calls IOResultE.from_value",
+  "IOResultE resolves to the alias defined in returns/io.py",
+  "The alias determines the generic error type used in the returned IOResult"
  ],
  "steps": [
   "Open returns/io.py and locate the IOResultE alias definition.",
-  "Check how IOResultE is currently typed (it uses Any for the error type).",
-  "Find the IOResult class (in the same module or imported) and see its .from_value signature.",
-  "Adjust the alias definition so that the second generic parameter is bound to Exception instead of Any."
+  "Check how IOResultE is currently typed and how IOResult.from_value is typed.",
+  "Modify the alias (or its underlying generic) so that the error type parameter is bound to Exception.",
+  "Run mypy to verify that reveal_type now shows IOResult[int, Exception]."
  ]
 }

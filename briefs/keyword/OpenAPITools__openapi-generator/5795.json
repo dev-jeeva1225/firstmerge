@@ -4,13 +4,13 @@
  "repo": "OpenAPITools/openapi-generator",
  "issue": 5795,
  "title": "[REQ] Add auto-generated doc to scala-akka client",
- "commitSha": "8cb07af927c214cc8499296338e5a503f411130e",
- "createdAt": "2026-12-28T19:59:26.108844Z",
+ "commitSha": "ab73c478354a94150f051ac7eabce973e638669e",
+ "createdAt": "2026-12-30T07:19:16.320347Z",
  "files": [
   {
    "path": "modules/openapi-generator/src/main/java/org/openapitools/codegen/languages/ScalaAkkaClientCodegen.java",
-   "startLine": 32,
-   "endLine": 55,
+   "startLine": 34,
+   "endLine": 57,
    "terms": [
     "akka",
     "readme",
@@ -19,7 +19,7 @@
     "mustache",
     "resources"
    ],
-   "blobOid": "2fc310170f4b5a868ef7e835d7ae23bda3723ddd",
+   "blobOid": "abc40530c9a3af56245be083d7e088b3bcfa1281",
    "snippet": [
     "import java.io.File;",
     "import java.util.*;",
@@ -49,8 +49,8 @@
   },
   {
    "path": "modules/openapi-generator/src/main/java/org/openapitools/codegen/languages/RustServerCodegen.java",
-   "startLine": 1269,
-   "endLine": 1292,
+   "startLine": 1270,
+   "endLine": 1293,
    "terms": [
     "ve",
     "problem",
@@ -59,7 +59,7 @@
     "md",
     "templates"
    ],
-   "blobOid": "ed7cf68f2baf8f214f2f23cd92d85546633bc0be",
+   "blobOid": "a7545a422e6cc03336ebb7ea8a544daac7d26df3",
    "snippet": [
     "                // `additionalProperties` type ('map') and warn the user. This",
     "                // will produce code that compiles, but won't feature the",

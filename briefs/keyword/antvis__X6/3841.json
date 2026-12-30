@@ -1,0 +1,116 @@
+{
+ "schemaVersion": 1,
+ "kind": "keyword",
+ "repo": "antvis/X6",
+ "issue": 3841,
+ "title": "希望提供 通过实例上的方法 来 切换 预览和编辑模式",
+ "commitSha": "bcade3b95c2e3d9d1c857c9f6ba1e6b96f49f547",
+ "createdAt": "2026-12-30T07:19:42.349573Z",
+ "files": [
+  {
+   "path": "site/docs/demos/tutorial/basic/interacting/interacting/index.tsx",
+   "startLine": 27,
+   "endLine": 50,
+   "terms": [
+    "interacting"
+   ],
+   "blobOid": "d6a19f18b0cdfb56a2d35de23f5d561acaab969f",
+   "snippet": [
+    "      height: 300,",
+    "      background: {",
+    "        color: '#F2F7FA',",
+    "      },",
+    "      interacting: {",
+    "        ...options,",
+    "      },",
+    "      connecting: {",
+    "        createEdge() {",
+    "          return this.createEdge({",
+    "            attrs: {",
+    "              line: {",
+    "                stroke: '#8f8f8f',",
+    "                strokeWidth: 1,",
+    "              },",
+    "            },",
+    "          })",
+    "        },",
+    "      },",
+    "    })",
+    "",
+    "    graph.addNode({",
+    "      x: 60,",
+    "      y: 50,"
+   ]
+  },
+  {
+   "path": "site/docs/demos/tutorial/basic/interacting/interacting/settings.tsx",
+   "startLine": 1,
+   "endLine": 24,
+   "terms": [
+    "interacting"
+   ],
+   "blobOid": "0dcc25aa501f4158c38484e9f3832af63ae30d1a",
+   "snippet": [
+    "import React from 'react'",
+    "import { Checkbox, Card, Row, Col } from 'antd'",
+    "",
+    "export interface Props {",
+    "  onChange: (res: State) => void",
+    "}",
+    "",
+    "export interface State {",
+    "  nodeMovable: boolean",
+    "  magnetConnectable: boolean",
+    "  edgeMovable: boolean",
+    "  edgeLabelMovable: boolean",
+    "}",
+    "",
+    "export class Settings extends React.Component<Props, State> {",
+    "  state: State = {",
+    "    nodeMovable: false,",
+    "    magnetConnectable: false,",
+    "    edgeMovable: false,",
+    "    edgeLabelMovable: false,",
+    "  }",
+    "",
+    "  notifyChange() {",
+    "    this.props.onChange({"
+   ]
+  },
+  {
+   "path": "site/docs/demos/tutorial/basic/interacting/embedding/index.tsx",
+   "startLine": 21,
+   "endLine": 44,
+   "terms": [
+    "interacting"
+   ],
+   "blobOid": "5c385a597f8156019ac85e0572d82a7fc804a2fc",
+   "snippet": [
+    "  },",
+    "  true,",
+    ")",
+    "",
+    "export default class Example extends React.Component {",
+    "  private container: HTMLDivElement",
+    "",
+    "  componentDidMount() {",
+    "    const graph = new Graph({",
+    "      container: this.container,",
+    "      background: {",
+    "        color: '#F2F7FA',",
+    "      },",
+    "      embedding: {",
+    "        enabled: true,",
+    "        findParent({ node }) {",
+    "          const bbox = node.getBBox()",
+    "          return this.getNodes().filter((node) => {",
+    "            const data = node.getData<{ parent: boolean }>()",
+    "            if (data && data.parent) {",
+    "              const targetBBox = node.getBBox()",
+    "              return bbox.isIntersectWithRect(targetBBox)",
+    "            }",
+    "            return false"
+   ]
+  }
+ ]
+}

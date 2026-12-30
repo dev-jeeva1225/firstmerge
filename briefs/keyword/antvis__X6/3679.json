@@ -1,0 +1,111 @@
+{
+ "schemaVersion": 1,
+ "kind": "keyword",
+ "repo": "antvis/X6",
+ "issue": 3679,
+ "title": "animation 插件何时发布",
+ "commitSha": "bcade3b95c2e3d9d1c857c9f6ba1e6b96f49f547",
+ "createdAt": "2026-12-30T07:19:40.549937Z",
+ "files": [
+  {
+   "path": "site/examples/edge/edge/demo/custom-click-event.ts",
+   "startLine": 93,
+   "endLine": 116,
+   "terms": [
+    "token"
+   ],
+   "blobOid": "376589e72474d8ee439146710610e990b150000d",
+   "snippet": [
+    "    signText: {",
+    "      atConnectionLength: 34,",
+    "      textAnchor: 'middle',",
+    "      textVerticalAnchor: 'middle',",
+    "      text: 'Token',",
+    "      event: 'click:rect',",
+    "      cursor: 'pointer',",
+    "    },",
+    "    c1: {",
+    "      r: 10,",
+    "      stroke: '#f5222d',",
+    "      fill: '#fe854f',",
+    "      atConnectionRatio: 0.68,",
+    "      strokeWidth: 1,",
+    "      event: 'click:circle',",
+    "      cursor: 'pointer',",
+    "    },",
+    "    c2: {",
+    "      r: 5,",
+    "      stroke: '#f5222d',",
+    "      fill: 'white',",
+    "      atConnectionRatio: 0.68,",
+    "      strokeWidth: 1,",
+    "      pointerEvents: 'none',"
+   ]
+  },
+  {
+   "path": "src/model/animation/animationManager.ts",
+   "startLine": 1,
+   "endLine": 19,
+   "terms": [
+    "animation"
+   ],
+   "blobOid": "138e8c89a0dce8c7ef0d76a766760c8f54fd1631",
+   "snippet": [
+    "import type { Animation } from './animation'",
+    "",
+    "export class AnimationManager {",
+    "  animations: Animation[] = []",
+    "",
+    "  addAnimation(animation: Animation) {",
+    "    this.animations.push(animation)",
+    "  }",
+    "",
+    "  getAnimations() {",
+    "    return this.animations",
+    "  }",
+    "",
+    "  cancelAnimations() {",
+    "    this.animations.forEach((animation) => {",
+    "      animation.cancel()",
+    "    })",
+    "  }",
+    "}"
+   ]
+  },
+  {
+   "path": "src/model/animation/animationEvent.ts",
+   "startLine": 1,
+   "endLine": 24,
+   "terms": [
+    "animation"
+   ],
+   "blobOid": "f6ff0d282a9aae86e84b4c8509b976a571cd0896",
+   "snippet": [
+    "import type { Cell } from '../cell'",
+    "import type { Animation } from './animation'",
+    "",
+    "/**",
+    " * Web Animation API 的 AnimationPlaybackEvent 实现",
+    " * 参考: https://developer.mozilla.org/en-US/docs/Web/API/KeyframeEffect",
+    " */",
+    "export class AnimationPlaybackEvent {",
+    "  target: Animation",
+    "  type: string",
+    "  bubbles: boolean",
+    "  currentTarget: Animation",
+    "  defaultPrevented: boolean",
+    "  eventPhase: number",
+    "  timeStamp: number",
+    "  currentTime: number | null",
+    "  timelineTime: number | null",
+    "  cell: Cell",
+    "",
+    "  constructor(",
+    "    target: Animation,",
+    "    type: string,",
+    "    currentTime: number | null,",
+    "    timelineTime: number | null,"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,83 @@
+{
+ "schemaVersion": 1,
+ "kind": "full",
+ "repo": "dry-python/returns",
+ "issue": 272,
+ "title": "Consider adding something similar to ZLayer",
+ "commitSha": "3db3fdd5beaa7754da8f5f7face1ddb1dd6e3863",
+ "promptVersion": "brief-1.1.0",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "createdAt": "2026-12-30T07:07:52.639880Z",
+ "issueUpdatedAt": "2020-03-04T22:35:44Z",
+ "summary": "The request is to add a ZLayer‑like abstraction, which fits the managed resource pipeline. The core logic lives in returns/_internal/pipeline/managed.py where resources are acquired, used and released.",
+ "files": [
+  {
+   "path": "returns/_internal/pipeline/managed.py",
+   "role": "read",
+   "startLine": 97,
+   "endLine": 125,
+   "why": "These lines define the factory and _use helpers that build the managed pipeline; understanding them is key to extending with a layer concept.",
+   "blobOid": "40bbdc928b9fbec74a84eb6dba5d4182be1d3fd5",
+   "snippet": [
+    "    def factory(",
+    "        acquire: KindN[_IOResultLikeType, _FirstType, _SecondType, _ThirdType],",
+    "    ) -> KindN[_IOResultLikeType, _UpdatedType, _SecondType, _ThirdType]:",
+    "        return acquire.bind(_use(acquire, use, release))",
+    "",
+    "    return factory",
+    "",
+    "",
+    "def _use(",
+    "    acquire: KindN[_IOResultLikeType, _FirstType, _SecondType, _ThirdType],",
+    "    use: Callable[",
+    "        [_FirstType],",
+    "        KindN[_IOResultLikeType, _UpdatedType, _SecondType, _ThirdType],",
+    "    ],",
+    "    release: Callable[",
+    "        [_FirstType, Result[_UpdatedType, _SecondType]],",
+    "        KindN[_IOResultLikeType, None, _SecondType, _ThirdType],",
+    "    ],",
+    ") -> Callable[",
+    "    [_FirstType],",
+    "    KindN[_IOResultLikeType, _UpdatedType, _SecondType, _ThirdType],",
+    "]:",
+    "    \"\"\"Uses the resource after it is acquired successfully.\"\"\"",
+    "    return lambda initial: use(initial).compose_result(",
+    "        _release(acquire, initial, release),",
+    "    )",
+    "",
+    "",
+    "def _release("
+   ]
+  },
+  {
+   "path": "returns/_internal/pipeline/managed.py",
+   "role": "change",
+   "startLine": 121,
+   "endLine": 125,
+   "why": "The _release call is where the resource lifecycle is finalized; a new layer abstraction would hook into this point to compose managed resources.",
+   "blobOid": "40bbdc928b9fbec74a84eb6dba5d4182be1d3fd5",
+   "snippet": [
+    "        _release(acquire, initial, release),",
+    "    )",
+    "",
+    "",
+    "def _release("
+   ]
+  }
+ ],
+ "flow": [
+  "User calls a managed constructor (factory) to acquire a resource.",
+  "The _use function wraps the resource with a user function.",
+  "When the pipeline finishes, _release is invoked to clean up.",
+  "A ZLayer‑like wrapper would compose multiple factories before _use and ensure proper release ordering."
+ ],
+ "steps": [
+  "Read the factory definition to see how a resource is acquired.",
+  "Inspect the _use function to understand how the acquired value is passed to user code.",
+  "Look at the _release call (lines 121‑125) to see where cleanup happens.",
+  "Design a new helper (e.g., layer) that takes several factories, composes their acquire steps, and forwards a combined environment to the inner function.",
+  "Insert the composition logic before the _use call and ensure the combined release is passed to _release."
+ ]
+}

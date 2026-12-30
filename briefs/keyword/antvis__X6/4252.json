@@ -1,0 +1,123 @@
+{
+ "schemaVersion": 1,
+ "kind": "keyword",
+ "repo": "antvis/X6",
+ "issue": 4252,
+ "title": "内置的class名x6-graph 不自动添加到dom上",
+ "commitSha": "bcade3b95c2e3d9d1c857c9f6ba1e6b96f49f547",
+ "createdAt": "2026-12-30T07:19:43.036886Z",
+ "files": [
+  {
+   "path": "src/common/platform/index.ts",
+   "startLine": 99,
+   "endLine": 122,
+   "terms": [
+    "windows",
+    "mac",
+    "os",
+    "platform",
+    "safari",
+    "chrome"
+   ],
+   "blobOid": "a77cb8ef565aefe3de09bd37cdfc2f602a1382cc",
+   "snippet": [
+    "export const IS_SAFARI = _IS_SAFARI",
+    "",
+    "/**",
+    " * A flag indicating whether this device supports touchstart/-move/-end",
+    " * events (Apple iOS, Android, Chromebook and Chrome Browser on touch-enabled",
+    " * devices).",
+    " */",
+    "export const SUPPORT_TOUCH = _SUPPORT_TOUCH",
+    "",
+    "/**",
+    " * A flag indicating whether this device supports Microsoft pointer events.",
+    " */",
+    "export const SUPPORT_POINTER = _SUPPORT_POINTER",
+    "",
+    "export const SUPPORT_PASSIVE = _SUPPORT_PASSIVE",
+    "",
+    "/**",
+    " * A flag indicating whether foreignObject support is not available. This",
+    " * is the case for Opera, older SVG-based browsers and all versions of IE.",
+    " */",
+    "export const NO_FOREIGNOBJECT = _NO_FOREIGNOBJECT",
+    "",
+    "export const SUPPORT_FOREIGNOBJECT = !NO_FOREIGNOBJECT",
+    ""
+   ]
+  },
+  {
+   "path": "src/plugin/index.ts",
+   "startLine": 1,
+   "endLine": 16,
+   "terms": [
+    "clipboard",
+    "dnd",
+    "keyboard",
+    "scroller",
+    "selection",
+    "plugin"
+   ],
+   "blobOid": "f87e15eb005eadb9d0fb679739d0aca25e95c482",
+   "snippet": [
+    "export { Clipboard } from './clipboard'",
+    "export { Dnd } from './dnd'",
+    "export { Export } from './export'",
+    "export { History } from './history'",
+    "export { Keyboard } from './keyboard'",
+    "export { MiniMap } from './minimap'",
+    "export type {",
+    "  PortEditorOptions,",
+    "  PortEditorPositionUnit,",
+    "} from './port-editor'",
+    "export { PortEditor } from './port-editor'",
+    "export { Scroller } from './scroller'",
+    "export { Selection } from './selection'",
+    "export { Snapline } from './snapline'",
+    "export { Stencil } from './stencil'",
+    "export { Transform } from './transform'"
+   ]
+  },
+  {
+   "path": "examples/src/App.tsx",
+   "startLine": 1,
+   "endLine": 24,
+   "terms": [
+    "clipboard",
+    "dnd",
+    "keyboard",
+    "scroller",
+    "selection",
+    "app"
+   ],
+   "blobOid": "6dc21858060f0bdaeb7db4fef741a88c55471e87",
+   "snippet": [
+    "import { Route, Routes } from 'react-router-dom'",
+    "import { ExampleList } from './pages'",
+    "import { AnimateElementExample } from './pages/animation/animateElement'",
+    "import { AnimationConfExample } from './pages/animation/animationConf'",
+    "import { AnimationControlExample } from './pages/animation/animationControl'",
+    "import { ComplexAnimationExample } from './pages/animation/complexAnimation'",
+    "import { EdgeAnimationExample } from './pages/animation/edgeAnimation'",
+    "import { OSCPExample } from './pages/animation/oscp'",
+    "import { RoutePlanningExample } from './pages/animation/routePlanning'",
+    "import { ScatteringExample } from './pages/animation/scattering'",
+    "import { AutoResizeExample } from './pages/auto-resize'",
+    "import { CaseBpmnExample } from './pages/case/bpmn'",
+    "import { CaseClassExample } from './pages/case/class'",
+    "import { CaseDagExample } from './pages/case/dag'",
+    "import { CaseElkExample } from './pages/case/elk'",
+    "import { CaseErExample } from './pages/case/er'",
+    "import { CaseMindExample } from './pages/case/mind'",
+    "import { CaseSwimlaneExample } from './pages/case/swimlane'",
+    "import { OffsetRoundedExample } from './pages/connector/offset-rounded'",
+    "import { XmindCurveExample } from './pages/connector/xmind-curve'",
+    "import { EdgeExample } from './pages/edge'",
+    "import { CustomConnectorExample } from './pages/edge/custom-connector'",
+    "import { CustomMarkerExample } from './pages/edge/custom-marker'",
+    "import { CustomRouterExample } from './pages/edge/custom-router'"
+   ]
+  }
+ ]
+}

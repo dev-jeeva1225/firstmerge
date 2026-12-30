@@ -4,9 +4,49 @@
  "repo": "awslabs/cli-agent-orchestrator",
  "issue": 722,
  "title": "[Feat] Vault configuration has no authoring surface (memory.vault is read-only through every CLI path)",
- "commitSha": "65c4e465333893486105acad9801f80bd92a990f",
- "createdAt": "2026-12-29T13:22:07.169889Z",
+ "commitSha": "758ebfd0ab0f442a3056070c6fde551af0abbfd2",
+ "createdAt": "2026-12-30T07:16:13.426731Z",
  "files": [
+  {
+   "path": "src/cli_agent_orchestrator/constants.py",
+   "startLine": 382,
+   "endLine": 405,
+   "terms": [
+    "mitigation",
+    "lie",
+    "saying",
+    "gains",
+    "negative",
+    "inert"
+   ],
+   "blobOid": "e85322acab141e19a93c1fb45da43d66d4e88351",
+   "snippet": [
+    "# handoff timeout, WORKFLOW_STEP_TIMEOUT), and few turns take longer.",
+    "INBOX_LATE_MESSAGE_SECONDS = 600",
+    "",
+    "# How long the native-status pane check may hold a terminal's messages before",
+    "# one WARNING says so (issue #2126). It only logs: a hold is never delivered on",
+    "# a timeout, because the text would be typed into the dialog. 10 minutes is what",
+    "# CAO calls a long wait for a message elsewhere (INBOX_LATE_MESSAGE_SECONDS).",
+    "INBOX_HOLD_WARNING_MINUTES = _env_positive_float(\"CAO_INBOX_HOLD_WARNING_MINUTES\", 10.0)",
+    "",
+    "# Waiting messages are typed together (issue #1904) up to this many characters,",
+    "# labels included. A single message can be longer.",
+    "INBOX_BATCH_MAX_CHARS = 30_000",
+    "",
+    "# A message shares a paste only once it is this old: its wait is opened just after",
+    "# it is stored, and a message that opened a wait is typed alone.",
+    "INBOX_BATCH_MIN_AGE_SECONDS = 5",
+    "",
+    "# A message waits this many seconds after a person last used the receiver's window (a",
+    "# key, the mouse), unless its input box is empty: the paste would join their draft, and",
+    "# the Enter would submit both. 0 or less turns the check off.",
+    "INBOX_TYPING_QUIET_SECONDS = _env_int(\"CAO_INBOX_TYPING_QUIET_SECONDS\", 60)",
+    "",
+    "# Inbox submit confirmation (issue #78). send_input delivers a message as",
+    "# paste-buffer -> fixed submit delay -> Enter. That delay only GUESSES when the"
+   ]
+  },
   {
    "path": "tui/src/server.rs",
    "startLine": 422,
@@ -45,46 +85,6 @@
     "            Method::Get,",
     "            \"/memory\",",
     "            &["
-   ]
-  },
-  {
-   "path": "src/cli_agent_orchestrator/constants.py",
-   "startLine": 794,
-   "endLine": 817,
-   "terms": [
-    "mitigation",
-    "lie",
-    "saying",
-    "gains",
-    "negative",
-    "inert"
-   ],
-   "blobOid": "e11eb555d4e727ed92841c1c45f130d13abe6a96",
-   "snippet": [
-    "    * A literal ``*`` in ``WS_ALLOWED_ORIGINS`` disables the check (opt-in",
-    "      escape hatch for trusted tunnels, matching ``WS_ALLOWED_CLIENTS``).",
-    "    * **Same-origin**: the ``Origin`` authority equals the request ``Host``.",
-    "      This is the request the browser makes when the viewer is served by",
-    "      cao-server itself, and it is exactly what a cross-site attacker CANNOT",
-    "      forge — script-set ``Host`` is forbidden and the real ``Host`` is the",
-    "      CAO server the socket is opened to, not the attacker's page. Matching on",
-    "      the live ``Host`` is what lets the imported-app deployment",
-    "      (``uvicorn ...:app``, which never runs ``add_local_cors_origins``) and",
-    "      dynamic reverse-proxy / Codespaces hostnames work without pre-registering",
-    "      every origin.",
-    "",
-    "      This branch trusts ``Host`` and so is only as safe as ``Host`` itself:",
-    "      ``TrustedHostMiddleware`` validates ``Host`` against ``ALLOWED_HOSTS`` on",
-    "      the same WebSocket scope BEFORE this handler runs, which is what makes",
-    "      the match DNS-rebinding-safe in the default (loopback) config. Setting",
-    "      ``CAO_ALLOWED_HOSTS=\"*\"`` turns that validation off (``allow_any``), so an",
-    "      operator who does that has opted out of the DNS-rebinding protection for",
-    "      this branch too — the same explicit-opt-out tradeoff as",
-    "      ``CAO_WS_ALLOWED_CLIENTS=\"*\"``. Keep ``ALLOWED_HOSTS`` scoped to the real",
-    "      serving hostname(s) rather than ``*`` whenever possible.",
-    "",
-    "      When ``scheme`` is supplied (the ASGI ``scope[\"scheme\"]``, i.e. ``ws`` or",
-    "      ``wss``), the match also requires the schemes to agree. See"
    ]
   },
   {

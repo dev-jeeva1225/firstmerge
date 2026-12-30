@@ -1,0 +1,113 @@
+{
+ "schemaVersion": 1,
+ "kind": "keyword",
+ "repo": "antvis/X6",
+ "issue": 3974,
+ "title": "对齐线一个bug",
+ "commitSha": "bcade3b95c2e3d9d1c857c9f6ba1e6b96f49f547",
+ "createdAt": "2026-12-30T07:19:43.265514Z",
+ "files": [
+  {
+   "path": "site/examples/node/native-node/demo/image.ts",
+   "startLine": 11,
+   "endLine": 16,
+   "terms": [
+    "assets",
+    "b8a",
+    "imageurl",
+    "os",
+    "logo",
+    "prod"
+   ],
+   "blobOid": "a8cc29ba8e180a43fa33808a87ac64035118b23d",
+   "snippet": [
+    "  y: 120,",
+    "  width: 94,",
+    "  height: 28,",
+    "  imageUrl:",
+    "    'https://gw.alipayobjects.com/os/s/prod/antv/assets/image/logo-with-text-73b8a.svg',",
+    "})"
+   ]
+  },
+  {
+   "path": "src/common/platform/index.ts",
+   "startLine": 67,
+   "endLine": 90,
+   "terms": [
+    "windows",
+    "mac",
+    "os",
+    "platform",
+    "safari",
+    "chrome"
+   ],
+   "blobOid": "a77cb8ef565aefe3de09bd37cdfc2f602a1382cc",
+   "snippet": [
+    "        _SUPPORT_PASSIVE = true",
+    "      },",
+    "    })",
+    "    const div = document.createElement('div')",
+    "    if (div.addEventListener) {",
+    "      div.addEventListener('click', () => {}, options)",
+    "    }",
+    "  } catch (err) {",
+    "    // pass",
+    "  }",
+    "}",
+    "export const IS_MAC = _IS_MAC",
+    "export const IS_IOS = _IS_IOS",
+    "export const IS_WINDOWS = _IS_WINDOWS",
+    "",
+    "export const IS_IE = _IS_IE",
+    "export const IS_IE11 = _IS_IE11",
+    "export const IS_EDGE = _IS_EDGE",
+    "",
+    "/**",
+    " * A flag indicating whether the browser is Netscape (including Firefox).",
+    " */",
+    "export const IS_NETSCAPE = _IS_NETSCAPE",
+    ""
+   ]
+  },
+  {
+   "path": "site/docs/demos/tutorial/basic/node/shapes/index.tsx",
+   "startLine": 104,
+   "endLine": 127,
+   "terms": [
+    "assets",
+    "b8a",
+    "imageurl",
+    "os",
+    "logo",
+    "prod"
+   ],
+   "blobOid": "991b08a92407007e84a452792f766e049fdfbd15",
+   "snippet": [
+    "      y: 150,",
+    "      width: 60,",
+    "      height: 40,",
+    "      imageUrl:",
+    "        'https://gw.alipayobjects.com/os/s/prod/antv/assets/image/logo-with-text-73b8a.svg',",
+    "      label: 'image',",
+    "      attrs: commonAttrs,",
+    "    })",
+    "  }",
+    "",
+    "  refContainer = (container: HTMLDivElement) => {",
+    "    this.container = container",
+    "  }",
+    "",
+    "  render() {",
+    "    return (",
+    "      <div className=\"shapes-app\">",
+    "        <div className=\"app-content\" ref={this.refContainer} />",
+    "      </div>",
+    "    )",
+    "  }",
+    "}",
+    "",
+    "const root = createRoot(document.getElementById('container')!)"
+   ]
+  }
+ ]
+}

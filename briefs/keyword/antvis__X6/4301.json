@@ -1,0 +1,108 @@
+{
+ "schemaVersion": 1,
+ "kind": "keyword",
+ "repo": "antvis/X6",
+ "issue": 4301,
+ "title": "使用@antv/layout中的gridlayout布局，参数无效",
+ "commitSha": "bcade3b95c2e3d9d1c857c9f6ba1e6b96f49f547",
+ "createdAt": "2026-12-30T07:19:39.875598Z",
+ "files": [
+  {
+   "path": "src/common/platform/index.ts",
+   "startLine": 99,
+   "endLine": 122,
+   "terms": [
+    "windows",
+    "mac",
+    "os",
+    "safari",
+    "chrome",
+    "firefox"
+   ],
+   "blobOid": "a77cb8ef565aefe3de09bd37cdfc2f602a1382cc",
+   "snippet": [
+    "export const IS_SAFARI = _IS_SAFARI",
+    "",
+    "/**",
+    " * A flag indicating whether this device supports touchstart/-move/-end",
+    " * events (Apple iOS, Android, Chromebook and Chrome Browser on touch-enabled",
+    " * devices).",
+    " */",
+    "export const SUPPORT_TOUCH = _SUPPORT_TOUCH",
+    "",
+    "/**",
+    " * A flag indicating whether this device supports Microsoft pointer events.",
+    " */",
+    "export const SUPPORT_POINTER = _SUPPORT_POINTER",
+    "",
+    "export const SUPPORT_PASSIVE = _SUPPORT_PASSIVE",
+    "",
+    "/**",
+    " * A flag indicating whether foreignObject support is not available. This",
+    " * is the case for Opera, older SVG-based browsers and all versions of IE.",
+    " */",
+    "export const NO_FOREIGNOBJECT = _NO_FOREIGNOBJECT",
+    "",
+    "export const SUPPORT_FOREIGNOBJECT = !NO_FOREIGNOBJECT",
+    ""
+   ]
+  },
+  {
+   "path": "site/examples/layout/general/demo/grid.ts",
+   "startLine": 1,
+   "endLine": 24,
+   "terms": [
+    "gridlayout",
+    "rows",
+    "cols",
+    "fromjson",
+    "edges",
+    "layout"
+   ],
+   "blobOid": "10365f35a9deac5248abca55b033b56ffa94341b",
+   "snippet": [
+    "import { Graph, Model } from '@antv/x6'",
+    "import { GridLayout } from '@antv/layout'",
+    "",
+    "const data: Model.FromJSONData = {",
+    "  nodes: [],",
+    "  edges: [],",
+    "}",
+    "const keyPoints = [",
+    "  20, 12, 12, 4, 18, 12, 12, 6, 16, 17, 17, 10, 10, 3, 3, 2, 2, 9, 9, 10,",
+    "]",
+    "",
+    "for (let i = 1; i <= 21; i++) {",
+    "  data.nodes!.push({",
+    "    id: `${i}`,",
+    "    shape: 'circle',",
+    "    width: 32,",
+    "    height: 32,",
+    "    attrs: {",
+    "      body: {",
+    "        fill: '#5F95FF',",
+    "        stroke: 'transparent',",
+    "      },",
+    "      label: {",
+    "        fill: '#ffffff',"
+   ]
+  },
+  {
+   "path": "site/public/demos/performance/static/js/main.5645dab5.chunk.js",
+   "startLine": 1,
+   "endLine": 1,
+   "terms": [
+    "stackblitz",
+    "mac",
+    "safari",
+    "chrome",
+    "firefox",
+    "fromjson"
+   ],
+   "blobOid": "6edc82b4fb3f4a888220343998a5876a1cff41d3",
+   "snippet": [
+    "(this[\"webpackJsonp@antv/x6-sites-demos-performance.x6\"]=this[\"webpackJsonp@antv/x6-sites-demos-performance.x6\"]||[]).push([[0],{104:function(n,e,t){n.exports=t(190)},112:function(n,e,t){},117:function(n,e,t){},118:function(n,e,t){\"use strict\";t.r(e),t.d(e,\"host\",(function(){return o})),t.d(e,\"getCo"
+   ]
+  }
+ ]
+}

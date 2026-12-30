@@ -1,0 +1,118 @@
+{
+ "schemaVersion": 1,
+ "kind": "keyword",
+ "repo": "lingdojo/kana-dojo",
+ "issue": 36637,
+ "title": "[good first issue, hacktoberfest] 🥟 Add new Japan Fact 1173 (good-first-issue)",
+ "commitSha": "8a0546e823b34e061af82f1757e05d6ee6d68834",
+ "createdAt": "2026-12-30T07:16:18.621158Z",
+ "files": [
+  {
+   "path": "app/[locale]/anki-converter/page.tsx",
+   "startLine": 138,
+   "endLine": 161,
+   "terms": [
+    "stays",
+    "estimated",
+    "entire",
+    "easy",
+    "perfect",
+    "step"
+   ],
+   "blobOid": "1afb6c45dc6951442d14b1772071f361bb7aecac",
+   "snippet": [
+    "    text: 'The converter will process your file locally in your browser. You will see a progress indicator showing the conversion status.',",
+    "  },",
+    "  {",
+    "    name: 'Download your JSON',",
+    "    text: 'Once conversion is complete, click the Download JSON button to save your converted deck. The file will be named after your original deck.',",
+    "  },",
+    "];",
+    "",
+    "// WebApplication structured data",
+    "const webApplicationSchema = {",
+    "  '@context': 'https://schema.org',",
+    "  '@type': 'WebApplication',",
+    "  name: 'Anki Deck to JSON Converter',",
+    "  alternateName: 'Anki Converter',",
+    "  url: `${BASE_URL}/anki-converter`,",
+    "  applicationCategory: 'UtilityApplication',",
+    "  applicationSubCategory: 'File Converter',",
+    "  operatingSystem: 'Any',",
+    "  browserRequirements:",
+    "    'Requires JavaScript. Works with Chrome, Firefox, Safari, Edge.',",
+    "  offers: {",
+    "    '@type': 'Offer',",
+    "    price: '0',",
+    "    priceCurrency: 'USD',"
+   ]
+  },
+  {
+   "path": "public/sw.js",
+   "startLine": 150,
+   "endLine": 173,
+   "terms": [
+    "clone",
+    "install",
+    "task",
+    "good",
+    "blob",
+    "wait"
+   ],
+   "blobOid": "50debfca639b6ea25266c2ec81eb99d48dda7853",
+   "snippet": [
+    "async function cacheApiResponse(category, normalizedBody, response) {",
+    "  if (!response.ok) return;",
+    "  const request = await cacheRequest(category, normalizedBody);",
+    "  const data = await response.clone().json();",
+    "  const cacheResponse = new Response(JSON.stringify(data), { headers: { 'Content-Type': 'application/json', 'X-KanaDojo-Cached-At': String(Date.now()), 'X-KanaDojo-Cache-Category': category } });",
+    "  const cache = await caches.open(API_CACHE_NAME);",
+    "  await cache.put(request, cacheResponse);",
+    "  await pruneApiCache();",
+    "}",
+    "",
+    "async function freshCachedApiResponse(category, normalizedBody) {",
+    "  const request = await cacheRequest(category, normalizedBody);",
+    "  const cache = await caches.open(API_CACHE_NAME);",
+    "  const response = await cache.match(request);",
+    "  if (!response) return null;",
+    "  const cachedAt = Number(response.headers.get('x-kanadojo-cached-at'));",
+    "  if (!cachedAt || Date.now() - cachedAt > API_CACHE_TTL_MS) { await cache.delete(request); return null; }",
+    "  return response;",
+    "}",
+    "",
+    "self.addEventListener('install', function (event) {",
+    "  event.waitUntil(Promise.allSettled(AUDIO_FILES.map(function (url) {",
+    "    return enqueueCacheWrite(async function () {",
+    "      const request = new Request(new URL(url, self.location.origin).href);"
+   ]
+  },
+  {
+   "path": "shared/utils/about.ts",
+   "startLine": 29,
+   "endLine": 39,
+   "terms": [
+    "ll",
+    "japan",
+    "means",
+    "perfect",
+    "step",
+    "guide"
+   ],
+   "blobOid": "e2994b3bf6743fecb3918cb3cd8b7ee3dc758408",
+   "snippet": [
+    "",
+    "We believe that learning Japanese should be an exciting journey, not a frustrating chore. That’s why we emphasize practice, engagement, and real progress—so you can go from struggling to confident in no time.",
+    "",
+    "Are You Ready to Train?",
+    "No matter where you are in your Japanese learning journey, KanaDojo is here to help you become stronger, more skilled, and more confident in your abilities. Whether you're preparing for the JLPT, planning a trip to Japan, or just passionate about the language, we're here to guide you every step of t",
+    "",
+    "So, tighten your obi (belt), step onto the tatami (training mat), and let’s train together. The path to Japanese fluency starts NOW!",
+    "",
+    "🚀 Start your training today with KanaDojo 🚀`;",
+    "",
+    "export default about;"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,108 @@
+{
+ "schemaVersion": 1,
+ "kind": "keyword",
+ "repo": "antvis/X6",
+ "issue": 3486,
+ "title": "目前 Portal.getProvider 返回的 X6ReactPortalProvider 只支持单实例画布，同一个页面存在多个antv x6画布实例时会导致 react 组件节点内useContext 值有问题",
+ "commitSha": "bcade3b95c2e3d9d1c857c9f6ba1e6b96f49f547",
+ "createdAt": "2026-12-30T07:19:40.783236Z",
+ "files": [
+  {
+   "path": "site/docs/demos/tutorial/intermediate/react/portal/index.tsx",
+   "startLine": 1,
+   "endLine": 24,
+   "terms": [
+    "getprovider",
+    "provider",
+    "x6reactportalprovider",
+    "usecontext",
+    "portal",
+    "context"
+   ],
+   "blobOid": "81488e0edee212bf950fc0af7ee7c5ec17bcbc80",
+   "snippet": [
+    "import './index.less'",
+    "import { createRoot } from 'react-dom/client'",
+    "import React from 'react'",
+    "import { Graph } from '@antv/x6'",
+    "import { register, getProvider } from '@antv/x6-react-shape'",
+    "import { Progress, Button } from 'antd'",
+    "",
+    "const X6ReactPortalProvider = getProvider() // 注意，一个 graph 只能申明一个 portal provider",
+    "const ProgressContext = React.createContext(30)",
+    "",
+    "const NodeComponent = () => {",
+    "  const progress = React.useContext(ProgressContext)",
+    "  return (",
+    "    <div className=\"react-node\">",
+    "      <Progress type=\"circle\" percent={progress} width={80} />",
+    "    </div>",
+    "  )",
+    "}",
+    "",
+    "register({",
+    "  shape: 'custom-portal-react-node',",
+    "  width: 100,",
+    "  height: 100,",
+    "  component: NodeComponent,"
+   ]
+  },
+  {
+   "path": "site/public/demos/performance/static/js/main.5645dab5.chunk.js",
+   "startLine": 1,
+   "endLine": 1,
+   "terms": [
+    "modules",
+    "91",
+    "fb",
+    "reactdom",
+    "script",
+    "github"
+   ],
+   "blobOid": "6edc82b4fb3f4a888220343998a5876a1cff41d3",
+   "snippet": [
+    "(this[\"webpackJsonp@antv/x6-sites-demos-performance.x6\"]=this[\"webpackJsonp@antv/x6-sites-demos-performance.x6\"]||[]).push([[0],{104:function(n,e,t){n.exports=t(190)},112:function(n,e,t){},117:function(n,e,t){},118:function(n,e,t){\"use strict\";t.r(e),t.d(e,\"host\",(function(){return o})),t.d(e,\"getCo"
+   ]
+  },
+  {
+   "path": "examples/src/pages/react/portal.tsx",
+   "startLine": 4,
+   "endLine": 27,
+   "terms": [
+    "getprovider",
+    "provider",
+    "x6reactportalprovider",
+    "usecontext",
+    "portal",
+    "context"
+   ],
+   "blobOid": "ca38b016482a63f029fdd7ef04ae6cbbe7cf5195",
+   "snippet": [
+    "import { Graph } from '@antv/x6'",
+    "import '../index.less'",
+    "import './index.less'",
+    "",
+    "const X6ReactPortalProvider = getProvider() // 注意，一个 graph 只能申明一个 portal provider",
+    "const ThemeContext = React.createContext('light')",
+    "",
+    "const NodeComponent = () => {",
+    "  const theme = useContext(ThemeContext)",
+    "",
+    "  return (",
+    "    <div className={`react-algo-node ${theme === 'light' ? 'light' : 'dark'}`}>",
+    "      <img",
+    "        src=\"https://gw.alipayobjects.com/zos/bmw-prod/d9f3b597-3a2e-49c3-8469-64a1168ed779.svg\"",
+    "        alt=\"\"",
+    "      />",
+    "      <span>逻辑回归</span>",
+    "    </div>",
+    "  )",
+    "}",
+    "",
+    "register({",
+    "  shape: 'algo-node-2',",
+    "  width: 144,"
+   ]
+  }
+ ]
+}

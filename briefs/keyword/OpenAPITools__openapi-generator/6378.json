@@ -4,13 +4,13 @@
  "repo": "OpenAPITools/openapi-generator",
  "issue": 6378,
  "title": "[BUG][C++][QT5] OneOf, AnyOf and AllOf Handling Erroneous",
- "commitSha": "8cb07af927c214cc8499296338e5a503f411130e",
- "createdAt": "2026-12-28T19:59:11.026244Z",
+ "commitSha": "ab73c478354a94150f051ac7eabce973e638669e",
+ "createdAt": "2026-12-30T07:19:04.643954Z",
  "files": [
   {
    "path": "modules/openapi-generator/src/main/java/org/openapitools/codegen/languages/RustServerCodegen.java",
-   "startLine": 1269,
-   "endLine": 1292,
+   "startLine": 1270,
+   "endLine": 1293,
    "terms": [
     "generating",
     "issue",
@@ -19,7 +19,7 @@
     "yaml",
     "contain"
    ],
-   "blobOid": "ed7cf68f2baf8f214f2f23cd92d85546633bc0be",
+   "blobOid": "a7545a422e6cc03336ebb7ea8a544daac7d26df3",
    "snippet": [
     "                // `additionalProperties` type ('map') and warn the user. This",
     "                // will produce code that compiles, but won't feature the",
@@ -49,8 +49,8 @@
   },
   {
    "path": "modules/openapi-generator/src/main/java/org/openapitools/codegen/languages/RustServerCodegenDeprecated.java",
-   "startLine": 1195,
-   "endLine": 1218,
+   "startLine": 1196,
+   "endLine": 1219,
    "terms": [
     "issue",
     "look",
@@ -59,7 +59,7 @@
     "yaml",
     "contain"
    ],
-   "blobOid": "16233fc7eddfa70392da381d638d7904ca0fb1bc",
+   "blobOid": "dcda595df6f60c4f266fce066c5465ba4ef267f7",
    "snippet": [
     "                // `additionalProperties` type ('map') and warn the user. This",
     "                // will produce code that compiles, but won't feature the",

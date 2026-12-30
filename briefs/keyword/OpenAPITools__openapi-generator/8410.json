@@ -4,13 +4,13 @@
  "repo": "OpenAPITools/openapi-generator",
  "issue": 8410,
  "title": "[REQ][Qt][C++] Callback support for Qt5",
- "commitSha": "8cb07af927c214cc8499296338e5a503f411130e",
- "createdAt": "2026-12-28T19:52:09.420371Z",
+ "commitSha": "ab73c478354a94150f051ac7eabce973e638669e",
+ "createdAt": "2026-12-30T07:17:31.440671Z",
  "files": [
   {
    "path": "modules/openapi-generator/src/main/java/org/openapitools/codegen/languages/RustServerCodegen.java",
-   "startLine": 1269,
-   "endLine": 1292,
+   "startLine": 1270,
+   "endLine": 1293,
    "terms": [
     "getcomponents",
     "preprocessopenapi",
@@ -19,7 +19,7 @@
     "preprocess",
     "even"
    ],
-   "blobOid": "ed7cf68f2baf8f214f2f23cd92d85546633bc0be",
+   "blobOid": "a7545a422e6cc03336ebb7ea8a544daac7d26df3",
    "snippet": [
     "                // `additionalProperties` type ('map') and warn the user. This",
     "                // will produce code that compiles, but won't feature the",
@@ -49,8 +49,8 @@
   },
   {
    "path": "modules/openapi-generator/src/main/java/org/openapitools/codegen/languages/RustServerCodegenDeprecated.java",
-   "startLine": 1195,
-   "endLine": 1218,
+   "startLine": 1196,
+   "endLine": 1219,
    "terms": [
     "getcomponents",
     "preprocessopenapi",
@@ -59,7 +59,7 @@
     "whole",
     "even"
    ],
-   "blobOid": "16233fc7eddfa70392da381d638d7904ca0fb1bc",
+   "blobOid": "dcda595df6f60c4f266fce066c5465ba4ef267f7",
    "snippet": [
     "                // `additionalProperties` type ('map') and warn the user. This",
     "                // will produce code that compiles, but won't feature the",
@@ -88,43 +88,43 @@
    ]
   },
   {
-   "path": "modules/openapi-generator/src/main/java/org/openapitools/codegen/config/MergedSpecBuilder.java",
-   "startLine": 275,
-   "endLine": 298,
+   "path": "modules/openapi-generator/src/main/java/org/openapitools/codegen/languages/CppBoostBeastServerCodegen.java",
+   "startLine": 230,
+   "endLine": 253,
    "terms": [
-    "getcallbacks",
-    "came",
     "getcomponents",
-    "getservers",
-    "across",
-    "whole"
+    "preprocessopenapi",
+    "advance",
+    "preprocess",
+    "whole",
+    "callbacks"
    ],
-   "blobOid": "88ab9d987b08d5f6dafc312315f40c178d37df30",
+   "blobOid": "30b32046e95e40f02f8776b598ed0eb5dcd13671",
    "snippet": [
-    "                }",
-    "                if (openapiVersion == null) {",
-    "                    openapiVersion = result.getOpenapi();",
-    "                }",
-    "                allServers.addAll(ObjectUtils.defaultIfNull(result.getServers(), Collections.emptyList()));",
-    "                specs.add(result);",
-    "                parsedPaths.add(absolutePath);",
-    "            } catch (Exception e) {",
-    "                LOGGER.error(\"Failed to read file: {}. It would be ignored\", absolutePath);",
-    "            }",
-    "        }",
+    "        supportingFiles.add(new SupportingFile(\"responder-header.mustache\", \"server\", \"Responder.h\"));",
+    "        supportingFiles.add(new SupportingFile(\"problem-header.mustache\", \"server\", \"Problem.h\"));",
+    "        supportingFiles.add(new SupportingFile(\"authorizer-header.mustache\", \"server\", \"Authorizer.h\"));",
+    "        supportingFiles.add(new SupportingFile(\"param-codecs-header.mustache\", \"server\", \"ParamCodecs.h\"));",
+    "        supportingFiles.add(new SupportingFile(\"body-json-header.mustache\", \"server\", \"BodyJson.h\"));",
+    "        supportingFiles.add(new SupportingFile(\"README.mustache\", \"\", \"README.md\"));",
+    "        supportingFiles.add(new SupportingFile(\"CMakeLists.txt.mustache\", \"\", \"CMakeLists.txt\"));",
     "",
-    "        if (specs.isEmpty()) {",
-    "            throw new RuntimeException(\"No valid specifications found to merge\");",
-    "        }",
+    "        languageSpecificPrimitives = new HashSet<String>(",
+    "                Arrays.asList(\"int\", \"char\", \"bool\", \"long\", \"float\", \"double\",",
+    "                        \"std::int32_t\", \"std::int64_t\"));",
     "",
-    "        return new ParsedSpecFiles(specs, parsedPaths, isJson, openapiVersion, allServers);",
-    "    }",
-    "",
-    "    // -------------------------------------------------------------------------",
-    "    // REF mode — original $ref-based shallow merge (identical to master)",
-    "    // -------------------------------------------------------------------------",
-    "",
-    "    private String buildRefMergedSpec(ParsedSpecFiles parsed, String outputDir) {"
+    "        // Replace (do not inherit) the base maps: DefaultCodegen seeds",
+    "        // AnyType -> oas_any_type_not_mapped, a placeholder header that no",
+    "        // C++ template provides. Untyped schemas resolve through the model",
+    "        // pipeline's isAnyType branch (boost::json::value); mirroring the",
+    "        // client's wiped-map initialization keeps both generators on one",
+    "        // convention.",
+    "        super.typeMapping = new HashMap<String, String>();",
+    "        typeMapping.put(\"date\", \"std::string\");",
+    "        typeMapping.put(\"DateTime\", \"std::string\");",
+    "        typeMapping.put(\"string\", \"std::string\");",
+    "        typeMapping.put(\"integer\", \"std::int32_t\");",
+    "        typeMapping.put(\"long\", \"std::int64_t\");"
    ]
   }
  ]

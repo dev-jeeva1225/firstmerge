@@ -4,8 +4,8 @@
  "repo": "invoke-ai/InvokeAI",
  "issue": 10746,
  "title": "[bug]: MiniMax H3 keyframe docstring reverses the clean and noise weights",
- "commitSha": "65efda66d08afd97188f0e73c0b64f5184487a99",
- "createdAt": "2026-12-29T22:58:24.949713Z",
+ "commitSha": "a75a2427428b3a4e109a0ba3dfaa9c043b1491f4",
+ "createdAt": "2026-12-30T07:19:23.701492Z",
  "files": [
   {
    "path": "scripts/check_platform_locks.py",
@@ -99,7 +99,7 @@
     "linux",
     "environment"
    ],
-   "blobOid": "e86c63a3fd8e1a47d602c92751eeec5ab430965d",
+   "blobOid": "53c52153b2d3087d5bf31e22bd299cd6a89103c8",
    "snippet": [
     "        lazy_offload: DEPRECATED: This setting is no longer used. Lazy-offloading is enabled by default. This config setting will be removed once the new model cache behavior is stable.",
     "        pytorch_cuda_alloc_conf: Configure the Torch CUDA memory allocator. This will impact peak reserved VRAM usage and performance. Setting to \"backend:cudaMallocAsync\" works well on many systems. The optimal configuration is highly dependent on the system configuration (device type, VRAM, CUDA d",

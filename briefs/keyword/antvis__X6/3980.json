@@ -1,0 +1,123 @@
+{
+ "schemaVersion": 1,
+ "kind": "keyword",
+ "repo": "antvis/X6",
+ "issue": 3980,
+ "title": "autoResize 为 true 时，修改 edge 的颜色， 也会导致 manhattan 路由重绘",
+ "commitSha": "bcade3b95c2e3d9d1c857c9f6ba1e6b96f49f547",
+ "createdAt": "2026-12-30T07:19:42.129567Z",
+ "files": [
+  {
+   "path": "src/common/platform/index.ts",
+   "startLine": 30,
+   "endLine": 53,
+   "terms": [
+    "windows",
+    "mac",
+    "os",
+    "safari",
+    "chrome",
+    "firefox"
+   ],
+   "blobOid": "a77cb8ef565aefe3de09bd37cdfc2f602a1382cc",
+   "snippet": [
+    "    ua.indexOf('Mozilla/') >= 0 &&",
+    "    ua.indexOf('MSIE') < 0 &&",
+    "    ua.indexOf('Edge/') < 0",
+    "",
+    "  _IS_CHROME = ua.indexOf('Chrome/') >= 0 && ua.indexOf('Edge/') < 0",
+    "  _IS_OPERA = ua.indexOf('Opera/') >= 0 || ua.indexOf('OPR/') >= 0",
+    "  _IS_FIREFOX = ua.indexOf('Firefox/') >= 0",
+    "  _IS_SAFARI =",
+    "    ua.indexOf('AppleWebKit/') >= 0 &&",
+    "    ua.indexOf('Chrome/') < 0 &&",
+    "    ua.indexOf('Edge/') < 0",
+    "",
+    "  if (typeof document === 'object') {",
+    "    _NO_FOREIGNOBJECT =",
+    "      !document.createElementNS ||",
+    "      `${document.createElementNS(",
+    "        'http://www.w3.org/2000/svg',",
+    "        'foreignObject',",
+    "      )}` !== '[object SVGForeignObjectElement]' ||",
+    "      ua.indexOf('Opera/') >= 0",
+    "  }",
+    "}",
+    "",
+    "if (typeof window === 'object') {"
+   ]
+  },
+  {
+   "path": "site/examples/node/native-node/demo/image.ts",
+   "startLine": 1,
+   "endLine": 16,
+   "terms": [
+    "assets",
+    "os",
+    "native",
+    "com",
+    "https",
+    "grid"
+   ],
+   "blobOid": "a8cc29ba8e180a43fa33808a87ac64035118b23d",
+   "snippet": [
+    "import { Graph } from '@antv/x6'",
+    "",
+    "const graph = new Graph({",
+    "  container: document.getElementById('container'),",
+    "  grid: true,",
+    "})",
+    "",
+    "graph.addNode({",
+    "  shape: 'image',",
+    "  x: 320,",
+    "  y: 120,",
+    "  width: 94,",
+    "  height: 28,",
+    "  imageUrl:",
+    "    'https://gw.alipayobjects.com/os/s/prod/antv/assets/image/logo-with-text-73b8a.svg',",
+    "})"
+   ]
+  },
+  {
+   "path": "site/astro.config.mjs",
+   "startLine": 7,
+   "endLine": 30,
+   "terms": [
+    "antvis",
+    "github",
+    "zh",
+    "antgroup",
+    "native",
+    "com"
+   ],
+   "blobOid": "1d75c209c9b547e51a344bc02a02e9f695b44aa9",
+   "snippet": [
+    "    metaTitle: {",
+    "      zh: 'X6 图编辑引擎',",
+    "      en: 'X6',",
+    "    },",
+    "    origin: 'https://x6.antv.antgroup.com',",
+    "    repository: 'https://github.com/antvis/x6',",
+    "    description: {",
+    "      zh: 'JavaScript 图编辑引擎',",
+    "      en: 'JavaScript diagramming library',",
+    "    },",
+    "    locales: ['zh', 'en'],",
+    "    defaultLocale: 'zh',",
+    "    favicon:",
+    "      'https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*7svFR6wkPMoAAAAAAAAAAAAADmJ7AQ/original',",
+    "    logo: 'https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*A-lcQbVTpjwAAAAAAAAAAAAADmJ7AQ/original',",
+    "  },",
+    "  content: {",
+    "    docs: './docs',",
+    "    examples: './examples',",
+    "    edit: {",
+    "      branch: 'master',",
+    "      path: 'site/docs',",
+    "    },",
+    "    sidebar: {"
+   ]
+  }
+ ]
+}

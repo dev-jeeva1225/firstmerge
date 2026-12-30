@@ -4,8 +4,8 @@
  "repo": "meshery/meshery",
  "issue": 14206,
  "title": "[Server] Feature: Designs Exportable as Helm Charts",
- "commitSha": "712fcc7fe935a6e20b8bcdcd2364fb3acdd341e4",
- "createdAt": "2026-12-29T22:56:01.632082Z",
+ "commitSha": "09c020868eb4aa262ee9b7bcd4a25fa40a4e4d0d",
+ "createdAt": "2026-12-30T07:16:01.652370Z",
  "files": [
   {
    "path": "mesheryctl/internal/cli/root/design/import.go",
@@ -89,8 +89,8 @@
   },
   {
    "path": "mesheryctl/internal/cli/root/design/export.go",
-   "startLine": 431,
-   "endLine": 437,
+   "startLine": 438,
+   "endLine": 444,
    "terms": [
     "gz",
     "optionally",
@@ -99,13 +99,13 @@
     "helm",
     "download"
    ],
-   "blobOid": "94755f16de3cdf9e460aac4188a1da64408d2513",
+   "blobOid": "1bb1144c70b5171bd36f6d018601ced56d9c8fda",
    "snippet": [
     "\texportCmd.Flags().SetNormalizeFunc(func(f *pflag.FlagSet, name string) pflag.NormalizedName {",
     "\t\treturn pflag.NormalizedName(strings.ToLower(name))",
     "\t})",
     "",
-    "\texportCmd.Flags().StringVarP(&designType, \"type\", \"\", \"\", \"Type of export: current (Meshery design YAML), original (the source the design was imported from) or oci (OCI image tarball)\")",
+    "\texportCmd.Flags().StringVarP(&designType, \"type\", \"\", \"\", \"Type of export: current (Meshery design YAML), original (the source the design was imported from, or the Meshery design YAML for a design created in Meshery) or oci (OCI image tarball)\")",
     "\texportCmd.Flags().StringVarP(&outputDir, \"output\", \"o\", \"\", \"Specify the output directory to save the design\")",
     "}"
    ]

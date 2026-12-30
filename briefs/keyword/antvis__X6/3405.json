@@ -1,0 +1,113 @@
+{
+ "schemaVersion": 1,
+ "kind": "keyword",
+ "repo": "antvis/X6",
+ "issue": 3405,
+ "title": " 👀 G6中的锁套选取(lasso selection)真的很好用",
+ "commitSha": "bcade3b95c2e3d9d1c857c9f6ba1e6b96f49f547",
+ "createdAt": "2026-12-30T07:19:42.803939Z",
+ "files": [
+  {
+   "path": "site/astro.config.mjs",
+   "startLine": 7,
+   "endLine": 30,
+   "terms": [
+    "antvis",
+    "github",
+    "antgroup",
+    "plugin",
+    "com",
+    "https"
+   ],
+   "blobOid": "1d75c209c9b547e51a344bc02a02e9f695b44aa9",
+   "snippet": [
+    "    metaTitle: {",
+    "      zh: 'X6 图编辑引擎',",
+    "      en: 'X6',",
+    "    },",
+    "    origin: 'https://x6.antv.antgroup.com',",
+    "    repository: 'https://github.com/antvis/x6',",
+    "    description: {",
+    "      zh: 'JavaScript 图编辑引擎',",
+    "      en: 'JavaScript diagramming library',",
+    "    },",
+    "    locales: ['zh', 'en'],",
+    "    defaultLocale: 'zh',",
+    "    favicon:",
+    "      'https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*7svFR6wkPMoAAAAAAAAAAAAADmJ7AQ/original',",
+    "    logo: 'https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*A-lcQbVTpjwAAAAAAAAAAAAADmJ7AQ/original',",
+    "  },",
+    "  content: {",
+    "    docs: './docs',",
+    "    examples: './examples',",
+    "    edit: {",
+    "      branch: 'master',",
+    "      path: 'site/docs',",
+    "    },",
+    "    sidebar: {"
+   ]
+  },
+  {
+   "path": "site/examples/node/native-node/demo/path.ts",
+   "startLine": 12,
+   "endLine": 35,
+   "terms": [
+    "26",
+    "antgroup",
+    "com",
+    "https",
+    "demo",
+    "examples"
+   ],
+   "blobOid": "aff1813b135123f47b1dc8d8178e6aceaccf6dcc",
+   "snippet": [
+    "  width: 100,",
+    "  height: 80,",
+    "  label: 'path',",
+    "  // 使用 path 属性指定路径的 pathData，相当于指定路径的 refD 属性",
+    "  // https://x6.antv.antgroup.com/api/registry/attr#refdresetoffset",
+    "  path: 'M 0 5 10 0 C 20 0 20 20 10 20 L 0 15 Z',",
+    "  attrs: {",
+    "    body: {",
+    "      fill: '#efdbff',",
+    "      stroke: '#9254de',",
+    "    },",
+    "  },",
+    "})",
+    "",
+    "graph.addNode({",
+    "  shape: 'path',",
+    "  x: 200,",
+    "  y: 40,",
+    "  width: 100,",
+    "  height: 80,",
+    "  label: 'path',",
+    "  attrs: {",
+    "    body: {",
+    "      fill: '#efdbff',"
+   ]
+  },
+  {
+   "path": "examples/src/pages/graph/background-card.tsx",
+   "startLine": 228,
+   "endLine": 233,
+   "terms": [
+    "66",
+    "51",
+    "pc",
+    "26",
+    "ba",
+    "option"
+   ],
+   "blobOid": "be2c94bf0c677daf3384f7a731a7b9183bd29a3a",
+   "snippet": [
+    "    angle?: number",
+    "  }",
+    "",
+    "  export const bgImageDataURL =",
+    "    'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMgAAABkCAYAAADDhn8LAAAKQWlDQ1BJQ0MgUHJvZmlsZQAASA2dlndUU9kWh8+9N73QEiIgJfQaegkg0jtIFQRRiUmAUAKGhCZ2RAVGFBEpVmRUwAFHhyJjRRQLg4Ji1wnyEFDGwVFEReXdjGsJ7601896a/cdZ39nnt9fZZ+9917oAUPyCBMJ0WAGANKFYFO7rwVwSE8vE9wIYEAEOWAHA4WZmBEf4RALU/L09mZmoSMaz9u4ugGS72",
+    "}"
+   ]
+  }
+ ]
+}

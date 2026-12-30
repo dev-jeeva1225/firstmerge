@@ -4,8 +4,8 @@
  "repo": "recharts/recharts",
  "issue": 3113,
  "title": "filterProps needs to take svg element type into account when filtering",
- "commitSha": "8d4eebe2a8434f8bb11f8693f80283cbd2a18322",
- "createdAt": "2026-12-29T13:24:33.569635Z",
+ "commitSha": "f7e3547850cbd6609a3774d72a44bb1ef963635c",
+ "createdAt": "2026-12-30T07:19:30.931828Z",
  "files": [
   {
    "path": "src/polar/Pie.tsx",
@@ -19,7 +19,7 @@
     "don",
     "attributes"
    ],
-   "blobOid": "3fd370165731090671cb439a508efd85070afe04",
+   "blobOid": "24ed8a24186ebbb3085ed738386584ae2d5bb9d9",
    "snippet": [
     "/**",
     " * Properties needed by custom label renderers that happen to share their names with SVG",

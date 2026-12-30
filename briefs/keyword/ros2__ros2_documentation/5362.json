@@ -1,0 +1,118 @@
+{
+ "schemaVersion": 1,
+ "kind": "keyword",
+ "repo": "ros2/ros2_documentation",
+ "issue": 5362,
+ "title": "Add dedicated tutorial on node and topic namespacing",
+ "commitSha": "642f074eabdb67703d76410fbd344a2d9cd0b973",
+ "createdAt": "2026-12-30T07:19:35.397225Z",
+ "files": [
+  {
+   "path": "conf.py",
+   "startLine": 184,
+   "endLine": 207,
+   "terms": [
+    "some",
+    "there",
+    "context",
+    "distribution",
+    "following",
+    "here"
+   ],
+   "blobOid": "2b00179be90b0a6ad02281eb4f602247d54a1cbc",
+   "snippet": [
+    "    'lyrical': 'Ubuntu Resolute Raccoon (26.04)',",
+    "    'rolling': 'Ubuntu Resolute Raccoon (26.04)',",
+    "}",
+    "",
+    "# ARM64 Ubuntu status page suffix on repo.ros2.org (ros_{distro}_{suffix}.html)",
+    "distro_arm_status_suffix = {",
+    "    'humble': 'ujv8',",
+    "    'iron': 'ujv8',",
+    "    'lyrical': 'armv8',",
+    "}",
+    "",
+    "# These default values will be overridden when building multiversion",
+    "macros = {",
+    "    'DISTRO': 'rolling',",
+    "    'DISTRO_TITLE': 'Rolling',",
+    "    'DISTRO_TITLE_FULL': 'Rolling Ridley',",
+    "    'DISTRO_UBUNTU_DEB_PLATFORM': distro_ubuntu_deb_platform['rolling'],",
+    "    'DISTRO_ARM_STATUS_SUFFIX': distro_arm_status_suffix.get('rolling', 'unv8'),",
+    "    'REPOS_FILE_BRANCH': 'rolling',",
+    "    'PRODUCT': 'ROS 2',",
+    "}",
+    "",
+    "html_favicon = 'favicon.ico'",
+    ""
+   ]
+  },
+  {
+   "path": "plugins/sphinx_sitemap_ros.py",
+   "startLine": 14,
+   "endLine": 37,
+   "terms": [
+    "support",
+    "context",
+    "following",
+    "here",
+    "pages",
+    "https"
+   ],
+   "blobOid": "7c35391d5938fef34922a11eb065338752758a01",
+   "snippet": [
+    "",
+    "'''",
+    "The implementation of this sphinx extensions is largely borrowed from the sphinx_sitemap extension",
+    "(version: https://github.com/jdillard/sphinx-sitemap/blob/3bd87ef166bc9f3758d360ad4d23b524668b161d/sphinx_sitemap/__init__.py)",
+    "with modifications made to add_html_link() to ignore any pages whose context contains the",
+    "'skip_sitemap' key.",
+    "'''",
+    "",
+    "",
+    "import os",
+    "import queue",
+    "from multiprocessing import Manager",
+    "from typing import Any, Dict, List, Optional",
+    "from xml.etree import ElementTree",
+    "from pathlib import Path",
+    "",
+    "import sphinx",
+    "from sphinx.application import Sphinx",
+    "from sphinx.util.logging import getLogger",
+    "",
+    "__version__ = \"0.0.1\"",
+    "",
+    "logger = getLogger(__name__)",
+    ""
+   ]
+  },
+  {
+   "path": "plugins/ros_related_articles.py",
+   "startLine": 577,
+   "endLine": 587,
+   "terms": [
+    "sections",
+    "pages",
+    "articles",
+    "tutorial",
+    "names",
+    "all"
+   ],
+   "blobOid": "66e0cb139d5abcab2b49fdc5c214995162ba3e1e",
+   "snippet": [
+    "",
+    "def setup(app) -> dict:",
+    "    \"\"\"Register the directive, placeholder node and index/render hooks with Sphinx.\"\"\"",
+    "    app.add_directive('ros-related-articles', RosRelatedArticlesDirective)",
+    "    app.add_node(RosRelatedArticlesNode)",
+    "    app.connect('env-updated', build_related_articles_index)",
+    "    app.connect('doctree-resolved', resolve_related_articles)",
+    "    return {",
+    "        'parallel_read_safe': True,",
+    "        'parallel_write_safe': True,",
+    "    }"
+   ]
+  }
+ ]
+}

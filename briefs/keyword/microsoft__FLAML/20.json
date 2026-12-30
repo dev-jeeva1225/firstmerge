@@ -4,8 +4,8 @@
  "repo": "microsoft/FLAML",
  "issue": 20,
  "title": "ONNX/ONNXML export",
- "commitSha": "0a5e7e1509872923f518e567e5817f71574ec180",
- "createdAt": "2026-12-29T22:56:52.775410Z",
+ "commitSha": "91a79fa3a4243fabb9e7fbe84796298b5c677887",
+ "createdAt": "2026-12-30T07:16:05.633768Z",
  "files": [
   {
    "path": "flaml/automl/model.py",
@@ -19,7 +19,7 @@
     "would",
     "method"
    ],
-   "blobOid": "cd8588d6c90715de1fa442897458fe7a4ebd8ff1",
+   "blobOid": "6ea356412018142705e47ec802c01e5573520331",
    "snippet": [
     "            representing the best estimator found during the training process. If `fit()` has",
     "            not been called yet, it returns `None`.",

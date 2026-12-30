@@ -1,0 +1,121 @@
+{
+ "schemaVersion": 1,
+ "kind": "keyword",
+ "repo": "antvis/X6",
+ "issue": 2017,
+ "title": "对于框选和群组的一点建议",
+ "commitSha": "bcade3b95c2e3d9d1c857c9f6ba1e6b96f49f547",
+ "createdAt": "2026-12-30T07:19:41.233912Z",
+ "files": [
+  {
+   "path": "src/common/datauri/index.ts",
+   "startLine": 23,
+   "endLine": 46,
+   "terms": [
+    "response",
+    "request",
+    "no"
+   ],
+   "blobOid": "5404de60129037eb013e98ed0666f2f3dce18361",
+   "snippet": [
+    "export function imageToDataUri(",
+    "  url: string,",
+    "  callback: (err: Error | null, dataUri?: string) => any,",
+    ") {",
+    "  // No need to convert to data uri if it is already in data uri.",
+    "  if (!url || isDataUrl(url)) {",
+    "    // Keep the async nature of the function.",
+    "    setTimeout(() => callback(null, url))",
+    "    return",
+    "  }",
+    "",
+    "  const onError = () => {",
+    "    callback(new Error(`Failed to load image: ${url}`))",
+    "  }",
+    "",
+    "  const onLoad = window.FileReader",
+    "    ? // chrome, IE10+",
+    "      (xhr: XMLHttpRequest) => {",
+    "        if (xhr.status === 200) {",
+    "          const reader = new FileReader()",
+    "          reader.onload = (evt) => {",
+    "            const dataUri = evt.target!.result as string",
+    "            callback(null, dataUri)",
+    "          }"
+   ]
+  },
+  {
+   "path": "src/renderer/renderer.ts",
+   "startLine": 1,
+   "endLine": 24,
+   "terms": [
+    "request",
+    "like",
+    "no"
+   ],
+   "blobOid": "fdc0cad7a678b157353319681ab35d5a02914ff6",
+   "snippet": [
+    "/* eslint-disable @typescript-eslint/no-unused-vars */",
+    "",
+    "import { disposable, Util } from '../common'",
+    "import { type PointLike, Rectangle, type RectangleLike } from '../geometry'",
+    "import { Base } from '../graph/base'",
+    "import { Cell } from '../model'",
+    "import type { CellView, EdgeView } from '../view'",
+    "import { Scheduler } from './scheduler'",
+    "",
+    "export class Renderer extends Base {",
+    "  private readonly schedule: Scheduler = new Scheduler(this.graph)",
+    "",
+    "  requestViewUpdate(view: CellView, flag: number, options: any = {}) {",
+    "    this.schedule.requestViewUpdate(view, flag, options)",
+    "  }",
+    "",
+    "  isViewMounted(view: CellView) {",
+    "    return this.schedule.isViewMounted(view)",
+    "  }",
+    "",
+    "  setRenderArea(area?: Rectangle) {",
+    "    this.schedule.setRenderArea(area)",
+    "  }",
+    ""
+   ]
+  },
+  {
+   "path": "src/registry/router/manhattan/options.ts",
+   "startLine": 1,
+   "endLine": 24,
+   "terms": [
+    "considered",
+    "like"
+   ],
+   "blobOid": "86d3db9f7aeb0c53208d33a0ecbe181c9e6f38ad",
+   "snippet": [
+    "import { NumberExt } from '../../../common'",
+    "import {",
+    "  normalize,",
+    "  Point,",
+    "  type RectangleLike,",
+    "  type PointLike,",
+    "} from '../../../geometry'",
+    "import type { Edge, Node, TerminalType } from '../../../model'",
+    "import type { EdgeView } from '../../../view'",
+    "import type { RouterDefinition } from '../index'",
+    "import { orth } from '../orth'",
+    "",
+    "export type Direction = 'top' | 'right' | 'bottom' | 'left'",
+    "type Callable<T> = T | ((this: ManhattanRouterOptions) => T)",
+    "",
+    "export interface ResolvedOptions {",
+    "  /**",
+    "   * The size of step to find a route (the grid of the manhattan pathfinder).",
+    "   */",
+    "  step: number",
+    "",
+    "  /**",
+    "   * The number of route finding loops that cause the router to abort returns",
+    "   * fallback route instead."
+   ]
+  }
+ ]
+}

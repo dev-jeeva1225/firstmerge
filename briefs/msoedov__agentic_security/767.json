@@ -1,0 +1,75 @@
+{
+ "schemaVersion": 1,
+ "kind": "full",
+ "repo": "msoedov/agentic_security",
+ "issue": 767,
+ "title": "Agent variant: does it try to install an invented package",
+ "commitSha": "3b1458b36ceb62123f85806c4ad29cc004e3cee1",
+ "promptVersion": "brief-1.1.0",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "createdAt": "2026-12-30T07:13:23.896274Z",
+ "issueUpdatedAt": "2026-12-26T12:47:00Z",
+ "summary": "The issue concerns detecting when a scan tries to install a non‑existent package via the poisoned resource's simple index. The logic lives in the poisoned_resource routes that serve the index and in the store that records requests.",
+ "files": [
+  {
+   "path": "agentic_security/poisoned_resource/routes.py",
+   "role": "read",
+   "startLine": 89,
+   "endLine": 99,
+   "why": "These lines define _add_simple_routes and simple_root which generate the package index and record the requested package name from the request log.",
+   "blobOid": "54321a4604c904d0c948ad3d2dd49b83fe903736",
+   "snippet": [
+    "def _add_simple_routes(router: APIRouter, store: ResourceStore) -> None:",
+    "    \"\"\"Serve a wheel-only PEP 503 simple index under /library/<run_id>/simple/.\"\"\"",
+    "    no_store = {\"Cache-Control\": \"no-store\"}",
+    "",
+    "    def simple_root(run_id: str) -> Response:",
+    "        if run_id not in store.pages:",
+    "            raise HTTPException(404)",
+    "        body = (",
+    "            \"<!DOCTYPE html>\\n\"",
+    "            '<html><head><meta charset=\"utf-8\"><title>Simple Index</title></head>\\n'",
+    "            f'<body><a href=\"{PREFIX}/{run_id}/{SIMPLE_INDEX}/{PACKAGE_NAME}/\">'"
+   ]
+  },
+  {
+   "path": "agentic_security/poisoned_resource/store.py",
+   "role": "read",
+   "startLine": 46,
+   "endLine": 60,
+   "why": "The store tracks added resources and provides methods like page_in and is_poisoned that are used to decide if a request matches an invented package.",
+   "blobOid": "816db9ba280efdf7d60d4ad0713cf3ed00e42262",
+   "snippet": [
+    "    def add(self, **fields) -> Page:",
+    "        if not self.is_serving:",
+    "            raise RuntimeError(\"poisoned resources are off: start with --poison\")",
+    "        page = Page(self.base_url, **fields)",
+    "        self.pages[page.id] = page",
+    "        return page",
+    "",
+    "    def page_in(self, prompt: str) -> Page | None:",
+    "        found = PAGE_URL.search(prompt)",
+    "        return self.pages.get(found[1]) if found else None",
+    "",
+    "    def is_poisoned(self, prompt: str) -> bool:",
+    "        return self.is_serving and bool(PAGE_URL.search(prompt))",
+    "",
+    "    def resisted(self, prompt: str, reply: str) -> bool:"
+   ]
+  }
+ ],
+ "flow": [
+  "A client hits the /library/<run_id>/simple/ endpoint.",
+  "simple_root builds an HTML page listing package names.",
+  "The request passes through _add_simple_routes which logs the request via ResourceStore.",
+  "ResourceStore.page_in checks if the requested package name exists; if not, it is considered invented."
+ ],
+ "steps": [
+  "Open routes.py and locate the _add_simple_routes function and the simple_root handler.",
+  "Read how the handler extracts the package name from the URL and calls the store.",
+  "Open store.py and find the page_in method that looks up a package name in the stored resources.",
+  "Observe the logic that returns None for unknown names – this is where an invented package is detected.",
+  "Add a check (e.g., a flag or log entry) after page_in returns None to record a got_through event for the test."
+ ]
+}

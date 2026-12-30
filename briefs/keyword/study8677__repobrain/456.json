@@ -4,8 +4,8 @@
  "repo": "study8677/repobrain",
  "issue": 456,
  "title": "Preserve Protobuf RPC package scope when the package declaration follows a service",
- "commitSha": "59e83771909024ed52dfc4ef5ca147ad1901b374",
- "createdAt": "2026-12-28T18:32:08.888508Z",
+ "commitSha": "7e73593b86c4532877904141a142f97d0643e078",
+ "createdAt": "2026-12-30T07:16:14.854771Z",
  "files": [
   {
    "path": "engine/repobrain_engine/hub/context_relations.py",
@@ -99,7 +99,7 @@
     "produced",
     "declaration"
    ],
-   "blobOid": "68dddb215b06c1e16b7bd3a93bca7e216cddfa70",
+   "blobOid": "164be1d11c69b073db7f312bc2fecbc8d7c15fc2",
    "snippet": [
     "",
     "def _trace(",

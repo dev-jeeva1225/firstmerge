@@ -4,13 +4,13 @@
  "repo": "microsoft/FLAML",
  "issue": 840,
  "title": "Support `config_constraints ` in AutoML similar to Tune",
- "commitSha": "0a5e7e1509872923f518e567e5817f71574ec180",
- "createdAt": "2026-12-29T22:56:52.936837Z",
+ "commitSha": "91a79fa3a4243fabb9e7fbe84796298b5c677887",
+ "createdAt": "2026-12-30T07:16:05.783346Z",
  "files": [
   {
    "path": "flaml/tune/tune.py",
-   "startLine": 776,
-   "endLine": 799,
+   "startLine": 780,
+   "endLine": 803,
    "terms": [
     "constraints",
     "defined",
@@ -19,7 +19,7 @@
     "specify",
     "support"
    ],
-   "blobOid": "daa885f4b348a7d4d2d000d5bb83f6f10efb8866",
+   "blobOid": "a6249613693a028c7af48d1a287395009dd63551",
    "snippet": [
     "        num_samples: An integer of the number of configs to try. Defaults to 1.",
     "        resources_per_trial: A dictionary of the hardware resources to allocate",
@@ -49,8 +49,8 @@
   },
   {
    "path": "flaml/tune/searcher/blendsearch.py",
-   "startLine": 192,
-   "endLine": 215,
+   "startLine": 193,
+   "endLine": 216,
    "terms": [
     "constraints",
     "io",
@@ -59,7 +59,7 @@
     "configurations",
     "specify"
    ],
-   "blobOid": "790cea42397a640f6c0092253664bcf1bf8a7ba1",
+   "blobOid": "0a394692a2d8e534e13f1416b3dcb2a581f00059",
    "snippet": [
     "                \"No low-cost partial config given to the search algorithm. \"",
     "                \"For cost-frugal search, \"",
@@ -99,7 +99,7 @@
     "support",
     "there"
    ],
-   "blobOid": "cd8588d6c90715de1fa442897458fe7a4ebd8ff1",
+   "blobOid": "6ea356412018142705e47ec802c01e5573520331",
    "snippet": [
     "                If metric is not given, the metric is set to accuracy for classification and r2",
     "                for regression.",

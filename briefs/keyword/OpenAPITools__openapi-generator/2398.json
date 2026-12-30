@@ -4,13 +4,13 @@
  "repo": "OpenAPITools/openapi-generator",
  "issue": 2398,
  "title": "[C#] aspnetcore / server: Property type binary generates Stream instead of IFormFile",
- "commitSha": "8cb07af927c214cc8499296338e5a503f411130e",
- "createdAt": "2026-12-28T19:51:08.905864Z",
+ "commitSha": "ab73c478354a94150f051ac7eabce973e638669e",
+ "createdAt": "2026-12-30T07:17:08.053129Z",
  "files": [
   {
    "path": "modules/openapi-generator/src/main/java/org/openapitools/codegen/languages/RustServerCodegen.java",
-   "startLine": 1269,
-   "endLine": 1292,
+   "startLine": 1270,
+   "endLine": 1293,
    "terms": [
     "problems",
     "ve",
@@ -19,7 +19,7 @@
     "working",
     "issue"
    ],
-   "blobOid": "ed7cf68f2baf8f214f2f23cd92d85546633bc0be",
+   "blobOid": "a7545a422e6cc03336ebb7ea8a544daac7d26df3",
    "snippet": [
     "                // `additionalProperties` type ('map') and warn the user. This",
     "                // will produce code that compiles, but won't feature the",

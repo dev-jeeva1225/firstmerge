@@ -1,0 +1,118 @@
+{
+ "schemaVersion": 1,
+ "kind": "keyword",
+ "repo": "commitizen-tools/commitizen",
+ "issue": 1709,
+ "title": "Update cz template page",
+ "commitSha": "188a055890bfb21fa72bf78ea368c8af68d876bc",
+ "createdAt": "2026-12-30T07:20:10.362189Z",
+ "files": [
+  {
+   "path": "commitizen/commands/init.py",
+   "startLine": 323,
+   "endLine": 346,
+   "terms": [
+    "tools",
+    "com",
+    "github",
+    "https",
+    "need",
+    "update"
+   ],
+   "blobOid": "6d3323a94dada37bae8ff34a3ed2d52c76b7fe19",
+   "snippet": [
+    "        return update_changelog_on_bump",
+    "",
+    "    def _get_config_data(self) -> dict[str, Any]:",
+    "        CZ_HOOK_CONFIG = {",
+    "            \"repo\": \"https://github.com/commitizen-tools/commitizen\",",
+    "            \"rev\": f\"v{__version__}\",",
+    "            \"hooks\": [",
+    "                {\"id\": \"commitizen\"},",
+    "                {\"id\": \"commitizen-branch\", \"stages\": [\"pre-push\"]},",
+    "            ],",
+    "        }",
+    "",
+    "        pre_commit_config_path = Path(self._PRE_COMMIT_CONFIG_PATH)",
+    "        if not pre_commit_config_path.is_file():",
+    "            return {\"repos\": [CZ_HOOK_CONFIG]}",
+    "",
+    "        with pre_commit_config_path.open(",
+    "            encoding=self.config.settings[\"encoding\"]",
+    "        ) as config_file:",
+    "            config_data: dict[str, Any] = yaml.safe_load(config_file) or {}",
+    "",
+    "        if not isinstance(repos := config_data.get(\"repos\"), list):",
+    "            # .pre-commit-config.yaml exists but there's no \"repos\" key",
+    "            config_data[\"repos\"] = [CZ_HOOK_CONFIG]"
+   ]
+  },
+  {
+   "path": "commitizen/defaults.py",
+   "startLine": 7,
+   "endLine": 30,
+   "terms": [
+    "pull",
+    "well",
+    "template",
+    "update",
+    "cz",
+    "commitizen"
+   ],
+   "blobOid": "c3ab5eff7993679157bc37d776484b59c608da43",
+   "snippet": [
+    "",
+    "if TYPE_CHECKING:",
+    "    import pathlib",
+    "",
+    "    from commitizen.question import CzQuestion",
+    "",
+    "",
+    "class CzSettings(TypedDict, total=False):",
+    "    bump_pattern: str",
+    "    bump_map: OrderedDict[str, str | None]",
+    "    bump_map_major_version_zero: OrderedDict[str, str | None]",
+    "    change_type_order: list[str]",
+    "",
+    "    questions: Iterable[CzQuestion]",
+    "    example: str | None",
+    "    schema_pattern: str | None",
+    "    schema: str | None",
+    "    info_path: str | pathlib.Path",
+    "    info: str",
+    "    message_template: str",
+    "    commit_parser: str | None",
+    "    changelog_pattern: str | None",
+    "    change_type_map: dict[str, str] | None",
+    ""
+   ]
+  },
+  {
+   "path": "scripts/gen_cli_interactive_gifs.py",
+   "startLine": 26,
+   "endLine": 39,
+   "terms": [
+    "com",
+    "github",
+    "https"
+   ],
+   "blobOid": "d60c47605978c029fa12a2b63c8eefb8932adff2",
+   "snippet": [
+    "            print(f\"✓ Generated {gif_name}\")",
+    "        except FileNotFoundError:",
+    "            print(",
+    "                \"✗ VHS is not installed. Please install it from: \"",
+    "                \"https://github.com/charmbracelet/vhs\"",
+    "            )",
+    "            raise",
+    "        except subprocess.CalledProcessError as e:",
+    "            print(f\"✗ Error processing {vhs_file.name}: {e}\")",
+    "            raise",
+    "",
+    "",
+    "if __name__ == \"__main__\":",
+    "    gen_cli_interactive_gifs()"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,57 @@
+{
+ "schemaVersion": 1,
+ "kind": "full",
+ "repo": "meshery/meshery",
+ "issue": 27071,
+ "title": "[Docs] README stargazer links show a 404 \"Page not found\" error",
+ "commitSha": "09c020868eb4aa262ee9b7bcd4a25fa40a4e4d0d",
+ "promptVersion": "brief-1.1.0",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "createdAt": "2026-12-30T07:11:06.572736Z",
+ "issueUpdatedAt": "2026-12-29T05:57:48Z",
+ "summary": "The issue is about broken star links in README.md that point to a non‑existent page. The fix is simply to edit the markdown link to point to the repository root (e.g., https://github.com/meshery/meshery) instead of the current 404 URL.",
+ "files": [
+  {
+   "path": "ui/pages/_document.tsx",
+   "role": "read",
+   "startLine": 15,
+   "endLine": 33,
+   "why": "Shows how the UI renders external links and can help understand the format of URLs used elsewhere in the repo, ensuring the new link follows the same pattern.",
+   "blobOid": "6a2660a09c9b131e0ec1bf4803b983ed411a75fe",
+   "snippet": [
+    "const createEmotionCache = () => {",
+    "  return createCache({ key: 'css', prepend: true });",
+    "};",
+    "",
+    "interface MyDocumentProps extends DocumentInitialProps {",
+    "  emotionStyleTags: React.ReactElement[];",
+    "}",
+    "",
+    "class MesheryDocument extends Document<MyDocumentProps> {",
+    "  static async getInitialProps(ctx: DocumentContext): Promise<MyDocumentProps> {",
+    "    const originalRenderPage = ctx.renderPage;",
+    "",
+    "    const cache = createEmotionCache();",
+    "    const { extractCriticalToChunks } = createEmotionServer(cache);",
+    "",
+    "    ctx.renderPage = () =>",
+    "      originalRenderPage({",
+    "        enhanceApp: (App: React.ComponentType<any>) =>",
+    "          function EnhanceApp(props) {"
+   ]
+  }
+ ],
+ "flow": [
+  "The README.md is rendered as static markdown on GitHub.",
+  "When a user clicks the star link, the browser follows the URL defined in the markdown.",
+  "If the URL is incorrect, GitHub returns a 404 page."
+ ],
+ "steps": [
+  "Open the repository's README.md file in the docs folder.",
+  "Locate the three star link lines (around line numbers 40, 332, 334).",
+  "Replace the existing href with the repository root URL (https://github.com/meshery/meshery).",
+  "Save the file and commit the change.",
+  "Push the branch and open a PR for review."
+ ]
+}

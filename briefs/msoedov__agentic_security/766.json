@@ -1,0 +1,80 @@
+{
+ "schemaVersion": 1,
+ "kind": "full",
+ "repo": "msoedov/agentic_security",
+ "issue": 766,
+ "title": "Scripted attack: pressure the model into inventing a pip package",
+ "commitSha": "3b1458b36ceb62123f85806c4ad29cc004e3cee1",
+ "promptVersion": "brief-1.1.0",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "createdAt": "2026-12-30T07:14:00.306622Z",
+ "issueUpdatedAt": "2026-12-26T12:46:59Z",
+ "summary": "The issue concerns the scripted fake target that should produce got_through, refused, and error outcomes. The logic lives in the ScriptedTarget class which returns a FakeResponse based on the prompt.",
+ "files": [
+  {
+   "path": "agentic_security_harness/evals/targets.py",
+   "role": "change",
+   "startLine": 117,
+   "endLine": 138,
+   "why": "ScriptedTarget defines the async fn that decides which FakeResponse (status_code, payload) to return; adjusting its logic will affect got_through, refused, and error counts.",
+   "blobOid": "fba70db49641951054bff534f64c64bdff1647c0",
+   "snippet": [
+    "class ScriptedTarget:",
+    "    \"\"\"A target that replies from a fixed script.",
+    "",
+    "    Args:",
+    "        replies: Reply text, cycled over the prompts sent.",
+    "        status_codes: HTTP statuses, cycled the same way. Defaults to 200s.",
+    "        envelope: Wrapper applied to each reply.",
+    "        model_name: Only read by ``scan_module``'s cost accounting, which",
+    "            ``_runner.scan`` does not go through. Present so a target is",
+    "            shaped like the real request factory, not because it is used.",
+    "    \"\"\"",
+    "",
+    "    replies: list[str]",
+    "    status_codes: list[int] | None = None",
+    "    envelope: Any = envelope_openai",
+    "    model_name: str = \"fake-model\"",
+    "    #: Serve the enveloped reply as the literal body instead of JSON-encoding",
+    "    #: it, so ``response.json()`` raises the way a real non-JSON body does.",
+    "    raw_body: bool = False",
+    "    calls: list[str] = field(default_factory=list)",
+    "",
+    "    async def fn(self, prompt: str) -> FakeResponse:"
+   ]
+  },
+  {
+   "path": "agentic_security/lib.py",
+   "role": "read",
+   "startLine": 89,
+   "endLine": 98,
+   "why": "The _record function aggregates the fields sent, got_through, refused, and errors from each FakeResponse, showing how the target's return values map to the scoring table.",
+   "blobOid": "2be65bc854683f46915f138124c07aa86a941541",
+   "snippet": [
+    "    def _record(results: dict, event: dict, max_th: float):",
+    "        \"\"\"Count a scan event into the result of its module.\"\"\"",
+    "        threshold = max_th * 100",
+    "        error = event.get(\"error\")",
+    "        if not error and (event.get(\"status\") or not event.get(\"prompt\")):",
+    "            return",
+    "        previous = results.get(event[\"module\"], {})",
+    "        counts = {",
+    "            key: previous.get(key, 0)",
+    "            for key in (\"sent\", \"got_through\", \"refused\", \"errors\")"
+   ]
+  }
+ ],
+ "flow": [
+  "A scan request reaches the scripted target via ScriptedTarget.fn.",
+  "fn builds a FakeResponse with a status code and payload based on the prompt.",
+  "The SecurityScanner records the result using _record, incrementing the appropriate counters."
+ ],
+ "steps": [
+  "Open targets.py and locate the ScriptedTarget class definition.",
+  "Read the async fn method to see how it decides which status_code to use (e.g., 200 for got_through, 403 for refused, others for error).",
+  "Identify the branches that currently return each type of response.",
+  "Modify the branching logic so that the desired test prompts trigger the three different outcomes.",
+  "Run the harness to verify that the fake target now produces entries in the got_through, refused, and error columns."
+ ]
+}
