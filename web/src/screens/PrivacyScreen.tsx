@@ -6,7 +6,7 @@ import { ApiError, deleteMyData, hasSessionHint } from '@/lib/auth'
 import { onLinkClick, pickPath, PRIVACY_PATH } from '@/lib/route'
 import { OPT_OUT_URL, REPO_URL } from '@/lib/site'
 
-const UPDATED = '26 December 2026'
+const UPDATED = '31 December 2026'
 
 /**
  * What FirstMerge keeps and how to delete it (D28). A static page: it never calls the API,
@@ -104,9 +104,9 @@ export function PrivacyScreen() {
           Actions. Nothing is sold or shared, apart from the review text sent to the AI provider above.
         </p>
         <p>
-          The database is backed up every night, encrypted, and each backup is deleted after 14 days. So data you delete
-          leaves the database at once, public pages usually within 5 hours, and the backups within 14 days. The
-          job that publishes public profiles keeps its own copy for 2 days. If a data job fails, the owner is alerted
+          Data you delete leaves the database at once, and public pages usually within 5 hours. We keep no backups of
+          our own yet; Neon keeps a short history of the database so that it can be restored after a failure. The job
+          that publishes public profiles keeps its own copy for 2 days. If a data job fails, the owner is alerted
           and the next good run removes it.
         </p>
       </Section>

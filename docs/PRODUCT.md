@@ -181,7 +181,7 @@ Quality is measured, not judged by eye. On 54 held-out real issues, the tour's f
 | Tracked PRs | Public GitHub data about the PR, including review text, and the AI explanation of each review. |
 | Public profile | Only what the page shows. Never the GitHub id or open PRs. |
 
-- **Delete my data:** one button on the privacy page (linked from the footer and the account menu). It removes the account, its tracked PRs and review explanations, and signs out every device at once. A public profile page disappears with the next site update, usually within 5 hours. The Sync run's artifact that holds public profiles expires after 2 days. Encrypted backups keep a deleted account for at most 14 days.
+- **Delete my data:** one button on the privacy page (linked from the footer and the account menu). It removes the account, its tracked PRs and review explanations, and signs out every device at once. A public profile page disappears with the next site update, usually within 5 hours. The Sync run's artifact that holds public profiles expires after 2 days. The nightly backup job is not switched on yet; once it is, encrypted backups keep a deleted account for at most 14 days.
 - **Maintainer opt-out:** a maintainer opens a "Remove my repo" issue from the privacy page, and the repo (or `owner/*` for a whole account) is added to `data/opt-out.txt`. The next sync hides it, and FirstMerge never fetches it again, not even to refresh a tracked PR ([D28](../DECISIONS.md#d28-privacy-page-delete-my-data-maintainer-opt-out-phase-5b)).
 
 ## 9. How fresh the data is

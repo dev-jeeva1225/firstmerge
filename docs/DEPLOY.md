@@ -103,7 +103,7 @@ Set each repository variable to `true`, in this order, and wait for each check.
 1. `SYNC_ENABLED`, then run Sync by hand (Actions → Sync → Run workflow). The first run takes about 2 hours for 315 repos; later runs take 30–40 minutes.
 2. `BRIEFS_ENABLED`. Briefs then runs after each sync.
 3. `DEPLOY_ENABLED`, then run Deploy by hand. It ends by checking the live site.
-4. `REVIEWS_ENABLED`, `BACKUP_ENABLED`, `UPTIME_ENABLED`.
+4. `REVIEWS_ENABLED`, `BACKUP_ENABLED`, `UPTIME_ENABLED`. The privacy page says there are no backups yet: when you turn on `BACKUP_ENABLED`, change it to say that backups are nightly, encrypted and deleted after 14 days (`web/src/screens/PrivacyScreen.tsx`).
 
 Optional: `PG_VERSION` (default `17`) sets the `pg_dump` major version the Backup job uses. It must match the Neon project's Postgres version.
 
