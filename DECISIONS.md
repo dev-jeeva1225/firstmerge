@@ -764,6 +764,19 @@ Each entry: what we chose, why, what else we considered, and how to say it in an
 - **Trade-off:** issues behind an abandoned open PR stay hidden, and a PR that does not use a closing keyword or a manual link is missed.
 - **Interview:** "I used my own product to find an issue to fix, and half of the first ones I checked were already taken. GitHub knows which PRs will close an issue, so one more field in a query I already ran removed them: a fifth of the issues we showed as free in the best repos, at no extra cost."
 
+## D36. A Newest view beside the best match
+
+- **What:** Pick has a third view, Newest: free issues from every matching repo by the day they were opened, at most three per repo. The best-match card and the other issues of a repo now show the opened date too. The view is in the URL.
+- **Why:** using FirstMerge to find recent issues did not work. In the catalogue of 2026-12-30, 186 of 4,805 free issues were less than 30 days old, and 110 of those were past the first page of their repo's list. No issue showed when it was opened. A newcomer could not tell a fresh issue from one opened three years ago.
+- **Three per repo:** four repos held 123 of the 186. Without a limit, the first page of 20 came from 3 repos; with it, from 10. The price: the view shows 62 of the 186. The rest are in their repo's own panel (Map or List). Five per repo would show 81, from 8 repos on the first page.
+- **The best match does not change:** a tour, then few comments, then the last update (D15, D21). Newest is a second way in, not a new ranking.
+- **Cost:** none. `createdAt` was already in the catalogue, so the browser only sorts it.
+- **Alternatives:**
+  - Put new issues first in the best match: the suggestion would favour repos that open many issues over repos that reply.
+  - Fetch issues without a beginner label: about 95% of new issues have none, but maintainers have not judged them fit for newcomers (D1).
+- **Trade-off:** it shows new issues that maintainers labelled, not every new issue. A repo's fourth new issue is only in that repo's panel.
+- **Interview:** "I tried to use my product to find a fresh issue and could not. The data was there, but the screen sorted it away. I measured it, added a view that sorts by opened date, and capped each repo at three, because four repos held two thirds of the new issues."
+
 ## D37. Claim phrases from real comments
 
 - **What:** the comment rule for claims now knows the ways people really take an issue: "Claiming this", "Working on this", "I have claimed this issue", "I'd like to give it a try", "/claim", "Opened #12 for this". It ignores quoted text and repeated spaces.

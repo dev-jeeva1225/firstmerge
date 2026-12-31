@@ -26,6 +26,25 @@ export function matchesStacks(repo: Repo, stacks: ReadonlySet<Stack>) {
   return stacks.size === 0 || repo.stack.some((s) => stacks.has(s as Stack))
 }
 
+/** One repo adds at most this many issues to the Newest view: a few repos open most of the new ones. */
+export const NEWEST_PER_REPO = 3
+
+export type NewestIssue = { repo: Repo; issue: Issue }
+
+/** Free issues of these repos by the day they were opened, newest first. Closed repos are left out. */
+export function newestIssues(repos: Repo[]): NewestIssue[] {
+  const byOpened = (a: Issue, b: Issue) => Date.parse(b.createdAt) - Date.parse(a.createdAt)
+  return repos
+    .filter((r) => !r.closedToOutsiders)
+    .flatMap((repo) =>
+      openIssues(repo)
+        .sort(byOpened)
+        .slice(0, NEWEST_PER_REPO)
+        .map((issue) => ({ repo, issue })),
+    )
+    .sort((a, b) => byOpened(a.issue, b.issue))
+}
+
 /** Hours as people say them: "~40 min", "~7 h", "~3 days". */
 export function formatHours(hours: number | null): string {
   if (hours === null) return 'unknown'
