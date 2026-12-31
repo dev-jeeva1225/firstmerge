@@ -1,0 +1,116 @@
+{
+ "schemaVersion": 1,
+ "kind": "keyword",
+ "repo": "lukeautry/tsoa",
+ "issue": 1344,
+ "title": "RegExp on Type Resolver can get the generation stuck",
+ "commitSha": "49b4def1cc9cce39d3f65d0e3b49da85cf308e54",
+ "createdAt": "2026-12-31T07:11:36.280240Z",
+ "files": [
+  {
+   "path": "packages/runtime/src/config.ts",
+   "startLine": 272,
+   "endLine": 280,
+   "terms": [
+    "npm",
+    "feature",
+    "com",
+    "following",
+    "github",
+    "provide"
+   ],
+   "blobOid": "c9186e50079ccd68e1b7e2bba0c0ac83a06b3c3c",
+   "snippet": [
+    "   */",
+    "  bodyCoercion?: boolean;",
+    "",
+    "  /**",
+    "   * When enabled, the imports in the routes files will keep having a `.ts` extention to support the TypeScript 5.7 feature rewriteRelativeImportExtensions.",
+    "   * @default false",
+    "   */",
+    "  rewriteRelativeImportExtensions?: boolean;",
+    "}"
+   ]
+  },
+  {
+   "path": "packages/runtime/src/routeGeneration/templateHelpers.ts",
+   "startLine": 143,
+   "endLine": 166,
+   "terms": [
+    "issue",
+    "lukeautry",
+    "sure",
+    "com",
+    "did",
+    "following"
+   ],
+   "blobOid": "ae954eac210c67e4dd1cc8ddde653ede4e881d39",
+   "snippet": [
+    "      throw new Error(",
+    "        'internal tsoa error: ' +",
+    "          'the metadata that was generated should have had nested property schemas since it’s for a nested object,' +",
+    "          'however it did not. ' +",
+    "          'Please file an issue with tsoa at https://github.com/lukeautry/tsoa/issues',",
+    "      );",
+    "    }",
+    "",
+    "    const propHandling = this.config.noImplicitAdditionalProperties;",
+    "    if (propHandling !== 'ignore') {",
+    "      const excessProps = this.getExcessPropertiesFor({ dataType: 'refObject', properties: nestedProperties, additionalProperties }, Object.keys(value));",
+    "      if (excessProps.length > 0) {",
+    "        if (propHandling === 'silently-remove-extras') {",
+    "          excessProps.forEach(excessProp => {",
+    "            delete value[excessProp];",
+    "          });",
+    "        }",
+    "        if (propHandling === 'throw-on-extras') {",
+    "          fieldErrors[parent + name] = {",
+    "            message: `\"${excessProps.join(',')}\" is an excess property and therefore is not allowed`,",
+    "            value: excessProps.reduce((acc, propName) => ({ [propName]: value[propName], ...acc }), {}),",
+    "          };",
+    "        }",
+    "      }"
+   ]
+  },
+  {
+   "path": "packages/cli/src/cli.ts",
+   "startLine": 161,
+   "endLine": 184,
+   "terms": [
+    "lukeautry",
+    "com",
+    "github",
+    "issues",
+    "provide",
+    "version"
+   ],
+   "blobOid": "e2c851733c55f7d56793e1fc7dfdc8268d697736",
+   "snippet": [
+    "  config.spec.description = config.spec.description || (await descriptionDefault());",
+    "  config.spec.license = config.spec.license || (await licenseDefault());",
+    "  config.spec.basePath = config.spec.basePath || '/';",
+    "  // defaults to template that may generate non-unique operation ids.",
+    "  // @see https://github.com/lukeautry/tsoa/issues/1005",
+    "  config.spec.operationIdTemplate = config.spec.operationIdTemplate || '{{titleCase method.name}}';",
+    "",
+    "  if (!config.spec.contact) {",
+    "    config.spec.contact = {};",
+    "  }",
+    "",
+    "  const author = await authorInformation;",
+    "",
+    "  if (typeof author === 'string') {",
+    "    const contact = /^([^<(]*)?\\s*(?:<([^>(]*)>)?\\s*(?:\\(([^)]*)\\)|$)/m.exec(author);",
+    "",
+    "    config.spec.contact.name = config.spec.contact.name || contact?.[1];",
+    "    config.spec.contact.email = config.spec.contact.email || contact?.[2];",
+    "    config.spec.contact.url = config.spec.contact.url || contact?.[3];",
+    "  } else if (typeof author === 'object') {",
+    "    config.spec.contact.name = config.spec.contact.name || author?.name;",
+    "    config.spec.contact.email = config.spec.contact.email || author?.email;",
+    "    config.spec.contact.url = config.spec.contact.url || author?.url;",
+    "  }"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,116 @@
+{
+ "schemaVersion": 1,
+ "kind": "keyword",
+ "repo": "lukeautry/tsoa",
+ "issue": 946,
+ "title": "authentication/iocModule: Support import paths",
+ "commitSha": "49b4def1cc9cce39d3f65d0e3b49da85cf308e54",
+ "createdAt": "2026-12-31T07:11:36.864410Z",
+ "files": [
+  {
+   "path": "packages/runtime/src/config.ts",
+   "startLine": 272,
+   "endLine": 280,
+   "terms": [
+    "feature",
+    "note",
+    "authenticationmodule",
+    "com",
+    "github",
+    "package"
+   ],
+   "blobOid": "c9186e50079ccd68e1b7e2bba0c0ac83a06b3c3c",
+   "snippet": [
+    "   */",
+    "  bodyCoercion?: boolean;",
+    "",
+    "  /**",
+    "   * When enabled, the imports in the routes files will keep having a `.ts` extention to support the TypeScript 5.7 feature rewriteRelativeImportExtensions.",
+    "   * @default false",
+    "   */",
+    "  rewriteRelativeImportExtensions?: boolean;",
+    "}"
+   ]
+  },
+  {
+   "path": "packages/cli/src/cli.ts",
+   "startLine": 29,
+   "endLine": 52,
+   "terms": [
+    "lukeautry",
+    "authenticationmodule",
+    "com",
+    "github",
+    "issues",
+    "package"
+   ],
+   "blobOid": "e2c851733c55f7d56793e1fc7dfdc8268d697736",
+   "snippet": [
+    "};",
+    "",
+    "const nameDefault = () => getPackageJsonValue('name', 'TSOA');",
+    "const versionDefault = () => getPackageJsonValue('version', '1.0.0');",
+    "const descriptionDefault = () => getPackageJsonValue('description', 'Build swagger-compliant REST APIs using TypeScript and Node');",
+    "const licenseDefault = () => getPackageJsonValue('license', 'MIT');",
+    "const determineNoImplicitAdditionalSetting = (noImplicitAdditionalProperties: Config['noImplicitAdditionalProperties']): Exclude<Config['noImplicitAdditionalProperties'], undefined> => {",
+    "  if (noImplicitAdditionalProperties === 'silently-remove-extras' || noImplicitAdditionalProperties === 'throw-on-extras' || noImplicitAdditionalProperties === 'ignore') {",
+    "    return noImplicitAdditionalProperties;",
+    "  } else {",
+    "    return 'ignore';",
+    "  }",
+    "};",
+    "const authorInformation: Promise<",
+    "  | string",
+    "  | {",
+    "      name?: string;",
+    "      email?: string;",
+    "      url?: string;",
+    "    }",
+    "> = getPackageJsonValue('author', 'unknown');",
+    "",
+    "const isYamlExtension = (extension: string): boolean => extension === '.yaml' || extension === '.yml';",
+    ""
+   ]
+  },
+  {
+   "path": "packages/cli/src/routeGeneration/defaultRouteGenerator.ts",
+   "startLine": 32,
+   "endLine": 55,
+   "terms": [
+    "sure",
+    "package",
+    "provide",
+    "context",
+    "make",
+    "routesdir"
+   ],
+   "blobOid": "761ba76b01b64ad438f51e5cc17f81d8f953c7a8",
+   "snippet": [
+    "  }",
+    "",
+    "  throw new Error(",
+    "    `Unable to locate the built-in route template \"${templateName}\". Tried:\\n- ${moduleRelative}\\n- ${packageRelative}\\n` +",
+    "      `If you are bundling @tsoa/cli, make sure the package is installed at runtime, or provide a custom \"middlewareTemplate\".`,",
+    "  );",
+    "}",
+    "",
+    "export class DefaultRouteGenerator extends AbstractRouteGenerator<ExtendedRoutesConfig> {",
+    "  pathTransformerFn: (path: string) => string;",
+    "  template: string;",
+    "  constructor(metadata: Tsoa.Metadata, options: ExtendedRoutesConfig) {",
+    "    super(metadata, options);",
+    "    this.pathTransformerFn = convertBracesPathParams;",
+    "",
+    "    switch (options.middleware) {",
+    "      case 'hapi':",
+    "        this.template = resolveDefaultTemplatePath('hapi.hbs');",
+    "        this.pathTransformerFn = (path: string) => path;",
+    "        break;",
+    "      case 'fastify':",
+    "        this.template = path.join(__dirname, '..', 'routeGeneration/templates/fastify.hbs');",
+    "        break;",
+    "      case 'koa':"
+   ]
+  }
+ ]
+}

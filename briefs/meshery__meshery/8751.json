@@ -1,0 +1,67 @@
+{
+ "schemaVersion": 1,
+ "kind": "full",
+ "repo": "meshery/meshery",
+ "issue": 8751,
+ "title": "[MeshModel] [UX]: Icon for Kubernetes Component - Ingress",
+ "commitSha": "98a634da56e298e0539a05e19de160e69ec90ead",
+ "promptVersion": "brief-1.1.0",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "createdAt": "2026-12-31T07:04:00.950555Z",
+ "issueUpdatedAt": "2026-12-27T09:33:47Z",
+ "summary": "The request is to add a new SVG icon for the Kubernetes Ingress component used in MeshMap. The code that loads and displays component icons lives in the Navigator UI extension, which reads icon files from the assets folder.",
+ "files": [
+  {
+   "path": "ui/components/layout/Navigator/NavigatorExtension.tsx",
+   "role": "read",
+   "startLine": 232,
+   "endLine": 240,
+   "why": "These lines contain the logic that resolves an exported component (including its icon) for a MeshMap extension, showing where the UI expects an icon file to exist.",
+   "blobOid": "39bb55e703ca00f111211f08ccddf10057b5c444",
+   "snippet": [
+    "function NavigatorExtensionError({ error }: { error: unknown }) {",
+    "  return (",
+    "    <div role=\"alert\">",
+    "      <h2>Uh-oh!😔 Please pardon our mesh.</h2>",
+    "      <div",
+    "        style={{",
+    "          backgroundColor: '#1E2117',",
+    "          color: '#FFFFFF',",
+    "          padding: '.85rem',"
+   ]
+  },
+  {
+   "path": "ui/components/layout/Navigator/Navigator.tsx",
+   "role": "read",
+   "startLine": 316,
+   "endLine": 324,
+   "why": "Here the Navigator fetches extension capabilities and passes them to NavigatorExtension, illustrating the data flow that eventually reaches the icon resolution code.",
+   "blobOid": "5d2dda0fefaf60ae62de8b023baa15550c888084",
+   "snippet": [
+    "  async function fetchCapabilities() {",
+    "    const { data: result, isSuccess, isError, error } = await getProviderCapabilities();",
+    "",
+    "    if (isSuccess) {",
+    "      setNavigatorExtensions(",
+    "        ExtensionPointSchemaValidator('navigator')(result?.extensions?.navigator),",
+    "      );",
+    "      setProviderUiAccessControl(new ProviderUiAccessControl(result));",
+    "      dispatch(updateProviderCapabilities({ providerCapabilities: result }));"
+   ]
+  }
+ ],
+ "flow": [
+  "User opens MeshMap in the Playground.",
+  "Navigator.fetchCapabilities loads extension metadata.",
+  "Navigator passes the data to NavigatorExtension.",
+  "NavigatorExtension resolves each component's icon via describeExportKind and related helpers."
+ ],
+ "steps": [
+  "Open the ui/assets/new-icons folder in the repository.",
+  "Create two SVG files for the Ingress icon (one white, one colored) following the naming convention used for other components.",
+  "Commit the new SVGs to the repository.",
+  "Run the UI locally (npm start) to verify the icon appears in MeshMap for the Ingress component.",
+  "If needed, adjust the icon reference in the component definition JSON so the UI can locate the new files."
+ ]
+}

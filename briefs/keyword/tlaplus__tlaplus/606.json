@@ -4,8 +4,8 @@
  "repo": "tlaplus/tlaplus",
  "issue": 606,
  "title": "No warning for missing label if a statement is immediately preceded by an if or either statement that contains a goto, call, return, or labeled statement within it",
- "commitSha": "52a6ba2d8259ab43c365cc525d4f36e4da2986c9",
- "createdAt": "2026-12-28T18:33:05.460531Z",
+ "commitSha": "209da27a13060a651238403573b68ee32f2cd952",
+ "createdAt": "2026-12-31T07:10:51.633276Z",
  "files": [
   {
    "path": "toolbox/org.lamport.tla.toolbox.editor.basic/src/org/lamport/tla/toolbox/editor/basic/pcal/IPCalReservedWords.java",
@@ -59,7 +59,7 @@
     "pc",
     "procedure"
    ],
-   "blobOid": "238f6e02ac38200f33853626a0405c8ff8ad22e3",
+   "blobOid": "624aeed327314c7b56af48e7f07b5de5204e6e3c",
    "snippet": [
     "                cfg.add(0, PcalParams.CfgFileDelimiter);",
     "            }",

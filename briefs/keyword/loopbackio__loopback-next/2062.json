@@ -1,0 +1,97 @@
+{
+ "schemaVersion": 1,
+ "kind": "keyword",
+ "repo": "loopbackio/loopback-next",
+ "issue": 2062,
+ "title": "Customize openapi.json at root level",
+ "commitSha": "1bc790d84354e0d9e500b926cf0898d5dde895f3",
+ "createdAt": "2026-12-31T07:11:51.538389Z",
+ "files": [
+  {
+   "path": "extensions/authentication-jwt/src/services/security.spec.enhancer.ts",
+   "startLine": 44,
+   "endLine": 56,
+   "terms": [
+    "schemes",
+    "securityschemes",
+    "scheme",
+    "security",
+    "components",
+    "auth"
+   ],
+   "blobOid": "0855c0395d2719c003c4447236a7babe62772f42",
+   "snippet": [
+    "",
+    "  modifySpec(spec: OpenApiSpec): OpenApiSpec {",
+    "    const patchSpec = {",
+    "      components: {",
+    "        securitySchemes: SECURITY_SCHEME_SPEC,",
+    "      },",
+    "      security: OPERATION_SECURITY_SPEC,",
+    "    };",
+    "    const mergedSpec = mergeOpenAPISpec(spec, patchSpec);",
+    "    debug(`security spec extension, merged spec: ${inspect(mergedSpec)}`);",
+    "    return mergedSpec;",
+    "  }",
+    "}"
+   ]
+  },
+  {
+   "path": "examples/access-control-migration/src/application.ts",
+   "startLine": 71,
+   "endLine": 84,
+   "terms": [
+    "schemes",
+    "securityschemes",
+    "scheme",
+    "customize",
+    "security",
+    "components"
+   ],
+   "blobOid": "199839ba639e8ed0e99676147c407377b0fce990",
+   "snippet": [
+    "        title: 'access-control-example',",
+    "        version: require('.././package.json').version,",
+    "      },",
+    "      paths: {},",
+    "      components: {securitySchemes: SECURITY_SCHEME_SPEC},",
+    "      security: [",
+    "        {",
+    "          jwt: [],",
+    "        },",
+    "      ],",
+    "      servers: [{url: '/'}],",
+    "    });",
+    "  }",
+    "}"
+   ]
+  },
+  {
+   "path": "packages/openapi-v3/src/enhancers/spec-enhancer.service.ts",
+   "startLine": 142,
+   "endLine": 152,
+   "terms": [
+    "schemes",
+    "securityschemes",
+    "scheme",
+    "want",
+    "security",
+    "components"
+   ],
+   "blobOid": "f044b72c19d1f1a99b8612c24bc24d1b0158edda",
+   "snippet": [
+    "  schemeSpec: SecuritySchemeObject,",
+    "): OpenApiSpec {",
+    "  const patchSpec = {",
+    "    components: {",
+    "      securitySchemes: {[schemeName]: schemeSpec},",
+    "    },",
+    "  };",
+    "",
+    "  const mergedSpec = mergeOpenAPISpec(spec, patchSpec);",
+    "  return mergedSpec;",
+    "}"
+   ]
+  }
+ ]
+}

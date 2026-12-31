@@ -4,8 +4,8 @@
  "repo": "study8677/repobrain",
  "issue": 467,
  "title": "Preserve test-location suggestions for BOM-prefixed Python test files",
- "commitSha": "7e73593b86c4532877904141a142f97d0643e078",
- "createdAt": "2026-12-30T07:16:14.734032Z",
+ "commitSha": "5bd0ef47d404c6105da0303a9326d51b2ea013ca",
+ "createdAt": "2026-12-31T07:10:42.391086Z",
  "files": [
   {
    "path": "engine/repobrain_engine/hub/mcp_server.py",
@@ -13,13 +13,13 @@
    "endLine": 27,
    "terms": [
     "fd",
-    "fix",
     "containing",
-    "parsed",
     "discover",
-    "relevant"
+    "parsed",
+    "relevant",
+    "separate"
    ],
-   "blobOid": "adca9a17606421f56679468b3b6fc58d8887a790",
+   "blobOid": "209eb6734e2ebf25fccb9b8cd5844b6ac4279455",
    "snippet": [
     "refresh through `ask_project` and `refresh_project`. In --project mode",
     "only the read-only evidence tool is exposed.",
@@ -48,6 +48,46 @@
    ]
   },
   {
+   "path": "engine/repobrain_engine/hub/failure_signals.py",
+   "startLine": 72,
+   "endLine": 95,
+   "terms": [
+    "suggestion",
+    "standalone",
+    "fix",
+    "blob",
+    "github",
+    "plain"
+   ],
+   "blobOid": "3c67bb76a507278863f73f4b5199e99d33bf9cd1",
+   "snippet": [
+    "    if not test_id:",
+    "        raise ValueError(\"Missing failing test id.\")",
+    "    base_fingerprint = _digest(test_id, error, file, _summary(reason))[:24]",
+    "    fingerprint = _digest(test_id, error, file, _summary(reason), status)[:24] if status else base_fingerprint",
+    "    row = {\"source_kind\": \"test_failure\", \"runner\": runner, \"test_id\": test_id, \"file\": file, \"line\": line,",
+    "           \"error_type\": error, \"failure_fingerprint\": fingerprint}",
+    "    if status and include_legacy:",
+    "        row[\"_legacy_fingerprint\"] = base_fingerprint",
+    "    return row",
+    "",
+    "",
+    "def parse_junit_xml(report: str) -> list[Row]:",
+    "    \"\"\"Read only failures/errors, ignoring system output, skipped and passing cases.\"\"\"",
+    "    if re.search(r\"<!DOCTYPE|<!ENTITY\", _bounded(report), re.IGNORECASE):",
+    "        raise ValueError(\"DTD and entity declarations aren't supported in JUnit.\")",
+    "    try:",
+    "        root = ET.fromstring(report)",
+    "    except ET.ParseError as exc:",
+    "        raise ValueError(f\"Malformed JUnit XML: {exc}\") from exc",
+    "    if root.tag.split(\"}\")[-1] not in {\"testsuite\", \"testsuites\"}:",
+    "        raise ValueError(\"Expected JUnit test suite.\")",
+    "    rows = []",
+    "    for case in root.iter():",
+    "        if case.tag.split(\"}\")[-1] != \"testcase\":"
+   ]
+  },
+  {
    "path": "engine/repobrain_engine/hub/context_index.py",
    "startLine": 103,
    "endLine": 126,
@@ -57,7 +97,7 @@
     "blob",
     "locations",
     "location",
-    "verify"
+    "256"
    ],
    "blobOid": "6845d450cb46b6a485c2cf208929227f6c979bc8",
    "snippet": [
@@ -85,46 +125,6 @@
     "",
     "def _git(root: Path, *args: str, allow_empty: bool = False) -> str:",
     "    proc = run_git(args, cwd=root, timeout=30)"
-   ]
-  },
-  {
-   "path": "engine/repobrain_engine/hub/context_pipeline.py",
-   "startLine": 122,
-   "endLine": 145,
-   "terms": [
-    "fix",
-    "locations",
-    "produced",
-    "discover",
-    "pair",
-    "right"
-   ],
-   "blobOid": "164be1d11c69b073db7f312bc2fecbc8d7c15fc2",
-   "snippet": [
-    "        raise ValueError(\"File hints must name a nonempty path.\")",
-    "    return path",
-    "",
-    "",
-    "def _file_keys(files: list[str], scope: dict[str, Path]) -> set[tuple[str, str]]:",
-    "    selected = set()",
-    "    for value in files:",
-    "        if \":\" in value:",
-    "            repo, path = value.split(\":\", 1)",
-    "        elif len(scope) == 1:",
-    "            repo, path = next(iter(scope)), value",
-    "        else:",
-    "            raise ValueError(\"Qualify --file with repo:path for a project.\")",
-    "        if repo not in scope:",
-    "            raise ValueError(f\"Unknown repository for --file: {repo}\")",
-    "        path = _normalized_file_path(value)",
-    "        selected.add((repo, path))",
-    "    return selected",
-    "",
-    "",
-    "def _bound_names(text: str) -> set[tuple[int, int]]:",
-    "    \"\"\"Spans of the names bound by const, export let/var, export lists and enums.",
-    "",
-    "    Covers later names (const a = 1, b = 2) and destructuring. One pass over the"
    ]
   }
  ]

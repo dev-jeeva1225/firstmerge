@@ -4,13 +4,13 @@
  "repo": "LearningCircuit/local-deep-research",
  "issue": 12529,
  "title": "test_playwright_html_guards.py misses a doubled worker wait and warnings on success",
- "commitSha": "b2449ca1a0a921955706e1a500f8ee983ba9e1b3",
- "createdAt": "2026-12-30T22:52:28.842507Z",
+ "commitSha": "734be5d5a4254153892ed500f610c940b2a54cd8",
+ "createdAt": "2026-12-31T07:11:02.211281Z",
  "files": [
   {
    "path": "src/local_deep_research/research_library/downloaders/playwright_html.py",
-   "startLine": 1726,
-   "endLine": 1749,
+   "startLine": 1763,
+   "endLine": 1786,
    "terms": [
     "crawl",
     "playwright",
@@ -19,7 +19,7 @@
     "deadline",
     "guards"
    ],
-   "blobOid": "d7cd8d78fa76b4de0c6b1a5b21dcb86252b2d10e",
+   "blobOid": "ab67e1582d97e60953359341995fcc975907677d",
    "snippet": [
     "",
     "# Added to the page timeout to bound one whole Crawl4AI crawl.",
@@ -53,8 +53,8 @@
    "endLine": 311,
    "terms": [
     "circuit",
-    "deadline",
     "misses",
+    "deadline",
     "guards",
     "covered",
     "cases"

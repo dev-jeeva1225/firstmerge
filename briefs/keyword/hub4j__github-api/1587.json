@@ -4,8 +4,8 @@
  "repo": "hub4j/github-api",
  "issue": 1587,
  "title": "Enhancement: support name update for GitHub Check Run",
- "commitSha": "3239c9371fcc55c3d670a6e19cdbe44fe8dc8faf",
- "createdAt": "2026-12-29T22:58:36.463779Z",
+ "commitSha": "d87320ec634a44f9b874e5f1b34bf5ac2da2ed19",
+ "createdAt": "2026-12-31T07:11:33.254861Z",
  "files": [
   {
    "path": "src/main/java/org/kohsuke/github/GHCheckRunBuilder.java",
@@ -57,7 +57,7 @@
     "both",
     "however",
     "about",
-    "because"
+    "apiversion"
    ],
    "blobOid": "2c79ab4119865a2022f6fab74f3946bc404f4aa4",
    "snippet": [
@@ -89,17 +89,17 @@
   },
   {
    "path": "src/main/java/org/kohsuke/github/GHRepository.java",
-   "startLine": 612,
-   "endLine": 635,
+   "startLine": 714,
+   "endLine": 737,
    "terms": [
     "ghcheckrunbuilder",
     "currently",
     "possible",
     "enable",
     "doesn",
-    "because"
+    "allow"
    ],
-   "blobOid": "3844596206b16a70a3d774b4db27acd09776cc7b",
+   "blobOid": "06f7c8b81ab4d28a9e8d030f3985c81ac2051d03",
    "snippet": [
     "    }",
     "",

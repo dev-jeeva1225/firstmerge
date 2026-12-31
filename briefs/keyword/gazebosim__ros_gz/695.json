@@ -1,0 +1,116 @@
+{
+ "schemaVersion": 1,
+ "kind": "keyword",
+ "repo": "gazebosim/ros_gz",
+ "issue": 695,
+ "title": "Ability to set the Fix.Status of a NavSat Message",
+ "commitSha": "de9e9a37ed6d1b99189fcbffd7efa78e0be1e3ce",
+ "createdAt": "2026-12-31T07:12:17.592831Z",
+ "files": [
+  {
+   "path": "ros_gz_sim/src/gz_simulation_interfaces/actions/simulate_steps.cpp",
+   "startLine": 65,
+   "endLine": 88,
+   "terms": [
+    "ve",
+    "provide",
+    "simulate",
+    "com",
+    "https",
+    "status"
+   ],
+   "blobOid": "7fb2078787682a4b8a4db080916678792c8b713d",
+   "snippet": [
+    "      // associated with the Result of the action, which in turn contains a",
+    "      // simulation_interfaces::msg::Result",
+    "      using Result = simulation_interfaces::msg::Result;",
+    "",
+    "      // Adapted from https://github.com/ros-navigation/navigation2/blob/main/nav2_ros_common/include/nav2_ros_common/simple_action_server.hpp#L154",
+    "      if (this->worker_future_.valid() && (",
+    "          this->worker_future_.wait_for(std::chrono::milliseconds(0)) ==",
+    "          std::future_status::timeout))",
+    "      {",
+    "        auto action_result = std::make_shared<SimulateStepsAction::Result>();",
+    "        action_result->result.result = Result::RESULT_OPERATION_FAILED;",
+    "        action_result->result.error_message = \"Another goal is already running\";",
+    "        goal_handle->abort(action_result);",
+    "        return;",
+    "      }",
+    "",
+    "      // Execute the task in a separate thread and return immediately.",
+    "      this->worker_future_ = std::async(std::launch::async, [this, goal_handle, control_service]",
+    "          {",
+    "            const auto goal = goal_handle->get_goal();",
+    "            auto action_result = std::make_shared<SimulateStepsAction::Result>();",
+    "",
+    "            if (goal->steps > std::numeric_limits<uint32_t>::max()) {",
+    "              action_result->result.result = Result::RESULT_OPERATION_FAILED;"
+   ]
+  },
+  {
+   "path": "ros_gz_bridge/src/convert/gps_msgs.cpp",
+   "startLine": 60,
+   "endLine": 68,
+   "terms": [
+    "gps",
+    "navsat",
+    "sat",
+    "status",
+    "covariance",
+    "fix"
+   ],
+   "blobOid": "2594aeca142dfd99579e51d073ca2c239a304f21",
+   "snippet": [
+    "    360.0);",
+    "  ros_msg.climb = gz_msg.velocity_up();",
+    "",
+    "  // position_covariance is not supported in gz::msgs::NavSat.",
+    "  ros_msg.position_covariance_type = gps_msgs::msg::GPSFix::COVARIANCE_TYPE_UNKNOWN;",
+    "  ros_msg.status.status = gps_msgs::msg::GPSStatus::STATUS_GBAS_FIX;",
+    "}",
+    "",
+    "}  // namespace ros_gz_bridge"
+   ]
+  },
+  {
+   "path": "ros_gz_bridge/src/convert/sensor_msgs.cpp",
+   "startLine": 667,
+   "endLine": 690,
+   "terms": [
+    "design",
+    "com",
+    "navsat",
+    "sat",
+    "current",
+    "https"
+   ],
+   "blobOid": "56a623d451ae1fa8c6001627c2791690c2328b82",
+   "snippet": [
+    "  ros_msg.longitude = gz_msg.longitude_deg();",
+    "  ros_msg.altitude = gz_msg.altitude();",
+    "",
+    "  // position_covariance is not supported in gz::msgs::NavSat.",
+    "  ros_msg.position_covariance_type = sensor_msgs::msg::NavSatFix::COVARIANCE_TYPE_UNKNOWN;",
+    "  ros_msg.status.status = sensor_msgs::msg::NavSatStatus::STATUS_FIX;",
+    "}",
+    "",
+    "template<>",
+    "void",
+    "convert_ros_to_gz(",
+    "  const sensor_msgs::msg::PointCloud2 & ros_msg,",
+    "  gz::msgs::PointCloudPacked & gz_msg)",
+    "{",
+    "  convert_ros_to_gz(ros_msg.header, (*gz_msg.mutable_header()));",
+    "",
+    "  gz_msg.set_height(ros_msg.height);",
+    "  gz_msg.set_width(ros_msg.width);",
+    "  gz_msg.set_is_bigendian(ros_msg.is_bigendian);",
+    "  gz_msg.set_point_step(ros_msg.point_step);",
+    "  gz_msg.set_row_step(ros_msg.row_step);",
+    "  gz_msg.set_is_dense(ros_msg.is_dense);",
+    "  gz_msg.set_data(ros_msg.data.data(), ros_msg.data.size());",
+    ""
+   ]
+  }
+ ]
+}

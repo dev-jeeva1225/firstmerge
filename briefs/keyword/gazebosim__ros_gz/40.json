@@ -1,0 +1,116 @@
+{
+ "schemaVersion": 1,
+ "kind": "keyword",
+ "repo": "gazebosim/ros_gz",
+ "issue": 40,
+ "title": "ros_ign_point_cloud only works with ign-gazebo <= 2.6.1",
+ "commitSha": "de9e9a37ed6d1b99189fcbffd7efa78e0be1e3ce",
+ "createdAt": "2026-12-31T07:12:17.798595Z",
+ "files": [
+  {
+   "path": "ros_gz_point_cloud/src/point_cloud.cpp",
+   "startLine": 745,
+   "endLine": 768,
+   "terms": [
+    "com",
+    "github",
+    "there",
+    "https",
+    "cloud",
+    "point"
+   ],
+   "blobOid": "6fb4a4cdf3280973e09c35574ad88bf66ae45042",
+   "snippet": [
+    "  }",
+    "",
+    "  // Fill message",
+    "  // Logic borrowed from",
+    "  // https://github.com/ros-simulation/gazebo_ros_pkgs/blob/kinetic-devel/gazebo_plugins/src/gazebo_ros_depth_camera.cpp",
+    "  // Depth and lidar clouds carry no colour, so they only advertise XYZ.",
+    "  auto msg = this->CreateMsg(_width, _height, false, current_time);",
+    "",
+    "  sensor_msgs::PointCloud2Iterator<float> iter_x(msg, \"x\");",
+    "  sensor_msgs::PointCloud2Iterator<float> iter_y(msg, \"y\");",
+    "  sensor_msgs::PointCloud2Iterator<float> iter_z(msg, \"z\");",
+    "",
+    "  // For depth calculation from image",
+    "  double fl {0.0};",
+    "  double near_clip {0.0};",
+    "  double far_clip {0.0};",
+    "  if (nullptr != depth_camera) {",
+    "    auto hfov = depth_camera->HFOV().Radian();",
+    "    fl = _width / (2.0 * tan(hfov / 2.0));",
+    "    near_clip = depth_camera->NearClipPlane();",
+    "    far_clip = depth_camera->FarClipPlane();",
+    "  }",
+    "",
+    "  // For depth calculation from laser scan"
+   ]
+  },
+  {
+   "path": "ros_gz_sim/src/gz_simulation_interfaces/gazebo_proxy.hpp",
+   "startLine": 290,
+   "endLine": 299,
+   "terms": [
+    "issues",
+    "made",
+    "com",
+    "github",
+    "there",
+    "https"
+   ],
+   "blobOid": "d2af6cad02806c2d63378934a498f346dabbe455",
+   "snippet": [
+    "  std::condition_variable reset_detected_cv_;",
+    "",
+    "  /// \\brief gz-transport subscription handles",
+    "  /// \\TODO(azeey): Using a std::map here instead of a std::vector due to a bug in gz-transport",
+    "  /// See https://github.com/gazebosim/gz-transport/issues/717",
+    "  std::map<std::string, gz::transport::Node::Subscriber> gz_subscribers;",
+    "};",
+    "}  // namespace gz_simulation_interfaces",
+    "}  // namespace ros_gz_sim",
+    "#endif  // GZ_SIMULATION_INTERFACES__GAZEBO_PROXY_HPP_"
+   ]
+  },
+  {
+   "path": "ros_gz_point_cloud/src/rgba.hpp",
+   "startLine": 17,
+   "endLine": 40,
+   "terms": [
+    "works",
+    "cloud",
+    "point",
+    "gazebo",
+    "ros"
+   ],
+   "blobOid": "3e7afd41d8469ec356364f1dbb0e924cd9900c7e",
+   "snippet": [
+    "",
+    "#include <bit>",
+    "#include <cstdint>",
+    "",
+    "namespace ros_gz_point_cloud",
+    "{",
+    "",
+    "/// \\brief Colour of a point.",
+    "struct Rgb",
+    "{",
+    "  /// \\brief Red.",
+    "  std::uint8_t r;",
+    "",
+    "  /// \\brief Green.",
+    "  std::uint8_t g;",
+    "",
+    "  /// \\brief Blue.",
+    "  std::uint8_t b;",
+    "};",
+    "",
+    "/// \\brief Decode the colour that Gazebo packs into the 4th float of each",
+    "/// point of an RGBD camera's point cloud.",
+    "///",
+    "/// Gazebo packs it as `R << 24 | G << 16 | B << 8 | A`, the same as"
+   ]
+  }
+ ]
+}

@@ -4,8 +4,8 @@
  "repo": "invoke-ai/InvokeAI",
  "issue": 4208,
  "title": "[enhancement]: Unified Canvas/Mask mode - change \"Erase bounding box\" to \"Erase masked content\"",
- "commitSha": "c29aba81831375bdd58ee2ab69895cfdd94896cf",
- "createdAt": "2026-12-30T22:52:59.789735Z",
+ "commitSha": "c7e2a9b804c7a93989c35bb5d55450a55b26a8d8",
+ "createdAt": "2026-12-31T07:11:11.767404Z",
  "files": [
   {
    "path": "invokeai/backend/stable_diffusion/diffusers_pipeline.py",
@@ -17,7 +17,7 @@
     "masked",
     "issues",
     "feature",
-    "details"
+    "github"
    ],
    "blobOid": "681e873b963138565eac0adf6bdfa91bd735557a",
    "snippet": [
@@ -53,9 +53,9 @@
    "endLine": 172,
    "terms": [
     "enhancement",
-    "sense",
     "alternatives",
     "think",
+    "sense",
     "bounding",
     "feature"
    ],
@@ -88,26 +88,43 @@
    ]
   },
   {
-   "path": "invokeai/app/util/startup_utils.py",
-   "startLine": 269,
-   "endLine": 275,
+   "path": "invokeai/app/services/config/config_default.py",
+   "startLine": 128,
+   "endLine": 151,
    "terms": [
-    "worth",
-    "del",
+    "changing",
+    "masked",
     "issues",
-    "issue",
-    "passes",
-    "github"
+    "currently",
+    "feature",
+    "draw"
    ],
-   "blobOid": "9d13c0be87d0147dc3ca207b35515364e53a577f",
+   "blobOid": "d242523d9a60572bc3aaa34ccef62f18884a5267",
    "snippet": [
-    "",
-    "def register_mime_types() -> None:",
-    "    \"\"\"Register additional mime types for windows.\"\"\"",
-    "    # Fix for windows mimetypes registry entries being borked.",
-    "    # see https://github.com/invoke-ai/InvokeAI/discussions/3684#discussioncomment-6391352",
-    "    mimetypes.add_type(\"application/javascript\", \".js\")",
-    "    mimetypes.add_type(\"text/css\", \".css\")"
+    "        clear_vram_after_session: After every queue item (each image of a batch), move models held in separate VRAM to RAM and return the freed memory to the GPU driver. Integrated CUDA can also unload the duplicate CUDA copy when keep_ram_copy_of_weights is enabled; the physical-memory effect is ha",
+    "        fp8_compute: Whether to request FP8 tensor-core matmuls for eligible published or scaled FP8 weights. Defaults to false. On loaders with the Weight Storage selector (Krea-2 and Z-Image single-file transformers, LTX-2 transformers), the storage choice decides what stays FP8 and this switch on",
+    "        fp8_compute_full_precision_hints: Whether to honor checkpoint `full_precision_matrix_mult` hints for FP8 compute. Defaults to true, leaving hinted layers on the decoded path. Set false to ignore those hints and request FP8 matmul for otherwise eligible layers, with possible quality impact. A",
+    "        int8_compute: Whether to request INT8 tensor-core matmuls for eligible rotated ComfyUI `int8_tensorwise` layers (convrot, group size 256, not marked `full_precision_matrix_mult`), including rotated INT8 copies saved by Invoke. Defaults to false. Requires an NVIDIA GPU with compute capability",
+    "        nvfp4_compute: Whether to request native NVFP4 matmuls for eligible NVFP4 layers already installed by the loader. Defaults to false. Only BF16 inference on the default CUDA stream with one visible GPU qualifies on Blackwell SM 12.x (currently 12.0 and 12.1), with an OS, CPU architecture, PyT",
+    "        async_weight_streaming: When a model is only partially loaded into VRAM, copy the weights it streams from RAM to the GPU asynchronously from page-locked RAM on a separate stream, overlapping with the computation, instead of one blocking copy per layer. Speeds up partially loaded models; imag",
+    "        ram: DEPRECATED: This setting is no longer used. It has been replaced by `max_cache_ram_gb`, but most users will not need to use this config since automatic cache size limits should work well in most cases. This config setting will be removed once the new model cache behavior is stable.",
+    "        vram: DEPRECATED: This setting is no longer used. It has been replaced by `max_cache_vram_gb`, but most users will not need to use this config since automatic cache size limits should work well in most cases. This config setting will be removed once the new model cache behavior is stable.",
+    "        lazy_offload: DEPRECATED: This setting is no longer used. Lazy-offloading is enabled by default. This config setting will be removed once the new model cache behavior is stable.",
+    "        pytorch_cuda_alloc_conf: Configure the Torch CUDA memory allocator. This will impact peak reserved VRAM usage and performance. Setting to \"backend:cudaMallocAsync\" works well on many systems. The optimal configuration is highly dependent on the system configuration (device type, VRAM, CUDA d",
+    "        device: Preferred execution device. `auto` will choose the device depending on the hardware platform and the installed torch capabilities.<br>Valid values: `auto`, `cpu`, `cuda`, `mps`, `xpu`, `cuda:N`, `xpu:N` (where N is a device number)",
+    "        precision: Floating point precision. `float16` will consume half the memory of `float32` but produce slightly lower-quality images. The `auto` setting will guess the proper precision based on your video card and operating system.<br>Valid values: `auto`, `float16`, `bfloat16`, `float32`",
+    "        rocm_aotriton_experimental: Use AOTriton's fused (flash and memory-efficient) attention kernels on AMD GPUs that PyTorch marks experimental for them, such as the RX 7600/7700/7800 series, Ryzen AI 300/Max and the RX 9060 series, by setting TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL. Without the",
+    "        sequential_guidance: Whether to calculate guidance in serial instead of in parallel, lowering memory requirements.",
+    "        noise_dtype: The dtype seeded noise is drawn in for SD1.5/SDXL, SD3, FLUX.1, FLUX.2, CogView4 and the Z-Image seed variance enhancer. `float32` draws the same noise on every platform. `float16` is the half-precision draw of earlier versions: on macOS it keeps the images your seeds gave befor",
+    "        wan_memory_optimization: Enable experimental Wan memory optimizations at the cost of slower generation.",
+    "        pid_memory_optimization: Enable experimental PiD decode memory optimizations. Roughly halves the peak activation memory of a PiD decode; in exchange the decoded image changes slightly, because neither the chunked pixel pathway nor the float32 sampler intermediates are bit-exact with the defa",
+    "        tiny_autoencoder_previews: Render denoising previews with an installed Tiny AutoEncoder instead of the linear latent projection. Install the matching Tiny AutoEncoder starter model; families without one keep linear previews. A preview costs a few tens of ms and up to about 1.1 GB of transien",
+    "        attention_type: Attention type.<br>Valid values: `auto`, `normal`, `xformers`, `sliced`, `torch-sdp`",
+    "        attention_slice_size: Slice size, valid when attention_type==\"sliced\".<br>Valid values: `auto`, `balanced`, `max`, `1`, `2`, `3`, `4`, `5`, `6`, `7`, `8`",
+    "        attention_backend: Attention kernel for the attention inside diffusion models. `auto` uses PyTorch's exact SDPA kernels ranked flash, cuDNN, memory-efficient, math, taking the first one the GPU and build support for each call; it never selects a quantized one. `sage` uses SageAttention 2 for",
+    "        fp16_accumulation: Run the matrix multiplications of the SD1.5, SDXL and SDXL refiner UNet with float16 accumulation instead of float32 accumulation (PyTorch's `allow_fp16_accumulation`). Measured on an RTX 4090 with SDXL, a denoising step is 1.15-1.2x faster. Only models that run in float16",
+    "        sd_vae_half_precision: The half-precision dtype in which the SD1.5/SDXL VAE nodes (Latents to Image, Image to Latents, Create Denoise Mask, Create Gradient Mask) run when they do not run in float32. The Invoke interface runs them in float32 unless VAE Precision is set to FP16, so the setting",
+    "        force_tiled_decode: Whether to enable tiled VAE decode (reduces memory consumption with some performance penalty). A tiled decode is not pixel-identical to a single-pass one: a VAE decoder normalises and attends over the whole image, so the difference is spread across it rather than confined"
    ]
   }
  ]

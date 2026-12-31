@@ -1,0 +1,116 @@
+{
+ "schemaVersion": 1,
+ "kind": "keyword",
+ "repo": "lukeautry/tsoa",
+ "issue": 1186,
+ "title": "Look for Decorators on Controller Fields",
+ "commitSha": "49b4def1cc9cce39d3f65d0e3b49da85cf308e54",
+ "createdAt": "2026-12-31T07:11:36.537772Z",
+ "files": [
+  {
+   "path": "packages/runtime/src/config.ts",
+   "startLine": 272,
+   "endLine": 280,
+   "terms": [
+    "breaking",
+    "npm",
+    "relevant",
+    "feature",
+    "needed",
+    "com"
+   ],
+   "blobOid": "c9186e50079ccd68e1b7e2bba0c0ac83a06b3c3c",
+   "snippet": [
+    "   */",
+    "  bodyCoercion?: boolean;",
+    "",
+    "  /**",
+    "   * When enabled, the imports in the routes files will keep having a `.ts` extention to support the TypeScript 5.7 feature rewriteRelativeImportExtensions.",
+    "   * @default false",
+    "   */",
+    "  rewriteRelativeImportExtensions?: boolean;",
+    "}"
+   ]
+  },
+  {
+   "path": "packages/cli/src/swagger/specGenerator2.ts",
+   "startLine": 465,
+   "endLine": 488,
+   "terms": [
+    "change",
+    "had",
+    "make",
+    "include",
+    "summary",
+    "please"
+   ],
+   "blobOid": "793a52359c514f978e267c5fe73f34256bc98b69",
+   "snippet": [
+    "        return swaggerType;",
+    "      }",
+    "    } else if (process.env.NODE_ENV !== 'tsoa_test') {",
+    "      // eslint-disable-next-line no-console",
+    "      console.warn('Swagger 2.0 does not support union types beyond string literals.\\n' + 'If you would like to take advantage of this, please change tsoa.json\\'s \"specVersion\" to 3.1.');",
+    "    }",
+    "    return { type: 'object' };",
+    "  }",
+    "  protected getSwaggerTypeForIntersectionType(type: Tsoa.IntersectionType) {",
+    "    const properties = type.types.reduce((acc, type) => {",
+    "      if (type.dataType === 'refObject') {",
+    "        let refType = type;",
+    "        refType = this.metadata.referenceTypeMap[refType.refName] as Tsoa.RefObjectType;",
+    "",
+    "        const props =",
+    "          refType &&",
+    "          refType.properties &&",
+    "          refType.properties.reduce((acc, prop) => {",
+    "            return {",
+    "              ...acc,",
+    "              [prop.name]: this.getSwaggerType(prop.type),",
+    "            };",
+    "          }, {});",
+    "        return { ...acc, ...props };"
+   ]
+  },
+  {
+   "path": "packages/cli/src/swagger/specGenerator3.ts",
+   "startLine": 461,
+   "endLine": 484,
+   "terms": [
+    "helpful",
+    "had",
+    "issues",
+    "make",
+    "instead",
+    "more"
+   ],
+   "blobOid": "5804b0d649ae8e635ad81216e40661e7795fa1c4",
+   "snippet": [
+    "      }, {});",
+    "",
+    "    const mediaType: Swagger.MediaType = {",
+    "      schema: {",
+    "        ...(this.getSwaggerType(parameter.type, this.config.useTitleTagsForInlineObjects ? this.getOperationId(controllerName, method) + 'RequestBody' : undefined) as Swagger.Schema3),",
+    "        ...validators,",
+    "        ...(parameter.description && { description: parameter.description }),",
+    "      },",
+    "    };",
+    "",
+    "    const parameterExamples = parameter.example;",
+    "    const parameterExampleLabels = parameter.exampleLabels;",
+    "    if (parameterExamples === undefined) {",
+    "      mediaType.example = parameterExamples;",
+    "    } else if (parameterExamples.length === 1) {",
+    "      mediaType.example = parameterExamples[0];",
+    "    } else {",
+    "      let exampleCounter = 1;",
+    "      mediaType.examples = parameterExamples.reduce((acc, ex, currentIndex) => {",
+    "        const exampleLabel = parameterExampleLabels?.[currentIndex];",
+    "        return { ...acc, [exampleLabel === undefined ? `Example ${exampleCounter++}` : exampleLabel]: { value: ex } };",
+    "      }, {});",
+    "    }",
+    ""
+   ]
+  }
+ ]
+}

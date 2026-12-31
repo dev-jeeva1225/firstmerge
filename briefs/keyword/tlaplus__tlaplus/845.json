@@ -4,13 +4,13 @@
  "repo": "tlaplus/tlaplus",
  "issue": 845,
  "title": "Improve coverage reporting for partially covered expressions",
- "commitSha": "52a6ba2d8259ab43c365cc525d4f36e4da2986c9",
- "createdAt": "2026-12-28T18:32:51.710182Z",
+ "commitSha": "209da27a13060a651238403573b68ee32f2cd952",
+ "createdAt": "2026-12-31T07:10:48.891493Z",
  "files": [
   {
    "path": "tlatools/org.lamport.tlatools/src/pcal/trans.java",
-   "startLine": 838,
-   "endLine": 861,
+   "startLine": 769,
+   "endLine": 792,
    "terms": [
     "disjunct",
     "easy",
@@ -19,7 +19,7 @@
     "entire",
     "reporting"
    ],
-   "blobOid": "238f6e02ac38200f33853626a0405c8ff8ad22e3",
+   "blobOid": "624aeed327314c7b56af48e7f07b5de5204e6e3c",
    "snippet": [
     "            \tPcalDebug.reportError(\"Algorithm not in properly terminated comment\");",
     "                return null;",

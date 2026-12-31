@@ -4,8 +4,8 @@
  "repo": "meshery/meshery",
  "issue": 13409,
  "title": "[Docs] REST API: Better doc format needed",
- "commitSha": "c59faa905a4e0f0c41bae1174df0a8e40d7be03f",
- "createdAt": "2026-12-29T13:21:43.965373Z",
+ "commitSha": "98a634da56e298e0539a05e19de160e69ec90ead",
+ "createdAt": "2026-12-31T07:10:30.518184Z",
  "files": [
   {
    "path": "ui/components/layout/Navigator/Navigator.tsx",
@@ -59,7 +59,7 @@
     "tree",
     "reference"
    ],
-   "blobOid": "07ff8a0026fdfa4683b192b57023d4effd2727ff",
+   "blobOid": "425340994be1a4b1f2a14ce3dc293e682c8d2ff1",
    "snippet": [
     "\t\t\t\t\tcmd.DisableAutoGenTag = c.DisableAutoGenTag",
     "\t\t\t\t}",

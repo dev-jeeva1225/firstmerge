@@ -1,0 +1,119 @@
+{
+ "schemaVersion": 1,
+ "kind": "keyword",
+ "repo": "alibaba/nacos",
+ "issue": 9235,
+ "title": "有没有基于nacos实现的Switch开关平台？",
+ "commitSha": "50ec0a595f4a829b7994e1d789e9800caad4246e",
+ "createdAt": "2026-12-31T07:11:44.874018Z",
+ "files": [
+  {
+   "path": "naming/src/main/java/com/alibaba/nacos/naming/misc/SwitchManager.java",
+   "startLine": 398,
+   "endLine": 421,
+   "terms": [
+    "switch",
+    "nacos"
+   ],
+   "blobOid": "bb18c836e11e3073d3c1f474ee5425bc71a442a9",
+   "snippet": [
+    "            throw new IllegalArgumentException(\"malformed factor\");",
+    "        }",
+    "    }",
+    "    ",
+    "    private void updateWithConsistency(SwitchDomain tempSwitchDomain) throws NacosException {",
+    "        try {",
+    "            final BatchWriteRequest req = new BatchWriteRequest();",
+    "            String switchDomainKey = KeyBuilder.getSwitchDomainKey();",
+    "            Datum datum = Datum.createDatum(switchDomainKey, tempSwitchDomain);",
+    "            req.append(ByteUtils.toBytes(switchDomainKey), serializer.serialize(datum));",
+    "            WriteRequest operationLog = WriteRequest.newBuilder().setGroup(group())",
+    "                .setOperation(OldDataOperation.Write.getDesc())",
+    "                .setData(ByteString.copyFrom(serializer.serialize(req)))",
+    "                .build();",
+    "            protocolManager.getCpProtocol().write(operationLog);",
+    "        } catch (Exception e) {",
+    "            Loggers.RAFT.error(\"Submit switch domain failed: \", e);",
+    "            throw new NacosException(HttpStatus.INTERNAL_SERVER_ERROR.value(), e.getMessage());",
+    "        }",
+    "    }",
+    "    ",
+    "    public SwitchDomain getSwitchDomain() {",
+    "        return switchDomain;",
+    "    }"
+   ]
+  },
+  {
+   "path": "client/src/main/java/com/alibaba/nacos/client/naming/backups/datasource/DiskFailoverDataSource.java",
+   "startLine": 18,
+   "endLine": 41,
+   "terms": [
+    "switch",
+    "nacos"
+   ],
+   "blobOid": "eb3e81f5ef84d5d3e2d33f87924c27ff26eae907",
+   "snippet": [
+    "",
+    "import com.alibaba.nacos.api.naming.pojo.ServiceInfo;",
+    "import com.alibaba.nacos.client.naming.backups.FailoverData;",
+    "import com.alibaba.nacos.client.naming.backups.FailoverDataSource;",
+    "import com.alibaba.nacos.client.naming.backups.FailoverSwitch;",
+    "import com.alibaba.nacos.client.naming.backups.NamingFailoverData;",
+    "import com.alibaba.nacos.client.naming.cache.DiskCache;",
+    "import com.alibaba.nacos.client.naming.utils.CacheDirUtil;",
+    "import com.alibaba.nacos.client.naming.utils.UtilAndComs;",
+    "import com.alibaba.nacos.client.utils.ConcurrentDiskUtil;",
+    "import com.alibaba.nacos.common.utils.StringUtils;",
+    "",
+    "import java.io.File;",
+    "import java.nio.charset.Charset;",
+    "import java.nio.file.Paths;",
+    "import java.util.HashMap;",
+    "import java.util.Map;",
+    "import java.util.concurrent.ConcurrentHashMap;",
+    "",
+    "import static com.alibaba.nacos.client.utils.LogUtils.NAMING_LOGGER;",
+    "",
+    "/**",
+    " * Failover Data Disk Impl.",
+    " *"
+   ]
+  },
+  {
+   "path": "naming/src/main/java/com/alibaba/nacos/naming/misc/SwitchDomainSnapshotOperation.java",
+   "startLine": 13,
+   "endLine": 36,
+   "terms": [
+    "switch",
+    "nacos"
+   ],
+   "blobOid": "7944bd48e4e5729b079d064f5d4dac4ea3dd51e1",
+   "snippet": [
+    " * See the License for the specific language governing permissions and",
+    " * limitations under the License.",
+    " */",
+    "",
+    "package com.alibaba.nacos.naming.misc;",
+    "",
+    "import com.alibaba.nacos.consistency.Serializer;",
+    "import com.alibaba.nacos.consistency.snapshot.LocalFileMeta;",
+    "import com.alibaba.nacos.consistency.snapshot.Reader;",
+    "import com.alibaba.nacos.consistency.snapshot.Writer;",
+    "import com.alibaba.nacos.naming.consistency.persistent.impl.AbstractSnapshotOperation;",
+    "import com.alibaba.nacos.sys.utils.DiskUtils;",
+    "import com.alipay.sofa.jraft.util.CRC64;",
+    "",
+    "import java.nio.file.Paths;",
+    "import java.util.Objects;",
+    "import java.util.concurrent.locks.ReentrantReadWriteLock;",
+    "import java.util.zip.Checksum;",
+    "",
+    "/**",
+    " * Switch Domain snapshot operation.",
+    " *",
+    " * @author xiweng.yy",
+    " */"
+   ]
+  }
+ ]
+}

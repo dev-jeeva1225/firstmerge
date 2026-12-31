@@ -1,0 +1,113 @@
+{
+ "schemaVersion": 1,
+ "kind": "keyword",
+ "repo": "loopbackio/loopback-next",
+ "issue": 4228,
+ "title": "Allow RegExp values for `jsonSchema.pattern` field in property definition",
+ "commitSha": "1bc790d84354e0d9e500b926cf0898d5dde895f3",
+ "createdAt": "2026-12-31T07:11:47.605285Z",
+ "files": [
+  {
+   "path": "packages/cli/snapshots/integration/generators/openapi-uspto-with-anonymous.integration.snapshots.js",
+   "startLine": 140,
+   "endLine": 163,
+   "terms": [
+    "developer",
+    "criteria",
+    "num",
+    "perform",
+    "jsonschema",
+    "specify"
+   ],
+   "blobOid": "d2313bbc6cd5cccfeceeb9c0bf5e330866fae0e0",
+   "snippet": [
+    "        schema: {",
+    "          type: 'object',",
+    "          properties: {",
+    "            criteria: {",
+    "              description: \"Uses Lucene Query Syntax in the format of propertyName:value, propertyName:[num1 TO num2] and date range format: propertyName:[yyyyMMdd TO yyyyMMdd]. In the response please see the 'docs' element which has the list of record objects. Each record structure would consist of",
+    "              type: 'string',",
+    "              default: '*:*',",
+    "            },",
+    "            start: {",
+    "              description: 'Starting record number. Default value is 0.',",
+    "              type: 'integer',",
+    "              default: 0,",
+    "            },",
+    "            rows: {",
+    "              description: \"Specify number of rows to be returned. If you run the search with default values, in the response you will see 'numFound' attribute which will tell the number of records available in the dataset.\",",
+    "              type: 'integer',",
+    "              default: 100,",
+    "            },",
+    "          },",
+    "          required: [",
+    "            'criteria',",
+    "          ],",
+    "        },",
+    "      },"
+   ]
+  },
+  {
+   "path": "packages/cli/snapshots/integration/generators/openapi-uspto.integration.snapshots.js",
+   "startLine": 138,
+   "endLine": 161,
+   "terms": [
+    "developer",
+    "criteria",
+    "num",
+    "perform",
+    "specify",
+    "fields"
+   ],
+   "blobOid": "f22413071627010745d9ad7f80a1bc5961404ae8",
+   "snippet": [
+    "        schema: {",
+    "          type: 'object',",
+    "          properties: {",
+    "            criteria: {",
+    "              description: \"Uses Lucene Query Syntax in the format of propertyName:value, propertyName:[num1 TO num2] and date range format: propertyName:[yyyyMMdd TO yyyyMMdd]. In the response please see the 'docs' element which has the list of record objects. Each record structure would consist of",
+    "              type: 'string',",
+    "              default: '*:*',",
+    "            },",
+    "            start: {",
+    "              description: 'Starting record number. Default value is 0.',",
+    "              type: 'integer',",
+    "              default: 0,",
+    "            },",
+    "            rows: {",
+    "              description: \"Specify number of rows to be returned. If you run the search with default values, in the response you will see 'numFound' attribute which will tell the number of records available in the dataset.\",",
+    "              type: 'integer',",
+    "              default: 100,",
+    "            },",
+    "          },",
+    "          required: [",
+    "            'criteria',",
+    "          ],",
+    "        },",
+    "      },"
+   ]
+  },
+  {
+   "path": "packages/cli/snapshots/unit/openapi/schema-model.unit.snapshots.js",
+   "startLine": 22,
+   "endLine": 27,
+   "terms": [
+    "unit",
+    "criteria",
+    "num",
+    "perform",
+    "us",
+    "jsonschema"
+   ],
+   "blobOid": "a4f61285a196c9dc84a36e76ac50632e10f6ec3f",
+   "snippet": [
+    "`;",
+    "",
+    "",
+    "exports[`schema to model generates models for uspto with promoted anonymous schemas 1`] = `",
+    "[{description:'dataSetList',name:'dataSetList',className:'DataSetList',fileName:'data-set-list.model.ts',properties:[{name:'total',signature:'total?: number;',decoration:\"@property({jsonSchema: {\\\\n  type: 'integer',\\\\n}})\"},{name:'apis',signature:'apis?: {\\\\n  apiKey?: string;\\\\n  apiVersionNumber?",
+    "`;"
+   ]
+  }
+ ]
+}

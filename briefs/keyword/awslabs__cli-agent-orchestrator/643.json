@@ -4,8 +4,8 @@
  "repo": "awslabs/cli-agent-orchestrator",
  "issue": 643,
  "title": "[Feat] Improve Repository Presentation and Developer Experience",
- "commitSha": "758ebfd0ab0f442a3056070c6fde551af0abbfd2",
- "createdAt": "2026-12-30T07:16:11.506337Z",
+ "commitSha": "bfd0cd6385e354726496d9da06f05fad6a0b9993",
+ "createdAt": "2026-12-31T07:10:39.407980Z",
  "files": [
   {
    "path": "docusaurus/docusaurus.config.ts",
@@ -49,8 +49,8 @@
   },
   {
    "path": "scripts/build_agent_plugin.py",
-   "startLine": 115,
-   "endLine": 138,
+   "startLine": 116,
+   "endLine": 139,
    "terms": [
     "restructuring",
     "contributing",
@@ -59,7 +59,7 @@
     "delegating",
     "license"
    ],
-   "blobOid": "1d14cbce7a829c06eb578d70c33615e9dfe95549",
+   "blobOid": "bc2e6451f757b9ff11e1b1dba6665344f97bbc00",
    "snippet": [
     "# schemas list ``$schema`` as a property and describe it as ignored at load time.",
     "CLAUDE_PLUGIN_MANIFEST_SCHEMA = \"https://www.schemastore.org/claude-code-plugin-manifest.json\"",
@@ -89,8 +89,8 @@
   },
   {
    "path": "src/cli_agent_orchestrator/constants.py",
-   "startLine": 977,
-   "endLine": 1000,
+   "startLine": 982,
+   "endLine": 1005,
    "terms": [
     "docker",
     "strong",
@@ -99,7 +99,7 @@
     "pointing",
     "users"
    ],
-   "blobOid": "e85322acab141e19a93c1fb45da43d66d4e88351",
+   "blobOid": "ac705cd0412f094b1dc8c782116dab00836a0cb5",
    "snippet": [
     "# Only ``supervisor`` widens by default: its job is to launch workers that hold",
     "# tools it does not. Every other role, built-in or custom, defaults to its own",

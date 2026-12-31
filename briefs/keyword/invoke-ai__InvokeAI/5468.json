@@ -4,8 +4,8 @@
  "repo": "invoke-ai/InvokeAI",
  "issue": 5468,
  "title": "[enhancement]: Refiner Controls ",
- "commitSha": "c29aba81831375bdd58ee2ab69895cfdd94896cf",
- "createdAt": "2026-12-30T22:53:05.160185Z",
+ "commitSha": "c7e2a9b804c7a93989c35bb5d55450a55b26a8d8",
+ "createdAt": "2026-12-31T07:11:15.973574Z",
  "files": [
   {
    "path": "invokeai/backend/stable_diffusion/diffusers_pipeline.py",
@@ -99,7 +99,7 @@
     "com",
     "https"
    ],
-   "blobOid": "9d13c0be87d0147dc3ca207b35515364e53a577f",
+   "blobOid": "642a386ce8248dc7874c58cfea12ef8d11938a1a",
    "snippet": [
     "",
     "def register_mime_types() -> None:",

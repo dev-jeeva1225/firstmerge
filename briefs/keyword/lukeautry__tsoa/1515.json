@@ -1,0 +1,116 @@
+{
+ "schemaVersion": 1,
+ "kind": "keyword",
+ "repo": "lukeautry/tsoa",
+ "issue": 1515,
+ "title": "Nullable information is lost with Typescript Utility Type (Pick, Partial, ...)",
+ "commitSha": "49b4def1cc9cce39d3f65d0e3b49da85cf308e54",
+ "createdAt": "2026-12-31T07:11:35.525011Z",
+ "files": [
+  {
+   "path": "packages/runtime/src/config.ts",
+   "startLine": 272,
+   "endLine": 280,
+   "terms": [
+    "breaking",
+    "npm",
+    "production",
+    "relevant",
+    "feature",
+    "com"
+   ],
+   "blobOid": "c9186e50079ccd68e1b7e2bba0c0ac83a06b3c3c",
+   "snippet": [
+    "   */",
+    "  bodyCoercion?: boolean;",
+    "",
+    "  /**",
+    "   * When enabled, the imports in the routes files will keep having a `.ts` extention to support the TypeScript 5.7 feature rewriteRelativeImportExtensions.",
+    "   * @default false",
+    "   */",
+    "  rewriteRelativeImportExtensions?: boolean;",
+    "}"
+   ]
+  },
+  {
+   "path": "packages/cli/src/swagger/specGenerator3.ts",
+   "startLine": 612,
+   "endLine": 635,
+   "terms": [
+    "components",
+    "had",
+    "included",
+    "issues",
+    "make",
+    "pick"
+   ],
+   "blobOid": "5804b0d649ae8e635ad81216e40661e7795fa1c4",
+   "snippet": [
+    "  }",
+    "",
+    "  protected getSwaggerTypeForPrimitiveType(dataType: Tsoa.PrimitiveTypeLiteral): Swagger.BaseSchema {",
+    "    if (dataType === 'any') {",
+    "      // Setting additionalProperties causes issues with code generators for OpenAPI 3",
+    "      // Therefore, we avoid setting it explicitly (since it's the implicit default already)",
+    "      return {};",
+    "    } else if (dataType === 'file') {",
+    "      return { type: 'string', format: 'binary' };",
+    "    }",
+    "",
+    "    return super.getSwaggerTypeForPrimitiveType(dataType);",
+    "  }",
+    "",
+    "  protected isNull(type: Tsoa.Type) {",
+    "    return isNullType(type);",
+    "  }",
+    "",
+    "  // Join disparate enums with the same type into one.",
+    "  //",
+    "  // grouping enums is helpful because it makes the spec more readable and it",
+    "  // bypasses a failure in openapi-generator caused by using anyOf with",
+    "  // duplicate types.",
+    "  protected groupEnums(types: Swagger.BaseSchema[]) {"
+   ]
+  },
+  {
+   "path": "packages/cli/src/cli.ts",
+   "startLine": 29,
+   "endLine": 52,
+   "terms": [
+    "lukeautry",
+    "com",
+    "exclude",
+    "github",
+    "issues",
+    "provide"
+   ],
+   "blobOid": "e2c851733c55f7d56793e1fc7dfdc8268d697736",
+   "snippet": [
+    "};",
+    "",
+    "const nameDefault = () => getPackageJsonValue('name', 'TSOA');",
+    "const versionDefault = () => getPackageJsonValue('version', '1.0.0');",
+    "const descriptionDefault = () => getPackageJsonValue('description', 'Build swagger-compliant REST APIs using TypeScript and Node');",
+    "const licenseDefault = () => getPackageJsonValue('license', 'MIT');",
+    "const determineNoImplicitAdditionalSetting = (noImplicitAdditionalProperties: Config['noImplicitAdditionalProperties']): Exclude<Config['noImplicitAdditionalProperties'], undefined> => {",
+    "  if (noImplicitAdditionalProperties === 'silently-remove-extras' || noImplicitAdditionalProperties === 'throw-on-extras' || noImplicitAdditionalProperties === 'ignore') {",
+    "    return noImplicitAdditionalProperties;",
+    "  } else {",
+    "    return 'ignore';",
+    "  }",
+    "};",
+    "const authorInformation: Promise<",
+    "  | string",
+    "  | {",
+    "      name?: string;",
+    "      email?: string;",
+    "      url?: string;",
+    "    }",
+    "> = getPackageJsonValue('author', 'unknown');",
+    "",
+    "const isYamlExtension = (extension: string): boolean => extension === '.yaml' || extension === '.yml';",
+    ""
+   ]
+  }
+ ]
+}

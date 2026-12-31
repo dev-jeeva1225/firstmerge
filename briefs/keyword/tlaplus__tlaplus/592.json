@@ -4,49 +4,9 @@
  "repo": "tlaplus/tlaplus",
  "issue": 592,
  "title": "PlusCal single processes can't use `self`",
- "commitSha": "52a6ba2d8259ab43c365cc525d4f36e4da2986c9",
- "createdAt": "2026-12-28T18:33:06.225070Z",
+ "commitSha": "209da27a13060a651238403573b68ee32f2cd952",
+ "createdAt": "2026-12-31T07:10:52.314493Z",
  "files": [
-  {
-   "path": "tlatools/org.lamport.tlatools/src/pcal/trans.java",
-   "startLine": 236,
-   "endLine": 259,
-   "terms": [
-    "pc",
-    "processes",
-    "macro",
-    "translator",
-    "pluscal",
-    "generate"
-   ],
-   "blobOid": "238f6e02ac38200f33853626a0405c8ff8ad22e3",
-   "snippet": [
-    "* NOTE:                                                                    *",
-    "*                                                                          *",
-    "* One process should be able to read the pc or stack of another.  There    *",
-    "* is no logical reason to forbid this.  However, the definition of         *",
-    "* Translation in PlusCal.tla does not distinguish between instances of pc  *",
-    "* in the original algorithm and ones inserted by the translation.  The     *",
-    "* latter instances must be subscripted--that is replaced by something      *",
-    "* like pc[self].  Therefore, the Translation operator subscripts the       *",
-    "* instances of pc from the original algorithm.  The Java Translate method  *",
-    "* must not do this, but must subscript (and prime) only the instances of   *",
-    "* pc and stack introduced during the translation process.                  *",
-    "*                                                                          *",
-    "*                                                                          *",
-    "* The following bugs should all have been fixed by the addition of         *",
-    "* ParseAlgorithm.Uncommment by LL on 18 Feb 2006.                          *",
-    "*                                                                          *",
-    "*  - There cannot be a comment between a label and the                     *",
-    "*    following \":\".                                                        *",
-    "*                                                                          *",
-    "*  - There cannot be a comment immediately before the \")\" that ends        *",
-    "*    the list of arguments in a call statement.                            *",
-    "*                                                                          *",
-    "*  - The code for reporting the location of an error has the               *",
-    "*    following problem.  If the token where the error occurs is            *"
-   ]
-  },
   {
    "path": "toolbox/org.lamport.tla.toolbox.editor.basic/src/org/lamport/tla/toolbox/editor/basic/pcal/IPCalReservedWords.java",
    "startLine": 67,
@@ -85,6 +45,46 @@
     "\t\t\t+ \"asserts that initially x is a record with a bar component that is a Boolean\\r\\n\"",
     "\t\t\t+ \"(equal to TRUE or FALSE) and a foo component that is a function with\\r\\n\"",
     "\t\t\t+ \"domain 1.. N such that x.foo[i] equals either “on” or “off” for each i in\\r\\n\" + \"1.. N.\\r\\n\""
+   ]
+  },
+  {
+   "path": "tlatools/org.lamport.tlatools/src/pcal/trans.java",
+   "startLine": 236,
+   "endLine": 259,
+   "terms": [
+    "pc",
+    "processes",
+    "macro",
+    "translator",
+    "pluscal",
+    "generate"
+   ],
+   "blobOid": "624aeed327314c7b56af48e7f07b5de5204e6e3c",
+   "snippet": [
+    "* NOTE:                                                                    *",
+    "*                                                                          *",
+    "* One process should be able to read the pc or stack of another.  There    *",
+    "* is no logical reason to forbid this.  However, the definition of         *",
+    "* Translation in PlusCal.tla does not distinguish between instances of pc  *",
+    "* in the original algorithm and ones inserted by the translation.  The     *",
+    "* latter instances must be subscripted--that is replaced by something      *",
+    "* like pc[self].  Therefore, the Translation operator subscripts the       *",
+    "* instances of pc from the original algorithm.  The Java Translate method  *",
+    "* must not do this, but must subscript (and prime) only the instances of   *",
+    "* pc and stack introduced during the translation process.                  *",
+    "*                                                                          *",
+    "*                                                                          *",
+    "* The following bugs should all have been fixed by the addition of         *",
+    "* ParseAlgorithm.Uncommment by LL on 18 Feb 2006.                          *",
+    "*                                                                          *",
+    "*  - There cannot be a comment between a label and the                     *",
+    "*    following \":\".                                                        *",
+    "*                                                                          *",
+    "*  - There cannot be a comment immediately before the \")\" that ends        *",
+    "*    the list of arguments in a call statement.                            *",
+    "*                                                                          *",
+    "*  - The code for reporting the location of an error has the               *",
+    "*    following problem.  If the token where the error occurs is            *"
    ]
   },
   {

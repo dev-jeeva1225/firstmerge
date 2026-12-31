@@ -4,22 +4,22 @@
  "repo": "awslabs/cli-agent-orchestrator",
  "issue": 1494,
  "title": "Inbox submit recovery: add a composer reader for the providers that have none (#78 follow-up)",
- "commitSha": "758ebfd0ab0f442a3056070c6fde551af0abbfd2",
- "createdAt": "2026-12-30T07:16:10.568375Z",
+ "commitSha": "bfd0cd6385e354726496d9da06f05fad6a0b9993",
+ "createdAt": "2026-12-31T07:10:38.594610Z",
  "files": [
   {
    "path": "src/cli_agent_orchestrator/constants.py",
    "startLine": 299,
    "endLine": 322,
    "terms": [
-    "unsubmitted",
     "eager",
+    "unsubmitted",
     "gains",
     "swallows",
     "composer",
     "delay"
    ],
-   "blobOid": "e85322acab141e19a93c1fb45da43d66d4e88351",
+   "blobOid": "ac705cd0412f094b1dc8c782116dab00836a0cb5",
    "snippet": [
     "# full e2e gauntlet in pyte mode (allowed-tools, assign, cross-provider,",
     "# handoff, send_message, skills, supervisor orchestration — every test green;",
@@ -89,17 +89,17 @@
   },
   {
    "path": "src/cli_agent_orchestrator/services/inbox_service.py",
-   "startLine": 135,
-   "endLine": 158,
+   "startLine": 136,
+   "endLine": 159,
    "terms": [
-    "unsubmitted",
     "eager",
+    "unsubmitted",
     "notices",
     "composer",
     "captures",
     "delay"
    ],
-   "blobOid": "383bddef090c9b68ca2734cc00d152e6d5949740",
+   "blobOid": "f71e458a52eeaa2048fd60fa10db980a5a1809eb",
    "snippet": [
     "    \"\"\"The stored text, with a note in front when the message is late (issue #1904).",
     "",

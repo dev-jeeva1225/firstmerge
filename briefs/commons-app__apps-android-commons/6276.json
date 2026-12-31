@@ -1,0 +1,94 @@
+{
+ "schemaVersion": 1,
+ "kind": "full",
+ "repo": "commons-app/apps-android-commons",
+ "issue": 6276,
+ "title": "Frequent ANR reports for fr.free.nrw.commons.explore.map.ExploreMapFragment.moveCameraToPosition",
+ "commitSha": "25535afa79944c017450b7abadb8258cad0745d4",
+ "promptVersion": "brief-1.1.0",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "createdAt": "2026-12-31T07:06:06.668767Z",
+ "issueUpdatedAt": "2025-10-08T14:23:15Z",
+ "summary": "ANR occurs when ExploreMapFragment repeatedly calls moveCameraToPosition, which animates the map view. The animation is triggered via recenterMap in ExploreMapViewportHelper and uses the last map focus from the presenter.",
+ "files": [
+  {
+   "path": "app/src/main/java/fr/free/nrw/commons/explore/map/ExploreMapViewportHelper.kt",
+   "role": "read",
+   "startLine": 150,
+   "endLine": 174,
+   "why": "recenterMap animates the map controller; heavy animation loops can cause main‑thread blockage leading to ANR",
+   "blobOid": "9eccebae7e33da69d9ea2fbdafce764e011429fa",
+   "snippet": [
+    "    override fun recenterMap(curLatLng: LatLng?) {",
+    "        // if user has denied permission twice, then show dialog",
+    "        val act = activityProvider?.invoke()",
+    "        if (isPermissionDenied) {",
+    "            if (act != null && locationPermissionsHelper?.checkLocationPermission(act) == true) {",
+    "                // this will run when user has given permission by opening app's settings",
+    "                isPermissionDenied = false",
+    "                recenterMap(curLatLng)",
+    "            } else {",
+    "                onLocationPermissionRequest?.invoke()",
+    "            }",
+    "        } else {",
+    "            if (act == null || locationPermissionsHelper?.checkLocationPermission(act) != true) {",
+    "                onLocationPermissionRequest?.invoke()",
+    "            } else {",
+    "                onPermissionGranted?.invoke()",
+    "            }",
+    "        }",
+    "        if (curLatLng == null) {",
+    "            recenterToUserLocation = true",
+    "            return",
+    "        }",
+    "        val targetPoint = GeoPoint(curLatLng.latitude, curLatLng.longitude)",
+    "        onMarkerRecenter?.invoke(targetPoint)",
+    "        mapView?.controller?.animateTo(targetPoint)"
+   ]
+  },
+  {
+   "path": "app/src/main/java/fr/free/nrw/commons/explore/map/ExploreMapPresenter.kt",
+   "role": "read",
+   "startLine": 158,
+   "endLine": 165,
+   "why": "Presenter provides getLastMapFocus which feeds the target location for moveCameraToPosition",
+   "blobOid": "9daf0a65b0a78336318022218e1352d8e450654f",
+   "snippet": [
+    "        if (null == exploreMapFragmentView!!.getLastMapFocus()) {",
+    "            return true",
+    "        }",
+    "",
+    "        val mylocation =",
+    "            Location(\"\").apply {",
+    "                latitude = exploreMapFragmentView!!.getLastMapFocus()!!.latitude",
+    "                longitude = exploreMapFragmentView!!.getLastMapFocus()!!.longitude"
+   ]
+  },
+  {
+   "path": "app/src/main/java/fr/free/nrw/commons/nearby/fragments/NearbyParentFragment.kt",
+   "role": "read",
+   "startLine": 608,
+   "endLine": 608,
+   "why": "Shows where moveCameraToPosition is invoked from another fragment, useful to trace the call chain",
+   "blobOid": "9ca1905e7b8c4384cfd45ee6938791e4d7526f79",
+   "snippet": [
+    "        moveCameraToPosition(lastMapFocus!!)"
+   ]
+  }
+ ],
+ "flow": [
+  "User scrolls or map updates trigger ExploreMapFragment's onScroll callback",
+  "onScroll calls getLastMapFocus from ExploreMapPresenter",
+  "Presenter returns the stored LatLng",
+  "ExploreMapFragment calls moveCameraToPosition with that LatLng",
+  "moveCameraToPosition delegates to ExploreMapViewportHelper.recenterMap which animates the map"
+ ],
+ "steps": [
+  "Open ExploreMapViewportHelper.kt and locate the recenterMap function (lines 150‑174) to see how the animation is started.",
+  "Check ExploreMapPresenter.kt around lines 158‑165 to understand how the last map focus is retrieved.",
+  "Look at NearbyParentFragment.kt line 608 to see an example of moveCameraToPosition being called.",
+  "Consider adding a guard to avoid starting a new animation while a previous one is still running, or reduce animation duration.",
+  "Test the change on a device with Android 14 to verify the ANR no longer appears."
+ ]
+}

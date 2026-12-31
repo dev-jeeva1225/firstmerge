@@ -4,8 +4,8 @@
  "repo": "meshery/meshery",
  "issue": 14234,
  "title": "[meshery/meshery] Add CHANELOG to release notes",
- "commitSha": "503c023ed1f6d1ccffc31e048707b02200457c2f",
- "createdAt": "2026-12-28T18:29:40.891062Z",
+ "commitSha": "98a634da56e298e0539a05e19de160e69ec90ead",
+ "createdAt": "2026-12-31T07:10:31.261278Z",
  "files": [
   {
    "path": "mesheryctl/internal/cli/root/system/doctor.go",
@@ -99,7 +99,7 @@
     "under",
     "log"
    ],
-   "blobOid": "07ff8a0026fdfa4683b192b57023d4effd2727ff",
+   "blobOid": "425340994be1a4b1f2a14ce3dc293e682c8d2ff1",
    "snippet": [
     "\treturn long",
     "}",

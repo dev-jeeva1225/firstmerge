@@ -1,0 +1,92 @@
+{
+ "schemaVersion": 1,
+ "kind": "full",
+ "repo": "microsoft/FLAML",
+ "issue": 550,
+ "title": "[FLAML Crash] [Classification] 0 feature is supplied.  Are you using raw Booster interface?",
+ "commitSha": "f1395741b240422da5792660051b4bac93113c03",
+ "promptVersion": "brief-1.1.0",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "createdAt": "2026-12-31T07:10:29.460601Z",
+ "issueUpdatedAt": "2022-06-03T19:30:30Z",
+ "summary": "The crash occurs because XGBoost receives an empty feature matrix, triggered when FLAML passes X_train with zero columns to the estimator. The issue originates in the model fitting path and the data validation step.",
+ "files": [
+  {
+   "path": "flaml/automl/model.py",
+   "role": "read",
+   "startLine": 90,
+   "endLine": 110,
+   "why": "The _fit method (line 99) forwards X_train and y_train to the underlying XGBoost estimator, where the error is raised.",
+   "blobOid": "78ac589308281851285724b8686441d274ab8701",
+   "snippet": [
+    "    import resource",
+    "except ImportError:",
+    "    resource = None",
+    "",
+    "try:",
+    "    from lightgbm import LGBMClassifier, LGBMRanker, LGBMRegressor",
+    "except ImportError:",
+    "    LGBMClassifier = LGBMRegressor = LGBMRanker = None",
+    "else:",
+    "    patch_lightgbm_sklearn_validation()",
+    "",
+    "xgb_callback = False",
+    "try:",
+    "    from xgboost.callback import TrainingCallback",
+    "",
+    "    xgb_callback = True",
+    "except ImportError:  # for xgboost<1.3",
+    "    TrainingCallback = object",
+    "",
+    "logger = logging.getLogger(\"flaml.automl\")",
+    "# FREE_MEM_RATIO = 0.2"
+   ]
+  },
+  {
+   "path": "flaml/automl/task/task.py",
+   "role": "read",
+   "startLine": 120,
+   "endLine": 140,
+   "why": "validate_data (around line 130) checks input shapes before fitting; understanding its logic helps locate why an empty feature set might slip through.",
+   "blobOid": "87ff2a6f2477c720fe9298bdb1632eedc3afad16",
+   "snippet": [
+    "            eval_metric: Metric name to be used for evaluation.",
+    "            best_val_loss: Best current validation-set loss.",
+    "            log_training_metric: Bool defaults False. Enables logging of the training metric.",
+    "            fit_kwargs: Additional kwargs passed to the estimator's fit method.",
+    "",
+    "        Returns:",
+    "            validation loss, metric value, train time, prediction time",
+    "        \"\"\"",
+    "",
+    "    @abstractmethod",
+    "    def validate_data(",
+    "        self,",
+    "        automl: \"flaml.automl.automl.AutoML\",",
+    "        state: \"flaml.automl.state.AutoMLState\",",
+    "        X_train_all: Union[np.ndarray, DataFrame, psDataFrame, None],",
+    "        y_train_all: Union[np.ndarray, DataFrame, Series, psSeries, None],",
+    "        dataframe: Union[DataFrame, None],",
+    "        label: str,",
+    "        X_val: Optional[Union[np.ndarray, DataFrame, psDataFrame]] = None,",
+    "        y_val: Optional[Union[np.ndarray, DataFrame, Series, psSeries]] = None,",
+    "        groups_val: Optional[List[str]] = None,"
+   ]
+  }
+ ],
+ "flow": [
+  "User calls AutoML.fit with a dataset.",
+  "AutoML creates a Task object which calls validate_data to check X_train.",
+  "Task returns the (possibly unchanged) X_train to the search loop.",
+  "The search loop selects an estimator (e.g., XGBoost) and calls compute_estimator.",
+  "compute_estimator eventually calls model.fit, which invokes model._fit (line 99) that calls XGBoost's fit."
+ ],
+ "steps": [
+  "Open flaml/automl/model.py and locate the _fit method around line 99 to see how X_train is passed to XGBoost.",
+  "Open flaml/automl/task/task.py and examine validate_data around line 130 to understand how feature dimensions are verified.",
+  "Check whether the dataset preprocessing step (e.g., vectorization or feature extraction) might produce an empty matrix before validation.",
+  "If validation does not catch zero‑column inputs, add a guard in validate_data to raise a clear error when X_train.shape[1] == 0.",
+  "Run the pipeline again after ensuring the feature matrix is non‑empty."
+ ]
+}

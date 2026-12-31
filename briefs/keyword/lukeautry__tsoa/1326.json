@@ -1,0 +1,115 @@
+{
+ "schemaVersion": 1,
+ "kind": "keyword",
+ "repo": "lukeautry/tsoa",
+ "issue": 1326,
+ "title": "Add support for ambient modules",
+ "commitSha": "49b4def1cc9cce39d3f65d0e3b49da85cf308e54",
+ "createdAt": "2026-12-31T07:11:35.852778Z",
+ "files": [
+  {
+   "path": "packages/runtime/src/config.ts",
+   "startLine": 272,
+   "endLine": 280,
+   "terms": [
+    "breaking",
+    "generates",
+    "npm",
+    "relevant",
+    "feature",
+    "imports"
+   ],
+   "blobOid": "c9186e50079ccd68e1b7e2bba0c0ac83a06b3c3c",
+   "snippet": [
+    "   */",
+    "  bodyCoercion?: boolean;",
+    "",
+    "  /**",
+    "   * When enabled, the imports in the routes files will keep having a `.ts` extention to support the TypeScript 5.7 feature rewriteRelativeImportExtensions.",
+    "   * @default false",
+    "   */",
+    "  rewriteRelativeImportExtensions?: boolean;",
+    "}"
+   ]
+  },
+  {
+   "path": "packages/cli/src/cli.ts",
+   "startLine": 161,
+   "endLine": 184,
+   "terms": [
+    "lukeautry",
+    "com",
+    "github",
+    "issues",
+    "your",
+    "url"
+   ],
+   "blobOid": "e2c851733c55f7d56793e1fc7dfdc8268d697736",
+   "snippet": [
+    "  config.spec.description = config.spec.description || (await descriptionDefault());",
+    "  config.spec.license = config.spec.license || (await licenseDefault());",
+    "  config.spec.basePath = config.spec.basePath || '/';",
+    "  // defaults to template that may generate non-unique operation ids.",
+    "  // @see https://github.com/lukeautry/tsoa/issues/1005",
+    "  config.spec.operationIdTemplate = config.spec.operationIdTemplate || '{{titleCase method.name}}';",
+    "",
+    "  if (!config.spec.contact) {",
+    "    config.spec.contact = {};",
+    "  }",
+    "",
+    "  const author = await authorInformation;",
+    "",
+    "  if (typeof author === 'string') {",
+    "    const contact = /^([^<(]*)?\\s*(?:<([^>(]*)>)?\\s*(?:\\(([^)]*)\\)|$)/m.exec(author);",
+    "",
+    "    config.spec.contact.name = config.spec.contact.name || contact?.[1];",
+    "    config.spec.contact.email = config.spec.contact.email || contact?.[2];",
+    "    config.spec.contact.url = config.spec.contact.url || contact?.[3];",
+    "  } else if (typeof author === 'object') {",
+    "    config.spec.contact.name = config.spec.contact.name || author?.name;",
+    "    config.spec.contact.email = config.spec.contact.email || author?.email;",
+    "    config.spec.contact.url = config.spec.contact.url || author?.url;",
+    "  }"
+   ]
+  },
+  {
+   "path": "packages/cli/src/routeGeneration/defaultRouteGenerator.ts",
+   "startLine": 121,
+   "endLine": 143,
+   "terms": [
+    "project",
+    "resolving",
+    "sure",
+    "allows",
+    "consumed",
+    "context"
+   ],
+   "blobOid": "761ba76b01b64ad438f51e5cc17f81d8f953c7a8",
+   "snippet": [
+    "      return JSON.stringify(context);",
+    "    });",
+    "    const additionalPropsHelper = (additionalProperties: TsoaRoute.RefObjectModelSchema['additionalProperties']) => {",
+    "      if (additionalProperties) {",
+    "        // Then the model for this type explicitly allows additional properties and thus we should assign that",
+    "        return JSON.stringify(additionalProperties);",
+    "      } else if (this.options.noImplicitAdditionalProperties === 'silently-remove-extras') {",
+    "        return JSON.stringify(false);",
+    "      } else if (this.options.noImplicitAdditionalProperties === 'throw-on-extras') {",
+    "        return JSON.stringify(false);",
+    "      } else if (this.options.noImplicitAdditionalProperties === 'ignore') {",
+    "        return JSON.stringify(true);",
+    "      } else {",
+    "        return assertNever(this.options.noImplicitAdditionalProperties);",
+    "      }",
+    "    };",
+    "    handlebars.registerHelper('additionalPropsHelper', additionalPropsHelper);",
+    "",
+    "    const routesTemplate = handlebars.compile(middlewareTemplate, { noEscape: true });",
+    "",
+    "    return routesTemplate(this.buildContext());",
+    "  }",
+    "}"
+   ]
+  }
+ ]
+}

@@ -4,8 +4,8 @@
  "repo": "commons-app/apps-android-commons",
  "issue": 778,
  "title": "Reducing Codacy issues",
- "commitSha": "f3ed4c11e9ca6c783922df5018cd7b24d1bb11b2",
- "createdAt": "2026-12-28T18:30:30.014218Z",
+ "commitSha": "25535afa79944c017450b7abadb8258cad0745d4",
+ "createdAt": "2026-12-31T07:10:33.799849Z",
  "files": [
   {
    "path": "app/src/main/java/fr/free/nrw/commons/media/zoomControllers/zoomable/DefaultZoomableController.kt",
@@ -14,8 +14,8 @@
    "terms": [
     "relative",
     "absolute",
-    "would",
     "based",
+    "would",
     "call",
     "into"
    ],
@@ -88,7 +88,7 @@
     "does",
     "given"
    ],
-   "blobOid": "4a087f049b498fbb2170b03c071bc6162b190f65",
+   "blobOid": "891bde0f1f1e1e1ffab6027f96324343f60d779f",
    "snippet": [
     "     */",
     "    const val FILE_FBMD = 1 shl 4 // 16",

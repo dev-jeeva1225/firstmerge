@@ -4,49 +4,9 @@
  "repo": "awslabs/cli-agent-orchestrator",
  "issue": 722,
  "title": "[Feat] Vault configuration has no authoring surface (memory.vault is read-only through every CLI path)",
- "commitSha": "758ebfd0ab0f442a3056070c6fde551af0abbfd2",
- "createdAt": "2026-12-30T07:16:13.426731Z",
+ "commitSha": "bfd0cd6385e354726496d9da06f05fad6a0b9993",
+ "createdAt": "2026-12-31T07:10:40.245389Z",
  "files": [
-  {
-   "path": "src/cli_agent_orchestrator/constants.py",
-   "startLine": 382,
-   "endLine": 405,
-   "terms": [
-    "mitigation",
-    "lie",
-    "saying",
-    "gains",
-    "negative",
-    "inert"
-   ],
-   "blobOid": "e85322acab141e19a93c1fb45da43d66d4e88351",
-   "snippet": [
-    "# handoff timeout, WORKFLOW_STEP_TIMEOUT), and few turns take longer.",
-    "INBOX_LATE_MESSAGE_SECONDS = 600",
-    "",
-    "# How long the native-status pane check may hold a terminal's messages before",
-    "# one WARNING says so (issue #2126). It only logs: a hold is never delivered on",
-    "# a timeout, because the text would be typed into the dialog. 10 minutes is what",
-    "# CAO calls a long wait for a message elsewhere (INBOX_LATE_MESSAGE_SECONDS).",
-    "INBOX_HOLD_WARNING_MINUTES = _env_positive_float(\"CAO_INBOX_HOLD_WARNING_MINUTES\", 10.0)",
-    "",
-    "# Waiting messages are typed together (issue #1904) up to this many characters,",
-    "# labels included. A single message can be longer.",
-    "INBOX_BATCH_MAX_CHARS = 30_000",
-    "",
-    "# A message shares a paste only once it is this old: its wait is opened just after",
-    "# it is stored, and a message that opened a wait is typed alone.",
-    "INBOX_BATCH_MIN_AGE_SECONDS = 5",
-    "",
-    "# A message waits this many seconds after a person last used the receiver's window (a",
-    "# key, the mouse), unless its input box is empty: the paste would join their draft, and",
-    "# the Enter would submit both. 0 or less turns the check off.",
-    "INBOX_TYPING_QUIET_SECONDS = _env_int(\"CAO_INBOX_TYPING_QUIET_SECONDS\", 60)",
-    "",
-    "# Inbox submit confirmation (issue #78). send_input delivers a message as",
-    "# paste-buffer -> fixed submit delay -> Enter. That delay only GUESSES when the"
-   ]
-  },
   {
    "path": "tui/src/server.rs",
    "startLine": 422,
@@ -88,6 +48,46 @@
    ]
   },
   {
+   "path": "src/cli_agent_orchestrator/constants.py",
+   "startLine": 382,
+   "endLine": 405,
+   "terms": [
+    "mitigation",
+    "lie",
+    "saying",
+    "gains",
+    "negative",
+    "inert"
+   ],
+   "blobOid": "ac705cd0412f094b1dc8c782116dab00836a0cb5",
+   "snippet": [
+    "# handoff timeout, WORKFLOW_STEP_TIMEOUT), and few turns take longer.",
+    "INBOX_LATE_MESSAGE_SECONDS = 600",
+    "",
+    "# How long the native-status pane check may hold a terminal's messages before",
+    "# one WARNING says so (issue #2126). It only logs: a hold is never delivered on",
+    "# a timeout, because the text would be typed into the dialog. 10 minutes is what",
+    "# CAO calls a long wait for a message elsewhere (INBOX_LATE_MESSAGE_SECONDS).",
+    "INBOX_HOLD_WARNING_MINUTES = _env_positive_float(\"CAO_INBOX_HOLD_WARNING_MINUTES\", 10.0)",
+    "",
+    "# Waiting messages are typed together (issue #1904) up to this many characters,",
+    "# labels included. A single message can be longer.",
+    "INBOX_BATCH_MAX_CHARS = 30_000",
+    "",
+    "# A message shares a paste only once it is this old: its wait is opened just after",
+    "# it is stored, and a message that opened a wait is typed alone.",
+    "INBOX_BATCH_MIN_AGE_SECONDS = 5",
+    "",
+    "# A message waits this many seconds after a person last used the receiver's window (a",
+    "# key, the mouse), unless its input box is empty: the paste would join their draft, and",
+    "# the Enter would submit both. 0 or less turns the check off.",
+    "INBOX_TYPING_QUIET_SECONDS = _env_int(\"CAO_INBOX_TYPING_QUIET_SECONDS\", 60)",
+    "# If CAO cannot read that box, the wait ends after this many times the quiet time, also",
+    "# while somebody is still active: 5 minutes with the default. That is time to finish and send",
+    "# a normal prompt (an assumption), and less than INBOX_LATE_MESSAGE_SECONDS. A fixed number"
+   ]
+  },
+  {
    "path": "src/cli_agent_orchestrator/cli/commands/memory.py",
    "startLine": 882,
    "endLine": 905,
@@ -99,7 +99,7 @@
     "obsidian",
     "folders"
    ],
-   "blobOid": "5fec2de1a154a555cb6136b6997ef75dd3b2adbb",
+   "blobOid": "512a3aa8dc4c5a3a6d44dacf458f20e249735c91",
    "snippet": [
     "        if managed == mapping[\"folder\"] or managed.startswith(mapping[\"folder\"] + \"/\")",
     "    ]",

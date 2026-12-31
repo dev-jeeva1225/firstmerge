@@ -4,8 +4,8 @@
  "repo": "LearningCircuit/local-deep-research",
  "issue": 12463,
  "title": "test_openlibrary_edition_fetch stops short of legacy edition paths and ISBN-13 YAML redirects",
- "commitSha": "8107b5d7d9dee110f2da67146810c1d5b5610875",
- "createdAt": "2026-12-30T17:49:41.007498Z",
+ "commitSha": "734be5d5a4254153892ed500f610c940b2a54cd8",
+ "createdAt": "2026-12-31T07:11:03.250354Z",
  "files": [
   {
    "path": "src/local_deep_research/web_search_engines/engines/search_engine_openlibrary.py",
@@ -89,17 +89,17 @@
   },
   {
    "path": "src/local_deep_research/security/ssrf_validator.py",
-   "startLine": 343,
-   "endLine": 366,
+   "startLine": 345,
+   "endLine": 368,
    "terms": [
     "ec",
     "yml",
     "ff",
-    "assert",
     "fetcher",
+    "assert",
     "controls"
    ],
-   "blobOid": "48f6f1400bf0631e3962d4c4e339274962d08e7c",
+   "blobOid": "e4a420df1a4afdfc7e42004878bed55713c48d79",
    "snippet": [
     "# content-cache check, the request-boundary custom LLM endpoint check, the",
     "# local search-engine checks for Elasticsearch and Paperless-ngx, and the",

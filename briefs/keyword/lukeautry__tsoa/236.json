@@ -1,0 +1,122 @@
+{
+ "schemaVersion": 1,
+ "kind": "keyword",
+ "repo": "lukeautry/tsoa",
+ "issue": 236,
+ "title": "Looking for additional maintainers",
+ "commitSha": "49b4def1cc9cce39d3f65d0e3b49da85cf308e54",
+ "createdAt": "2026-12-31T07:11:35.382939Z",
+ "files": [
+  {
+   "path": "packages/runtime/src/decorators/security.ts",
+   "startLine": 7,
+   "endLine": 27,
+   "terms": [
+    "requests",
+    "all",
+    "some"
+   ],
+   "blobOid": "e91f5d5f9412d943fa5126b6cdce4cbc3241dfe6",
+   "snippet": [
+    "  };",
+    "}",
+    "",
+    "/**",
+    " * Multiple `@Security` decorators are alternatives (OR); an object with several names requires all of them (AND).",
+    " * `@Security({})` adds an empty entry, which makes authentication optional (`security: [{ bearerAuth: [] }, {}]`).",
+    " * It calls no authentication function itself, so use it next to a scheme: `@Security('bearerAuth') @Security({})`.",
+    " * Requests without credentials then continue with `request.user` undefined, provided your authentication",
+    " * function rejects with `MissingCredentialsError` when the credentials are absent. Reject through a rejected",
+    " * promise, not a synchronous throw, and always settle. Any other rejection (e.g. an invalid token) refuses the",
+    " * request with the `status` of the first such error, 401 by default.",
+    " * An AND group with some valid and some missing credentials counts as missing credentials, so `{}` applies",
+    " * and the request continues anonymously (the partially authenticated user is not passed on).",
+    " *",
+    " * @param {name} security name from securityDefinitions",
+    " */",
+    "export function Security(name: string | { [name: string]: string[] }, scopes?: string[]): ClassDecorator & MethodDecorator {",
+    "  return () => {",
+    "    return;",
+    "  };",
+    "}"
+   ]
+  },
+  {
+   "path": "packages/runtime/src/routeGeneration/templateHelpers.ts",
+   "startLine": 143,
+   "endLine": 166,
+   "terms": [
+    "issue",
+    "please",
+    "additional",
+    "all",
+    "some"
+   ],
+   "blobOid": "ae954eac210c67e4dd1cc8ddde653ede4e881d39",
+   "snippet": [
+    "      throw new Error(",
+    "        'internal tsoa error: ' +",
+    "          'the metadata that was generated should have had nested property schemas since it’s for a nested object,' +",
+    "          'however it did not. ' +",
+    "          'Please file an issue with tsoa at https://github.com/lukeautry/tsoa/issues',",
+    "      );",
+    "    }",
+    "",
+    "    const propHandling = this.config.noImplicitAdditionalProperties;",
+    "    if (propHandling !== 'ignore') {",
+    "      const excessProps = this.getExcessPropertiesFor({ dataType: 'refObject', properties: nestedProperties, additionalProperties }, Object.keys(value));",
+    "      if (excessProps.length > 0) {",
+    "        if (propHandling === 'silently-remove-extras') {",
+    "          excessProps.forEach(excessProp => {",
+    "            delete value[excessProp];",
+    "          });",
+    "        }",
+    "        if (propHandling === 'throw-on-extras') {",
+    "          fieldErrors[parent + name] = {",
+    "            message: `\"${excessProps.join(',')}\" is an excess property and therefore is not allowed`,",
+    "            value: excessProps.reduce((acc, propName) => ({ [propName]: value[propName], ...acc }), {}),",
+    "          };",
+    "        }",
+    "      }"
+   ]
+  },
+  {
+   "path": "packages/cli/src/cli.ts",
+   "startLine": 31,
+   "endLine": 54,
+   "terms": [
+    "help",
+    "please",
+    "additional",
+    "all"
+   ],
+   "blobOid": "e2c851733c55f7d56793e1fc7dfdc8268d697736",
+   "snippet": [
+    "const nameDefault = () => getPackageJsonValue('name', 'TSOA');",
+    "const versionDefault = () => getPackageJsonValue('version', '1.0.0');",
+    "const descriptionDefault = () => getPackageJsonValue('description', 'Build swagger-compliant REST APIs using TypeScript and Node');",
+    "const licenseDefault = () => getPackageJsonValue('license', 'MIT');",
+    "const determineNoImplicitAdditionalSetting = (noImplicitAdditionalProperties: Config['noImplicitAdditionalProperties']): Exclude<Config['noImplicitAdditionalProperties'], undefined> => {",
+    "  if (noImplicitAdditionalProperties === 'silently-remove-extras' || noImplicitAdditionalProperties === 'throw-on-extras' || noImplicitAdditionalProperties === 'ignore') {",
+    "    return noImplicitAdditionalProperties;",
+    "  } else {",
+    "    return 'ignore';",
+    "  }",
+    "};",
+    "const authorInformation: Promise<",
+    "  | string",
+    "  | {",
+    "      name?: string;",
+    "      email?: string;",
+    "      url?: string;",
+    "    }",
+    "> = getPackageJsonValue('author', 'unknown');",
+    "",
+    "const isYamlExtension = (extension: string): boolean => extension === '.yaml' || extension === '.yml';",
+    "",
+    "const isJsExtension = (extension: string): boolean => extension === '.js' || extension === '.cjs';",
+    ""
+   ]
+  }
+ ]
+}

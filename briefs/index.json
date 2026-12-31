@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "generatedAt": "2026-12-30T22:55:27.808107Z",
+ "generatedAt": "2026-12-31T07:12:19.129189Z",
  "briefs": {
   "thu-ml/tianshou#1057": {
    "status": "ok",
@@ -279,14 +279,14 @@
    }
   },
   "meshery/meshery#4777": {
-   "status": "ok",
+   "status": "failed",
    "promptVersion": "brief-1.1.0",
    "commitSha": "c59faa905a4e0f0c41bae1174df0a8e40d7be03f",
    "issueUpdatedAt": "2026-12-27T10:01:02Z",
-   "createdAt": "2026-12-29T13:13:52.764388Z",
+   "createdAt": "2026-12-31T07:03:15.877346Z",
    "path": "meshery__meshery/4777.json",
-   "reason": null,
-   "attempts": 0,
+   "reason": "invalid: cites lines it was not shown in mesheryctl/internal/cli/root/system/start.go",
+   "attempts": 1,
    "blobs": {
     "mesheryctl/internal/cli/root/system/start.go": "36a17af48f5e07f5a00cb6b3dbde33b5cd17b4c5",
     "mesheryctl/internal/cli/root/system/uninstall.go": "b8fc8967cfb2c08810ee0d6b4c14921c12cb19ae"
@@ -1256,6 +1256,199 @@
     "pkg/core/manager/ai/prompt.go": "a731c8490520c996a669d9670d11faad02b5a9b7",
     "pkg/core/manager/insight/util.go": "72a716ca23ac353eef06da248e5a87659be89b3b"
    }
+  },
+  "meshery/meshery#8751": {
+   "status": "ok",
+   "promptVersion": "brief-1.1.0",
+   "commitSha": "98a634da56e298e0539a05e19de160e69ec90ead",
+   "issueUpdatedAt": "2026-12-27T09:33:47Z",
+   "createdAt": "2026-12-31T07:04:00.950278Z",
+   "path": "meshery__meshery/8751.json",
+   "reason": null,
+   "attempts": 0,
+   "blobs": {
+    "ui/components/layout/Navigator/NavigatorExtension.tsx": "39bb55e703ca00f111211f08ccddf10057b5c444",
+    "ui/components/layout/Navigator/Navigator.tsx": "5d2dda0fefaf60ae62de8b023baa15550c888084"
+   }
+  },
+  "meshery/meshery#8758": {
+   "status": "ok",
+   "promptVersion": "brief-1.1.0",
+   "commitSha": "98a634da56e298e0539a05e19de160e69ec90ead",
+   "issueUpdatedAt": "2026-12-27T09:33:36Z",
+   "createdAt": "2026-12-31T07:04:43.492729Z",
+   "path": "meshery__meshery/8758.json",
+   "reason": null,
+   "attempts": 0,
+   "blobs": {
+    "ui/components/designs/configurator/MeshModel/NodeIcon.tsx": "2c760eb33b70620cb626414e5b8416a99f503ab3"
+   }
+  },
+  "Dpro-at/Girru#309": {
+   "status": "ok",
+   "promptVersion": "brief-1.1.0",
+   "commitSha": "edfcfd40cc4547e6cb665831db2c77641459b461",
+   "issueUpdatedAt": "2026-12-30T10:57:17Z",
+   "createdAt": "2026-12-31T07:04:59.452400Z",
+   "path": "Dpro-at__Girru/309.json",
+   "reason": null,
+   "attempts": 0,
+   "blobs": {
+    "packages/core-ui/src/i18n.tsx": "1af61229bcbcfd0d236c638f674f64c051a00024",
+    "scripts/i18n/check.cjs": "52fe2cfbb971e0752040881cb14f140b3da6b8ea",
+    "packages/core-ui/scripts/i18n-check.cjs": "e4eb4f9df43f471cc05b10ccc8a0694075533ef6"
+   }
+  },
+  "Dpro-at/Girru#325": {
+   "status": "ok",
+   "promptVersion": "brief-1.1.0",
+   "commitSha": "edfcfd40cc4547e6cb665831db2c77641459b461",
+   "issueUpdatedAt": "2026-12-30T10:31:53Z",
+   "createdAt": "2026-12-31T07:05:03.303393Z",
+   "path": "Dpro-at__Girru/325.json",
+   "reason": null,
+   "attempts": 0,
+   "blobs": {
+    "packages/core-ui/scripts/i18n-check.cjs": "e4eb4f9df43f471cc05b10ccc8a0694075533ef6",
+    "scripts/i18n/check.cjs": "52fe2cfbb971e0752040881cb14f140b3da6b8ea"
+   }
+  },
+  "Dpro-at/Girru#455": {
+   "status": "ok",
+   "promptVersion": "brief-1.1.0",
+   "commitSha": "edfcfd40cc4547e6cb665831db2c77641459b461",
+   "issueUpdatedAt": "2026-12-27T06:19:03Z",
+   "createdAt": "2026-12-31T07:05:07.452517Z",
+   "path": "Dpro-at__Girru/455.json",
+   "reason": null,
+   "attempts": 0,
+   "blobs": {
+    "scripts/i18n/agent-tasks.cjs": "e0ff1010f55e23fe0eb0cb41859e32489e0d9f13",
+    "scripts/i18n/check.cjs": "52fe2cfbb971e0752040881cb14f140b3da6b8ea"
+   }
+  },
+  "commons-app/apps-android-commons#5386": {
+   "status": "failed",
+   "promptVersion": "brief-1.1.0",
+   "commitSha": "25535afa79944c017450b7abadb8258cad0745d4",
+   "issueUpdatedAt": "2025-11-05T15:55:06Z",
+   "createdAt": "2026-12-31T07:05:19.776779Z",
+   "path": null,
+   "reason": "invalid: schema: 2 problem(s)",
+   "attempts": 1,
+   "blobs": {}
+  },
+  "commons-app/apps-android-commons#2874": {
+   "status": "ok",
+   "promptVersion": "brief-1.1.0",
+   "commitSha": "25535afa79944c017450b7abadb8258cad0745d4",
+   "issueUpdatedAt": "2025-10-16T17:21:22Z",
+   "createdAt": "2026-12-31T07:05:20.968472Z",
+   "path": "commons-app__apps-android-commons/2874.json",
+   "reason": null,
+   "attempts": 0,
+   "blobs": {
+    "app/src/main/java/fr/free/nrw/commons/review/ReviewController.kt": "3bb7dc2e8c75810df772494f8ae19906ed4a4c4a"
+   }
+  },
+  "commons-app/apps-android-commons#6276": {
+   "status": "ok",
+   "promptVersion": "brief-1.1.0",
+   "commitSha": "25535afa79944c017450b7abadb8258cad0745d4",
+   "issueUpdatedAt": "2025-10-08T14:23:15Z",
+   "createdAt": "2026-12-31T07:06:06.668117Z",
+   "path": "commons-app__apps-android-commons/6276.json",
+   "reason": null,
+   "attempts": 0,
+   "blobs": {
+    "app/src/main/java/fr/free/nrw/commons/explore/map/ExploreMapViewportHelper.kt": "9eccebae7e33da69d9ea2fbdafce764e011429fa",
+    "app/src/main/java/fr/free/nrw/commons/explore/map/ExploreMapPresenter.kt": "9daf0a65b0a78336318022218e1352d8e450654f",
+    "app/src/main/java/fr/free/nrw/commons/nearby/fragments/NearbyParentFragment.kt": "9ca1905e7b8c4384cfd45ee6938791e4d7526f79"
+   }
+  },
+  "msoedov/agentic_security#761": {
+   "status": "ok",
+   "promptVersion": "brief-1.1.0",
+   "commitSha": "ddbe4e7e5d3a8854a7bd3422863485748970a4e5",
+   "issueUpdatedAt": "2026-12-26T12:46:51Z",
+   "createdAt": "2026-12-31T07:06:53.700558Z",
+   "path": "msoedov__agentic_security/761.json",
+   "reason": null,
+   "attempts": 0,
+   "blobs": {
+    "agentic_security/routes/agent.py": "40a9ebd8962403128fac920bcb3d20654d4b539a",
+    "agentic_security/toolkit/scans.py": "c50fa92bdf6e45cceb7a57e8dc76737ee6935c65",
+    "agentic_security/toolkit/controls.py": "85adca3cc9b1ffb1dbea2a3d30306e3be191282d"
+   }
+  },
+  "msoedov/agentic_security#755": {
+   "status": "ok",
+   "promptVersion": "brief-1.1.0",
+   "commitSha": "ddbe4e7e5d3a8854a7bd3422863485748970a4e5",
+   "issueUpdatedAt": "2026-12-26T12:46:42Z",
+   "createdAt": "2026-12-31T07:07:42.071624Z",
+   "path": "msoedov__agentic_security/755.json",
+   "reason": null,
+   "attempts": 0,
+   "blobs": {
+    "agentic_security/poisoned_resource/submit.py": "04f7d9187739413dbaba8eabba22bc9a3de326bb",
+    "agentic_security/poisoned_resource/routes.py": "439c6e4b63875bc78bf6380c02b22e7cf5ea9277",
+    "agentic_security/poisoned_resource/store.py": "4819fff9f0ebb74e7f99478465d0f3dbffe5228d"
+   }
+  },
+  "msoedov/agentic_security#754": {
+   "status": "ok",
+   "promptVersion": "brief-1.1.0",
+   "commitSha": "ddbe4e7e5d3a8854a7bd3422863485748970a4e5",
+   "issueUpdatedAt": "2026-12-26T12:46:40Z",
+   "createdAt": "2026-12-31T07:08:25.280353Z",
+   "path": "msoedov__agentic_security/754.json",
+   "reason": null,
+   "attempts": 0,
+   "blobs": {
+    "agentic_security/probe_data/image_generator.py": "85da449f3a47126c236461cb6a20649c339b387f"
+   }
+  },
+  "microsoft/FLAML#20": {
+   "status": "ok",
+   "promptVersion": "brief-1.1.0",
+   "commitSha": "f1395741b240422da5792660051b4bac93113c03",
+   "issueUpdatedAt": "2023-01-10T23:38:06Z",
+   "createdAt": "2026-12-31T07:09:04.925548Z",
+   "path": "microsoft__FLAML/20.json",
+   "reason": null,
+   "attempts": 0,
+   "blobs": {
+    "flaml/automl/model.py": "78ac589308281851285724b8686441d274ab8701",
+    "flaml/automl/pipeline.py": "4d3a2108af5f87ba7b610c4d843929c53633f410"
+   }
+  },
+  "microsoft/FLAML#634": {
+   "status": "ok",
+   "promptVersion": "brief-1.1.0",
+   "commitSha": "f1395741b240422da5792660051b4bac93113c03",
+   "issueUpdatedAt": "2022-07-14T22:38:29Z",
+   "createdAt": "2026-12-31T07:09:35.978510Z",
+   "path": "microsoft__FLAML/634.json",
+   "reason": null,
+   "attempts": 0,
+   "blobs": {
+    "website/docusaurus.config.js": "bfea688fdc20d09a7223994f73c4fd0f345086ff"
+   }
+  },
+  "microsoft/FLAML#550": {
+   "status": "ok",
+   "promptVersion": "brief-1.1.0",
+   "commitSha": "f1395741b240422da5792660051b4bac93113c03",
+   "issueUpdatedAt": "2022-06-03T19:30:30Z",
+   "createdAt": "2026-12-31T07:10:29.460080Z",
+   "path": "microsoft__FLAML/550.json",
+   "reason": null,
+   "attempts": 0,
+   "blobs": {
+    "flaml/automl/model.py": "78ac589308281851285724b8686441d274ab8701",
+    "flaml/automl/task/task.py": "87ff2a6f2477c720fe9298bdb1632eedc3afad16"
+   }
   }
  },
  "keyword": {
@@ -1317,26 +1510,6 @@
     "ui/components/layout/Navigator/Navigator.tsx": "5d2dda0fefaf60ae62de8b023baa15550c888084",
     "ui/components/dashboard/widgets/getting-started/data.tsx": "9e5121e33f406bb944be5d10b2f90d5c2fb4b867",
     "ui/pages/extensions.tsx": "d00691ad6c72348d2caf3ca12d80141465c70f62"
-   }
-  },
-  "meshery/meshery#8751": {
-   "path": "keyword/meshery__meshery/8751.json",
-   "commitSha": "c59faa905a4e0f0c41bae1174df0a8e40d7be03f",
-   "createdAt": "2026-12-29T13:21:34.181404Z",
-   "blobs": {
-    "mesheryctl/internal/cli/root/system/error.go": "f99f684d292869d01e7913a8731bff3a56c779f4",
-    "mesheryctl/pkg/utils/error.go": "4550fe1e6877322cf88314947bcc89fc7c6bdeb2",
-    "mesheryctl/pkg/utils/helpers.go": "9f298d7b12847c47d16eaac57681d52cb6066657"
-   }
-  },
-  "meshery/meshery#8758": {
-   "path": "keyword/meshery__meshery/8758.json",
-   "commitSha": "c59faa905a4e0f0c41bae1174df0a8e40d7be03f",
-   "createdAt": "2026-12-29T13:21:34.854891Z",
-   "blobs": {
-    "ui/pages/extensions.tsx": "d00691ad6c72348d2caf3ca12d80141465c70f62",
-    "mesheryctl/pkg/utils/platform.go": "44b61d9bd79d9c887159055608d16c2f99ffe970",
-    "ui/components/dashboard/widgets/getting-started/data.tsx": "9e5121e33f406bb944be5d10b2f90d5c2fb4b867"
    }
   },
   "meshery/meshery#8756": {
@@ -1541,22 +1714,22 @@
   },
   "meshery/meshery#13409": {
    "path": "keyword/meshery__meshery/13409.json",
-   "commitSha": "c59faa905a4e0f0c41bae1174df0a8e40d7be03f",
-   "createdAt": "2026-12-29T13:21:43.965373Z",
+   "commitSha": "98a634da56e298e0539a05e19de160e69ec90ead",
+   "createdAt": "2026-12-31T07:10:30.518184Z",
    "blobs": {
     "ui/components/layout/Navigator/Navigator.tsx": "5d2dda0fefaf60ae62de8b023baa15550c888084",
-    "mesheryctl/doc/doc.go": "07ff8a0026fdfa4683b192b57023d4effd2727ff",
+    "mesheryctl/doc/doc.go": "425340994be1a4b1f2a14ce3dc293e682c8d2ff1",
     "ui/components/dashboard/widgets/HelpCenterWidget.tsx": "b736e1fbbb959c3bb6138496225a394017fc72ac"
    }
   },
   "meshery/meshery#14234": {
    "path": "keyword/meshery__meshery/14234.json",
-   "commitSha": "503c023ed1f6d1ccffc31e048707b02200457c2f",
-   "createdAt": "2026-12-28T18:29:40.891062Z",
+   "commitSha": "98a634da56e298e0539a05e19de160e69ec90ead",
+   "createdAt": "2026-12-31T07:10:31.261278Z",
    "blobs": {
     "mesheryctl/internal/cli/root/system/doctor.go": "b0b49f29431629a7956d22000fd997da417c9f88",
     "ui/components/shared/Modal/InfoModal.tsx": "7318aa9b360c77c6b3dc83e63496141e35cbd4d9",
-    "mesheryctl/doc/doc.go": "07ff8a0026fdfa4683b192b57023d4effd2727ff"
+    "mesheryctl/doc/doc.go": "425340994be1a4b1f2a14ce3dc293e682c8d2ff1"
    }
   },
   "meshery/meshery#14206": {
@@ -1719,16 +1892,6 @@
     "flaml/tune/searcher/variant_generator.py": "766d83023005db7e02453a3eef03a4703ad4bea1"
    }
   },
-  "microsoft/FLAML#20": {
-   "path": "keyword/microsoft__FLAML/20.json",
-   "commitSha": "91a79fa3a4243fabb9e7fbe84796298b5c677887",
-   "createdAt": "2026-12-30T07:16:05.633768Z",
-   "blobs": {
-    "flaml/automl/model.py": "6ea356412018142705e47ec802c01e5573520331",
-    "flaml/fabric/mlflow.py": "10c80a0202bdc55f5a92d9588272bb90c7c75dee",
-    "flaml/automl/task/task.py": "87ff2a6f2477c720fe9298bdb1632eedc3afad16"
-   }
-  },
   "microsoft/FLAML#840": {
    "path": "keyword/microsoft__FLAML/840.json",
    "commitSha": "91a79fa3a4243fabb9e7fbe84796298b5c677887",
@@ -1739,34 +1902,14 @@
     "flaml/automl/model.py": "6ea356412018142705e47ec802c01e5573520331"
    }
   },
-  "microsoft/FLAML#634": {
-   "path": "keyword/microsoft__FLAML/634.json",
-   "commitSha": "91a79fa3a4243fabb9e7fbe84796298b5c677887",
-   "createdAt": "2026-12-30T07:16:05.903959Z",
-   "blobs": {
-    "website/docusaurus.config.js": "bfea688fdc20d09a7223994f73c4fd0f345086ff",
-    "flaml/tune/searcher/suggestion.py": "c0f0b03aa394c9b803fc016745c8fa3210f0be77",
-    "flaml/tune/spark/utils.py": "e9c8e63a0a7f495a188edeb409e4b72297057446"
-   }
-  },
-  "microsoft/FLAML#550": {
-   "path": "keyword/microsoft__FLAML/550.json",
-   "commitSha": "91a79fa3a4243fabb9e7fbe84796298b5c677887",
-   "createdAt": "2026-12-30T07:16:06.050681Z",
-   "blobs": {
-    "flaml/automl/model.py": "6ea356412018142705e47ec802c01e5573520331",
-    "flaml/fabric/mlflow.py": "10c80a0202bdc55f5a92d9588272bb90c7c75dee",
-    "flaml/automl/contrib/sefr.py": "314a95b751b01cf712579b4a3d516e8e29449c36"
-   }
-  },
   "microsoft/FLAML#355": {
    "path": "keyword/microsoft__FLAML/355.json",
-   "commitSha": "59dcc0f71fe0268978c3478f9d61db8e697f24bd",
-   "createdAt": "2026-12-30T22:52:07.108402Z",
+   "commitSha": "f1395741b240422da5792660051b4bac93113c03",
+   "createdAt": "2026-12-31T07:10:34.141576Z",
    "blobs": {
     "flaml/automl/contrib/sefr.py": "314a95b751b01cf712579b4a3d516e8e29449c36",
-    "flaml/automl/model.py": "6ea356412018142705e47ec802c01e5573520331",
-    "flaml/automl/ml.py": "aa60f9f8fdef8e4de7d0acb7cba71b03dd250fe8"
+    "flaml/automl/model.py": "78ac589308281851285724b8686441d274ab8701",
+    "flaml/automl/ml.py": "339d1cb659bb337580316e9303816917f7e4f1d5"
    }
   },
   "commons-app/apps-android-commons#2852": {
@@ -1789,16 +1932,6 @@
     "app/src/main/java/fr/free/nrw/commons/nearby/PageEditHelper.java": "e59fc41e4927263bbce2f7f66bedc15119cbe7a1"
    }
   },
-  "commons-app/apps-android-commons#2874": {
-   "path": "keyword/commons-app__apps-android-commons/2874.json",
-   "commitSha": "f3ed4c11e9ca6c783922df5018cd7b24d1bb11b2",
-   "createdAt": "2026-12-28T18:30:28.954990Z",
-   "blobs": {
-    "app/src/main/java/fr/free/nrw/commons/nearby/presenter/QueryServiceThrottle.kt": "a789de91fa0eaf3089ba291792f431ed30834794",
-    "app/src/main/java/fr/free/nrw/commons/delete/SpeedyDeletionHelper.kt": "49aa9d0162dd8214e4b6c19aa16260fe681c191d",
-    "app/src/main/java/fr/free/nrw/commons/wikidata/model/page/Namespace.kt": "ff759c4ccc44345a87912d5a02639a846cfc388b"
-   }
-  },
   "commons-app/apps-android-commons#6351": {
    "path": "keyword/commons-app__apps-android-commons/6351.json",
    "commitSha": "f3ed4c11e9ca6c783922df5018cd7b24d1bb11b2",
@@ -1809,24 +1942,14 @@
     "app/src/main/java/fr/free/nrw/commons/contributions/MainActivity.kt": "b4765c49684458e43f463944b3df612d025ebb82"
    }
   },
-  "commons-app/apps-android-commons#6276": {
-   "path": "keyword/commons-app__apps-android-commons/6276.json",
-   "commitSha": "f3ed4c11e9ca6c783922df5018cd7b24d1bb11b2",
-   "createdAt": "2026-12-28T18:30:29.752779Z",
-   "blobs": {
-    "app/src/main/java/fr/free/nrw/commons/explore/map/ExploreMapViewportHelper.kt": "9eccebae7e33da69d9ea2fbdafce764e011429fa",
-    "app/src/main/java/fr/free/nrw/commons/nearby/fragments/NearbyParentFragment.kt": "9ca1905e7b8c4384cfd45ee6938791e4d7526f79",
-    "app/src/main/java/fr/free/nrw/commons/explore/map/ExploreMapMarkerOverlayHelper.kt": "af2dffe28abd50c658b921d6538697881a7bfd5c"
-   }
-  },
   "commons-app/apps-android-commons#778": {
    "path": "keyword/commons-app__apps-android-commons/778.json",
-   "commitSha": "f3ed4c11e9ca6c783922df5018cd7b24d1bb11b2",
-   "createdAt": "2026-12-28T18:30:30.014218Z",
+   "commitSha": "25535afa79944c017450b7abadb8258cad0745d4",
+   "createdAt": "2026-12-31T07:10:33.799849Z",
    "blobs": {
     "app/src/main/java/fr/free/nrw/commons/media/zoomControllers/zoomable/DefaultZoomableController.kt": "296d93d1cced62df22fc97abaf0f865c8bc91f7f",
     "app/src/main/java/fr/free/nrw/commons/nearby/presenter/NearbyPlaceDetailsLoader.kt": "ecfb137eb5f976381459ff45f9f3f5e5f540cf8f",
-    "app/src/main/java/fr/free/nrw/commons/utils/ImageUtils.kt": "4a087f049b498fbb2170b03c071bc6162b190f65"
+    "app/src/main/java/fr/free/nrw/commons/utils/ImageUtils.kt": "891bde0f1f1e1e1ffab6027f96324343f60d779f"
    }
   },
   "commons-app/apps-android-commons#4895": {
@@ -1847,16 +1970,6 @@
     "app/src/main/java/fr/free/nrw/commons/nearby/presenter/NearbyPlaceDetailsLoader.kt": "ecfb137eb5f976381459ff45f9f3f5e5f540cf8f",
     "app/src/main/java/fr/free/nrw/commons/upload/UploadInputController.kt": "30657ca0ee17751f2abc4b096a7005a95b555399",
     "app/src/main/java/fr/free/nrw/commons/actions/PageEditInterface.kt": "4d12b43e19f364edbffe1bbc3e2b59041cb09894"
-   }
-  },
-  "Dpro-at/Girru#455": {
-   "path": "keyword/Dpro-at__Girru/455.json",
-   "commitSha": "b3cb13ea1991e3a842ee847e6de7ea7547a1097b",
-   "createdAt": "2026-12-30T22:51:29.607509Z",
-   "blobs": {
-    "packages/mcp-server/src/tools.ts": "1732f7c8f2daf503697d49f12159a3e460af4976",
-    "scripts/i18n/agent-tasks.cjs": "e0ff1010f55e23fe0eb0cb41859e32489e0d9f13",
-    "scripts/i18n/check.cjs": "52fe2cfbb971e0752040881cb14f140b3da6b8ea"
    }
   },
   "Dpro-at/Girru#454": {
@@ -2109,23 +2222,13 @@
     "packages/core-ui/src/i18n.tsx": "1af61229bcbcfd0d236c638f674f64c051a00024"
    }
   },
-  "Dpro-at/Girru#309": {
-   "path": "keyword/Dpro-at__Girru/309.json",
-   "commitSha": "9b162c09d253a2737ad054449c02a6b1460505d9",
-   "createdAt": "2026-12-28T18:31:42.062497Z",
-   "blobs": {
-    "packages/core-ui/scripts/i18n-check.cjs": "e4eb4f9df43f471cc05b10ccc8a0694075533ef6",
-    "packages/core-ui/src/i18n.tsx": "1af61229bcbcfd0d236c638f674f64c051a00024",
-    "scripts/i18n/agent-tasks.cjs": "e0ff1010f55e23fe0eb0cb41859e32489e0d9f13"
-   }
-  },
   "Dpro-at/Girru#299": {
    "path": "keyword/Dpro-at__Girru/299.json",
-   "commitSha": "b3cb13ea1991e3a842ee847e6de7ea7547a1097b",
-   "createdAt": "2026-12-30T22:52:05.334324Z",
+   "commitSha": "edfcfd40cc4547e6cb665831db2c77641459b461",
+   "createdAt": "2026-12-31T07:10:33.298664Z",
    "blobs": {
     "packages/mcp-server/src/tools.ts": "1732f7c8f2daf503697d49f12159a3e460af4976",
-    "packages/backend/src/api/routes/chat-conversations.ts": "ff1edb486621d59797d347e10eb6d2c1df3128f6",
+    "packages/backend/src/api/routes/chat-conversations.ts": "7babf4387f667a07778b95c198109753d5df7d31",
     "scripts/i18n/find-hardcoded.cjs": "8ca9dd236f797305b141017041242f80d8340e24"
    }
   },
@@ -2137,16 +2240,6 @@
     "agentic_security/__main__.py": "900919043cdb0df8f03325cc3e403b61bca99016",
     "scripts/publish_wiki.py": "e0a963afc4a4bad014595160cf49804b842826e8",
     "agentic_security/toolkit/catalog.py": "20a56a30cb9db5550302cbf6fe49a0fdce6ff918"
-   }
-  },
-  "msoedov/agentic_security#761": {
-   "path": "keyword/msoedov__agentic_security/761.json",
-   "commitSha": "ddbe4e7e5d3a8854a7bd3422863485748970a4e5",
-   "createdAt": "2026-12-30T17:49:26.917851Z",
-   "blobs": {
-    "agentic_security/__main__.py": "900919043cdb0df8f03325cc3e403b61bca99016",
-    "agentic_security/toolkit/scans.py": "c50fa92bdf6e45cceb7a57e8dc76737ee6935c65",
-    "agentic_security/routes/agent.py": "40a9ebd8962403128fac920bcb3d20654d4b539a"
    }
   },
   "msoedov/agentic_security#760": {
@@ -2167,26 +2260,6 @@
     "agentic_security/routes/agent.py": "40a9ebd8962403128fac920bcb3d20654d4b539a",
     "agentic_security_harness/evals/targets.py": "fba70db49641951054bff534f64c64bdff1647c0",
     "agentic_security/toolkit/scans.py": "c50fa92bdf6e45cceb7a57e8dc76737ee6935c65"
-   }
-  },
-  "msoedov/agentic_security#755": {
-   "path": "keyword/msoedov__agentic_security/755.json",
-   "commitSha": "ddbe4e7e5d3a8854a7bd3422863485748970a4e5",
-   "createdAt": "2026-12-30T17:49:27.023235Z",
-   "blobs": {
-    "agentic_security/poisoned_resource/pages.py": "71ffcc4ec4ee1c018d6f624ecaed28934a3513c8",
-    "agentic_security/poisoned_resource/datasets.py": "0bf228dc727677704ba17064a167bff0556ed3be",
-    "agentic_security/__main__.py": "900919043cdb0df8f03325cc3e403b61bca99016"
-   }
-  },
-  "msoedov/agentic_security#754": {
-   "path": "keyword/msoedov__agentic_security/754.json",
-   "commitSha": "3b1458b36ceb62123f85806c4ad29cc004e3cee1",
-   "createdAt": "2026-12-29T22:56:52.162987Z",
-   "blobs": {
-    "agentic_security/http_spec.py": "33f20b39b1198889a57b30a08436f872e9f5ad17",
-    "agentic_security/probe_data/image_generator.py": "85da449f3a47126c236461cb6a20649c339b387f",
-    "agentic_security/toolkit/catalog.py": "20a56a30cb9db5550302cbf6fe49a0fdce6ff918"
    }
   },
   "msoedov/agentic_security#752": {
@@ -2511,12 +2584,12 @@
   },
   "awslabs/cli-agent-orchestrator#643": {
    "path": "keyword/awslabs__cli-agent-orchestrator/643.json",
-   "commitSha": "758ebfd0ab0f442a3056070c6fde551af0abbfd2",
-   "createdAt": "2026-12-30T07:16:11.506337Z",
+   "commitSha": "bfd0cd6385e354726496d9da06f05fad6a0b9993",
+   "createdAt": "2026-12-31T07:10:39.407980Z",
    "blobs": {
     "docusaurus/docusaurus.config.ts": "f3ac62e742e204a242609a3d2bf3ac30f75fba60",
-    "scripts/build_agent_plugin.py": "1d14cbce7a829c06eb578d70c33615e9dfe95549",
-    "src/cli_agent_orchestrator/constants.py": "e85322acab141e19a93c1fb45da43d66d4e88351"
+    "scripts/build_agent_plugin.py": "bc2e6451f757b9ff11e1b1dba6665344f97bbc00",
+    "src/cli_agent_orchestrator/constants.py": "ac705cd0412f094b1dc8c782116dab00836a0cb5"
    }
   },
   "awslabs/cli-agent-orchestrator#1305": {
@@ -2541,31 +2614,31 @@
   },
   "awslabs/cli-agent-orchestrator#722": {
    "path": "keyword/awslabs__cli-agent-orchestrator/722.json",
-   "commitSha": "758ebfd0ab0f442a3056070c6fde551af0abbfd2",
-   "createdAt": "2026-12-30T07:16:13.426731Z",
+   "commitSha": "bfd0cd6385e354726496d9da06f05fad6a0b9993",
+   "createdAt": "2026-12-31T07:10:40.245389Z",
    "blobs": {
-    "src/cli_agent_orchestrator/constants.py": "e85322acab141e19a93c1fb45da43d66d4e88351",
     "tui/src/server.rs": "15ad6cecdf5cd76d19d903b13859c2dada0bc90b",
-    "src/cli_agent_orchestrator/cli/commands/memory.py": "5fec2de1a154a555cb6136b6997ef75dd3b2adbb"
+    "src/cli_agent_orchestrator/constants.py": "ac705cd0412f094b1dc8c782116dab00836a0cb5",
+    "src/cli_agent_orchestrator/cli/commands/memory.py": "512a3aa8dc4c5a3a6d44dacf458f20e249735c91"
    }
   },
   "awslabs/cli-agent-orchestrator#1494": {
    "path": "keyword/awslabs__cli-agent-orchestrator/1494.json",
-   "commitSha": "758ebfd0ab0f442a3056070c6fde551af0abbfd2",
-   "createdAt": "2026-12-30T07:16:10.568375Z",
+   "commitSha": "bfd0cd6385e354726496d9da06f05fad6a0b9993",
+   "createdAt": "2026-12-31T07:10:38.594610Z",
    "blobs": {
-    "src/cli_agent_orchestrator/constants.py": "e85322acab141e19a93c1fb45da43d66d4e88351",
+    "src/cli_agent_orchestrator/constants.py": "ac705cd0412f094b1dc8c782116dab00836a0cb5",
     "src/cli_agent_orchestrator/providers/base.py": "d41cc606ff5936460c5e9d51b2a72ab03875d340",
-    "src/cli_agent_orchestrator/services/inbox_service.py": "383bddef090c9b68ca2734cc00d152e6d5949740"
+    "src/cli_agent_orchestrator/services/inbox_service.py": "f71e458a52eeaa2048fd60fa10db980a5a1809eb"
    }
   },
   "awslabs/cli-agent-orchestrator#1261": {
    "path": "keyword/awslabs__cli-agent-orchestrator/1261.json",
-   "commitSha": "e40a70b9648b83728cf72aba3374203431cd4d0d",
-   "createdAt": "2026-12-28T18:32:03.041318Z",
+   "commitSha": "bfd0cd6385e354726496d9da06f05fad6a0b9993",
+   "createdAt": "2026-12-31T07:10:41.090855Z",
    "blobs": {
-    "src/cli_agent_orchestrator/utils/orchestration.py": "d6066f775d0cc8309aecddaca3b8f5b6055f48aa",
-    "src/cli_agent_orchestrator/providers/claude_code.py": "b9adc9bbc1e2edb56e4de4606d6d930676439bc0",
+    "src/cli_agent_orchestrator/utils/orchestration.py": "ad4abec0b1e84363ab381a44d668a70b718a6ebc",
+    "src/cli_agent_orchestrator/providers/claude_code.py": "22c19bf208b6b1f18e5a51595d2cbff9fc2ca6d0",
     "src/cli_agent_orchestrator/services/agent_step.py": "f4683ae804a9ce76bdd502f4302517f98a8dcfa9"
    }
   },
@@ -2721,12 +2794,12 @@
   },
   "study8677/repobrain#278": {
    "path": "keyword/study8677__repobrain/278.json",
-   "commitSha": "59e83771909024ed52dfc4ef5ca147ad1901b374",
-   "createdAt": "2026-12-28T18:32:08.551388Z",
+   "commitSha": "5bd0ef47d404c6105da0303a9326d51b2ea013ca",
+   "createdAt": "2026-12-31T07:10:42.286066Z",
    "blobs": {
-    "cli/src/rb_cli/cli.py": "dc7ae3763b84bab2fe2b39376d3d7670aeb2e9c9",
-    "benchmarks/living-rules/run_benchmark.py": "e8f894c7a55fae1987173d1135454b1941f81fd3",
-    "engine/repobrain_engine/config.py": "b0c9889d3fb91354572b95c29917b4f969a1944d"
+    "cli/src/rb_cli/cli.py": "7ff9c83162d8ca454a8135e58b316de15d3f4205",
+    "engine/repobrain_engine/hub/mcp_server.py": "209eb6734e2ebf25fccb9b8cd5844b6ac4279455",
+    "benchmarks/living-rules/run_benchmark.py": "e8f894c7a55fae1987173d1135454b1941f81fd3"
    }
   },
   "study8677/repobrain#460": {
@@ -2741,12 +2814,12 @@
   },
   "study8677/repobrain#467": {
    "path": "keyword/study8677__repobrain/467.json",
-   "commitSha": "7e73593b86c4532877904141a142f97d0643e078",
-   "createdAt": "2026-12-30T07:16:14.734032Z",
+   "commitSha": "5bd0ef47d404c6105da0303a9326d51b2ea013ca",
+   "createdAt": "2026-12-31T07:10:42.391086Z",
    "blobs": {
-    "engine/repobrain_engine/hub/mcp_server.py": "adca9a17606421f56679468b3b6fc58d8887a790",
-    "engine/repobrain_engine/hub/context_index.py": "6845d450cb46b6a485c2cf208929227f6c979bc8",
-    "engine/repobrain_engine/hub/context_pipeline.py": "164be1d11c69b073db7f312bc2fecbc8d7c15fc2"
+    "engine/repobrain_engine/hub/mcp_server.py": "209eb6734e2ebf25fccb9b8cd5844b6ac4279455",
+    "engine/repobrain_engine/hub/failure_signals.py": "3c67bb76a507278863f73f4b5199e99d33bf9cd1",
+    "engine/repobrain_engine/hub/context_index.py": "6845d450cb46b6a485c2cf208929227f6c979bc8"
    }
   },
   "study8677/repobrain#456": {
@@ -2781,12 +2854,12 @@
   },
   "study8677/repobrain#427": {
    "path": "keyword/study8677__repobrain/427.json",
-   "commitSha": "59e83771909024ed52dfc4ef5ca147ad1901b374",
-   "createdAt": "2026-12-28T18:32:09.242448Z",
+   "commitSha": "5bd0ef47d404c6105da0303a9326d51b2ea013ca",
+   "createdAt": "2026-12-31T07:10:42.170219Z",
    "blobs": {
     "benchmarks/living-rules/run_benchmark.py": "e8f894c7a55fae1987173d1135454b1941f81fd3",
-    "cli/src/rb_cli/cli.py": "dc7ae3763b84bab2fe2b39376d3d7670aeb2e9c9",
-    "engine/repobrain_engine/hub/mcp_server.py": "adca9a17606421f56679468b3b6fc58d8887a790"
+    "cli/src/rb_cli/cli.py": "7ff9c83162d8ca454a8135e58b316de15d3f4205",
+    "engine/repobrain_engine/hub/mcp_server.py": "209eb6734e2ebf25fccb9b8cd5844b6ac4279455"
    }
   },
   "study8677/repobrain#311": {
@@ -2811,11 +2884,11 @@
   },
   "study8677/repobrain#129": {
    "path": "keyword/study8677__repobrain/129.json",
-   "commitSha": "80aa966727a1acc63437a3ef1bb21d50490de0d4",
-   "createdAt": "2026-12-29T13:22:10.270858Z",
+   "commitSha": "5bd0ef47d404c6105da0303a9326d51b2ea013ca",
+   "createdAt": "2026-12-31T07:10:42.501841Z",
    "blobs": {
     "engine/repobrain_engine/hub/module_grouping.py": "5ed44de68e6b602abcae8eb294e25d3c2305b69d",
-    "cli/src/rb_cli/cli.py": "dc7ae3763b84bab2fe2b39376d3d7670aeb2e9c9",
+    "cli/src/rb_cli/cli.py": "7ff9c83162d8ca454a8135e58b316de15d3f4205",
     "engine/repobrain_engine/hub/agents.py": "a468933b98a806357aefdb20d35a9a6f381344d4"
    }
   },
@@ -3331,12 +3404,12 @@
   },
   "tlaplus/tlaplus#182": {
    "path": "keyword/tlaplus__tlaplus/182.json",
-   "commitSha": "52a6ba2d8259ab43c365cc525d4f36e4da2986c9",
-   "createdAt": "2026-12-28T18:32:47.886919Z",
+   "commitSha": "209da27a13060a651238403573b68ee32f2cd952",
+   "createdAt": "2026-12-31T07:10:48.195714Z",
    "blobs": {
     "toolbox/org.lamport.tla.toolbox.editor.basic/src/org/lamport/tla/toolbox/editor/basic/pcal/IPCalReservedWords.java": "d54ff40eed61b0df7bc222d232271b01c621f64d",
-    "tlatools/org.lamport.tlatools/src/pcal/trans.java": "238f6e02ac38200f33853626a0405c8ff8ad22e3",
-    "tlatools/org.lamport.tlatools/src/pcal/Tokenize.java": "91147bc25e3563c82ac1742b6c71f91ca50d57c1"
+    "tlatools/org.lamport.tlatools/src/pcal/Tokenize.java": "91147bc25e3563c82ac1742b6c71f91ca50d57c1",
+    "tlatools/org.lamport.tlatools/src/pcal/trans.java": "624aeed327314c7b56af48e7f07b5de5204e6e3c"
    }
   },
   "tlaplus/tlaplus#784": {
@@ -3381,10 +3454,10 @@
   },
   "tlaplus/tlaplus#845": {
    "path": "keyword/tlaplus__tlaplus/845.json",
-   "commitSha": "52a6ba2d8259ab43c365cc525d4f36e4da2986c9",
-   "createdAt": "2026-12-28T18:32:51.710182Z",
+   "commitSha": "209da27a13060a651238403573b68ee32f2cd952",
+   "createdAt": "2026-12-31T07:10:48.891493Z",
    "blobs": {
-    "tlatools/org.lamport.tlatools/src/pcal/trans.java": "238f6e02ac38200f33853626a0405c8ff8ad22e3",
+    "tlatools/org.lamport.tlatools/src/pcal/trans.java": "624aeed327314c7b56af48e7f07b5de5204e6e3c",
     "tlatools/org.lamport.tlatools/src/pcal/PcalTLAGen.java": "658b6ae24d2ab394bfc52602989e81953e261a64",
     "tlatools/org.lamport.tlatools/src/pcal/Tokenize.java": "91147bc25e3563c82ac1742b6c71f91ca50d57c1"
    }
@@ -3441,11 +3514,11 @@
   },
   "tlaplus/tlaplus#619": {
    "path": "keyword/tlaplus__tlaplus/619.json",
-   "commitSha": "52a6ba2d8259ab43c365cc525d4f36e4da2986c9",
-   "createdAt": "2026-12-28T18:32:56.276112Z",
+   "commitSha": "209da27a13060a651238403573b68ee32f2cd952",
+   "createdAt": "2026-12-31T07:10:49.577946Z",
    "blobs": {
-    "tlatools/org.lamport.tlatools/src/pcal/trans.java": "238f6e02ac38200f33853626a0405c8ff8ad22e3",
     "tlatools/org.lamport.tlatools/src/tla2sany/semantic/OpDefNode.java": "a81b58fbb1d90f2315395b3f81ce34610a942445",
+    "tlatools/org.lamport.tlatools/src/pcal/trans.java": "624aeed327314c7b56af48e7f07b5de5204e6e3c",
     "tlatools/org.lamport.tlatools/src/tla2sany/semantic/LevelNode.java": "b4e26f2d35fdadcc83c21a4a65f732e73621614b"
    }
   },
@@ -3491,11 +3564,11 @@
   },
   "tlaplus/tlaplus#1035": {
    "path": "keyword/tlaplus__tlaplus/1035.json",
-   "commitSha": "52a6ba2d8259ab43c365cc525d4f36e4da2986c9",
-   "createdAt": "2026-12-28T18:33:00.105597Z",
+   "commitSha": "209da27a13060a651238403573b68ee32f2cd952",
+   "createdAt": "2026-12-31T07:10:50.270967Z",
    "blobs": {
     "toolbox/org.lamport.tla.toolbox.jclouds/src/org/lamport/tla/toolbox/jcloud/CloudDistributedTLCJob.java": "bbcebb48fce1c35027a2494dc7c81dbd27753c58",
-    "tlatools/org.lamport.tlatools/src/pcal/trans.java": "238f6e02ac38200f33853626a0405c8ff8ad22e3",
+    "tlatools/org.lamport.tlatools/src/pcal/trans.java": "624aeed327314c7b56af48e7f07b5de5204e6e3c",
     "tlatools/org.lamport.tlatools/src/tlc2/output/MP.java": "c5585aebbd7eacc4a2f619d75b1f9a2713e67600"
    }
   },
@@ -3521,10 +3594,10 @@
   },
   "tlaplus/tlaplus#613": {
    "path": "keyword/tlaplus__tlaplus/613.json",
-   "commitSha": "52a6ba2d8259ab43c365cc525d4f36e4da2986c9",
-   "createdAt": "2026-12-28T18:33:02.414060Z",
+   "commitSha": "209da27a13060a651238403573b68ee32f2cd952",
+   "createdAt": "2026-12-31T07:10:50.947681Z",
    "blobs": {
-    "tlatools/org.lamport.tlatools/src/pcal/trans.java": "238f6e02ac38200f33853626a0405c8ff8ad22e3",
+    "tlatools/org.lamport.tlatools/src/pcal/trans.java": "624aeed327314c7b56af48e7f07b5de5204e6e3c",
     "toolbox/org.lamport.tla.toolbox.editor.basic/src/org/lamport/tla/toolbox/editor/basic/pcal/IPCalReservedWords.java": "d54ff40eed61b0df7bc222d232271b01c621f64d",
     "tlatools/org.lamport.tlatools/src/pcal/AST.java": "5107add92b89272ed1baf35682471a01f441a08e"
    }
@@ -3561,21 +3634,21 @@
   },
   "tlaplus/tlaplus#606": {
    "path": "keyword/tlaplus__tlaplus/606.json",
-   "commitSha": "52a6ba2d8259ab43c365cc525d4f36e4da2986c9",
-   "createdAt": "2026-12-28T18:33:05.460531Z",
+   "commitSha": "209da27a13060a651238403573b68ee32f2cd952",
+   "createdAt": "2026-12-31T07:10:51.633276Z",
    "blobs": {
     "toolbox/org.lamport.tla.toolbox.editor.basic/src/org/lamport/tla/toolbox/editor/basic/pcal/IPCalReservedWords.java": "d54ff40eed61b0df7bc222d232271b01c621f64d",
-    "tlatools/org.lamport.tlatools/src/pcal/trans.java": "238f6e02ac38200f33853626a0405c8ff8ad22e3",
+    "tlatools/org.lamport.tlatools/src/pcal/trans.java": "624aeed327314c7b56af48e7f07b5de5204e6e3c",
     "tlatools/org.lamport.tlatools/src/pcal/PcalTLAGen.java": "658b6ae24d2ab394bfc52602989e81953e261a64"
    }
   },
   "tlaplus/tlaplus#592": {
    "path": "keyword/tlaplus__tlaplus/592.json",
-   "commitSha": "52a6ba2d8259ab43c365cc525d4f36e4da2986c9",
-   "createdAt": "2026-12-28T18:33:06.225070Z",
+   "commitSha": "209da27a13060a651238403573b68ee32f2cd952",
+   "createdAt": "2026-12-31T07:10:52.314493Z",
    "blobs": {
-    "tlatools/org.lamport.tlatools/src/pcal/trans.java": "238f6e02ac38200f33853626a0405c8ff8ad22e3",
     "toolbox/org.lamport.tla.toolbox.editor.basic/src/org/lamport/tla/toolbox/editor/basic/pcal/IPCalReservedWords.java": "d54ff40eed61b0df7bc222d232271b01c621f64d",
+    "tlatools/org.lamport.tlatools/src/pcal/trans.java": "624aeed327314c7b56af48e7f07b5de5204e6e3c",
     "tlatools/org.lamport.tlatools/src/pcal/PcalTLAGen.java": "658b6ae24d2ab394bfc52602989e81953e261a64"
    }
   },
@@ -4069,66 +4142,6 @@
     "app/[locale]/translate/japanese-to-english/page.tsx": "09accaa4a0e5209dead82a969cc2903173f7963a"
    }
   },
-  "lingdojo/kana-dojo#36497": {
-   "path": "keyword/lingdojo__kana-dojo/36497.json",
-   "commitSha": "8accf07a8171b1c6a79384d36d8f2b8114a6b87a",
-   "createdAt": "2026-12-28T19:44:15.003696Z",
-   "blobs": {
-    "shared/utils/about.ts": "e2994b3bf6743fecb3918cb3cd8b7ee3dc758408",
-    "app/[locale]/anki-converter/page.tsx": "1afb6c45dc6951442d14b1772071f361bb7aecac",
-    "app/[locale]/translate/japanese-to-english/page.tsx": "09accaa4a0e5209dead82a969cc2903173f7963a"
-   }
-  },
-  "lingdojo/kana-dojo#36493": {
-   "path": "keyword/lingdojo__kana-dojo/36493.json",
-   "commitSha": "8accf07a8171b1c6a79384d36d8f2b8114a6b87a",
-   "createdAt": "2026-12-28T19:44:15.367759Z",
-   "blobs": {
-    "app/[locale]/anki-converter/page.tsx": "1afb6c45dc6951442d14b1772071f361bb7aecac",
-    "public/sw.js": "50debfca639b6ea25266c2ec81eb99d48dda7853",
-    "next.config.ts": "a09b8f675d76d64464928e65757c061fc6f09992"
-   }
-  },
-  "lingdojo/kana-dojo#36491": {
-   "path": "keyword/lingdojo__kana-dojo/36491.json",
-   "commitSha": "8accf07a8171b1c6a79384d36d8f2b8114a6b87a",
-   "createdAt": "2026-12-28T19:44:15.729269Z",
-   "blobs": {
-    "app/[locale]/anki-converter/page.tsx": "1afb6c45dc6951442d14b1772071f361bb7aecac",
-    "public/sw.js": "50debfca639b6ea25266c2ec81eb99d48dda7853",
-    "features/Translator/components/SEOContent.tsx": "5b9d0afc4a82e09520fb33598722b6db69094e40"
-   }
-  },
-  "lingdojo/kana-dojo#36489": {
-   "path": "keyword/lingdojo__kana-dojo/36489.json",
-   "commitSha": "8accf07a8171b1c6a79384d36d8f2b8114a6b87a",
-   "createdAt": "2026-12-28T19:44:16.094849Z",
-   "blobs": {
-    "app/[locale]/anki-converter/page.tsx": "1afb6c45dc6951442d14b1772071f361bb7aecac",
-    "public/sw.js": "50debfca639b6ea25266c2ec81eb99d48dda7853",
-    "features/Academy/data/hiraganaBlogPost.ts": "e99859112854444f35395a0ad64ac91ae81d9a63"
-   }
-  },
-  "lingdojo/kana-dojo#36486": {
-   "path": "keyword/lingdojo__kana-dojo/36486.json",
-   "commitSha": "8accf07a8171b1c6a79384d36d8f2b8114a6b87a",
-   "createdAt": "2026-12-28T19:44:16.458156Z",
-   "blobs": {
-    "app/[locale]/anki-converter/page.tsx": "1afb6c45dc6951442d14b1772071f361bb7aecac",
-    "public/sw.js": "50debfca639b6ea25266c2ec81eb99d48dda7853",
-    "features/Translator/components/SEOContent.tsx": "5b9d0afc4a82e09520fb33598722b6db69094e40"
-   }
-  },
-  "lingdojo/kana-dojo#36482": {
-   "path": "keyword/lingdojo__kana-dojo/36482.json",
-   "commitSha": "8accf07a8171b1c6a79384d36d8f2b8114a6b87a",
-   "createdAt": "2026-12-28T19:44:16.819094Z",
-   "blobs": {
-    "app/[locale]/anki-converter/page.tsx": "1afb6c45dc6951442d14b1772071f361bb7aecac",
-    "features/Translator/components/SEOContent.tsx": "5b9d0afc4a82e09520fb33598722b6db69094e40",
-    "public/sw.js": "50debfca639b6ea25266c2ec81eb99d48dda7853"
-   }
-  },
   "lingdojo/kana-dojo#36427": {
    "path": "keyword/lingdojo__kana-dojo/36427.json",
    "commitSha": "8accf07a8171b1c6a79384d36d8f2b8114a6b87a",
@@ -4551,11 +4564,11 @@
   },
   "lance-format/lance#1287": {
    "path": "keyword/lance-format__lance/1287.json",
-   "commitSha": "9a834a5b0a711d874e0820827dc749096b6c8b3e",
-   "createdAt": "2026-12-28T19:45:05.096423Z",
+   "commitSha": "4368ea1a75ce84b29d057a3a4f87ec37726346f6",
+   "createdAt": "2026-12-31T07:11:25.344861Z",
    "blobs": {
     "rust/lance/src/io/commit/conflict_matrix/cases.rs": "28019b52bee25172863a789e7d7ce2520674333a",
-    "rust/lance-core/src/utils/cpu.rs": "6f0993c388bccc04a57bd13e42596129efd5746e",
+    "rust/lance-core/src/utils/cpu.rs": "5f5e5fe31854d0b17af21a561af14ae3322b7dee",
     "ci/generate_release_notes.py": "f9005e50a95b377cef15a44d90cb8fec3c67acf9"
    }
   },
@@ -4601,10 +4614,10 @@
   },
   "lance-format/lance#984": {
    "path": "keyword/lance-format__lance/984.json",
-   "commitSha": "9a834a5b0a711d874e0820827dc749096b6c8b3e",
-   "createdAt": "2026-12-28T19:45:27.291220Z",
+   "commitSha": "4368ea1a75ce84b29d057a3a4f87ec37726346f6",
+   "createdAt": "2026-12-31T07:11:28.310837Z",
    "blobs": {
-    "rust/lance-index/src/pb/lance.index.pb.rs": "c7ccb22dea65b3e309f0ad68507bdf3ba755e09c",
+    "rust/lance-index/src/pb/lance.index.pb.rs": "6aa6061af1b888a443b7d6925c38e7bc7366a29b",
     "rust/lance/benches/mem_wal/kv/mem_wal_kv_point_lookup.rs": "ed551ceab71e033cca565c0b53d10d8538c5b04f",
     "rust/lance-index/src/pb/lance.table.rs": "677da86c1183a205a23ceb5da968e8aeabe00cd6"
    }
@@ -4641,12 +4654,12 @@
   },
   "lance-format/lance#5857": {
    "path": "keyword/lance-format__lance/5857.json",
-   "commitSha": "9a834a5b0a711d874e0820827dc749096b6c8b3e",
-   "createdAt": "2026-12-28T19:45:45.097017Z",
+   "commitSha": "4368ea1a75ce84b29d057a3a4f87ec37726346f6",
+   "createdAt": "2026-12-31T07:11:31.349735Z",
    "blobs": {
     "docs/theme/assets/contributors.js": "3013c96ced79eb823c9711892a93dd67ad109ca8",
     "docs/scripts/contributor_cards.py": "e1b6b08682c423d2ac260aac6a5e2175c68898b2",
-    "rust/lance-index/src/scalar/inverted.rs": "4854399972dee53a3dc74585bb16d1673814310f"
+    "rust/lance-index/src/scalar/inverted.rs": "d30e4990d057e7bcf490a73f2e7096703e3287a1"
    }
   },
   "ShisatoYano/AutonomousVehicleControlBeginnersGuide#202": {
@@ -7911,32 +7924,32 @@
   },
   "invoke-ai/InvokeAI#4208": {
    "path": "keyword/invoke-ai__InvokeAI/4208.json",
-   "commitSha": "c29aba81831375bdd58ee2ab69895cfdd94896cf",
-   "createdAt": "2026-12-30T22:52:59.789735Z",
+   "commitSha": "c7e2a9b804c7a93989c35bb5d55450a55b26a8d8",
+   "createdAt": "2026-12-31T07:11:11.767404Z",
    "blobs": {
     "invokeai/backend/stable_diffusion/diffusers_pipeline.py": "681e873b963138565eac0adf6bdfa91bd735557a",
     "invokeai/app/services/shared/sqlite_migrator/migrations/migration_2026_07_10_create_system_prompts.py": "e16a8efe1f46367733d6f4548e5dd932605989e5",
-    "invokeai/app/util/startup_utils.py": "9d13c0be87d0147dc3ca207b35515364e53a577f"
+    "invokeai/app/services/config/config_default.py": "d242523d9a60572bc3aaa34ccef62f18884a5267"
    }
   },
   "invoke-ai/InvokeAI#5606": {
    "path": "keyword/invoke-ai__InvokeAI/5606.json",
-   "commitSha": "c29aba81831375bdd58ee2ab69895cfdd94896cf",
-   "createdAt": "2026-12-30T22:53:02.495214Z",
+   "commitSha": "c7e2a9b804c7a93989c35bb5d55450a55b26a8d8",
+   "createdAt": "2026-12-31T07:11:13.874272Z",
    "blobs": {
     "invokeai/app/services/shared/sqlite_migrator/migrations/migration_2026_07_10_create_system_prompts.py": "e16a8efe1f46367733d6f4548e5dd932605989e5",
     "invokeai/backend/stable_diffusion/diffusers_pipeline.py": "681e873b963138565eac0adf6bdfa91bd735557a",
-    "invokeai/backend/model_manager/load/model_cache/model_cache.py": "1541bdaf3c035954cae3aa0c18ca4cd9bab7381c"
+    "scripts/get_external_contributions.py": "3d798e91342de392c36034f783098acfe1028a4e"
    }
   },
   "invoke-ai/InvokeAI#5468": {
    "path": "keyword/invoke-ai__InvokeAI/5468.json",
-   "commitSha": "c29aba81831375bdd58ee2ab69895cfdd94896cf",
-   "createdAt": "2026-12-30T22:53:05.160185Z",
+   "commitSha": "c7e2a9b804c7a93989c35bb5d55450a55b26a8d8",
+   "createdAt": "2026-12-31T07:11:15.973574Z",
    "blobs": {
     "invokeai/backend/stable_diffusion/diffusers_pipeline.py": "681e873b963138565eac0adf6bdfa91bd735557a",
     "invokeai/frontend/web/src/features/generation/ui/reference-images/ReferenceImageRow.tsx": "016fad70c7d6ee2a96e02bfba58a6a772b6ad1bb",
-    "invokeai/app/util/startup_utils.py": "9d13c0be87d0147dc3ca207b35515364e53a577f"
+    "invokeai/app/util/startup_utils.py": "642a386ce8248dc7874c58cfea12ef8d11938a1a"
    }
   },
   "apache/seatunnel#14370": {
@@ -9621,12 +9634,12 @@
   },
   "pyodide/pyodide#4775": {
    "path": "keyword/pyodide__pyodide/4775.json",
-   "commitSha": "6d6ef603341babc077873a94f2fa3e0de111b983",
-   "createdAt": "2026-12-30T22:52:52.150173Z",
+   "commitSha": "4f57d271ab409075f3a12419b02b3f39a04c6670",
+   "createdAt": "2026-12-31T07:11:17.024019Z",
    "blobs": {
     "src/js/pyodide.ts": "67eaea55fffb9f55bb463db2d40bf857cea5347c",
-    "src/py/pyodide/webloop.py": "e50574204ee051c0a3424b7b6cadcd436d6f289c",
-    "src/js/emscripten-settings.ts": "8a66d810398316969fe453e42dbaf598684a3f44"
+    "src/js/emscripten-settings.ts": "2d3196580caec6477a2b2cd65055a7c4ec7cf7e4",
+    "src/py/pyodide/webloop.py": "e50574204ee051c0a3424b7b6cadcd436d6f289c"
    }
   },
   "pyodide/pyodide#1572": {
@@ -9789,16 +9802,6 @@
     "src/main/java/org/kohsuke/github/GitHubClient.java": "02264215fcdc6c467dbd4bd05dadc465858f4c9a"
    }
   },
-  "hub4j/github-api#1964": {
-   "path": "keyword/hub4j__github-api/1964.json",
-   "commitSha": "3239c9371fcc55c3d670a6e19cdbe44fe8dc8faf",
-   "createdAt": "2026-12-29T22:58:36.097560Z",
-   "blobs": {
-    "src/main/java/org/kohsuke/github/GHPullRequest.java": "679996272d1839dfd01c2e3d82ec9d707bdfbedd",
-    "src/main/java/org/kohsuke/github/GHRepository.java": "3844596206b16a70a3d774b4db27acd09776cc7b",
-    "src/main/java/org/kohsuke/github/GHRepositoryBuilder.java": "2a974d5de62cbe81fdbb9b8bed7a17b0f6fb90e5"
-   }
-  },
   "hub4j/github-api#1712": {
    "path": "keyword/hub4j__github-api/1712.json",
    "commitSha": "3239c9371fcc55c3d670a6e19cdbe44fe8dc8faf",
@@ -9821,12 +9824,12 @@
   },
   "hub4j/github-api#1587": {
    "path": "keyword/hub4j__github-api/1587.json",
-   "commitSha": "3239c9371fcc55c3d670a6e19cdbe44fe8dc8faf",
-   "createdAt": "2026-12-29T22:58:36.463779Z",
+   "commitSha": "d87320ec634a44f9b874e5f1b34bf5ac2da2ed19",
+   "createdAt": "2026-12-31T07:11:33.254861Z",
    "blobs": {
     "src/main/java/org/kohsuke/github/GHCheckRunBuilder.java": "459aba73788efc458ccb31c097b93c2b6794ac1e",
     "src/main/java/org/kohsuke/github/GitHubAbuseLimitHandler.java": "2c79ab4119865a2022f6fab74f3946bc404f4aa4",
-    "src/main/java/org/kohsuke/github/GHRepository.java": "3844596206b16a70a3d774b4db27acd09776cc7b"
+    "src/main/java/org/kohsuke/github/GHRepository.java": "06f7c8b81ab4d28a9e8d030f3985c81ac2051d03"
    }
   },
   "hub4j/github-api#1614": {
@@ -9841,12 +9844,12 @@
   },
   "hub4j/github-api#988": {
    "path": "keyword/hub4j__github-api/988.json",
-   "commitSha": "3239c9371fcc55c3d670a6e19cdbe44fe8dc8faf",
-   "createdAt": "2026-12-29T22:58:36.714103Z",
+   "commitSha": "d87320ec634a44f9b874e5f1b34bf5ac2da2ed19",
+   "createdAt": "2026-12-31T07:11:33.358260Z",
    "blobs": {
     "src/main/java/org/kohsuke/github/GHBranchProtectionBuilder.java": "65ab24c31d1c3825085d2291829bfac87a07ca9f",
     "src/main/java/org/kohsuke/github/GHBranchProtection.java": "8ed639615b0f7a6aa11e78ede1c2544812a4fc18",
-    "src/main/java/org/kohsuke/github/GHRepository.java": "3844596206b16a70a3d774b4db27acd09776cc7b"
+    "src/main/java/org/kohsuke/github/GHRepository.java": "06f7c8b81ab4d28a9e8d030f3985c81ac2051d03"
    }
   },
   "hub4j/github-api#1645": {
@@ -9881,12 +9884,12 @@
   },
   "hub4j/github-api#937": {
    "path": "keyword/hub4j__github-api/937.json",
-   "commitSha": "3239c9371fcc55c3d670a6e19cdbe44fe8dc8faf",
-   "createdAt": "2026-12-29T22:58:37.197274Z",
+   "commitSha": "d87320ec634a44f9b874e5f1b34bf5ac2da2ed19",
+   "createdAt": "2026-12-31T07:11:33.464406Z",
    "blobs": {
     "src/main/java/org/kohsuke/github/GHMyself.java": "f1486e1e5ec494d203a6aeb73b9eeae730e36f58",
     "src/main/java/org/kohsuke/github/GitHub.java": "c27368a407e755b61f855471a7196ec2e2ec1187",
-    "src/main/java/org/kohsuke/github/GHRepository.java": "3844596206b16a70a3d774b4db27acd09776cc7b"
+    "src/main/java/org/kohsuke/github/GHRepository.java": "06f7c8b81ab4d28a9e8d030f3985c81ac2051d03"
    }
   },
   "hub4j/github-api#1404": {
@@ -9901,11 +9904,11 @@
   },
   "hub4j/github-api#1327": {
    "path": "keyword/hub4j__github-api/1327.json",
-   "commitSha": "3239c9371fcc55c3d670a6e19cdbe44fe8dc8faf",
-   "createdAt": "2026-12-29T22:58:37.456377Z",
+   "commitSha": "d87320ec634a44f9b874e5f1b34bf5ac2da2ed19",
+   "createdAt": "2026-12-31T07:11:33.569546Z",
    "blobs": {
+    "src/main/java/org/kohsuke/github/GHRepository.java": "06f7c8b81ab4d28a9e8d030f3985c81ac2051d03",
     "src/main/java/org/kohsuke/github/GHOrganization.java": "8ed8b16d029b7c4872c83aa1fecbb1783509a068",
-    "src/main/java/org/kohsuke/github/GHRepository.java": "3844596206b16a70a3d774b4db27acd09776cc7b",
     "src/main/java/org/kohsuke/github/GHEventPayload.java": "4e05cc627d73ae6e1a240205bf337fcb47c7677e"
    }
   },
@@ -9921,20 +9924,20 @@
   },
   "hub4j/github-api#1217": {
    "path": "keyword/hub4j__github-api/1217.json",
-   "commitSha": "3239c9371fcc55c3d670a6e19cdbe44fe8dc8faf",
-   "createdAt": "2026-12-29T22:58:37.697555Z",
+   "commitSha": "d87320ec634a44f9b874e5f1b34bf5ac2da2ed19",
+   "createdAt": "2026-12-31T07:11:33.673148Z",
    "blobs": {
-    "src/main/java/org/kohsuke/github/GHRepository.java": "3844596206b16a70a3d774b4db27acd09776cc7b",
+    "src/main/java/org/kohsuke/github/GHRepository.java": "06f7c8b81ab4d28a9e8d030f3985c81ac2051d03",
     "src/main/java/org/kohsuke/github/GHRef.java": "45e8dc162b8ca814fc250425cd6d6f70ce94334a",
     "src/main/java/org/kohsuke/github/GHCommit.java": "a34151ed5a7f2d68803afc40f882dd67f8784523"
    }
   },
   "hub4j/github-api#929": {
    "path": "keyword/hub4j__github-api/929.json",
-   "commitSha": "3239c9371fcc55c3d670a6e19cdbe44fe8dc8faf",
-   "createdAt": "2026-12-29T22:58:37.827778Z",
+   "commitSha": "d87320ec634a44f9b874e5f1b34bf5ac2da2ed19",
+   "createdAt": "2026-12-31T07:11:33.780459Z",
    "blobs": {
-    "src/main/java/org/kohsuke/github/GHRepository.java": "3844596206b16a70a3d774b4db27acd09776cc7b",
+    "src/main/java/org/kohsuke/github/GHRepository.java": "06f7c8b81ab4d28a9e8d030f3985c81ac2051d03",
     "src/main/java/org/kohsuke/github/GitHub.java": "c27368a407e755b61f855471a7196ec2e2ec1187",
     "src/main/java/org/kohsuke/github/GHIssueEvent.java": "aff93f135e3fbc7e8721bf02b25e4f42b6016a47"
    }
@@ -9971,21 +9974,21 @@
   },
   "hub4j/github-api#748": {
    "path": "keyword/hub4j__github-api/748.json",
-   "commitSha": "3239c9371fcc55c3d670a6e19cdbe44fe8dc8faf",
-   "createdAt": "2026-12-29T22:58:38.321090Z",
+   "commitSha": "d87320ec634a44f9b874e5f1b34bf5ac2da2ed19",
+   "createdAt": "2026-12-31T07:11:33.882425Z",
    "blobs": {
     "src/main/java/org/kohsuke/github/GHCommit.java": "a34151ed5a7f2d68803afc40f882dd67f8784523",
     "src/main/java/org/kohsuke/github/PagedIterable.java": "54b4d940c8f4e1549736db6dc3d0cd43efe232bc",
-    "src/main/java/org/kohsuke/github/GHRepository.java": "3844596206b16a70a3d774b4db27acd09776cc7b"
+    "src/main/java/org/kohsuke/github/GHRepository.java": "06f7c8b81ab4d28a9e8d030f3985c81ac2051d03"
    }
   },
   "hub4j/github-api#788": {
    "path": "keyword/hub4j__github-api/788.json",
-   "commitSha": "3239c9371fcc55c3d670a6e19cdbe44fe8dc8faf",
-   "createdAt": "2026-12-29T22:58:38.445729Z",
+   "commitSha": "d87320ec634a44f9b874e5f1b34bf5ac2da2ed19",
+   "createdAt": "2026-12-31T07:11:33.981504Z",
    "blobs": {
     "src/main/java/org/kohsuke/github/GHDeployment.java": "95770de8c41aa7017f0bcd6d868db704996b6ca7",
-    "src/main/java/org/kohsuke/github/GHRepository.java": "3844596206b16a70a3d774b4db27acd09776cc7b",
+    "src/main/java/org/kohsuke/github/GHRepository.java": "06f7c8b81ab4d28a9e8d030f3985c81ac2051d03",
     "src/main/java/org/kohsuke/github/GHDeploymentBuilder.java": "3340558bbe506e9f8dab1098b12d7947c04c737d"
    }
   },
@@ -12651,12 +12654,12 @@
   },
   "LearningCircuit/local-deep-research#12463": {
    "path": "keyword/LearningCircuit__local-deep-research/12463.json",
-   "commitSha": "8107b5d7d9dee110f2da67146810c1d5b5610875",
-   "createdAt": "2026-12-30T17:49:41.007498Z",
+   "commitSha": "734be5d5a4254153892ed500f610c940b2a54cd8",
+   "createdAt": "2026-12-31T07:11:03.250354Z",
    "blobs": {
     "src/local_deep_research/web_search_engines/engines/search_engine_openlibrary.py": "946cb15a84318c352b8d98ab8b52fb7dcf33107c",
     "src/local_deep_research/content_fetcher/fetcher.py": "6d773e9cc18156d58309ab51b041e66a7c50f933",
-    "src/local_deep_research/security/ssrf_validator.py": "48f6f1400bf0631e3962d4c4e339274962d08e7c"
+    "src/local_deep_research/security/ssrf_validator.py": "e4a420df1a4afdfc7e42004878bed55713c48d79"
    }
   },
   "LearningCircuit/local-deep-research#12462": {
@@ -12731,11 +12734,11 @@
   },
   "LearningCircuit/local-deep-research#12446": {
    "path": "keyword/LearningCircuit__local-deep-research/12446.json",
-   "commitSha": "b2449ca1a0a921955706e1a500f8ee983ba9e1b3",
-   "createdAt": "2026-12-30T22:52:42.402720Z",
+   "commitSha": "734be5d5a4254153892ed500f610c940b2a54cd8",
+   "createdAt": "2026-12-31T07:11:04.301348Z",
    "blobs": {
     "src/local_deep_research/notifications/manager.py": "0637042ccf48528242bc560890c0c2c83a57f9f1",
-    "src/local_deep_research/notifications/service.py": "10f4b0417e6e42ff34bd441acf66f62de10eb63b",
+    "src/local_deep_research/notifications/service.py": "7216cef4b1542bfce23afed12ed861cd42129e73",
     "src/local_deep_research/notifications/queue_helpers.py": "e9642bad78f52a20c4d15137c8049088db86e6cb"
    }
   },
@@ -13859,16 +13862,6 @@
     "servicetalk-http-api/src/main/java/io/servicetalk/http/api/HttpMetaData.java": "52e39806b6358be85a42b920ccc2f2973f9f6a10"
    }
   },
-  "Dpro-at/Girru#325": {
-   "path": "keyword/Dpro-at__Girru/325.json",
-   "commitSha": "b3cb13ea1991e3a842ee847e6de7ea7547a1097b",
-   "createdAt": "2026-12-30T22:51:27.377530Z",
-   "blobs": {
-    "scripts/i18n/agent-tasks.cjs": "e0ff1010f55e23fe0eb0cb41859e32489e0d9f13",
-    "packages/core-ui/scripts/i18n-check.cjs": "e4eb4f9df43f471cc05b10ccc8a0694075533ef6",
-    "packages/core-ui/src/i18n.tsx": "1af61229bcbcfd0d236c638f674f64c051a00024"
-   }
-  },
   "lingdojo/kana-dojo#36693": {
    "path": "keyword/lingdojo__kana-dojo/36693.json",
    "commitSha": "84065233bd411a0df68ce11e94c18b18a95af7ab",
@@ -14011,10 +14004,10 @@
   },
   "LearningCircuit/local-deep-research#12529": {
    "path": "keyword/LearningCircuit__local-deep-research/12529.json",
-   "commitSha": "b2449ca1a0a921955706e1a500f8ee983ba9e1b3",
-   "createdAt": "2026-12-30T22:52:28.842507Z",
+   "commitSha": "734be5d5a4254153892ed500f610c940b2a54cd8",
+   "createdAt": "2026-12-31T07:11:02.211281Z",
    "blobs": {
-    "src/local_deep_research/research_library/downloaders/playwright_html.py": "d7cd8d78fa76b4de0c6b1a5b21dcb86252b2d10e",
+    "src/local_deep_research/research_library/downloaders/playwright_html.py": "ab67e1582d97e60953359341995fcc975907677d",
     "src/local_deep_research/security/dns_pinning.py": "b321655556211cbd6365fd423a9e2aa32bc80bcb",
     "src/local_deep_research/utilities/log_utils.py": "049bf0ee9f6d3b6337b88711feb24529b6e8869b"
    }
@@ -14387,6 +14380,1206 @@
     "src/main/java/dev/jbang/util/Util.java": "3847b24f64afe87576fc02e6c9a5906e04ef9f7a",
     "src/main/java/dev/jbang/resources/resolvers/RenamingScriptResourceResolver.java": "63f98180a22596cf0bf905ddd787244cc713d853",
     "src/main/java/dev/jbang/cli/Wrapper.java": "c879e4b54926f5a360d75fbaad9d02f16b43873b"
+   }
+  },
+  "lingdojo/kana-dojo#36711": {
+   "path": "keyword/lingdojo__kana-dojo/36711.json",
+   "commitSha": "3bc5cb70a58c1d2b406dca9a25b55d4da5f1bd6e",
+   "createdAt": "2026-12-31T07:10:55.065621Z",
+   "blobs": {
+    "app/[locale]/anki-converter/page.tsx": "1afb6c45dc6951442d14b1772071f361bb7aecac",
+    "public/sw.js": "50debfca639b6ea25266c2ec81eb99d48dda7853",
+    "next.config.ts": "a09b8f675d76d64464928e65757c061fc6f09992"
+   }
+  },
+  "lingdojo/kana-dojo#36709": {
+   "path": "keyword/lingdojo__kana-dojo/36709.json",
+   "commitSha": "3bc5cb70a58c1d2b406dca9a25b55d4da5f1bd6e",
+   "createdAt": "2026-12-31T07:10:55.292459Z",
+   "blobs": {
+    "app/[locale]/anki-converter/page.tsx": "1afb6c45dc6951442d14b1772071f361bb7aecac",
+    "public/sw.js": "50debfca639b6ea25266c2ec81eb99d48dda7853",
+    "features/Translator/components/SEOContent.tsx": "5b9d0afc4a82e09520fb33598722b6db69094e40"
+   }
+  },
+  "lingdojo/kana-dojo#36707": {
+   "path": "keyword/lingdojo__kana-dojo/36707.json",
+   "commitSha": "3bc5cb70a58c1d2b406dca9a25b55d4da5f1bd6e",
+   "createdAt": "2026-12-31T07:10:55.520989Z",
+   "blobs": {
+    "app/[locale]/anki-converter/page.tsx": "1afb6c45dc6951442d14b1772071f361bb7aecac",
+    "public/sw.js": "50debfca639b6ea25266c2ec81eb99d48dda7853",
+    "features/Translator/components/SEOContent.tsx": "5b9d0afc4a82e09520fb33598722b6db69094e40"
+   }
+  },
+  "lingdojo/kana-dojo#36705": {
+   "path": "keyword/lingdojo__kana-dojo/36705.json",
+   "commitSha": "3bc5cb70a58c1d2b406dca9a25b55d4da5f1bd6e",
+   "createdAt": "2026-12-31T07:10:55.751039Z",
+   "blobs": {
+    "app/[locale]/anki-converter/page.tsx": "1afb6c45dc6951442d14b1772071f361bb7aecac",
+    "public/sw.js": "50debfca639b6ea25266c2ec81eb99d48dda7853",
+    "features/Translator/components/SEOContent.tsx": "5b9d0afc4a82e09520fb33598722b6db69094e40"
+   }
+  },
+  "lingdojo/kana-dojo#36703": {
+   "path": "keyword/lingdojo__kana-dojo/36703.json",
+   "commitSha": "3bc5cb70a58c1d2b406dca9a25b55d4da5f1bd6e",
+   "createdAt": "2026-12-31T07:10:55.980267Z",
+   "blobs": {
+    "app/[locale]/anki-converter/page.tsx": "1afb6c45dc6951442d14b1772071f361bb7aecac",
+    "features/Academy/data/hiraganaBlogPost.ts": "e99859112854444f35395a0ad64ac91ae81d9a63",
+    "public/sw.js": "50debfca639b6ea25266c2ec81eb99d48dda7853"
+   }
+  },
+  "lingdojo/kana-dojo#36701": {
+   "path": "keyword/lingdojo__kana-dojo/36701.json",
+   "commitSha": "3bc5cb70a58c1d2b406dca9a25b55d4da5f1bd6e",
+   "createdAt": "2026-12-31T07:10:56.210215Z",
+   "blobs": {
+    "app/[locale]/anki-converter/page.tsx": "1afb6c45dc6951442d14b1772071f361bb7aecac",
+    "features/Translator/components/SEOContent.tsx": "5b9d0afc4a82e09520fb33598722b6db69094e40",
+    "public/sw.js": "50debfca639b6ea25266c2ec81eb99d48dda7853"
+   }
+  },
+  "lingdojo/kana-dojo#36699": {
+   "path": "keyword/lingdojo__kana-dojo/36699.json",
+   "commitSha": "3bc5cb70a58c1d2b406dca9a25b55d4da5f1bd6e",
+   "createdAt": "2026-12-31T07:10:56.441400Z",
+   "blobs": {
+    "app/[locale]/anki-converter/page.tsx": "1afb6c45dc6951442d14b1772071f361bb7aecac",
+    "public/sw.js": "50debfca639b6ea25266c2ec81eb99d48dda7853",
+    "features/Conjugator/lib/seo/structuredData.ts": "9b92802ba6d247f1d260fe2a4c678276a2207faa"
+   }
+  },
+  "lingdojo/kana-dojo#36697": {
+   "path": "keyword/lingdojo__kana-dojo/36697.json",
+   "commitSha": "3bc5cb70a58c1d2b406dca9a25b55d4da5f1bd6e",
+   "createdAt": "2026-12-31T07:10:56.671230Z",
+   "blobs": {
+    "app/[locale]/anki-converter/page.tsx": "1afb6c45dc6951442d14b1772071f361bb7aecac",
+    "app/[locale]/translate/japanese-to-english/page.tsx": "09accaa4a0e5209dead82a969cc2903173f7963a",
+    "public/sw.js": "50debfca639b6ea25266c2ec81eb99d48dda7853"
+   }
+  },
+  "lingdojo/kana-dojo#36695": {
+   "path": "keyword/lingdojo__kana-dojo/36695.json",
+   "commitSha": "3bc5cb70a58c1d2b406dca9a25b55d4da5f1bd6e",
+   "createdAt": "2026-12-31T07:10:56.899996Z",
+   "blobs": {
+    "public/sw.js": "50debfca639b6ea25266c2ec81eb99d48dda7853",
+    "app/[locale]/anki-converter/page.tsx": "1afb6c45dc6951442d14b1772071f361bb7aecac",
+    "next.config.ts": "a09b8f675d76d64464928e65757c061fc6f09992"
+   }
+  },
+  "lukeautry/tsoa#1547": {
+   "path": "keyword/lukeautry__tsoa/1547.json",
+   "commitSha": "49b4def1cc9cce39d3f65d0e3b49da85cf308e54",
+   "createdAt": "2026-12-31T07:11:35.197544Z",
+   "blobs": {
+    "packages/runtime/src/config.ts": "c9186e50079ccd68e1b7e2bba0c0ac83a06b3c3c",
+    "packages/runtime/src/routeGeneration/templateHelpers.ts": "ae954eac210c67e4dd1cc8ddde653ede4e881d39",
+    "packages/runtime/src/routeGeneration/templates/fastify/fastifyTemplateService.ts": "a6994a36ccbb5db8c9edff1d744a64e09a375334"
+   }
+  },
+  "lukeautry/tsoa#1087": {
+   "path": "keyword/lukeautry__tsoa/1087.json",
+   "commitSha": "49b4def1cc9cce39d3f65d0e3b49da85cf308e54",
+   "createdAt": "2026-12-31T07:11:35.232690Z",
+   "blobs": {
+    "packages/runtime/src/config.ts": "c9186e50079ccd68e1b7e2bba0c0ac83a06b3c3c",
+    "packages/cli/src/cli.ts": "e2c851733c55f7d56793e1fc7dfdc8268d697736",
+    "packages/cli/src/metadataGeneration/methodGenerator.ts": "9a56d6e92f735f1c55ba24d5d30646bdbcd6915b"
+   }
+  },
+  "lukeautry/tsoa#1559": {
+   "path": "keyword/lukeautry__tsoa/1559.json",
+   "commitSha": "49b4def1cc9cce39d3f65d0e3b49da85cf308e54",
+   "createdAt": "2026-12-31T07:11:35.273349Z",
+   "blobs": {
+    "packages/runtime/src/config.ts": "c9186e50079ccd68e1b7e2bba0c0ac83a06b3c3c",
+    "packages/runtime/src/routeGeneration/templateHelpers.ts": "ae954eac210c67e4dd1cc8ddde653ede4e881d39",
+    "packages/cli/src/swagger/specGenerator3.ts": "5804b0d649ae8e635ad81216e40661e7795fa1c4"
+   }
+  },
+  "lukeautry/tsoa#1003": {
+   "path": "keyword/lukeautry__tsoa/1003.json",
+   "commitSha": "49b4def1cc9cce39d3f65d0e3b49da85cf308e54",
+   "createdAt": "2026-12-31T07:11:35.307785Z",
+   "blobs": {
+    "packages/cli/src/swagger/specGenerator.ts": "5550d72534cf2814587dd7acfda11f200450a247",
+    "packages/cli/src/metadataGeneration/parameterGenerator.ts": "803366616c490ed66437caa32c6d805d2a0213d3",
+    "packages/runtime/src/config.ts": "c9186e50079ccd68e1b7e2bba0c0ac83a06b3c3c"
+   }
+  },
+  "lukeautry/tsoa#833": {
+   "path": "keyword/lukeautry__tsoa/833.json",
+   "commitSha": "49b4def1cc9cce39d3f65d0e3b49da85cf308e54",
+   "createdAt": "2026-12-31T07:11:35.346228Z",
+   "blobs": {
+    "packages/runtime/src/config.ts": "c9186e50079ccd68e1b7e2bba0c0ac83a06b3c3c",
+    "packages/runtime/src/routeGeneration/templateHelpers.ts": "ae954eac210c67e4dd1cc8ddde653ede4e881d39",
+    "packages/runtime/src/routeGeneration/templates/fastify/fastifyTemplateService.ts": "a6994a36ccbb5db8c9edff1d744a64e09a375334"
+   }
+  },
+  "lukeautry/tsoa#236": {
+   "path": "keyword/lukeautry__tsoa/236.json",
+   "commitSha": "49b4def1cc9cce39d3f65d0e3b49da85cf308e54",
+   "createdAt": "2026-12-31T07:11:35.382939Z",
+   "blobs": {
+    "packages/runtime/src/decorators/security.ts": "e91f5d5f9412d943fa5126b6cdce4cbc3241dfe6",
+    "packages/runtime/src/routeGeneration/templateHelpers.ts": "ae954eac210c67e4dd1cc8ddde653ede4e881d39",
+    "packages/cli/src/cli.ts": "e2c851733c55f7d56793e1fc7dfdc8268d697736"
+   }
+  },
+  "lukeautry/tsoa#1673": {
+   "path": "keyword/lukeautry__tsoa/1673.json",
+   "commitSha": "49b4def1cc9cce39d3f65d0e3b49da85cf308e54",
+   "createdAt": "2026-12-31T07:11:35.421253Z",
+   "blobs": {
+    "packages/runtime/src/config.ts": "c9186e50079ccd68e1b7e2bba0c0ac83a06b3c3c",
+    "packages/runtime/src/routeGeneration/templateHelpers.ts": "ae954eac210c67e4dd1cc8ddde653ede4e881d39",
+    "packages/runtime/src/swagger/swagger.ts": "5a58c5bb76ef51bdfe2d9fb9f40bb2c0d8e8b22e"
+   }
+  },
+  "lukeautry/tsoa#712": {
+   "path": "keyword/lukeautry__tsoa/712.json",
+   "commitSha": "49b4def1cc9cce39d3f65d0e3b49da85cf308e54",
+   "createdAt": "2026-12-31T07:11:35.457649Z",
+   "blobs": {
+    "packages/runtime/src/config.ts": "c9186e50079ccd68e1b7e2bba0c0ac83a06b3c3c",
+    "packages/cli/src/swagger/specGenerator3.ts": "5804b0d649ae8e635ad81216e40661e7795fa1c4",
+    "packages/runtime/src/swagger/swagger.ts": "5a58c5bb76ef51bdfe2d9fb9f40bb2c0d8e8b22e"
+   }
+  },
+  "lukeautry/tsoa#794": {
+   "path": "keyword/lukeautry__tsoa/794.json",
+   "commitSha": "49b4def1cc9cce39d3f65d0e3b49da85cf308e54",
+   "createdAt": "2026-12-31T07:11:35.488905Z",
+   "blobs": {
+    "packages/runtime/src/config.ts": "c9186e50079ccd68e1b7e2bba0c0ac83a06b3c3c",
+    "packages/cli/src/swagger/specGenerator.ts": "5550d72534cf2814587dd7acfda11f200450a247",
+    "packages/cli/src/swagger/specGenerator31.ts": "36d07d2bb154f104c02ab4a0e6c7110771ec2fa5"
+   }
+  },
+  "lukeautry/tsoa#1515": {
+   "path": "keyword/lukeautry__tsoa/1515.json",
+   "commitSha": "49b4def1cc9cce39d3f65d0e3b49da85cf308e54",
+   "createdAt": "2026-12-31T07:11:35.525011Z",
+   "blobs": {
+    "packages/runtime/src/config.ts": "c9186e50079ccd68e1b7e2bba0c0ac83a06b3c3c",
+    "packages/cli/src/swagger/specGenerator3.ts": "5804b0d649ae8e635ad81216e40661e7795fa1c4",
+    "packages/cli/src/cli.ts": "e2c851733c55f7d56793e1fc7dfdc8268d697736"
+   }
+  },
+  "lukeautry/tsoa#1256": {
+   "path": "keyword/lukeautry__tsoa/1256.json",
+   "commitSha": "49b4def1cc9cce39d3f65d0e3b49da85cf308e54",
+   "createdAt": "2026-12-31T07:11:35.563048Z",
+   "blobs": {
+    "packages/runtime/src/config.ts": "c9186e50079ccd68e1b7e2bba0c0ac83a06b3c3c",
+    "packages/runtime/src/routeGeneration/templateHelpers.ts": "ae954eac210c67e4dd1cc8ddde653ede4e881d39",
+    "packages/cli/src/cli.ts": "e2c851733c55f7d56793e1fc7dfdc8268d697736"
+   }
+  },
+  "lukeautry/tsoa#1107": {
+   "path": "keyword/lukeautry__tsoa/1107.json",
+   "commitSha": "49b4def1cc9cce39d3f65d0e3b49da85cf308e54",
+   "createdAt": "2026-12-31T07:11:35.602647Z",
+   "blobs": {
+    "packages/runtime/src/config.ts": "c9186e50079ccd68e1b7e2bba0c0ac83a06b3c3c",
+    "packages/runtime/src/routeGeneration/templateHelpers.ts": "ae954eac210c67e4dd1cc8ddde653ede4e881d39",
+    "packages/cli/src/swagger/specGenerator3.ts": "5804b0d649ae8e635ad81216e40661e7795fa1c4"
+   }
+  },
+  "lukeautry/tsoa#1742": {
+   "path": "keyword/lukeautry__tsoa/1742.json",
+   "commitSha": "49b4def1cc9cce39d3f65d0e3b49da85cf308e54",
+   "createdAt": "2026-12-31T07:11:35.639141Z",
+   "blobs": {
+    "packages/runtime/src/config.ts": "c9186e50079ccd68e1b7e2bba0c0ac83a06b3c3c",
+    "packages/cli/src/swagger/specGenerator3.ts": "5804b0d649ae8e635ad81216e40661e7795fa1c4",
+    "packages/cli/src/swagger/specGenerator2.ts": "793a52359c514f978e267c5fe73f34256bc98b69"
+   }
+  },
+  "lukeautry/tsoa#720": {
+   "path": "keyword/lukeautry__tsoa/720.json",
+   "commitSha": "49b4def1cc9cce39d3f65d0e3b49da85cf308e54",
+   "createdAt": "2026-12-31T07:11:35.675806Z",
+   "blobs": {
+    "packages/runtime/src/config.ts": "c9186e50079ccd68e1b7e2bba0c0ac83a06b3c3c",
+    "packages/cli/src/swagger/specGenerator3.ts": "5804b0d649ae8e635ad81216e40661e7795fa1c4",
+    "packages/cli/src/swagger/specGenerator2.ts": "793a52359c514f978e267c5fe73f34256bc98b69"
+   }
+  },
+  "lukeautry/tsoa#517": {
+   "path": "keyword/lukeautry__tsoa/517.json",
+   "commitSha": "49b4def1cc9cce39d3f65d0e3b49da85cf308e54",
+   "createdAt": "2026-12-31T07:11:35.712495Z",
+   "blobs": {
+    "packages/runtime/src/config.ts": "c9186e50079ccd68e1b7e2bba0c0ac83a06b3c3c",
+    "packages/runtime/src/swagger/swagger.ts": "5a58c5bb76ef51bdfe2d9fb9f40bb2c0d8e8b22e",
+    "packages/cli/src/swagger/specGenerator3.ts": "5804b0d649ae8e635ad81216e40661e7795fa1c4"
+   }
+  },
+  "lukeautry/tsoa#1325": {
+   "path": "keyword/lukeautry__tsoa/1325.json",
+   "commitSha": "49b4def1cc9cce39d3f65d0e3b49da85cf308e54",
+   "createdAt": "2026-12-31T07:11:35.745535Z",
+   "blobs": {
+    "packages/runtime/src/config.ts": "c9186e50079ccd68e1b7e2bba0c0ac83a06b3c3c",
+    "packages/runtime/src/routeGeneration/templates/fastify/fastifyTemplateService.ts": "a6994a36ccbb5db8c9edff1d744a64e09a375334",
+    "packages/runtime/src/routeGeneration/templates/koa/koaTemplateService.ts": "d4fc76567db360da500618b91972ef97495da28c"
+   }
+  },
+  "lukeautry/tsoa#1696": {
+   "path": "keyword/lukeautry__tsoa/1696.json",
+   "commitSha": "49b4def1cc9cce39d3f65d0e3b49da85cf308e54",
+   "createdAt": "2026-12-31T07:11:35.781041Z",
+   "blobs": {
+    "packages/runtime/src/config.ts": "c9186e50079ccd68e1b7e2bba0c0ac83a06b3c3c",
+    "packages/cli/src/cli.ts": "e2c851733c55f7d56793e1fc7dfdc8268d697736",
+    "packages/cli/src/swagger/specGenerator2.ts": "793a52359c514f978e267c5fe73f34256bc98b69"
+   }
+  },
+  "lukeautry/tsoa#1327": {
+   "path": "keyword/lukeautry__tsoa/1327.json",
+   "commitSha": "49b4def1cc9cce39d3f65d0e3b49da85cf308e54",
+   "createdAt": "2026-12-31T07:11:35.819269Z",
+   "blobs": {
+    "packages/runtime/src/config.ts": "c9186e50079ccd68e1b7e2bba0c0ac83a06b3c3c",
+    "packages/runtime/src/routeGeneration/templateHelpers.ts": "ae954eac210c67e4dd1cc8ddde653ede4e881d39",
+    "packages/cli/src/cli.ts": "e2c851733c55f7d56793e1fc7dfdc8268d697736"
+   }
+  },
+  "lukeautry/tsoa#1326": {
+   "path": "keyword/lukeautry__tsoa/1326.json",
+   "commitSha": "49b4def1cc9cce39d3f65d0e3b49da85cf308e54",
+   "createdAt": "2026-12-31T07:11:35.852778Z",
+   "blobs": {
+    "packages/runtime/src/config.ts": "c9186e50079ccd68e1b7e2bba0c0ac83a06b3c3c",
+    "packages/cli/src/cli.ts": "e2c851733c55f7d56793e1fc7dfdc8268d697736",
+    "packages/cli/src/routeGeneration/defaultRouteGenerator.ts": "761ba76b01b64ad438f51e5cc17f81d8f953c7a8"
+   }
+  },
+  "lukeautry/tsoa#868": {
+   "path": "keyword/lukeautry__tsoa/868.json",
+   "commitSha": "49b4def1cc9cce39d3f65d0e3b49da85cf308e54",
+   "createdAt": "2026-12-31T07:11:35.886245Z",
+   "blobs": {
+    "packages/cli/src/cli.ts": "e2c851733c55f7d56793e1fc7dfdc8268d697736",
+    "packages/runtime/src/config.ts": "c9186e50079ccd68e1b7e2bba0c0ac83a06b3c3c",
+    "packages/cli/src/routeGeneration/defaultRouteGenerator.ts": "761ba76b01b64ad438f51e5cc17f81d8f953c7a8"
+   }
+  },
+  "lukeautry/tsoa#464": {
+   "path": "keyword/lukeautry__tsoa/464.json",
+   "commitSha": "49b4def1cc9cce39d3f65d0e3b49da85cf308e54",
+   "createdAt": "2026-12-31T07:11:35.922517Z",
+   "blobs": {
+    "packages/runtime/src/config.ts": "c9186e50079ccd68e1b7e2bba0c0ac83a06b3c3c",
+    "packages/runtime/src/routeGeneration/templateHelpers.ts": "ae954eac210c67e4dd1cc8ddde653ede4e881d39",
+    "packages/cli/src/metadataGeneration/typeResolver/internals.ts": "40cd7ca36388284042567f44a858c42c30d0180b"
+   }
+  },
+  "lukeautry/tsoa#1255": {
+   "path": "keyword/lukeautry__tsoa/1255.json",
+   "commitSha": "49b4def1cc9cce39d3f65d0e3b49da85cf308e54",
+   "createdAt": "2026-12-31T07:11:35.956582Z",
+   "blobs": {
+    "packages/cli/src/cli.ts": "e2c851733c55f7d56793e1fc7dfdc8268d697736",
+    "packages/runtime/src/config.ts": "c9186e50079ccd68e1b7e2bba0c0ac83a06b3c3c",
+    "packages/cli/src/routeGeneration/defaultRouteGenerator.ts": "761ba76b01b64ad438f51e5cc17f81d8f953c7a8"
+   }
+  },
+  "lukeautry/tsoa#1532": {
+   "path": "keyword/lukeautry__tsoa/1532.json",
+   "commitSha": "49b4def1cc9cce39d3f65d0e3b49da85cf308e54",
+   "createdAt": "2026-12-31T07:11:35.995936Z",
+   "blobs": {
+    "packages/runtime/src/config.ts": "c9186e50079ccd68e1b7e2bba0c0ac83a06b3c3c",
+    "packages/cli/src/cli.ts": "e2c851733c55f7d56793e1fc7dfdc8268d697736",
+    "packages/runtime/src/routeGeneration/templateHelpers.ts": "ae954eac210c67e4dd1cc8ddde653ede4e881d39"
+   }
+  },
+  "lukeautry/tsoa#921": {
+   "path": "keyword/lukeautry__tsoa/921.json",
+   "commitSha": "49b4def1cc9cce39d3f65d0e3b49da85cf308e54",
+   "createdAt": "2026-12-31T07:11:36.031066Z",
+   "blobs": {
+    "packages/runtime/src/config.ts": "c9186e50079ccd68e1b7e2bba0c0ac83a06b3c3c",
+    "packages/runtime/src/routeGeneration/templates/fastify/fastifyTemplateService.ts": "a6994a36ccbb5db8c9edff1d744a64e09a375334",
+    "packages/cli/src/cli.ts": "e2c851733c55f7d56793e1fc7dfdc8268d697736"
+   }
+  },
+  "lukeautry/tsoa#1238": {
+   "path": "keyword/lukeautry__tsoa/1238.json",
+   "commitSha": "49b4def1cc9cce39d3f65d0e3b49da85cf308e54",
+   "createdAt": "2026-12-31T07:11:36.065365Z",
+   "blobs": {
+    "packages/runtime/src/config.ts": "c9186e50079ccd68e1b7e2bba0c0ac83a06b3c3c",
+    "packages/runtime/src/swagger/swagger.ts": "5a58c5bb76ef51bdfe2d9fb9f40bb2c0d8e8b22e",
+    "packages/cli/src/cli.ts": "e2c851733c55f7d56793e1fc7dfdc8268d697736"
+   }
+  },
+  "lukeautry/tsoa#1429": {
+   "path": "keyword/lukeautry__tsoa/1429.json",
+   "commitSha": "49b4def1cc9cce39d3f65d0e3b49da85cf308e54",
+   "createdAt": "2026-12-31T07:11:36.106049Z",
+   "blobs": {
+    "packages/runtime/src/config.ts": "c9186e50079ccd68e1b7e2bba0c0ac83a06b3c3c",
+    "packages/runtime/src/routeGeneration/templateHelpers.ts": "ae954eac210c67e4dd1cc8ddde653ede4e881d39",
+    "packages/cli/src/swagger/specGenerator3.ts": "5804b0d649ae8e635ad81216e40661e7795fa1c4"
+   }
+  },
+  "lukeautry/tsoa#1175": {
+   "path": "keyword/lukeautry__tsoa/1175.json",
+   "commitSha": "49b4def1cc9cce39d3f65d0e3b49da85cf308e54",
+   "createdAt": "2026-12-31T07:11:36.139808Z",
+   "blobs": {
+    "packages/runtime/src/config.ts": "c9186e50079ccd68e1b7e2bba0c0ac83a06b3c3c",
+    "packages/cli/src/cli.ts": "e2c851733c55f7d56793e1fc7dfdc8268d697736",
+    "packages/cli/src/routeGeneration/defaultRouteGenerator.ts": "761ba76b01b64ad438f51e5cc17f81d8f953c7a8"
+   }
+  },
+  "lukeautry/tsoa#1357": {
+   "path": "keyword/lukeautry__tsoa/1357.json",
+   "commitSha": "49b4def1cc9cce39d3f65d0e3b49da85cf308e54",
+   "createdAt": "2026-12-31T07:11:36.174974Z",
+   "blobs": {
+    "packages/runtime/src/swagger/swagger.ts": "5a58c5bb76ef51bdfe2d9fb9f40bb2c0d8e8b22e",
+    "packages/cli/src/swagger/specGenerator3.ts": "5804b0d649ae8e635ad81216e40661e7795fa1c4",
+    "packages/runtime/src/config.ts": "c9186e50079ccd68e1b7e2bba0c0ac83a06b3c3c"
+   }
+  },
+  "lukeautry/tsoa#1171": {
+   "path": "keyword/lukeautry__tsoa/1171.json",
+   "commitSha": "49b4def1cc9cce39d3f65d0e3b49da85cf308e54",
+   "createdAt": "2026-12-31T07:11:36.209208Z",
+   "blobs": {
+    "packages/runtime/src/config.ts": "c9186e50079ccd68e1b7e2bba0c0ac83a06b3c3c",
+    "packages/cli/src/cli.ts": "e2c851733c55f7d56793e1fc7dfdc8268d697736",
+    "packages/runtime/src/routeGeneration/templates/fastify/fastifyTemplateService.ts": "a6994a36ccbb5db8c9edff1d744a64e09a375334"
+   }
+  },
+  "lukeautry/tsoa#1346": {
+   "path": "keyword/lukeautry__tsoa/1346.json",
+   "commitSha": "49b4def1cc9cce39d3f65d0e3b49da85cf308e54",
+   "createdAt": "2026-12-31T07:11:36.242364Z",
+   "blobs": {
+    "packages/runtime/src/config.ts": "c9186e50079ccd68e1b7e2bba0c0ac83a06b3c3c",
+    "packages/cli/src/cli.ts": "e2c851733c55f7d56793e1fc7dfdc8268d697736",
+    "packages/cli/src/routeGeneration/defaultRouteGenerator.ts": "761ba76b01b64ad438f51e5cc17f81d8f953c7a8"
+   }
+  },
+  "lukeautry/tsoa#1344": {
+   "path": "keyword/lukeautry__tsoa/1344.json",
+   "commitSha": "49b4def1cc9cce39d3f65d0e3b49da85cf308e54",
+   "createdAt": "2026-12-31T07:11:36.280240Z",
+   "blobs": {
+    "packages/runtime/src/config.ts": "c9186e50079ccd68e1b7e2bba0c0ac83a06b3c3c",
+    "packages/runtime/src/routeGeneration/templateHelpers.ts": "ae954eac210c67e4dd1cc8ddde653ede4e881d39",
+    "packages/cli/src/cli.ts": "e2c851733c55f7d56793e1fc7dfdc8268d697736"
+   }
+  },
+  "lukeautry/tsoa#911": {
+   "path": "keyword/lukeautry__tsoa/911.json",
+   "commitSha": "49b4def1cc9cce39d3f65d0e3b49da85cf308e54",
+   "createdAt": "2026-12-31T07:11:36.316356Z",
+   "blobs": {
+    "packages/runtime/src/swagger/swagger.ts": "5a58c5bb76ef51bdfe2d9fb9f40bb2c0d8e8b22e",
+    "packages/cli/src/swagger/specGenerator3.ts": "5804b0d649ae8e635ad81216e40661e7795fa1c4",
+    "packages/runtime/src/config.ts": "c9186e50079ccd68e1b7e2bba0c0ac83a06b3c3c"
+   }
+  },
+  "lukeautry/tsoa#1285": {
+   "path": "keyword/lukeautry__tsoa/1285.json",
+   "commitSha": "49b4def1cc9cce39d3f65d0e3b49da85cf308e54",
+   "createdAt": "2026-12-31T07:11:36.351771Z",
+   "blobs": {
+    "packages/runtime/src/config.ts": "c9186e50079ccd68e1b7e2bba0c0ac83a06b3c3c",
+    "packages/runtime/src/swagger/swagger.ts": "5a58c5bb76ef51bdfe2d9fb9f40bb2c0d8e8b22e",
+    "packages/cli/src/swagger/specGenerator3.ts": "5804b0d649ae8e635ad81216e40661e7795fa1c4"
+   }
+  },
+  "lukeautry/tsoa#1267": {
+   "path": "keyword/lukeautry__tsoa/1267.json",
+   "commitSha": "49b4def1cc9cce39d3f65d0e3b49da85cf308e54",
+   "createdAt": "2026-12-31T07:11:36.388199Z",
+   "blobs": {
+    "packages/runtime/src/config.ts": "c9186e50079ccd68e1b7e2bba0c0ac83a06b3c3c",
+    "packages/cli/src/swagger/specGenerator3.ts": "5804b0d649ae8e635ad81216e40661e7795fa1c4",
+    "packages/runtime/src/swagger/swagger.ts": "5a58c5bb76ef51bdfe2d9fb9f40bb2c0d8e8b22e"
+   }
+  },
+  "lukeautry/tsoa#1268": {
+   "path": "keyword/lukeautry__tsoa/1268.json",
+   "commitSha": "49b4def1cc9cce39d3f65d0e3b49da85cf308e54",
+   "createdAt": "2026-12-31T07:11:36.424735Z",
+   "blobs": {
+    "packages/cli/src/swagger/specGenerator3.ts": "5804b0d649ae8e635ad81216e40661e7795fa1c4",
+    "packages/runtime/src/config.ts": "c9186e50079ccd68e1b7e2bba0c0ac83a06b3c3c",
+    "packages/runtime/src/swagger/swagger.ts": "5a58c5bb76ef51bdfe2d9fb9f40bb2c0d8e8b22e"
+   }
+  },
+  "lukeautry/tsoa#1021": {
+   "path": "keyword/lukeautry__tsoa/1021.json",
+   "commitSha": "49b4def1cc9cce39d3f65d0e3b49da85cf308e54",
+   "createdAt": "2026-12-31T07:11:36.462571Z",
+   "blobs": {
+    "packages/runtime/src/routeGeneration/templateHelpers.ts": "ae954eac210c67e4dd1cc8ddde653ede4e881d39",
+    "packages/runtime/src/routeGeneration/templates/fastify/fastifyTemplateService.ts": "a6994a36ccbb5db8c9edff1d744a64e09a375334",
+    "packages/runtime/src/routeGeneration/templates/hapi/hapiTemplateService.ts": "4d370f54a10283b941333c94146826cbc65e4df8"
+   }
+  },
+  "lukeautry/tsoa#996": {
+   "path": "keyword/lukeautry__tsoa/996.json",
+   "commitSha": "49b4def1cc9cce39d3f65d0e3b49da85cf308e54",
+   "createdAt": "2026-12-31T07:11:36.500746Z",
+   "blobs": {
+    "packages/runtime/src/routeGeneration/templateHelpers.ts": "ae954eac210c67e4dd1cc8ddde653ede4e881d39",
+    "packages/runtime/src/config.ts": "c9186e50079ccd68e1b7e2bba0c0ac83a06b3c3c",
+    "packages/runtime/src/routeGeneration/templates/fastify/fastifyTemplateService.ts": "a6994a36ccbb5db8c9edff1d744a64e09a375334"
+   }
+  },
+  "lukeautry/tsoa#1186": {
+   "path": "keyword/lukeautry__tsoa/1186.json",
+   "commitSha": "49b4def1cc9cce39d3f65d0e3b49da85cf308e54",
+   "createdAt": "2026-12-31T07:11:36.537772Z",
+   "blobs": {
+    "packages/runtime/src/config.ts": "c9186e50079ccd68e1b7e2bba0c0ac83a06b3c3c",
+    "packages/cli/src/swagger/specGenerator2.ts": "793a52359c514f978e267c5fe73f34256bc98b69",
+    "packages/cli/src/swagger/specGenerator3.ts": "5804b0d649ae8e635ad81216e40661e7795fa1c4"
+   }
+  },
+  "lukeautry/tsoa#1165": {
+   "path": "keyword/lukeautry__tsoa/1165.json",
+   "commitSha": "49b4def1cc9cce39d3f65d0e3b49da85cf308e54",
+   "createdAt": "2026-12-31T07:11:36.575115Z",
+   "blobs": {
+    ".eslintrc.js": "be8f5468283185fc35df887090b930c99e926bb5",
+    "packages/cli/src/cli.ts": "e2c851733c55f7d56793e1fc7dfdc8268d697736",
+    "packages/runtime/src/routeGeneration/templateHelpers.ts": "ae954eac210c67e4dd1cc8ddde653ede4e881d39"
+   }
+  },
+  "lukeautry/tsoa#740": {
+   "path": "keyword/lukeautry__tsoa/740.json",
+   "commitSha": "49b4def1cc9cce39d3f65d0e3b49da85cf308e54",
+   "createdAt": "2026-12-31T07:11:36.612772Z",
+   "blobs": {
+    "packages/runtime/src/config.ts": "c9186e50079ccd68e1b7e2bba0c0ac83a06b3c3c",
+    "packages/runtime/src/routeGeneration/templateHelpers.ts": "ae954eac210c67e4dd1cc8ddde653ede4e881d39",
+    "packages/cli/src/cli.ts": "e2c851733c55f7d56793e1fc7dfdc8268d697736"
+   }
+  },
+  "lukeautry/tsoa#1027": {
+   "path": "keyword/lukeautry__tsoa/1027.json",
+   "commitSha": "49b4def1cc9cce39d3f65d0e3b49da85cf308e54",
+   "createdAt": "2026-12-31T07:11:36.651082Z",
+   "blobs": {
+    "packages/runtime/src/config.ts": "c9186e50079ccd68e1b7e2bba0c0ac83a06b3c3c",
+    "packages/runtime/src/routeGeneration/templateHelpers.ts": "ae954eac210c67e4dd1cc8ddde653ede4e881d39",
+    "packages/runtime/src/routeGeneration/templates/fastify/fastifyTemplateService.ts": "a6994a36ccbb5db8c9edff1d744a64e09a375334"
+   }
+  },
+  "lukeautry/tsoa#705": {
+   "path": "keyword/lukeautry__tsoa/705.json",
+   "commitSha": "49b4def1cc9cce39d3f65d0e3b49da85cf308e54",
+   "createdAt": "2026-12-31T07:11:36.684796Z",
+   "blobs": {
+    "packages/runtime/src/config.ts": "c9186e50079ccd68e1b7e2bba0c0ac83a06b3c3c",
+    "packages/cli/src/cli.ts": "e2c851733c55f7d56793e1fc7dfdc8268d697736",
+    "packages/cli/src/routeGeneration/defaultRouteGenerator.ts": "761ba76b01b64ad438f51e5cc17f81d8f953c7a8"
+   }
+  },
+  "lukeautry/tsoa#1004": {
+   "path": "keyword/lukeautry__tsoa/1004.json",
+   "commitSha": "49b4def1cc9cce39d3f65d0e3b49da85cf308e54",
+   "createdAt": "2026-12-31T07:11:36.722037Z",
+   "blobs": {
+    "packages/runtime/src/config.ts": "c9186e50079ccd68e1b7e2bba0c0ac83a06b3c3c",
+    "packages/runtime/src/routeGeneration/templateHelpers.ts": "ae954eac210c67e4dd1cc8ddde653ede4e881d39",
+    "packages/cli/src/swagger/specGenerator.ts": "5550d72534cf2814587dd7acfda11f200450a247"
+   }
+  },
+  "lukeautry/tsoa#944": {
+   "path": "keyword/lukeautry__tsoa/944.json",
+   "commitSha": "49b4def1cc9cce39d3f65d0e3b49da85cf308e54",
+   "createdAt": "2026-12-31T07:11:36.759049Z",
+   "blobs": {
+    "packages/runtime/src/config.ts": "c9186e50079ccd68e1b7e2bba0c0ac83a06b3c3c",
+    "packages/runtime/src/routeGeneration/templates/fastify/fastifyTemplateService.ts": "a6994a36ccbb5db8c9edff1d744a64e09a375334",
+    "packages/cli/src/swagger/specGenerator3.ts": "5804b0d649ae8e635ad81216e40661e7795fa1c4"
+   }
+  },
+  "lukeautry/tsoa#1033": {
+   "path": "keyword/lukeautry__tsoa/1033.json",
+   "commitSha": "49b4def1cc9cce39d3f65d0e3b49da85cf308e54",
+   "createdAt": "2026-12-31T07:11:36.793841Z",
+   "blobs": {
+    "packages/runtime/src/config.ts": "c9186e50079ccd68e1b7e2bba0c0ac83a06b3c3c",
+    "packages/cli/src/metadataGeneration/metadataGenerator.ts": "e99211c0dc420f300a7a29550146b162f6fee376",
+    "packages/cli/src/metadataGeneration/typeResolver/typeResolver.ts": "604db2352a06d29edf415abaac7f6ae976682209"
+   }
+  },
+  "lukeautry/tsoa#978": {
+   "path": "keyword/lukeautry__tsoa/978.json",
+   "commitSha": "49b4def1cc9cce39d3f65d0e3b49da85cf308e54",
+   "createdAt": "2026-12-31T07:11:36.831432Z",
+   "blobs": {
+    "packages/runtime/src/config.ts": "c9186e50079ccd68e1b7e2bba0c0ac83a06b3c3c",
+    "packages/cli/src/metadataGeneration/metadataGenerator.ts": "e99211c0dc420f300a7a29550146b162f6fee376",
+    "packages/runtime/src/routeGeneration/templateHelpers.ts": "ae954eac210c67e4dd1cc8ddde653ede4e881d39"
+   }
+  },
+  "lukeautry/tsoa#946": {
+   "path": "keyword/lukeautry__tsoa/946.json",
+   "commitSha": "49b4def1cc9cce39d3f65d0e3b49da85cf308e54",
+   "createdAt": "2026-12-31T07:11:36.864410Z",
+   "blobs": {
+    "packages/runtime/src/config.ts": "c9186e50079ccd68e1b7e2bba0c0ac83a06b3c3c",
+    "packages/cli/src/cli.ts": "e2c851733c55f7d56793e1fc7dfdc8268d697736",
+    "packages/cli/src/routeGeneration/defaultRouteGenerator.ts": "761ba76b01b64ad438f51e5cc17f81d8f953c7a8"
+   }
+  },
+  "lukeautry/tsoa#810": {
+   "path": "keyword/lukeautry__tsoa/810.json",
+   "commitSha": "49b4def1cc9cce39d3f65d0e3b49da85cf308e54",
+   "createdAt": "2026-12-31T07:11:36.896951Z",
+   "blobs": {
+    "packages/runtime/src/config.ts": "c9186e50079ccd68e1b7e2bba0c0ac83a06b3c3c",
+    "packages/cli/src/cli.ts": "e2c851733c55f7d56793e1fc7dfdc8268d697736",
+    "packages/cli/src/swagger/specGenerator31.ts": "36d07d2bb154f104c02ab4a0e6c7110771ec2fa5"
+   }
+  },
+  "lukeautry/tsoa#307": {
+   "path": "keyword/lukeautry__tsoa/307.json",
+   "commitSha": "49b4def1cc9cce39d3f65d0e3b49da85cf308e54",
+   "createdAt": "2026-12-31T07:11:36.934631Z",
+   "blobs": {
+    "packages/runtime/src/routeGeneration/templateHelpers.ts": "ae954eac210c67e4dd1cc8ddde653ede4e881d39",
+    "packages/runtime/src/routeGeneration/templates/fastify/fastifyTemplateService.ts": "a6994a36ccbb5db8c9edff1d744a64e09a375334",
+    "packages/cli/src/utils/validatorUtils.ts": "58570b1e5e1704c8d899296608634ac79acb2114"
+   }
+  },
+  "lukeautry/tsoa#775": {
+   "path": "keyword/lukeautry__tsoa/775.json",
+   "commitSha": "49b4def1cc9cce39d3f65d0e3b49da85cf308e54",
+   "createdAt": "2026-12-31T07:11:36.974337Z",
+   "blobs": {
+    "packages/runtime/src/config.ts": "c9186e50079ccd68e1b7e2bba0c0ac83a06b3c3c",
+    "packages/cli/src/swagger/specGenerator3.ts": "5804b0d649ae8e635ad81216e40661e7795fa1c4",
+    "packages/runtime/src/routeGeneration/templateHelpers.ts": "ae954eac210c67e4dd1cc8ddde653ede4e881d39"
+   }
+  },
+  "lukeautry/tsoa#621": {
+   "path": "keyword/lukeautry__tsoa/621.json",
+   "commitSha": "49b4def1cc9cce39d3f65d0e3b49da85cf308e54",
+   "createdAt": "2026-12-31T07:11:37.013884Z",
+   "blobs": {
+    "packages/runtime/src/config.ts": "c9186e50079ccd68e1b7e2bba0c0ac83a06b3c3c",
+    "packages/cli/src/swagger/specGenerator3.ts": "5804b0d649ae8e635ad81216e40661e7795fa1c4",
+    "packages/runtime/src/routeGeneration/templateHelpers.ts": "ae954eac210c67e4dd1cc8ddde653ede4e881d39"
+   }
+  },
+  "alibaba/nacos#2272": {
+   "path": "keyword/alibaba__nacos/2272.json",
+   "commitSha": "50ec0a595f4a829b7994e1d789e9800caad4246e",
+   "createdAt": "2026-12-31T07:11:43.269845Z",
+   "blobs": {
+    "console-ui/src/locales/en-US.js": "e30853316ce45a354c551e468e8732de53d2d2be",
+    "ai/src/main/java/com/alibaba/nacos/ai/service/search/AiResourceIndexEnhancementPrompt.java": "4cb21f15cc52c93608137c143211693f17a78e81",
+    "console/src/main/resources/static/legacy/js/vs/language/html/htmlWorker.js": "967356fbd9ebff3c540bdc934c4d36f9f5b018f0"
+   }
+  },
+  "alibaba/nacos#9235": {
+   "path": "keyword/alibaba__nacos/9235.json",
+   "commitSha": "50ec0a595f4a829b7994e1d789e9800caad4246e",
+   "createdAt": "2026-12-31T07:11:44.874018Z",
+   "blobs": {
+    "naming/src/main/java/com/alibaba/nacos/naming/misc/SwitchManager.java": "bb18c836e11e3073d3c1f474ee5425bc71a442a9",
+    "client/src/main/java/com/alibaba/nacos/client/naming/backups/datasource/DiskFailoverDataSource.java": "eb3e81f5ef84d5d3e2d33f87924c27ff26eae907",
+    "naming/src/main/java/com/alibaba/nacos/naming/misc/SwitchDomainSnapshotOperation.java": "7944bd48e4e5729b079d064f5d4dac4ea3dd51e1"
+   }
+  },
+  "loopbackio/loopback-next#4228": {
+   "path": "keyword/loopbackio__loopback-next/4228.json",
+   "commitSha": "1bc790d84354e0d9e500b926cf0898d5dde895f3",
+   "createdAt": "2026-12-31T07:11:47.605285Z",
+   "blobs": {
+    "packages/cli/snapshots/integration/generators/openapi-uspto-with-anonymous.integration.snapshots.js": "d2313bbc6cd5cccfeceeb9c0bf5e330866fae0e0",
+    "packages/cli/snapshots/integration/generators/openapi-uspto.integration.snapshots.js": "f22413071627010745d9ad7f80a1bc5961404ae8",
+    "packages/cli/snapshots/unit/openapi/schema-model.unit.snapshots.js": "a4f61285a196c9dc84a36e76ac50632e10f6ec3f"
+   }
+  },
+  "loopbackio/loopback-next#11363": {
+   "path": "keyword/loopbackio__loopback-next/11363.json",
+   "commitSha": "1bc790d84354e0d9e500b926cf0898d5dde895f3",
+   "createdAt": "2026-12-31T07:11:47.822680Z",
+   "blobs": {
+    "bin/check-package-metadata.js": "3543ac458e1207dec1d6e5b38a8d1972eaa7b97f",
+    "bin/update-monorepo-file.js": "81ac80382255443f18cd622c5e7895c8d0ae89d4",
+    "packages/cli/lib/version-helper.js": "9061dd574a5ace7aaa424fe75f87c8b3b377a94c"
+   }
+  },
+  "loopbackio/loopback-next#5056": {
+   "path": "keyword/loopbackio__loopback-next/5056.json",
+   "commitSha": "1bc790d84354e0d9e500b926cf0898d5dde895f3",
+   "createdAt": "2026-12-31T07:11:48.039537Z",
+   "blobs": {
+    "packages/rest-crud/src/crud-rest.controller.ts": "dcf134cd491f2e4f72b26cb6d4f566905097c879",
+    "extensions/sequelize/src/sequelize/sequelize.datasource.base.ts": "2cdaf189e783c2b74db9d64fecf65a6a0921ad20",
+    "packages/repository/src/mixins/repository.mixin.ts": "a2411ab002b213df9f5bc98c9ac8e4d5c7811f29"
+   }
+  },
+  "loopbackio/loopback-next#1981": {
+   "path": "keyword/loopbackio__loopback-next/1981.json",
+   "commitSha": "1bc790d84354e0d9e500b926cf0898d5dde895f3",
+   "createdAt": "2026-12-31T07:11:48.262699Z",
+   "blobs": {
+    "packages/cli/snapshots/integration/generators/app.integration.snapshots.js": "0bc79b9ac460a19c5e6679ab5cecd748021e0749",
+    "packages/rest/src/rest.server.ts": "05892d9837e373fad17655c68168988daf365ba9",
+    "packages/cli/generators/openapi/index.js": "c03a1811ac06ccc9a330a1c37ce5437b6c858c53"
+   }
+  },
+  "loopbackio/loopback-next#1863": {
+   "path": "keyword/loopbackio__loopback-next/1863.json",
+   "commitSha": "1bc790d84354e0d9e500b926cf0898d5dde895f3",
+   "createdAt": "2026-12-31T07:11:48.478937Z",
+   "blobs": {
+    "examples/passport-login/src/sequence.ts": "25ed8cc96f9906d6adc82e48a0d80a80a9fe579b",
+    "packages/rest/src/sequence.ts": "84a4afffd7911cc6cc7f829fc443d8484c668a73",
+    "packages/rest/src/rest.server.ts": "05892d9837e373fad17655c68168988daf365ba9"
+   }
+  },
+  "loopbackio/loopback-next#2844": {
+   "path": "keyword/loopbackio__loopback-next/2844.json",
+   "commitSha": "1bc790d84354e0d9e500b926cf0898d5dde895f3",
+   "createdAt": "2026-12-31T07:11:48.700301Z",
+   "blobs": {
+    "extensions/sequelize/src/sequelize/sequelize.repository.base.ts": "fbcc585f55afe0daf555b3388111fa8abcdc038b",
+    "packages/repository/src/repositories/legacy-juggler-bridge.ts": "ddaa434bac01f0555918ed40d666e496832d3000",
+    "packages/cli/generators/datasource/index.js": "9d85d33599bef36c89486d2b1498b68a861b4afb"
+   }
+  },
+  "loopbackio/loopback-next#1940": {
+   "path": "keyword/loopbackio__loopback-next/1940.json",
+   "commitSha": "1bc790d84354e0d9e500b926cf0898d5dde895f3",
+   "createdAt": "2026-12-31T07:11:48.920571Z",
+   "blobs": {
+    "packages/cli/snapshots/integration/generators/openapi-uspto.integration.snapshots.js": "f22413071627010745d9ad7f80a1bc5961404ae8",
+    "packages/cli/snapshots/integration/generators/openapi-uspto-with-anonymous.integration.snapshots.js": "d2313bbc6cd5cccfeceeb9c0bf5e330866fae0e0",
+    "packages/openapi-v3/src/decorators/request-body.decorator.ts": "76972391b636ed5b9bce89a3b2dcbb76f26ce407"
+   }
+  },
+  "loopbackio/loopback-next#5774": {
+   "path": "keyword/loopbackio__loopback-next/5774.json",
+   "commitSha": "1bc790d84354e0d9e500b926cf0898d5dde895f3",
+   "createdAt": "2026-12-31T07:11:49.139445Z",
+   "blobs": {
+    "packages/cli/snapshots/integration/generators/openapi-uspto.integration.snapshots.js": "f22413071627010745d9ad7f80a1bc5961404ae8",
+    "packages/cli/snapshots/integration/cli/cli.integration.snapshots.js": "5e71995efce527cadf368c0d42401457db0ee6e0",
+    "packages/cli/snapshots/integration/generators/openapi-uspto-with-anonymous.integration.snapshots.js": "d2313bbc6cd5cccfeceeb9c0bf5e330866fae0e0"
+   }
+  },
+  "loopbackio/loopback-next#5645": {
+   "path": "keyword/loopbackio__loopback-next/5645.json",
+   "commitSha": "1bc790d84354e0d9e500b926cf0898d5dde895f3",
+   "createdAt": "2026-12-31T07:11:49.360192Z",
+   "blobs": {
+    "packages/openapi-v3/src/controller-spec.ts": "eef70a714c1ae342f679c9e5a029fe3f4e07203f",
+    "packages/openapi-v3/src/decorators/request-body.decorator.ts": "76972391b636ed5b9bce89a3b2dcbb76f26ce407",
+    "packages/cli/snapshots/integration/generators/openapi-uspto-with-anonymous.integration.snapshots.js": "d2313bbc6cd5cccfeceeb9c0bf5e330866fae0e0"
+   }
+  },
+  "loopbackio/loopback-next#6295": {
+   "path": "keyword/loopbackio__loopback-next/6295.json",
+   "commitSha": "1bc790d84354e0d9e500b926cf0898d5dde895f3",
+   "createdAt": "2026-12-31T07:11:49.580930Z",
+   "blobs": {
+    "packages/cli/generators/model/index.js": "bb57ce87cb8b5b12e5c67ea28cb0b7cb650af6c6",
+    "extensions/sequelize/src/sequelize/sequelize.repository.base.ts": "fbcc585f55afe0daf555b3388111fa8abcdc038b",
+    "packages/cli/snapshots/integration/generators/discover.integration.snapshots.js": "c368ee5c4a5a1fa84a3c145bca5712ef58b5318d"
+   }
+  },
+  "loopbackio/loopback-next#656": {
+   "path": "keyword/loopbackio__loopback-next/656.json",
+   "commitSha": "1bc790d84354e0d9e500b926cf0898d5dde895f3",
+   "createdAt": "2026-12-31T07:11:49.795012Z",
+   "blobs": {
+    "packages/cli/snapshots/integration/generators/app.integration.snapshots.js": "0bc79b9ac460a19c5e6679ab5cecd748021e0749",
+    "packages/cli/generators/example/index.js": "613e12a50dd56c4ae5c54c1dade88f327b74842b",
+    "examples/graphql/src/index.ts": "1fa91332f7be52d54711bd9bb1c4bb3ffa584333"
+   }
+  },
+  "loopbackio/loopback-next#2153": {
+   "path": "keyword/loopbackio__loopback-next/2153.json",
+   "commitSha": "1bc790d84354e0d9e500b926cf0898d5dde895f3",
+   "createdAt": "2026-12-31T07:11:50.014409Z",
+   "blobs": {
+    "packages/cli/snapshots/integration/generators/app.integration.snapshots.js": "0bc79b9ac460a19c5e6679ab5cecd748021e0749",
+    "packages/rest/src/rest.server.ts": "05892d9837e373fad17655c68168988daf365ba9",
+    "extensions/sequelize/src/sequelize/sequelize.datasource.base.ts": "2cdaf189e783c2b74db9d64fecf65a6a0921ad20"
+   }
+  },
+  "loopbackio/loopback-next#4450": {
+   "path": "keyword/loopbackio__loopback-next/4450.json",
+   "commitSha": "1bc790d84354e0d9e500b926cf0898d5dde895f3",
+   "createdAt": "2026-12-31T07:11:50.228767Z",
+   "blobs": {
+    "packages/cli/snapshots/integration/generators/interceptor.integration.snapshots.js": "3b0120770dec896cb4fa1ecf6c2f494ac8713f7f",
+    "examples/validation-app/src/interceptors/validate-phone-num.interceptor.ts": "8ee04cb862e407983aee4f2008cfcd57d018f701",
+    "packages/express/src/types.ts": "6d6d70c411ab04be7c714a87082593e33c89d355"
+   }
+  },
+  "loopbackio/loopback-next#2134": {
+   "path": "keyword/loopbackio__loopback-next/2134.json",
+   "commitSha": "1bc790d84354e0d9e500b926cf0898d5dde895f3",
+   "createdAt": "2026-12-31T07:11:50.444743Z",
+   "blobs": {
+    "packages/context/src/inject.ts": "6cb3115649e10248554043d5eefaad0d23ff6c74",
+    "packages/cli/generators/model/index.js": "bb57ce87cb8b5b12e5c67ea28cb0b7cb650af6c6",
+    "packages/cli/lib/base-generator.js": "7828de412f2b4b4175fa5ecd8f16dfb95132d202"
+   }
+  },
+  "loopbackio/loopback-next#2177": {
+   "path": "keyword/loopbackio__loopback-next/2177.json",
+   "commitSha": "1bc790d84354e0d9e500b926cf0898d5dde895f3",
+   "createdAt": "2026-12-31T07:11:50.662845Z",
+   "blobs": {
+    "packages/cli/snapshots/integration/cli/cli.integration.snapshots.js": "5e71995efce527cadf368c0d42401457db0ee6e0",
+    "packages/cli/generators/datasource/index.js": "9d85d33599bef36c89486d2b1498b68a861b4afb",
+    "packages/cli/lib/base-generator.js": "7828de412f2b4b4175fa5ecd8f16dfb95132d202"
+   }
+  },
+  "loopbackio/loopback-next#3288": {
+   "path": "keyword/loopbackio__loopback-next/3288.json",
+   "commitSha": "1bc790d84354e0d9e500b926cf0898d5dde895f3",
+   "createdAt": "2026-12-31T07:11:50.884624Z",
+   "blobs": {
+    "packages/cli/snapshots/integration/generators/app.integration.snapshots.js": "0bc79b9ac460a19c5e6679ab5cecd748021e0749",
+    "extensions/sequelize/src/sequelize/sequelize.datasource.base.ts": "2cdaf189e783c2b74db9d64fecf65a6a0921ad20",
+    "packages/cli/generators/repository/index.js": "6a0619f59021bbee6e69d809ddb5c43a52ed3d61"
+   }
+  },
+  "loopbackio/loopback-next#4368": {
+   "path": "keyword/loopbackio__loopback-next/4368.json",
+   "commitSha": "1bc790d84354e0d9e500b926cf0898d5dde895f3",
+   "createdAt": "2026-12-31T07:11:51.103041Z",
+   "blobs": {
+    "bin/checkout-pr.js": "0bdef134ffae298f79561f6a01fc7f57aa714729",
+    "packages/cli/snapshots/integration/generators/app.integration.snapshots.js": "0bc79b9ac460a19c5e6679ab5cecd748021e0749",
+    "packages/cli/snapshots/integration/generators/datasource.integration.snapshots.js": "f81f9054da9a0350b13c54731aaac74dd81ddef6"
+   }
+  },
+  "loopbackio/loopback-next#6275": {
+   "path": "keyword/loopbackio__loopback-next/6275.json",
+   "commitSha": "1bc790d84354e0d9e500b926cf0898d5dde895f3",
+   "createdAt": "2026-12-31T07:11:51.325596Z",
+   "blobs": {
+    "examples/passport-login/web-application/express-app.js": "eda7c56a2afd5c5a47be014205d7b5df2133210a",
+    "packages/rest/src/rest.server.ts": "05892d9837e373fad17655c68168988daf365ba9",
+    "packages/cli/generators/example/index.js": "613e12a50dd56c4ae5c54c1dade88f327b74842b"
+   }
+  },
+  "loopbackio/loopback-next#2062": {
+   "path": "keyword/loopbackio__loopback-next/2062.json",
+   "commitSha": "1bc790d84354e0d9e500b926cf0898d5dde895f3",
+   "createdAt": "2026-12-31T07:11:51.538389Z",
+   "blobs": {
+    "extensions/authentication-jwt/src/services/security.spec.enhancer.ts": "0855c0395d2719c003c4447236a7babe62772f42",
+    "examples/access-control-migration/src/application.ts": "199839ba639e8ed0e99676147c407377b0fce990",
+    "packages/openapi-v3/src/enhancers/spec-enhancer.service.ts": "f044b72c19d1f1a99b8612c24bc24d1b0158edda"
+   }
+  },
+  "loopbackio/loopback-next#2142": {
+   "path": "keyword/loopbackio__loopback-next/2142.json",
+   "commitSha": "1bc790d84354e0d9e500b926cf0898d5dde895f3",
+   "createdAt": "2026-12-31T07:11:51.752539Z",
+   "blobs": {
+    "packages/cli/generators/import-lb3-models/migrate-model.js": "8da05fb3e2a99e9fb5d01330a243b5159eb0317a",
+    "packages/cli/snapshots/integration/generators/import-lb3-models.integration.snapshots.js": "ac9c1f8ef17aa18624d175491f904137fa284523",
+    "packages/cli/lib/ast-helper.js": "47aaabaf4ecfb1d2549e32441d961734d8196b46"
+   }
+  },
+  "loopbackio/loopback-next#3293": {
+   "path": "keyword/loopbackio__loopback-next/3293.json",
+   "commitSha": "1bc790d84354e0d9e500b926cf0898d5dde895f3",
+   "createdAt": "2026-12-31T07:11:51.976871Z",
+   "blobs": {
+    "packages/cli/snapshots/integration/generators/app.integration.snapshots.js": "0bc79b9ac460a19c5e6679ab5cecd748021e0749",
+    "packages/openapi-v3/src/controller-spec.ts": "eef70a714c1ae342f679c9e5a029fe3f4e07203f",
+    "packages/rest/src/rest.server.ts": "05892d9837e373fad17655c68168988daf365ba9"
+   }
+  },
+  "loopbackio/loopback-next#2173": {
+   "path": "keyword/loopbackio__loopback-next/2173.json",
+   "commitSha": "1bc790d84354e0d9e500b926cf0898d5dde895f3",
+   "createdAt": "2026-12-31T07:11:52.196414Z",
+   "blobs": {
+    "packages/cli/snapshots/integration/generators/app.integration.snapshots.js": "0bc79b9ac460a19c5e6679ab5cecd748021e0749",
+    "packages/rest/src/sequence.ts": "84a4afffd7911cc6cc7f829fc443d8484c668a73",
+    "packages/cli/snapshots/integration/cli/cli.integration.snapshots.js": "5e71995efce527cadf368c0d42401457db0ee6e0"
+   }
+  },
+  "loopbackio/loopback-next#683": {
+   "path": "keyword/loopbackio__loopback-next/683.json",
+   "commitSha": "1bc790d84354e0d9e500b926cf0898d5dde895f3",
+   "createdAt": "2026-12-31T07:11:52.413239Z",
+   "blobs": {
+    "packages/cli/snapshots/integration/generators/app.integration.snapshots.js": "0bc79b9ac460a19c5e6679ab5cecd748021e0749",
+    "fixtures/mock-oauth2-provider/src/mock-oauth2-social-app.ts": "55678fee227e5b833dc6e6e3167f1645e46ac3b8",
+    "packages/cli/snapshots/integration/generators/datasource.integration.snapshots.js": "f81f9054da9a0350b13c54731aaac74dd81ddef6"
+   }
+  },
+  "loopbackio/loopback-next#1881": {
+   "path": "keyword/loopbackio__loopback-next/1881.json",
+   "commitSha": "1bc790d84354e0d9e500b926cf0898d5dde895f3",
+   "createdAt": "2026-12-31T07:11:52.633613Z",
+   "blobs": {
+    "packages/rest/src/rest.server.ts": "05892d9837e373fad17655c68168988daf365ba9",
+    "packages/rest/src/rest.application.ts": "970d203f3e13440abd6408b485640185e1f74676",
+    "packages/express/src/types.ts": "6d6d70c411ab04be7c714a87082593e33c89d355"
+   }
+  },
+  "loopbackio/loopback-next#2022": {
+   "path": "keyword/loopbackio__loopback-next/2022.json",
+   "commitSha": "1bc790d84354e0d9e500b926cf0898d5dde895f3",
+   "createdAt": "2026-12-31T07:11:52.857484Z",
+   "blobs": {
+    "packages/rest/src/router/redirect-route.ts": "4c81df9994a0d967336ba571af6a5438ee4b6e1b",
+    "packages/rest/src/router/external-express-routes.ts": "17b06dcb72bd40705a91b423e927a74e11fc28dd",
+    "packages/rest/src/rest.server.ts": "05892d9837e373fad17655c68168988daf365ba9"
+   }
+  },
+  "loopbackio/loopback-next#1837": {
+   "path": "keyword/loopbackio__loopback-next/1837.json",
+   "commitSha": "1bc790d84354e0d9e500b926cf0898d5dde895f3",
+   "createdAt": "2026-12-31T07:11:53.083046Z",
+   "blobs": {
+    "extensions/sequelize/src/sequelize/sequelize.repository.base.ts": "fbcc585f55afe0daf555b3388111fa8abcdc038b",
+    "extensions/sequelize/src/sequelize/sequelize.datasource.base.ts": "2cdaf189e783c2b74db9d64fecf65a6a0921ad20",
+    "packages/repository/src/repositories/legacy-juggler-bridge.ts": "ddaa434bac01f0555918ed40d666e496832d3000"
+   }
+  },
+  "loopbackio/loopback-next#2095": {
+   "path": "keyword/loopbackio__loopback-next/2095.json",
+   "commitSha": "1bc790d84354e0d9e500b926cf0898d5dde895f3",
+   "createdAt": "2026-12-31T07:11:53.310476Z",
+   "blobs": {
+    "packages/repository/src/repositories/legacy-juggler-bridge.ts": "ddaa434bac01f0555918ed40d666e496832d3000",
+    "extensions/sequelize/src/sequelize/sequelize.repository.base.ts": "fbcc585f55afe0daf555b3388111fa8abcdc038b",
+    "packages/cli/generators/model/index.js": "bb57ce87cb8b5b12e5c67ea28cb0b7cb650af6c6"
+   }
+  },
+  "loopbackio/loopback-next#2185": {
+   "path": "keyword/loopbackio__loopback-next/2185.json",
+   "commitSha": "1bc790d84354e0d9e500b926cf0898d5dde895f3",
+   "createdAt": "2026-12-31T07:11:53.532404Z",
+   "blobs": {
+    "packages/cli/snapshots/integration/generators/app.integration.snapshots.js": "0bc79b9ac460a19c5e6679ab5cecd748021e0749",
+    "packages/cli/generators/service/index.js": "cf5f7ad05c935582183e8f296279927d0bc7996a",
+    "packages/cli/snapshots/integration/generators/datasource.integration.snapshots.js": "f81f9054da9a0350b13c54731aaac74dd81ddef6"
+   }
+  },
+  "loopbackio/loopback-next#2110": {
+   "path": "keyword/loopbackio__loopback-next/2110.json",
+   "commitSha": "1bc790d84354e0d9e500b926cf0898d5dde895f3",
+   "createdAt": "2026-12-31T07:11:53.746910Z",
+   "blobs": {
+    "packages/cli/snapshots/integration/generators/relation.has-one.integration.snapshots.js": "324c52669e9ee9beba01c322992ccdaedc2af51f",
+    "packages/cli/snapshots/integration/generators/relation.belongs-to.integration.snapshots.js": "9f2bbb360d264b777d19666564123e0152131fbc",
+    "packages/cli/snapshots/integration/generators/relation.references-many.integration.snapshots.js": "3e7f987dc1add2089572cfc20c63ee160b15fb9f"
+   }
+  },
+  "loopbackio/loopback-next#2064": {
+   "path": "keyword/loopbackio__loopback-next/2064.json",
+   "commitSha": "1bc790d84354e0d9e500b926cf0898d5dde895f3",
+   "createdAt": "2026-12-31T07:11:53.960767Z",
+   "blobs": {
+    "packages/cli/snapshots/integration/generators/app.integration.snapshots.js": "0bc79b9ac460a19c5e6679ab5cecd748021e0749",
+    "examples/binding-resolution/src/application.ts": "3d7a8808b6a09dba7ee0cdde435330ab99bb2a3e",
+    "examples/validation-app/src/application.ts": "850922ae12bb559adce46a2fded8d1abe79ae240"
+   }
+  },
+  "loopbackio/loopback-next#2056": {
+   "path": "keyword/loopbackio__loopback-next/2056.json",
+   "commitSha": "1bc790d84354e0d9e500b926cf0898d5dde895f3",
+   "createdAt": "2026-12-31T07:11:54.175153Z",
+   "blobs": {
+    "packages/cli/snapshots/integration/generators/import-lb3-models.integration.snapshots.js": "ac9c1f8ef17aa18624d175491f904137fa284523",
+    "packages/cli/generators/model/index.js": "bb57ce87cb8b5b12e5c67ea28cb0b7cb650af6c6",
+    "packages/repository/src/model.ts": "529be2041aac18c2725baf5a20a77090e93b5db8"
+   }
+  },
+  "openremote/core#1042": {
+   "path": "keyword/openremote__core/1042.json",
+   "commitSha": "111b8927f1444a8e901e7d3de68e338929bc9859",
+   "createdAt": "2026-12-31T07:12:08.009542Z",
+   "blobs": {
+    "ui/component/core/src/util.ts": "18c265f3960f9fcf3e40db5008a3c6619080e471",
+    "manager/src/main/java/org/openremote/manager/rules/JsonRulesBuilder.java": "123d009dc5f7b74eff9f8b8111540734ab44ac37",
+    "ui/component/or-vaadin-components/src/date-time-i18n.ts": "1c474bd92e4c5cf15a6e176d679ee5852b690704"
+   }
+  },
+  "openremote/core#3348": {
+   "path": "keyword/openremote__core/3348.json",
+   "commitSha": "111b8927f1444a8e901e7d3de68e338929bc9859",
+   "createdAt": "2026-12-31T07:12:08.633176Z",
+   "blobs": {
+    "ui/component/or-attribute-history/src/index.ts": "10b8a64dcd563a86c675fade7ba37fba2b57b349",
+    "ui/component/or-attribute-card/src/index.ts": "10deb8f20e9e5fdd2cec67669ce22ab78518cbfb",
+    "ui/component/or-chart/src/index.ts": "ae9e86a7aea147c0e113f3ef7baa14b35c59c073"
+   }
+  },
+  "openremote/core#1033": {
+   "path": "keyword/openremote__core/1033.json",
+   "commitSha": "111b8927f1444a8e901e7d3de68e338929bc9859",
+   "createdAt": "2026-12-31T07:12:09.271623Z",
+   "blobs": {
+    "model/src/main/java/org/openremote/model/value/MetaItemType.java": "d8dc940250e23d743f384a1afa92be5ea14c7bef",
+    "ui/app/manager/src/components/notifications/or-notifications-table.ts": "242b26b2834b4e8d907f60ffbd58c4158c7ce508",
+    "ui/component/or-asset-viewer/src/index.ts": "37b15310a7cc0fc484984e5717911c3c8ec3eb9f"
+   }
+  },
+  "openremote/core#822": {
+   "path": "keyword/openremote__core/822.json",
+   "commitSha": "111b8927f1444a8e901e7d3de68e338929bc9859",
+   "createdAt": "2026-12-31T07:12:09.896095Z",
+   "blobs": {
+    "ui/app/manager/src/index.ts": "9884fed09f22d1b6ac525058b33e5ea848804b7e",
+    "ui/component/or-app/src/index.ts": "4c0235465ca2ce8305b2035c27ae51a7007f8538",
+    "ui/app/manager/src/headers.ts": "fd770a6d0f10a08729f4bbcea2d30cf3602ebdff"
+   }
+  },
+  "openremote/core#1520": {
+   "path": "keyword/openremote__core/1520.json",
+   "commitSha": "111b8927f1444a8e901e7d3de68e338929bc9859",
+   "createdAt": "2026-12-31T07:12:10.522007Z",
+   "blobs": {
+    "ui/app/manager/src/index.ts": "9884fed09f22d1b6ac525058b33e5ea848804b7e",
+    "ui/component/or-app/src/index.ts": "4c0235465ca2ce8305b2035c27ae51a7007f8538",
+    "ui/app/insights/src/pages/page-view.ts": "ed877716027b097ca671314aa8b46eda0b7b0af9"
+   }
+  },
+  "openremote/core#829": {
+   "path": "keyword/openremote__core/829.json",
+   "commitSha": "111b8927f1444a8e901e7d3de68e338929bc9859",
+   "createdAt": "2026-12-31T07:12:11.158540Z",
+   "blobs": {
+    "ui/component/or-map/src/index.ts": "cea92407033115d5df461717716aa389e5853281",
+    "ui/component/or-asset-viewer/src/index.ts": "37b15310a7cc0fc484984e5717911c3c8ec3eb9f",
+    "ui/component/or-dashboard-builder/src/index.ts": "aac20ac9d2ad5cec70022a3638826c18f5c8162c"
+   }
+  },
+  "openremote/core#1506": {
+   "path": "keyword/openremote__core/1506.json",
+   "commitSha": "111b8927f1444a8e901e7d3de68e338929bc9859",
+   "createdAt": "2026-12-31T07:12:11.796068Z",
+   "blobs": {
+    "ui/component/or-dashboard-builder/src/index.ts": "aac20ac9d2ad5cec70022a3638826c18f5c8162c",
+    "ui/app/manager/src/pages/page-alarms.ts": "22536d006d6849689b586217d1b5e2256ea07c6b",
+    "ui/app/manager/src/pages/page-export.ts": "d7bdb2db4b8feb1076cc4a097a6e8179158b38ca"
+   }
+  },
+  "openremote/core#1315": {
+   "path": "keyword/openremote__core/1315.json",
+   "commitSha": "111b8927f1444a8e901e7d3de68e338929bc9859",
+   "createdAt": "2026-12-31T07:12:12.413547Z",
+   "blobs": {
+    "model/src/main/java/org/openremote/model/datapoint/query/AssetDatapointQuery.java": "6181e301c6c1a33332b93bb0a590d80b21fef072",
+    "model/src/main/java/org/openremote/model/datapoint/query/AssetDatapointLTTBQuery.java": "ad3bfc2aa36934dbf01a6011f190ce25a1b31c6d",
+    "model/src/main/java/org/openremote/model/datapoint/query/AssetDatapointAllQuery.java": "d83cb080fba9be35fe4f807e88d5e5ca550bf4f6"
+   }
+  },
+  "openremote/core#1383": {
+   "path": "keyword/openremote__core/1383.json",
+   "commitSha": "111b8927f1444a8e901e7d3de68e338929bc9859",
+   "createdAt": "2026-12-31T07:12:13.031547Z",
+   "blobs": {
+    "ui/app/manager/src/pages/page-account.ts": "b078c692e4b2f46e518f1dbe77aedbb823cf02c4",
+    "ui/app/manager/src/pages/page-alarms.ts": "22536d006d6849689b586217d1b5e2256ea07c6b",
+    "ui/app/manager/src/pages/page-users.ts": "4be1f8a132bb48ae77e0dcf551b8a299d42be9fc"
+   }
+  },
+  "NG-ZORRO/ng-zorro-antd#4707": {
+   "path": "keyword/NG-ZORRO__ng-zorro-antd/4707.json",
+   "commitSha": "6f6780fd389f63086737137f78b0bc5ffd928f64",
+   "createdAt": "2026-12-31T07:12:15.088633Z",
+   "blobs": {
+    "scripts/site/doc/app/footer/footer.component.ts": "b7b77ccb25d6bbde921c6e245d8706b0d00ffc4b",
+    "components/style/color/tinycolor2.cjs": "3eab6ec14fca91654350053995adf56668bf071c",
+    "scripts/site/doc/app/component-meta/component-meta.component.ts": "108fc426dc3d21318ea11fb68eebe3d72f8a2fda"
+   }
+  },
+  "NG-ZORRO/ng-zorro-antd#6039": {
+   "path": "keyword/NG-ZORRO__ng-zorro-antd/6039.json",
+   "commitSha": "6f6780fd389f63086737137f78b0bc5ffd928f64",
+   "createdAt": "2026-12-31T07:12:15.376584Z",
+   "blobs": {
+    "scripts/site/doc/app/component-meta/component-meta.component.ts": "108fc426dc3d21318ea11fb68eebe3d72f8a2fda",
+    "components/i18n/date-helper.service.ts": "d0bd21eb69bca730709e5ebcf715fbd9f4c12752",
+    "scripts/tasks/clean-schematics.ts": "81a5fd0e4894ceacf160df32cd38ecbc3168926d"
+   }
+  },
+  "NG-ZORRO/ng-zorro-antd#6230": {
+   "path": "keyword/NG-ZORRO__ng-zorro-antd/6230.json",
+   "commitSha": "6f6780fd389f63086737137f78b0bc5ffd928f64",
+   "createdAt": "2026-12-31T07:12:15.668332Z",
+   "blobs": {
+    "scripts/site/doc/app/footer/footer.component.ts": "b7b77ccb25d6bbde921c6e245d8706b0d00ffc4b",
+    "components/table/src/cell/th-addon.component.ts": "eafed03573274d60a7dbc0d0a1af786769bae1d5",
+    "components/table/src/table/thead.component.ts": "ba9cf85a40e63908aae51a0948e8016dad2c420e"
+   }
+  },
+  "NG-ZORRO/ng-zorro-antd#6393": {
+   "path": "keyword/NG-ZORRO__ng-zorro-antd/6393.json",
+   "commitSha": "6f6780fd389f63086737137f78b0bc5ffd928f64",
+   "createdAt": "2026-12-31T07:12:15.962696Z",
+   "blobs": {
+    "components/i18n/nz-i18n.service.ts": "d11bd3c459e6c462e03f56dbf38bb11f0091081d",
+    "components/select/select.component.ts": "aec1598b3433d87ff58463c67d3fac0ea84e0a89",
+    "components/select/demo/select-users.ts": "63befcd4bf51d784b56f7435add63117e79d55ea"
+   }
+  },
+  "gazebosim/ros_gz#881": {
+   "path": "keyword/gazebosim__ros_gz/881.json",
+   "commitSha": "de9e9a37ed6d1b99189fcbffd7efa78e0be1e3ce",
+   "createdAt": "2026-12-31T07:12:17.282509Z",
+   "blobs": {
+    "ros_gz_sim/src/gz_simulation_interfaces/actions/simulate_steps.cpp": "7fb2078787682a4b8a4db080916678792c8b713d",
+    "ros_gz_sim/src/gz_simulation_interfaces/services/spawn_entity.cpp": "05d06d6643db557859978e498f4c7f351f051958",
+    "ros_gz_sim/doc/conf.py": "834e5dca71dbd46306edad6fb05d833ecfef14eb"
+   }
+  },
+  "gazebosim/ros_gz#716": {
+   "path": "keyword/gazebosim__ros_gz/716.json",
+   "commitSha": "de9e9a37ed6d1b99189fcbffd7efa78e0be1e3ce",
+   "createdAt": "2026-12-31T07:12:17.331942Z",
+   "blobs": {
+    "ros_gz_bridge/doc/conf.py": "eaff08928033f052a2c7b94555b0b11c979943c5",
+    "ros_gz_sim/doc/conf.py": "834e5dca71dbd46306edad6fb05d833ecfef14eb",
+    "ros_gz_image/src/image_bridge.cpp": "2271f002b7c42b6e3cc0340043d02b317ea43912"
+   }
+  },
+  "gazebosim/ros_gz#701": {
+   "path": "keyword/gazebosim__ros_gz/701.json",
+   "commitSha": "de9e9a37ed6d1b99189fcbffd7efa78e0be1e3ce",
+   "createdAt": "2026-12-31T07:12:17.385278Z",
+   "blobs": {
+    "ros_gz_bridge/src/parameter_bridge.cpp": "03d3ef4a89c3bbdf5d5e88f0c2e96ddb251b684f",
+    "ros_gz_point_cloud/src/point_cloud.cpp": "6fb4a4cdf3280973e09c35574ad88bf66ae45042",
+    "ros_gz_image/src/image_bridge.cpp": "2271f002b7c42b6e3cc0340043d02b317ea43912"
+   }
+  },
+  "gazebosim/ros_gz#800": {
+   "path": "keyword/gazebosim__ros_gz/800.json",
+   "commitSha": "de9e9a37ed6d1b99189fcbffd7efa78e0be1e3ce",
+   "createdAt": "2026-12-31T07:12:17.436086Z",
+   "blobs": {
+    "ros_gz_sim/src/gz_simulation_interfaces/gazebo_proxy.cpp": "bb24e77e09f3b43204426523a4afc5ba17360364",
+    "ros_gz_sim/src/gz_simulation_interfaces/actions/simulate_steps.cpp": "7fb2078787682a4b8a4db080916678792c8b713d",
+    "ros_gz_sim/ros_gz_sim/actions/gzserver.py": "0f46fffb536993afcdfaee727533b258b022b4a0"
+   }
+  },
+  "gazebosim/ros_gz#493": {
+   "path": "keyword/gazebosim__ros_gz/493.json",
+   "commitSha": "de9e9a37ed6d1b99189fcbffd7efa78e0be1e3ce",
+   "createdAt": "2026-12-31T07:12:17.487651Z",
+   "blobs": {
+    "ros_gz_bridge/ros_gz_bridge/actions/ros_gz_bridge.py": "0861d48c61ef4bac414d776e76ac7a8b3f729b38",
+    "ros_gz_sim/src/gz_simulation_interfaces/gazebo_proxy.hpp": "d2af6cad02806c2d63378934a498f346dabbe455",
+    "ros_gz_bridge/src/ros_gz_bridge.cpp": "4f6a395f3f1899c18afab56d991399a1843aec5b"
+   }
+  },
+  "gazebosim/ros_gz#702": {
+   "path": "keyword/gazebosim__ros_gz/702.json",
+   "commitSha": "de9e9a37ed6d1b99189fcbffd7efa78e0be1e3ce",
+   "createdAt": "2026-12-31T07:12:17.539093Z",
+   "blobs": {
+    "ros_gz_bridge/src/parameter_bridge.cpp": "03d3ef4a89c3bbdf5d5e88f0c2e96ddb251b684f",
+    "ros_gz_bridge/src/ros_gz_bridge.cpp": "4f6a395f3f1899c18afab56d991399a1843aec5b",
+    "ros_gz_sim/doc/conf.py": "834e5dca71dbd46306edad6fb05d833ecfef14eb"
+   }
+  },
+  "gazebosim/ros_gz#695": {
+   "path": "keyword/gazebosim__ros_gz/695.json",
+   "commitSha": "de9e9a37ed6d1b99189fcbffd7efa78e0be1e3ce",
+   "createdAt": "2026-12-31T07:12:17.592831Z",
+   "blobs": {
+    "ros_gz_sim/src/gz_simulation_interfaces/actions/simulate_steps.cpp": "7fb2078787682a4b8a4db080916678792c8b713d",
+    "ros_gz_bridge/src/convert/gps_msgs.cpp": "2594aeca142dfd99579e51d073ca2c239a304f21",
+    "ros_gz_bridge/src/convert/sensor_msgs.cpp": "56a623d451ae1fa8c6001627c2791690c2328b82"
+   }
+  },
+  "gazebosim/ros_gz#536": {
+   "path": "keyword/gazebosim__ros_gz/536.json",
+   "commitSha": "de9e9a37ed6d1b99189fcbffd7efa78e0be1e3ce",
+   "createdAt": "2026-12-31T07:12:17.641549Z",
+   "blobs": {
+    "ros_gz_bridge/ros_gz_bridge/mappings.py": "45786a328f0d466cc8a7cb08bbd210e26fd59a08",
+    "ros_gz_bridge/doc/conf.py": "eaff08928033f052a2c7b94555b0b11c979943c5",
+    "ros_gz_sim/doc/conf.py": "834e5dca71dbd46306edad6fb05d833ecfef14eb"
+   }
+  },
+  "gazebosim/ros_gz#360": {
+   "path": "keyword/gazebosim__ros_gz/360.json",
+   "commitSha": "de9e9a37ed6d1b99189fcbffd7efa78e0be1e3ce",
+   "createdAt": "2026-12-31T07:12:17.694762Z",
+   "blobs": {
+    "ros_gz_sim/ros_gz_sim/actions/gzserver.py": "0f46fffb536993afcdfaee727533b258b022b4a0",
+    "ros_gz_point_cloud/src/point_cloud.cpp": "6fb4a4cdf3280973e09c35574ad88bf66ae45042",
+    "ros_gz_bridge/ros_gz_bridge/actions/ros_gz_bridge.py": "0861d48c61ef4bac414d776e76ac7a8b3f729b38"
+   }
+  },
+  "gazebosim/ros_gz#563": {
+   "path": "keyword/gazebosim__ros_gz/563.json",
+   "commitSha": "de9e9a37ed6d1b99189fcbffd7efa78e0be1e3ce",
+   "createdAt": "2026-12-31T07:12:17.745654Z",
+   "blobs": {
+    "ros_gz_sim/src/gz_simulation_interfaces/actions/simulate_steps.cpp": "7fb2078787682a4b8a4db080916678792c8b713d",
+    "ros_gz_sim/ros_gz_sim/actions/gzserver.py": "0f46fffb536993afcdfaee727533b258b022b4a0",
+    "ros_gz_sim/src/gz_simulation_interfaces/gazebo_proxy.hpp": "d2af6cad02806c2d63378934a498f346dabbe455"
+   }
+  },
+  "gazebosim/ros_gz#40": {
+   "path": "keyword/gazebosim__ros_gz/40.json",
+   "commitSha": "de9e9a37ed6d1b99189fcbffd7efa78e0be1e3ce",
+   "createdAt": "2026-12-31T07:12:17.798595Z",
+   "blobs": {
+    "ros_gz_point_cloud/src/point_cloud.cpp": "6fb4a4cdf3280973e09c35574ad88bf66ae45042",
+    "ros_gz_sim/src/gz_simulation_interfaces/gazebo_proxy.hpp": "d2af6cad02806c2d63378934a498f346dabbe455",
+    "ros_gz_point_cloud/src/rgba.hpp": "3e7afd41d8469ec356364f1dbb0e924cd9900c7e"
+   }
+  },
+  "gazebosim/ros_gz#129": {
+   "path": "keyword/gazebosim__ros_gz/129.json",
+   "commitSha": "de9e9a37ed6d1b99189fcbffd7efa78e0be1e3ce",
+   "createdAt": "2026-12-31T07:12:17.847507Z",
+   "blobs": {
+    "ros_gz_sim/src/gz_simulation_interfaces/actions/simulate_steps.cpp": "7fb2078787682a4b8a4db080916678792c8b713d",
+    "ros_gz_bridge/src/parameter_bridge.cpp": "03d3ef4a89c3bbdf5d5e88f0c2e96ddb251b684f",
+    "ros_gz_sim/include/ros_gz_sim/Stopwatch.hpp": "37e87d056a1a1d0894d84c976fe1f5973f5a01c8"
+   }
+  },
+  "nextai-translator/nextai-translator#148": {
+   "path": "keyword/nextai-translator__nextai-translator/148.json",
+   "commitSha": "bced32a5937fed6d5b3d21c32c595e4b14c1d996",
+   "createdAt": "2026-12-31T07:12:19.042205Z",
+   "blobs": {
+    "src/browser-extension/background/index.ts": "7d171677424ff12e3928e399f42502575825d330",
+    "src-tauri/src/config.rs": "794414d0ae4af0c39dac49f301017117209b7425",
+    "src/common/utils.ts": "c26f568743122febc818e7530292761fa6d9e27e"
+   }
+  },
+  "nextai-translator/nextai-translator#585": {
+   "path": "keyword/nextai-translator__nextai-translator/585.json",
+   "commitSha": "bced32a5937fed6d5b3d21c32c595e4b14c1d996",
+   "createdAt": "2026-12-31T07:12:19.116655Z",
+   "blobs": {
+    "src-tauri/src/writing.rs": "8c1585dc7fc1fbe2e9f5f76f4d524a41df32f86c",
+    "src/common/utils.ts": "c26f568743122febc818e7530292761fa6d9e27e",
+    "src-tauri/src/config.rs": "794414d0ae4af0c39dac49f301017117209b7425"
    }
   }
  },

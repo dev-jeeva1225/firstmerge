@@ -4,22 +4,22 @@
  "repo": "awslabs/cli-agent-orchestrator",
  "issue": 1261,
  "title": "[Bug] Ephemeral launch-error relay: hardening follow-ups after #1240",
- "commitSha": "e40a70b9648b83728cf72aba3374203431cd4d0d",
- "createdAt": "2026-12-28T18:32:03.041318Z",
+ "commitSha": "bfd0cd6385e354726496d9da06f05fad6a0b9993",
+ "createdAt": "2026-12-31T07:10:41.090855Z",
  "files": [
   {
    "path": "src/cli_agent_orchestrator/utils/orchestration.py",
-   "startLine": 1554,
-   "endLine": 1577,
+   "startLine": 1572,
+   "endLine": 1595,
    "terms": [
     "creator",
     "branches",
     "generic",
-    "relay",
     "shaped",
-    "enforces"
+    "relay",
+    "proves"
    ],
-   "blobOid": "d6066f775d0cc8309aecddaca3b8f5b6055f48aa",
+   "blobOid": "ad4abec0b1e84363ab381a44d668a70b718a6ebc",
    "snippet": [
     "    response: requests.Response,",
     "    *,",
@@ -49,17 +49,17 @@
   },
   {
    "path": "src/cli_agent_orchestrator/providers/claude_code.py",
-   "startLine": 33,
-   "endLine": 56,
+   "startLine": 39,
+   "endLine": 62,
    "terms": [
     "straight",
     "correctly",
     "sites",
     "extraction",
-    "proves",
-    "currently"
+    "currently",
+    "generic"
    ],
-   "blobOid": "b9adc9bbc1e2edb56e4de4606d6d930676439bc0",
+   "blobOid": "22c19bf208b6b1f18e5a51595d2cbff9fc2ca6d0",
    "snippet": [
     "    resolve_mcp_server_config,",
     ")",

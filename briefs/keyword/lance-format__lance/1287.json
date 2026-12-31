@@ -4,8 +4,8 @@
  "repo": "lance-format/lance",
  "issue": 1287,
  "title": "Enable stricter clippy lints",
- "commitSha": "9a834a5b0a711d874e0820827dc749096b6c8b3e",
- "createdAt": "2026-12-28T19:45:05.096423Z",
+ "commitSha": "4368ea1a75ce84b29d057a3a4f87ec37726346f6",
+ "createdAt": "2026-12-31T07:11:25.344861Z",
  "files": [
   {
    "path": "rust/lance/src/io/commit/conflict_matrix/cases.rs",
@@ -49,8 +49,8 @@
   },
   {
    "path": "rust/lance-core/src/utils/cpu.rs",
-   "startLine": 518,
-   "endLine": 541,
+   "startLine": 521,
+   "endLine": 544,
    "terms": [
     "master",
     "lang",
@@ -59,7 +59,7 @@
     "https",
     "safety"
    ],
-   "blobOid": "6f0993c388bccc04a57bd13e42596129efd5746e",
+   "blobOid": "5f5e5fe31854d0b17af21a561af14ae3322b7dee",
    "snippet": [
     "/// The host's diagnostic SIMD tier, derived from [`CpuFeatures::host`].",
     "pub static SIMD_SUPPORT: LazyLock<SimdSupport> =",

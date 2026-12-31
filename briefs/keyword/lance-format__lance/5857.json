@@ -4,8 +4,8 @@
  "repo": "lance-format/lance",
  "issue": 5857,
  "title": "Column Statistic improvment list after MVP",
- "commitSha": "9a834a5b0a711d874e0820827dc749096b6c8b3e",
- "createdAt": "2026-12-28T19:45:45.097017Z",
+ "commitSha": "4368ea1a75ce84b29d057a3a4f87ec37726346f6",
+ "createdAt": "2026-12-31T07:11:31.349735Z",
  "files": [
   {
    "path": "docs/theme/assets/contributors.js",
@@ -89,8 +89,8 @@
   },
   {
    "path": "rust/lance-index/src/scalar/inverted.rs",
-   "startLine": 223,
-   "endLine": 246,
+   "startLine": 225,
+   "endLine": 248,
    "terms": [
     "statistic",
     "df",
@@ -99,7 +99,7 @@
     "docs",
     "document"
    ],
-   "blobOid": "4854399972dee53a3dc74585bb16d1673814310f",
+   "blobOid": "d30e4990d057e7bcf490a73f2e7096703e3287a1",
    "snippet": [
     "        || matches!(name, NUM_TOKEN_COL | DOC_INDEX_COL | SCORE_COL)",
     "        || name.starts_with(DOC_INDEX_STORAGE_PREFIX)",

@@ -4,8 +4,8 @@
  "repo": "hub4j/github-api",
  "issue": 988,
  "title": "Updating branch protection details is very cumbersome",
- "commitSha": "3239c9371fcc55c3d670a6e19cdbe44fe8dc8faf",
- "createdAt": "2026-12-29T22:58:36.714103Z",
+ "commitSha": "d87320ec634a44f9b874e5f1b34bf5ac2da2ed19",
+ "createdAt": "2026-12-31T07:11:33.358260Z",
  "files": [
   {
    "path": "src/main/java/org/kohsuke/github/GHBranchProtectionBuilder.java",
@@ -89,17 +89,17 @@
   },
   {
    "path": "src/main/java/org/kohsuke/github/GHRepository.java",
-   "startLine": 156,
-   "endLine": 179,
+   "startLine": 205,
+   "endLine": 228,
    "terms": [
+    "did",
     "enables",
     "additional",
     "just",
     "currently",
-    "enable",
-    "release"
+    "enable"
    ],
-   "blobOid": "3844596206b16a70a3d774b4db27acd09776cc7b",
+   "blobOid": "06f7c8b81ab4d28a9e8d030f3985c81ac2051d03",
    "snippet": [
     "         *            the repository",
     "         */",
@@ -114,17 +114,17 @@
     "    }",
     "",
     "    /**",
-    "     * A {@link GHRepositoryBuilder} that allows multiple properties to be updated per request.",
-    "     *",
-    "     * Consumer must call {@link #done()} to commit changes.",
+    "     * The default message for squash merge commits.",
     "     */",
-    "    @BetaApi",
-    "    public static class Updater extends GHRepositoryBuilder<Updater> {",
+    "    public enum SquashMergeCommitMessage {",
     "",
-    "        /**",
-    "         * Instantiates a new updater.",
-    "         *",
-    "         * @param repository"
+    "        /** Leave the message blank. */",
+    "        BLANK,",
+    "",
+    "        /** Use the messages of the branch's commits. */",
+    "        COMMIT_MESSAGES,",
+    "",
+    "        /** Use the pull request's body. */"
    ]
   }
  ]

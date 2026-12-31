@@ -4,8 +4,8 @@
  "repo": "pyodide/pyodide",
  "issue": 4775,
  "title": "NextJS build fails with webpack error due to Pyodide import",
- "commitSha": "6d6ef603341babc077873a94f2fa3e0de111b983",
- "createdAt": "2026-12-30T22:52:52.150173Z",
+ "commitSha": "4f57d271ab409075f3a12419b02b3f39a04c6670",
+ "createdAt": "2026-12-31T07:11:17.024019Z",
  "files": [
   {
    "path": "src/js/pyodide.ts",
@@ -48,6 +48,46 @@
    ]
   },
   {
+   "path": "src/js/emscripten-settings.ts",
+   "startLine": 73,
+   "endLine": 96,
+   "terms": [
+    "compiled",
+    "additional",
+    "program",
+    "indexurl",
+    "hook",
+    "local"
+   ],
+   "blobOid": "2d3196580caec6477a2b2cd65055a7c4ec7cf7e4",
+   "snippet": [
+    "    // It also is called when Emscripten tries to find a dependency of a shared",
+    "    // library but it failed to find it in the file system. But for us that",
+    "    // means dependency resolution has already failed and we want to throw an",
+    "    // error anyways.",
+    "    locateFile: (path: string) => config.indexURL + path,",
+    "    instantiateWasm: getInstantiateWasmFunc(",
+    "      config.indexURL,",
+    "      rejectInstantiateWasm,",
+    "    ),",
+    "    instantiateWasmFailed,",
+    "  };",
+    "  return settings;",
+    "}",
+    "",
+    "/**",
+    " * Make the home directory inside the virtual file system,",
+    " * then change the working directory to it.",
+    " *",
+    " * @param Module The Emscripten Module.",
+    " * @param path The path to the home directory.",
+    " * @private",
+    " */",
+    "function createHomeDirectory(path: string): PreRunFunc {",
+    "  return function (Module) {"
+   ]
+  },
+  {
    "path": "src/py/pyodide/webloop.py",
    "startLine": 647,
    "endLine": 670,
@@ -85,46 +125,6 @@
     "        If handler is None, the default exception handler will be set.",
     "",
     "        If handler is a callable object, it should have a signature matching"
-   ]
-  },
-  {
-   "path": "src/js/emscripten-settings.ts",
-   "startLine": 74,
-   "endLine": 97,
-   "terms": [
-    "compiled",
-    "additional",
-    "program",
-    "indexurl",
-    "hook",
-    "local"
-   ],
-   "blobOid": "8a66d810398316969fe453e42dbaf598684a3f44",
-   "snippet": [
-    "    // It also is called when Emscripten tries to find a dependency of a shared",
-    "    // library but it failed to find it in the file system. But for us that",
-    "    // means dependency resolution has already failed and we want to throw an",
-    "    // error anyways.",
-    "    locateFile: (path: string) => config.indexURL + path,",
-    "    instantiateWasm: getInstantiateWasmFunc(",
-    "      config.indexURL,",
-    "      rejectInstantiateWasm,",
-    "    ),",
-    "    instantiateWasmFailed,",
-    "  };",
-    "  return settings;",
-    "}",
-    "",
-    "/**",
-    " * Make the home directory inside the virtual file system,",
-    " * then change the working directory to it.",
-    " *",
-    " * @param Module The Emscripten Module.",
-    " * @param path The path to the home directory.",
-    " * @private",
-    " */",
-    "function createHomeDirectory(path: string): PreRunFunc {",
-    "  return function (Module) {"
    ]
   }
  ]

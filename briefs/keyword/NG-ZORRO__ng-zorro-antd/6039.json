@@ -1,0 +1,118 @@
+{
+ "schemaVersion": 1,
+ "kind": "keyword",
+ "repo": "NG-ZORRO/ng-zorro-antd",
+ "issue": 6039,
+ "title": "提供全局配置，来配合自定义主题的@ant-prefix。",
+ "commitSha": "6f6780fd389f63086737137f78b0bc5ffd928f64",
+ "createdAt": "2026-12-31T07:12:15.376584Z",
+ "files": [
+  {
+   "path": "scripts/site/doc/app/component-meta/component-meta.component.ts",
+   "startLine": 54,
+   "endLine": 77,
+   "terms": [
+    "issue",
+    "helper",
+    "api",
+    "ant",
+    "zorro",
+    "ng"
+   ],
+   "blobOid": "108fc426dc3d21318ea11fb68eebe3d72f8a2fda",
+   "snippet": [
+    "    return `https://github.com/NG-ZORRO/ng-zorro-antd/issues?q=is%3Aopen%20is%3Aissue%20label%3A%22Component%3A%20${this.componentName()}%22`;",
+    "  }",
+    "",
+    "  get reportIssue(): string {",
+    "    return `https://ng.ant.design/issue-helper/#/${this.language()}`;",
+    "  }",
+    "",
+    "  readonly isEn = computed(() => this.language() === 'en');",
+    "  readonly document = computed(() => {",
+    "    const lang = this.isEn() ? 'en-US' : 'zh-CN';",
+    "    return `https://github.com/NG-ZORRO/ng-zorro-antd/blob/master/components/${this.name()}/doc/index.${lang}.md`;",
+    "  });",
+    "  readonly llm = computed(() => {",
+    "    const lang = this.isEn() ? 'en' : 'cn';",
+    "    return `https://ng.ant.design/components/${this.name()}.${lang}.md`;",
+    "  });",
+    "  readonly copied = signal(false);",
+    "",
+    "  // the name of component in camel case",
+    "  readonly componentName = computed(() => {",
+    "    const componentName = this.name().startsWith('experimental-') ? this.name().slice(13) : this.name();",
+    "    return componentName",
+    "      .split('-')",
+    "      .map(part => part.charAt(0).toUpperCase() + part.slice(1))"
+   ]
+  },
+  {
+   "path": "components/i18n/date-helper.service.ts",
+   "startLine": 1,
+   "endLine": 24,
+   "terms": [
+    "helper",
+    "does",
+    "remove",
+    "zorro",
+    "ng"
+   ],
+   "blobOid": "d0bd21eb69bca730709e5ebcf715fbd9f4c12752",
+   "snippet": [
+    "/**",
+    " * Use of this source code is governed by an MIT-style license that can be",
+    " * found in the LICENSE file at https://github.com/NG-ZORRO/ng-zorro-antd/blob/master/LICENSE",
+    " */",
+    "",
+    "import { formatDate } from '@angular/common';",
+    "import { Injectable, inject } from '@angular/core';",
+    "",
+    "import { format as fnsFormat, getISOWeek as fnsGetISOWeek, getQuarter, parse as fnsParse } from 'date-fns';",
+    "",
+    "import {",
+    "  type WeekDayIndex,",
+    "  NZ_DATE_CONFIG,",
+    "  NzDateConfig,",
+    "  mergeDateConfig,",
+    "  ɵNgTimeParser",
+    "} from 'ng-zorro-antd/core/time';",
+    "",
+    "import { NzI18nService } from './nz-i18n.service';",
+    "",
+    "/**",
+    " * @deprecated Use `NzDateAdapter` directly instead. Will be removed in v23.",
+    " */",
+    "export function DATE_HELPER_SERVICE_FACTORY(): DateHelperService {"
+   ]
+  },
+  {
+   "path": "scripts/tasks/clean-schematics.ts",
+   "startLine": 1,
+   "endLine": 14,
+   "terms": [
+    "generated",
+    "remove",
+    "zorro",
+    "ng"
+   ],
+   "blobOid": "81a5fd0e4894ceacf160df32cd38ecbc3168926d",
+   "snippet": [
+    "/**",
+    " * Use of this source code is governed by an MIT-style license that can be",
+    " * found in the LICENSE file at https://github.com/NG-ZORRO/ng-zorro-antd/blob/master/LICENSE",
+    " */",
+    "",
+    "import { removeSync } from 'fs-extra';",
+    "",
+    "import { join } from 'path';",
+    "",
+    "import { buildConfig } from '../build-config';",
+    "",
+    "// Deletes the generated schematics/demo directory and utils/version-names.ts file (gulp `clean:schematics`).",
+    "removeSync(join(buildConfig.projectDir, 'schematics/demo'));",
+    "removeSync(join(buildConfig.projectDir, 'schematics/utils/version-names.ts'));"
+   ]
+  }
+ ]
+}

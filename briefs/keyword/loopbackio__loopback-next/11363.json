@@ -1,0 +1,122 @@
+{
+ "schemaVersion": 1,
+ "kind": "keyword",
+ "repo": "loopbackio/loopback-next",
+ "issue": 11363,
+ "title": "latest @loopback/graphql ESM export compatibility error ",
+ "commitSha": "1bc790d84354e0d9e500b926cf0898d5dde895f3",
+ "createdAt": "2026-12-31T07:11:47.822680Z",
+ "files": [
+  {
+   "path": "bin/check-package-metadata.js",
+   "startLine": 144,
+   "endLine": 167,
+   "terms": [
+    "actual",
+    "above",
+    "dist",
+    "npm",
+    "expected",
+    "some"
+   ],
+   "blobOid": "3543ac458e1207dec1d6e5b38a8d1972eaa7b97f",
+   "snippet": [
+    "    const isCorrectRepositoryUrl =",
+    "      pkg.repository &&",
+    "      pkg.repository.url &&",
+    "      pkg.repository.url.includes(",
+    "        'https://github.com/loopbackio/loopback-next.git',",
+    "      );",
+    "",
+    "    if (!isCorrectRepositoryUrl) {",
+    "      errors.push(getErrorText(p.name, 'repository.url'));",
+    "    }",
+    "",
+    "    const isCorrectRepositoryDirectory =",
+    "      pkg.repository && pkg.repository.directory;",
+    "    const isRepositoryDirectoryExist = fse.existsSync(p.location);",
+    "",
+    "    if (!isCorrectRepositoryDirectory) {",
+    "      errors.push(getErrorText(p.name, 'repository.directory'));",
+    "    }",
+    "",
+    "    if (!isRepositoryDirectoryExist) {",
+    "      errors.push(`${p.name} directory doesn't exist in the monorepo`);",
+    "    }",
+    "",
+    "    checkDepsOrder(p, pkg, errors);"
+   ]
+  },
+  {
+   "path": "bin/update-monorepo-file.js",
+   "startLine": 68,
+   "endLine": 82,
+   "terms": [
+    "tree",
+    "dist",
+    "master",
+    "npm",
+    "information",
+    "internal"
+   ],
+   "blobOid": "81ac80382255443f18cd622c5e7895c8d0ae89d4",
+   "snippet": [
+    "    '',",
+    "    markdownTable,",
+    "    '',",
+    "    'We use npm scripts declared in',",
+    "    '[package.json](https://github.com/loopbackio/loopback-next/blob/master/package.json)',",
+    "    'to work with the monorepo managed by lerna. See',",
+    "    '[Developing LoopBack](./DEVELOPING.md) for more details.',",
+    "  ].join('\\n');",
+    "",
+    "  fse.writeFileSync(monorepoFilePath, content + '\\n', {encoding: 'utf-8'});",
+    "}",
+    "",
+    "module.exports = updateMonorepoFile;",
+    "",
+    "runMain(module, updateMonorepoFile);"
+   ]
+  },
+  {
+   "path": "packages/cli/lib/version-helper.js",
+   "startLine": 100,
+   "endLine": 123,
+   "terms": [
+    "latest",
+    "modules",
+    "npm",
+    "information",
+    "some",
+    "following"
+   ],
+   "blobOid": "9061dd574a5ace7aaa424fe75f87c8b3b377a94c",
+   "snippet": [
+    "    for (const s in incompatibleDeps) {",
+    "      const versionRange = pkgDeps[s][d];",
+    "      if (!versionRange) continue;",
+    "      const templateDep = templateDeps[d];",
+    "      // https://github.com/loopbackio/loopback-next/issues/2028",
+    "      // https://github.com/npm/node-semver/pull/238",
+    "      // semver.intersects does not like `*`, `x`, or `X`",
+    "      if (versionRange.match(/^\\*|x|X/)) continue;",
+    "      if (generator.options.semver === false) {",
+    "        // For `lb4 update` command, check exact matches",
+    "        if (versionRange !== templateDep) {",
+    "          incompatibleDeps[s][d] = [versionRange, templateDep];",
+    "          found = true;",
+    "        }",
+    "        continue;",
+    "      }",
+    "      if (semver.intersects(versionRange, templateDep)) continue;",
+    "      incompatibleDeps[s][d] = [versionRange, templateDep];",
+    "      found = true;",
+    "    }",
+    "  }",
+    "  if (!found) {",
+    "    // No incompatible dependencies",
+    "    if (generator.command === 'update') {"
+   ]
+  }
+ ]
+}

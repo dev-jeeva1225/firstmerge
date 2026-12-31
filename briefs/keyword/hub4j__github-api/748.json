@@ -4,8 +4,8 @@
  "repo": "hub4j/github-api",
  "issue": 748,
  "title": "GHRepository.getLastCommitStatus() reads all statuses to find last status",
- "commitSha": "3239c9371fcc55c3d670a6e19cdbe44fe8dc8faf",
- "createdAt": "2026-12-29T22:58:38.321090Z",
+ "commitSha": "d87320ec634a44f9b874e5f1b34bf5ac2da2ed19",
+ "createdAt": "2026-12-31T07:11:33.882425Z",
  "files": [
   {
    "path": "src/main/java/org/kohsuke/github/GHCommit.java",
@@ -89,8 +89,8 @@
   },
   {
    "path": "src/main/java/org/kohsuke/github/GHRepository.java",
-   "startLine": 2684,
-   "endLine": 2707,
+   "startLine": 2827,
+   "endLine": 2850,
    "terms": [
     "getlastcommitstatus",
     "statuses",
@@ -99,7 +99,7 @@
     "pages",
     "blob"
    ],
-   "blobOid": "3844596206b16a70a3d774b4db27acd09776cc7b",
+   "blobOid": "06f7c8b81ab4d28a9e8d030f3985c81ac2051d03",
    "snippet": [
     "     * @param sha1",
     "     *            the sha 1",

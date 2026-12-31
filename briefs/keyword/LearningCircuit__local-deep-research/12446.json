@@ -4,8 +4,8 @@
  "repo": "LearningCircuit/local-deep-research",
  "issue": 12446,
  "title": "docs/auto-research.md promises a query and report excerpt in every completion alert",
- "commitSha": "b2449ca1a0a921955706e1a500f8ee983ba9e1b3",
- "createdAt": "2026-12-30T22:52:42.402720Z",
+ "commitSha": "734be5d5a4254153892ed500f610c940b2a54cd8",
+ "createdAt": "2026-12-31T07:11:04.301348Z",
  "files": [
   {
    "path": "src/local_deep_research/notifications/manager.py",
@@ -49,8 +49,8 @@
   },
   {
    "path": "src/local_deep_research/notifications/service.py",
-   "startLine": 787,
-   "endLine": 810,
+   "startLine": 792,
+   "endLine": 815,
    "terms": [
     "notificationmanager",
     "delivery",
@@ -59,7 +59,7 @@
     "notification",
     "github"
    ],
-   "blobOid": "10f4b0417e6e42ff34bd441acf66f62de10eb63b",
+   "blobOid": "7216cef4b1542bfce23afed12ed861cd42129e73",
    "snippet": [
     "        Returns:",
     "            Dict with 'success' boolean and optional 'error' message",

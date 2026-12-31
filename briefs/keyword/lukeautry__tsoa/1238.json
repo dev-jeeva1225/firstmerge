@@ -1,0 +1,116 @@
+{
+ "schemaVersion": 1,
+ "kind": "keyword",
+ "repo": "lukeautry/tsoa",
+ "issue": 1238,
+ "title": "tsoa hangs over multiple lines when using utility-types",
+ "commitSha": "49b4def1cc9cce39d3f65d0e3b49da85cf308e54",
+ "createdAt": "2026-12-31T07:11:36.065365Z",
+ "files": [
+  {
+   "path": "packages/runtime/src/config.ts",
+   "startLine": 272,
+   "endLine": 280,
+   "terms": [
+    "breaking",
+    "npm",
+    "relevant",
+    "www",
+    "feature",
+    "com"
+   ],
+   "blobOid": "c9186e50079ccd68e1b7e2bba0c0ac83a06b3c3c",
+   "snippet": [
+    "   */",
+    "  bodyCoercion?: boolean;",
+    "",
+    "  /**",
+    "   * When enabled, the imports in the routes files will keep having a `.ts` extention to support the TypeScript 5.7 feature rewriteRelativeImportExtensions.",
+    "   * @default false",
+    "   */",
+    "  rewriteRelativeImportExtensions?: boolean;",
+    "}"
+   ]
+  },
+  {
+   "path": "packages/runtime/src/swagger/swagger.ts",
+   "startLine": 199,
+   "endLine": 222,
+   "terms": [
+    "omit",
+    "pick",
+    "multiple",
+    "put",
+    "version",
+    "docs"
+   ],
+   "blobOid": "5a58c5bb76ef51bdfe2d9fb9f40bb2c0d8e8b22e",
+   "snippet": [
+    "    example?: unknown;",
+    "    examples?: { [name: string]: Example3 | string };",
+    "  }",
+    "",
+    "  export interface Parameter31 extends Omit<Parameter3, 'schema'> {",
+    "    schema: Schema31;",
+    "  }",
+    "",
+    "  export interface Path {",
+    "    $ref?: string;",
+    "    get?: Operation;",
+    "    put?: Operation;",
+    "    post?: Operation;",
+    "    delete?: Operation;",
+    "    options?: Operation;",
+    "    head?: Operation;",
+    "    patch?: Operation;",
+    "    'x-oai-additionalOperations'?: { [method: string]: Operation };",
+    "    parameters?: Parameter2[];",
+    "  }",
+    "",
+    "  export interface Path3 {",
+    "    $ref?: string;",
+    "    get?: Operation3;"
+   ]
+  },
+  {
+   "path": "packages/cli/src/cli.ts",
+   "startLine": 161,
+   "endLine": 184,
+   "terms": [
+    "lukeautry",
+    "com",
+    "describe",
+    "github",
+    "issues",
+    "provide"
+   ],
+   "blobOid": "e2c851733c55f7d56793e1fc7dfdc8268d697736",
+   "snippet": [
+    "  config.spec.description = config.spec.description || (await descriptionDefault());",
+    "  config.spec.license = config.spec.license || (await licenseDefault());",
+    "  config.spec.basePath = config.spec.basePath || '/';",
+    "  // defaults to template that may generate non-unique operation ids.",
+    "  // @see https://github.com/lukeautry/tsoa/issues/1005",
+    "  config.spec.operationIdTemplate = config.spec.operationIdTemplate || '{{titleCase method.name}}';",
+    "",
+    "  if (!config.spec.contact) {",
+    "    config.spec.contact = {};",
+    "  }",
+    "",
+    "  const author = await authorInformation;",
+    "",
+    "  if (typeof author === 'string') {",
+    "    const contact = /^([^<(]*)?\\s*(?:<([^>(]*)>)?\\s*(?:\\(([^)]*)\\)|$)/m.exec(author);",
+    "",
+    "    config.spec.contact.name = config.spec.contact.name || contact?.[1];",
+    "    config.spec.contact.email = config.spec.contact.email || contact?.[2];",
+    "    config.spec.contact.url = config.spec.contact.url || contact?.[3];",
+    "  } else if (typeof author === 'object') {",
+    "    config.spec.contact.name = config.spec.contact.name || author?.name;",
+    "    config.spec.contact.email = config.spec.contact.email || author?.email;",
+    "    config.spec.contact.url = config.spec.contact.url || author?.url;",
+    "  }"
+   ]
+  }
+ ]
+}

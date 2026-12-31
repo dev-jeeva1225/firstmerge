@@ -4,8 +4,8 @@
  "repo": "study8677/repobrain",
  "issue": 427,
  "title": "Discussion: surface only relevant, verified engineering lessons in get_context",
- "commitSha": "59e83771909024ed52dfc4ef5ca147ad1901b374",
- "createdAt": "2026-12-28T18:32:09.242448Z",
+ "commitSha": "5bd0ef47d404c6105da0303a9326d51b2ea013ca",
+ "createdAt": "2026-12-31T07:10:42.170219Z",
  "files": [
   {
    "path": "benchmarks/living-rules/run_benchmark.py",
@@ -16,8 +16,8 @@
     "lesson",
     "demo",
     "expansion",
-    "maintenance",
-    "ranking"
+    "lessons",
+    "maintenance"
    ],
    "blobOid": "e8f894c7a55fae1987173d1135454b1941f81fd3",
    "snippet": [
@@ -56,10 +56,10 @@
     "study",
     "study8677",
     "underlying",
-    "enforcement",
-    "regression"
+    "regression",
+    "enforcement"
    ],
-   "blobOid": "dc7ae3763b84bab2fe2b39376d3d7670aeb2e9c9",
+   "blobOid": "7ff9c83162d8ca454a8135e58b316de15d3f4205",
    "snippet": [
     "    \"mcp\": \"rb-mcp\",",
     "}",
@@ -92,14 +92,14 @@
    "startLine": 4,
    "endLine": 27,
    "terms": [
-    "starting",
     "lessons",
+    "starting",
     "choose",
     "grounded",
     "mistake",
-    "additional"
+    "point"
    ],
-   "blobOid": "adca9a17606421f56679468b3b6fc58d8887a790",
+   "blobOid": "209eb6734e2ebf25fccb9b8cd5844b6ac4279455",
    "snippet": [
     "refresh through `ask_project` and `refresh_project`. In --project mode",
     "only the read-only evidence tool is exposed.",

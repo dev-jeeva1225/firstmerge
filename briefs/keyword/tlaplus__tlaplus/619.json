@@ -4,49 +4,9 @@
  "repo": "tlaplus/tlaplus",
  "issue": 619,
  "title": "Interpret expressions of the form CHOOSE x : x \\in S",
- "commitSha": "52a6ba2d8259ab43c365cc525d4f36e4da2986c9",
- "createdAt": "2026-12-28T18:32:56.276112Z",
+ "commitSha": "209da27a13060a651238403573b68ee32f2cd952",
+ "createdAt": "2026-12-31T07:10:49.577946Z",
  "files": [
-  {
-   "path": "tlatools/org.lamport.tlatools/src/pcal/trans.java",
-   "startLine": 838,
-   "endLine": 861,
-   "terms": [
-    "nice",
-    "support",
-    "something",
-    "bit",
-    "written",
-    "expressions"
-   ],
-   "blobOid": "238f6e02ac38200f33853626a0405c8ff8ad22e3",
-   "snippet": [
-    "            \tPcalDebug.reportError(\"Algorithm not in properly terminated comment\");",
-    "                return null;",
-    "            }",
-    "            ",
-    "            // Report an error  if there's something else on the line that doesn't begin with \"\\*\".  This is probably",
-    "            ",
-    "            String endStuff = ((String) untabInputVec.elementAt(ecLine)).substring(ecCol).trim() ;",
-    "            ",
-    "            if (!endStuff.equals(\"\") && !endStuff.startsWith(\"\\\\*\")) {",
-    "            \tPcalDebug.reportError(\"Text on same line following `*)' that ends the \\n   comment containing the algorithm.\");",
-    "                return null ;",
-    "            } ;",
-    "            ",
-    "\t\t\toutput.add((ecLine + 1), (PCAL_TRANSLATION_COMMENT_LINE_PREFIX + \" \"",
-    "\t\t\t\t\t+ String.format(Validator.CHECKSUM_TEMPLATE, \"ffffffff\", \"ffffffff\")));",
-    "            untabInputVec.insertElementAt(PCAL_TRANSLATION_COMMENT_LINE_PREFIX, (ecLine + 1));",
-    "            output.add((ecLine + 2), (TLA_TRANSLATION_COMMENT_LINE_PREFIX + \" \"));",
-    "            untabInputVec.insertElementAt(TLA_TRANSLATION_COMMENT_LINE_PREFIX, (ecLine + 2));",
-    "",
-    "            translationLine = ecLine + 1;",
-    "//System.out.println(ecLine + \", \" + ecCol);",
-    "//Debug.printVector(inputVec, \"foo\");",
-    "        }",
-    "        else {\t\t\t"
-   ]
-  },
   {
    "path": "tlatools/org.lamport.tlatools/src/tla2sany/semantic/OpDefNode.java",
    "startLine": 887,
@@ -85,6 +45,46 @@
     "  public boolean addLabel(LabelNode odn) {",
     "    /***********************************************************************",
     "    * If the hashtable `labels' contains no OpDefNode with the same name   *"
+   ]
+  },
+  {
+   "path": "tlatools/org.lamport.tlatools/src/pcal/trans.java",
+   "startLine": 769,
+   "endLine": 792,
+   "terms": [
+    "support",
+    "something",
+    "bit",
+    "written",
+    "expressions",
+    "doesn"
+   ],
+   "blobOid": "624aeed327314c7b56af48e7f07b5de5204e6e3c",
+   "snippet": [
+    "            \tPcalDebug.reportError(\"Algorithm not in properly terminated comment\");",
+    "                return null;",
+    "            }",
+    "            ",
+    "            // Report an error  if there's something else on the line that doesn't begin with \"\\*\".  This is probably",
+    "            ",
+    "            String endStuff = ((String) untabInputVec.elementAt(ecLine)).substring(ecCol).trim() ;",
+    "            ",
+    "            if (!endStuff.equals(\"\") && !endStuff.startsWith(\"\\\\*\")) {",
+    "            \tPcalDebug.reportError(\"Text on same line following `*)' that ends the \\n   comment containing the algorithm.\");",
+    "                return null ;",
+    "            } ;",
+    "            ",
+    "\t\t\toutput.add((ecLine + 1), (PCAL_TRANSLATION_COMMENT_LINE_PREFIX + \" \"",
+    "\t\t\t\t\t+ String.format(Validator.CHECKSUM_TEMPLATE, \"ffffffff\", \"ffffffff\")));",
+    "            untabInputVec.insertElementAt(PCAL_TRANSLATION_COMMENT_LINE_PREFIX, (ecLine + 1));",
+    "            output.add((ecLine + 2), (TLA_TRANSLATION_COMMENT_LINE_PREFIX + \" \"));",
+    "            untabInputVec.insertElementAt(TLA_TRANSLATION_COMMENT_LINE_PREFIX, (ecLine + 2));",
+    "",
+    "            translationLine = ecLine + 1;",
+    "//System.out.println(ecLine + \", \" + ecCol);",
+    "//Debug.printVector(inputVec, \"foo\");",
+    "        }",
+    "        else {\t\t\t"
    ]
   },
   {

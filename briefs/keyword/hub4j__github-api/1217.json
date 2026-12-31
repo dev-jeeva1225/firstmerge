@@ -4,13 +4,13 @@
  "repo": "hub4j/github-api",
  "issue": 1217,
  "title": "Issues for tree in commit",
- "commitSha": "3239c9371fcc55c3d670a6e19cdbe44fe8dc8faf",
- "createdAt": "2026-12-29T22:58:37.697555Z",
+ "commitSha": "d87320ec634a44f9b874e5f1b34bf5ac2da2ed19",
+ "createdAt": "2026-12-31T07:11:33.673148Z",
  "files": [
   {
    "path": "src/main/java/org/kohsuke/github/GHRepository.java",
-   "startLine": 262,
-   "endLine": 285,
+   "startLine": 360,
+   "endLine": 383,
    "terms": [
     "createcommit",
     "createtree",
@@ -19,7 +19,7 @@
     "getsha1",
     "heads"
    ],
-   "blobOid": "3844596206b16a70a3d774b4db27acd09776cc7b",
+   "blobOid": "06f7c8b81ab4d28a9e8d030f3985c81ac2051d03",
    "snippet": [
     "     * @return the GH repository",
     "     * @throws IOException",

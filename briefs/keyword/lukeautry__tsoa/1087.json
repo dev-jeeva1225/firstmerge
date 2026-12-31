@@ -1,0 +1,116 @@
+{
+ "schemaVersion": 1,
+ "kind": "keyword",
+ "repo": "lukeautry/tsoa",
+ "issue": 1087,
+ "title": "Bug on JSDoc tag @author",
+ "commitSha": "49b4def1cc9cce39d3f65d0e3b49da85cf308e54",
+ "createdAt": "2026-12-31T07:11:35.232690Z",
+ "files": [
+  {
+   "path": "packages/runtime/src/config.ts",
+   "startLine": 272,
+   "endLine": 280,
+   "terms": [
+    "details",
+    "relevant",
+    "author",
+    "feature",
+    "com",
+    "email"
+   ],
+   "blobOid": "c9186e50079ccd68e1b7e2bba0c0ac83a06b3c3c",
+   "snippet": [
+    "   */",
+    "  bodyCoercion?: boolean;",
+    "",
+    "  /**",
+    "   * When enabled, the imports in the routes files will keep having a `.ts` extention to support the TypeScript 5.7 feature rewriteRelativeImportExtensions.",
+    "   * @default false",
+    "   */",
+    "  rewriteRelativeImportExtensions?: boolean;",
+    "}"
+   ]
+  },
+  {
+   "path": "packages/cli/src/cli.ts",
+   "startLine": 416,
+   "endLine": 439,
+   "terms": [
+    "command",
+    "author",
+    "lukeautry",
+    "run",
+    "com",
+    "email"
+   ],
+   "blobOid": "e2c851733c55f7d56793e1fc7dfdc8268d697736",
+   "snippet": [
+    "    const routesConfig = await validateRoutesConfig(config);",
+    "    const swaggerConfig = await validateSpecConfig(config);",
+    "",
+    "    if (!metadata) {",
+    "      metadata = new MetadataGenerator(config.entryFile, compilerOptions, config.ignore, config.controllerPathGlobs, config.spec.rootSecurity, config.defaultNumberType, config.routes.esm).Generate();",
+    "    }",
+    "",
+    "    await Promise.all([generateRoutes(routesConfig, compilerOptions, config.ignore, metadata), generateSpec(swaggerConfig, compilerOptions, config.ignore, metadata)]);",
+    "    return metadata;",
+    "  } catch (err) {",
+    "    // eslint-disable-next-line no-console",
+    "    console.error('Generate routes error.\\n', err);",
+    "    process.exit(1);",
+    "    throw err;",
+    "  }",
+    "}",
+    "export type RouteGeneratorModule<Config extends ExtendedRoutesConfig> = {",
+    "  default: new (",
+    "    metadata: Tsoa.Metadata,",
+    "    routesConfig: Config,",
+    "  ) => {",
+    "    GenerateCustomRoutes: () => Promise<void>;",
+    "  };",
+    "};"
+   ]
+  },
+  {
+   "path": "packages/cli/src/metadataGeneration/methodGenerator.ts",
+   "startLine": 156,
+   "endLine": 179,
+   "terms": [
+    "buildparameters",
+    "methodgenerator",
+    "throws",
+    "summary",
+    "comment",
+    "returns"
+   ],
+   "blobOid": "9a56d6e92f735f1c55ba24d5d30646bdbcd6915b",
+   "snippet": [
+    "    if (!pathDecorators || !pathDecorators.length) {",
+    "      return;",
+    "    }",
+    "    if (pathDecorators.length > 1) {",
+    "      throw new GenerateMetadataError(`Only one path decorator in '${this.getCurrentLocation()}' method, Found: ${pathDecorators.map(d => d.text).join(', ')}`);",
+    "    }",
+    "",
+    "    const decorator = pathDecorators[0];",
+    "",
+    "    this.method = decorator.text.toLowerCase() as HttpMethod;",
+    "    // if you don't pass in a path to the method decorator, we'll just use the base route",
+    "    // todo: what if someone has multiple no argument methods of the same type in a single controller?",
+    "    // we need to throw an error there",
+    "    this.path = getPath(decorator, this.current.typeChecker);",
+    "    this.produces = this.getProduces();",
+    "    this.consumes = this.getConsumes();",
+    "  }",
+    "",
+    "  private getProduces(): string[] | undefined {",
+    "    const produces = getProduces(this.node, this.current.typeChecker);",
+    "    return produces.length ? produces : undefined;",
+    "  }",
+    "",
+    "  private getConsumes(): string | undefined {"
+   ]
+  }
+ ]
+}

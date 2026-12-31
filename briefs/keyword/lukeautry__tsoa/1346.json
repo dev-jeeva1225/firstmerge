@@ -1,0 +1,116 @@
+{
+ "schemaVersion": 1,
+ "kind": "keyword",
+ "repo": "lukeautry/tsoa",
+ "issue": 1346,
+ "title": "Allow to modify working directory",
+ "commitSha": "49b4def1cc9cce39d3f65d0e3b49da85cf308e54",
+ "createdAt": "2026-12-31T07:11:36.242364Z",
+ "files": [
+  {
+   "path": "packages/runtime/src/config.ts",
+   "startLine": 272,
+   "endLine": 280,
+   "terms": [
+    "breaking",
+    "npm",
+    "option",
+    "relevant",
+    "feature",
+    "com"
+   ],
+   "blobOid": "c9186e50079ccd68e1b7e2bba0c0ac83a06b3c3c",
+   "snippet": [
+    "   */",
+    "  bodyCoercion?: boolean;",
+    "",
+    "  /**",
+    "   * When enabled, the imports in the routes files will keep having a `.ts` extention to support the TypeScript 5.7 feature rewriteRelativeImportExtensions.",
+    "   * @default false",
+    "   */",
+    "  rewriteRelativeImportExtensions?: boolean;",
+    "}"
+   ]
+  },
+  {
+   "path": "packages/cli/src/cli.ts",
+   "startLine": 416,
+   "endLine": 439,
+   "terms": [
+    "cwd",
+    "lukeautry",
+    "com",
+    "describe",
+    "github",
+    "issues"
+   ],
+   "blobOid": "e2c851733c55f7d56793e1fc7dfdc8268d697736",
+   "snippet": [
+    "    const routesConfig = await validateRoutesConfig(config);",
+    "    const swaggerConfig = await validateSpecConfig(config);",
+    "",
+    "    if (!metadata) {",
+    "      metadata = new MetadataGenerator(config.entryFile, compilerOptions, config.ignore, config.controllerPathGlobs, config.spec.rootSecurity, config.defaultNumberType, config.routes.esm).Generate();",
+    "    }",
+    "",
+    "    await Promise.all([generateRoutes(routesConfig, compilerOptions, config.ignore, metadata), generateSpec(swaggerConfig, compilerOptions, config.ignore, metadata)]);",
+    "    return metadata;",
+    "  } catch (err) {",
+    "    // eslint-disable-next-line no-console",
+    "    console.error('Generate routes error.\\n', err);",
+    "    process.exit(1);",
+    "    throw err;",
+    "  }",
+    "}",
+    "export type RouteGeneratorModule<Config extends ExtendedRoutesConfig> = {",
+    "  default: new (",
+    "    metadata: Tsoa.Metadata,",
+    "    routesConfig: Config,",
+    "  ) => {",
+    "    GenerateCustomRoutes: () => Promise<void>;",
+    "  };",
+    "};"
+   ]
+  },
+  {
+   "path": "packages/cli/src/routeGeneration/defaultRouteGenerator.ts",
+   "startLine": 32,
+   "endLine": 55,
+   "terms": [
+    "project",
+    "sure",
+    "provide",
+    "allows",
+    "context",
+    "make"
+   ],
+   "blobOid": "761ba76b01b64ad438f51e5cc17f81d8f953c7a8",
+   "snippet": [
+    "  }",
+    "",
+    "  throw new Error(",
+    "    `Unable to locate the built-in route template \"${templateName}\". Tried:\\n- ${moduleRelative}\\n- ${packageRelative}\\n` +",
+    "      `If you are bundling @tsoa/cli, make sure the package is installed at runtime, or provide a custom \"middlewareTemplate\".`,",
+    "  );",
+    "}",
+    "",
+    "export class DefaultRouteGenerator extends AbstractRouteGenerator<ExtendedRoutesConfig> {",
+    "  pathTransformerFn: (path: string) => string;",
+    "  template: string;",
+    "  constructor(metadata: Tsoa.Metadata, options: ExtendedRoutesConfig) {",
+    "    super(metadata, options);",
+    "    this.pathTransformerFn = convertBracesPathParams;",
+    "",
+    "    switch (options.middleware) {",
+    "      case 'hapi':",
+    "        this.template = resolveDefaultTemplatePath('hapi.hbs');",
+    "        this.pathTransformerFn = (path: string) => path;",
+    "        break;",
+    "      case 'fastify':",
+    "        this.template = path.join(__dirname, '..', 'routeGeneration/templates/fastify.hbs');",
+    "        break;",
+    "      case 'koa':"
+   ]
+  }
+ ]
+}

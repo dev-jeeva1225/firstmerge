@@ -4,8 +4,8 @@
  "repo": "study8677/repobrain",
  "issue": 278,
  "title": "Resolve quoted home-relative workspace paths in rb ask",
- "commitSha": "59e83771909024ed52dfc4ef5ca147ad1901b374",
- "createdAt": "2026-12-28T18:32:08.551388Z",
+ "commitSha": "5bd0ef47d404c6105da0303a9326d51b2ea013ca",
+ "createdAt": "2026-12-31T07:10:42.286066Z",
  "files": [
   {
    "path": "cli/src/rb_cli/cli.py",
@@ -19,7 +19,7 @@
     "com",
     "https"
    ],
-   "blobOid": "dc7ae3763b84bab2fe2b39376d3d7670aeb2e9c9",
+   "blobOid": "7ff9c83162d8ca454a8135e58b316de15d3f4205",
    "snippet": [
     "    \"mcp\": \"rb-mcp\",",
     "}",
@@ -45,6 +45,46 @@
     "        console.print(\"[red]No engine command provided.[/red]\")",
     "        return 1",
     ""
+   ]
+  },
+  {
+   "path": "engine/repobrain_engine/hub/mcp_server.py",
+   "startLine": 4,
+   "endLine": 27,
+   "terms": [
+    "resolution",
+    "replay",
+    "home",
+    "unchanged",
+    "verify",
+    "do"
+   ],
+   "blobOid": "209eb6734e2ebf25fccb9b8cd5844b6ac4279455",
+   "snippet": [
+    "refresh through `ask_project` and `refresh_project`. In --project mode",
+    "only the read-only evidence tool is exposed.",
+    "",
+    "Usage (stdio transport):",
+    "    python -m repobrain_engine.hub.mcp_server --workspace /path/to/project",
+    "",
+    "Or via the installed entry-point:",
+    "    rb-mcp --workspace /path/to/project",
+    "",
+    "Then configure in Claude Code's MCP settings (~/.claude/mcp.json):",
+    "    {",
+    "      \"mcpServers\": {",
+    "        \"repobrain\": {",
+    "          \"command\": \"rb-mcp\",",
+    "          \"args\": [\"--workspace\", \"/path/to/your/project\"]",
+    "        }",
+    "      }",
+    "    }",
+    "\"\"\"",
+    "from __future__ import annotations",
+    "",
+    "import asyncio",
+    "import os",
+    "import sys"
    ]
   },
   {
@@ -85,46 +125,6 @@
     "        if (len(lessons) > 1 or any(item.get(\"status\") != \"advisory_reminder\" or item.get(\"recurrence_count\") != 2",
     "                                    or not item.get(\"source\")",
     "                                    or not item[\"is_fresh\"] for item in lessons)"
-   ]
-  },
-  {
-   "path": "engine/repobrain_engine/config.py",
-   "startLine": 213,
-   "endLine": 236,
-   "terms": [
-    "com",
-    "https",
-    "home",
-    "named",
-    "unchanged",
-    "absolute"
-   ],
-   "blobOid": "b0c9889d3fb91354572b95c29917b4f969a1944d",
-   "snippet": [
-    "    MEMORY_FILE: str = \"memory/agent_memory.md\"",
-    "    MEMORY_SUMMARY_FILE: str = \"memory/agent_summary.md\"",
-    "    ARTIFACTS_DIR: str = Field(",
-    "        default=\"artifacts\",",
-    "        description=\"Directory for artifacts and logs. Relative paths are resolved from PROJECT_ROOT.\",",
-    "    )",
-    "",
-    "    # RepoBrain Context Directory",
-    "    REPOBRAIN_DIR: str = Field(",
-    "        default=\".repobrain\",",
-    "        description=\"Directory for project context files. Relative to PROJECT_ROOT.\",",
-    "    )",
-    "",
-    "    # MCP Configuration",
-    "    MCP_ENABLED: bool = Field(default=False, description=\"Enable MCP integration\")",
-    "    MCP_SERVERS_CONFIG: str = Field(",
-    "        default=\"mcp_servers.json\", description=\"Path to MCP servers configuration file\"",
-    "    )",
-    "    MCP_CONNECTION_TIMEOUT: int = Field(",
-    "        default=30, description=\"Timeout in seconds for MCP server connections\"",
-    "    )",
-    "    MCP_TOOL_PREFIX: str = Field(",
-    "        default=\"mcp_\", description=\"Prefix for MCP tool names to avoid conflicts\"",
-    "    )"
    ]
   }
  ]

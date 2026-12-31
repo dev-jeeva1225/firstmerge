@@ -1,0 +1,117 @@
+{
+ "schemaVersion": 1,
+ "kind": "keyword",
+ "repo": "gazebosim/ros_gz",
+ "issue": 563,
+ "title": "Should provide option to set `shell=False` in launch files",
+ "commitSha": "de9e9a37ed6d1b99189fcbffd7efa78e0be1e3ce",
+ "createdAt": "2026-12-31T07:12:17.745654Z",
+ "files": [
+  {
+   "path": "ros_gz_sim/src/gz_simulation_interfaces/actions/simulate_steps.cpp",
+   "startLine": 65,
+   "endLine": 88,
+   "terms": [
+    "need",
+    "provide",
+    "com",
+    "don",
+    "github",
+    "https"
+   ],
+   "blobOid": "7fb2078787682a4b8a4db080916678792c8b713d",
+   "snippet": [
+    "      // associated with the Result of the action, which in turn contains a",
+    "      // simulation_interfaces::msg::Result",
+    "      using Result = simulation_interfaces::msg::Result;",
+    "",
+    "      // Adapted from https://github.com/ros-navigation/navigation2/blob/main/nav2_ros_common/include/nav2_ros_common/simple_action_server.hpp#L154",
+    "      if (this->worker_future_.valid() && (",
+    "          this->worker_future_.wait_for(std::chrono::milliseconds(0)) ==",
+    "          std::future_status::timeout))",
+    "      {",
+    "        auto action_result = std::make_shared<SimulateStepsAction::Result>();",
+    "        action_result->result.result = Result::RESULT_OPERATION_FAILED;",
+    "        action_result->result.error_message = \"Another goal is already running\";",
+    "        goal_handle->abort(action_result);",
+    "        return;",
+    "      }",
+    "",
+    "      // Execute the task in a separate thread and return immediately.",
+    "      this->worker_future_ = std::async(std::launch::async, [this, goal_handle, control_service]",
+    "          {",
+    "            const auto goal = goal_handle->get_goal();",
+    "            auto action_result = std::make_shared<SimulateStepsAction::Result>();",
+    "",
+    "            if (goal->steps > std::numeric_limits<uint32_t>::max()) {",
+    "              action_result->result.result = Result::RESULT_OPERATION_FAILED;"
+   ]
+  },
+  {
+   "path": "ros_gz_sim/ros_gz_sim/actions/gzserver.py",
+   "startLine": 49,
+   "endLine": 72,
+   "terms": [
+    "environment",
+    "users",
+    "variables",
+    "paths",
+    "which",
+    "launch"
+   ],
+   "blobOid": "0f46fffb536993afcdfaee727533b258b022b4a0",
+   "snippet": [
+    "    ) -> None:",
+    "        \"\"\"",
+    "        Construct a gz_server action.",
+    "",
+    "        All arguments are forwarded to `ros_gz_sim.launch.gz_server.launch.py`,",
+    "        so see the documentation of that class for further details.",
+    "",
+    "        :param: world_sdf_file Path to the SDF world file.",
+    "        :param: world_sdf_string SDF world string.",
+    "        :param: container_name Name of container that nodes will load in if use composition.",
+    "        :param: create_own_container Whether to start a ROS container when using composition.",
+    "        :param: use_composition Use composed bringup if True.",
+    "        :param: initial_sim_time: The initial simulation time.",
+    "        :param: verbosity_level: The verbosity level of the Gazebo server (0=FATAL, 4=DEBUG).",
+    "        :param: simulation_interfaces: Offer the ROS simulation interfaces",
+    "            (simulation_interfaces). Their copy of the world state subscribes to Gazebo's",
+    "            world state topic, which makes Gazebo serialize the state of the world while it runs.",
+    "        \"\"\"",
+    "        super().__init__(**kwargs)",
+    "        self.__world_sdf_file = world_sdf_file",
+    "        self.__world_sdf_string = world_sdf_string",
+    "        self.__container_name = container_name",
+    "",
+    "        # This is here to allow using strings or booleans as values for boolean variables when"
+   ]
+  },
+  {
+   "path": "ros_gz_sim/src/gz_simulation_interfaces/gazebo_proxy.hpp",
+   "startLine": 290,
+   "endLine": 299,
+   "terms": [
+    "due",
+    "issues",
+    "provides",
+    "most",
+    "com",
+    "github"
+   ],
+   "blobOid": "d2af6cad02806c2d63378934a498f346dabbe455",
+   "snippet": [
+    "  std::condition_variable reset_detected_cv_;",
+    "",
+    "  /// \\brief gz-transport subscription handles",
+    "  /// \\TODO(azeey): Using a std::map here instead of a std::vector due to a bug in gz-transport",
+    "  /// See https://github.com/gazebosim/gz-transport/issues/717",
+    "  std::map<std::string, gz::transport::Node::Subscriber> gz_subscribers;",
+    "};",
+    "}  // namespace gz_simulation_interfaces",
+    "}  // namespace ros_gz_sim",
+    "#endif  // GZ_SIMULATION_INTERFACES__GAZEBO_PROXY_HPP_"
+   ]
+  }
+ ]
+}

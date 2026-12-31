@@ -4,13 +4,13 @@
  "repo": "hub4j/github-api",
  "issue": 929,
  "title": "Include Project card details into response when listing issue events",
- "commitSha": "3239c9371fcc55c3d670a6e19cdbe44fe8dc8faf",
- "createdAt": "2026-12-29T22:58:37.827778Z",
+ "commitSha": "d87320ec634a44f9b874e5f1b34bf5ac2da2ed19",
+ "createdAt": "2026-12-31T07:11:33.780459Z",
  "files": [
   {
    "path": "src/main/java/org/kohsuke/github/GHRepository.java",
-   "startLine": 1583,
-   "endLine": 1606,
+   "startLine": 1685,
+   "endLine": 1708,
    "terms": [
     "ghissueevent",
     "details",
@@ -19,7 +19,7 @@
     "listing",
     "events"
    ],
-   "blobOid": "3844596206b16a70a3d774b4db27acd09776cc7b",
+   "blobOid": "06f7c8b81ab4d28a9e8d030f3985c81ac2051d03",
    "snippet": [
     "        return root().createRequest().withUrlPath(getApiTailUrl(\"issues/\" + number)).fetch(GHIssue.class).wrap(this);",
     "    }",

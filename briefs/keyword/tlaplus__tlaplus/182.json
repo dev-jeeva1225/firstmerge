@@ -4,8 +4,8 @@
  "repo": "tlaplus/tlaplus",
  "issue": 182,
  "title": "PlusCal Translator should error for semicolons in a PlusCal \"define\" block",
- "commitSha": "52a6ba2d8259ab43c365cc525d4f36e4da2986c9",
- "createdAt": "2026-12-28T18:32:47.886919Z",
+ "commitSha": "209da27a13060a651238403573b68ee32f2cd952",
+ "createdAt": "2026-12-31T07:10:48.195714Z",
  "files": [
   {
    "path": "toolbox/org.lamport.tla.toolbox.editor.basic/src/org/lamport/tla/toolbox/editor/basic/pcal/IPCalReservedWords.java",
@@ -48,46 +48,6 @@
    ]
   },
   {
-   "path": "tlatools/org.lamport.tlatools/src/pcal/trans.java",
-   "startLine": 215,
-   "endLine": 238,
-   "terms": [
-    "translator",
-    "keyword",
-    "think",
-    "foo",
-    "pluscal",
-    "algorithm"
-   ],
-   "blobOid": "238f6e02ac38200f33853626a0405c8ff8ad22e3",
-   "snippet": [
-    "*** -lineWidth : The translation tries to perform the translation so       *",
-    "*                lines have this maximum width.  (It will often            *",
-    "*                fail.)  Default is 78, minimum value is 60.               *",
-    "*                                                                          *",
-    "*** -version : The version of PlusCal for which this algorithm is          *",
-    "*              written.  If the language is ever changed to make           *",
-    "*              algorithms written for earlier versions no longer           *",
-    "*              legal, then the translator should do the appropriate        *",
-    "*              thing when the earlier version number is specified.         *",
-    "* ------------------------------------------------------------------------ *",
-    "*                                                                          *",
-    "* The program uses vector objects from the Vector class to implement       *",
-    "* sequences (lists).  This generates a compiler warning.                   *",
-    "*                                                                          *",
-    "* In Java data structures like arrays and Vectors, numbering starts with   *",
-    "* 0.  Unlike programmers, human beings count from 1.  I use the term \"Java *",
-    "* ordinal\" to refer a number that denotes a position that represents the   *",
-    "* first item as 0, and the term \"human ordinal\" to refer to an ordinary    *",
-    "* ordinal that counts the first item as 1.                                 *",
-    "*                                                                          *",
-    "*                                                                          *",
-    "* NOTE:                                                                    *",
-    "*                                                                          *",
-    "* One process should be able to read the pc or stack of another.  There    *"
-   ]
-  },
-  {
    "path": "tlatools/org.lamport.tlatools/src/pcal/Tokenize.java",
    "startLine": 677,
    "endLine": 700,
@@ -125,6 +85,46 @@
     "                      {TokenizingError(",
     "                         \"Expression with an unmatched (, [, {, or << \" +",
     "                         \"followed by\");"
+   ]
+  },
+  {
+   "path": "tlatools/org.lamport.tlatools/src/pcal/trans.java",
+   "startLine": 215,
+   "endLine": 238,
+   "terms": [
+    "translator",
+    "keyword",
+    "think",
+    "foo",
+    "pluscal",
+    "algorithm"
+   ],
+   "blobOid": "624aeed327314c7b56af48e7f07b5de5204e6e3c",
+   "snippet": [
+    "*** -lineWidth : The translation tries to perform the translation so       *",
+    "*                lines have this maximum width.  (It will often            *",
+    "*                fail.)  Default is 78, minimum value is 60.               *",
+    "*                                                                          *",
+    "*** -version : The version of PlusCal for which this algorithm is          *",
+    "*              written.  If the language is ever changed to make           *",
+    "*              algorithms written for earlier versions no longer           *",
+    "*              legal, then the translator should do the appropriate        *",
+    "*              thing when the earlier version number is specified.         *",
+    "* ------------------------------------------------------------------------ *",
+    "*                                                                          *",
+    "* The program uses vector objects from the Vector class to implement       *",
+    "* sequences (lists).  This generates a compiler warning.                   *",
+    "*                                                                          *",
+    "* In Java data structures like arrays and Vectors, numbering starts with   *",
+    "* 0.  Unlike programmers, human beings count from 1.  I use the term \"Java *",
+    "* ordinal\" to refer a number that denotes a position that represents the   *",
+    "* first item as 0, and the term \"human ordinal\" to refer to an ordinary    *",
+    "* ordinal that counts the first item as 1.                                 *",
+    "*                                                                          *",
+    "*                                                                          *",
+    "* NOTE:                                                                    *",
+    "*                                                                          *",
+    "* One process should be able to read the pc or stack of another.  There    *"
    ]
   }
  ]

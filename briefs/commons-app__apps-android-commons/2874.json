@@ -1,0 +1,57 @@
+{
+ "schemaVersion": 1,
+ "kind": "full",
+ "repo": "commons-app/apps-android-commons",
+ "issue": 2874,
+ "title": "\"check category failure title\" and \"check category success title\" shouldn't use the words \"success\" and \"failure\"",
+ "commitSha": "25535afa79944c017450b7abadb8258cad0745d4",
+ "promptVersion": "brief-1.1.0",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "createdAt": "2026-12-31T07:05:20.968595Z",
+ "issueUpdatedAt": "2025-10-16T17:21:22Z",
+ "summary": "The issue is about the UI strings for category check results, which are built in ReviewController using string resources for success and failure titles.",
+ "files": [
+  {
+   "path": "app/src/main/java/fr/free/nrw/commons/review/ReviewController.kt",
+   "role": "change",
+   "startLine": 120,
+   "endLine": 138,
+   "why": "Lines 130‑135 construct the titles for the success and failure notifications; updating these strings (or the resources they reference) will change the wording shown to users.",
+   "blobOid": "3bb7dc2e8c75810df772494f8ae19906ed4a4c4a",
+   "snippet": [
+    "            Observable",
+    "                .defer {",
+    "                    pageEditClient.appendEdit(media?.filename ?: \"\", \"\\n{{subst:chc}}\\n\", summary)",
+    "                }.subscribeOn(Schedulers.io())",
+    "                .observeOn(AndroidSchedulers.mainThread())",
+    "                .subscribe({ result ->",
+    "                    publishProgress(context, 2)",
+    "                    val (title, message) =",
+    "                        if (result) {",
+    "                            reviewCallback.onSuccess()",
+    "                            context.getString(R.string.check_category_success_title) to",
+    "                                context.getString(R.string.check_category_success_message, media?.displayTitle)",
+    "                        } else {",
+    "                            reviewCallback.onFailure()",
+    "                            context.getString(R.string.check_category_failure_title) to",
+    "                                context.getString(R.string.check_category_failure_message, media?.displayTitle)",
+    "                        }",
+    "                    showNotification(title, message)",
+    "                }, Timber::e)"
+   ]
+  }
+ ],
+ "flow": [
+  "User initiates a category check → ReviewController reports the result",
+  "ReviewController calls publishProgress which builds title/message strings",
+  "publishProgress uses context.getString(R.string.check_category_success_title) and R.string.check_category_failure_title",
+  "The strings are shown in a notification to the user"
+ ],
+ "steps": [
+  "Open ReviewController.kt and locate the publishProgress block around lines 130‑135.",
+  "Identify the string resource IDs used for the success and failure titles.",
+  "Edit the corresponding entries in the strings.xml resource file to use more neutral wording (e.g., \"Category check requested\" and \"Category check request didn't work\").",
+  "Rebuild the project to ensure the new strings appear in the UI."
+ ]
+}

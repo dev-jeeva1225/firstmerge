@@ -4,8 +4,8 @@
  "repo": "lance-format/lance",
  "issue": 984,
  "title": "Make a SVD implementation in Rust and remove the dependency of openblas",
- "commitSha": "9a834a5b0a711d874e0820827dc749096b6c8b3e",
- "createdAt": "2026-12-28T19:45:27.291220Z",
+ "commitSha": "4368ea1a75ce84b29d057a3a4f87ec37726346f6",
+ "createdAt": "2026-12-31T07:11:28.310837Z",
  "files": [
   {
    "path": "rust/lance-index/src/pb/lance.index.pb.rs",
@@ -19,7 +19,7 @@
     "safe",
     "package"
    ],
-   "blobOid": "c7ccb22dea65b3e309f0ad68507bdf3ba755e09c",
+   "blobOid": "6aa6061af1b888a443b7d6925c38e7bc7366a29b",
    "snippet": [
     "    pub dataset_version: u64,",
     "    /// The \\[`IndexType`\\] of the index.",

@@ -4,8 +4,8 @@
  "repo": "Dpro-at/Girru",
  "issue": 299,
  "title": "How to take part in Girru",
- "commitSha": "b3cb13ea1991e3a842ee847e6de7ea7547a1097b",
- "createdAt": "2026-12-30T22:52:05.334324Z",
+ "commitSha": "edfcfd40cc4547e6cb665831db2c77641459b461",
+ "createdAt": "2026-12-31T07:10:33.298664Z",
  "files": [
   {
    "path": "packages/mcp-server/src/tools.ts",
@@ -49,8 +49,8 @@
   },
   {
    "path": "packages/backend/src/api/routes/chat-conversations.ts",
-   "startLine": 424,
-   "endLine": 447,
+   "startLine": 444,
+   "endLine": 467,
    "terms": [
     "assigns",
     "pull",
@@ -59,7 +59,7 @@
     "marked",
     "github"
    ],
-   "blobOid": "ff1edb486621d59797d347e10eb6d2c1df3128f6",
+   "blobOid": "7babf4387f667a07778b95c198109753d5df7d31",
    "snippet": [
     "      ...(images.length ? { images: images.map((i) => ({ type: i.type, data: i.bytes.toString('base64'), name: i.name, file: i.file })) } : {}),",
     "      ...(writeFolders.length ? { writeFolders } : {}),",
@@ -67,7 +67,7 @@
     "      ...(codingFolder ? { fileReadRoot: codingFolder } : {}),",
     "      systemPromptAppend: [leadAgent ? LEAD_NOTE : '', codeEnabled ? 'Code is open on this conversation folder. Change its files with edit (part of an existing file) or write (a whole file); both change the real files in this folder after the owner approves (in \"Accept edits\" they run at once). Neve",
     "      ...(effectiveModel ? { model: effectiveModel, ...(effectiveModel === AUTO_MODEL ? {} : { provider: modelProvider(effectiveModel) }) } : {}),",
-    "    })),",
+    "    }))),",
     "  });",
     "  console.log('[ChatRuns] Run started', { runId: b.runId, history: messages.length });",
     "  return send(202, { runId: b.runId, userMessage, secretsSaved: vaulted.saved.length });",
