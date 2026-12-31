@@ -1,14 +1,11 @@
-import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { type CSSProperties, useRef, useState } from 'react'
-import { flushSync } from 'react-dom'
+import { Pager } from '@/components/Pager'
 import type { Repo } from '@/lib/catalog'
 import { TIER_COLOR } from '@/lib/colors'
 import { formatHours, formatRate, openIssues, tier, TIERS } from '@/lib/health'
 import { cn, trackPointer } from '@/lib/utils'
 
 export const LIST_PAGE_SIZE = 20
-const PAGER =
-  'grid size-8 place-items-center rounded-lg border border-line2 text-soft transition-colors hover:bg-card2 hover:text-ink focus-visible:outline-2 focus-visible:outline-mint disabled:cursor-default disabled:opacity-35 disabled:hover:bg-transparent'
 
 type Props = { repos: Repo[]; selected?: Repo; onSelect: (r: Repo) => void }
 
@@ -26,17 +23,11 @@ export function RepoList({ repos, selected, onSelect }: Props) {
   const current = Math.min(page, pages - 1)
   const first = current * LIST_PAGE_SIZE
   const shown = repos.slice(first, first + LIST_PAGE_SIZE)
-  const last = first + shown.length
-  const prev = useRef<HTMLButtonElement>(null)
-  const next = useRef<HTMLButtonElement>(null)
   const scroller = useRef<HTMLDivElement>(null)
 
-  // Focus stays on the button pressed. At either end that button turns disabled, so focus moves to the other one.
-  function go(to: number) {
-    flushSync(() => setPage(to))
+  function show(to: number) {
+    setPage(to)
     if (scroller.current) scroller.current.scrollTop = 0
-    if (to === 0) next.current?.focus()
-    else if (to === pages - 1) prev.current?.focus()
   }
 
   return (
@@ -97,24 +88,15 @@ export function RepoList({ repos, selected, onSelect }: Props) {
           </tbody>
         </table>
       </div>
-      {pages > 1 && (
-        <nav aria-label="Repo list pages" className="flex items-center justify-end gap-1 border-t border-line px-4 py-2.5">
-          <span aria-hidden className="mr-1 text-xs text-mute tabular-nums">
-            {first + 1}–{last} of {repos.length}
-          </span>
-          <button ref={prev} type="button" onClick={() => go(current - 1)} disabled={current === 0} className={PAGER}>
-            <ChevronLeft aria-hidden className="size-4" />
-            <span className="sr-only">Previous</span>
-          </button>
-          <button ref={next} type="button" onClick={() => go(current + 1)} disabled={current === pages - 1} className={PAGER}>
-            <ChevronRight aria-hidden className="size-4" />
-            <span className="sr-only">Next</span>
-          </button>
-          <p aria-live="polite" className="sr-only">
-            Showing repos {first + 1} to {last} of {repos.length}
-          </p>
-        </nav>
-      )}
+      <Pager
+        label="Repo list pages"
+        noun="repos"
+        page={current}
+        pageSize={LIST_PAGE_SIZE}
+        total={repos.length}
+        onPage={show}
+        className="justify-end border-t border-line px-4 py-2.5"
+      />
     </div>
   )
 }

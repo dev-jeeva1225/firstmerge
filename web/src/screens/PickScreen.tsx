@@ -1,38 +1,42 @@
-import { List, Sparkles } from 'lucide-react'
+import { CalendarClock, List, Sparkles } from 'lucide-react'
 import { AnimatePresence } from 'motion/react'
 import * as m from 'motion/react-m'
 import { type CSSProperties, type ReactNode, useEffect, useMemo, useState } from 'react'
 import { BestMatch } from '@/components/BestMatch'
 import { NO_TOURS, type Tours } from '@/lib/brief'
 import { Globe } from '@/components/Globe'
+import { NewestIssues } from '@/components/NewestIssues'
 import { NumberTicker } from '@/components/NumberTicker'
 import { RepoList } from '@/components/RepoList'
 import { StackChips } from '@/components/StackChips'
 import type { Catalog, Repo, Stack } from '@/lib/catalog'
-import { defaultRepo, matchesStacks, openIssues, rankRepos, tier } from '@/lib/health'
-import { readRepo, readStacks, writeState } from '@/lib/urlState'
+import { defaultRepo, matchesStacks, newestIssues, openIssues, rankRepos, tier } from '@/lib/health'
+import { readNewest, readRepo, readStacks, writeState } from '@/lib/urlState'
 import { cn } from '@/lib/utils'
 
-type View = 'map' | 'list'
+type View = 'map' | 'list' | 'newest'
+const VIEWS: View[] = ['map', 'list', 'newest']
 
 /** `tours` says which issues have a full guided tour and which have a keyword page. */
 export function PickScreen({ catalog, tours = NO_TOURS }: { catalog: Catalog; tours?: Tours }) {
   const [stacks, setStacks] = useState<Set<Stack>>(() => readStacks())
   const [selectedName, setSelectedName] = useState<string | undefined>(() => readRepo())
-  const [view, setView] = useState<View>(() =>
-    typeof window.matchMedia === 'function' && window.matchMedia('(max-width: 767px)').matches ? 'list' : 'map',
-  )
+  const [view, setView] = useState<View>(() => {
+    if (readNewest()) return 'newest'
+    return typeof window.matchMedia === 'function' && window.matchMedia('(max-width: 767px)').matches ? 'list' : 'map'
+  })
 
   const visible = useMemo(
     () => rankRepos(catalog.repos.filter((r) => matchesStacks(r, stacks))),
     [catalog.repos, stacks],
   )
+  const newest = useMemo(() => newestIssues(visible), [visible])
   const selected: Repo | undefined =
     visible.find((r) => r.fullName === selectedName) ?? defaultRepo(catalog.repos, stacks)
 
   // Only a repo the page actually shows goes into the URL.
   const shownName = selectedName && visible.some((r) => r.fullName === selectedName) ? selectedName : undefined
-  useEffect(() => writeState(stacks, shownName), [stacks, shownName])
+  useEffect(() => writeState(stacks, shownName, view === 'newest'), [stacks, shownName, view])
 
   const stats = useMemo(
     () => ({
@@ -52,6 +56,30 @@ export function PickScreen({ catalog, tours = NO_TOURS }: { catalog: Catalog; to
     const current = catalog.repos.find((r) => r.fullName === selectedName)
     if (current && !matchesStacks(current, next)) setSelectedName(undefined)
   }
+
+  const bestMatch = (
+    <BestMatch key="best" repo={selected} stacks={stacks} tours={tours} className="lg:col-start-2 lg:row-start-1" />
+  )
+  const viewPanel = (
+    <AnimatePresence key="view" mode="wait" initial={false}>
+      <m.div
+        key={view}
+        className="min-w-0 lg:col-start-1 lg:row-start-1"
+        initial={{ opacity: 0, y: 8, scale: 0.99 }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        exit={{ opacity: 0, y: -6, scale: 0.99 }}
+        transition={{ duration: 0.22, ease: [0.2, 0.8, 0.2, 1] }}
+      >
+        {view === 'map' ? (
+          <Globe visible={visible} selected={selected} onSelect={(r) => setSelectedName(r.fullName)} />
+        ) : view === 'newest' ? (
+          <NewestIssues key={[...stacks].sort().join(',')} items={newest} tours={tours} />
+        ) : (
+          <RepoList key={[...stacks].sort().join(',')} repos={visible} selected={selected} onSelect={(r) => setSelectedName(r.fullName)} />
+        )}
+      </m.div>
+    </AnimatePresence>
+  )
 
   return (
     <section aria-labelledby="pick-title">
@@ -80,12 +108,12 @@ export function PickScreen({ catalog, tours = NO_TOURS }: { catalog: Catalog; to
 
       <div style={delay(240)} className="rise mt-5 flex flex-wrap items-center justify-between gap-3">
         <StackChips selected={stacks} onToggle={toggle} />
-        <div role="group" aria-label="View" className="relative inline-flex rounded-[11px] border border-line bg-bg2 p-[3px]">
+        <div role="group" aria-label="View" className="relative inline-grid grid-cols-3 rounded-[11px] border border-line bg-bg2 p-[3px]">
           {/* The pill slides under whichever view is on. */}
           <span
             aria-hidden
-            className="absolute inset-y-[3px] left-[3px] w-[calc(50%-3px)] rounded-lg bg-card2 shadow-[0_2px_10px_-4px_#000] transition-transform duration-300 ease-out-soft"
-            style={{ transform: view === 'list' ? 'translateX(100%)' : undefined }}
+            className="absolute inset-y-[3px] left-[3px] w-[calc((100%-6px)/3)] rounded-lg bg-card2 shadow-[0_2px_10px_-4px_#000] transition-transform duration-300 ease-out-soft"
+            style={{ transform: `translateX(${VIEWS.indexOf(view) * 100}%)` }}
           />
           <ViewButton on={view === 'map'} onClick={() => setView('map')} icon={<Sparkles className="size-4" />}>
             Map
@@ -93,29 +121,17 @@ export function PickScreen({ catalog, tours = NO_TOURS }: { catalog: Catalog; to
           <ViewButton on={view === 'list'} onClick={() => setView('list')} icon={<List className="size-4" />}>
             List
           </ViewButton>
+          <ViewButton on={view === 'newest'} onClick={() => setView('newest')} icon={<CalendarClock className="size-4" />}>
+            Newest
+          </ViewButton>
         </div>
       </div>
 
       <div style={delay(320)} className="rise mt-5 grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1fr)_400px]">
-        {/* First in the page, so phones and screen readers reach the one primary action before a
-            60-row list; on desktop the grid places it in the right column. */}
-        <BestMatch repo={selected} stacks={stacks} tours={tours} className="lg:col-start-2 lg:row-start-1" />
-        <AnimatePresence mode="wait" initial={false}>
-          <m.div
-            key={view}
-            className="min-w-0 lg:col-start-1 lg:row-start-1"
-            initial={{ opacity: 0, y: 8, scale: 0.99 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -6, scale: 0.99 }}
-            transition={{ duration: 0.22, ease: [0.2, 0.8, 0.2, 1] }}
-          >
-            {view === 'map' ? (
-              <Globe visible={visible} selected={selected} onSelect={(r) => setSelectedName(r.fullName)} />
-            ) : (
-              <RepoList key={[...stacks].sort().join(',')} repos={visible} selected={selected} onSelect={(r) => setSelectedName(r.fullName)} />
-            )}
-          </m.div>
-        </AnimatePresence>
+        {/* The best match comes first in the page, so phones and screen readers reach the one primary
+            action before a long list. In Newest the list is what was asked for, so it comes first.
+            On desktop the grid keeps the best match in the right column. */}
+        {view === 'newest' ? [viewPanel, bestMatch] : [bestMatch, viewPanel]}
       </div>
     </section>
   )
@@ -143,7 +159,7 @@ function ViewButton({ on, onClick, icon, children }: { on: boolean; onClick: () 
       aria-pressed={on}
       onClick={onClick}
       className={cn(
-        'relative flex flex-1 items-center justify-center gap-1.5 rounded-lg px-3 py-1.5 text-[13px] font-semibold transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-mint',
+        'relative flex items-center justify-center gap-1.5 rounded-lg px-3 py-1.5 text-[13px] font-semibold transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-mint',
         on ? 'text-ink' : 'text-soft hover:text-ink',
       )}
     >
