@@ -1,0 +1,121 @@
+{
+ "schemaVersion": 1,
+ "kind": "keyword",
+ "repo": "ajayyy/SponsorBlock",
+ "issue": 445,
+ "title": "Last 7 days leaderboard",
+ "commitSha": "fc7bfa2c81988b293742be96a29b354b4acc942c",
+ "createdAt": "2026-12-31T17:12:02.522482Z",
+ "files": [
+  {
+   "path": "src/popup/YourWorkComponent.tsx",
+   "startLine": 143,
+   "endLine": 166,
+   "terms": [
+    "submissions",
+    "days",
+    "stats"
+   ],
+   "blobOid": "102c92bf33de78a9d79ef6d685107ddf13454751",
+   "snippet": [
+    "function SubmissionCounts(props: { isSettingUsername: boolean; submissionCount: string }): JSX.Element {",
+    "    return <>",
+    "        <div id=\"sponsorTimesContributionsContainer\" className={props.isSettingUsername ? \" hidden\" : \"\"}>",
+    "            <p className=\"u-mZ grey-text\">",
+    "                {chrome.i18n.getMessage(\"Submissions\")}:",
+    "            </p>",
+    "            <p id=\"sponsorTimesContributionsDisplay\" className=\"u-mZ\">{props.submissionCount}</p>",
+    "        </div>",
+    "    </>",
+    "}",
+    "",
+    "function TimeSavedMessage({ viewCount, minutesSaved }: { viewCount: number; minutesSaved: number }): JSX.Element {",
+    "    return (",
+    "        <>",
+    "            {",
+    "                viewCount > 0 &&",
+    "                <p id=\"sponsorTimesViewsContainer\" className=\"u-mZ sbStatsSentence\">",
+    "                    {chrome.i18n.getMessage(\"savedPeopleFrom\")}",
+    "                    <b>",
+    "                        <span id=\"sponsorTimesViewsDisplay\">{viewCount.toLocaleString()}</span>{\" \"}",
+    "                    </b>",
+    "                    <span id=\"sponsorTimesViewsDisplayEndWord\">{viewCount !== 1 ? chrome.i18n.getMessage(\"Segments\") : chrome.i18n.getMessage(\"Segment\")}</span>",
+    "                    <br />",
+    "                    <span className=\"sbExtraInfo\">"
+   ]
+  },
+  {
+   "path": "ci/invidiousType.ts",
+   "startLine": 2,
+   "endLine": 25,
+   "terms": [
+    "stats",
+    "last"
+   ],
+   "blobOid": "46abdb040294bbc64dfee5b2c63d7701697097f0",
+   "snippet": [
+    "  string,",
+    "  {",
+    "    flag: string;",
+    "    region: string;",
+    "    stats: null | ivStats;",
+    "    cors: null | boolean;",
+    "    api: null | boolean;",
+    "    type: \"https\" | \"http\" | \"onion\" | \"i2p\";",
+    "    uri: string;",
+    "    monitor: null | monitor;",
+    "  }",
+    "]",
+    "",
+    "export type monitor = {",
+    "  token: string;",
+    "  url: string;",
+    "  alias: string;",
+    "  last_status: number;",
+    "  uptime: number;",
+    "  down: boolean;",
+    "  down_since: null | string;",
+    "  up_since: null | string;",
+    "  error: null | string;",
+    "  period: number;"
+   ]
+  },
+  {
+   "path": "src/content.ts",
+   "startLine": 33,
+   "endLine": 56,
+   "terms": [
+    "submissions",
+    "last",
+    "all"
+   ],
+   "blobOid": "db4ab067ffe85836cf49cc0ce9fe1276ce34a990",
+   "snippet": [
+    "import { ChapterVote } from \"./render/ChapterVote\";",
+    "import { openWarningDialog } from \"./utils/warnings\";",
+    "import { extensionUserAgent, isFirefoxOrSafari, waitFor } from \"../maze-utils/src\";",
+    "import { formatJSErrorMessage, getFormattedTime, getLongErrorMessage } from \"../maze-utils/src/formating\";",
+    "import { getChannelIDInfo, getVideo, getIsAdPlaying, getIsLivePremiere, setIsAdPlaying, checkVideoIDChange, getVideoID, getYouTubeVideoID, setupVideoModule, checkIfNewVideoID, isOnInvidious, isOnYouTubeMusic, isOnYTTV, getLastNonInlineVideoID, triggerVideoIDChange, triggerVideoElementChange, getIsIn",
+    "import { Keybind, StorageChangesObject, isSafari, keybindEquals, keybindToString } from \"../maze-utils/src/config\";",
+    "import { findValidElement } from \"../maze-utils/src/dom\"",
+    "import { getHash, HashedValue } from \"../maze-utils/src/hash\";",
+    "import { generateUserID } from \"../maze-utils/src/setup\";",
+    "import { updateAll } from \"../maze-utils/src/thumbnailManagement\";",
+    "import { setupThumbnailListener } from \"./utils/thumbnails\";",
+    "import * as documentScript from \"../dist/js/document.js\";",
+    "import { isVorapisInstalled, runCompatibilityChecks } from \"./utils/compatibility\";",
+    "import { cleanPage } from \"./utils/pageCleaner\";",
+    "import { addCleanupListener } from \"../maze-utils/src/cleanup\";",
+    "import { hideDeArrowPromotion, tryShowingDeArrowPromotion } from \"./dearrowPromotion\";",
+    "import { asyncRequestToServer } from \"./utils/requests\";",
+    "import { isMobileControlsOpen } from \"./utils/mobileUtils\";",
+    "import { defaultPreviewTime } from \"./utils/constants\";",
+    "import { onMobile, onVideoPage } from \"../maze-utils/src/pageInfo\";",
+    "import { getSegmentsForVideo } from \"./utils/segmentData\";",
+    "import { getCategoryDefaultSelection, getCategorySelection } from \"./utils/skipRule\";",
+    "import { getSkipProfileBool, getSkipProfileIDForTab, hideTooShortSegments, setCurrentTabSkipProfile } from \"./utils/skipProfiles\";",
+    "import { FetchResponse, logRequest } from \"../maze-utils/src/background-request-proxy\";"
+   ]
+  }
+ ]
+}

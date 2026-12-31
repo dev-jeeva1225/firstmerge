@@ -4,9 +4,49 @@
  "repo": "meshery/meshery",
  "issue": 10862,
  "title": "[Models] Enhance CertManager model with Components ",
- "commitSha": "503c023ed1f6d1ccffc31e048707b02200457c2f",
- "createdAt": "2026-12-28T18:29:30.423454Z",
+ "commitSha": "8f37d522f12a295644bbb99ddef899a22aaa187d",
+ "createdAt": "2026-12-31T17:08:02.312351Z",
  "files": [
+  {
+   "path": "server/policies/doc.go",
+   "startLine": 1,
+   "endLine": 24,
+   "terms": [
+    "considered",
+    "evaluation",
+    "identify",
+    "policies",
+    "policy",
+    "relationships"
+   ],
+   "blobOid": "c7682d83317159e9979faded17d2e95fce5ec91c",
+   "snippet": [
+    "// Package policies implements Meshery's native Go relationship evaluation",
+    "// engine. Its policies are typed Go code that operates directly on the",
+    "// v1beta1 pattern model and the v1beta2 relationship model.",
+    "//",
+    "// # Evaluation pipeline",
+    "//",
+    "// [GoEngine.EvaluateDesign] is the entry point. It filters the registered",
+    "// relationships down to those whose model appears in the design, then runs",
+    "// the pipeline in [GoEngine.evaluate]:",
+    "//",
+    "//  1. Validate. For every implicated existing relationship whose",
+    "//     components no longer exist in the design (fromOrToComponentsDontExist)",
+    "//     or whose configuration is semantically invalid ([RelationshipPolicy.IsInvalid]),",
+    "//     the relationship receives a status update to \"deleted\". Pending",
+    "//     relationships are preserved until their components become available.",
+    "//  2. Identify. For every relationship in scope, call",
+    "//     [RelationshipPolicy.IdentifyRelationship]. Each returned relationship",
+    "//     is deduplicated against the existing design via",
+    "//     [RelationshipPolicy.AlreadyExists] and emitted as an add-relationship",
+    "//     action.",
+    "//     2a. Inventory additions. [identifyInventoryAdditions] auto-creates any",
+    "//     parent declarations a child references but the design does not",
+    "//     contain (Namespace for a namespaced resource, etc.).",
+    "//  3. Side effects. For every implicated relationship, approve identified"
+   ]
+  },
   {
    "path": "ui/components/registry/Stepper/UrlStepper.tsx",
    "startLine": 519,
@@ -48,49 +88,9 @@
    ]
   },
   {
-   "path": "server/policies/doc.go",
-   "startLine": 1,
-   "endLine": 24,
-   "terms": [
-    "evaluation",
-    "identify",
-    "policies",
-    "policy",
-    "ds",
-    "relationships"
-   ],
-   "blobOid": "82b76f1660ab26830b2e33e514e080207943750d",
-   "snippet": [
-    "// Package policies implements Meshery's native Go relationship evaluation",
-    "// engine. Its policies are typed Go code that operates directly on the",
-    "// v1beta1 pattern model and the v1beta2 relationship model.",
-    "//",
-    "// # Evaluation pipeline",
-    "//",
-    "// [GoEngine.EvaluateDesign] is the entry point. It filters the registered",
-    "// relationships down to those whose model appears in the design, then runs",
-    "// the pipeline in [GoEngine.evaluate]:",
-    "//",
-    "//  1. Validate. For every implicated existing relationship whose",
-    "//     components no longer exist in the design (fromOrToComponentsDontExist)",
-    "//     or whose configuration is semantically invalid ([RelationshipPolicy.IsInvalid]),",
-    "//     the relationship receives a status update to \"deleted\". Pending",
-    "//     relationships are preserved until their components become available.",
-    "//  2. Identify. For every relationship in scope, call",
-    "//     [RelationshipPolicy.IdentifyRelationship]. Each returned relationship",
-    "//     is deduplicated against the existing design via",
-    "//     [RelationshipPolicy.AlreadyExists] and emitted as an add-relationship",
-    "//     action.",
-    "//     2a. Inventory additions. [identifyInventoryAdditions] auto-creates any",
-    "//     parent declarations a child references but the design does not",
-    "//     contain (Namespace for a namespaced resource, etc.).",
-    "//  3. Side effects. For every implicated relationship, approve identified"
-   ]
-  },
-  {
    "path": "server/handlers/policy_relationship_handler.go",
-   "startLine": 15,
-   "endLine": 38,
+   "startLine": 16,
+   "endLine": 39,
    "terms": [
     "representation",
     "evaluation",
@@ -99,7 +99,7 @@
     "tree",
     "manager"
    ],
-   "blobOid": "cccd7ae7dead6b4a00405f7002c3093989fb67db",
+   "blobOid": "5188b7f47eace93371625468f6ac81df5862bfdc",
    "snippet": [
     "\t\"time\"",
     "",

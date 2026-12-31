@@ -4,9 +4,49 @@
  "repo": "apache/dubbo",
  "issue": 13225,
  "title": "NettyConnectionClient And NettyClient support  SslContext rebuild when reconnect",
- "commitSha": "8a1c436ee8e7c00b4791116de25fbc3ac63f7aec",
- "createdAt": "2026-12-29T23:00:33.943154Z",
+ "commitSha": "2e7f28f7adbaef8744c477dd5befb5e60ea2c1b9",
+ "createdAt": "2026-12-31T17:10:05.255276Z",
  "files": [
+  {
+   "path": "dubbo-remoting/dubbo-remoting-netty4/src/main/java/org/apache/dubbo/remoting/transport/netty4/NettyClient.java",
+   "startLine": 27,
+   "endLine": 50,
+   "terms": [
+    "initbootstrap",
+    "nettyclient",
+    "channelinitializer",
+    "sslcontexts",
+    "sslcontext",
+    "contexts"
+   ],
+   "blobOid": "155361faa6514739aa4f38cf4e19ecec4f6d9868",
+   "snippet": [
+    "import org.apache.dubbo.remoting.Constants;",
+    "import org.apache.dubbo.remoting.RemotingException;",
+    "import org.apache.dubbo.remoting.exchange.support.header.HeartbeatHandler;",
+    "import org.apache.dubbo.remoting.transport.AbstractClient;",
+    "import org.apache.dubbo.remoting.transport.netty4.ssl.SslClientTlsHandler;",
+    "import org.apache.dubbo.remoting.transport.netty4.ssl.SslContexts;",
+    "import org.apache.dubbo.remoting.utils.UrlUtils;",
+    "",
+    "import javax.net.ssl.SSLException;",
+    "",
+    "import java.net.InetSocketAddress;",
+    "import java.util.concurrent.ScheduledFuture;",
+    "import java.util.concurrent.atomic.AtomicReference;",
+    "import java.util.function.Supplier;",
+    "",
+    "import io.netty.bootstrap.Bootstrap;",
+    "import io.netty.buffer.PooledByteBufAllocator;",
+    "import io.netty.channel.Channel;",
+    "import io.netty.channel.ChannelFuture;",
+    "import io.netty.channel.ChannelInitializer;",
+    "import io.netty.channel.ChannelOption;",
+    "import io.netty.channel.ConnectTimeoutException;",
+    "import io.netty.channel.EventLoopGroup;",
+    "import io.netty.channel.socket.SocketChannel;"
+   ]
+  },
   {
    "path": "dubbo-remoting/dubbo-remoting-netty4/src/main/java/org/apache/dubbo/remoting/transport/netty4/NettyConnectionClient.java",
    "startLine": 23,
@@ -45,46 +85,6 @@
     "import io.netty.channel.socket.SocketChannel;",
     "import io.netty.handler.codec.http2.Http2FrameCodec;",
     "import io.netty.handler.ssl.SslContext;"
-   ]
-  },
-  {
-   "path": "dubbo-remoting/dubbo-remoting-netty4/src/main/java/org/apache/dubbo/remoting/transport/netty4/NettyClient.java",
-   "startLine": 26,
-   "endLine": 49,
-   "terms": [
-    "initbootstrap",
-    "nettyclient",
-    "channelinitializer",
-    "sslcontexts",
-    "sslcontext",
-    "contexts"
-   ],
-   "blobOid": "d541d5475353a95aa4e00c7006363d0780f07bfb",
-   "snippet": [
-    "import org.apache.dubbo.remoting.ChannelHandler;",
-    "import org.apache.dubbo.remoting.Constants;",
-    "import org.apache.dubbo.remoting.RemotingException;",
-    "import org.apache.dubbo.remoting.transport.AbstractClient;",
-    "import org.apache.dubbo.remoting.transport.netty4.ssl.SslClientTlsHandler;",
-    "import org.apache.dubbo.remoting.transport.netty4.ssl.SslContexts;",
-    "import org.apache.dubbo.remoting.utils.UrlUtils;",
-    "",
-    "import javax.net.ssl.SSLException;",
-    "",
-    "import java.net.InetSocketAddress;",
-    "import java.util.function.Supplier;",
-    "",
-    "import io.netty.bootstrap.Bootstrap;",
-    "import io.netty.buffer.PooledByteBufAllocator;",
-    "import io.netty.channel.Channel;",
-    "import io.netty.channel.ChannelFuture;",
-    "import io.netty.channel.ChannelInitializer;",
-    "import io.netty.channel.ChannelOption;",
-    "import io.netty.channel.EventLoopGroup;",
-    "import io.netty.channel.socket.SocketChannel;",
-    "import io.netty.handler.proxy.Socks5ProxyHandler;",
-    "import io.netty.handler.ssl.SslContext;",
-    "import io.netty.handler.timeout.IdleStateHandler;"
    ]
   },
   {

@@ -1,0 +1,121 @@
+{
+ "schemaVersion": 1,
+ "kind": "keyword",
+ "repo": "INRIA/spoon",
+ "issue": 3623,
+ "title": "feat: add SpoonCheckstyleCompliantPrettyPrinter to be compliant with Spoon's own formatting rules",
+ "commitSha": "a0e718597fe870db73a0a4041dcd75f5a8255159",
+ "createdAt": "2026-12-31T17:10:34.808587Z",
+ "files": [
+  {
+   "path": "src/main/java/spoon/compiler/Environment.java",
+   "startLine": 645,
+   "endLine": 658,
+   "terms": [
+    "violations",
+    "formatting",
+    "defaultjavaprettyprinter",
+    "want",
+    "pretty",
+    "printer"
+   ],
+   "blobOid": "fc8db85e651a05d671a4f14f9ee68fea97cf0ee5",
+   "snippet": [
+    "\tvoid setIgnoreDuplicateDeclarations(boolean ignoreDuplicateDeclarations);",
+    "",
+    "\t/** Drives how the model is pretty-printed to disk, or when {@link CtElement#prettyprint()} is called */",
+    "\tenum PRETTY_PRINTING_MODE {",
+    "\t\t/** direct in {@link spoon.reflect.visitor.DefaultJavaPrettyPrinter}, no preprocessors are applied to the model before pretty-printing }. */",
+    "\t\tDEBUG,",
+    "",
+    "\t\t/** autoimport mode, adds as many imports as possible */",
+    "\t\tAUTOIMPORT,",
+    "",
+    "\t\t/** force everything to be fully-qualified */",
+    "\t\tFULLYQUALIFIED",
+    "\t}",
+    "}"
+   ]
+  },
+  {
+   "path": "src/main/java/spoon/support/StandardEnvironment.java",
+   "startLine": 25,
+   "endLine": 48,
+   "terms": [
+    "compliant",
+    "defaultjavaprettyprinter",
+    "want",
+    "need",
+    "pretty",
+    "printer"
+   ],
+   "blobOid": "85b09ccadea8ddbc261fe19d098eeddadc3ebd89",
+   "snippet": [
+    "import spoon.reflect.declaration.CtElement;",
+    "import spoon.reflect.declaration.CtExecutable;",
+    "import spoon.reflect.declaration.CtType;",
+    "import spoon.reflect.visitor.DefaultImportComparator;",
+    "import spoon.reflect.visitor.DefaultJavaPrettyPrinter;",
+    "import spoon.reflect.visitor.ForceFullyQualifiedProcessor;",
+    "import spoon.reflect.visitor.ForceImportProcessor;",
+    "import spoon.reflect.visitor.ImportCleaner;",
+    "import spoon.reflect.visitor.ImportConflictDetector;",
+    "import spoon.reflect.visitor.PrettyPrinter;",
+    "import spoon.support.compiler.FileSystemFolder;",
+    "import spoon.support.compiler.SpoonProgress;",
+    "import spoon.support.modelobs.EmptyModelChangeListener;",
+    "import spoon.support.modelobs.FineModelChangeListener;",
+    "",
+    "import java.io.File;",
+    "import java.io.IOException;",
+    "import java.io.Serializable;",
+    "import java.net.MalformedURLException;",
+    "import java.net.URISyntaxException;",
+    "import java.net.URL;",
+    "import java.net.URLClassLoader;",
+    "import java.net.URLDecoder;",
+    "import java.nio.charset.Charset;"
+   ]
+  },
+  {
+   "path": "src/main/java/spoon/support/sniper/internal/SourceFragmentContextNormal.java",
+   "startLine": 7,
+   "endLine": 30,
+   "terms": [
+    "formatting",
+    "defaultjavaprettyprinter",
+    "pretty",
+    "printer",
+    "default",
+    "code"
+   ],
+   "blobOid": "777edd3f1197934b9696c1c0ad2de05f7d2e348c",
+   "snippet": [
+    " */",
+    "package spoon.support.sniper.internal;",
+    "",
+    "import spoon.reflect.declaration.CtElement;",
+    "import spoon.reflect.visitor.DefaultJavaPrettyPrinter;",
+    "",
+    "/**",
+    " * Knows how to print modified {@link CtElement} by the way that origin formatting is kept as much as possible.",
+    " * There are two streams of source fragments",
+    " * 1) stream of origin source fragments",
+    " * 2) stream of tokens produced by {@link DefaultJavaPrettyPrinter} in spaces between printing of child {@link CtElement}s",
+    " *",
+    " * Note: some fragments are optional and some are mandatory. For example:",
+    " * &lt;T&gt; void method(T p);",
+    " * and after remove of type parameter and method parameter....",
+    " * void method();",
+    " * The type parameter brackets were removed, while parameter brackets are kept.",
+    " * Only DJPP knows whether it has to be displayed or not. So algorithm is like this:",
+    " * <ul>",
+    " * <li> print origin source token only after this token is printed by DJPP",
+    " * <li> if DJPP doesn't prints some token then the same token must be ignored in origin source code too",
+    " * </ul>",
+    " *",
+    " * Handling of spaces before and after tokens:"
+   ]
+  }
+ ]
+}

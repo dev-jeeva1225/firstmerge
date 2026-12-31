@@ -1,0 +1,120 @@
+{
+ "schemaVersion": 1,
+ "kind": "keyword",
+ "repo": "apache/hertzbeat",
+ "issue": 698,
+ "title": "[Question] Add monitoring grouping function",
+ "commitSha": "7a34caefc4991ed4f2b6f167266b9fda84677c95",
+ "createdAt": "2026-12-31T17:10:53.188887Z",
+ "files": [
+  {
+   "path": "hertzbeat-collector/hertzbeat-collector-basic/src/main/java/org/apache/hertzbeat/collector/collect/dns/DnsCollectImpl.java",
+   "startLine": 128,
+   "endLine": 151,
+   "terms": [
+    "question",
+    "monitoring",
+    "add"
+   ],
+   "blobOid": "9c5d897d20283102bb7153730582fa0a8992a64b",
+   "snippet": [
+    "            // add header columns",
+    "            Map<String, String> headerInfo = dnsResolveResult.getHeaderInfo();",
+    "            metrics.getAliasFields().forEach(field -> valueRowBuilder.addColumn(headerInfo.getOrDefault(field, CommonConstants.NULL_VALUE)));",
+    "        } else {",
+    "            // add question/answer/authority/additional columns",
+    "            List<String> currentMetricsResolveResultList = dnsResolveResult.getList(metrics.getName());",
+    "            for (int index = 0; index < metrics.getAliasFields().size(); index++) {",
+    "                valueRowBuilder.addColumn(index >= currentMetricsResolveResultList.size()",
+    "                        ? CommonConstants.NULL_VALUE",
+    "                        : currentMetricsResolveResultList.get(index));",
+    "            }",
+    "        }",
+    "",
+    "        builder.addValueRow(valueRowBuilder.build());",
+    "    }",
+    "",
+    "    @Override",
+    "    public String supportProtocol() {",
+    "        return DispatchConstants.PROTOCOL_DNS;",
+    "    }",
+    "",
+    "    private boolean checkDnsProtocolFailed(DnsProtocol dnsProtocol) {",
+    "        return Objects.isNull(dnsProtocol) || dnsProtocol.isInvalid();",
+    "    }"
+   ]
+  },
+  {
+   "path": "web-app/src/features/explore/components/metric-ask-dialog.tsx",
+   "startLine": 25,
+   "endLine": 48,
+   "terms": [
+    "question",
+    "grouping"
+   ],
+   "blobOid": "88af3dcf04f05016f4d45c76b83707c7fe2ce9e2",
+   "snippet": [
+    "export type MetricAskProps = {",
+    "  requestProposal: (",
+    "    scope: MetricAskScope,",
+    "    row: MetricQueryRow,",
+    "    question: string,",
+    "    signal: AbortSignal",
+    "  ) => Promise<MetricAskResult>;",
+    "  identity: string;",
+    "  scope: MetricAskScope;",
+    "  row: MetricQueryRow;",
+    "  plan: MetricPlan;",
+    "  onChange: (value: MetricPlan) => void;",
+    "};",
+    "type Review = { identity: string; result: MetricAskResult | { state: 'pending' | 'failed' } };",
+    "",
+    "function useQuestionReview({ scope, row, plan, identity: principal, requestProposal }: MetricAskProps) {",
+    "  const [question, setQuestion] = useState('');",
+    "  const [review, setReview] = useState<Review>();",
+    "  const pending = useRef<AbortController | null>(null);",
+    "  useEffect(() => () => pending.current?.abort(), []);",
+    "  const identity = JSON.stringify([scope, row, principal]);",
+    "  const result = review?.identity === identity ? review.result : undefined;",
+    "  const next =",
+    "    result?.state === 'ready' ? applyMetricAsk(plan, row.refId, result.row, metricAskLocks(scope)) : undefined;"
+   ]
+  },
+  {
+   "path": "web-app/src/features/explore/components/explore-log-measure-selector.tsx",
+   "startLine": 15,
+   "endLine": 38,
+   "terms": [
+    "question",
+    "grouping"
+   ],
+   "blobOid": "17e13818ef1b8277493fa4471d60e9b251416449",
+   "snippet": [
+    " * limitations under the License.",
+    " */",
+    "",
+    "import { Select, Tooltip, type RefSelectProps } from 'antd';",
+    "import { QuestionCircleOutlined } from '@ant-design/icons';",
+    "import type { TFunction } from 'i18next';",
+    "import type { Ref } from 'react';",
+    "import type { LogFacetField } from '../model/explore-log-facets';",
+    "import { LOG_MEASURE_FUNCTIONS, isLogPercentile, sameLogMeasure, type LogMeasure } from '@/platform/perses';",
+    "import { logGroupingFieldLabel } from '../model/explore-log-grouping';",
+    "type Props = {",
+    "  measure: LogMeasure | undefined;",
+    "  fields: LogFacetField[];",
+    "  extraFields?: string[] | undefined;",
+    "  allowCount?: boolean;",
+    "  excludedMeasures?: LogMeasure[];",
+    "  onChange: (measure: LogMeasure | undefined) => void;",
+    "  fieldRef?: Ref<RefSelectProps> | undefined;",
+    "  t: TFunction;",
+    "};",
+    "export function LogMeasureSelector({",
+    "  measure,",
+    "  fields,",
+    "  extraFields = [],"
+   ]
+  }
+ ]
+}

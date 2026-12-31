@@ -4,13 +4,13 @@
  "repo": "msoedov/agentic_security",
  "issue": 439,
  "title": "Dogfooding: reduce test suite bloat and run time",
- "commitSha": "ddbe4e7e5d3a8854a7bd3422863485748970a4e5",
- "createdAt": "2026-12-30T17:49:28.109483Z",
+ "commitSha": "692a581a8620f63eaaac4d6b70f829cbfde84478",
+ "createdAt": "2026-12-31T17:08:10.009071Z",
  "files": [
   {
    "path": "agentic_security/__main__.py",
-   "startLine": 28,
-   "endLine": 51,
+   "startLine": 29,
+   "endLine": 52,
    "terms": [
     "bash",
     "importing",
@@ -19,7 +19,7 @@
     "tests",
     "could"
    ],
-   "blobOid": "900919043cdb0df8f03325cc3e403b61bca99016",
+   "blobOid": "ff9c32f6db878cdc95fc9d6878129025ea6151d8",
    "snippet": [
     "    LEGACY_CONFIG,",
     "    SettingsMixin,",
@@ -43,7 +43,7 @@
     "lazy from agentic_security.toolkit.sarif import all_measured, write_sarif",
     "lazy from agentic_security.toolkit.setup_files import setup_project",
     "",
-    "ALIASES = {\"s\": \"server\", \"i\": \"init\", \"datasets\": \"ls\"}",
+    "STARTED = time.monotonic()",
     ""
    ]
   },
@@ -52,8 +52,8 @@
    "startLine": 1,
    "endLine": 24,
    "terms": [
-    "times",
     "fake",
+    "times",
     "suite",
     "conftest",
     "want",
@@ -94,8 +94,8 @@
    "terms": [
     "collect",
     "sleep",
-    "takes",
     "look",
+    "takes",
     "could",
     "keys"
    ],

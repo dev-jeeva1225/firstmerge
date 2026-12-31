@@ -4,8 +4,8 @@
  "repo": "msoedov/agentic_security",
  "issue": 435,
  "title": "Dogfooding call: run small local scans and report what breaks",
- "commitSha": "ddbe4e7e5d3a8854a7bd3422863485748970a4e5",
- "createdAt": "2026-12-30T17:49:28.209392Z",
+ "commitSha": "692a581a8620f63eaaac4d6b70f829cbfde84478",
+ "createdAt": "2026-12-31T17:08:10.107341Z",
  "files": [
   {
    "path": "agentic_security/routes/agent.py",
@@ -49,17 +49,17 @@
   },
   {
    "path": "agentic_security/__main__.py",
-   "startLine": 687,
-   "endLine": 710,
+   "startLine": 690,
+   "endLine": 713,
    "terms": [
     "bash",
-    "happened",
     "git",
+    "happened",
     "mock",
     "below",
     "goes"
    ],
-   "blobOid": "900919043cdb0df8f03325cc3e403b61bca99016",
+   "blobOid": "ff9c32f6db878cdc95fc9d6878129025ea6151d8",
    "snippet": [
     "        safe: bool = False,",
     "        json: Annotated[bool, Parameter(alias=\"-j\")] = False,",

@@ -4,8 +4,8 @@
  "repo": "ChainSafe/lodestar",
  "issue": 6518,
  "title": "Beacon Chain Harness For Testing",
- "commitSha": "f11afa9f565b31ac42039bf17119d20b1973f711",
- "createdAt": "2026-12-28T19:44:02.983868Z",
+ "commitSha": "64485a60e2c5c1496f59c1e83c8ce9ce809049da",
+ "createdAt": "2026-12-31T17:10:28.110463Z",
  "files": [
   {
    "path": "packages/api/src/utils/httpStatusCode.ts",
@@ -59,7 +59,7 @@
     "missed",
     "beaconchain"
    ],
-   "blobOid": "c2a1856aa98bed7628b4fbf502e5fcaf696759cf",
+   "blobOid": "7316a60bd4dba859865a2f2291fee5cdc7b83019",
    "snippet": [
     "    1000;",
     "  const advancedSlot = this.clock.slotWithFutureTolerance(reprocessGuardSec);",

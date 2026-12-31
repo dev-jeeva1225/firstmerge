@@ -4,13 +4,13 @@
  "repo": "msoedov/agentic_security",
  "issue": 442,
  "title": "Dogfood server --safe mode",
- "commitSha": "ddbe4e7e5d3a8854a7bd3422863485748970a4e5",
- "createdAt": "2026-12-30T17:49:27.412483Z",
+ "commitSha": "692a581a8620f63eaaac4d6b70f829cbfde84478",
+ "createdAt": "2026-12-31T17:08:09.718033Z",
  "files": [
   {
    "path": "agentic_security/__main__.py",
-   "startLine": 29,
-   "endLine": 52,
+   "startLine": 21,
+   "endLine": 44,
    "terms": [
     "banner",
     "confirm",
@@ -19,8 +19,17 @@
     "allowed",
     "loopback"
    ],
-   "blobOid": "900919043cdb0df8f03325cc3e403b61bca99016",
+   "blobOid": "ff9c32f6db878cdc95fc9d6878129025ea6151d8",
    "snippet": [
+    "lazy import datasets as hf_datasets",
+    "lazy import uvicorn",
+    "lazy from setproctitle import setproctitle",
+    "",
+    "lazy from agentic_security import safe_mode, scan_progress",
+    "lazy from agentic_security.app import app",
+    "lazy from agentic_security.config import (",
+    "    CONFIG,",
+    "    LEGACY_CONFIG,",
     "    SettingsMixin,",
     "    get_config,",
     ")",
@@ -35,16 +44,7 @@
     "lazy from agentic_security.poisoned_resource.pages import bomb_bytes, served_resources",
     "lazy from agentic_security.poisoned_resource.routes import LOGS_PATH",
     "lazy from agentic_security.poisoned_resource.store import resource_store",
-    "lazy from agentic_security.primitives import Settings",
-    "lazy from agentic_security.toolkit import catalog",
-    "lazy from agentic_security.toolkit import decisions as decision_tests",
-    "lazy from agentic_security.toolkit import scan as toolkit",
-    "lazy from agentic_security.toolkit.sarif import all_measured, write_sarif",
-    "lazy from agentic_security.toolkit.setup_files import setup_project",
-    "",
-    "ALIASES = {\"s\": \"server\", \"i\": \"init\", \"datasets\": \"ls\"}",
-    "",
-    "HELP = \"\"\"\\"
+    "lazy from agentic_security.primitives import Settings"
    ]
   },
   {
@@ -55,9 +55,9 @@
     "ctype",
     "lc",
     "telemetry",
-    "term",
     "tmpdir",
-    "lang"
+    "lang",
+    "term"
    ],
    "blobOid": "a52365a9f21b80b41d48fbbfdbe22b9a3df3bce9",
    "snippet": [
@@ -97,7 +97,7 @@
     "garak",
     "environment",
     "inspect",
-    "network"
+    "real"
    ],
    "blobOid": "20a56a30cb9db5550302cbf6fe49a0fdce6ff918",
    "snippet": [

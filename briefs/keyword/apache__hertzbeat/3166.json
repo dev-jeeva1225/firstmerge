@@ -1,0 +1,121 @@
+{
+ "schemaVersion": 1,
+ "kind": "keyword",
+ "repo": "apache/hertzbeat",
+ "issue": 3166,
+ "title": "[Task] <Help Doc For Some HertzBeat Functions>",
+ "commitSha": "7a34caefc4991ed4f2b6f167266b9fda84677c95",
+ "createdAt": "2026-12-31T17:10:47.335359Z",
+ "files": [
+  {
+   "path": "hertzbeat-common-core/src/main/java/org/apache/hertzbeat/common/constants/CommonConstants.java",
+   "startLine": 42,
+   "endLine": 65,
+   "terms": [
+    "alarms",
+    "need",
+    "periodic",
+    "silence",
+    "monitoring",
+    "inhibit"
+   ],
+   "blobOid": "0a283befc74a07719521f6d3cd8636ff534258d4",
+   "snippet": [
+    "     */",
+    "    byte DETECT_FAILED_CODE = 0x02;",
+    "",
+    "    /**",
+    "     * Response status code: monitoring does not exist",
+    "     */",
+    "    byte MONITOR_NOT_EXIST_CODE = 0x03;",
+    "",
+    "    /**",
+    "     * Response Status Code: Monitor Service Conflict",
+    "     */",
+    "    byte MONITOR_CONFLICT_CODE = 0x04;",
+    "",
+    "    /**",
+    "     * Response status code: Incorrect login account password",
+    "     */",
+    "    byte LOGIN_FAILED_CODE = 0x05;",
+    "",
+    "    /** Monitoring status 0: Paused. */",
+    "    byte MONITOR_PAUSED_CODE = 0x00;",
+    "",
+    "    /** Monitoring status 1: Up. */",
+    "    byte MONITOR_UP_CODE = 0x01;",
+    ""
+   ]
+  },
+  {
+   "path": "hertzbeat-manager/src/main/java/org/apache/hertzbeat/manager/config/SwaggerConfig.java",
+   "startLine": 75,
+   "endLine": 88,
+   "terms": [
+    "welcome",
+    "documentation",
+    "docs",
+    "doc",
+    "github",
+    "real"
+   ],
+   "blobOid": "2ea060bf597706512f5787e6a616e7dae89f0b3d",
+   "snippet": [
+    "                        .contact(new Contact().name(\"tom\").url(\"https://github.com/tomsun28\").email(\"tomsun28@outlook.com\"))",
+    "                        .version(\"v1.0\")",
+    "                        .license(new License().name(\"Apache 2.0\").url(\"https://www.apache.org/licenses/LICENSE-2.0\")))",
+    "                .externalDocs(new ExternalDocumentation()",
+    "                        .description(\"HertzBeat Docs\").url(\"https://hertzbeat.apache.org/docs/\"))",
+    "                .addSecurityItem(new SecurityRequirement().addList(SECURITY_SCHEME_NAME))",
+    "                .components(new Components().addSecuritySchemes(SECURITY_SCHEME_NAME,",
+    "                        new SecurityScheme()",
+    "                                .name(SECURITY_SCHEME_NAME)",
+    "                                .type(SecurityScheme.Type.HTTP)",
+    "                                .scheme(\"Bearer\")",
+    "                                .bearerFormat(\"JWT\")));",
+    "    }",
+    "}"
+   ]
+  },
+  {
+   "path": "hertzbeat-ai/src/main/java/org/apache/hertzbeat/ai/tools/impl/MonitorToolsImpl.java",
+   "startLine": 461,
+   "endLine": 484,
+   "terms": [
+    "currently",
+    "zh",
+    "please",
+    "cn",
+    "here",
+    "monitoring"
+   ],
+   "blobOid": "6a1dfd1ab04b12500a66a67d506b175137e68ba8",
+   "snippet": [
+    "    }",
+    "",
+    "    @Override",
+    "    @Tool(name = \"list_monitor_types\", description = \"\"\"",
+    "            HertzBeat: List all available monitor types that can be added to HertzBeat.",
+    "            This tool shows all supported monitor types with their display names.",
+    "            Use this to see what types of monitors you can create with the add_monitor tool.",
+    "            \"\"\")",
+    "    public String listMonitorTypes(",
+    "            @ToolParam(description = \"Language code for localized names (en-US, zh-CN, etc.). Default: en-US\", required = false) String language) {",
+    "",
+    "        try {",
+    "            log.info(\"Listing available monitor types for language: {}\", language);",
+    "            SubjectSum subjectSum = McpContextHolder.getSubject();",
+    "            log.debug(\"Current subject in list_monitor_types tool: {}\", subjectSum);",
+    "",
+    "            // Set default language if not provided",
+    "            if (language == null || language.trim().isEmpty()) {",
+    "                language = \"en-US\";",
+    "            }",
+    "",
+    "            // Get available monitor types from app service",
+    "            Map<String, String> monitorTypes = appService.getI18nApps(language);",
+    ""
+   ]
+  }
+ ]
+}

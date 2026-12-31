@@ -1,0 +1,123 @@
+{
+ "schemaVersion": 1,
+ "kind": "keyword",
+ "repo": "stumpy-dev/stumpy",
+ "issue": 959,
+ "title": "Improving Multi-processor Performance",
+ "commitSha": "00c8bdc01ddb1bc3e27f63e96fc86a5c8d971ddd",
+ "createdAt": "2026-12-31T17:12:27.868702Z",
+ "files": [
+  {
+   "path": "docs/conf.py",
+   "startLine": 230,
+   "endLine": 245,
+   "terms": [
+    "la",
+    "looking",
+    "en",
+    "com",
+    "text",
+    "into"
+   ],
+   "blobOid": "d9d53a0aea14ffa5925039b0d01487a166707aa3",
+   "snippet": [
+    "",
+    "# Example configuration for intersphinx: refer to the Python standard library.",
+    "intersphinx_mapping = {\"python\": (\"https://docs.python.org/3\", None)}",
+    "",
+    "# Napoleon settings (see https://www.sphinx-doc.org/en/master/usage/extensions/napoleon.html#configuration)  # noqa: E501",
+    "napoleon_numpy_docstring = True",
+    "",
+    "myst_enable_extensions = [",
+    "    \"colon_fence\",",
+    "    \"amsmath\",",
+    "    \"dollarmath\",",
+    "    \"tasklist\",",
+    "]",
+    "",
+    "# Notebook cell execution timeout; defaults to 30.",
+    "nb_execution_timeout = -1"
+   ]
+  },
+  {
+   "path": "versions.py",
+   "startLine": 28,
+   "endLine": 51,
+   "terms": [
+    "parts",
+    "en",
+    "com",
+    "text",
+    "org",
+    "some"
+   ],
+   "blobOid": "fd46ff1e5eb7a8e0c20af1e5f1234d6b2d0befdb",
+   "snippet": [
+    "    today = today.normalize()",
+    "",
+    "    python_versions = (",
+    "        pd.read_json(",
+    "            \"https://peps.python.org/api/release-cycle.json\",",
+    "            orient=\"index\",",
+    "            convert_axes=False,",
+    "        )",
+    "        .rename(columns={\"branch\": \"Branch\"})",
+    "        .pipe(",
+    "            lambda df: df.assign(",
+    "                end_of_life=pd.to_datetime(df.end_of_life, format=\"mixed\")",
+    "            )",
+    "        )",
+    "        .query(\"end_of_life >= @today\")",
+    "        .query('Branch != \"main\"')",
+    "        .dropna()",
+    "        .Branch.to_list()",
+    "    )",
+    "    return python_versions",
+    "",
+    "",
+    "def get_all_python_versions_in_range(start, stop):",
+    "    \"\"\""
+   ]
+  },
+  {
+   "path": "stumpy/mstump.py",
+   "startLine": 113,
+   "endLine": 136,
+   "terms": [
+    "cache",
+    "additionally",
+    "multi",
+    "some",
+    "algorithm",
+    "parameter"
+   ],
+   "blobOid": "a01b320ebe61243ebfd9fe2f54be4d660414b0b7",
+   "snippet": [
+    "",
+    "    Parameters",
+    "    ----------",
+    "    T : numpy.ndarray",
+    "        The time series or sequence for which the multi-dimensional matrix profile,",
+    "        multi-dimensional matrix profile indices were computed.",
+    "",
+    "    m : int",
+    "        Window size.",
+    "",
+    "    subseq_idx : int",
+    "        The subsequence index in ``T``.",
+    "",
+    "    nn_idx : int",
+    "        The nearest neighbor index in ``T``.",
+    "",
+    "    k : int",
+    "        The subset number of dimensions out of ``D = T.shape[0]``-dimensions to return",
+    "        the subspace for. Note that zero-based indexing is used.",
+    "",
+    "    include : numpy.ndarray, default None",
+    "        A list of (zero-based) indices corresponding to the dimensions in ``T`` that",
+    "        must be included in the constrained multidimensional motif search.",
+    "        For more information, see Section IV D in:"
+   ]
+  }
+ ]
+}

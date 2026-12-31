@@ -4,8 +4,8 @@
  "repo": "study8677/repobrain",
  "issue": 467,
  "title": "Preserve test-location suggestions for BOM-prefixed Python test files",
- "commitSha": "5bd0ef47d404c6105da0303a9326d51b2ea013ca",
- "createdAt": "2026-12-31T07:10:42.391086Z",
+ "commitSha": "a504f8164f699c5dff0ff8347d5922be324165e0",
+ "createdAt": "2026-12-31T17:08:11.475447Z",
  "files": [
   {
    "path": "engine/repobrain_engine/hub/mcp_server.py",
@@ -19,7 +19,7 @@
     "relevant",
     "separate"
    ],
-   "blobOid": "209eb6734e2ebf25fccb9b8cd5844b6ac4279455",
+   "blobOid": "f07cb0b305632bbfe429b6b546a5c367e79dfd2a",
    "snippet": [
     "refresh through `ask_project` and `refresh_project`. In --project mode",
     "only the read-only evidence tool is exposed.",
@@ -49,22 +49,22 @@
   },
   {
    "path": "engine/repobrain_engine/hub/failure_signals.py",
-   "startLine": 72,
-   "endLine": 95,
+   "startLine": 80,
+   "endLine": 103,
    "terms": [
     "suggestion",
     "standalone",
     "fix",
     "blob",
     "github",
-    "plain"
+    "pair"
    ],
-   "blobOid": "3c67bb76a507278863f73f4b5199e99d33bf9cd1",
+   "blobOid": "4ef53d2e15fa68b7355fb79b714faf2de5fea311",
    "snippet": [
-    "    if not test_id:",
-    "        raise ValueError(\"Missing failing test id.\")",
-    "    base_fingerprint = _digest(test_id, error, file, _summary(reason))[:24]",
-    "    fingerprint = _digest(test_id, error, file, _summary(reason), status)[:24] if status else base_fingerprint",
+    "    identity = (runner, context, test_id) if context else test_id",
+    "    if context:",
+    "        base_fingerprint = _digest(identity, error, file, _summary(reason))[:24]",
+    "    fingerprint = _digest(identity, error, file, _summary(reason), status)[:24] if status else base_fingerprint",
     "    row = {\"source_kind\": \"test_failure\", \"runner\": runner, \"test_id\": test_id, \"file\": file, \"line\": line,",
     "           \"error_type\": error, \"failure_fingerprint\": fingerprint}",
     "    if status and include_legacy:",
@@ -72,34 +72,34 @@
     "    return row",
     "",
     "",
-    "def parse_junit_xml(report: str) -> list[Row]:",
-    "    \"\"\"Read only failures/errors, ignoring system output, skipped and passing cases.\"\"\"",
-    "    if re.search(r\"<!DOCTYPE|<!ENTITY\", _bounded(report), re.IGNORECASE):",
-    "        raise ValueError(\"DTD and entity declarations aren't supported in JUnit.\")",
-    "    try:",
-    "        root = ET.fromstring(report)",
-    "    except ET.ParseError as exc:",
-    "        raise ValueError(f\"Malformed JUnit XML: {exc}\") from exc",
-    "    if root.tag.split(\"}\")[-1] not in {\"testsuite\", \"testsuites\"}:",
-    "        raise ValueError(\"Expected JUnit test suite.\")",
-    "    rows = []",
-    "    for case in root.iter():",
-    "        if case.tag.split(\"}\")[-1] != \"testcase\":"
+    "def _junit_failures(report: str) -> Iterable[tuple[ET.Element, ET.Element]]:",
+    "    # Snapshot the totals at each suite boundary so nested cases count once per ancestor.",
+    "    totals = {\"failures\": 0, \"errors\": 0}",
+    "    suites = []",
+    "    for event, node in ET.iterparse(StringIO(report), events=(\"start\", \"end\")):",
+    "        tag = node.tag.split(\"}\")[-1]",
+    "        if tag in {\"testsuite\", \"testsuites\"}:",
+    "            if event == \"start\":",
+    "                suites.append(totals.copy())",
+    "                continue",
+    "            for field, before in suites.pop().items():",
+    "                declared = node.get(field)",
+    "                found = totals[field] - before"
    ]
   },
   {
    "path": "engine/repobrain_engine/hub/context_index.py",
-   "startLine": 103,
-   "endLine": 126,
+   "startLine": 112,
+   "endLine": 135,
    "terms": [
     "background",
+    "bom",
     "others",
     "blob",
     "locations",
-    "location",
-    "256"
+    "location"
    ],
-   "blobOid": "6845d450cb46b6a485c2cf208929227f6c979bc8",
+   "blobOid": "1c0de394c17247588a0b803289889eb8306b01c3",
    "snippet": [
     "",
     "def build_context_index(",

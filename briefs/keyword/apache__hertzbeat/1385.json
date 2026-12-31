@@ -1,0 +1,120 @@
+{
+ "schemaVersion": 1,
+ "kind": "keyword",
+ "repo": "apache/hertzbeat",
+ "issue": 1385,
+ "title": "[Task] Supports public cloud asset service expiration time and financial balance monitoring",
+ "commitSha": "7a34caefc4991ed4f2b6f167266b9fda84677c95",
+ "createdAt": "2026-12-31T17:11:16.826920Z",
+ "files": [
+  {
+   "path": "hertzbeat-alerter/src/main/java/org/apache/hertzbeat/alert/service/impl/TencentExternAlertService.java",
+   "startLine": 57,
+   "endLine": 80,
+   "terms": [
+    "tencentcloud",
+    "tencent",
+    "cloud",
+    "service",
+    "time"
+   ],
+   "blobOid": "c2ace9aad18d5ebfc9552dfe6fb9f3205c1affc6",
+   "snippet": [
+    "        return \"tencent\";",
+    "    }",
+    "",
+    "    /**",
+    "     * Converter: TencentCloud alert to SingleAlert",
+    "     */",
+    "    public static class TencentCloudAlertConverter {",
+    "",
+    "        /**",
+    "         * Metric alert content template",
+    "         */",
+    "        private final String metricTemplate = \"Tencent Cloud Metric Alert: {metricShowName} {calcType} {calcValue}{calcUnit}, Current: {currentValue}{unit}\";",
+    "",
+    "        /**",
+    "         * Event alert content template",
+    "         */",
+    "        private final String eventTemplate = \"Tencent Cloud Event Alert: {productShowName} - {eventShowName}\";",
+    "",
+    "",
+    "        /**",
+    "         * Convert TencentCloud alert to SingleAlert",
+    "         */",
+    "        public SingleAlert convert(TencentCloudExternAlert tencentAlert) {",
+    "            // Building basic information"
+   ]
+  },
+  {
+   "path": "hertzbeat-common-core/src/main/java/org/apache/hertzbeat/common/constants/SmsConstants.java",
+   "startLine": 20,
+   "endLine": 38,
+   "terms": [
+    "aws",
+    "tencent",
+    "cloud"
+   ],
+   "blobOid": "be7cf4eedf3d8814ee3dd67f6cdfc7f979a013ad",
+   "snippet": [
+    "/**",
+    " * SMS provider constants",
+    " */",
+    "public interface SmsConstants {",
+    "    // Tencent cloud SMS",
+    "    String TENCENT = \"tencent\";",
+    "",
+    "    // Alibaba Cloud SMS",
+    "    String ALIBABA = \"alibaba\";",
+    "",
+    "    // Smslocal SMS",
+    "    String SMSLOCAL = \"smslocal\";",
+    "",
+    "    // Aws cloud SMS",
+    "    String AWS = \"aws\";",
+    "",
+    "    // Twilio SMS",
+    "    String TWILIO = \"twilio\";",
+    "}"
+   ]
+  },
+  {
+   "path": "hertzbeat-common-core/src/main/java/org/apache/hertzbeat/common/entity/dto/sms/SmsConfig.java",
+   "startLine": 41,
+   "endLine": 64,
+   "terms": [
+    "aws",
+    "tencent",
+    "cloud",
+    "service"
+   ],
+   "blobOid": "2027147f0d7b6b09bccf751ed8519d57ec9f9621",
+   "snippet": [
+    "    @NotBlank(message = \"Type cannot be empty\")",
+    "    private String type;",
+    "",
+    "    /**",
+    "     * Tencent cloud SMS configuration",
+    "     */",
+    "    private TencentSmsProperties tencent;",
+    "",
+    "    /**",
+    "     * Aliyun SMS configuration",
+    "     */",
+    "    private AlibabaSmsProperties alibaba;",
+    "",
+    "    /**",
+    "     * Aws configuration",
+    "     */",
+    "    private AwsSmsProperties aws;",
+    "",
+    "    /**",
+    "     * Twilio SMS configuration",
+    "     */",
+    "    private TwilioSmsProperties twilio;",
+    "",
+    "    /**"
+   ]
+  }
+ ]
+}

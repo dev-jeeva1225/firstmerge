@@ -1,0 +1,121 @@
+{
+ "schemaVersion": 1,
+ "kind": "keyword",
+ "repo": "commons-app/apps-android-commons",
+ "issue": 7729,
+ "title": "Fix Detekt MagicNumber findings: app core, settings and tables (24 entries)",
+ "commitSha": "ddcfd112e30dd5db012a87d8fc8be613d8571ebb",
+ "createdAt": "2026-12-31T17:08:09.014675Z",
+ "files": [
+  {
+   "path": "app/src/main/java/fr/free/nrw/commons/CommonsApplication.kt",
+   "startLine": 26,
+   "endLine": 49,
+   "terms": [
+    "comment",
+    "tables",
+    "recentlanguagestable",
+    "recentsearchestable",
+    "violation",
+    "debug"
+   ],
+   "blobOid": "c4a10243fb36a07b8b064b3bea3bf2777f0c3ac3",
+   "snippet": [
+    "import fr.free.nrw.commons.concurrency.ThreadPoolService",
+    "import fr.free.nrw.commons.data.DBOpenHelper",
+    "import fr.free.nrw.commons.db.AppDatabase",
+    "import fr.free.nrw.commons.di.ApplicationlessInjection",
+    "import fr.free.nrw.commons.explore.recentsearches.RecentSearchesTable",
+    "import fr.free.nrw.commons.kvstore.BasicKvStore",
+    "import fr.free.nrw.commons.kvstore.JsonKvStore",
+    "import fr.free.nrw.commons.kvstore.PreferenceKeys",
+    "import fr.free.nrw.commons.kvstore.firstRun",
+    "import fr.free.nrw.commons.kvstore.hasUserManuallyRemovedLocation",
+    "import fr.free.nrw.commons.language.AppLanguageLookUpTable",
+    "import fr.free.nrw.commons.logging.CrashLoggingExceptionHandler",
+    "import fr.free.nrw.commons.logging.FileLoggingTree",
+    "import fr.free.nrw.commons.logging.LogUtils",
+    "import fr.free.nrw.commons.media.CustomOkHttpNetworkFetcher",
+    "import fr.free.nrw.commons.recentlanguages.RecentLanguagesTable",
+    "import fr.free.nrw.commons.settings.Prefs",
+    "import fr.free.nrw.commons.upload.FileUtils",
+    "import fr.free.nrw.commons.upload.worker.UploadWorker",
+    "import fr.free.nrw.commons.upload.worker.WorkRequestHelper",
+    "import fr.free.nrw.commons.utils.ConfigUtils.getVersionNameWithSha",
+    "import fr.free.nrw.commons.utils.ConfigUtils.isBetaFlavour",
+    "import fr.free.nrw.commons.wikidata.cookies.CommonsCookieJar",
+    "import io.reactivex.Completable"
+   ]
+  },
+  {
+   "path": "app/build.gradle.kts",
+   "startLine": 534,
+   "endLine": 557,
+   "terms": [
+    "analysis",
+    "detekt",
+    "baseline",
+    "signup",
+    "lines",
+    "debug"
+   ],
+   "blobOid": "5d5f4d4bc4e1a817a97b632f18308f64503d10e5",
+   "snippet": [
+    "    commandLine(adb, \"shell\", \"settings\", \"put\", \"global\", \"animator_duration_scale\", \"0\")",
+    "}",
+    "",
+    "project.gradle.taskGraph.whenReady {",
+    "    val connectedBetaDebugAndroidTest = tasks.named(\"connectedBetaDebugAndroidTest\")",
+    "    val connectedProdDebugAndroidTest = tasks.named(\"connectedProdDebugAndroidTest\")",
+    "",
+    "    connectedBetaDebugAndroidTest.configure {",
+    "        dependsOn(\"disableAnimations\")",
+    "    }",
+    "    connectedProdDebugAndroidTest.configure {",
+    "        dependsOn(\"disableAnimations\")",
+    "    }",
+    "}",
+    "",
+    "/**",
+    " * Reads a value from local.properties. Android Studio creates that file, but a fresh clone built",
+    " * from the command line does not have it, so a missing file gives null instead of failing the build.",
+    " */",
+    "fun getLocalProperty(name: String): String? {",
+    "    val propFile = rootProject.file(\"./local.properties\")",
+    "    if (!propFile.exists()) {",
+    "        return null",
+    "    }"
+   ]
+  },
+  {
+   "path": "app/src/main/java/fr/free/nrw/commons/di/NetworkingModule.kt",
+   "startLine": 356,
+   "endLine": 369,
+   "terms": [
+    "okhttpconnectionfactory",
+    "debug",
+    "networkingmodule",
+    "networking",
+    "wikisite",
+    "beta"
+   ],
+   "blobOid": "10143e4e9931ab3793dbc9ee3cc09a61794a08be",
+   "snippet": [
+    "            \"https://tools.wmflabs.org/commons-android-app/tool-commons-android-app\"",
+    "",
+    "        const val OK_HTTP_CACHE_SIZE: Long = (10 * 1024 * 1024).toLong()",
+    "",
+    "        private const val NAMED_WIKI_DATA_WIKI_SITE = \"wikidata-wikisite\"",
+    "        private const val NAMED_WIKI_PEDIA_WIKI_SITE = \"wikipedia-wikisite\"",
+    "",
+    "        const val NAMED_LANGUAGE_WIKI_PEDIA_WIKI_SITE: String = \"language-wikipedia-wikisite\"",
+    "",
+    "        const val NAMED_COMMONS_CSRF: String = \"commons-csrf\"",
+    "        const val NAMED_WIKI_CSRF: String = \"wiki-csrf\"",
+    "        const val NAMED_CAPTCHA_WHILE_APP_OPEN: String = \"captcha-while-app-open\"",
+    "    }",
+    "}"
+   ]
+  }
+ ]
+}

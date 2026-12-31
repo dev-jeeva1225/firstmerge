@@ -4,8 +4,8 @@
  "repo": "elastic/kibana",
  "issue": 138547,
  "title": "[Home] Disable sample data actions for non-privileged users",
- "commitSha": "85924c56ce9f01dd84bb5860c359ce9c98eb946a",
- "createdAt": "2026-12-29T04:09:34.961623Z",
+ "commitSha": "eafd30898661c9544bc86d40b9ce091f15018978",
+ "createdAt": "2026-12-31T17:10:00.407896Z",
  "files": [
   {
    "path": "x-pack/platform/plugins/shared/maps/server/plugin.ts",
@@ -83,7 +83,7 @@
     "web",
     "sets"
    ],
-   "blobOid": "96c136df9eb9bae07fabf5a28cf351e3969a7126",
+   "blobOid": "a5f12d7a0581e0b941d9c7a67c2179cfc7e73d03",
    "snippet": [
     "   * it before, and it takes `weightAfterDeploy` of them after.",
     "   */",

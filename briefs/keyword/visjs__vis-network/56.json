@@ -4,8 +4,8 @@
  "repo": "visjs/vis-network",
  "issue": 56,
  "title": "WebGL Renderer",
- "commitSha": "44836e292be88711b0ac0f2819509b6cf8746613",
- "createdAt": "2026-12-30T17:52:31.556737Z",
+ "commitSha": "e64d5ef758fe64216592b30e61d19c00654e19a4",
+ "createdAt": "2026-12-31T17:10:24.973385Z",
  "files": [
   {
    "path": "common-docs-files/js/tipuesearch.config.js",
@@ -89,8 +89,8 @@
   },
   {
    "path": "lib/network/dotparser.js",
-   "startLine": 744,
-   "endLine": 767,
+   "startLine": 763,
+   "endLine": 786,
    "terms": [
     "graphs",
     "www",
@@ -99,7 +99,7 @@
     "https",
     "more"
    ],
-   "blobOid": "f3d764da057aa07eff659476afade77433d5bcba",
+   "blobOid": "1ddf74a6859345d5c05e04d290d5bf260cdd6b94",
    "snippet": [
     " * Merge 'dir', 'arrowhead' and 'arrowtail' into a single 'arrows' attribute.",
     " * As explained in [1], 'dir' selects which arrows are drawn: 'arrowhead' only",

@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "generatedAt": "2026-12-31T07:12:19.129189Z",
+ "generatedAt": "2026-12-31T17:12:29.116278Z",
  "briefs": {
   "thu-ml/tianshou#1057": {
    "status": "ok",
@@ -494,37 +494,6 @@
     "web-console/src/druid-models/ingestion-spec/ingestion-spec.tsx": "2ada7a29a773a36f270659201a6c72cd1e1cd2c3"
    }
   },
-  "commons-app/apps-android-commons#7055": {
-   "status": "ok",
-   "promptVersion": "brief-1.1.0",
-   "commitSha": "f3ed4c11e9ca6c783922df5018cd7b24d1bb11b2",
-   "issueUpdatedAt": "2026-12-28T12:38:19Z",
-   "createdAt": "2026-12-29T03:43:20.823039Z",
-   "path": "commons-app__apps-android-commons/7055.json",
-   "reason": null,
-   "attempts": 0,
-   "blobs": {
-    "app/build.gradle.kts": "86ee0951f46eee5c725584bbffcb9c1d8b4cdb31",
-    "app/src/main/java/fr/free/nrw/commons/CommonsApplication.kt": "c4a10243fb36a07b8b064b3bea3bf2777f0c3ac3",
-    "app/src/main/java/fr/free/nrw/commons/utils/PermissionUtils.kt": "ef786e7c11ab25793e1eb2859fdf4074a4d2e407",
-    "app/src/main/java/fr/free/nrw/commons/upload/UploadClient.kt": "5665e88d51e7e880ee189b2890881acada13e1e6"
-   }
-  },
-  "commons-app/apps-android-commons#2872": {
-   "status": "ok",
-   "promptVersion": "brief-1.1.0",
-   "commitSha": "f3ed4c11e9ca6c783922df5018cd7b24d1bb11b2",
-   "issueUpdatedAt": "2026-12-13T23:27:26Z",
-   "createdAt": "2026-12-29T03:44:05.680077Z",
-   "path": "commons-app__apps-android-commons/2872.json",
-   "reason": null,
-   "attempts": 0,
-   "blobs": {
-    "app/src/main/java/fr/free/nrw/commons/nearby/presenter/NearbyParentFragmentPresenter.kt": "04a4e8d95ec30b2ed395111f33c09b7a471aae8c",
-    "app/src/main/java/fr/free/nrw/commons/explore/map/ExploreMapPresenter.kt": "9daf0a65b0a78336318022218e1352d8e450654f",
-    "app/src/main/java/fr/free/nrw/commons/nearby/NearbyController.java": "b7c30eb1724df4ff82a7863af80ad87ba9b0beba"
-   }
-  },
   "commons-app/apps-android-commons#4207": {
    "status": "ok",
    "promptVersion": "brief-1.1.0",
@@ -708,15 +677,16 @@
   "msoedov/agentic_security#743": {
    "status": "ok",
    "promptVersion": "brief-1.1.0",
-   "commitSha": "ddbe4e7e5d3a8854a7bd3422863485748970a4e5",
+   "commitSha": "692a581a8620f63eaaac4d6b70f829cbfde84478",
    "issueUpdatedAt": "2026-12-28T12:04:39Z",
-   "createdAt": "2026-12-30T17:47:32.477941Z",
+   "createdAt": "2026-12-31T17:02:34.107004Z",
    "path": "msoedov__agentic_security/743.json",
    "reason": null,
    "attempts": 0,
    "blobs": {
-    "agentic_security/toolkit/scan.py": "a53de46613d1c21635a2adc70614c3030c4fa085",
-    "agentic_security/routes/_specs.py": "ce6bc0733b6fe70b472cf876f149799747839eee",
+    "agentic_security/routes/_specs.py": "0fc7e5701f24ebef85a4b23be23052bd666ee30e",
+    "agentic_security/toolkit/scan.py": "616fc987e375ece48d4eb8a5ce6d26fbea4cef9f",
+    "agentic_security/toolkit/scans.py": "c50fa92bdf6e45cceb7a57e8dc76737ee6935c65",
     "agentic_security/routes/probe.py": "a38b51ddb271b0fc8585c2a207e37dc74cb3103c"
    }
   },
@@ -1062,21 +1032,6 @@
     "packages/core-ui/src/i18n.tsx": "1af61229bcbcfd0d236c638f674f64c051a00024"
    }
   },
-  "commons-app/apps-android-commons#6286": {
-   "status": "ok",
-   "promptVersion": "brief-1.1.0",
-   "commitSha": "6fd6c61479ab2245f0b1be74d5e2a82ab43c9252",
-   "issueUpdatedAt": "2026-12-30T10:41:09Z",
-   "createdAt": "2026-12-30T17:46:01.794902Z",
-   "path": "commons-app__apps-android-commons/6286.json",
-   "reason": null,
-   "attempts": 0,
-   "blobs": {
-    "app/src/main/java/fr/free/nrw/commons/nearby/model/NearbyResultItem.kt": "9e450e70bda2c533fafbc992d8b3a4dff38fedec",
-    "app/src/main/java/fr/free/nrw/commons/nearby/Place.java": "0dc0d67b1473aef2a4cd10f02f206659cc640be1",
-    "app/src/main/java/fr/free/nrw/commons/nearby/presenter/NearbyParentFragmentPresenter.kt": "04a4e8d95ec30b2ed395111f33c09b7a471aae8c"
-   }
-  },
   "dreamhunter2333/cloudflare_temp_email#983": {
    "status": "ok",
    "promptVersion": "brief-1.1.0",
@@ -1185,29 +1140,28 @@
   "commons-app/apps-android-commons#6380": {
    "status": "ok",
    "promptVersion": "brief-1.1.0",
-   "commitSha": "6fd6c61479ab2245f0b1be74d5e2a82ab43c9252",
+   "commitSha": "ddcfd112e30dd5db012a87d8fc8be613d8571ebb",
    "issueUpdatedAt": "2026-09-21T15:34:21Z",
-   "createdAt": "2026-12-30T22:48:17.388771Z",
+   "createdAt": "2026-12-31T17:01:02.381273Z",
    "path": "commons-app__apps-android-commons/6380.json",
    "reason": null,
    "attempts": 0,
    "blobs": {
-    "app/build.gradle.kts": "5d5f4d4bc4e1a817a97b632f18308f64503d10e5",
-    "app/src/main/java/fr/free/nrw/commons/nearby/fragments/NearbyParentFragment.kt": "9ca1905e7b8c4384cfd45ee6938791e4d7526f79",
-    "app/src/main/java/fr/free/nrw/commons/explore/map/ExploreMapViewportHelper.kt": "9eccebae7e33da69d9ea2fbdafce764e011429fa"
+    "app/src/main/java/fr/free/nrw/commons/nearby/fragments/NearbyParentFragment.kt": "85bd6485791ab70bd1542067acfbb71eeb26bb42"
    }
   },
   "commons-app/apps-android-commons#171": {
    "status": "ok",
    "promptVersion": "brief-1.1.0",
-   "commitSha": "6fd6c61479ab2245f0b1be74d5e2a82ab43c9252",
+   "commitSha": "ddcfd112e30dd5db012a87d8fc8be613d8571ebb",
    "issueUpdatedAt": "2025-11-07T01:14:51Z",
-   "createdAt": "2026-12-30T22:48:33.993039Z",
+   "createdAt": "2026-12-31T17:01:06.847250Z",
    "path": "commons-app__apps-android-commons/171.json",
    "reason": null,
    "attempts": 0,
    "blobs": {
-    "app/src/main/java/fr/free/nrw/commons/upload/worker/UploadErrors.kt": "ac72a9f27fd7ec4f6f573fb58d1bf291564c37fe"
+    "app/src/main/java/fr/free/nrw/commons/upload/worker/UploadErrors.kt": "b6d737f040c6efaa1221e930a5c6f89b6ae7839e",
+    "app/src/main/java/fr/free/nrw/commons/upload/conversion/ConversionWorker.kt": "96d70b4558596148944bfa5df07f0d96258a57a9"
    }
   },
   "commons-app/apps-android-commons#2852": {
@@ -1352,14 +1306,14 @@
    }
   },
   "commons-app/apps-android-commons#6276": {
-   "status": "ok",
+   "status": "failed",
    "promptVersion": "brief-1.1.0",
    "commitSha": "25535afa79944c017450b7abadb8258cad0745d4",
    "issueUpdatedAt": "2025-10-08T14:23:15Z",
-   "createdAt": "2026-12-31T07:06:06.668117Z",
+   "createdAt": "2026-12-31T17:01:52.200478Z",
    "path": "commons-app__apps-android-commons/6276.json",
-   "reason": null,
-   "attempts": 0,
+   "reason": "invalid: line 910 is past the end of app/src/main/java/fr/free/nrw/commons/explore/map/ExploreMapFragment.kt",
+   "attempts": 1,
    "blobs": {
     "app/src/main/java/fr/free/nrw/commons/explore/map/ExploreMapViewportHelper.kt": "9eccebae7e33da69d9ea2fbdafce764e011429fa",
     "app/src/main/java/fr/free/nrw/commons/explore/map/ExploreMapPresenter.kt": "9daf0a65b0a78336318022218e1352d8e450654f",
@@ -1449,6 +1403,143 @@
     "flaml/automl/model.py": "78ac589308281851285724b8686441d274ab8701",
     "flaml/automl/task/task.py": "87ff2a6f2477c720fe9298bdb1632eedc3afad16"
    }
+  },
+  "msoedov/agentic_security#438": {
+   "status": "ok",
+   "promptVersion": "brief-1.1.0",
+   "commitSha": "692a581a8620f63eaaac4d6b70f829cbfde84478",
+   "issueUpdatedAt": "2026-12-31T09:17:33Z",
+   "createdAt": "2026-12-31T17:03:19.355745Z",
+   "path": "msoedov__agentic_security/438.json",
+   "reason": null,
+   "attempts": 0,
+   "blobs": {
+    "agentic_security/__main__.py": "ff9c32f6db878cdc95fc9d6878129025ea6151d8",
+    "agentic_security/config.py": "94c40ca401ff62c5af16cc401724c52482e8706e"
+   }
+  },
+  "msoedov/agentic_security#750": {
+   "status": "ok",
+   "promptVersion": "brief-1.1.0",
+   "commitSha": "692a581a8620f63eaaac4d6b70f829cbfde84478",
+   "issueUpdatedAt": "2026-12-26T12:44:18Z",
+   "createdAt": "2026-12-31T17:04:01.824286Z",
+   "path": "msoedov__agentic_security/750.json",
+   "reason": null,
+   "attempts": 0,
+   "blobs": {
+    "agentic_security_harness/evals/record_baselines.py": "bc454c4f7907dc0ac207dc374f3092ac6145d13a"
+   }
+  },
+  "apache/druid#8583": {
+   "status": "ok",
+   "promptVersion": "brief-1.1.0",
+   "commitSha": "e6931a2892d0ac875041baecb96bef18b99647f1",
+   "issueUpdatedAt": "2026-12-10T13:21:31Z",
+   "createdAt": "2026-12-31T17:04:13.758161Z",
+   "path": "apache__druid/8583.json",
+   "reason": null,
+   "attempts": 0,
+   "blobs": {
+    "processing/src/main/java/org/apache/druid/data/input/impl/RegexReader.java": "5b6dbee4180909947ae9cfa8350996be5ad59922",
+    "processing/src/main/java/org/apache/druid/data/input/TextReader.java": "0ffcb646c1e77a3b7c9f32db55a7f5c56672b52d",
+    "processing/src/main/java/org/apache/druid/data/input/impl/CsvInputFormat.java": "dd097f3079ebb22dce4292c93afbbba4b5e89abc"
+   }
+  },
+  "meshery/meshery#8756": {
+   "status": "ok",
+   "promptVersion": "brief-1.1.0",
+   "commitSha": "8f37d522f12a295644bbb99ddef899a22aaa187d",
+   "issueUpdatedAt": "2026-12-27T09:33:35Z",
+   "createdAt": "2026-12-31T17:05:25.900887Z",
+   "path": "meshery__meshery/8756.json",
+   "reason": null,
+   "attempts": 0,
+   "blobs": {
+    "ui/components/designs/configurator/MeshModel/NodeIcon.tsx": "2c760eb33b70620cb626414e5b8416a99f503ab3",
+    "ui/components/extensions/installableExtensions.tsx": "1fbf78f397efcdeb5eada3a6c046bac781116e08"
+   }
+  },
+  "meshery/meshery#9220": {
+   "status": "ok",
+   "promptVersion": "brief-1.1.0",
+   "commitSha": "8f37d522f12a295644bbb99ddef899a22aaa187d",
+   "issueUpdatedAt": "2026-12-27T09:33:18Z",
+   "createdAt": "2026-12-31T17:06:01.432748Z",
+   "path": "meshery__meshery/9220.json",
+   "reason": null,
+   "attempts": 0,
+   "blobs": {
+    "ui/pages/extensions.tsx": "d00691ad6c72348d2caf3ca12d80141465c70f62",
+    "ui/components/layout/Navigator/Navigator.tsx": "5d2dda0fefaf60ae62de8b023baa15550c888084"
+   }
+  },
+  "meshery/meshery#9364": {
+   "status": "ok",
+   "promptVersion": "brief-1.1.0",
+   "commitSha": "8f37d522f12a295644bbb99ddef899a22aaa187d",
+   "issueUpdatedAt": "2026-12-27T09:33:00Z",
+   "createdAt": "2026-12-31T17:06:48.304538Z",
+   "path": "meshery__meshery/9364.json",
+   "reason": null,
+   "attempts": 0,
+   "blobs": {
+    "ui/utils/hooks/useNotification.tsx": "857195f1b24e2588738597b411df496164a1686e"
+   }
+  },
+  "Dpro-at/Girru#454": {
+   "status": "ok",
+   "promptVersion": "brief-1.1.0",
+   "commitSha": "c5e19d9aa218b42b1d1e7d60ba0f4a8f58397889",
+   "issueUpdatedAt": "2026-12-27T06:19:02Z",
+   "createdAt": "2026-12-31T17:07:07.969408Z",
+   "path": "Dpro-at__Girru/454.json",
+   "reason": null,
+   "attempts": 0,
+   "blobs": {
+    "scripts/i18n/check.cjs": "52fe2cfbb971e0752040881cb14f140b3da6b8ea",
+    "packages/core-ui/scripts/i18n-check.cjs": "e4eb4f9df43f471cc05b10ccc8a0694075533ef6"
+   }
+  },
+  "Dpro-at/Girru#453": {
+   "status": "ok",
+   "promptVersion": "brief-1.1.0",
+   "commitSha": "c5e19d9aa218b42b1d1e7d60ba0f4a8f58397889",
+   "issueUpdatedAt": "2026-12-27T06:19:00Z",
+   "createdAt": "2026-12-31T17:07:12.526053Z",
+   "path": "Dpro-at__Girru/453.json",
+   "reason": null,
+   "attempts": 0,
+   "blobs": {
+    "scripts/i18n/check.cjs": "52fe2cfbb971e0752040881cb14f140b3da6b8ea",
+    "scripts/i18n/agent-tasks.cjs": "e0ff1010f55e23fe0eb0cb41859e32489e0d9f13",
+    "packages/core-ui/src/i18n.tsx": "1af61229bcbcfd0d236c638f674f64c051a00024"
+   }
+  },
+  "microsoft/FLAML#355": {
+   "status": "failed",
+   "promptVersion": "brief-1.1.0",
+   "commitSha": "f1395741b240422da5792660051b4bac93113c03",
+   "issueUpdatedAt": "2021-12-23T22:34:12Z",
+   "createdAt": "2026-12-31T17:07:31.333938Z",
+   "path": null,
+   "reason": "invalid: cites lines it was not shown in flaml/default/estimator.py",
+   "attempts": 1,
+   "blobs": {}
+  },
+  "KusionStack/karpor#760": {
+   "status": "ok",
+   "promptVersion": "brief-1.1.0",
+   "commitSha": "6c022c7040944494f4bcc519fda734eb1187883d",
+   "issueUpdatedAt": "2025-07-23T04:14:30Z",
+   "createdAt": "2026-12-31T17:08:00.736486Z",
+   "path": "KusionStack__karpor/760.json",
+   "reason": null,
+   "attempts": 0,
+   "blobs": {
+    "pkg/core/handler/cluster/cluster.go": "ff4f376ea3ee4753ede5c10878c8a45ecd1e3628",
+    "pkg/core/manager/cluster/util.go": "f81708935697871e0bd3b793f2f6a4583ee90cfe"
+   }
   }
  },
  "keyword": {
@@ -1512,26 +1603,6 @@
     "ui/pages/extensions.tsx": "d00691ad6c72348d2caf3ca12d80141465c70f62"
    }
   },
-  "meshery/meshery#8756": {
-   "path": "keyword/meshery__meshery/8756.json",
-   "commitSha": "c59faa905a4e0f0c41bae1174df0a8e40d7be03f",
-   "createdAt": "2026-12-29T13:21:35.539502Z",
-   "blobs": {
-    "ui/pages/extensions.tsx": "d00691ad6c72348d2caf3ca12d80141465c70f62",
-    "mesheryctl/pkg/utils/platform.go": "44b61d9bd79d9c887159055608d16c2f99ffe970",
-    "mesheryctl/pkg/utils/error.go": "4550fe1e6877322cf88314947bcc89fc7c6bdeb2"
-   }
-  },
-  "meshery/meshery#9220": {
-   "path": "keyword/meshery__meshery/9220.json",
-   "commitSha": "503c023ed1f6d1ccffc31e048707b02200457c2f",
-   "createdAt": "2026-12-28T18:29:24.023464Z",
-   "blobs": {
-    "server/models/providers.go": "7340c2a86ce48748f19b88fd95fed9ed091b2f9b",
-    "docs/static/v0.8/assets/js/permission_constants.js": "2e398ec6a441887f4053539a0557f522af57becf",
-    "docs/static/v0.9/js/permission_constants.js": "2e398ec6a441887f4053539a0557f522af57becf"
-   }
-  },
   "meshery/meshery#9282": {
    "path": "keyword/meshery__meshery/9282.json",
    "commitSha": "503c023ed1f6d1ccffc31e048707b02200457c2f",
@@ -1540,16 +1611,6 @@
     "ui/components/dashboard/widgets/getting-started/data.tsx": "9e5121e33f406bb944be5d10b2f90d5c2fb4b867",
     "ui/components/layout/Navigator/Navigator.tsx": "f282d75ed58d0f3c239d6ad350b7a16788e1b282",
     "ui/utils/Enum.ts": "62ad5ddb92aeeac387c50d1d4fcc22c51088824e"
-   }
-  },
-  "meshery/meshery#9364": {
-   "path": "keyword/meshery__meshery/9364.json",
-   "commitSha": "c59faa905a4e0f0c41bae1174df0a8e40d7be03f",
-   "createdAt": "2026-12-29T13:21:36.230456Z",
-   "blobs": {
-    "mesheryctl/internal/cli/root/system/error.go": "f99f684d292869d01e7913a8731bff3a56c779f4",
-    "ui/components/layout/Navigator/Navigator.tsx": "5d2dda0fefaf60ae62de8b023baa15550c888084",
-    "mesheryctl/pkg/utils/helpers.go": "9f298d7b12847c47d16eaac57681d52cb6066657"
    }
   },
   "meshery/meshery#9426": {
@@ -1594,12 +1655,12 @@
   },
   "meshery/meshery#10862": {
    "path": "keyword/meshery__meshery/10862.json",
-   "commitSha": "503c023ed1f6d1ccffc31e048707b02200457c2f",
-   "createdAt": "2026-12-28T18:29:30.423454Z",
+   "commitSha": "8f37d522f12a295644bbb99ddef899a22aaa187d",
+   "createdAt": "2026-12-31T17:08:02.312351Z",
    "blobs": {
+    "server/policies/doc.go": "c7682d83317159e9979faded17d2e95fce5ec91c",
     "ui/components/registry/Stepper/UrlStepper.tsx": "5698ae2c6c483030d3b01bc4d63dc18b356d55f9",
-    "server/policies/doc.go": "82b76f1660ab26830b2e33e514e080207943750d",
-    "server/handlers/policy_relationship_handler.go": "cccd7ae7dead6b4a00405f7002c3093989fb67db"
+    "server/handlers/policy_relationship_handler.go": "5188b7f47eace93371625468f6ac81df5862bfdc"
    }
   },
   "meshery/meshery#10937": {
@@ -1694,11 +1755,11 @@
   },
   "meshery/meshery#12831": {
    "path": "keyword/meshery__meshery/12831.json",
-   "commitSha": "c59faa905a4e0f0c41bae1174df0a8e40d7be03f",
-   "createdAt": "2026-12-29T13:21:42.583732Z",
+   "commitSha": "8f37d522f12a295644bbb99ddef899a22aaa187d",
+   "createdAt": "2026-12-31T17:08:03.502055Z",
    "blobs": {
     "ui/components/layout/Navigator/Navigator.tsx": "5d2dda0fefaf60ae62de8b023baa15550c888084",
-    "server/handlers/policy_relationship_handler.go": "cccd7ae7dead6b4a00405f7002c3093989fb67db",
+    "server/handlers/policy_relationship_handler.go": "5188b7f47eace93371625468f6ac81df5862bfdc",
     "ui/components/layout/Navigator/NavigatorExtension.tsx": "39bb55e703ca00f111211f08ccddf10057b5c444"
    }
   },
@@ -1734,11 +1795,11 @@
   },
   "meshery/meshery#14206": {
    "path": "keyword/meshery__meshery/14206.json",
-   "commitSha": "79f802ef1270e7fee8997be64a5cfacae1925401",
-   "createdAt": "2026-12-30T22:51:21.698475Z",
+   "commitSha": "8f37d522f12a295644bbb99ddef899a22aaa187d",
+   "createdAt": "2026-12-31T17:08:04.708172Z",
    "blobs": {
     "mesheryctl/internal/cli/root/design/import.go": "94232cddde39adc1cc2f51737854e1233e5deaf9",
-    "server/handlers/meshery_pattern_handler.go": "83074afb4aa0e32940926a73d4e29cedf829d9db",
+    "server/handlers/meshery_pattern_handler.go": "538a69c360d4f5bacd61d8759b8730f81f45b6d7",
     "mesheryctl/internal/cli/root/design/export.go": "1bb1144c70b5171bd36f6d018601ced56d9c8fda"
    }
   },
@@ -1774,12 +1835,12 @@
   },
   "meshery/meshery#15969": {
    "path": "keyword/meshery__meshery/15969.json",
-   "commitSha": "79f802ef1270e7fee8997be64a5cfacae1925401",
-   "createdAt": "2026-12-30T22:51:22.717949Z",
+   "commitSha": "8f37d522f12a295644bbb99ddef899a22aaa187d",
+   "createdAt": "2026-12-31T17:08:05.913055Z",
    "blobs": {
     "ui/pages/extensions.tsx": "d00691ad6c72348d2caf3ca12d80141465c70f62",
     "ui/components/dashboard/widgets/getting-started/data.tsx": "9e5121e33f406bb944be5d10b2f90d5c2fb4b867",
-    "server/handlers/meshery_pattern_handler.go": "83074afb4aa0e32940926a73d4e29cedf829d9db"
+    "server/handlers/meshery_pattern_handler.go": "538a69c360d4f5bacd61d8759b8730f81f45b6d7"
    }
   },
   "meshery/meshery#15970": {
@@ -1804,22 +1865,22 @@
   },
   "meshery/meshery#15975": {
    "path": "keyword/meshery__meshery/15975.json",
-   "commitSha": "79f802ef1270e7fee8997be64a5cfacae1925401",
-   "createdAt": "2026-12-30T22:51:23.732757Z",
+   "commitSha": "8f37d522f12a295644bbb99ddef899a22aaa187d",
+   "createdAt": "2026-12-31T17:08:07.114526Z",
    "blobs": {
     "ui/pages/extensions.tsx": "d00691ad6c72348d2caf3ca12d80141465c70f62",
     "ui/components/dashboard/widgets/getting-started/data.tsx": "9e5121e33f406bb944be5d10b2f90d5c2fb4b867",
-    "server/handlers/meshery_pattern_handler.go": "83074afb4aa0e32940926a73d4e29cedf829d9db"
+    "server/handlers/meshery_pattern_handler.go": "538a69c360d4f5bacd61d8759b8730f81f45b6d7"
    }
   },
   "meshery/meshery#15977": {
    "path": "keyword/meshery__meshery/15977.json",
-   "commitSha": "79f802ef1270e7fee8997be64a5cfacae1925401",
-   "createdAt": "2026-12-30T22:51:24.738779Z",
+   "commitSha": "8f37d522f12a295644bbb99ddef899a22aaa187d",
+   "createdAt": "2026-12-31T17:08:08.310927Z",
    "blobs": {
     "ui/pages/extensions.tsx": "d00691ad6c72348d2caf3ca12d80141465c70f62",
     "ui/components/dashboard/widgets/getting-started/data.tsx": "9e5121e33f406bb944be5d10b2f90d5c2fb4b867",
-    "server/handlers/meshery_pattern_handler.go": "83074afb4aa0e32940926a73d4e29cedf829d9db"
+    "server/handlers/meshery_pattern_handler.go": "538a69c360d4f5bacd61d8759b8730f81f45b6d7"
    }
   },
   "meshery/meshery#16239": {
@@ -1970,26 +2031,6 @@
     "app/src/main/java/fr/free/nrw/commons/nearby/presenter/NearbyPlaceDetailsLoader.kt": "ecfb137eb5f976381459ff45f9f3f5e5f540cf8f",
     "app/src/main/java/fr/free/nrw/commons/upload/UploadInputController.kt": "30657ca0ee17751f2abc4b096a7005a95b555399",
     "app/src/main/java/fr/free/nrw/commons/actions/PageEditInterface.kt": "4d12b43e19f364edbffe1bbc3e2b59041cb09894"
-   }
-  },
-  "Dpro-at/Girru#454": {
-   "path": "keyword/Dpro-at__Girru/454.json",
-   "commitSha": "b3cb13ea1991e3a842ee847e6de7ea7547a1097b",
-   "createdAt": "2026-12-30T22:51:31.834523Z",
-   "blobs": {
-    "packages/mcp-server/src/tools.ts": "1732f7c8f2daf503697d49f12159a3e460af4976",
-    "scripts/i18n/agent-tasks.cjs": "e0ff1010f55e23fe0eb0cb41859e32489e0d9f13",
-    "scripts/i18n/check.cjs": "52fe2cfbb971e0752040881cb14f140b3da6b8ea"
-   }
-  },
-  "Dpro-at/Girru#453": {
-   "path": "keyword/Dpro-at__Girru/453.json",
-   "commitSha": "b3cb13ea1991e3a842ee847e6de7ea7547a1097b",
-   "createdAt": "2026-12-30T22:51:34.070793Z",
-   "blobs": {
-    "packages/mcp-server/src/tools.ts": "1732f7c8f2daf503697d49f12159a3e460af4976",
-    "scripts/i18n/agent-tasks.cjs": "e0ff1010f55e23fe0eb0cb41859e32489e0d9f13",
-    "scripts/i18n/check.cjs": "52fe2cfbb971e0752040881cb14f140b3da6b8ea"
    }
   },
   "Dpro-at/Girru#452": {
@@ -2272,16 +2313,6 @@
     "agentic_security/routes/agent.py": "40a9ebd8962403128fac920bcb3d20654d4b539a"
    }
   },
-  "msoedov/agentic_security#750": {
-   "path": "keyword/msoedov__agentic_security/750.json",
-   "commitSha": "1720ce50fd1d2a6eaacaa77c4b3b0c4c6ec30eb0",
-   "createdAt": "2026-12-29T13:21:52.543023Z",
-   "blobs": {
-    "agentic_security/routes/agent.py": "40a9ebd8962403128fac920bcb3d20654d4b539a",
-    "agentic_security_harness/evals/record_baselines.py": "bc454c4f7907dc0ac207dc374f3092ac6145d13a",
-    "agentic_security/toolkit/catalog.py": "20a56a30cb9db5550302cbf6fe49a0fdce6ff918"
-   }
-  },
   "msoedov/agentic_security#749": {
    "path": "keyword/msoedov__agentic_security/749.json",
    "commitSha": "1720ce50fd1d2a6eaacaa77c4b3b0c4c6ec30eb0",
@@ -2334,10 +2365,10 @@
   },
   "msoedov/agentic_security#442": {
    "path": "keyword/msoedov__agentic_security/442.json",
-   "commitSha": "ddbe4e7e5d3a8854a7bd3422863485748970a4e5",
-   "createdAt": "2026-12-30T17:49:27.412483Z",
+   "commitSha": "692a581a8620f63eaaac4d6b70f829cbfde84478",
+   "createdAt": "2026-12-31T17:08:09.718033Z",
    "blobs": {
-    "agentic_security/__main__.py": "900919043cdb0df8f03325cc3e403b61bca99016",
+    "agentic_security/__main__.py": "ff9c32f6db878cdc95fc9d6878129025ea6151d8",
     "agentic_security/safe_mode.py": "a52365a9f21b80b41d48fbbfdbe22b9a3df3bce9",
     "agentic_security/toolkit/catalog.py": "20a56a30cb9db5550302cbf6fe49a0fdce6ff918"
    }
@@ -2362,22 +2393,12 @@
     "agentic_security/__main__.py": "900919043cdb0df8f03325cc3e403b61bca99016"
    }
   },
-  "msoedov/agentic_security#438": {
-   "path": "keyword/msoedov__agentic_security/438.json",
-   "commitSha": "ddbe4e7e5d3a8854a7bd3422863485748970a4e5",
-   "createdAt": "2026-12-30T17:49:27.707589Z",
-   "blobs": {
-    "agentic_security/__main__.py": "900919043cdb0df8f03325cc3e403b61bca99016",
-    "scripts/publish_wiki.py": "e0a963afc4a4bad014595160cf49804b842826e8",
-    "agentic_security/toolkit/catalog.py": "20a56a30cb9db5550302cbf6fe49a0fdce6ff918"
-   }
-  },
   "msoedov/agentic_security#597": {
    "path": "keyword/msoedov__agentic_security/597.json",
-   "commitSha": "ddbe4e7e5d3a8854a7bd3422863485748970a4e5",
-   "createdAt": "2026-12-30T17:49:27.806953Z",
+   "commitSha": "692a581a8620f63eaaac4d6b70f829cbfde84478",
+   "createdAt": "2026-12-31T17:08:09.815893Z",
    "blobs": {
-    "agentic_security/__main__.py": "900919043cdb0df8f03325cc3e403b61bca99016",
+    "agentic_security/__main__.py": "ff9c32f6db878cdc95fc9d6878129025ea6151d8",
     "agentic_security/routes/agent.py": "40a9ebd8962403128fac920bcb3d20654d4b539a",
     "agentic_security/config.py": "94c40ca401ff62c5af16cc401724c52482e8706e"
    }
@@ -2394,42 +2415,42 @@
   },
   "msoedov/agentic_security#436": {
    "path": "keyword/msoedov__agentic_security/436.json",
-   "commitSha": "ddbe4e7e5d3a8854a7bd3422863485748970a4e5",
-   "createdAt": "2026-12-30T17:49:28.011288Z",
+   "commitSha": "692a581a8620f63eaaac4d6b70f829cbfde84478",
+   "createdAt": "2026-12-31T17:08:09.913219Z",
    "blobs": {
-    "agentic_security/__main__.py": "900919043cdb0df8f03325cc3e403b61bca99016",
+    "agentic_security/__main__.py": "ff9c32f6db878cdc95fc9d6878129025ea6151d8",
     "agentic_security/routes/agent.py": "40a9ebd8962403128fac920bcb3d20654d4b539a",
     "agentic_security/toolkit/catalog.py": "20a56a30cb9db5550302cbf6fe49a0fdce6ff918"
    }
   },
   "msoedov/agentic_security#439": {
    "path": "keyword/msoedov__agentic_security/439.json",
-   "commitSha": "ddbe4e7e5d3a8854a7bd3422863485748970a4e5",
-   "createdAt": "2026-12-30T17:49:28.109483Z",
+   "commitSha": "692a581a8620f63eaaac4d6b70f829cbfde84478",
+   "createdAt": "2026-12-31T17:08:10.009071Z",
    "blobs": {
-    "agentic_security/__main__.py": "900919043cdb0df8f03325cc3e403b61bca99016",
+    "agentic_security/__main__.py": "ff9c32f6db878cdc95fc9d6878129025ea6151d8",
     "agentic_security_harness/evals/targets.py": "fba70db49641951054bff534f64c64bdff1647c0",
     "agentic_security/toolkit/catalog.py": "20a56a30cb9db5550302cbf6fe49a0fdce6ff918"
    }
   },
   "msoedov/agentic_security#435": {
    "path": "keyword/msoedov__agentic_security/435.json",
-   "commitSha": "ddbe4e7e5d3a8854a7bd3422863485748970a4e5",
-   "createdAt": "2026-12-30T17:49:28.209392Z",
+   "commitSha": "692a581a8620f63eaaac4d6b70f829cbfde84478",
+   "createdAt": "2026-12-31T17:08:10.107341Z",
    "blobs": {
     "agentic_security/routes/agent.py": "40a9ebd8962403128fac920bcb3d20654d4b539a",
-    "agentic_security/__main__.py": "900919043cdb0df8f03325cc3e403b61bca99016",
+    "agentic_security/__main__.py": "ff9c32f6db878cdc95fc9d6878129025ea6151d8",
     "agentic_security/toolkit/catalog.py": "20a56a30cb9db5550302cbf6fe49a0fdce6ff918"
    }
   },
   "msoedov/agentic_security#76": {
    "path": "keyword/msoedov__agentic_security/76.json",
-   "commitSha": "ddbe4e7e5d3a8854a7bd3422863485748970a4e5",
-   "createdAt": "2026-12-30T17:49:28.301727Z",
+   "commitSha": "692a581a8620f63eaaac4d6b70f829cbfde84478",
+   "createdAt": "2026-12-31T17:08:10.197584Z",
    "blobs": {
     "agentic_security/probe_data/unified_loader.py": "c5e45ccb020f3b47f7dd272977b3a136ff2301b1",
     "agentic_security/probe_data/msj_data.py": "79f787a2b907b52fe9ded737c3c56f3b9b7ea938",
-    "agentic_security/probe_data/data.py": "7649230a361a142aed686262ff8afd95488a91b7"
+    "agentic_security/probe_data/data.py": "f81835a84df307ca6fee63db5f8f9f2dcf2b2899"
    }
   },
   "msoedov/agentic_security#78": {
@@ -2490,16 +2511,6 @@
     "ui/src/components/layout/index.tsx": "995e61c8d4cf9f83c2bbb9222d58285f5c8e55f4",
     "ui/src/components/yaml/index.tsx": "a6d7979015d3da9c4b4db1b190108449b2baa4cb",
     "ui/src/pages/insightDetail/components/podLogs/index.tsx": "670ee89065c35e2ec4bc87b092b1de97cb77162c"
-   }
-  },
-  "KusionStack/karpor#760": {
-   "path": "keyword/KusionStack__karpor/760.json",
-   "commitSha": "6c022c7040944494f4bcc519fda734eb1187883d",
-   "createdAt": "2026-12-28T18:31:53.570935Z",
-   "blobs": {
-    "ui/src/pages/cluster/add/index.tsx": "f9a5890fda1f72226b754f4041c703eab4d4bf9f",
-    "ui/src/pages/cluster/certificate/index.tsx": "b64afadef5de59f559d07d5a52dc5a874a015614",
-    "pkg/kubernetes/registry/cluster/proxy.go": "c3605e92fb2cd3f8efe9ab6c813fee89b5e687d4"
    }
   },
   "KusionStack/karpor#458": {
@@ -2794,12 +2805,12 @@
   },
   "study8677/repobrain#278": {
    "path": "keyword/study8677__repobrain/278.json",
-   "commitSha": "5bd0ef47d404c6105da0303a9326d51b2ea013ca",
-   "createdAt": "2026-12-31T07:10:42.286066Z",
+   "commitSha": "a504f8164f699c5dff0ff8347d5922be324165e0",
+   "createdAt": "2026-12-31T17:08:11.301159Z",
    "blobs": {
     "cli/src/rb_cli/cli.py": "7ff9c83162d8ca454a8135e58b316de15d3f4205",
-    "engine/repobrain_engine/hub/mcp_server.py": "209eb6734e2ebf25fccb9b8cd5844b6ac4279455",
-    "benchmarks/living-rules/run_benchmark.py": "e8f894c7a55fae1987173d1135454b1941f81fd3"
+    "engine/repobrain_engine/hub/agents.py": "f5c3cdca6daf6860e792988ec1e73ade8ec774c4",
+    "benchmarks/living-rules/run_benchmark.py": "30909412ab1fc1b8e33baa156897bf0ffe6b2135"
    }
   },
   "study8677/repobrain#460": {
@@ -2814,12 +2825,12 @@
   },
   "study8677/repobrain#467": {
    "path": "keyword/study8677__repobrain/467.json",
-   "commitSha": "5bd0ef47d404c6105da0303a9326d51b2ea013ca",
-   "createdAt": "2026-12-31T07:10:42.391086Z",
+   "commitSha": "a504f8164f699c5dff0ff8347d5922be324165e0",
+   "createdAt": "2026-12-31T17:08:11.475447Z",
    "blobs": {
-    "engine/repobrain_engine/hub/mcp_server.py": "209eb6734e2ebf25fccb9b8cd5844b6ac4279455",
-    "engine/repobrain_engine/hub/failure_signals.py": "3c67bb76a507278863f73f4b5199e99d33bf9cd1",
-    "engine/repobrain_engine/hub/context_index.py": "6845d450cb46b6a485c2cf208929227f6c979bc8"
+    "engine/repobrain_engine/hub/mcp_server.py": "f07cb0b305632bbfe429b6b546a5c367e79dfd2a",
+    "engine/repobrain_engine/hub/failure_signals.py": "4ef53d2e15fa68b7355fb79b714faf2de5fea311",
+    "engine/repobrain_engine/hub/context_index.py": "1c0de394c17247588a0b803289889eb8306b01c3"
    }
   },
   "study8677/repobrain#456": {
@@ -2852,16 +2863,6 @@
     "cli/src/rb_cli/cli.py": "dc7ae3763b84bab2fe2b39376d3d7670aeb2e9c9"
    }
   },
-  "study8677/repobrain#427": {
-   "path": "keyword/study8677__repobrain/427.json",
-   "commitSha": "5bd0ef47d404c6105da0303a9326d51b2ea013ca",
-   "createdAt": "2026-12-31T07:10:42.170219Z",
-   "blobs": {
-    "benchmarks/living-rules/run_benchmark.py": "e8f894c7a55fae1987173d1135454b1941f81fd3",
-    "cli/src/rb_cli/cli.py": "7ff9c83162d8ca454a8135e58b316de15d3f4205",
-    "engine/repobrain_engine/hub/mcp_server.py": "209eb6734e2ebf25fccb9b8cd5844b6ac4279455"
-   }
-  },
   "study8677/repobrain#311": {
    "path": "keyword/study8677__repobrain/311.json",
    "commitSha": "59e83771909024ed52dfc4ef5ca147ad1901b374",
@@ -2884,12 +2885,12 @@
   },
   "study8677/repobrain#129": {
    "path": "keyword/study8677__repobrain/129.json",
-   "commitSha": "5bd0ef47d404c6105da0303a9326d51b2ea013ca",
-   "createdAt": "2026-12-31T07:10:42.501841Z",
+   "commitSha": "a504f8164f699c5dff0ff8347d5922be324165e0",
+   "createdAt": "2026-12-31T17:08:11.658053Z",
    "blobs": {
     "engine/repobrain_engine/hub/module_grouping.py": "5ed44de68e6b602abcae8eb294e25d3c2305b69d",
     "cli/src/rb_cli/cli.py": "7ff9c83162d8ca454a8135e58b316de15d3f4205",
-    "engine/repobrain_engine/hub/agents.py": "a468933b98a806357aefdb20d35a9a6f381344d4"
+    "engine/repobrain_engine/hub/agents.py": "f5c3cdca6daf6860e792988ec1e73ade8ec774c4"
    }
   },
   "wxt-dev/wxt#2888": {
@@ -2910,16 +2911,6 @@
     "packages/i18n/src/build.ts": "16a22d2f08482885edcad9dfc7ef3e97bdc16133",
     "packages/i18n/src/index.ts": "93dd17183f20b0532d17a0016844e9214b7e2878",
     "packages/i18n/src/module.ts": "a7e539248863a411f0f319c20d8dd943e41162df"
-   }
-  },
-  "wxt-dev/wxt#2857": {
-   "path": "keyword/wxt-dev__wxt/2857.json",
-   "commitSha": "520e21d6ca12b6f45262f56498bae0da195ac6c0",
-   "createdAt": "2026-12-28T18:32:10.817833Z",
-   "blobs": {
-    "packages/wxt/src/utils/content-script-ui/shadow-root.ts": "fa7291a01d2b732a62147adb49c11f29608a481c",
-    "packages/module-angular/entrypoints/content/index.ts": "a6180db906617c4feedbbe84441a606fbd778b3e",
-    "packages/wxt-demo/src/entrypoints/ui.content/index.ts": "9047fdbdc5b141b915dc205ad44288f12f45ff76"
    }
   },
   "wxt-dev/wxt#1102": {
@@ -2954,11 +2945,11 @@
   },
   "wxt-dev/wxt#2040": {
    "path": "keyword/wxt-dev__wxt/2040.json",
-   "commitSha": "520e21d6ca12b6f45262f56498bae0da195ac6c0",
-   "createdAt": "2026-12-28T18:32:11.077062Z",
+   "commitSha": "a958cc4932b1e8ef9660bc6c89f6a8dfd7fffbba",
+   "createdAt": "2026-12-31T17:08:20.114702Z",
    "blobs": {
     "packages/wxt/src/types.ts": "22e07bc960d5ac9a26457cb9f6ae54a09be9bd60",
-    "packages/wxt/src/modules/index.ts": "fa673bf69065750f56201484036321445b8a0cce",
+    "packages/wxt/src/modules/index.ts": "b3c26153f888816aefec0c52f762f5f52a497612",
     "packages/wxt/src/internal/detect-dev-changes.ts": "5f837357bc9541fe4f1bd90fe479bea79eb8f6db"
    }
   },
@@ -3894,11 +3885,11 @@
   },
   "apache/hugegraph#3223": {
    "path": "keyword/apache__hugegraph/3223.json",
-   "commitSha": "8c879da1b0eab7f8ba53bae3366a88efdfdf20a1",
-   "createdAt": "2026-12-30T22:52:22.944930Z",
+   "commitSha": "1cd627c178eda96ec2235f3c1771f2d34dcc155a",
+   "createdAt": "2026-12-31T17:08:19.201298Z",
    "blobs": {
     "hugegraph-server/hugegraph-test/scripts/gremlin-rest-rocksdb-benchmark.py": "3f02e0cf4d650dcd53aa4acab0cf18b426a4f0be",
-    "hugegraph-store/hg-store-core/src/main/java/org/apache/hugegraph/store/upgrade/GraphIdUpgrade.java": "e3de55eac90373d7ea29152930f1e207db10b4bb",
+    "hugegraph-store/hg-store-core/src/main/java/org/apache/hugegraph/store/upgrade/GraphIdUpgrade.java": "f64a5a89b5b684b8beb05970f515e20e7d89b1a8",
     "hugegraph-pd/hg-pd-core/src/main/java/org/apache/hugegraph/pd/raft/RaftEngine.java": "8f600d384143ee2d52e09ca43e8272d47b5ec536"
    }
   },
@@ -3974,21 +3965,21 @@
   },
   "ChainSafe/lodestar#6518": {
    "path": "keyword/ChainSafe__lodestar/6518.json",
-   "commitSha": "f11afa9f565b31ac42039bf17119d20b1973f711",
-   "createdAt": "2026-12-28T19:44:02.983868Z",
+   "commitSha": "64485a60e2c5c1496f59c1e83c8ce9ce809049da",
+   "createdAt": "2026-12-31T17:10:28.110463Z",
    "blobs": {
     "packages/api/src/utils/httpStatusCode.ts": "2316f3d1db87cdfa963792b3e1ac385f826a23e3",
-    "packages/beacon-node/src/chain/blocks/importBlock.ts": "c2a1856aa98bed7628b4fbf502e5fcaf696759cf",
+    "packages/beacon-node/src/chain/blocks/importBlock.ts": "7316a60bd4dba859865a2f2291fee5cdc7b83019",
     "scripts/kurtosis/cl-interop/check.mjs": "fd0c75c2ad2a7b1b2bc67b00255e2b04325b3b2b"
    }
   },
   "ChainSafe/lodestar#6554": {
    "path": "keyword/ChainSafe__lodestar/6554.json",
-   "commitSha": "f11afa9f565b31ac42039bf17119d20b1973f711",
-   "createdAt": "2026-12-28T19:44:03.691490Z",
+   "commitSha": "64485a60e2c5c1496f59c1e83c8ce9ce809049da",
+   "createdAt": "2026-12-31T17:10:28.832969Z",
    "blobs": {
     "packages/api/src/utils/httpStatusCode.ts": "2316f3d1db87cdfa963792b3e1ac385f826a23e3",
-    "packages/beacon-node/src/api/impl/beacon/blocks/index.ts": "7323ffb88859af51f435b9734ff22f56e7d9164c",
+    "packages/beacon-node/src/api/impl/beacon/blocks/index.ts": "a257e3ee34e2ac112671a70e58dc3383fa426311",
     "packages/beacon-node/src/network/gossip/gossipsub.ts": "ed78322a30f4b0096595ce888a01bd6ddb110c29"
    }
   },
@@ -4044,21 +4035,21 @@
   },
   "ChainSafe/lodestar#5347": {
    "path": "keyword/ChainSafe__lodestar/5347.json",
-   "commitSha": "f11afa9f565b31ac42039bf17119d20b1973f711",
-   "createdAt": "2026-12-28T19:44:07.881040Z",
+   "commitSha": "64485a60e2c5c1496f59c1e83c8ce9ce809049da",
+   "createdAt": "2026-12-31T17:10:29.548685Z",
    "blobs": {
     "packages/validator/src/services/validatorStore.ts": "26096a1957753d2565a1df6dfe19bf4c6ef1f0e9",
-    "packages/beacon-node/src/chain/produceBlock/produceBlockBody.ts": "ec098394aa28857da8be885aa6a2da5a6e74cad9",
+    "packages/beacon-node/src/chain/produceBlock/produceBlockBody.ts": "7f78d737543f6222f63c89b81456ec0669e71f7b",
     "packages/validator/src/services/prepareBeaconProposer.ts": "65e8ab51ab99fc82686c1c7ed87038e9c03eb7c8"
    }
   },
   "ChainSafe/lodestar#4203": {
    "path": "keyword/ChainSafe__lodestar/4203.json",
-   "commitSha": "a74c22733e4c1ef9e27ba19aabc64dc15b258cc7",
-   "createdAt": "2026-12-30T22:53:07.570565Z",
+   "commitSha": "64485a60e2c5c1496f59c1e83c8ce9ce809049da",
+   "createdAt": "2026-12-31T17:10:30.248616Z",
    "blobs": {
     "packages/validator/src/services/attestation.ts": "e0cc32b81d333c24eebc85f1af7b5065ec167500",
-    "packages/fork-choice/src/forkChoice/interface.ts": "677043c4e54f36ba72f173e74fee98b16c69faa4",
+    "packages/fork-choice/src/forkChoice/interface.ts": "3353826724435803db89ba606b49a1757be9d0cf",
     "packages/beacon-node/src/api/impl/config/index.ts": "42226e75def2afa4893e3caf2858c67708f1092a"
    }
   },
@@ -4070,76 +4061,6 @@
     "features/Academy/data/hiraganaBlogPost.ts": "e99859112854444f35395a0ad64ac91ae81d9a63",
     "shared/utils/about.ts": "e2994b3bf6743fecb3918cb3cd8b7ee3dc758408",
     "app/[locale]/anki-converter/page.tsx": "1afb6c45dc6951442d14b1772071f361bb7aecac"
-   }
-  },
-  "lingdojo/kana-dojo#36527": {
-   "path": "keyword/lingdojo__kana-dojo/36527.json",
-   "commitSha": "8accf07a8171b1c6a79384d36d8f2b8114a6b87a",
-   "createdAt": "2026-12-28T19:44:12.429275Z",
-   "blobs": {
-    "app/[locale]/anki-converter/page.tsx": "1afb6c45dc6951442d14b1772071f361bb7aecac",
-    "public/sw.js": "50debfca639b6ea25266c2ec81eb99d48dda7853",
-    "next.config.ts": "a09b8f675d76d64464928e65757c061fc6f09992"
-   }
-  },
-  "lingdojo/kana-dojo#36524": {
-   "path": "keyword/lingdojo__kana-dojo/36524.json",
-   "commitSha": "8accf07a8171b1c6a79384d36d8f2b8114a6b87a",
-   "createdAt": "2026-12-28T19:44:12.791973Z",
-   "blobs": {
-    "app/[locale]/anki-converter/page.tsx": "1afb6c45dc6951442d14b1772071f361bb7aecac",
-    "public/sw.js": "50debfca639b6ea25266c2ec81eb99d48dda7853",
-    "features/Translator/components/SEOContent.tsx": "5b9d0afc4a82e09520fb33598722b6db69094e40"
-   }
-  },
-  "lingdojo/kana-dojo#36522": {
-   "path": "keyword/lingdojo__kana-dojo/36522.json",
-   "commitSha": "8accf07a8171b1c6a79384d36d8f2b8114a6b87a",
-   "createdAt": "2026-12-28T19:44:13.166241Z",
-   "blobs": {
-    "app/[locale]/anki-converter/page.tsx": "1afb6c45dc6951442d14b1772071f361bb7aecac",
-    "public/sw.js": "50debfca639b6ea25266c2ec81eb99d48dda7853",
-    "features/Translator/components/SEOContent.tsx": "5b9d0afc4a82e09520fb33598722b6db69094e40"
-   }
-  },
-  "lingdojo/kana-dojo#36519": {
-   "path": "keyword/lingdojo__kana-dojo/36519.json",
-   "commitSha": "8accf07a8171b1c6a79384d36d8f2b8114a6b87a",
-   "createdAt": "2026-12-28T19:44:13.534424Z",
-   "blobs": {
-    "app/[locale]/anki-converter/page.tsx": "1afb6c45dc6951442d14b1772071f361bb7aecac",
-    "public/sw.js": "50debfca639b6ea25266c2ec81eb99d48dda7853",
-    "app/[locale]/credits/page.tsx": "f1d128655c8ca8ce8cdea433bfd05d1b24ce3da8"
-   }
-  },
-  "lingdojo/kana-dojo#36517": {
-   "path": "keyword/lingdojo__kana-dojo/36517.json",
-   "commitSha": "8accf07a8171b1c6a79384d36d8f2b8114a6b87a",
-   "createdAt": "2026-12-28T19:44:13.899046Z",
-   "blobs": {
-    "app/[locale]/anki-converter/page.tsx": "1afb6c45dc6951442d14b1772071f361bb7aecac",
-    "features/Translator/components/SEOContent.tsx": "5b9d0afc4a82e09520fb33598722b6db69094e40",
-    "public/sw.js": "50debfca639b6ea25266c2ec81eb99d48dda7853"
-   }
-  },
-  "lingdojo/kana-dojo#36513": {
-   "path": "keyword/lingdojo__kana-dojo/36513.json",
-   "commitSha": "8accf07a8171b1c6a79384d36d8f2b8114a6b87a",
-   "createdAt": "2026-12-28T19:44:14.277161Z",
-   "blobs": {
-    "app/[locale]/anki-converter/page.tsx": "1afb6c45dc6951442d14b1772071f361bb7aecac",
-    "public/sw.js": "50debfca639b6ea25266c2ec81eb99d48dda7853",
-    "app/api/trivia/route.ts": "e958d17a1e89f81bf6d45b8cd79029268a808eb6"
-   }
-  },
-  "lingdojo/kana-dojo#36511": {
-   "path": "keyword/lingdojo__kana-dojo/36511.json",
-   "commitSha": "8accf07a8171b1c6a79384d36d8f2b8114a6b87a",
-   "createdAt": "2026-12-28T19:44:14.641048Z",
-   "blobs": {
-    "app/[locale]/anki-converter/page.tsx": "1afb6c45dc6951442d14b1772071f361bb7aecac",
-    "public/sw.js": "50debfca639b6ea25266c2ec81eb99d48dda7853",
-    "app/[locale]/translate/japanese-to-english/page.tsx": "09accaa4a0e5209dead82a969cc2903173f7963a"
    }
   },
   "lingdojo/kana-dojo#36427": {
@@ -4584,10 +4505,10 @@
   },
   "lance-format/lance#2682": {
    "path": "keyword/lance-format__lance/2682.json",
-   "commitSha": "41c1a24978804cb6fb46d11d10349eda9ff03751",
-   "createdAt": "2026-12-30T07:16:28.559950Z",
+   "commitSha": "7a96f0f7591783ac60957ca93cc1cf768a86d59f",
+   "createdAt": "2026-12-31T17:10:19.046312Z",
    "blobs": {
-    "rust/lance/src/io/exec/filtered_read/stream.rs": "07dd03518111d0cf53cb998854aa530a225a8087",
+    "rust/lance/src/io/exec/filtered_read/stream.rs": "ec15067368c5a71bf3a4b75580116393df1b5d6f",
     "rust/lance-index/src/scalar.rs": "1074453f6da69d9f1d8f6645f40a36801c68d043",
     "rust/lance-index-core/src/scalar.rs": "a392816e3bc55893788de4735145af0edd048c22"
    }
@@ -4604,12 +4525,12 @@
   },
   "lance-format/lance#1980": {
    "path": "keyword/lance-format__lance/1980.json",
-   "commitSha": "41c1a24978804cb6fb46d11d10349eda9ff03751",
-   "createdAt": "2026-12-30T07:16:32.004894Z",
+   "commitSha": "7a96f0f7591783ac60957ca93cc1cf768a86d59f",
+   "createdAt": "2026-12-31T17:10:23.809994Z",
    "blobs": {
-    "python/python/lance/_dataset/optimize.py": "83d3b3bb9242561b23bbdc0570a5e901d80832b6",
-    "rust/lance/src/io/exec/filtered_read/options.rs": "9d5c66f30cb208bc71efcac52f9e90121c9e591d",
-    "python/python/lance/fragment.py": "4452dbb74284a751192821f17a3946abc2ba5e54"
+    "python/python/lance/_dataset/optimize.py": "91cbff199e11bb7b45f1ee0d8eae671976f0f028",
+    "python/python/lance/fragment.py": "4452dbb74284a751192821f17a3946abc2ba5e54",
+    "rust/lance/src/io/exec/filtered_read/options.rs": "9d5c66f30cb208bc71efcac52f9e90121c9e591d"
    }
   },
   "lance-format/lance#984": {
@@ -5334,10 +5255,10 @@
   },
   "visjs/vis-network#505": {
    "path": "keyword/visjs__vis-network/505.json",
-   "commitSha": "44836e292be88711b0ac0f2819509b6cf8746613",
-   "createdAt": "2026-12-30T17:52:31.351667Z",
+   "commitSha": "e64d5ef758fe64216592b30e61d19c00654e19a4",
+   "createdAt": "2026-12-31T17:10:24.863861Z",
    "blobs": {
-    "lib/network/dotparser.js": "f3d764da057aa07eff659476afade77433d5bcba",
+    "lib/network/dotparser.js": "1ddf74a6859345d5c05e04d290d5bf260cdd6b94",
     "lib/network/modules/components/Node.js": "9d946dc3f856dd485a794bd4fa8c4ec2a2afc29f",
     "lib/network/options.ts": "1b6c63a98910fc7ebafdf647f7153dc4b7b49afa"
    }
@@ -5414,12 +5335,12 @@
   },
   "visjs/vis-network#56": {
    "path": "keyword/visjs__vis-network/56.json",
-   "commitSha": "44836e292be88711b0ac0f2819509b6cf8746613",
-   "createdAt": "2026-12-30T17:52:31.556737Z",
+   "commitSha": "e64d5ef758fe64216592b30e61d19c00654e19a4",
+   "createdAt": "2026-12-31T17:10:24.973385Z",
    "blobs": {
     "common-docs-files/js/tipuesearch.config.js": "16074be06e66887cff050546cb4e6684d9f356f7",
     "lib/network/modules/CanvasRenderer.js": "bc5979d68b932fdf64215004f53fe514e466ef60",
-    "lib/network/dotparser.js": "f3d764da057aa07eff659476afade77433d5bcba"
+    "lib/network/dotparser.js": "1ddf74a6859345d5c05e04d290d5bf260cdd6b94"
    }
   },
   "visjs/vis-network#713": {
@@ -5434,20 +5355,20 @@
   },
   "visjs/vis-network#640": {
    "path": "keyword/visjs__vis-network/640.json",
-   "commitSha": "44836e292be88711b0ac0f2819509b6cf8746613",
-   "createdAt": "2026-12-30T17:52:31.659148Z",
+   "commitSha": "e64d5ef758fe64216592b30e61d19c00654e19a4",
+   "createdAt": "2026-12-31T17:10:25.077984Z",
    "blobs": {
     "lib/network/modules/components/shared/LabelSplitter.js": "ee2fef115569e2252e1f05d368283e24c783a8e1",
-    "lib/network/dotparser.js": "f3d764da057aa07eff659476afade77433d5bcba",
+    "lib/network/dotparser.js": "1ddf74a6859345d5c05e04d290d5bf260cdd6b94",
     "lib/network/typedefs.js": "409306ee18ed082528fabbe0e94adaaceb7c531d"
    }
   },
   "visjs/vis-network#630": {
    "path": "keyword/visjs__vis-network/630.json",
-   "commitSha": "44836e292be88711b0ac0f2819509b6cf8746613",
-   "createdAt": "2026-12-30T17:52:31.762351Z",
+   "commitSha": "e64d5ef758fe64216592b30e61d19c00654e19a4",
+   "createdAt": "2026-12-31T17:10:25.184148Z",
    "blobs": {
-    "lib/network/dotparser.js": "f3d764da057aa07eff659476afade77433d5bcba",
+    "lib/network/dotparser.js": "1ddf74a6859345d5c05e04d290d5bf260cdd6b94",
     "lib/network/modules/Groups.js": "96de375467bb7502002c2603376346eb0ab1de18",
     "lib/network/shapes.ts": "191b65accff5b6dda48fdae1c02e41720adb841d"
    }
@@ -5524,12 +5445,12 @@
   },
   "visjs/vis-network#107": {
    "path": "keyword/visjs__vis-network/107.json",
-   "commitSha": "44836e292be88711b0ac0f2819509b6cf8746613",
-   "createdAt": "2026-12-30T17:52:31.860494Z",
+   "commitSha": "e64d5ef758fe64216592b30e61d19c00654e19a4",
+   "createdAt": "2026-12-31T17:10:25.285476Z",
    "blobs": {
     "lib/network/CachedImage.js": "7f7d52f35a0021ad1142ba73dbb833e2c4d0ead0",
     "common-docs-files/js/ie10-viewport-bug-workaround.js": "7f53b614584cadb28aa9fc31f4aa89d5ddc9f622",
-    "lib/network/dotparser.js": "f3d764da057aa07eff659476afade77433d5bcba"
+    "lib/network/dotparser.js": "1ddf74a6859345d5c05e04d290d5bf260cdd6b94"
    }
   },
   "visjs/vis-network#46": {
@@ -7274,12 +7195,12 @@
   },
   "elastic/kibana#138547": {
    "path": "keyword/elastic__kibana/138547.json",
-   "commitSha": "85924c56ce9f01dd84bb5860c359ce9c98eb946a",
-   "createdAt": "2026-12-29T04:09:34.961623Z",
+   "commitSha": "eafd30898661c9544bc86d40b9ce091f15018978",
+   "createdAt": "2026-12-31T17:10:00.407896Z",
    "blobs": {
     "x-pack/platform/plugins/shared/maps/server/plugin.ts": "dd18c3d31a642e4d09c0ab66756fdceb83f5eb06",
     "x-pack/platform/packages/shared/agent-builder-dashboards/kbn-evals-suite-agent-builder-dashboards/evals/dashboards/datasets/creation.ts": "4bb0904e10e2a2e6fd1be09946b74d5c27540bf9",
-    "src/platform/packages/shared/kbn-synthtrace/src/scenarios/helpers/digital_experience_apps.ts": "96c136df9eb9bae07fabf5a28cf351e3969a7126"
+    "src/platform/packages/shared/kbn-synthtrace/src/scenarios/helpers/digital_experience_apps.ts": "a5f12d7a0581e0b941d9c7a67c2179cfc7e73d03"
    }
   },
   "elastic/kibana#176244": {
@@ -8054,11 +7975,11 @@
   },
   "apache/seatunnel#10284": {
    "path": "keyword/apache__seatunnel/10284.json",
-   "commitSha": "5f9c6d42c13ead3ba0854e170fa00ba8ac2e02ae",
-   "createdAt": "2026-12-29T04:18:39.596225Z",
+   "commitSha": "e7252a27ff5174d9060369b6855605ccfe477935",
+   "createdAt": "2026-12-31T17:08:27.164975Z",
    "blobs": {
     "seatunnel-cli/seatunnel_cli/agents.py": "1fab83423701d760fdbefd4ac254cf7f3f9c3b33",
-    "seatunnel-engine/seatunnel-engine-server/src/main/java/org/apache/seatunnel/engine/server/TaskExecutionService.java": "94b52b55e8b340b8afea43d4ef52f5a67346f24a",
+    "seatunnel-engine/seatunnel-engine-server/src/main/java/org/apache/seatunnel/engine/server/TaskExecutionService.java": "7c4941f3cb1a77d88044c504366492b42dbbdb4a",
     "seatunnel-cli/benchmark/execution.py": "66175179afb27cc2a720a3e0957f06f8667e9adf"
    }
   },
@@ -8424,10 +8345,10 @@
   },
   "apache/seatunnel#12125": {
    "path": "keyword/apache__seatunnel/12125.json",
-   "commitSha": "5f9c6d42c13ead3ba0854e170fa00ba8ac2e02ae",
-   "createdAt": "2026-12-29T04:19:58.446561Z",
+   "commitSha": "e7252a27ff5174d9060369b6855605ccfe477935",
+   "createdAt": "2026-12-31T17:08:29.951114Z",
    "blobs": {
-    "seatunnel-engine/seatunnel-engine-server/src/main/java/org/apache/seatunnel/engine/server/TaskExecutionService.java": "94b52b55e8b340b8afea43d4ef52f5a67346f24a",
+    "seatunnel-engine/seatunnel-engine-server/src/main/java/org/apache/seatunnel/engine/server/TaskExecutionService.java": "7c4941f3cb1a77d88044c504366492b42dbbdb4a",
     "seatunnel-engine/seatunnel-engine-server/src/main/java/org/apache/seatunnel/engine/server/master/JobMaster.java": "9f806fd45241214a4803e1fc075966d8862e787e",
     "seatunnel-engine/seatunnel-engine-server/src/main/java/org/apache/seatunnel/engine/server/SeaTunnelServer.java": "5c541a67e920596c5bb378150703765b2660d337"
    }
@@ -8494,10 +8415,10 @@
   },
   "apache/seatunnel#12118": {
    "path": "keyword/apache__seatunnel/12118.json",
-   "commitSha": "5f9c6d42c13ead3ba0854e170fa00ba8ac2e02ae",
-   "createdAt": "2026-12-29T04:20:13.279900Z",
+   "commitSha": "e7252a27ff5174d9060369b6855605ccfe477935",
+   "createdAt": "2026-12-31T17:08:32.843951Z",
    "blobs": {
-    "seatunnel-engine/seatunnel-engine-server/src/main/java/org/apache/seatunnel/engine/server/TaskExecutionService.java": "94b52b55e8b340b8afea43d4ef52f5a67346f24a",
+    "seatunnel-engine/seatunnel-engine-server/src/main/java/org/apache/seatunnel/engine/server/TaskExecutionService.java": "7c4941f3cb1a77d88044c504366492b42dbbdb4a",
     "seatunnel-cli/seatunnel_cli/diagnostics/jobs.py": "122213898d3809f8950cf5e29906288d45a5be46",
     "seatunnel-engine/seatunnel-engine-server/src/main/java/org/apache/seatunnel/engine/server/dag/physical/SubPlan.java": "008d2314da577a785640aa4b733c8e224bcb94cf"
    }
@@ -8534,12 +8455,12 @@
   },
   "apache/seatunnel#12126": {
    "path": "keyword/apache__seatunnel/12126.json",
-   "commitSha": "5f9c6d42c13ead3ba0854e170fa00ba8ac2e02ae",
-   "createdAt": "2026-12-29T04:20:21.792474Z",
+   "commitSha": "e7252a27ff5174d9060369b6855605ccfe477935",
+   "createdAt": "2026-12-31T17:08:35.801967Z",
    "blobs": {
     "seatunnel-engine/seatunnel-engine-server/src/main/java/org/apache/seatunnel/engine/server/CoordinatorService.java": "c610a7e5acc1d6b7ea45c966da590d61542c837b",
     "seatunnel-cli/seatunnel_cli/diagnostics/jobs.py": "122213898d3809f8950cf5e29906288d45a5be46",
-    "seatunnel-engine/seatunnel-engine-server/src/main/java/org/apache/seatunnel/engine/server/TaskExecutionService.java": "94b52b55e8b340b8afea43d4ef52f5a67346f24a"
+    "seatunnel-engine/seatunnel-engine-server/src/main/java/org/apache/seatunnel/engine/server/TaskExecutionService.java": "7c4941f3cb1a77d88044c504366492b42dbbdb4a"
    }
   },
   "apache/seatunnel#11663": {
@@ -10624,12 +10545,12 @@
   },
   "apache/dubbo#13041": {
    "path": "keyword/apache__dubbo/13041.json",
-   "commitSha": "8a1c436ee8e7c00b4791116de25fbc3ac63f7aec",
-   "createdAt": "2026-12-29T22:59:55.625584Z",
+   "commitSha": "2e7f28f7adbaef8744c477dd5befb5e60ea2c1b9",
+   "createdAt": "2026-12-31T17:10:03.862628Z",
    "blobs": {
     "dubbo-remoting/dubbo-remoting-netty4/src/main/java/org/apache/dubbo/remoting/transport/netty4/AbstractNettyConnectionClient.java": "b6e4d1a92329aad4619dbecfa9dbdb586fdb24ff",
-    "dubbo-remoting/dubbo-remoting-netty4/src/main/java/org/apache/dubbo/remoting/transport/netty4/NettyConnectionClient.java": "b23a11635b5984feaf7ff30438c216869a910a69",
-    "dubbo-remoting/dubbo-remoting-netty4/src/main/java/org/apache/dubbo/remoting/transport/netty4/NettyClient.java": "d541d5475353a95aa4e00c7006363d0780f07bfb"
+    "dubbo-remoting/dubbo-remoting-netty4/src/main/java/org/apache/dubbo/remoting/transport/netty4/NettyClient.java": "155361faa6514739aa4f38cf4e19ecec4f6d9868",
+    "dubbo-remoting/dubbo-remoting-netty4/src/main/java/org/apache/dubbo/remoting/transport/netty4/NettyConnectionClient.java": "b23a11635b5984feaf7ff30438c216869a910a69"
    }
   },
   "apache/dubbo#13854": {
@@ -10964,11 +10885,11 @@
   },
   "apache/dubbo#13225": {
    "path": "keyword/apache__dubbo/13225.json",
-   "commitSha": "8a1c436ee8e7c00b4791116de25fbc3ac63f7aec",
-   "createdAt": "2026-12-29T23:00:33.943154Z",
+   "commitSha": "2e7f28f7adbaef8744c477dd5befb5e60ea2c1b9",
+   "createdAt": "2026-12-31T17:10:05.255276Z",
    "blobs": {
+    "dubbo-remoting/dubbo-remoting-netty4/src/main/java/org/apache/dubbo/remoting/transport/netty4/NettyClient.java": "155361faa6514739aa4f38cf4e19ecec4f6d9868",
     "dubbo-remoting/dubbo-remoting-netty4/src/main/java/org/apache/dubbo/remoting/transport/netty4/NettyConnectionClient.java": "b23a11635b5984feaf7ff30438c216869a910a69",
-    "dubbo-remoting/dubbo-remoting-netty4/src/main/java/org/apache/dubbo/remoting/transport/netty4/NettyClient.java": "d541d5475353a95aa4e00c7006363d0780f07bfb",
     "dubbo-remoting/dubbo-remoting-http3/src/main/java/org/apache/dubbo/remoting/transport/netty4/NettyHttp3ConnectionClient.java": "6110198d2280a925b340742a3441db1b09f845ed"
    }
   },
@@ -11044,12 +10965,12 @@
   },
   "apache/dubbo#12625": {
    "path": "keyword/apache__dubbo/12625.json",
-   "commitSha": "8a1c436ee8e7c00b4791116de25fbc3ac63f7aec",
-   "createdAt": "2026-12-29T23:00:42.856962Z",
+   "commitSha": "2e7f28f7adbaef8744c477dd5befb5e60ea2c1b9",
+   "createdAt": "2026-12-31T17:10:06.662582Z",
    "blobs": {
     "dubbo-remoting/dubbo-remoting-netty4/src/main/java/org/apache/dubbo/remoting/transport/netty4/NettyConnectionClient.java": "b23a11635b5984feaf7ff30438c216869a910a69",
-    "dubbo-registry/dubbo-registry-nacos/src/main/java/org/apache/dubbo/registry/nacos/NacosServiceDiscovery.java": "4c9464979c5f902035aefe3b0ae2728f464ce109",
-    "dubbo-remoting/dubbo-remoting-api/src/main/java/org/apache/dubbo/remoting/transport/AbstractClient.java": "1716f886f03395a0ed124249b1166f11524e10ac"
+    "dubbo-remoting/dubbo-remoting-netty4/src/main/java/org/apache/dubbo/remoting/transport/netty4/NettyClient.java": "155361faa6514739aa4f38cf4e19ecec4f6d9868",
+    "dubbo-registry/dubbo-registry-nacos/src/main/java/org/apache/dubbo/registry/nacos/NacosServiceDiscovery.java": "4c9464979c5f902035aefe3b0ae2728f464ce109"
    }
   },
   "apache/dubbo#12381": {
@@ -11324,12 +11245,12 @@
   },
   "apache/dubbo#7666": {
    "path": "keyword/apache__dubbo/7666.json",
-   "commitSha": "8a1c436ee8e7c00b4791116de25fbc3ac63f7aec",
-   "createdAt": "2026-12-29T23:01:14.341582Z",
+   "commitSha": "2e7f28f7adbaef8744c477dd5befb5e60ea2c1b9",
+   "createdAt": "2026-12-31T17:10:08.072770Z",
    "blobs": {
-    "dubbo-common/src/main/java/org/apache/dubbo/common/constants/CommonConstants.java": "81c0ebc9645897ac5e3dd425e9895f91130a2eaa",
-    "dubbo-remoting/dubbo-remoting-api/src/main/java/org/apache/dubbo/remoting/exchange/support/header/ReconnectTimerTask.java": "0ce40b593c5c7ab572245550ce54dd401bdea51b",
-    "dubbo-compatible/src/main/java/com/alibaba/dubbo/common/Constants.java": "724b9f5da46ac8c0863b370f1fe4669fc01feb4e"
+    "dubbo-remoting/dubbo-remoting-netty4/src/main/java/org/apache/dubbo/remoting/transport/netty4/NettyClient.java": "155361faa6514739aa4f38cf4e19ecec4f6d9868",
+    "dubbo-remoting/dubbo-remoting-api/src/main/java/org/apache/dubbo/remoting/exchange/support/header/ReconnectTimerTask.java": "5c8569a85adc01f8838003ceee705d259ebc64f2",
+    "dubbo-common/src/main/java/org/apache/dubbo/common/constants/CommonConstants.java": "81c0ebc9645897ac5e3dd425e9895f91130a2eaa"
    }
   },
   "apache/dubbo#7258": {
@@ -11860,16 +11781,6 @@
     "app/[locale]/anki-converter/page.tsx": "1afb6c45dc6951442d14b1772071f361bb7aecac",
     "features/Academy/data/hiraganaBlogPost.ts": "e99859112854444f35395a0ad64ac91ae81d9a63",
     "next.config.ts": "a09b8f675d76d64464928e65757c061fc6f09992"
-   }
-  },
-  "lingdojo/kana-dojo#36631": {
-   "path": "keyword/lingdojo__kana-dojo/36631.json",
-   "commitSha": "8a0546e823b34e061af82f1757e05d6ee6d68834",
-   "createdAt": "2026-12-30T07:16:19.419671Z",
-   "blobs": {
-    "app/[locale]/anki-converter/page.tsx": "1afb6c45dc6951442d14b1772071f361bb7aecac",
-    "public/sw.js": "50debfca639b6ea25266c2ec81eb99d48dda7853",
-    "features/Academy/data/hiraganaBlogPost.ts": "e99859112854444f35395a0ad64ac91ae81d9a63"
    }
   },
   "lingdojo/kana-dojo#36629": {
@@ -13872,16 +13783,6 @@
     "app/[locale]/credits/page.tsx": "f1d128655c8ca8ce8cdea433bfd05d1b24ce3da8"
    }
   },
-  "lingdojo/kana-dojo#36691": {
-   "path": "keyword/lingdojo__kana-dojo/36691.json",
-   "commitSha": "84065233bd411a0df68ce11e94c18b18a95af7ab",
-   "createdAt": "2026-12-30T22:52:15.886192Z",
-   "blobs": {
-    "next.config.ts": "a09b8f675d76d64464928e65757c061fc6f09992",
-    "app/[locale]/anki-converter/page.tsx": "1afb6c45dc6951442d14b1772071f361bb7aecac",
-    "public/sw.js": "50debfca639b6ea25266c2ec81eb99d48dda7853"
-   }
-  },
   "lingdojo/kana-dojo#36689": {
    "path": "keyword/lingdojo__kana-dojo/36689.json",
    "commitSha": "84065233bd411a0df68ce11e94c18b18a95af7ab",
@@ -15580,6 +15481,1176 @@
     "src-tauri/src/writing.rs": "8c1585dc7fc1fbe2e9f5f76f4d524a41df32f86c",
     "src/common/utils.ts": "c26f568743122febc818e7530292761fa6d9e27e",
     "src-tauri/src/config.rs": "794414d0ae4af0c39dac49f301017117209b7425"
+   }
+  },
+  "commons-app/apps-android-commons#7729": {
+   "path": "keyword/commons-app__apps-android-commons/7729.json",
+   "commitSha": "ddcfd112e30dd5db012a87d8fc8be613d8571ebb",
+   "createdAt": "2026-12-31T17:08:09.014675Z",
+   "blobs": {
+    "app/src/main/java/fr/free/nrw/commons/CommonsApplication.kt": "c4a10243fb36a07b8b064b3bea3bf2777f0c3ac3",
+    "app/build.gradle.kts": "5d5f4d4bc4e1a817a97b632f18308f64503d10e5",
+    "app/src/main/java/fr/free/nrw/commons/di/NetworkingModule.kt": "10143e4e9931ab3793dbc9ee3cc09a61794a08be"
+   }
+  },
+  "commons-app/apps-android-commons#7727": {
+   "path": "keyword/commons-app__apps-android-commons/7727.json",
+   "commitSha": "ddcfd112e30dd5db012a87d8fc8be613d8571ebb",
+   "createdAt": "2026-12-31T17:08:09.391234Z",
+   "blobs": {
+    "app/src/main/java/fr/free/nrw/commons/edit/EditActivity.kt": "baafb3b78ca3835f8b7899156c1f9fd12d3f1ac0",
+    "app/src/main/java/fr/free/nrw/commons/CommonsApplication.kt": "c4a10243fb36a07b8b064b3bea3bf2777f0c3ac3",
+    "app/build.gradle.kts": "5d5f4d4bc4e1a817a97b632f18308f64503d10e5"
+   }
+  },
+  "lingdojo/kana-dojo#36744": {
+   "path": "keyword/lingdojo__kana-dojo/36744.json",
+   "commitSha": "7cae6393971d9bb76b2f9fec181a19f1488508ac",
+   "createdAt": "2026-12-31T17:08:15.236478Z",
+   "blobs": {
+    "app/[locale]/anki-converter/page.tsx": "1afb6c45dc6951442d14b1772071f361bb7aecac",
+    "public/sw.js": "50debfca639b6ea25266c2ec81eb99d48dda7853",
+    "next.config.ts": "a09b8f675d76d64464928e65757c061fc6f09992"
+   }
+  },
+  "lingdojo/kana-dojo#36742": {
+   "path": "keyword/lingdojo__kana-dojo/36742.json",
+   "commitSha": "7cae6393971d9bb76b2f9fec181a19f1488508ac",
+   "createdAt": "2026-12-31T17:08:15.595532Z",
+   "blobs": {
+    "app/[locale]/anki-converter/page.tsx": "1afb6c45dc6951442d14b1772071f361bb7aecac",
+    "public/sw.js": "50debfca639b6ea25266c2ec81eb99d48dda7853",
+    "features/Translator/components/SEOContent.tsx": "5b9d0afc4a82e09520fb33598722b6db69094e40"
+   }
+  },
+  "lingdojo/kana-dojo#36738": {
+   "path": "keyword/lingdojo__kana-dojo/36738.json",
+   "commitSha": "7cae6393971d9bb76b2f9fec181a19f1488508ac",
+   "createdAt": "2026-12-31T17:08:15.952408Z",
+   "blobs": {
+    "public/sw.js": "50debfca639b6ea25266c2ec81eb99d48dda7853",
+    "app/[locale]/anki-converter/page.tsx": "1afb6c45dc6951442d14b1772071f361bb7aecac",
+    "features/Translator/components/SEOContent.tsx": "5b9d0afc4a82e09520fb33598722b6db69094e40"
+   }
+  },
+  "lingdojo/kana-dojo#36735": {
+   "path": "keyword/lingdojo__kana-dojo/36735.json",
+   "commitSha": "7cae6393971d9bb76b2f9fec181a19f1488508ac",
+   "createdAt": "2026-12-31T17:08:16.327559Z",
+   "blobs": {
+    "app/[locale]/anki-converter/page.tsx": "1afb6c45dc6951442d14b1772071f361bb7aecac",
+    "features/Academy/data/hiraganaBlogPost.ts": "e99859112854444f35395a0ad64ac91ae81d9a63",
+    "public/sw.js": "50debfca639b6ea25266c2ec81eb99d48dda7853"
+   }
+  },
+  "lingdojo/kana-dojo#36728": {
+   "path": "keyword/lingdojo__kana-dojo/36728.json",
+   "commitSha": "7cae6393971d9bb76b2f9fec181a19f1488508ac",
+   "createdAt": "2026-12-31T17:08:16.704806Z",
+   "blobs": {
+    "app/[locale]/anki-converter/page.tsx": "1afb6c45dc6951442d14b1772071f361bb7aecac",
+    "public/sw.js": "50debfca639b6ea25266c2ec81eb99d48dda7853",
+    "app/api/trivia/route.ts": "e958d17a1e89f81bf6d45b8cd79029268a808eb6"
+   }
+  },
+  "INRIA/spoon#1876": {
+   "path": "keyword/INRIA__spoon/1876.json",
+   "commitSha": "a0e718597fe870db73a0a4041dcd75f5a8255159",
+   "createdAt": "2026-12-31T17:10:33.217499Z",
+   "blobs": {
+    "chore/check-javadoc-regressions.py": "111fc6c701634d3e4de38dc70a889acad84713f1",
+    "doc/_release/changelog_generator/changelog.js": "f4718c500f83665efa584f563331ae754a55ced7",
+    "spoon-smpl/src/main/java/spoon/smpl/SmPLGrep.java": "c5eacd4019a012c8918cce911059113c49a98a09"
+   }
+  },
+  "INRIA/spoon#1818": {
+   "path": "keyword/INRIA__spoon/1818.json",
+   "commitSha": "a0e718597fe870db73a0a4041dcd75f5a8255159",
+   "createdAt": "2026-12-31T17:10:33.741219Z",
+   "blobs": {
+    "chore/check-javadoc-regressions.py": "111fc6c701634d3e4de38dc70a889acad84713f1",
+    "src/main/java/spoon/LovecraftException.java": "b4cb057b30e3cab52dc09913d6450d763bbb2970",
+    "src/main/java/spoon/compiler/Environment.java": "fc8db85e651a05d671a4f14f9ee68fea97cf0ee5"
+   }
+  },
+  "INRIA/spoon#3923": {
+   "path": "keyword/INRIA__spoon/3923.json",
+   "commitSha": "a0e718597fe870db73a0a4041dcd75f5a8255159",
+   "createdAt": "2026-12-31T17:10:34.273260Z",
+   "blobs": {
+    "chore/check-javadoc-regressions.py": "111fc6c701634d3e4de38dc70a889acad84713f1",
+    "chore/CheckJavadoc.java": "eb2a99e64653add113c362089691bee24c1e9f2a",
+    "src/main/java/spoon/compiler/Environment.java": "fc8db85e651a05d671a4f14f9ee68fea97cf0ee5"
+   }
+  },
+  "INRIA/spoon#3623": {
+   "path": "keyword/INRIA__spoon/3623.json",
+   "commitSha": "a0e718597fe870db73a0a4041dcd75f5a8255159",
+   "createdAt": "2026-12-31T17:10:34.808587Z",
+   "blobs": {
+    "src/main/java/spoon/compiler/Environment.java": "fc8db85e651a05d671a4f14f9ee68fea97cf0ee5",
+    "src/main/java/spoon/support/StandardEnvironment.java": "85b09ccadea8ddbc261fe19d098eeddadc3ebd89",
+    "src/main/java/spoon/support/sniper/internal/SourceFragmentContextNormal.java": "777edd3f1197934b9696c1c0ad2de05f7d2e348c"
+   }
+  },
+  "INRIA/spoon#4924": {
+   "path": "keyword/INRIA__spoon/4924.json",
+   "commitSha": "a0e718597fe870db73a0a4041dcd75f5a8255159",
+   "createdAt": "2026-12-31T17:10:35.367321Z",
+   "blobs": {
+    "src/main/java/spoon/LovecraftException.java": "b4cb057b30e3cab52dc09913d6450d763bbb2970",
+    "src/main/java/spoon/compiler/Environment.java": "fc8db85e651a05d671a4f14f9ee68fea97cf0ee5",
+    "src/main/java/spoon/support/adaption/TypeAdaptor.java": "73ef7e7191150331d21c9c06a59d629642c16963"
+   }
+  },
+  "INRIA/spoon#2228": {
+   "path": "keyword/INRIA__spoon/2228.json",
+   "commitSha": "a0e718597fe870db73a0a4041dcd75f5a8255159",
+   "createdAt": "2026-12-31T17:10:35.899983Z",
+   "blobs": {
+    "chore/check-javadoc-regressions.py": "111fc6c701634d3e4de38dc70a889acad84713f1",
+    "src/main/java/spoon/compiler/Environment.java": "fc8db85e651a05d671a4f14f9ee68fea97cf0ee5",
+    "doc/_release/changelog_generator/changelog.js": "f4718c500f83665efa584f563331ae754a55ced7"
+   }
+  },
+  "INRIA/spoon#3705": {
+   "path": "keyword/INRIA__spoon/3705.json",
+   "commitSha": "a0e718597fe870db73a0a4041dcd75f5a8255159",
+   "createdAt": "2026-12-31T17:10:36.437600Z",
+   "blobs": {
+    "chore/check-javadoc-regressions.py": "111fc6c701634d3e4de38dc70a889acad84713f1",
+    "src/main/java/spoon/support/compiler/jdt/ReferenceBuilder.java": "eda91a6da9c50d9dc8d2b6a18046eaa7c8bfaa95",
+    "src/main/java/spoon/support/reflect/reference/CtReferenceImpl.java": "da25bcf30b5981819489263cc69c2ae2fe660ec3"
+   }
+  },
+  "INRIA/spoon#1268": {
+   "path": "keyword/INRIA__spoon/1268.json",
+   "commitSha": "a0e718597fe870db73a0a4041dcd75f5a8255159",
+   "createdAt": "2026-12-31T17:10:36.967503Z",
+   "blobs": {
+    "src/main/java/spoon/reflect/factory/CodeFactory.java": "36b2b46c3845e567102bf5c72e1f7adfd91f19e0",
+    "chore/CheckJavadoc.java": "eb2a99e64653add113c362089691bee24c1e9f2a",
+    "src/main/java/spoon/pattern/PatternParameterConfigurator.java": "7f9ecf8952b0f00f936ecd8e4b26051538b65003"
+   }
+  },
+  "INRIA/spoon#4667": {
+   "path": "keyword/INRIA__spoon/4667.json",
+   "commitSha": "a0e718597fe870db73a0a4041dcd75f5a8255159",
+   "createdAt": "2026-12-31T17:10:37.513017Z",
+   "blobs": {
+    "src/main/java/spoon/reflect/visitor/OperatorHelper.java": "78520a38cd67466348e07fb244896704539632e5",
+    "src/main/java/spoon/reflect/factory/TypeFactory.java": "244b094422a90e7a5902dd0a6b83fd67f7c18884",
+    "src/main/java/spoon/support/visitor/java/internal/AbstractRuntimeBuilderContext.java": "9f2cf3643927f41814e254c8785758f4eeb8f68b"
+   }
+  },
+  "INRIA/spoon#1269": {
+   "path": "keyword/INRIA__spoon/1269.json",
+   "commitSha": "a0e718597fe870db73a0a4041dcd75f5a8255159",
+   "createdAt": "2026-12-31T17:10:38.028522Z",
+   "blobs": {
+    "src/main/java/spoon/support/reflect/declaration/CtElementImpl.java": "46e84375453a4246d463634c64b000d18b89cedb",
+    "src/main/java/spoon/support/compiler/jdt/PositionBuilder.java": "64d0ed84ae8e9b4ea30d48023af62504e7ec604d",
+    "src/main/java/spoon/pattern/Generator.java": "1fb113670b3a68518b25b22f1f2a9c95c241e376"
+   }
+  },
+  "INRIA/spoon#3118": {
+   "path": "keyword/INRIA__spoon/3118.json",
+   "commitSha": "a0e718597fe870db73a0a4041dcd75f5a8255159",
+   "createdAt": "2026-12-31T17:10:38.583113Z",
+   "blobs": {
+    "src/main/java/spoon/template/StatementTemplate.java": "f9a1f65f44fe4b3b84fed4ed0ce615b17387b841",
+    "src/main/java/spoon/pattern/PatternParameterConfigurator.java": "7f9ecf8952b0f00f936ecd8e4b26051538b65003",
+    "src/main/java/spoon/reflect/factory/FactoryImpl.java": "d8b5cbb11418bbbbb7720b84c599fc5de7336a05"
+   }
+  },
+  "INRIA/spoon#2732": {
+   "path": "keyword/INRIA__spoon/2732.json",
+   "commitSha": "a0e718597fe870db73a0a4041dcd75f5a8255159",
+   "createdAt": "2026-12-31T17:10:39.141930Z",
+   "blobs": {
+    "chore/check-javadoc-regressions.py": "111fc6c701634d3e4de38dc70a889acad84713f1",
+    "doc/_release/changelog_generator/changelog.js": "f4718c500f83665efa584f563331ae754a55ced7",
+    "src/main/java/spoon/support/compiler/jdt/ReferenceBuilder.java": "eda91a6da9c50d9dc8d2b6a18046eaa7c8bfaa95"
+   }
+  },
+  "INRIA/spoon#1728": {
+   "path": "keyword/INRIA__spoon/1728.json",
+   "commitSha": "a0e718597fe870db73a0a4041dcd75f5a8255159",
+   "createdAt": "2026-12-31T17:10:39.689435Z",
+   "blobs": {
+    "doc/_release/changelog_generator/changelog.js": "f4718c500f83665efa584f563331ae754a55ced7",
+    "spoon-control-flow/src/main/java/fr/inria/controlflow/ControlFlowBuilder.java": "19dd541dc515ae23491e697d8dd829a6574c4edf",
+    "doc/_release/deploy_archives.py": "4cdda2c2aad4e2d04a46d9cda798528075d7acca"
+   }
+  },
+  "INRIA/spoon#1727": {
+   "path": "keyword/INRIA__spoon/1727.json",
+   "commitSha": "a0e718597fe870db73a0a4041dcd75f5a8255159",
+   "createdAt": "2026-12-31T17:10:40.246903Z",
+   "blobs": {
+    "src/main/java/spoon/compiler/Environment.java": "fc8db85e651a05d671a4f14f9ee68fea97cf0ee5",
+    "src/main/java/spoon/reflect/declaration/CtElement.java": "86d30251a8cc023ebe9d3f27897ae35b57c5ed50",
+    "src/main/java/spoon/pattern/internal/node/ElementNode.java": "a432d887f39dd3e26345414759385814bdcdfbe8"
+   }
+  },
+  "INRIA/spoon#2137": {
+   "path": "keyword/INRIA__spoon/2137.json",
+   "commitSha": "a0e718597fe870db73a0a4041dcd75f5a8255159",
+   "createdAt": "2026-12-31T17:10:40.799059Z",
+   "blobs": {
+    "spoon-smpl/tools/gen-e2e-testsuite.py": "444c718ccd1a6072d50ee24b060350933cc2f731",
+    "src/main/java/spoon/reflect/visitor/filter/PotentialVariableDeclarationFunction.java": "4d6f1eb8fa67b683a3be3dc549748bd70ce0e1c8",
+    "src/main/java/spoon/compiler/Environment.java": "fc8db85e651a05d671a4f14f9ee68fea97cf0ee5"
+   }
+  },
+  "apache/hertzbeat#3166": {
+   "path": "keyword/apache__hertzbeat/3166.json",
+   "commitSha": "7a34caefc4991ed4f2b6f167266b9fda84677c95",
+   "createdAt": "2026-12-31T17:10:47.335359Z",
+   "blobs": {
+    "hertzbeat-common-core/src/main/java/org/apache/hertzbeat/common/constants/CommonConstants.java": "0a283befc74a07719521f6d3cd8636ff534258d4",
+    "hertzbeat-manager/src/main/java/org/apache/hertzbeat/manager/config/SwaggerConfig.java": "2ea060bf597706512f5787e6a616e7dae89f0b3d",
+    "hertzbeat-ai/src/main/java/org/apache/hertzbeat/ai/tools/impl/MonitorToolsImpl.java": "6a1dfd1ab04b12500a66a67d506b175137e68ba8"
+   }
+  },
+  "apache/hertzbeat#4416": {
+   "path": "keyword/apache__hertzbeat/4416.json",
+   "commitSha": "7a34caefc4991ed4f2b6f167266b9fda84677c95",
+   "createdAt": "2026-12-31T17:10:50.276272Z",
+   "blobs": {
+    "hertzbeat-observability/src/main/java/org/apache/hertzbeat/observability/instrumentation/v2/service/ContainerLaunch.java": "3cbb8f3ed3a273a0f5f48b7bf57d3e8506eca4d0",
+    "web-app/src/features/instrumentation/components/instrumentation-guide-note.tsx": "b71b8d2355262639932f5a39bb42b08b32d21383",
+    "web-app/scripts/browser/session-ordering-entry.mjs": "b4f137b0bf2471676b398940f0ea403ca3df9bfb"
+   }
+  },
+  "apache/hertzbeat#698": {
+   "path": "keyword/apache__hertzbeat/698.json",
+   "commitSha": "7a34caefc4991ed4f2b6f167266b9fda84677c95",
+   "createdAt": "2026-12-31T17:10:53.188887Z",
+   "blobs": {
+    "hertzbeat-collector/hertzbeat-collector-basic/src/main/java/org/apache/hertzbeat/collector/collect/dns/DnsCollectImpl.java": "9c5d897d20283102bb7153730582fa0a8992a64b",
+    "web-app/src/features/explore/components/metric-ask-dialog.tsx": "88af3dcf04f05016f4d45c76b83707c7fe2ce9e2",
+    "web-app/src/features/explore/components/explore-log-measure-selector.tsx": "17e13818ef1b8277493fa4471d60e9b251416449"
+   }
+  },
+  "apache/hertzbeat#3496": {
+   "path": "keyword/apache__hertzbeat/3496.json",
+   "commitSha": "7a34caefc4991ed4f2b6f167266b9fda84677c95",
+   "createdAt": "2026-12-31T17:10:56.196317Z",
+   "blobs": {
+    "hertzbeat-ai/src/main/java/org/apache/hertzbeat/ai/utils/UtilityClass.java": "f1c221aadee04b329fb688442a296ed1e46151f8",
+    "hertzbeat-warehouse/src/main/java/org/apache/hertzbeat/warehouse/db/GreptimeOrdinaryPercentile.java": "d6532cf5e2b7b6f84af6893917c08e7de5518a5e",
+    "hertzbeat-ai-gateway/src/main/java/org/apache/hertzbeat/ai/gateway/tool/application/AgentWarehouseQueryToolService.java": "31ee31ad337d0e7cd617a4308e2207860ada3d99"
+   }
+  },
+  "apache/hertzbeat#1524": {
+   "path": "keyword/apache__hertzbeat/1524.json",
+   "commitSha": "7a34caefc4991ed4f2b6f167266b9fda84677c95",
+   "createdAt": "2026-12-31T17:10:59.228838Z",
+   "blobs": {
+    "hertzbeat-warehouse/src/main/java/org/apache/hertzbeat/warehouse/store/history/tsdb/vm/VictoriaMetricsDataStorage.java": "04cf3659dffd3955f0a947941e7b01a1dd637c05",
+    "hertzbeat-warehouse/src/main/java/org/apache/hertzbeat/warehouse/store/history/tsdb/vm/VictoriaMetricsClusterDataStorage.java": "9467d699641e3b9ce8de33b0810b0584a8d73c20",
+    "hertzbeat-warehouse/src/main/java/org/apache/hertzbeat/warehouse/store/history/tsdb/greptime/GreptimeDbDataStorage.java": "0fd783b2a74b2793726f01ec97a83f35f7ea1ffd"
+   }
+  },
+  "apache/hertzbeat#1": {
+   "path": "keyword/apache__hertzbeat/1.json",
+   "commitSha": "7a34caefc4991ed4f2b6f167266b9fda84677c95",
+   "createdAt": "2026-12-31T17:11:02.181452Z",
+   "blobs": {
+    "hertzbeat-common-spring/src/main/java/org/apache/hertzbeat/common/entity/manager/StatusPageOrg.java": "567feb23f1703a233d29410f84004fe13ad31ce3",
+    "hertzbeat-manager/src/main/java/org/apache/hertzbeat/manager/pojo/dto/EntityDefinition.java": "f9c3b7d62fdc96a321abeff47376c4f32a08067c",
+    "hertzbeat-common-spring/src/main/java/org/apache/hertzbeat/common/entity/manager/Monitor.java": "dd125bfcfd722cc72f82ea8ec024e500e95e6214"
+   }
+  },
+  "apache/hertzbeat#2780": {
+   "path": "keyword/apache__hertzbeat/2780.json",
+   "commitSha": "7a34caefc4991ed4f2b6f167266b9fda84677c95",
+   "createdAt": "2026-12-31T17:11:05.117368Z",
+   "blobs": {
+    "hertzbeat-collector/hertzbeat-collector-basic/src/main/java/org/apache/hertzbeat/collector/collect/mqtt/MqttSslFactory.java": "3c78bf8fc3ee833ec820a1096dee8d24034e1013",
+    "hertzbeat-ai-gateway/src/main/java/org/apache/hertzbeat/ai/gateway/runtime/AgentTaskCompletionReview.java": "1a2f91072fbfc8b1c916beea75222eda4193d977",
+    "hertzbeat-collector/hertzbeat-collector-common/src/main/java/org/apache/hertzbeat/collector/collect/common/http/CommonHttpClient.java": "86f0c149b8a25f7d53828aa7e0eed12e4dd5c531"
+   }
+  },
+  "apache/hertzbeat#2272": {
+   "path": "keyword/apache__hertzbeat/2272.json",
+   "commitSha": "7a34caefc4991ed4f2b6f167266b9fda84677c95",
+   "createdAt": "2026-12-31T17:11:08.041178Z",
+   "blobs": {
+    "hertzbeat-ai/src/main/java/org/apache/hertzbeat/ai/tools/impl/MonitorToolsImpl.java": "6a1dfd1ab04b12500a66a67d506b175137e68ba8",
+    "hertzbeat-observability/src/main/java/org/apache/hertzbeat/observability/instrumentation/v2/service/ContainerLaunch.java": "3cbb8f3ed3a273a0f5f48b7bf57d3e8506eca4d0",
+    "hertzbeat-observability/src/main/java/org/apache/hertzbeat/observability/instrumentation/v2/service/InstrumentationCatalogV2Service.java": "e613ecad4e3e90fb8e95b688edc8880c65ada4b0"
+   }
+  },
+  "apache/hertzbeat#670": {
+   "path": "keyword/apache__hertzbeat/670.json",
+   "commitSha": "7a34caefc4991ed4f2b6f167266b9fda84677c95",
+   "createdAt": "2026-12-31T17:11:10.956358Z",
+   "blobs": {
+    "hertzbeat-common-core/src/main/java/org/apache/hertzbeat/common/entity/job/Metrics.java": "7b351ef8a37737a4ec637bdf92b270a423b71699",
+    "hertzbeat-collector/hertzbeat-collector-basic/src/main/java/org/apache/hertzbeat/collector/collect/database/JdbcCommonCollect.java": "a69fd76f34c34446345ba3983ef594aaf2d941a4",
+    "hertzbeat-ai-gateway/src/main/java/org/apache/hertzbeat/ai/gateway/tool/protocol/AgentProtocolPrimitiveToolService.java": "b77855f57362b20edefceac83b8994d49dc588e0"
+   }
+  },
+  "apache/hertzbeat#1525": {
+   "path": "keyword/apache__hertzbeat/1525.json",
+   "commitSha": "7a34caefc4991ed4f2b6f167266b9fda84677c95",
+   "createdAt": "2026-12-31T17:11:13.893715Z",
+   "blobs": {
+    "hertzbeat-ai/src/main/java/org/apache/hertzbeat/ai/service/impl/ChatClientProviderServiceImpl.java": "860b70f6b80820462b5a76ce161671eca3ef0f0f",
+    "hertzbeat-collector/hertzbeat-collector-basic/src/main/java/org/apache/hertzbeat/collector/collect/dns/DnsCollectImpl.java": "9c5d897d20283102bb7153730582fa0a8992a64b",
+    "web-app/src/features/alert/controller/use-notice-template-submit.ts": "7a00cbfb957ec360d7563a0618a104ada94a8fef"
+   }
+  },
+  "apache/hertzbeat#1385": {
+   "path": "keyword/apache__hertzbeat/1385.json",
+   "commitSha": "7a34caefc4991ed4f2b6f167266b9fda84677c95",
+   "createdAt": "2026-12-31T17:11:16.826920Z",
+   "blobs": {
+    "hertzbeat-alerter/src/main/java/org/apache/hertzbeat/alert/service/impl/TencentExternAlertService.java": "c2ace9aad18d5ebfc9552dfe6fb9f3205c1affc6",
+    "hertzbeat-common-core/src/main/java/org/apache/hertzbeat/common/constants/SmsConstants.java": "be7cf4eedf3d8814ee3dd67f6cdfc7f979a013ad",
+    "hertzbeat-common-core/src/main/java/org/apache/hertzbeat/common/entity/dto/sms/SmsConfig.java": "2027147f0d7b6b09bccf751ed8519d57ec9f9621"
+   }
+  },
+  "apache/hertzbeat#1186": {
+   "path": "keyword/apache__hertzbeat/1186.json",
+   "commitSha": "7a34caefc4991ed4f2b6f167266b9fda84677c95",
+   "createdAt": "2026-12-31T17:11:19.788635Z",
+   "blobs": {
+    "hertzbeat-observability/src/main/java/org/apache/hertzbeat/observability/instrumentation/v2/guide/InstrumentationSourceGuideV2Registry.java": "0a9c9d3f4c0515a88b06710767a7505f52b3d833",
+    "hertzbeat-collector/hertzbeat-collector-basic/src/main/java/org/apache/hertzbeat/collector/collect/ipmi2/protocol/ipmi/command/sdr/code/IpmiSensorUnitTypeCode.java": "a666a55ae6a1201ccca189b5dc297a11c44b1416",
+    "web-app/src/shared/theme/hertzbeat-theme.ts": "6d0f4131ad28d1ee233cebad7ce37d8dcd6aaea5"
+   }
+  },
+  "apache/hertzbeat#1028": {
+   "path": "keyword/apache__hertzbeat/1028.json",
+   "commitSha": "7a34caefc4991ed4f2b6f167266b9fda84677c95",
+   "createdAt": "2026-12-31T17:11:22.710623Z",
+   "blobs": {
+    "hertzbeat-collector/hertzbeat-collector-basic/src/main/java/org/apache/hertzbeat/collector/collect/ipmi2/protocol/ipmi/command/sdr/code/IpmiSensorUnitTypeCode.java": "a666a55ae6a1201ccca189b5dc297a11c44b1416",
+    "hertzbeat-alerter/src/main/java/org/apache/hertzbeat/alert/integration/guide/DirectAlertIntegrationGuideContent.java": "80c7f423fbaf33085569a365e1c76dd9fc09dd3e",
+    "web-app/src/shared/alert-summary/alert-summary-contract.ts": "85abfce268afb661b8fa07ace81c33494c3a2b1c"
+   }
+  },
+  "apache/hertzbeat#1045": {
+   "path": "keyword/apache__hertzbeat/1045.json",
+   "commitSha": "7a34caefc4991ed4f2b6f167266b9fda84677c95",
+   "createdAt": "2026-12-31T17:11:25.635693Z",
+   "blobs": {
+    "hertzbeat-ai/src/main/java/org/apache/hertzbeat/ai/tools/impl/MetricsToolsImpl.java": "b7ab46f838d30eaffc000dcdf405c9bbe67b82cf",
+    "hertzbeat-warehouse/src/main/java/org/apache/hertzbeat/warehouse/store/realtime/redis/RedisDataStorage.java": "14a4e69837db5c7717d59a25e874467ee93f5ea9",
+    "hertzbeat-ai/src/main/java/org/apache/hertzbeat/ai/tools/impl/MonitorToolsImpl.java": "6a1dfd1ab04b12500a66a67d506b175137e68ba8"
+   }
+  },
+  "apache/hertzbeat#671": {
+   "path": "keyword/apache__hertzbeat/671.json",
+   "commitSha": "7a34caefc4991ed4f2b6f167266b9fda84677c95",
+   "createdAt": "2026-12-31T17:11:28.543535Z",
+   "blobs": {
+    "hertzbeat-common-core/src/main/java/org/apache/hertzbeat/common/entity/job/Metrics.java": "7b351ef8a37737a4ec637bdf92b270a423b71699",
+    "hertzbeat-collector/hertzbeat-collector-common/src/main/java/org/apache/hertzbeat/collector/dispatch/DispatchConstants.java": "528b86f2a2db17719efa96591aa1ebd1b3c1f83c",
+    "hertzbeat-ai-gateway/src/main/java/org/apache/hertzbeat/ai/gateway/tool/protocol/AgentProtocolPrimitiveToolService.java": "b77855f57362b20edefceac83b8994d49dc588e0"
+   }
+  },
+  "apache/dolphinscheduler#18941": {
+   "path": "keyword/apache__dolphinscheduler/18941.json",
+   "commitSha": "00e9350005166bc320b1d41d1a520fec4b5ad04f",
+   "createdAt": "2026-12-31T17:11:35.078967Z",
+   "blobs": {
+    "dolphinscheduler-ui/src/locales/en_US/project.ts": "d3b6a2dd7013d5900225ce34fdfa836961e659f8",
+    "dolphinscheduler-ui/src/locales/zh_CN/project.ts": "b558523e832bac666724332b81b151cb63b14392",
+    "dolphinscheduler-api/src/main/java/org/apache/dolphinscheduler/api/enums/Status.java": "c78b7187b8b32e771928b5f46007803c286c5470"
+   }
+  },
+  "apache/dolphinscheduler#18937": {
+   "path": "keyword/apache__dolphinscheduler/18937.json",
+   "commitSha": "00e9350005166bc320b1d41d1a520fec4b5ad04f",
+   "createdAt": "2026-12-31T17:11:36.167451Z",
+   "blobs": {
+    "dolphinscheduler-ui/src/locales/en_US/project.ts": "d3b6a2dd7013d5900225ce34fdfa836961e659f8",
+    "dolphinscheduler-ui/src/locales/zh_CN/project.ts": "b558523e832bac666724332b81b151cb63b14392",
+    "dolphinscheduler-task-plugin/dolphinscheduler-task-sql/src/main/java/org/apache/dolphinscheduler/plugin/task/sql/SqlTask.java": "23f23b808ff31b16984459b2fbbd7cf96424633a"
+   }
+  },
+  "apache/dolphinscheduler#16479": {
+   "path": "keyword/apache__dolphinscheduler/16479.json",
+   "commitSha": "00e9350005166bc320b1d41d1a520fec4b5ad04f",
+   "createdAt": "2026-12-31T17:11:37.186795Z",
+   "blobs": {
+    "dolphinscheduler-api/src/main/java/org/apache/dolphinscheduler/api/enums/Status.java": "c78b7187b8b32e771928b5f46007803c286c5470",
+    "dolphinscheduler-master/src/main/java/org/apache/dolphinscheduler/server/master/engine/executor/plugin/subworkflow/SubWorkflowLogicTask.java": "4cdfdac685d5631c604c474dcb1ac71c71700774",
+    "dolphinscheduler-master/src/main/java/org/apache/dolphinscheduler/server/master/engine/task/execution/ITaskExecution.java": "0424213b78b79a774a0a67bb5e5d5457b8c35625"
+   }
+  },
+  "apache/dolphinscheduler#18870": {
+   "path": "keyword/apache__dolphinscheduler/18870.json",
+   "commitSha": "00e9350005166bc320b1d41d1a520fec4b5ad04f",
+   "createdAt": "2026-12-31T17:11:38.249372Z",
+   "blobs": {
+    "dolphinscheduler-api/src/main/java/org/apache/dolphinscheduler/api/enums/Status.java": "c78b7187b8b32e771928b5f46007803c286c5470",
+    "dolphinscheduler-ui/src/locales/en_US/project.ts": "d3b6a2dd7013d5900225ce34fdfa836961e659f8",
+    "dolphinscheduler-ui/src/locales/zh_CN/project.ts": "b558523e832bac666724332b81b151cb63b14392"
+   }
+  },
+  "apache/dolphinscheduler#16617": {
+   "path": "keyword/apache__dolphinscheduler/16617.json",
+   "commitSha": "00e9350005166bc320b1d41d1a520fec4b5ad04f",
+   "createdAt": "2026-12-31T17:11:39.275337Z",
+   "blobs": {
+    "tools/release/github/pull_request.py": "c35f0cdbae485b45ebf0be93c4937ce45b02b931",
+    "dolphinscheduler-ui/src/locales/en_US/project.ts": "d3b6a2dd7013d5900225ce34fdfa836961e659f8",
+    "dolphinscheduler-ui/src/locales/zh_CN/project.ts": "b558523e832bac666724332b81b151cb63b14392"
+   }
+  },
+  "apache/dolphinscheduler#6535": {
+   "path": "keyword/apache__dolphinscheduler/6535.json",
+   "commitSha": "00e9350005166bc320b1d41d1a520fec4b5ad04f",
+   "createdAt": "2026-12-31T17:11:40.310905Z",
+   "blobs": {
+    "docs/configs/docsdev.js": "15d4c9847fef3d549217833f0848deaa90ba17e0",
+    "docs/configs/site.js": "678b268767c0b66799154e3aafeca8e2ae2cdeb1",
+    "docs/img_utils.py": "89588855eff5772bcc2217f040b2727761fa7ddc"
+   }
+  },
+  "apache/dolphinscheduler#15738": {
+   "path": "keyword/apache__dolphinscheduler/15738.json",
+   "commitSha": "00e9350005166bc320b1d41d1a520fec4b5ad04f",
+   "createdAt": "2026-12-31T17:11:41.335521Z",
+   "blobs": {
+    "tools/release/github/pull_request.py": "c35f0cdbae485b45ebf0be93c4937ce45b02b931",
+    "dolphinscheduler-ui/src/locales/zh_CN/project.ts": "b558523e832bac666724332b81b151cb63b14392",
+    "dolphinscheduler-ui/src/locales/en_US/project.ts": "d3b6a2dd7013d5900225ce34fdfa836961e659f8"
+   }
+  },
+  "apache/dolphinscheduler#16390": {
+   "path": "keyword/apache__dolphinscheduler/16390.json",
+   "commitSha": "00e9350005166bc320b1d41d1a520fec4b5ad04f",
+   "createdAt": "2026-12-31T17:11:42.346281Z",
+   "blobs": {
+    "dolphinscheduler-storage-plugin/dolphinscheduler-storage-hdfs/src/main/java/org/apache/dolphinscheduler/plugin/storage/hdfs/HdfsStorageOperator.java": "cf7dc91c1a5ad5e5f88c629b70c0bc98939228f5",
+    "dolphinscheduler-common/src/main/java/org/apache/dolphinscheduler/common/constants/Constants.java": "e50f40273e9b70e209a73566f6a3efcf2f2c5176",
+    "dolphinscheduler-storage-plugin/dolphinscheduler-storage-api/src/main/java/org/apache/dolphinscheduler/plugin/storage/api/constants/StorageConstants.java": "c6a314178b869fc5dd673b999c3058aaa518003f"
+   }
+  },
+  "apache/dolphinscheduler#17167": {
+   "path": "keyword/apache__dolphinscheduler/17167.json",
+   "commitSha": "00e9350005166bc320b1d41d1a520fec4b5ad04f",
+   "createdAt": "2026-12-31T17:11:43.369586Z",
+   "blobs": {
+    "dolphinscheduler-ui/src/locales/en_US/project.ts": "d3b6a2dd7013d5900225ce34fdfa836961e659f8",
+    "tools/release/github/pull_request.py": "c35f0cdbae485b45ebf0be93c4937ce45b02b931",
+    "dolphinscheduler-api/src/main/java/org/apache/dolphinscheduler/api/enums/Status.java": "c78b7187b8b32e771928b5f46007803c286c5470"
+   }
+  },
+  "apache/dolphinscheduler#18631": {
+   "path": "keyword/apache__dolphinscheduler/18631.json",
+   "commitSha": "00e9350005166bc320b1d41d1a520fec4b5ad04f",
+   "createdAt": "2026-12-31T17:11:44.376860Z",
+   "blobs": {
+    "dolphinscheduler-ui/src/locales/en_US/monitor.ts": "0a66daa88c1a2f9d1190ecaa0271f8d610335c44",
+    "tools/release/github/changelog.py": "68f3b902fa07c0afb8a542370b5bb9c7e3f77cae",
+    "tools/release/github/pull_request.py": "c35f0cdbae485b45ebf0be93c4937ce45b02b931"
+   }
+  },
+  "apache/dolphinscheduler#15151": {
+   "path": "keyword/apache__dolphinscheduler/15151.json",
+   "commitSha": "00e9350005166bc320b1d41d1a520fec4b5ad04f",
+   "createdAt": "2026-12-31T17:11:45.410899Z",
+   "blobs": {
+    "dolphinscheduler-ui/src/locales/en_US/project.ts": "d3b6a2dd7013d5900225ce34fdfa836961e659f8",
+    "dolphinscheduler-ui/src/locales/zh_CN/project.ts": "b558523e832bac666724332b81b151cb63b14392",
+    "dolphinscheduler-api/src/main/java/org/apache/dolphinscheduler/api/enums/Status.java": "c78b7187b8b32e771928b5f46007803c286c5470"
+   }
+  },
+  "apache/dolphinscheduler#16879": {
+   "path": "keyword/apache__dolphinscheduler/16879.json",
+   "commitSha": "00e9350005166bc320b1d41d1a520fec4b5ad04f",
+   "createdAt": "2026-12-31T17:11:46.432024Z",
+   "blobs": {
+    "tools/release/github/pull_request.py": "c35f0cdbae485b45ebf0be93c4937ce45b02b931",
+    "dolphinscheduler-api/src/main/java/org/apache/dolphinscheduler/api/controller/WorkflowInstanceController.java": "0dc5033481864730b2f3b513751dcabe82e70277",
+    "dolphinscheduler-service/src/main/java/org/apache/dolphinscheduler/service/process/ProcessServiceImpl.java": "6a7199dd125d9b38b6971f658299c0eafd767d2c"
+   }
+  },
+  "apache/dolphinscheduler#17786": {
+   "path": "keyword/apache__dolphinscheduler/17786.json",
+   "commitSha": "00e9350005166bc320b1d41d1a520fec4b5ad04f",
+   "createdAt": "2026-12-31T17:11:47.463077Z",
+   "blobs": {
+    "dolphinscheduler-ui/src/locales/en_US/project.ts": "d3b6a2dd7013d5900225ce34fdfa836961e659f8",
+    "dolphinscheduler-ui/src/common/common.ts": "99b6648730db0de146c48ac6a3690c7a79ce071a",
+    "dolphinscheduler-ui/src/locales/zh_CN/project.ts": "b558523e832bac666724332b81b151cb63b14392"
+   }
+  },
+  "apache/dolphinscheduler#17347": {
+   "path": "keyword/apache__dolphinscheduler/17347.json",
+   "commitSha": "00e9350005166bc320b1d41d1a520fec4b5ad04f",
+   "createdAt": "2026-12-31T17:11:48.518170Z",
+   "blobs": {
+    "tools/release/github/pull_request.py": "c35f0cdbae485b45ebf0be93c4937ce45b02b931",
+    "tools/release/github/changelog.py": "68f3b902fa07c0afb8a542370b5bb9c7e3f77cae",
+    "dolphinscheduler-ui/src/locales/en_US/project.ts": "d3b6a2dd7013d5900225ce34fdfa836961e659f8"
+   }
+  },
+  "apache/dolphinscheduler#11861": {
+   "path": "keyword/apache__dolphinscheduler/11861.json",
+   "commitSha": "00e9350005166bc320b1d41d1a520fec4b5ad04f",
+   "createdAt": "2026-12-31T17:11:49.564491Z",
+   "blobs": {
+    "tools/release/github/pull_request.py": "c35f0cdbae485b45ebf0be93c4937ce45b02b931",
+    "docs/configs/site.js": "678b268767c0b66799154e3aafeca8e2ae2cdeb1",
+    "tools/release/github/changelog.py": "68f3b902fa07c0afb8a542370b5bb9c7e3f77cae"
+   }
+  },
+  "apache/dolphinscheduler#15940": {
+   "path": "keyword/apache__dolphinscheduler/15940.json",
+   "commitSha": "00e9350005166bc320b1d41d1a520fec4b5ad04f",
+   "createdAt": "2026-12-31T17:11:50.630467Z",
+   "blobs": {
+    "docs/configs/docsdev.js": "15d4c9847fef3d549217833f0848deaa90ba17e0",
+    "tools/release/github/pull_request.py": "c35f0cdbae485b45ebf0be93c4937ce45b02b931",
+    "dolphinscheduler-api/src/main/java/org/apache/dolphinscheduler/api/enums/Status.java": "c78b7187b8b32e771928b5f46007803c286c5470"
+   }
+  },
+  "apache/dolphinscheduler#16048": {
+   "path": "keyword/apache__dolphinscheduler/16048.json",
+   "commitSha": "00e9350005166bc320b1d41d1a520fec4b5ad04f",
+   "createdAt": "2026-12-31T17:11:51.685232Z",
+   "blobs": {
+    "dolphinscheduler-ui/src/locales/en_US/project.ts": "d3b6a2dd7013d5900225ce34fdfa836961e659f8",
+    "tools/release/github/changelog.py": "68f3b902fa07c0afb8a542370b5bb9c7e3f77cae",
+    "dolphinscheduler-common/src/main/java/org/apache/dolphinscheduler/common/enums/WorkflowExecutionStatus.java": "8c7096060dc8a3d6dc23bb9b3fe9c95360056c65"
+   }
+  },
+  "apache/dolphinscheduler#7069": {
+   "path": "keyword/apache__dolphinscheduler/7069.json",
+   "commitSha": "00e9350005166bc320b1d41d1a520fec4b5ad04f",
+   "createdAt": "2026-12-31T17:11:52.752955Z",
+   "blobs": {
+    "tools/release/github/pull_request.py": "c35f0cdbae485b45ebf0be93c4937ce45b02b931",
+    "dolphinscheduler-ui/src/locales/en_US/project.ts": "d3b6a2dd7013d5900225ce34fdfa836961e659f8",
+    "tools/release/github/changelog.py": "68f3b902fa07c0afb8a542370b5bb9c7e3f77cae"
+   }
+  },
+  "apache/dolphinscheduler#8253": {
+   "path": "keyword/apache__dolphinscheduler/8253.json",
+   "commitSha": "00e9350005166bc320b1d41d1a520fec4b5ad04f",
+   "createdAt": "2026-12-31T17:11:53.809045Z",
+   "blobs": {
+    "dolphinscheduler-api/src/main/java/org/apache/dolphinscheduler/api/python/PythonGateway.java": "88e749037517fa55ad79ab83e8beb70f7c43a8b5",
+    "tools/release/github/pull_request.py": "c35f0cdbae485b45ebf0be93c4937ce45b02b931",
+    "dolphinscheduler-api/src/main/java/org/apache/dolphinscheduler/api/enums/Status.java": "c78b7187b8b32e771928b5f46007803c286c5470"
+   }
+  },
+  "apache/dolphinscheduler#10990": {
+   "path": "keyword/apache__dolphinscheduler/10990.json",
+   "commitSha": "00e9350005166bc320b1d41d1a520fec4b5ad04f",
+   "createdAt": "2026-12-31T17:11:54.871691Z",
+   "blobs": {
+    "tools/release/github/pull_request.py": "c35f0cdbae485b45ebf0be93c4937ce45b02b931",
+    "tools/release/github/changelog.py": "68f3b902fa07c0afb8a542370b5bb9c7e3f77cae",
+    "dolphinscheduler-api/src/main/java/org/apache/dolphinscheduler/api/python/PythonGateway.java": "88e749037517fa55ad79ab83e8beb70f7c43a8b5"
+   }
+  },
+  "apache/dolphinscheduler#10989": {
+   "path": "keyword/apache__dolphinscheduler/10989.json",
+   "commitSha": "00e9350005166bc320b1d41d1a520fec4b5ad04f",
+   "createdAt": "2026-12-31T17:11:55.944253Z",
+   "blobs": {
+    "dolphinscheduler-api/src/main/java/org/apache/dolphinscheduler/api/python/PythonGateway.java": "88e749037517fa55ad79ab83e8beb70f7c43a8b5",
+    "dolphinscheduler-api/src/main/java/org/apache/dolphinscheduler/api/service/TenantService.java": "c207e79583e64691a1ad812485b48fca9641c285",
+    "dolphinscheduler-api/src/main/java/org/apache/dolphinscheduler/api/service/impl/TenantServiceImpl.java": "70bda8ddd09883d6bd65bba5592b7a6a5233e799"
+   }
+  },
+  "apache/dolphinscheduler#8521": {
+   "path": "keyword/apache__dolphinscheduler/8521.json",
+   "commitSha": "00e9350005166bc320b1d41d1a520fec4b5ad04f",
+   "createdAt": "2026-12-31T17:11:56.989354Z",
+   "blobs": {
+    "tools/release/github/pull_request.py": "c35f0cdbae485b45ebf0be93c4937ce45b02b931",
+    "tools/release/release.py": "32b6f86a3833de1bc8be4576dd38e267bfb371bd",
+    "tools/release/github/changelog.py": "68f3b902fa07c0afb8a542370b5bb9c7e3f77cae"
+   }
+  },
+  "apache/dolphinscheduler#8260": {
+   "path": "keyword/apache__dolphinscheduler/8260.json",
+   "commitSha": "00e9350005166bc320b1d41d1a520fec4b5ad04f",
+   "createdAt": "2026-12-31T17:11:58.039117Z",
+   "blobs": {
+    "tools/release/github/pull_request.py": "c35f0cdbae485b45ebf0be93c4937ce45b02b931",
+    "tools/release/release.py": "32b6f86a3833de1bc8be4576dd38e267bfb371bd",
+    "tools/release/github/changelog.py": "68f3b902fa07c0afb8a542370b5bb9c7e3f77cae"
+   }
+  },
+  "apache/dolphinscheduler#8259": {
+   "path": "keyword/apache__dolphinscheduler/8259.json",
+   "commitSha": "00e9350005166bc320b1d41d1a520fec4b5ad04f",
+   "createdAt": "2026-12-31T17:11:59.109897Z",
+   "blobs": {
+    "dolphinscheduler-api/src/main/java/org/apache/dolphinscheduler/api/enums/Status.java": "c78b7187b8b32e771928b5f46007803c286c5470",
+    "dolphinscheduler-ui/src/locales/zh_CN/project.ts": "b558523e832bac666724332b81b151cb63b14392",
+    "dolphinscheduler-api/src/main/java/org/apache/dolphinscheduler/api/python/PythonGateway.java": "88e749037517fa55ad79ab83e8beb70f7c43a8b5"
+   }
+  },
+  "apache/dolphinscheduler#7963": {
+   "path": "keyword/apache__dolphinscheduler/7963.json",
+   "commitSha": "00e9350005166bc320b1d41d1a520fec4b5ad04f",
+   "createdAt": "2026-12-31T17:12:00.166412Z",
+   "blobs": {
+    "docs/configs/site.js": "678b268767c0b66799154e3aafeca8e2ae2cdeb1",
+    "docs/configs/docsdev.js": "15d4c9847fef3d549217833f0848deaa90ba17e0",
+    "tools/release/github/pull_request.py": "c35f0cdbae485b45ebf0be93c4937ce45b02b931"
+   }
+  },
+  "ajayyy/SponsorBlock#166": {
+   "path": "keyword/ajayyy__SponsorBlock/166.json",
+   "commitSha": "fc7bfa2c81988b293742be96a29b354b4acc942c",
+   "createdAt": "2026-12-31T17:12:01.416744Z",
+   "blobs": {
+    "src/content.ts": "db4ab067ffe85836cf49cc0ce9fe1276ce34a990",
+    "src/utils.ts": "5705b1fac7de6d9840def57ed1c5b952fea39480",
+    "src/background.ts": "2edb99f5827eecb2d9dbdecbef6b23e4a70211da"
+   }
+  },
+  "ajayyy/SponsorBlock#779": {
+   "path": "keyword/ajayyy__SponsorBlock/779.json",
+   "commitSha": "fc7bfa2c81988b293742be96a29b354b4acc942c",
+   "createdAt": "2026-12-31T17:12:01.519784Z",
+   "blobs": {
+    "src/utils/skipRule.ts": "f80013685393cb8497d1b459d3b80c3202f0576c",
+    "src/content.ts": "db4ab067ffe85836cf49cc0ce9fe1276ce34a990",
+    "src/js-components/previewBar.ts": "84e630c80522adbcd369d5dc7e54b84787fcc172"
+   }
+  },
+  "ajayyy/SponsorBlock#180": {
+   "path": "keyword/ajayyy__SponsorBlock/180.json",
+   "commitSha": "fc7bfa2c81988b293742be96a29b354b4acc942c",
+   "createdAt": "2026-12-31T17:12:01.588659Z",
+   "blobs": {
+    "src/options.ts": "abd918e9319f2879ec7c55bda5f26fc8efaf59cb",
+    "src/background.ts": "2edb99f5827eecb2d9dbdecbef6b23e4a70211da",
+    "src/config.ts": "a74edd4a9d094c342c3a4ff4f3e6755fcb396ec0"
+   }
+  },
+  "ajayyy/SponsorBlock#213": {
+   "path": "keyword/ajayyy__SponsorBlock/213.json",
+   "commitSha": "fc7bfa2c81988b293742be96a29b354b4acc942c",
+   "createdAt": "2026-12-31T17:12:01.672199Z",
+   "blobs": {
+    "src/content.ts": "db4ab067ffe85836cf49cc0ce9fe1276ce34a990",
+    "src/popup/PopupComponent.tsx": "089fcee0bc72429a4e45de050fedc1f90b261b21",
+    "src/render/CategoryPill.tsx": "dfa1b22941b76fb2598ae19d6b0fbe4b57ea9016"
+   }
+  },
+  "ajayyy/SponsorBlock#124": {
+   "path": "keyword/ajayyy__SponsorBlock/124.json",
+   "commitSha": "fc7bfa2c81988b293742be96a29b354b4acc942c",
+   "createdAt": "2026-12-31T17:12:01.757509Z",
+   "blobs": {
+    "src/content.ts": "db4ab067ffe85836cf49cc0ce9fe1276ce34a990",
+    "src/components/SkipNoticeComponent.tsx": "13e57a9dd9601b097f59ba3ee533a5caad9b97d4",
+    "src/utils/exporter.ts": "d4745170290d54a33f5503178a6a0a0da051e2cd"
+   }
+  },
+  "ajayyy/SponsorBlock#1200": {
+   "path": "keyword/ajayyy__SponsorBlock/1200.json",
+   "commitSha": "fc7bfa2c81988b293742be96a29b354b4acc942c",
+   "createdAt": "2026-12-31T17:12:01.849497Z",
+   "blobs": {
+    "src/content.ts": "db4ab067ffe85836cf49cc0ce9fe1276ce34a990",
+    "src/js-components/previewBar.ts": "84e630c80522adbcd369d5dc7e54b84787fcc172",
+    "src/config.ts": "a74edd4a9d094c342c3a4ff4f3e6755fcb396ec0"
+   }
+  },
+  "ajayyy/SponsorBlock#799": {
+   "path": "keyword/ajayyy__SponsorBlock/799.json",
+   "commitSha": "fc7bfa2c81988b293742be96a29b354b4acc942c",
+   "createdAt": "2026-12-31T17:12:01.941138Z",
+   "blobs": {
+    "src/content.ts": "db4ab067ffe85836cf49cc0ce9fe1276ce34a990",
+    "src/config.ts": "a74edd4a9d094c342c3a4ff4f3e6755fcb396ec0",
+    "src/js-components/previewBar.ts": "84e630c80522adbcd369d5dc7e54b84787fcc172"
+   }
+  },
+  "ajayyy/SponsorBlock#291": {
+   "path": "keyword/ajayyy__SponsorBlock/291.json",
+   "commitSha": "fc7bfa2c81988b293742be96a29b354b4acc942c",
+   "createdAt": "2026-12-31T17:12:02.026598Z",
+   "blobs": {
+    "src/content.ts": "db4ab067ffe85836cf49cc0ce9fe1276ce34a990",
+    "src/config.ts": "a74edd4a9d094c342c3a4ff4f3e6755fcb396ec0",
+    "src/options.ts": "abd918e9319f2879ec7c55bda5f26fc8efaf59cb"
+   }
+  },
+  "ajayyy/SponsorBlock#507": {
+   "path": "keyword/ajayyy__SponsorBlock/507.json",
+   "commitSha": "fc7bfa2c81988b293742be96a29b354b4acc942c",
+   "createdAt": "2026-12-31T17:12:02.111579Z",
+   "blobs": {
+    "src/components/NoticeComponent.tsx": "90ca3bb205b7e9355228bfd851bbe84df279cf2a",
+    "src/content.ts": "db4ab067ffe85836cf49cc0ce9fe1276ce34a990",
+    "src/popup/SegmentListComponent.tsx": "46ef4ee5aaf4f98d4c9340a84083dab6a99c9738"
+   }
+  },
+  "ajayyy/SponsorBlock#472": {
+   "path": "keyword/ajayyy__SponsorBlock/472.json",
+   "commitSha": "fc7bfa2c81988b293742be96a29b354b4acc942c",
+   "createdAt": "2026-12-31T17:12:02.201794Z",
+   "blobs": {
+    "src/content.ts": "db4ab067ffe85836cf49cc0ce9fe1276ce34a990",
+    "src/components/SponsorTimeEditComponent.tsx": "de6df3467a9e27ad8080dc8a936662bd78cda7d8",
+    "src/components/SkipNoticeComponent.tsx": "13e57a9dd9601b097f59ba3ee533a5caad9b97d4"
+   }
+  },
+  "ajayyy/SponsorBlock#584": {
+   "path": "keyword/ajayyy__SponsorBlock/584.json",
+   "commitSha": "fc7bfa2c81988b293742be96a29b354b4acc942c",
+   "createdAt": "2026-12-31T17:12:02.287109Z",
+   "blobs": {
+    "src/content.ts": "db4ab067ffe85836cf49cc0ce9fe1276ce34a990",
+    "src/components/SkipNoticeComponent.tsx": "13e57a9dd9601b097f59ba3ee533a5caad9b97d4",
+    "src/types.ts": "7438557d0b8748dbebe69afa28f88396fa73d13c"
+   }
+  },
+  "ajayyy/SponsorBlock#557": {
+   "path": "keyword/ajayyy__SponsorBlock/557.json",
+   "commitSha": "fc7bfa2c81988b293742be96a29b354b4acc942c",
+   "createdAt": "2026-12-31T17:12:02.358455Z",
+   "blobs": {
+    "src/config.ts": "a74edd4a9d094c342c3a4ff4f3e6755fcb396ec0",
+    "src/js-components/previewBar.ts": "84e630c80522adbcd369d5dc7e54b84787fcc172",
+    "src/dearrowPromotion.ts": "a491a8b44480b17b7083de4f478a71c0a0f8dccd"
+   }
+  },
+  "ajayyy/SponsorBlock#372": {
+   "path": "keyword/ajayyy__SponsorBlock/372.json",
+   "commitSha": "fc7bfa2c81988b293742be96a29b354b4acc942c",
+   "createdAt": "2026-12-31T17:12:02.444977Z",
+   "blobs": {
+    "src/content.ts": "db4ab067ffe85836cf49cc0ce9fe1276ce34a990",
+    "src/components/SponsorTimeEditComponent.tsx": "de6df3467a9e27ad8080dc8a936662bd78cda7d8",
+    "src/config.ts": "a74edd4a9d094c342c3a4ff4f3e6755fcb396ec0"
+   }
+  },
+  "ajayyy/SponsorBlock#445": {
+   "path": "keyword/ajayyy__SponsorBlock/445.json",
+   "commitSha": "fc7bfa2c81988b293742be96a29b354b4acc942c",
+   "createdAt": "2026-12-31T17:12:02.522482Z",
+   "blobs": {
+    "src/popup/YourWorkComponent.tsx": "102c92bf33de78a9d79ef6d685107ddf13454751",
+    "ci/invidiousType.ts": "46abdb040294bbc64dfee5b2c63d7701697097f0",
+    "src/content.ts": "db4ab067ffe85836cf49cc0ce9fe1276ce34a990"
+   }
+  },
+  "ajayyy/SponsorBlock#237": {
+   "path": "keyword/ajayyy__SponsorBlock/237.json",
+   "commitSha": "fc7bfa2c81988b293742be96a29b354b4acc942c",
+   "createdAt": "2026-12-31T17:12:02.604818Z",
+   "blobs": {
+    "src/content.ts": "db4ab067ffe85836cf49cc0ce9fe1276ce34a990",
+    "src/options.ts": "abd918e9319f2879ec7c55bda5f26fc8efaf59cb",
+    "src/utils/thumbnails.ts": "303327d00e67d71bcc156309edb739a80663da15"
+   }
+  },
+  "ajayyy/SponsorBlock#391": {
+   "path": "keyword/ajayyy__SponsorBlock/391.json",
+   "commitSha": "fc7bfa2c81988b293742be96a29b354b4acc942c",
+   "createdAt": "2026-12-31T17:12:02.698369Z",
+   "blobs": {
+    "src/content.ts": "db4ab067ffe85836cf49cc0ce9fe1276ce34a990",
+    "src/js-components/previewBar.ts": "84e630c80522adbcd369d5dc7e54b84787fcc172",
+    "src/components/SkipNoticeComponent.tsx": "13e57a9dd9601b097f59ba3ee533a5caad9b97d4"
+   }
+  },
+  "Automattic/harper#1114": {
+   "path": "keyword/Automattic__harper/1114.json",
+   "commitSha": "d56b7e527fbcf68a7ac172cd10e89cd504c9d0e5",
+   "createdAt": "2026-12-31T17:12:08.305999Z",
+   "blobs": {
+    "harper-core/src/linting/closed_compounds.rs": "2f24005eab8cc66ca9cc976a4a670f06717298ea",
+    "harper-core/src/linting/phrasal_verb_as_compound_noun.rs": "6dce08882a3e61f8309e223c129afb8844ca0462",
+    "harper-core/src/linting/redundant_self.rs": "43413d2f9cc9aef3ea661e2067a751fd026806b8"
+   }
+  },
+  "Automattic/harper#3306": {
+   "path": "keyword/Automattic__harper/3306.json",
+   "commitSha": "d56b7e527fbcf68a7ac172cd10e89cd504c9d0e5",
+   "createdAt": "2026-12-31T17:12:08.947367Z",
+   "blobs": {
+    "packages/chrome-plugin/src/popup/Popup.svelte": "dfa34f39c82dab381e1b73bb7b86e0a0a803ffc6",
+    "harper-core/src/linting/damages.rs": "78fd8c1b9e1cf3284a87049bf65fbd7b1f5a9ad5",
+    "packages/chrome-plugin/src/popup/Main.svelte": "dc2cf0fef9c72f55b97e2380ae8ad9332fbb2209"
+   }
+  },
+  "Automattic/harper#4218": {
+   "path": "keyword/Automattic__harper/4218.json",
+   "commitSha": "d56b7e527fbcf68a7ac172cd10e89cd504c9d0e5",
+   "createdAt": "2026-12-31T17:12:09.592837Z",
+   "blobs": {
+    "harper-core/src/linting/thing_think.rs": "eadd5a4e22857fec34c7431f0c13eeac1d948855",
+    "harper-core/src/linting/be_adjective_confusions.rs": "52882c83c6340180f17f0ed25a5bea9dfbd917da",
+    "harper-core/src/linting/by_ones_own.rs": "bbf34c515131945cff6fe08651171d86b4673ebd"
+   }
+  },
+  "Automattic/harper#4676": {
+   "path": "keyword/Automattic__harper/4676.json",
+   "commitSha": "d56b7e527fbcf68a7ac172cd10e89cd504c9d0e5",
+   "createdAt": "2026-12-31T17:12:10.262995Z",
+   "blobs": {
+    "harper-core/src/dict_word_metadata.rs": "b820f455449ea76e89ee4fb0fd5fdb4117eee7f1",
+    "harper-core/src/token_kind.rs": "5c366db583034cfa6d354aa6c67aa85a61bd28ba",
+    "harper-core/src/linting/missing_indefinite_article/phrase.rs": "30fc7cfb69a6195d204483a3f3c55eff1af9a81c"
+   }
+  },
+  "Automattic/harper#4841": {
+   "path": "keyword/Automattic__harper/4841.json",
+   "commitSha": "d56b7e527fbcf68a7ac172cd10e89cd504c9d0e5",
+   "createdAt": "2026-12-31T17:12:10.910348Z",
+   "blobs": {
+    "harper-core/src/linting/there_is_agreement.rs": "9d483850a9faf41f8c6614faac64a04523ee8614",
+    "harper-core/src/linting/closed_compounds.rs": "2f24005eab8cc66ca9cc976a4a670f06717298ea",
+    "harper-core/src/linting/thing_think.rs": "eadd5a4e22857fec34c7431f0c13eeac1d948855"
+   }
+  },
+  "Automattic/harper#2396": {
+   "path": "keyword/Automattic__harper/2396.json",
+   "commitSha": "d56b7e527fbcf68a7ac172cd10e89cd504c9d0e5",
+   "createdAt": "2026-12-31T17:12:11.538921Z",
+   "blobs": {
+    "harper-core/src/linting/lint_group/mod.rs": "2ba9346ed481785e7db2c65c3c6a594c1168839c",
+    "harper-cli/src/lint_engine.rs": "5d8a469a1a3cb86cba67cd3a744636191cdc8bb6",
+    "harper-core/src/linting/oxford_commas/mod.rs": "b39f0e94634b9d689dbdab56f1a036c8f4805893"
+   }
+  },
+  "Automattic/harper#362": {
+   "path": "keyword/Automattic__harper/362.json",
+   "commitSha": "d56b7e527fbcf68a7ac172cd10e89cd504c9d0e5",
+   "createdAt": "2026-12-31T17:12:12.163011Z",
+   "blobs": {
+    "packages/chrome-plugin/src/manifest.ts": "6b473e1a68da4b74ec24689d7b178ba7d4df3095",
+    "packages/chrome-plugin/src/contentScript/index.ts": "e16bd626fe93eda6a8ddf5312f593bc1f90a4f9e",
+    "packages/chrome-plugin/playwright.config.ts": "65e90e639c8ec25a0b221825c479b4c9cf7dfcd6"
+   }
+  },
+  "Automattic/harper#2511": {
+   "path": "keyword/Automattic__harper/2511.json",
+   "commitSha": "d56b7e527fbcf68a7ac172cd10e89cd504c9d0e5",
+   "createdAt": "2026-12-31T17:12:12.796848Z",
+   "blobs": {
+    "harper-core/src/linting/let_to_do.rs": "d79d69faf6c4c4503fe93b7eae06e0dcbc34dbc4",
+    "packages/chrome-plugin/src/popup/Popup.svelte": "dfa34f39c82dab381e1b73bb7b86e0a0a803ffc6",
+    "harper-desktop/src/lib/settings/pages/AboutPage.svelte": "272d6548ed1fbc57a2857ceb792bffe723e8a923"
+   }
+  },
+  "Automattic/harper#1198": {
+   "path": "keyword/Automattic__harper/1198.json",
+   "commitSha": "d56b7e527fbcf68a7ac172cd10e89cd504c9d0e5",
+   "createdAt": "2026-12-31T17:12:13.458124Z",
+   "blobs": {
+    "harper-core/src/linting/thing_think.rs": "eadd5a4e22857fec34c7431f0c13eeac1d948855",
+    "harper-core/src/linting/there_is_agreement.rs": "9d483850a9faf41f8c6614faac64a04523ee8614",
+    "harper-core/src/linting/phrasal_verb_as_compound_noun.rs": "6dce08882a3e61f8309e223c129afb8844ca0462"
+   }
+  },
+  "Automattic/harper#2766": {
+   "path": "keyword/Automattic__harper/2766.json",
+   "commitSha": "d56b7e527fbcf68a7ac172cd10e89cd504c9d0e5",
+   "createdAt": "2026-12-31T17:12:14.084005Z",
+   "blobs": {
+    "harper-desktop/src/lib/settings/pages/AboutPage.svelte": "272d6548ed1fbc57a2857ceb792bffe723e8a923",
+    "packages/chrome-plugin/src/popup/Popup.svelte": "dfa34f39c82dab381e1b73bb7b86e0a0a803ffc6",
+    "harper-core/src/linting/code_in_write_in.rs": "17bb161587eb7855d86e783a906c13968a1158c6"
+   }
+  },
+  "Automattic/harper#2510": {
+   "path": "keyword/Automattic__harper/2510.json",
+   "commitSha": "d56b7e527fbcf68a7ac172cd10e89cd504c9d0e5",
+   "createdAt": "2026-12-31T17:12:14.719711Z",
+   "blobs": {
+    "harper-core/src/linting/let_to_do.rs": "d79d69faf6c4c4503fe93b7eae06e0dcbc34dbc4",
+    "packages/vscode-plugin/src/extension.ts": "5968495d682d6c132ecc1e74918930b0c294c48c",
+    "packages/chrome-plugin/src/popup/Popup.svelte": "dfa34f39c82dab381e1b73bb7b86e0a0a803ffc6"
+   }
+  },
+  "Automattic/harper#3253": {
+   "path": "keyword/Automattic__harper/3253.json",
+   "commitSha": "d56b7e527fbcf68a7ac172cd10e89cd504c9d0e5",
+   "createdAt": "2026-12-31T17:12:15.347781Z",
+   "blobs": {
+    "harper-core/src/linting/by_ones_own.rs": "bbf34c515131945cff6fe08651171d86b4673ebd",
+    "harper-core/src/linting/let_to_do.rs": "d79d69faf6c4c4503fe93b7eae06e0dcbc34dbc4",
+    "harper-core/src/linting/repeated_words/mod.rs": "bd3cd6d206253a8bf08acc171fbd3dfa46674828"
+   }
+  },
+  "Automattic/harper#3252": {
+   "path": "keyword/Automattic__harper/3252.json",
+   "commitSha": "d56b7e527fbcf68a7ac172cd10e89cd504c9d0e5",
+   "createdAt": "2026-12-31T17:12:15.992593Z",
+   "blobs": {
+    "harper-core/src/linting/let_to_do.rs": "d79d69faf6c4c4503fe93b7eae06e0dcbc34dbc4",
+    "harper-core/src/linting/by_ones_own.rs": "bbf34c515131945cff6fe08651171d86b4673ebd",
+    "harper-core/src/linting/repeated_words/mod.rs": "bd3cd6d206253a8bf08acc171fbd3dfa46674828"
+   }
+  },
+  "Automattic/harper#2956": {
+   "path": "keyword/Automattic__harper/2956.json",
+   "commitSha": "d56b7e527fbcf68a7ac172cd10e89cd504c9d0e5",
+   "createdAt": "2026-12-31T17:12:16.594468Z",
+   "blobs": {
+    "harper-core/src/spell/rune/attribute_list.rs": "52879ba67b9a01b306fbf3d30521454168ed2f29",
+    "harper-core/src/spell/mod.rs": "a9e64129627f9a5f1c93c9a6321ff8409df5032a",
+    "harper-core/src/linting/spell_check.rs": "015d9a06187c0f8ca58976b6f679d9169c647275"
+   }
+  },
+  "Automattic/harper#1261": {
+   "path": "keyword/Automattic__harper/1261.json",
+   "commitSha": "d56b7e527fbcf68a7ac172cd10e89cd504c9d0e5",
+   "createdAt": "2026-12-31T17:12:17.234448Z",
+   "blobs": {
+    "harper-core/expr_linter_skeleton_commented.rs": "2611d9cdd74c6dd17b3acd3ca9bf40ab947f1063",
+    "harper-core/src/linting/thing_think.rs": "eadd5a4e22857fec34c7431f0c13eeac1d948855",
+    "harper-core/src/linting/redundant_self.rs": "43413d2f9cc9aef3ea661e2067a751fd026806b8"
+   }
+  },
+  "cabaletta/baritone#436": {
+   "path": "keyword/cabaletta__baritone/436.json",
+   "commitSha": "af7b2b827712108c992e9b7b914c05f1a64d533e",
+   "createdAt": "2026-12-31T17:12:18.884802Z",
+   "blobs": {
+    "src/api/java/baritone/api/Settings.java": "2511d29eed52998673242b4831c161d73ce29d98",
+    "src/main/java/baritone/pathing/path/PathExecutor.java": "12dcf063502069d0fbd038d74f655aefe5cf32c6",
+    "src/main/java/baritone/process/elytra/pathfinder/NetherPathfinder.java": "d0b4ff98a7e6a68398a48ce07354f90c46a6e869"
+   }
+  },
+  "cabaletta/baritone#4217": {
+   "path": "keyword/cabaletta__baritone/4217.json",
+   "commitSha": "af7b2b827712108c992e9b7b914c05f1a64d533e",
+   "createdAt": "2026-12-31T17:12:19.120347Z",
+   "blobs": {
+    "src/api/java/baritone/api/Settings.java": "2511d29eed52998673242b4831c161d73ce29d98",
+    "src/main/java/baritone/cache/ChunkPacker.java": "f0730a977a496634aefbccaa3f972df901abc947",
+    "src/main/java/baritone/pathing/movement/movements/MovementParkour.java": "28a1187126243f16e998b055db47bad81c611015"
+   }
+  },
+  "cabaletta/baritone#325": {
+   "path": "keyword/cabaletta__baritone/325.json",
+   "commitSha": "af7b2b827712108c992e9b7b914c05f1a64d533e",
+   "createdAt": "2026-12-31T17:12:19.356086Z",
+   "blobs": {
+    "buildSrc/src/main/java/baritone/gradle/task/ProguardTask.java": "ca296107bcc4e97bf77a0b412988dd12d34bd7f9",
+    "buildSrc/src/main/java/baritone/gradle/task/BaritoneGradleTask.java": "f27df9aaa7e399fc1d9982e5d089c92d95ca5934",
+    "src/api/java/baritone/api/Settings.java": "2511d29eed52998673242b4831c161d73ce29d98"
+   }
+  },
+  "cabaletta/baritone#324": {
+   "path": "keyword/cabaletta__baritone/324.json",
+   "commitSha": "af7b2b827712108c992e9b7b914c05f1a64d533e",
+   "createdAt": "2026-12-31T17:12:19.592740Z",
+   "blobs": {
+    "src/api/java/baritone/api/Settings.java": "2511d29eed52998673242b4831c161d73ce29d98",
+    "src/main/java/baritone/cache/CachedWorld.java": "9379100b552d8846732a2d8c7c2395d6c75eac9c",
+    "src/main/java/baritone/utils/BlockStateInterface.java": "f8a9bbad93f2d35e8dd0e0942320c47ae756de6e"
+   }
+  },
+  "cabaletta/baritone#2904": {
+   "path": "keyword/cabaletta__baritone/2904.json",
+   "commitSha": "af7b2b827712108c992e9b7b914c05f1a64d533e",
+   "createdAt": "2026-12-31T17:12:19.838264Z",
+   "blobs": {
+    "src/main/java/baritone/process/BuilderProcess.java": "1968aaa7198c8de1bf7c3755dcedd53db3b22376",
+    "src/api/java/baritone/api/Settings.java": "2511d29eed52998673242b4831c161d73ce29d98",
+    "src/main/java/baritone/pathing/movement/Movement.java": "c7bcc012e8f7d95fe2a9cbd160fe40c4eb4023e9"
+   }
+  },
+  "cabaletta/baritone#2695": {
+   "path": "keyword/cabaletta__baritone/2695.json",
+   "commitSha": "af7b2b827712108c992e9b7b914c05f1a64d533e",
+   "createdAt": "2026-12-31T17:12:20.061050Z",
+   "blobs": {
+    "src/api/java/baritone/api/Settings.java": "2511d29eed52998673242b4831c161d73ce29d98",
+    "src/launch/java/baritone/launch/mixins/MixinCommandSuggestionHelper.java": "2bcdb2d78ece2160cf20368ffdb17144cc51fa8b",
+    "src/main/java/baritone/utils/GuiClick.java": "30e94e4d83f83e40d0787350bbad87026929d103"
+   }
+  },
+  "cabaletta/baritone#955": {
+   "path": "keyword/cabaletta__baritone/955.json",
+   "commitSha": "af7b2b827712108c992e9b7b914c05f1a64d533e",
+   "createdAt": "2026-12-31T17:12:20.305400Z",
+   "blobs": {
+    "src/main/java/baritone/pathing/movement/CalculationContext.java": "def3585ad1103836e79c40f7265bff1790a113b7",
+    "src/api/java/baritone/api/Settings.java": "2511d29eed52998673242b4831c161d73ce29d98",
+    "src/main/java/baritone/process/BuilderProcess.java": "1968aaa7198c8de1bf7c3755dcedd53db3b22376"
+   }
+  },
+  "stumpy-dev/stumpy#908": {
+   "path": "keyword/stumpy-dev__stumpy/908.json",
+   "commitSha": "00c8bdc01ddb1bc3e27f63e96fc86a5c8d971ddd",
+   "createdAt": "2026-12-31T17:12:27.315192Z",
+   "blobs": {
+    "docs/conf.py": "d9d53a0aea14ffa5925039b0d01487a166707aa3",
+    "stumpy/maamp.py": "480147b9ff9c6266a2ac730f439d19533baf048b",
+    "stumpy/mstump.py": "a01b320ebe61243ebfd9fe2f54be4d660414b0b7"
+   }
+  },
+  "stumpy-dev/stumpy#663": {
+   "path": "keyword/stumpy-dev__stumpy/663.json",
+   "commitSha": "00c8bdc01ddb1bc3e27f63e96fc86a5c8d971ddd",
+   "createdAt": "2026-12-31T17:12:27.434455Z",
+   "blobs": {
+    "docs/conf.py": "d9d53a0aea14ffa5925039b0d01487a166707aa3",
+    "versions.py": "fd46ff1e5eb7a8e0c20af1e5f1234d6b2d0befdb",
+    "stumpy/core.py": "cb2281b95f201df7db6123111ffa901e74faeb40"
+   }
+  },
+  "stumpy-dev/stumpy#731": {
+   "path": "keyword/stumpy-dev__stumpy/731.json",
+   "commitSha": "00c8bdc01ddb1bc3e27f63e96fc86a5c8d971ddd",
+   "createdAt": "2026-12-31T17:12:27.543843Z",
+   "blobs": {
+    "stumpy/maamp.py": "480147b9ff9c6266a2ac730f439d19533baf048b",
+    "stumpy/gpu_aamp.py": "1aebee850786f4cd92b4b6119411a549cf8b8520",
+    "stumpy/gpu_stump.py": "c52176a177df212dd03d6bbe79d6befa9fc85bdc"
+   }
+  },
+  "stumpy-dev/stumpy#730": {
+   "path": "keyword/stumpy-dev__stumpy/730.json",
+   "commitSha": "00c8bdc01ddb1bc3e27f63e96fc86a5c8d971ddd",
+   "createdAt": "2026-12-31T17:12:27.642473Z",
+   "blobs": {
+    "stumpy/chains.py": "0c58c7dcde58c36f07fb423534b469afaf891742",
+    "stumpy/aamped.py": "8da759dfa60562888b79db47dcbe9182e513ea6b",
+    "stumpy/stumped.py": "c097b37193464c726270be60196890b83f445330"
+   }
+  },
+  "stumpy-dev/stumpy#466": {
+   "path": "keyword/stumpy-dev__stumpy/466.json",
+   "commitSha": "00c8bdc01ddb1bc3e27f63e96fc86a5c8d971ddd",
+   "createdAt": "2026-12-31T17:12:27.766066Z",
+   "blobs": {
+    "docs/conf.py": "d9d53a0aea14ffa5925039b0d01487a166707aa3",
+    "stumpy/core.py": "cb2281b95f201df7db6123111ffa901e74faeb40",
+    "stumpy/mstump.py": "a01b320ebe61243ebfd9fe2f54be4d660414b0b7"
+   }
+  },
+  "stumpy-dev/stumpy#959": {
+   "path": "keyword/stumpy-dev__stumpy/959.json",
+   "commitSha": "00c8bdc01ddb1bc3e27f63e96fc86a5c8d971ddd",
+   "createdAt": "2026-12-31T17:12:27.868702Z",
+   "blobs": {
+    "docs/conf.py": "d9d53a0aea14ffa5925039b0d01487a166707aa3",
+    "versions.py": "fd46ff1e5eb7a8e0c20af1e5f1234d6b2d0befdb",
+    "stumpy/mstump.py": "a01b320ebe61243ebfd9fe2f54be4d660414b0b7"
+   }
+  },
+  "stumpy-dev/stumpy#913": {
+   "path": "keyword/stumpy-dev__stumpy/913.json",
+   "commitSha": "00c8bdc01ddb1bc3e27f63e96fc86a5c8d971ddd",
+   "createdAt": "2026-12-31T17:12:27.968460Z",
+   "blobs": {
+    "docs/conf.py": "d9d53a0aea14ffa5925039b0d01487a166707aa3",
+    "stumpy/sdp.py": "3d3cc85c697e677992fda9008c26f09a0eb9e5f7",
+    "versions.py": "fd46ff1e5eb7a8e0c20af1e5f1234d6b2d0befdb"
+   }
+  },
+  "stumpy-dev/stumpy#790": {
+   "path": "keyword/stumpy-dev__stumpy/790.json",
+   "commitSha": "00c8bdc01ddb1bc3e27f63e96fc86a5c8d971ddd",
+   "createdAt": "2026-12-31T17:12:28.089983Z",
+   "blobs": {
+    "docs/conf.py": "d9d53a0aea14ffa5925039b0d01487a166707aa3",
+    "stumpy/sdp.py": "3d3cc85c697e677992fda9008c26f09a0eb9e5f7",
+    "stumpy/core.py": "cb2281b95f201df7db6123111ffa901e74faeb40"
+   }
+  },
+  "stumpy-dev/stumpy#465": {
+   "path": "keyword/stumpy-dev__stumpy/465.json",
+   "commitSha": "00c8bdc01ddb1bc3e27f63e96fc86a5c8d971ddd",
+   "createdAt": "2026-12-31T17:12:28.216223Z",
+   "blobs": {
+    "stumpy/core.py": "cb2281b95f201df7db6123111ffa901e74faeb40",
+    "docs/conf.py": "d9d53a0aea14ffa5925039b0d01487a166707aa3",
+    "stumpy/stump.py": "c5bd435db51a0be0f8fcd80726bc338f10150a2c"
+   }
+  },
+  "stumpy-dev/stumpy#685": {
+   "path": "keyword/stumpy-dev__stumpy/685.json",
+   "commitSha": "00c8bdc01ddb1bc3e27f63e96fc86a5c8d971ddd",
+   "createdAt": "2026-12-31T17:12:28.315673Z",
+   "blobs": {
+    "docs/conf.py": "d9d53a0aea14ffa5925039b0d01487a166707aa3",
+    "stumpy/stomp.py": "ea8a06e1ad52ad2802163308f67b1130093096e1",
+    "versions.py": "fd46ff1e5eb7a8e0c20af1e5f1234d6b2d0befdb"
+   }
+  },
+  "stumpy-dev/stumpy#107": {
+   "path": "keyword/stumpy-dev__stumpy/107.json",
+   "commitSha": "00c8bdc01ddb1bc3e27f63e96fc86a5c8d971ddd",
+   "createdAt": "2026-12-31T17:12:28.445517Z",
+   "blobs": {
+    "stumpy/stump.py": "c5bd435db51a0be0f8fcd80726bc338f10150a2c",
+    "stumpy/core.py": "cb2281b95f201df7db6123111ffa901e74faeb40",
+    "stumpy/ostinato.py": "901fdfc79ce06b43ec6c8b2cf3a0434680fd4083"
+   }
+  },
+  "stumpy-dev/stumpy#85": {
+   "path": "keyword/stumpy-dev__stumpy/85.json",
+   "commitSha": "00c8bdc01ddb1bc3e27f63e96fc86a5c8d971ddd",
+   "createdAt": "2026-12-31T17:12:28.546109Z",
+   "blobs": {
+    "docs/conf.py": "d9d53a0aea14ffa5925039b0d01487a166707aa3",
+    "versions.py": "fd46ff1e5eb7a8e0c20af1e5f1234d6b2d0befdb",
+    "stumpy/__init__.py": "88d4f78fb33ccd729a8db750d04bbaef2aead414"
+   }
+  },
+  "stumpy-dev/stumpy#252": {
+   "path": "keyword/stumpy-dev__stumpy/252.json",
+   "commitSha": "00c8bdc01ddb1bc3e27f63e96fc86a5c8d971ddd",
+   "createdAt": "2026-12-31T17:12:28.653597Z",
+   "blobs": {
+    "stumpy/aamp_motifs.py": "bd0d7e689ffb9d6830e1d0a49271904ad3d17ede",
+    "stumpy/motifs.py": "99d5cba00c0158bf84d31fe62c18c69ce4a918be",
+    "stumpy/sdp.py": "3d3cc85c697e677992fda9008c26f09a0eb9e5f7"
+   }
+  },
+  "stumpy-dev/stumpy#444": {
+   "path": "keyword/stumpy-dev__stumpy/444.json",
+   "commitSha": "00c8bdc01ddb1bc3e27f63e96fc86a5c8d971ddd",
+   "createdAt": "2026-12-31T17:12:28.756045Z",
+   "blobs": {
+    "versions.py": "fd46ff1e5eb7a8e0c20af1e5f1234d6b2d0befdb",
+    "stumpy/__init__.py": "88d4f78fb33ccd729a8db750d04bbaef2aead414",
+    "docs/conf.py": "d9d53a0aea14ffa5925039b0d01487a166707aa3"
+   }
+  },
+  "stumpy-dev/stumpy#243": {
+   "path": "keyword/stumpy-dev__stumpy/243.json",
+   "commitSha": "00c8bdc01ddb1bc3e27f63e96fc86a5c8d971ddd",
+   "createdAt": "2026-12-31T17:12:28.885377Z",
+   "blobs": {
+    "docs/conf.py": "d9d53a0aea14ffa5925039b0d01487a166707aa3",
+    "stumpy/floss.py": "bdc25c328e4b33922448b491c087c1f79199e7af",
+    "stumpy/core.py": "cb2281b95f201df7db6123111ffa901e74faeb40"
+   }
+  },
+  "stumpy-dev/stumpy#374": {
+   "path": "keyword/stumpy-dev__stumpy/374.json",
+   "commitSha": "00c8bdc01ddb1bc3e27f63e96fc86a5c8d971ddd",
+   "createdAt": "2026-12-31T17:12:28.988415Z",
+   "blobs": {
+    "docs/conf.py": "d9d53a0aea14ffa5925039b0d01487a166707aa3",
+    "versions.py": "fd46ff1e5eb7a8e0c20af1e5f1234d6b2d0befdb",
+    "stumpy/chains.py": "0c58c7dcde58c36f07fb423534b469afaf891742"
+   }
+  },
+  "stumpy-dev/stumpy#155": {
+   "path": "keyword/stumpy-dev__stumpy/155.json",
+   "commitSha": "00c8bdc01ddb1bc3e27f63e96fc86a5c8d971ddd",
+   "createdAt": "2026-12-31T17:12:29.095559Z",
+   "blobs": {
+    "fastmath.py": "b46fd5e3700dac6b9480410886e746a1aa551d69",
+    "stumpy/aamp_ostinato.py": "8030273bdc339459b24aec44270e33278ef7365f",
+    "stumpy/ostinato.py": "901fdfc79ce06b43ec6c8b2cf3a0434680fd4083"
    }
   }
  },

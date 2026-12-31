@@ -1,0 +1,118 @@
+{
+ "schemaVersion": 1,
+ "kind": "keyword",
+ "repo": "apache/hertzbeat",
+ "issue": 4416,
+ "title": "[Question] <title>Docker-compose install version 1.9.0, the browser open often appear, you with this link non-private link, prompt to login account, constantly pop-up",
+ "commitSha": "7a34caefc4991ed4f2b6f167266b9fda84677c95",
+ "createdAt": "2026-12-31T17:10:50.276272Z",
+ "files": [
+  {
+   "path": "hertzbeat-observability/src/main/java/org/apache/hertzbeat/observability/instrumentation/v2/service/ContainerLaunch.java",
+   "startLine": 62,
+   "endLine": 85,
+   "terms": [
+    "compose",
+    "docker",
+    "install",
+    "up",
+    "title",
+    "version"
+   ],
+   "blobOid": "3cbb8f3ed3a273a0f5f48b7bf57d3e8506eca4d0",
+   "snippet": [
+    "            } else {",
+    "                blocks.add(command(\"configure_pull\", validate + \"docker compose pull --policy missing \" + target));",
+    "            }",
+    "            // Keep a registry pull policy from replacing the newly instrumented build.",
+    "            blocks.add(command(\"send_compose\", \"docker compose up -d --no-build --pull \"",
+    "                    + (build ? \"never\" : \"missing\") + \" --no-deps --force-recreate \" + target));",
+    "        } else {",
+    "            if (recipe.language() != Language.GENERIC) {",
+    "                blocks.add(command(\"configure_build\", \"docker build -t \" + target + \" .\"));",
+    "            } else {",
+    "                blocks.add(command(\"configure_pull\", \"docker image inspect \" + target + \" >/dev/null 2>&1 || docker pull \" + target));",
+    "            }",
+    "            blocks.add(command(\"send_docker\", \"docker run --rm --env-file \\\"$HOME\" + file + \"\\\" \" + target));",
+    "        }",
+    "    }",
+    "",
+    "    private static void image(List<GuideBlock> blocks, Language language, List<GuideBlock> steps) {",
+    "        steps.stream().filter(step -> step.id().equals(\"install_install_and_verify_command\")",
+    "                || step.id().equals(\"install_install_command\") && language == Language.PHP)",
+    "                .forEach(blocks::add);",
+    "        String start = content(steps, \"start_start_command\");",
+    "        String install;",
+    "        if (language == Language.DOTNET) {",
+    "            blocks.add(code(\"install_dotnet_image\", \"bash\", content(steps, \"install_install_command\"), HOST));"
+   ]
+  },
+  {
+   "path": "web-app/src/features/instrumentation/components/instrumentation-guide-note.tsx",
+   "startLine": 1,
+   "endLine": 24,
+   "terms": [
+    "compose",
+    "docker",
+    "install",
+    "link",
+    "non",
+    "version"
+   ],
+   "blobOid": "b71b8d2355262639932f5a39bb42b08b32d21383",
+   "snippet": [
+    "/*",
+    " * Licensed to the Apache Software Foundation (ASF) under one or more",
+    " * contributor license agreements.  See the NOTICE file distributed with",
+    " * this work for additional information regarding copyright ownership.",
+    " * The ASF licenses this file to You under the Apache License, Version 2.0",
+    " * (the \"License\"); you may not use this file except in compliance with",
+    " * the License.  You may obtain a copy of the License at",
+    " *",
+    " *     http://www.apache.org/licenses/LICENSE-2.0",
+    " *",
+    " * Unless required by applicable law or agreed to in writing, software",
+    " * distributed under the License is distributed on an \"AS IS\" BASIS,",
+    " * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.",
+    " * See the License for the specific language governing permissions and",
+    " * limitations under the License.",
+    " */",
+    "",
+    "import { useTranslation } from 'react-i18next';",
+    "",
+    "import type { launchAdvice } from '../model/instrumentation-launch';",
+    "import type { GuideBlock } from '../model/instrumentation-v2-contract';",
+    "import steps from './instrumentation-instructions.module.css';",
+    "",
+    "const notes: Record<string, string> = {"
+   ]
+  },
+  {
+   "path": "web-app/scripts/browser/session-ordering-entry.mjs",
+   "startLine": 17,
+   "endLine": 28,
+   "terms": [
+    "install",
+    "login",
+    "browser",
+    "open",
+    "version"
+   ],
+   "blobOid": "b4f137b0bf2471676b398940f0ea403ca3df9bfb",
+   "snippet": [
+    "",
+    "import { registerBrowserSessionRefreshCoordinator } from '@/core/http/http-client';",
+    "import { refreshSession } from '@/core/auth/session-api';",
+    "export { apiFetch, apiStreamFetch } from '@/core/http/http-client';",
+    "export { openBrowserEventStream } from '@/core/http/event-stream';",
+    "export { loginSession, logoutSession } from '@/core/auth/session-api';",
+    "export function installRefresh() {",
+    "  registerBrowserSessionRefreshCoordinator(async () => {",
+    "    await refreshSession();",
+    "    return { status: 'renewed' };",
+    "  });",
+    "}"
+   ]
+  }
+ ]
+}

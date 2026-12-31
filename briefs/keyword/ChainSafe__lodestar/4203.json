@@ -4,8 +4,8 @@
  "repo": "ChainSafe/lodestar",
  "issue": 4203,
  "title": "Use INITIAL_EPOCH in fork-choice filter_block_tree",
- "commitSha": "a74c22733e4c1ef9e27ba19aabc64dc15b258cc7",
- "createdAt": "2026-12-30T22:53:07.570565Z",
+ "commitSha": "64485a60e2c5c1496f59c1e83c8ce9ce809049da",
+ "createdAt": "2026-12-31T17:10:30.248616Z",
  "files": [
   {
    "path": "packages/validator/src/services/attestation.ts",
@@ -49,8 +49,8 @@
   },
   {
    "path": "packages/fork-choice/src/forkChoice/interface.ts",
-   "startLine": 148,
-   "endLine": 171,
+   "startLine": 149,
+   "endLine": 172,
    "terms": [
     "weak",
     "syncing",
@@ -59,7 +59,7 @@
     "instead",
     "choice"
    ],
-   "blobOid": "677043c4e54f36ba72f173e74fee98b16c69faa4",
+   "blobOid": "3353826724435803db89ba606b49a1757be9d0cf",
    "snippet": [
     "   * ## Specification",
     "   *",
@@ -78,7 +78,7 @@
     "   * `executionStatus` is ignored for a gloas block, it inherits the status of the parent variant it builds on.",
     "   */",
     "  onBlock(",
-    "    block: BeaconBlock,",
+    "    block: BeaconBlock<ForkAll>,",
     "    state: IBeaconStateView,",
     "    receiveDelayMs: number,",
     "    importDelayMs: number,",

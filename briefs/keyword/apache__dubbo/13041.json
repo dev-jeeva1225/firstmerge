@@ -4,8 +4,8 @@
  "repo": "apache/dubbo",
  "issue": 13041,
  "title": "pontential netty io blocked in pu model or triple alone",
- "commitSha": "8a1c436ee8e7c00b4791116de25fbc3ac63f7aec",
- "createdAt": "2026-12-29T22:59:55.625584Z",
+ "commitSha": "2e7f28f7adbaef8744c477dd5befb5e60ea2c1b9",
+ "createdAt": "2026-12-31T17:10:03.862628Z",
  "files": [
   {
    "path": "dubbo-remoting/dubbo-remoting-netty4/src/main/java/org/apache/dubbo/remoting/transport/netty4/AbstractNettyConnectionClient.java",
@@ -48,6 +48,46 @@
    ]
   },
   {
+   "path": "dubbo-remoting/dubbo-remoting-netty4/src/main/java/org/apache/dubbo/remoting/transport/netty4/NettyClient.java",
+   "startLine": 60,
+   "endLine": 83,
+   "terms": [
+    "awaituninterruptibly",
+    "getconnectaddress",
+    "nettyclient",
+    "doconnect",
+    "uninterruptibly",
+    "alone"
+   ],
+   "blobOid": "155361faa6514739aa4f38cf4e19ecec4f6d9868",
+   "snippet": [
+    "import static org.apache.dubbo.common.constants.LoggerCodeConstants.TRANSPORT_FAILED_CONNECT_PROVIDER;",
+    "import static org.apache.dubbo.common.constants.LoggerCodeConstants.TRANSPORT_FAILED_DISCONNECT_PROVIDER;",
+    "import static org.apache.dubbo.remoting.Constants.DEFAULT_CONNECT_TIMEOUT;",
+    "import static org.apache.dubbo.remoting.transport.netty4.NettyEventLoopFactory.eventLoopGroup;",
+    "import static org.apache.dubbo.remoting.transport.netty4.NettyEventLoopFactory.socketChannelClass;",
+    "",
+    "/**",
+    " * NettyClient.",
+    " */",
+    "public class NettyClient extends AbstractClient {",
+    "",
+    "    private static final String SOCKS_PROXY_HOST = \"socksProxyHost\";",
+    "",
+    "    private static final String SOCKS_PROXY_PORT = \"socksProxyPort\";",
+    "",
+    "    private static final String DEFAULT_SOCKS_PROXY_PORT = \"1080\";",
+    "",
+    "    /**",
+    "     * netty client bootstrap",
+    "     */",
+    "    private static final GlobalResourceInitializer<EventLoopGroup> EVENT_LOOP_GROUP = new GlobalResourceInitializer<>(",
+    "            () -> eventLoopGroup(Constants.DEFAULT_IO_THREADS, \"NettyClientWorker\"),",
+    "            EventExecutorGroup::shutdownGracefully);",
+    ""
+   ]
+  },
+  {
    "path": "dubbo-remoting/dubbo-remoting-netty4/src/main/java/org/apache/dubbo/remoting/transport/netty4/NettyConnectionClient.java",
    "startLine": 51,
    "endLine": 74,
@@ -85,46 +125,6 @@
     "        protocol = getUrl().getOrDefaultFrameworkModel()",
     "                .getExtensionLoader(WireProtocol.class)",
     "                .getExtension(getUrl().getProtocol());"
-   ]
-  },
-  {
-   "path": "dubbo-remoting/dubbo-remoting-netty4/src/main/java/org/apache/dubbo/remoting/transport/netty4/NettyClient.java",
-   "startLine": 55,
-   "endLine": 78,
-   "terms": [
-    "awaituninterruptibly",
-    "getconnectaddress",
-    "nettyclient",
-    "doconnect",
-    "uninterruptibly",
-    "getconnecttimeout"
-   ],
-   "blobOid": "d541d5475353a95aa4e00c7006363d0780f07bfb",
-   "snippet": [
-    "import static org.apache.dubbo.common.constants.LoggerCodeConstants.TRANSPORT_FAILED_CONNECT_PROVIDER;",
-    "import static org.apache.dubbo.common.constants.LoggerCodeConstants.TRANSPORT_FAILED_DISCONNECT_PROVIDER;",
-    "import static org.apache.dubbo.remoting.Constants.DEFAULT_CONNECT_TIMEOUT;",
-    "import static org.apache.dubbo.remoting.transport.netty4.NettyEventLoopFactory.eventLoopGroup;",
-    "import static org.apache.dubbo.remoting.transport.netty4.NettyEventLoopFactory.socketChannelClass;",
-    "",
-    "/**",
-    " * NettyClient.",
-    " */",
-    "public class NettyClient extends AbstractClient {",
-    "",
-    "    private static final String SOCKS_PROXY_HOST = \"socksProxyHost\";",
-    "",
-    "    private static final String SOCKS_PROXY_PORT = \"socksProxyPort\";",
-    "",
-    "    private static final String DEFAULT_SOCKS_PROXY_PORT = \"1080\";",
-    "",
-    "    /**",
-    "     * netty client bootstrap",
-    "     */",
-    "    private static final GlobalResourceInitializer<EventLoopGroup> EVENT_LOOP_GROUP = new GlobalResourceInitializer<>(",
-    "            () -> eventLoopGroup(Constants.DEFAULT_IO_THREADS, \"NettyClientWorker\"),",
-    "            EventExecutorGroup::shutdownGracefully);",
-    ""
    ]
   }
  ]

@@ -4,8 +4,8 @@
  "repo": "apache/seatunnel",
  "issue": 12126,
  "title": "[Umbrella][Zeta] Reliability hardening: admission, executors, recovery, and status contracts",
- "commitSha": "5f9c6d42c13ead3ba0854e170fa00ba8ac2e02ae",
- "createdAt": "2026-12-29T04:20:21.792474Z",
+ "commitSha": "e7252a27ff5174d9060369b6855605ccfe477935",
+ "createdAt": "2026-12-31T17:08:35.801967Z",
  "files": [
   {
    "path": "seatunnel-engine/seatunnel-engine-server/src/main/java/org/apache/seatunnel/engine/server/CoordinatorService.java",
@@ -53,8 +53,8 @@
    "endLine": 41,
    "terms": [
     "stuck",
-    "insertion",
     "design",
+    "insertion",
     "scheduling",
     "ordering",
     "fix"
@@ -89,8 +89,8 @@
   },
   {
    "path": "seatunnel-engine/seatunnel-engine-server/src/main/java/org/apache/seatunnel/engine/server/TaskExecutionService.java",
-   "startLine": 812,
-   "endLine": 835,
+   "startLine": 829,
+   "endLine": 852,
    "terms": [
     "providedynamicmetrics",
     "scheduling",
@@ -99,7 +99,7 @@
     "track",
     "tracks"
    ],
-   "blobOid": "94b52b55e8b340b8afea43d4ef52f5a67346f24a",
+   "blobOid": "7c4941f3cb1a77d88044c504366492b42dbbdb4a",
    "snippet": [
     "        }",
     "    }",

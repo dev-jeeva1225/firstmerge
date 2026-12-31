@@ -4,13 +4,13 @@
  "repo": "msoedov/agentic_security",
  "issue": 436,
  "title": "Dogfooding: bugs in the scan flow (UI, CSV, stop, results)",
- "commitSha": "ddbe4e7e5d3a8854a7bd3422863485748970a4e5",
- "createdAt": "2026-12-30T17:49:28.011288Z",
+ "commitSha": "692a581a8620f63eaaac4d6b70f829cbfde84478",
+ "createdAt": "2026-12-31T17:08:09.913219Z",
  "files": [
   {
    "path": "agentic_security/__main__.py",
-   "startLine": 588,
-   "endLine": 611,
+   "startLine": 591,
+   "endLine": 614,
    "terms": [
     "halfway",
     "uploading",
@@ -19,7 +19,7 @@
     "steps",
     "chart"
    ],
-   "blobOid": "900919043cdb0df8f03325cc3e403b61bca99016",
+   "blobOid": "ff9c32f6db878cdc95fc9d6878129025ea6151d8",
    "snippet": [
     "            if not saved:",
     "                what = (",
@@ -54,8 +54,8 @@
    "terms": [
     "mock",
     "localhost",
-    "steps",
     "small",
+    "steps",
     "v1",
     "another"
    ],

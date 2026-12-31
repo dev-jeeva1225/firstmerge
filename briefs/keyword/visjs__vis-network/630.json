@@ -4,8 +4,8 @@
  "repo": "visjs/vis-network",
  "issue": 630,
  "title": "DOT support is partial?",
- "commitSha": "44836e292be88711b0ac0f2819509b6cf8746613",
- "createdAt": "2026-12-30T17:52:31.762351Z",
+ "commitSha": "e64d5ef758fe64216592b30e61d19c00654e19a4",
+ "createdAt": "2026-12-31T17:10:25.184148Z",
  "files": [
   {
    "path": "lib/network/dotparser.js",
@@ -19,7 +19,7 @@
     "red",
     "register"
    ],
-   "blobOid": "f3d764da057aa07eff659476afade77433d5bcba",
+   "blobOid": "1ddf74a6859345d5c05e04d290d5bf260cdd6b94",
    "snippet": [
     " * Get next token in the current dot file.",
     " * The token and token type are available as token/identifier and tokenType",

@@ -1,0 +1,122 @@
+{
+ "schemaVersion": 1,
+ "kind": "keyword",
+ "repo": "apache/hertzbeat",
+ "issue": 3496,
+ "title": "[Question] PromQL comparison operator implementation is inconsistent with the official Prometheus definition",
+ "commitSha": "7a34caefc4991ed4f2b6f167266b9fda84677c95",
+ "createdAt": "2026-12-31T17:10:56.196317Z",
+ "files": [
+  {
+   "path": "hertzbeat-ai/src/main/java/org/apache/hertzbeat/ai/utils/UtilityClass.java",
+   "startLine": 471,
+   "endLine": 485,
+   "terms": [
+    "cases",
+    "comparisons",
+    "containing",
+    "operators",
+    "logical",
+    "instead"
+   ],
+   "blobOid": "f1c221aadee04b329fb688442a296ed1e46151f8",
+   "snippet": [
+    "        if (expression.matches(\".*\" + groupedPattern + \".*\")) {",
+    "            return expression.replaceFirst(groupedPattern, newMonitorCondition);",
+    "        }",
+    "",
+    "        // Then try single condition: equals(__instance__, \"id\")",
+    "        String singlePattern = \"equals\\\\(__instance__,\\\\s*\\\"[^\\\"]+\\\"\\\\)\";",
+    "        if (expression.matches(\".*\" + singlePattern + \".*\")) {",
+    "            return expression.replaceFirst(singlePattern, newMonitorCondition);",
+    "        }",
+    "",
+    "        // If no match found, return original expression",
+    "        return expression;",
+    "    }",
+    "",
+    "}"
+   ]
+  },
+  {
+   "path": "hertzbeat-warehouse/src/main/java/org/apache/hertzbeat/warehouse/db/GreptimeOrdinaryPercentile.java",
+   "startLine": 63,
+   "endLine": 86,
+   "terms": [
+    "vector",
+    "ql",
+    "prom",
+    "keeps",
+    "promql",
+    "scalar"
+   ],
+   "blobOid": "d6532cf5e2b7b6f84af6893917c08e7de5518a5e",
+   "snippet": [
+    "            rows -= count;",
+    "        }",
+    "    }",
+    "",
+    "    PromQlQueryContent read(GreptimePercentileFormula.Node expression, MultiValueMap<String, String> params, HttpHeaders headers) {",
+    "        boolean range = params.containsKey(\"start\");",
+    "        String instant = params.getFirst(\"time\");",
+    "        if (instant == null) {",
+    "            instant = BigDecimal.valueOf(System.currentTimeMillis(), 3).toPlainString();",
+    "        }",
+    "        Grid grid = range ? Grid.requested(params.getFirst(\"start\"), params.getFirst(\"end\"), params.getFirst(\"step\"))",
+    "                : Grid.requested(instant, instant, \"1s\");",
+    "        var budget = new Budget();",
+    "        var evaluation = new GreptimeFormulaEvaluation((source, input) -> readSource(source, input, params.getFirst(\"db\"), headers, budget));",
+    "        var groups = evaluation.evaluate(expression, grid).groups();",
+    "        int limit = params.containsKey(\"limit\") ? Integer.parseInt(params.getFirst(\"limit\")) : Integer.MAX_VALUE;",
+    "        return response(groups, range, instant, limit);",
+    "    }",
+    "",
+    "    private GreptimeFormulaValues readSource(GreptimePercentileFormula.Source source, Grid grid, String db, HttpHeaders headers, Budget budget) {",
+    "        var query = source.percentile();",
+    "        if (query != null) {",
+    "            var body = reply(rangeUri(\"/v1/promql\", query.operand(), grid, db), headers, budget);",
+    "            require(body.path(\"output\").isArray() && body.path(\"output\").size() == 1);"
+   ]
+  },
+  {
+   "path": "hertzbeat-ai-gateway/src/main/java/org/apache/hertzbeat/ai/gateway/tool/application/AgentWarehouseQueryToolService.java",
+   "startLine": 43,
+   "endLine": 66,
+   "terms": [
+    "queryexecutor",
+    "ql",
+    "prom",
+    "executors",
+    "promql",
+    "through"
+   ],
+   "blobOid": "31ee31ad337d0e7cd617a4308e2207860ada3d99",
+   "snippet": [
+    "    private final DatasourceQueryService warehouse;",
+    "    private final Set<String> datasources;",
+    "",
+    "    public AgentWarehouseQueryToolService(",
+    "            DatasourceQueryService warehouse, List<QueryExecutor> executors) {",
+    "        this.warehouse = warehouse;",
+    "        this.datasources =",
+    "                executors.stream()",
+    "                        .filter(executor -> executor.support(\"promql\"))",
+    "                        .map(QueryExecutor::getDatasource)",
+    "                        .collect(java.util.stream.Collectors.toUnmodifiableSet());",
+    "    }",
+    "",
+    "    /** A bounded native PromQL range query; epoch timestamps are milliseconds. */",
+    "    public record RangeQuery(",
+    "            String refId,",
+    "            String datasource,",
+    "            String expression,",
+    "            Long start,",
+    "            Long end,",
+    "            Integer stepSeconds,",
+    "            Integer limit) {}",
+    "",
+    "    @Tool("
+   ]
+  }
+ ]
+}

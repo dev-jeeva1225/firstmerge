@@ -4,22 +4,22 @@
  "repo": "lance-format/lance",
  "issue": 1980,
  "title": "Add `n_jobs` parameter to `lance.write_dataset` to speed up writing large in-memory tables",
- "commitSha": "41c1a24978804cb6fb46d11d10349eda9ff03751",
- "createdAt": "2026-12-30T07:16:32.004894Z",
+ "commitSha": "7a96f0f7591783ac60957ca93cc1cf768a86d59f",
+ "createdAt": "2026-12-31T17:10:23.809994Z",
  "files": [
   {
    "path": "python/python/lance/_dataset/optimize.py",
-   "startLine": 382,
-   "endLine": 405,
+   "startLine": 390,
+   "endLine": 413,
    "terms": [
     "cores",
     "kwargs",
     "comes",
-    "much",
     "parameter",
+    "much",
     "want"
    ],
-   "blobOid": "83d3b3bb9242561b23bbdc0570a5e901d80832b6",
+   "blobOid": "91cbff199e11bb7b45f1ee0d8eae671976f0f028",
    "snippet": [
     "        >>> schema = pa.schema([pa.field(\"id\", pa.int64()), field])",
     "        >>> data = {\"id\": range(10), \"blob\": lance.blob_array(payloads)}",
@@ -45,46 +45,6 @@
     "            force=force,",
     "        )",
     ""
-   ]
-  },
-  {
-   "path": "rust/lance/src/io/exec/filtered_read/options.rs",
-   "startLine": 33,
-   "endLine": 56,
-   "terms": [
-    "lot",
-    "threading",
-    "processing",
-    "better",
-    "parameter",
-    "want"
-   ],
-   "blobOid": "9d5c66f30cb208bc71efcac52f9e90121c9e591d",
-   "snippet": [
-    "use super::stream::indexed_fragment_window;",
-    "",
-    "#[derive(Debug, Clone, Copy, PartialEq, Eq)]",
-    "pub enum FilteredReadThreadingMode {",
-    "    /// This mode allows for multi-threading to be used even if there is only a single",
-    "    /// partition.  In this mode, readahead will be added via the try_buffered method.",
-    "    ///",
-    "    /// This mode is slightly less efficient as it is unlikely the decode will happen",
-    "    /// on the same thread as any downstream logic.  However, it is simple, and the reads",
-    "    /// are sequential.",
-    "    ///",
-    "    /// The number of threads is specified by the parameter",
-    "    OnePartitionMultipleThreads(usize),",
-    "",
-    "    /// This mode will use a single thread per partition.  This is more traditional for",
-    "    /// DataFusion and should give better performance for complex queries that have a",
-    "    /// lot of downstream processing.  However, you will want to make sure to create the",
-    "    /// node with enough partitions or else you will not get any parallelism.",
-    "    ///",
-    "    /// The number of partitions is specified by the parameter.",
-    "    MultiplePartitions(usize),",
-    "}",
-    "",
-    "/// The I/O buffer of a filtered read, which a session read memory limit"
    ]
   },
   {
@@ -125,6 +85,46 @@
     "        0  1  a  d",
     "        1  2  b  e",
     "        2  3  c  f"
+   ]
+  },
+  {
+   "path": "rust/lance/src/io/exec/filtered_read/options.rs",
+   "startLine": 33,
+   "endLine": 56,
+   "terms": [
+    "lot",
+    "threading",
+    "processing",
+    "better",
+    "parameter",
+    "want"
+   ],
+   "blobOid": "9d5c66f30cb208bc71efcac52f9e90121c9e591d",
+   "snippet": [
+    "use super::stream::indexed_fragment_window;",
+    "",
+    "#[derive(Debug, Clone, Copy, PartialEq, Eq)]",
+    "pub enum FilteredReadThreadingMode {",
+    "    /// This mode allows for multi-threading to be used even if there is only a single",
+    "    /// partition.  In this mode, readahead will be added via the try_buffered method.",
+    "    ///",
+    "    /// This mode is slightly less efficient as it is unlikely the decode will happen",
+    "    /// on the same thread as any downstream logic.  However, it is simple, and the reads",
+    "    /// are sequential.",
+    "    ///",
+    "    /// The number of threads is specified by the parameter",
+    "    OnePartitionMultipleThreads(usize),",
+    "",
+    "    /// This mode will use a single thread per partition.  This is more traditional for",
+    "    /// DataFusion and should give better performance for complex queries that have a",
+    "    /// lot of downstream processing.  However, you will want to make sure to create the",
+    "    /// node with enough partitions or else you will not get any parallelism.",
+    "    ///",
+    "    /// The number of partitions is specified by the parameter.",
+    "    MultiplePartitions(usize),",
+    "}",
+    "",
+    "/// The I/O buffer of a filtered read, which a session read memory limit"
    ]
   }
  ]

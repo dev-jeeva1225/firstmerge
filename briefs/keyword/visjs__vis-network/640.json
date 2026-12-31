@@ -4,8 +4,8 @@
  "repo": "visjs/vis-network",
  "issue": 640,
  "title": "DOT language doesn't work with multiline markdown",
- "commitSha": "44836e292be88711b0ac0f2819509b6cf8746613",
- "createdAt": "2026-12-30T17:52:31.659148Z",
+ "commitSha": "e64d5ef758fe64216592b30e61d19c00654e19a4",
+ "createdAt": "2026-12-31T17:10:25.077984Z",
  "files": [
   {
    "path": "lib/network/modules/components/shared/LabelSplitter.js",
@@ -49,8 +49,8 @@
   },
   {
    "path": "lib/network/dotparser.js",
-   "startLine": 1047,
-   "endLine": 1070,
+   "startLine": 1066,
+   "endLine": 1089,
    "terms": [
     "language",
     "dot",
@@ -59,7 +59,7 @@
     "empty",
     "font"
    ],
-   "blobOid": "f3d764da057aa07eff659476afade77433d5bcba",
+   "blobOid": "1ddf74a6859345d5c05e04d290d5bf260cdd6b94",
    "snippet": [
     "      // nodes by their name, so the attribute must not replace it.",
     "      graphNode.id = dotNode.id;",

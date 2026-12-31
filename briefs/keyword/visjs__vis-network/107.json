@@ -4,8 +4,8 @@
  "repo": "visjs/vis-network",
  "issue": 107,
  "title": "Firefox fails to render SVG at image shape",
- "commitSha": "44836e292be88711b0ac0f2819509b6cf8746613",
- "createdAt": "2026-12-30T17:52:31.860494Z",
+ "commitSha": "e64d5ef758fe64216592b30e61d19c00654e19a4",
+ "createdAt": "2026-12-31T17:10:25.285476Z",
  "files": [
   {
    "path": "lib/network/CachedImage.js",
@@ -97,7 +97,7 @@
     "org",
     "source"
    ],
-   "blobOid": "f3d764da057aa07eff659476afade77433d5bcba",
+   "blobOid": "1ddf74a6859345d5c05e04d290d5bf260cdd6b94",
    "snippet": [
     "// mapping of attributes from DOT (the keys) to vis.js (the values)",
     "const NODE_ATTR_MAPPING = {",

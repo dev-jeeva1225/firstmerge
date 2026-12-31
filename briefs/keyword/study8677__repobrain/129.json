@@ -4,8 +4,8 @@
  "repo": "study8677/repobrain",
  "issue": 129,
  "title": "[Feature]: Hybrid AI-Planned + Deterministic Static Module Grouping (persisted grouping_policy.json)",
- "commitSha": "5bd0ef47d404c6105da0303a9326d51b2ea013ca",
- "createdAt": "2026-12-31T07:10:42.501841Z",
+ "commitSha": "a504f8164f699c5dff0ff8347d5922be324165e0",
+ "createdAt": "2026-12-31T17:08:11.658053Z",
  "files": [
   {
    "path": "engine/repobrain_engine/hub/module_grouping.py",
@@ -89,8 +89,8 @@
   },
   {
    "path": "engine/repobrain_engine/hub/agents.py",
-   "startLine": 81,
-   "endLine": 104,
+   "startLine": 84,
+   "endLine": 107,
    "terms": [
     "architecture",
     "low",
@@ -99,7 +99,7 @@
     "grouping",
     "generated"
    ],
-   "blobOid": "a468933b98a806357aefdb20d35a9a6f381344d4",
+   "blobOid": "f5c3cdca6daf6860e792988ec1e73ade8ec774c4",
    "snippet": [
     "        )",
     "",

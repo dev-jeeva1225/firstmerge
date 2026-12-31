@@ -1,0 +1,118 @@
+{
+ "schemaVersion": 1,
+ "kind": "keyword",
+ "repo": "apache/dolphinscheduler",
+ "issue": 15151,
+ "title": "[Feature][WorkflowTiming] Supports multiple timing plans for one workflow",
+ "commitSha": "00e9350005166bc320b1d41d1a520fec4b5ad04f",
+ "createdAt": "2026-12-31T17:11:45.410899Z",
+ "files": [
+  {
+   "path": "dolphinscheduler-ui/src/locales/en_US/project.ts",
+   "startLine": 1031,
+   "endLine": 1041,
+   "terms": [
+    "better",
+    "management",
+    "these",
+    "longer",
+    "workflows",
+    "image"
+   ],
+   "blobOid": "d3b6a2dd7013d5900225ce34fdfa836961e659f8",
+   "snippet": [
+    "  preference: {",
+    "    edit_preference: 'Edit Preference',",
+    "    preference_manage: 'Project Preference Management',",
+    "    instruction_tips:",
+    "      'The settings below will affect all workflows and tasks under this project.When creating the workflow or task, these preferences will be the default value of their components.',",
+    "    success: 'Success',",
+    "    submit: 'Submit',",
+    "    enabled: 'Enabled',",
+    "    disabled: 'Disabled'",
+    "  }",
+    "}"
+   ]
+  },
+  {
+   "path": "dolphinscheduler-ui/src/locales/zh_CN/project.ts",
+   "startLine": 1,
+   "endLine": 24,
+   "terms": [
+    "image",
+    "related",
+    "timing",
+    "directly",
+    "https",
+    "crontab"
+   ],
+   "blobOid": "b558523e832bac666724332b81b151cb63b14392",
+   "snippet": [
+    "/*",
+    " * Licensed to the Apache Software Foundation (ASF) under one or more",
+    " * contributor license agreements.  See the NOTICE file distributed with",
+    " * this work for additional information regarding copyright ownership.",
+    " * The ASF licenses this file to You under the Apache License, Version 2.0",
+    " * (the \"License\"); you may not use this file except in compliance with",
+    " * the License.  You may obtain a copy of the License at",
+    " *",
+    " *    http://www.apache.org/licenses/LICENSE-2.0",
+    " *",
+    " * Unless required by applicable law or agreed to in writing, software",
+    " * distributed under the License is distributed on an \"AS IS\" BASIS,",
+    " * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.",
+    " * See the License for the specific language governing permissions and",
+    " * limitations under the License.",
+    " */",
+    "",
+    "export default {",
+    "  authorization: {",
+    "    members: '成员权限',",
+    "    select_member: '选择用户',",
+    "    save_permissions: '保存权限',",
+    "    revoke_member: '撤销全部权限',",
+    "    explicit_permissions:"
+   ]
+  },
+  {
+   "path": "dolphinscheduler-api/src/main/java/org/apache/dolphinscheduler/api/enums/Status.java",
+   "startLine": 130,
+   "endLine": 153,
+   "terms": [
+    "follow",
+    "timings",
+    "currently",
+    "these",
+    "related",
+    "crontab"
+   ],
+   "blobOid": "c78b7187b8b32e771928b5f46007803c286c5470",
+   "snippet": [
+    "    RELEASE_WORKFLOW_DEFINITION_ERROR(\"10108\", \"release workflow definition error\", \"上线工作流错误\"),",
+    "    QUERY_DETAIL_OF_WORKFLOW_DEFINITION_ERROR(\"10109\", \"query detail of workflow definition error\", \"查询工作流详细信息错误\"),",
+    "    QUERY_WORKFLOW_DEFINITION_LIST(\"10110\", \"query workflow definition list\", \"查询工作流列表错误\"),",
+    "    ENCAPSULATION_TREEVIEW_STRUCTURE_ERROR(\"10111\", \"encapsulation treeview structure error\", \"查询工作流树形图数据错误\"),",
+    "    GET_TASKS_LIST_BY_WORKFLOW_DEFINITION_CODE_ERROR(\"10112\", \"get tasks list by workflow definition code error\",",
+    "            \"查询工作流定义节点信息错误\"),",
+    "    QUERY_WORKFLOW_INSTANCE_LIST_PAGING_ERROR(\"10113\", \"query workflow instance list paging error\", \"分页查询工作流实例列表错误\"),",
+    "    QUERY_TASK_LIST_BY_WORKFLOW_INSTANCE_ID_ERROR(\"10114\", \"query task list by workflow instance id error\",",
+    "            \"查询任务实例列表错误\"),",
+    "    UPDATE_WORKFLOW_INSTANCE_ERROR(\"10115\", \"update workflow instance error\", \"更新工作流实例错误\"),",
+    "    QUERY_WORKFLOW_INSTANCE_BY_ID_ERROR(\"10116\", \"query workflow instance by id error\", \"查询工作流实例错误\"),",
+    "    DELETE_WORKFLOW_INSTANCE_BY_ID_ERROR(\"10117\", \"delete workflow instance by id error\", \"删除工作流实例错误\"),",
+    "    QUERY_SUB_WORKFLOW_INSTANCE_DETAIL_INFO_BY_TASK_ID_ERROR(\"10118\",",
+    "            \"query sub workflow instance detail info by task id error\", \"查询子流程任务实例错误\"),",
+    "    QUERY_PARENT_WORKFLOW_INSTANCE_DETAIL_INFO_BY_SUB_WORKFLOW_INSTANCE_ID_ERROR(\"10119\",",
+    "            \"query parent workflow instance detail info by sub workflow instance id error\", \"查询子流程该工作流实例错误\"),",
+    "    QUERY_WORKFLOW_INSTANCE_ALL_VARIABLES_ERROR(\"10120\", \"query workflow instance all variables error\",",
+    "            \"查询工作流自定义变量信息错误\"),",
+    "    ENCAPSULATION_WORKFLOW_INSTANCE_GANTT_STRUCTURE_ERROR(\"10121\",",
+    "            \"encapsulation workflow instance gantt structure error\",",
+    "            \"查询工作流实例甘特图数据错误\"),",
+    "    QUERY_WORKFLOW_DEFINITION_LIST_PAGING_ERROR(\"10122\", \"query workflow definition list paging error\",",
+    "            \"分页查询工作流定义列表错误\"),",
+    "    SIGN_OUT_ERROR(\"10123\", \"sign out error\", \"退出错误\"),"
+   ]
+  }
+ ]
+}

@@ -4,13 +4,13 @@
  "repo": "apache/seatunnel",
  "issue": 12118,
  "title": "[Improve][Zeta] Bound terminal-state notification delivery without dropping terminal events",
- "commitSha": "5f9c6d42c13ead3ba0854e170fa00ba8ac2e02ae",
- "createdAt": "2026-12-29T04:20:13.279900Z",
+ "commitSha": "e7252a27ff5174d9060369b6855605ccfe477935",
+ "createdAt": "2026-12-31T17:08:32.843951Z",
  "files": [
   {
    "path": "seatunnel-engine/seatunnel-engine-server/src/main/java/org/apache/seatunnel/engine/server/TaskExecutionService.java",
-   "startLine": 537,
-   "endLine": 560,
+   "startLine": 554,
+   "endLine": 577,
    "terms": [
     "notifystatesuccess",
     "notifytaskstatustomaster",
@@ -19,7 +19,7 @@
     "jobrestoreinprogressexception",
     "taskexecutionstate"
    ],
-   "blobOid": "94b52b55e8b340b8afea43d4ef52f5a67346f24a",
+   "blobOid": "7c4941f3cb1a77d88044c504366492b42dbbdb4a",
    "snippet": [
     "                    // Task is actively running (present in executionContexts, not",
     "                    // finishedExecutionContexts). This happens during master failover: the new",

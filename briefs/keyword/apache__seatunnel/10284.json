@@ -4,8 +4,8 @@
  "repo": "apache/seatunnel",
  "issue": 10284,
  "title": "[Bug] [PostgreSQL CDC]  PostgreSQL synchronization to Redis error",
- "commitSha": "5f9c6d42c13ead3ba0854e170fa00ba8ac2e02ae",
- "createdAt": "2026-12-29T04:18:39.596225Z",
+ "commitSha": "e7252a27ff5174d9060369b6855605ccfe477935",
+ "createdAt": "2026-12-31T17:08:27.164975Z",
  "files": [
   {
    "path": "seatunnel-cli/seatunnel_cli/agents.py",
@@ -55,11 +55,11 @@
     "blockingworker",
     "namedtaskwrapper",
     "threadpoolexecutor",
-    "taskexecutionservice",
     "seatunneltask",
+    "taskexecutionservice",
     "mdc"
    ],
-   "blobOid": "94b52b55e8b340b8afea43d4ef52f5a67346f24a",
+   "blobOid": "7c4941f3cb1a77d88044c504366492b42dbbdb4a",
    "snippet": [
     "import org.apache.seatunnel.common.utils.ExceptionUtils;",
     "import org.apache.seatunnel.common.utils.StringFormatUtils;",

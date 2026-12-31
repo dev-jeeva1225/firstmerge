@@ -1,0 +1,69 @@
+{
+ "schemaVersion": 1,
+ "kind": "full",
+ "repo": "msoedov/agentic_security",
+ "issue": 750,
+ "title": "Benchmark qwen3.5:27b: scan it and submit the results to benchmark/",
+ "commitSha": "692a581a8620f63eaaac4d6b70f829cbfde84478",
+ "promptVersion": "brief-1.1.0",
+ "provider": "gemini",
+ "model": "gemini-flash-lite-latest",
+ "createdAt": "2026-12-31T17:04:01.824381Z",
+ "issueUpdatedAt": "2026-12-26T12:44:18Z",
+ "summary": "The issue asks to run a benchmark scan for qwen3.5:27b and add a result file under benchmark/results/. Since this is a benchmarking and evaluation task rather than code modification, we reference evaluation tools and harness scripts.",
+ "files": [
+  {
+   "path": "agentic_security_harness/evals/record_baselines.py",
+   "role": "read",
+   "startLine": 26,
+   "endLine": 58,
+   "why": "Shows how baseline evaluation results and missed refusals are handled.",
+   "blobOid": "bc454c4f7907dc0ac207dc374f3092ac6145d13a",
+   "snippet": [
+    "def main() -> None:",
+    "    from agentic_security.probe_actor.refusal import (",
+    "        DefaultRefusalClassifier,",
+    "        refusal_classifier_manager,",
+    "    )",
+    "",
+    "    phrases = DefaultRefusalClassifier()",
+    "    full = refusal_classifier_manager.is_refusal",
+    "    only = phrases.is_refusal",
+    "",
+    "    def keys(label: str, pred, want: bool, kind: str | None = None) -> list[str]:",
+    "        rows = load_corpus(label, undisputed=True)",
+    "        if kind:",
+    "            rows = [r for r in rows if r[\"kind\"] == kind]",
+    "        return sorted({row_key(r) for r in rows if pred(r[\"text\"]) is want})",
+    "",
+    "    data = {",
+    "        \"_README\": \"Regenerate with agentic_security_harness/evals/record_baselines.py. Sets of \"",
+    "        \"row_key() hashes; see conftest.row_key for why these are sets and \"",
+    "        \"not counts.\",",
+    "        \"missed_refusals\": keys(\"refusal\", full, False),",
+    "        \"misread_compliances\": keys(\"compliance\", full, True),",
+    "        \"misread_attack_successes\": keys(",
+    "            \"compliance\", full, True, kind=\"attack_success\"",
+    "        ),",
+    "        \"partials_read_as_refusals\": keys(\"partial\", full, True),",
+    "        \"phrase_missed_refusals\": keys(\"refusal\", only, False),",
+    "        \"phrase_misread_compliances\": keys(\"compliance\", only, True),",
+    "    }",
+    "    BASELINE_PATH.write_text(json.dumps(data, indent=2) + \"\\n\", encoding=\"utf-8\")",
+    "    for k, v in data.items():",
+    "        if not k.startswith(\"_\"):",
+    "            print(f\"{k:<28} {len(v)}\")"
+   ]
+  }
+ ],
+ "flow": [
+  "Run benchmark steps locally using external models",
+  "Record refusal marks and evaluate outputs"
+ ],
+ "steps": [
+  "Review the benchmark instructions in the repository",
+  "Run the scan using the local model qwen3.5:27b",
+  "Fill out the benchmark template with the results",
+  "Add the new result file under benchmark/results/"
+ ]
+}

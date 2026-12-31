@@ -4,8 +4,8 @@
  "repo": "apache/hugegraph",
  "issue": 3223,
  "title": "[Rust roadmap] OLTP and storage workload baselines plus rolling-upgrade/rollback requirements for HStore and PD",
- "commitSha": "8c879da1b0eab7f8ba53bae3366a88efdfdf20a1",
- "createdAt": "2026-12-30T22:52:22.944930Z",
+ "commitSha": "1cd627c178eda96ec2235f3c1771f2d34dcc155a",
+ "createdAt": "2026-12-31T17:08:19.201298Z",
  "files": [
   {
    "path": "hugegraph-server/hugegraph-test/scripts/gremlin-rest-rocksdb-benchmark.py",
@@ -59,7 +59,7 @@
     "plan",
     "versions"
    ],
-   "blobOid": "e3de55eac90373d7ea29152930f1e207db10b4bb",
+   "blobOid": "f64a5a89b5b684b8beb05970f515e20e7d89b1a8",
    "snippet": [
     " * limitations under the License.",
     " */",
