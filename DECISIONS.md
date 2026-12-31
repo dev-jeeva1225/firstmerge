@@ -776,3 +776,17 @@ Each entry: what we chose, why, what else we considered, and how to say it in an
   - Fetch issues without a beginner label: about 95% of new issues have none, but maintainers have not judged them fit for newcomers (D1).
 - **Trade-off:** it shows new issues that maintainers labelled, not every new issue. A repo's fourth new issue is only in that repo's panel.
 - **Interview:** "I tried to use my product to find a fresh issue and could not. The data was there, but the screen sorted it away. I measured it, added a view that sorts by opened date, and capped each repo at three, because four repos held two thirds of the new issues."
+
+## D37. Claim phrases from real comments
+
+- **What:** the comment rule for claims now knows the ways people really take an issue: "Claiming this", "Working on this", "I have claimed this issue", "I'd like to give it a try", "/claim", "Opened #12 for this". It ignores quoted text and repeated spaces.
+- **Why:** FirstMerge offered `meshery/meshery#27632` as free. A comment on it said "Claiming this." and the next one said it was fixed. The first phrases (Phase 1) were guesses.
+- **How:** 410 recent comments on 460 issues shown as free were split in two halves, then labelled by Claude in one pass. Phrases came from one half. On the other half the rule finds 11 of 25 claims, with 2 wrong; the old one found 1 ([report](evals/results/claims-2026-12-31.md)).
+- **One part is not the whole issue:** most "I'll take ..." comments take one file or one language of a checklist issue. Matching them would hide issues that still need people, so a claim must be about "this" or "it".
+- **Speed is safety:** comments are strangers' text. One comment of 65,000 blank lines held the live rule for 4 seconds, and the first draft of the new one for 49. The pattern was changed and a test guards it.
+- **Alternatives:**
+  - An LLM reads each comment: better at meaning, but thousands of comments every sync do not fit a free quota, and the text is untrusted.
+  - Any comment mentioning a PR claims the issue: people link PRs for many reasons (D35).
+  - Match more words: finds more, but hides free issues.
+- **Trade-off:** more than half of such claims are still missed. Reading the issue's comments before claiming is still needed.
+- **Interview:** "My claim rule was a guess, and it offered people finished work. I took 410 real comments, labelled them with an AI assistant, wrote the rule from half and measured it on the other half: from 1 of 25 claims to 11 of 25, with 2 wrong. The surprise was that most people claim one part of an issue, so a simple match on 'I'll take' would have hidden good issues."

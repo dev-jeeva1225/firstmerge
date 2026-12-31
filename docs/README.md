@@ -24,7 +24,7 @@ To learn the system design ideas behind each part, read [LEARNING.md](LEARNING.m
 | [architecture/HLD.md](architecture/HLD.md) | What are the parts, how do they talk, where do they run? |
 | [architecture/DESIGN-DECISIONS.md](architecture/DESIGN-DECISIONS.md) | Why is it built this way, and what was rejected? |
 | [LEARNING.md](LEARNING.md) | Which system design concepts does FirstMerge use, from the basics to advanced, and where in the code? |
-| [../DECISIONS.md](../DECISIONS.md) | The full decision log (D1–D36), in the order the decisions were made |
+| [../DECISIONS.md](../DECISIONS.md) | The full decision log (D1–D37), in the order the decisions were made |
 | [../PLAN.md](../PLAN.md) | The original build plan and phases. Some parts changed; see DESIGN-DECISIONS section 8. |
 
 ### Low-level design

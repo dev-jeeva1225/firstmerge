@@ -158,7 +158,7 @@ All code is under `api/src/main/java/dev/firstmerge/api/`.
 | `sync` | `SyncJob` | Job `sync`: loads opt-outs, marks opted-out repos, runs the sync, sets the exit code |
 | `sync` | `SyncService` | One sync run over all seed repos: issues, PRs, prior contributors, health |
 | `sync` | `GitHubMapper` | Pure mapping from GraphQL JSON to records; bot and insider detection |
-| `sync` | `ClaimDetector` | Rule-based claim detection (assignee, open PR that closes the issue, or claim phrase within the TTL) |
+| `sync` \| `ClaimDetector` | Rule-based claim detection (assignee, open PR that closes the issue, or claim phrase within the TTL) |
 | `sync` | `SeedRepos` | Reads and validates `data/repos.json` |
 | `sync` | `OptOuts` | Parses `data/opt-out.txt` (`owner/name` or `owner/*`) |
 | `track` | `TrackController` | `/api/me/prs` endpoints; maps `TrackException` to ProblemDetail |
@@ -383,7 +383,7 @@ Dotted lines are logical links with no foreign key:
 | `repo` | Sync (`CatalogDao.upsertRepo`, `markOptedOut`, `deactivateReposNotIn`, `saveHealth` sets `closed_to_outsiders`) | Catalogue API, export, tracking (`TrackService.listedRepo`, `TrackedPrDao` opt-out checks) | `id` is GitHub's `databaseId`. `active` is false when archived or not in the seed list the run used. That list has opted-out repos removed, so an opted-out repo also becomes inactive; it turns active again at its next sync after the opt-out line is removed. `opted_out` comes from `data/opt-out.txt`. `prs_synced_until` is the incremental PR cursor |
 | `pr_history` | Sync (`upsertPullRequests`) | `HealthScorer`, prior-contributor check | One row per PR, no bot PRs. `author_is_insider` = GitHub association OWNER, MEMBER or COLLABORATOR. `first_maintainer_reply_at` is set once and kept (`COALESCE` in the upsert) |
 | `repo_health` | Sync (`saveHealth`) | Catalogue API, export | One row per repo. `newcomer_pr_count` stores the number of **decided** newcomer PRs in the window (see section 7) |
-| `issue` | Sync (`replaceOpenIssues`) | Catalogue API, export | Open beginner issues only. Upserted as `OPEN`; issues not seen in a complete fetch become `CLOSED`. `body_excerpt` is the first 600 characters. `claim_evidence` is a comment URL, a PR URL or `assignee` |
+| `issue` \| Sync (`replaceOpenIssues`) \| Catalogue API, export | Open beginner issues only. Upserted as `OPEN`; issues not seen in a complete fetch become `CLOSED`. `body_excerpt` is the first 600 characters. `claim_evidence` is a comment URL, a PR URL or `assignee` |
 | `brief` | Nothing in the current code | Nothing in the current code | Created in V1. Briefs are stored as static JSON on the `data` branch instead (D19) |
 | `prior_contributor` | Sync (`savePriorContributors`) | `HealthScorer` (through `CatalogDao.priorContributors`), `CatalogDao.uncheckedOutsideAuthors` | Cache: did this outside author merge a PR in this repo before their first stored PR? Checked once per author and repo |
 | `sync_run` | Sync (`startRun`, `finishRun`) | Monitoring by hand | Status `RUNNING`, `OK`, `PARTIAL` or `FAILED`; GraphQL points left |
@@ -625,7 +625,7 @@ The API stores only the score. The labels are computed in the web app (`web/src/
 
 ## 8. Claim detection
 
-Code: `sync/ClaimDetector.java`, called from `GitHubMapper.issue` during the sync. Rule-based, version 0.
+Code: `sync/ClaimDetector.java`, called from `GitHubMapper.issue` during the sync. Rule-based, version 1 ([D37](../../DECISIONS.md#d37-claim-phrases-from-real-comments)).
 
 An issue is **claimed** when:
 
@@ -640,27 +640,32 @@ If several comments match, the most recent wins. Evidence is that comment's URL.
 
 ### Phrases
 
-The pattern is case-insensitive and multiline. An **action** is one of: `work on`, `pick up this|it` or `pick this|it`, `tackle`, `take this|it|on` (but not `take a look`), `try to fix|fixing|this|it` (but not followed by `with`, `on`, `out`, `again`), `fix this|it`.
+Before matching, quoted lines (`>`) are removed and repeated spaces become one, as Markdown shows them. The pattern is case-insensitive and multiline.
 
-A comment claims when it contains:
+**`THIS`** is `this` or `it`, not followed by `area`, `part`, `section`, `file`, `piece` or `slice`. A comment that takes one part of a checklist issue leaves the rest free.
+
+An **action** is one of: `work on`; `start working on THIS`; `pick (up) THIS`; `tackle`; `take THIS`, `take on` (not `take a look`); `take a stab|shot|crack at THIS`, `take over|care of THIS`; `give THIS a try|go|shot`; `try to fix|fixing|this|it` (not followed by `with`, `on`, `out`, `again`); `fix THIS`; `claim|own|handle|implement|write this`; `contribute to this issue`.
 
 | Form | Example |
 |---|---|
-| `I'd like to` / `I'd love to` / `Id like to` + action | "I'd like to work on this" |
-| `I would like to` / `I would love to` + action | "I would like to tackle this" |
-| `I want to` + action | "I want to fix this" |
-| `can` / `could` / `may` + `I (please)` + action | "Can I work on this?" |
-| `can` / `could` + `I` / `you` + `(please)` + `be assigned` or `assign this` / `it` / `me` | "Could you assign me?" |
-| `assign this` / `it` / `this issue` + `to me` | "Please assign this to me" |
-| `please assign me` | |
-| `I'll` / `Ill` + action | "I'll take this" |
-| `I'm` / `I am` + `(currently) working on` + `this` / `it` | |
-| `I will` + action | |
-| `let me` + action | "Let me fix it" |
-| `interested in working on` | |
-| A line starting with `/assign` or `/take` | "/assign" |
+| `I'd like\|love to`, `would like\|love to` + action | "I'd like to give it a try" |
+| `want to` / `wanna` + action, after `I` or at the start of a sentence | "wanna pick up this issue" |
+| `can\|could\|may I (please)` + action | "Can I work on this?" |
+| `can\|could I\|you (please)` + `be assigned` or `assign this\|it\|me` | "Could you assign me?" |
+| `assign this\|it to me`, `please\|kindly assign me`, a line starting with `assign me` | "Kindly assign me" |
+| `I'll`, `I will`, `let me` + action | "I'll take this" |
+| `I'm` / `I am` + `working on\|taking\|claiming THIS` | "I'm working on this" |
+| `I've` / `I have` + `claimed\|taken\|started (working) on\|been working on` + `THIS` or `a fix` | "I have claimed this issue" |
+| `claiming\|taking\|working on\|picking up THIS` at the start of a sentence | "Claiming this." |
+| `interested in working on`, `interested in taking\|owning\|claiming\|fixing THIS` | |
+| `opened\|raised\|submitted\|created` + a PR or `#n` + `for\|to fix\|to address THIS` | "Opened #12 for this" |
+| A line starting with `/assign`, `/take` or `/claim` | "/claim" |
 
-Curly apostrophes (`’`) are accepted. "I'll take a look" and a bare "try" do not count. Tests: `sync/ClaimDetectorTest.java`. Precision and recall are not measured yet: `evals/` has no claim dataset.
+`|` separates alternatives. Curly apostrophes (`’`) are accepted. "I'll take a look" and a bare "try" do not count. Neither do invitations ("if anyone would like to work on this"), questions to others ("@bob, want to pick this up?") and reports about others ("nobody has opened a PR for this").
+
+**Untrusted input:** a comment can have 65,536 characters. The pattern has no `\s*` after `^`, because that took 49 seconds on 65,000 blank lines. A test keeps it under 2 seconds.
+
+**Measured** on 241 held-out comments from issues shown as free: it finds 11 of 25 claims, with 2 wrong ([report](../../evals/results/claims-2026-12-31.md)). Tests: `sync/ClaimDetectorTest.java`.
 
 Claimed issues stay in the database and in `catalog.json` with `claimed: true`, but claimers' logins are never exported (D14). The catalogue API lists only unclaimed issues.
 

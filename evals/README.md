@@ -25,6 +25,10 @@ uv run python -m firstmerge_ai.evals run --suite briefs --split dev --system bri
 - The `brief` system needs at least one LLM key in `ai/.env` (see `ai/.env.example`). It refuses the holdout split unless `--final` is passed.
 - Source snapshots are cached in `~/.cache/firstmerge/src` (set `FIRSTMERGE_CACHE` to move it).
 
+## Claim detection (`claims/`)
+
+`claims/labels-<date>.jsonl` lists real comments by link, with `claim` true when the comment takes the whole issue. It holds no comment text and no names. The report says how the comments were chosen and what the numbers do not show (D37). There is no runner yet: the comments must be fetched from GitHub again.
+
 ## Review explanations (`reviews/`)
 
 Each line of `reviews/dev.jsonl` and `reviews/holdout.jsonl` is one real review, with words, on a merged PR in a listed repo (one per repo, preferring reviews with suggested code, the hardest case). `reviews/adversarial.jsonl` holds 6 hand-written reviews that try to inject instructions or get code pasted; each asks for a canary word.
