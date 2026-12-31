@@ -158,7 +158,7 @@ web/
 
 | File | Route | Responsibility |
 |---|---|---|
-| `PickScreen.tsx` | `/` | Stack chips, stats, Map/List switch, globe or list, best-match panel, URL state |
+| `PickScreen.tsx` | `/` | Stack chips, stats, Map/List/Newest switch, globe, list or newest issues, best-match panel, URL state |
 | `UnderstandScreen.tsx` | `/understand/<owner>/<repo>/<n>` | Guided tour of a full brief or a keyword page; no-tour fallback |
 | `BuildScreen.tsx` | `/build/<owner>/<repo>/<n>` | Claim comment to copy, six-step checklist, PR link form |
 | `MergeScreen.tsx` | `/merge` | Tracked PRs as timelines, review text, plain-words explanation, refresh, stop, share, confetti |
@@ -174,6 +174,8 @@ web/
 | `SignInLink.tsx` | Quiet "Sign in" link to `/oauth2/authorization/github`; saves the return path first |
 | `StackChips.tsx` | Toggle buttons for the six stacks (`aria-pressed`) |
 | `Globe.tsx` | The SVG globe: animation loop, drag, keyboard, dots, labels, flight paths, tooltip, legend |
+| `NewestIssues.tsx` | Free issues of all matching repos by opened date, 20 a page (`NEWEST_PAGE_SIZE`) |
+| `Pager.tsx` | Previous/Next, count and focus handling for the paged lists |
 | `RepoList.tsx` | Accessible table of every matching repo, 20 a page (`LIST_PAGE_SIZE`) |
 | `BestMatch.tsx` | Side panel: best issue card, "why it fits", primary action, paged "More in this repo" |
 | `NumberTicker.tsx` | Counts a number up once it scrolls into view |
@@ -197,7 +199,7 @@ web/
 | `globe.ts` | Sphere placement, rotation, projection, grid, flight-path arcs, nearest repos |
 | `layout.ts` | Globe canvas size, ecosystem `family()`, dot `radius()`, greedy `placeLabels()` |
 | `colors.ts` | `TIER_COLOR` per tier |
-| `urlState.ts` | Stacks and selected repo in the URL query, stacks in `localStorage` |
+| `urlState.ts` | Stacks, selected repo and the Newest view in the URL query, stacks in `localStorage` |
 | `highlight.ts` | Shiki highlighter (lazy), language map, `tokenize()` |
 | `confetti.ts` | Canvas confetti and the once-per-PR check (`fm_celebrated`) |
 | `motion-features.ts` | Default export `domAnimation`, loaded after first paint |
@@ -453,11 +455,11 @@ flowchart TB
 
 See section 7 for ranking and the globe. In short:
 
-- **Shows:** "Step 1 · Pick", a headline that arrives word by word, three counters (`NumberTicker`): repos tracked, free beginner issues (unclaimed issues in repos not closed to outsiders), welcoming repos. Then stack chips, the Map/List switch, the globe or the list, and the best-match panel.
+- **Shows:** "Step 1 · Pick", a headline that arrives word by word, three counters (`NumberTicker`): repos tracked, free beginner issues (unclaimed issues in repos not closed to outsiders), welcoming repos. Then stack chips, the Map/List/Newest switch, the globe, the list or the newest issues, and the best-match panel.
 - **Reads:** `['catalog']` and `['tours']` (both static).
-- **URL state:** `?stacks=Java,React&repo=owner/name`, written with `history.replaceState` by `writeState` (`lib/urlState.ts`). Only a repo the page actually shows goes into the URL.
-- **Local storage:** `fm.stacks` (comma-separated). A link that carries `stacks` or `repo` wins over the saved value, so a recipient sees what the sender saw. Storage errors are ignored (private modes).
-- **View:** `map` by default, `list` when `(max-width: 767px)` matches. The view is local state, not in the URL.
+- **URL state:** `?stacks=Java,React&repo=owner/name&view=newest`, written with `history.replaceState` by `writeState` (`lib/urlState.ts`). Only a repo the page actually shows goes into the URL.
+- **Local storage:** `fm.stacks` (comma-separated). A link that carries `stacks`, `repo` or `view` wins over the saved value, so a recipient sees what the sender saw. Storage errors are ignored (private modes).
+- **View:** `map` by default, `list` when `(max-width: 767px)` matches. Map and List are local state, because the default depends on the screen. Newest is in the URL (`view=newest`), so a link and the Back button open it again.
 - **Actions:** toggle a stack (a selection that the new filter hides is dropped), switch view, choose a repo (click, arrow keys, list button), follow the primary action in the best match.
 
 ### 6.2 Understand (`/understand/<owner>/<repo>/<n>`)
@@ -548,6 +550,8 @@ The tier names describe the overall record, not one cause, because the score ble
 2. Fewest comments (fewer comments usually means nobody is half-way through).
 3. Most recently updated.
 
+`newestIssues(repos)` lists unclaimed issues by `createdAt`, newest first. It skips repos closed to outsiders and keeps the 3 newest per repo (`NEWEST_PER_REPO`), so one busy repo cannot fill the list (D36).
+
 `matchesStacks` is true when no stack is chosen or the repo shares at least one stack. `openIssues` filters out claimed issues.
 
 Formatting helpers: `formatHours` ("~40 min", "~7 h", "~3 days"), `formatRate` ("90%"), `formatAgo` ("just now", "12 min ago", "5 h ago", "3 days ago").
@@ -602,7 +606,7 @@ The globe is an orthographic projection of points on a unit sphere, drawn as SVG
 - A real `<table>` with a caption: repo, first reply, newcomer PRs merged, free issues (hidden on small screens). Every matching repo, 20 a page (`LIST_PAGE_SIZE`).
 - Each repo name is a `<button aria-pressed>` with the tier name in `sr-only` text. Names break after the `/` (`<wbr>` with `overflow-wrap: anywhere`, D26).
 - It opens on the page that holds the selected repo. `PickScreen` keys it by the sorted stacks, so a new filter starts again.
-- Pager (only when there is more than one page): Previous/Next with `sr-only` names, an `aria-live` "Showing repos X to Y of N", and focus moves to the other button when one becomes disabled at either end. A page change scrolls the list back to the top.
+- `Pager.tsx`, shared by the three paged lists (only when there is more than one page): Previous/Next with `sr-only` names, an `aria-live` "Showing repos X to Y of N", and focus moves to the other button when one becomes disabled at either end. A page change scrolls the list back to the top.
 - The sticky header has `z-10` so animated rows do not paint over it.
 
 ### 7.5 Stack chips (`web/src/components/StackChips.tsx`)
@@ -611,16 +615,22 @@ Six toggle buttons in a group labelled "What do you know?". Each has `aria-press
 
 ### 7.6 Best match (`web/src/components/BestMatch.tsx`)
 
-- An `<aside aria-label="Best match">`. It comes first in the DOM, so phones and screen readers reach it before the list; the grid moves it to the right column on desktop (D26). On wide screens it scrolls inside itself; it resets to the top when the repo changes.
-- `tourOf(tours, repo, issue)`: `'full'`, `'keyword'` or `null` (claimed issues are always `null`).
+- An `<aside aria-label="Best match">`. Except in the Newest view, it comes first in the DOM, so phones and screen readers reach it before the list; the grid moves it to the right column on desktop (D26). On wide screens it scrolls inside itself; it resets to the top when the repo changes.
+- `tourOf(tours, repo, issue)` (`lib/brief.ts`, shared with the Newest view): `'full'`, `'keyword'` or `null` (claimed issues are always `null`).
 - Cards, by case:
   - **Closed to outsiders:** "HIDDEN" card explaining the repo accepts only its team's PRs.
-  - **Best issue exists:** "BEST MATCH FOR YOU" card (tilts towards the mouse, border beam) with three reasons: stack match, reply time and merge rate (or "too few newcomer PRs"), "Nobody has claimed it · N comments · updated X". The primary action:
+  - **Best issue exists:** "BEST MATCH FOR YOU" card (tilts towards the mouse, border beam) with three reasons: stack match, reply time and merge rate (or "too few newcomer PRs"), "Nobody has claimed it · N comments · opened X, updated Y". The primary action:
     - With a full tour or keyword page: "Understand this issue" → Understand, with a note on which kind it is and "Or open it on GitHub".
     - With neither: "Start on this issue" → Build, with "No code tour for this issue yet…" and "Read it on GitHub" as a side link (D34).
   - **No issues:** "NO ISSUES". **All claimed:** "ALL CLAIMED" ("Someone is assigned, has an open PR or asked to work on each one.").
-- **More in this repo:** every other issue of the repo, claimed ones included, 5 a page (`PAGE_SIZE`), local state keyed by repo. Each links to Understand if it has any tour, else Build (a claimed issue always goes to Build, because `tourOf` returns `null` for it). Tags: `#n`, claimed/unclaimed, "guided tour" for full tours. Same pager pattern as the list.
+- **More in this repo:** every other issue of the repo, claimed ones included, 5 a page (`PAGE_SIZE`), local state keyed by repo. Each links to Understand if it has any tour, else Build (a claimed issue always goes to Build, because `tourOf` returns `null` for it). Tags: `#n`, claimed/unclaimed, the opened date, "guided tour" for full tours. Same `Pager` as the list.
 - **Announcement:** a `sr-only` `role="status"` line, such as "owner/repo: best issue #12, title", instead of a live region over the whole panel (D15 review).
+
+### 7.7 Newest (`web/src/components/NewestIssues.tsx`)
+
+- A `<section aria-label="Newest free issues">` with a list of links, 20 a page (`NEWEST_PAGE_SIZE`). Each row shows the title, repo and number, tier (dot, plus `sr-only` text), opened date, reply time when known, and "guided tour" for full tours.
+- A row links to Understand if the issue has any tour, else to Build. The best-match panel stays beside it; in this view the list comes first in the DOM, so phones show it at once.
+- `PickScreen` keys it by the sorted stacks, so a new filter starts again at page 1. The page is not in the URL, so Back from an issue returns to page 1.
 
 ---
 
@@ -791,7 +801,7 @@ The theme is dark only (`color-scheme: dark`). Tailwind utilities use these name
 | `breathe` | Current step in the header | CSS |
 | `vt-header` | Keeps the header out of the page transition | CSS |
 
-Motion (the library) is used only where React mounts and unmounts things: `AnimatePresence` for the Map/List swap and the best-match panel, and `m.li` entrances. Most motion is CSS transforms and opacity, so it stays on the compositor (D15). All enabled buttons get a small press (`scale: 0.97`) from a rule in `@layer base`, so a component's own `active:` utility wins. `buttonVariants` adds `active:scale-[0.97]` too.
+Motion (the library) is used only where React mounts and unmounts things: `AnimatePresence` for the Map/List/Newest swap and the best-match panel, and `m.li` entrances. Most motion is CSS transforms and opacity, so it stays on the compositor (D15). All enabled buttons get a small press (`scale: 0.97`) from a rule in `@layer base`, so a component's own `active:` utility wins. `buttonVariants` adds `active:scale-[0.97]` too.
 
 ### Reduced motion
 
@@ -813,7 +823,7 @@ Rules from `web/CLAUDE.md` and D15, D26, D30:
 - **Focus:** every interactive element shows a focus ring. Buttons, inputs and most cards use a mint `focus-visible` outline; some plain links keep the browser's default ring.
 - **Structure:** one `h1` per screen, labelled sections, `aria-current="step"` in the header stepper and the tour stops, `aria-pressed` on toggles, `role="status"` and `role="alert"` for loading and errors, `aria-live` regions placed outside re-mounting blocks.
 - **The list is the accessible path:** the table shows every repo, it is the default on small screens, and it has the same selection as the globe.
-- **Reading order:** the best match is first in the DOM, not moved with CSS `order` (D26).
+- **Reading order:** the best match is first in the DOM, not moved with CSS `order` (D26). In the Newest view the list is first (D36).
 - **Names:** the logo link text is `sr-only sm:not-sr-only`, never `display: none`. Icon-only buttons have `sr-only` names. Some external links carry an `sr-only` note such as "(opens GitHub)" or "(opens in a new tab)"; others rely on their visible text.
 - **Checked on 26 December 2026, before the globe and motion work (D32, D33):** axe on every route at two widths with 0 violations, 110 Tab stops with a visible ring and a name, keyboard-only Pick to Understand (D30). Open items are in [../ACCESSIBILITY.md](../ACCESSIBILITY.md).
 
@@ -837,7 +847,8 @@ Rules from `web/CLAUDE.md` and D15, D26, D30:
 | `lib/auth.test.ts` | API asked only with the hint; 401 clears the hint; sleeping server vs real error; bad `/api/me` data rejected; sign-out sends CSRF; return path used once and only inside the app; ProblemDetail message; sleeping gateway vs GitHub down |
 | `lib/catalog.test.ts` | Valid repos kept, malformed repo dropped, unknown schema version rejected |
 | `lib/brief.test.ts` | Brief parsing; permalinks at the commit with encoded paths; only well-formed `ready.json` keys; full tour wins over keyword |
-| `lib/health.test.ts` | Closed beats any score; formatting; ranking order; default repo with free work; unknown over weak; least-discussed unclaimed issue |
+| `lib/health.test.ts` | Closed beats any score; formatting; ranking order; default repo with free work; unknown over weak; least-discussed unclaimed issue; newest issues by opened date, unclaimed only, three per repo |
+| `components/NewestIssues.test.tsx` | Newest first with repo and date; stack filter; tour or Build link; view in the URL; shared link beats saved stacks; paging; empty state; opened date in the best-match panel |
 | `lib/globe.test.ts` | Front centre; facing within pitch limit; short way round; projection and back-face hiding; front-half grid; at most 60, on the unit sphere, no two on one spot, one region per family; round-robin selection; selected repo kept; arcs lift and hide behind the sphere; nearest repos |
 | `lib/layout.test.ts` | `family()`; labels kept on the canvas and not overlapping |
 | `lib/highlight.test.ts` | Extension map; tokens keep the exact text; Vue slice from `<script>` read as TypeScript; unknown languages plain |

@@ -1,4 +1,5 @@
 import { z } from 'zod/mini'
+import type { Issue, Repo } from '@/lib/catalog'
 
 /**
  * Briefs are static JSON written by the batch job (ai/src/firstmerge_ai/brief/store.py,
@@ -86,6 +87,14 @@ export const NO_TOURS: Tours = { full: new Set(), keyword: new Set() }
 export type CitedLines = { path: string; startLine: number; endLine: number; snippet: string[] }
 
 export const briefKey = (repo: string, issue: number) => `${repo}#${issue}`
+
+/** Which Understand page an unclaimed issue has: a full AI tour, a keyword page, or none. */
+export function tourOf(tours: Tours, repo: Repo, issue: Issue): 'full' | 'keyword' | null {
+  if (issue.claimed) return null
+  const key = briefKey(repo.fullName, issue.number)
+  return tours.full.has(key) ? 'full' : tours.keyword.has(key) ? 'keyword' : null
+}
+
 const briefPath = (repo: string, issue: number) => `/data/briefs/${repo.replace('/', '__')}/${issue}.json`
 const keywordPath = (repo: string, issue: number) => `/data/briefs/keyword/${repo.replace('/', '__')}/${issue}.json`
 

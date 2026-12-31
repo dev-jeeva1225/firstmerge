@@ -1,23 +1,16 @@
-import { ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight, Clock, MessageCircle, Puzzle } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, ChevronRight, Clock, MessageCircle, Puzzle } from 'lucide-react'
 import { type ReactNode, useEffect, useId, useRef, useState } from 'react'
-import { flushSync } from 'react-dom'
 import { AnimatePresence } from 'motion/react'
 import * as m from 'motion/react-m'
+import { Pager } from '@/components/Pager'
 import { buttonVariants } from '@/components/ui/button-variants'
-import { briefKey, type Tours } from '@/lib/brief'
+import { type Tours, tourOf } from '@/lib/brief'
 import { type Issue, issueUrl, type Repo, type Stack } from '@/lib/catalog'
 import { bestIssue, formatAgo, formatHours, formatRate } from '@/lib/health'
 import { buildPath, onLinkClick, understandPath } from '@/lib/route'
 import { cn, magnetic, tiltPointer, trackPointer, untilt } from '@/lib/utils'
 
 type Props = { repo?: Repo; stacks: ReadonlySet<Stack>; tours: Tours; className?: string }
-
-/** Which Understand page an unclaimed issue has: a full AI tour, a keyword page, or none. */
-function tourOf(tours: Tours, repo: Repo, issue: Issue): 'full' | 'keyword' | null {
-  if (issue.claimed) return null
-  const key = briefKey(repo.fullName, issue.number)
-  return tours.full.has(key) ? 'full' : tours.keyword.has(key) ? 'keyword' : null
-}
 
 const bestFor = (repo: Repo, tours: Tours) => bestIssue(repo, (i) => tourOf(tours, repo, i) === 'full')
 
@@ -104,8 +97,8 @@ function Panel({ repo, stacks, tours }: Props & { repo: Repo }) {
                 : `Maintainers reply in ${formatHours(repo.medianFirstReplyHours)}, merge ${formatRate(repo.newcomerMergeRate)} of newcomer PRs`}
             </Why>
             <Why i={2} icon={<Clock className="size-4" />}>
-              Nobody has claimed it · {best.commentCount} comment{best.commentCount === 1 ? '' : 's'} · updated{' '}
-              {formatAgo(best.updatedAt)}
+              Nobody has claimed it · {best.commentCount} comment{best.commentCount === 1 ? '' : 's'} · opened{' '}
+              {formatAgo(best.createdAt)}, updated {formatAgo(best.updatedAt)}
             </Why>
           </ul>
           {tourFor(best) ? (
@@ -186,9 +179,6 @@ function Panel({ repo, stacks, tours }: Props & { repo: Repo }) {
 }
 
 const PAGE_SIZE = 5
-const PAGER =
-  'grid size-8 place-items-center rounded-lg border border-line2 text-soft transition-colors hover:bg-card2 hover:text-ink focus-visible:outline-2 focus-visible:outline-mint disabled:cursor-default disabled:opacity-35 disabled:hover:bg-transparent'
-
 
 type MoreProps = { repo: Repo; issues: Issue[]; tourFor: (issue: Issue) => 'full' | 'keyword' | null }
 
@@ -199,19 +189,8 @@ type MoreProps = { repo: Repo; issues: Issue[]; tourFor: (issue: Issue) => 'full
 function MoreIssues({ repo, issues, tourFor }: MoreProps) {
   const [page, setPage] = useState(0)
   const headingId = useId()
-  const prev = useRef<HTMLButtonElement>(null)
-  const next = useRef<HTMLButtonElement>(null)
-  const pages = Math.ceil(issues.length / PAGE_SIZE)
   const first = page * PAGE_SIZE
   const shown = issues.slice(first, first + PAGE_SIZE)
-  const last = first + shown.length
-
-  // Focus stays on the button pressed. At either end that button turns disabled, so focus moves to the other one.
-  function go(to: number) {
-    flushSync(() => setPage(to))
-    if (to === 0) next.current?.focus()
-    else if (to === pages - 1) prev.current?.focus()
-  }
 
   return (
     <section aria-labelledby={headingId} className="flex flex-col gap-3.5">
@@ -221,36 +200,14 @@ function MoreIssues({ repo, issues, tourFor }: MoreProps) {
         <p id={headingId} className="text-[13px] text-mute">
           More in this repo
         </p>
-        {pages > 1 && (
-          <nav aria-label="More issues pages" className="flex items-center gap-1">
-            <span aria-hidden className="mr-1 text-xs text-mute tabular-nums">
-              {first + 1}–{last} of {issues.length}
-            </span>
-            <button
-              ref={prev}
-              type="button"
-              onClick={() => go(page - 1)}
-              disabled={page === 0}
-              className={PAGER}
-            >
-              <ChevronLeft aria-hidden className="size-4" />
-              <span className="sr-only">Previous</span>
-            </button>
-            <button
-              ref={next}
-              type="button"
-              onClick={() => go(page + 1)}
-              disabled={page === pages - 1}
-              className={PAGER}
-            >
-              <ChevronRight aria-hidden className="size-4" />
-              <span className="sr-only">Next</span>
-            </button>
-            <p aria-live="polite" className="sr-only">
-              Showing issues {first + 1} to {last} of {issues.length}
-            </p>
-          </nav>
-        )}
+        <Pager
+          label="More issues pages"
+          noun="issues"
+          page={page}
+          pageSize={PAGE_SIZE}
+          total={issues.length}
+          onPage={setPage}
+        />
       </div>
       <ul className="grid gap-2">
         {shown.map((issue, i) => (
@@ -279,6 +236,7 @@ function MoreIssues({ repo, issues, tourFor }: MoreProps) {
                 ) : (
                   <span className="rounded-full border border-mint/35 px-2 py-0.5 text-mint">unclaimed</span>
                 )}
+                <span className="px-1 py-0.5 text-mute">opened {formatAgo(issue.createdAt)}</span>
                 {tourFor(issue) === 'full' && (
                   <span className="rounded-full border border-sky/40 px-2 py-0.5 text-sky">guided tour</span>
                 )}

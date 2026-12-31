@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { bestIssue, defaultRepo, formatAgo, formatHours, formatRate, rankRepos, tier } from '@/lib/health'
+import { bestIssue, defaultRepo, formatAgo, formatHours, formatRate, newestIssues, rankRepos, tier } from '@/lib/health'
 import { CATALOG_REPOS, issue, repo } from '@/test/fixtures'
 
 describe('tier', () => {
@@ -68,5 +68,36 @@ describe('ranking and suggestions', () => {
   it('picks the least discussed unclaimed issue, never a claimed one', () => {
     expect(bestIssue(CATALOG_REPOS[0])?.title).toBe('Quiet issue')
     expect(bestIssue(repo('a/b', { issues: [issue(1, { claimed: true })] }))).toBeUndefined()
+  })
+})
+
+describe('newestIssues', () => {
+  const at = (day: number) => ({ createdAt: `2026-12-${String(day).padStart(2, '0')}T00:00:00Z` })
+  const numbers = (repos: Parameters<typeof newestIssues>[0]) => newestIssues(repos).map((n) => n.issue.number)
+
+  it('lists the issues of every repo by the day they were opened, newest first', () => {
+    const a = repo('acme/a', { issues: [issue(1, at(3)), issue(2, at(20))] })
+    const b = repo('acme/b', { issues: [issue(3, at(10))] })
+    expect(numbers([a, b])).toEqual([2, 3, 1])
+  })
+
+  it('sorts by the opened date, not by the last update', () => {
+    const old = issue(1, { ...at(1), updatedAt: '2026-12-22T00:00:00Z' })
+    const fresh = issue(2, { ...at(9), updatedAt: '2026-12-09T00:00:00Z' })
+    expect(numbers([repo('acme/a', { issues: [old, fresh] })])).toEqual([2, 1])
+  })
+
+  it('leaves out claimed issues and repos closed to outsiders', () => {
+    const a = repo('acme/a', { issues: [issue(1, { ...at(20), claimed: true }), issue(2, at(5))] })
+    const closed = repo('acme/closed', { closedToOutsiders: true, issues: [issue(3, at(21))] })
+    expect(numbers([a, closed])).toEqual([2])
+  })
+
+  it('keeps the three newest free issues of a repo, so one busy repo cannot fill the list', () => {
+    const busy = repo('acme/busy', {
+      issues: [issue(1, at(11)), issue(2, at(12)), issue(3, at(13)), issue(4, at(14)), issue(5, { ...at(15), claimed: true })],
+    })
+    const quiet = repo('acme/quiet', { issues: [issue(9, at(2))] })
+    expect(numbers([busy, quiet])).toEqual([4, 3, 2, 9])
   })
 })
