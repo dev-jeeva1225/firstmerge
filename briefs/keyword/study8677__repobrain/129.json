@@ -4,8 +4,8 @@
  "repo": "study8677/repobrain",
  "issue": 129,
  "title": "[Feature]: Hybrid AI-Planned + Deterministic Static Module Grouping (persisted grouping_policy.json)",
- "commitSha": "a504f8164f699c5dff0ff8347d5922be324165e0",
- "createdAt": "2026-12-31T17:08:11.658053Z",
+ "commitSha": "590fc7d9334b0d023e7a3ff282ee4153ef6eba11",
+ "createdAt": "2027-01-01T02:06:50.696642Z",
  "files": [
   {
    "path": "engine/repobrain_engine/hub/module_grouping.py",
@@ -19,7 +19,7 @@
     "budget",
     "grouping"
    ],
-   "blobOid": "5ed44de68e6b602abcae8eb294e25d3c2305b69d",
+   "blobOid": "4602f3a09794a5d037bbb05cc1fefce0b31f2f64",
    "snippet": [
     "",
     "#: Soft token budget per sub-agent (design choice for analysis quality).",
@@ -56,10 +56,10 @@
     "domain",
     "stores",
     "low",
-    "persisted",
-    "additional"
+    "additional",
+    "hooks"
    ],
-   "blobOid": "7ff9c83162d8ca454a8135e58b316de15d3f4205",
+   "blobOid": "7336eb39234d6acedf9e9e0f6f134b515d5ef52f",
    "snippet": [
     "\"\"\"",
     "RepoBrain CLI – rb init <target_dir>",
@@ -77,20 +77,20 @@
     "import shutil",
     "import subprocess",
     "import sys",
+    "from contextlib import nullcontext",
     "from importlib import resources as importlib_resources",
     "from importlib.util import find_spec",
     "from pathlib import Path",
     "from typing import Final",
     "",
     "import typer",
-    "from rich.console import Console",
-    "from rich.panel import Panel"
+    "from rich.console import Console"
    ]
   },
   {
    "path": "engine/repobrain_engine/hub/agents.py",
-   "startLine": 84,
-   "endLine": 107,
+   "startLine": 131,
+   "endLine": 154,
    "terms": [
     "architecture",
     "low",
@@ -99,7 +99,7 @@
     "grouping",
     "generated"
    ],
-   "blobOid": "f5c3cdca6daf6860e792988ec1e73ade8ec774c4",
+   "blobOid": "0ae18f7a246455be3308b4d903ae80afbfd6bf28",
    "snippet": [
     "        )",
     "",
@@ -110,21 +110,21 @@
     "    )",
     "",
     "",
-    "def _import_agent():",
-    "    \"\"\"Import Agent class with a helpful error message.\"\"\"",
+    "def create_agent(*, model, **kwargs):",
+    "    \"\"\"Give each agent its own SDK settings from the model bound to this request.\"\"\"",
     "    try:",
-    "        from agents import Agent",
-    "        return Agent",
+    "        from agents import Agent, ModelSettings",
     "    except ImportError:",
     "        raise ImportError(",
     "            \"OpenAI Agent SDK not found. Install: pip install repobrain-engine\"",
     "        ) from None",
     "",
-    "",
-    "def _get_model_settings_kwargs() -> dict:",
-    "    \"\"\"Build Agent kwargs carrying model_settings from RB_REASONING_EFFORT.",
-    "",
-    "    ``extra_body`` is the SDK escape hatch for request body fields that are"
+    "    options = getattr(model, \"rb_model_settings\", None)",
+    "    if options is not None:",
+    "        kwargs[\"model_settings\"] = ModelSettings(**options)",
+    "    elif isinstance(model, str) and (effort := get_settings().RB_REASONING_EFFORT):",
+    "        kwargs[\"model_settings\"] = ModelSettings(extra_body={\"reasoning_effort\": effort})",
+    "    return Agent(model=model, **kwargs)"
    ]
   }
  ]

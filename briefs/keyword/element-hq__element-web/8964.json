@@ -1,0 +1,120 @@
+{
+ "schemaVersion": 1,
+ "kind": "keyword",
+ "repo": "element-hq/element-web",
+ "issue": 8964,
+ "title": "Reply bodies aren't clickable in search results",
+ "commitSha": "a54100448e47af8fac256523e7b0b3d76e5a68f5",
+ "createdAt": "2027-01-01T02:09:15.187866Z",
+ "files": [
+  {
+   "path": "apps/web/src/Searching.ts",
+   "startLine": 10,
+   "endLine": 33,
+   "terms": [
+    "results",
+    "search"
+   ],
+   "blobOid": "47b5456354324274fb8904264aa5fe3f386d34af",
+   "snippet": [
+    "    type IResultRoomEvents,",
+    "    type ISearchRequestBody,",
+    "    type ISearchResponse,",
+    "    type ISearchResult,",
+    "    type ISearchResults,",
+    "    SearchOrderBy,",
+    "    type IRoomEventFilter,",
+    "    EventType,",
+    "    type MatrixClient,",
+    "    type SearchResult,",
+    "} from \"matrix-js-sdk/src/matrix\";",
+    "",
+    "import { type ISearchArgs } from \"./indexing/BaseEventIndexManager\";",
+    "import EventIndexPeg from \"./indexing/EventIndexPeg\";",
+    "import { isNotUndefined } from \"./Typeguards\";",
+    "",
+    "const SEARCH_LIMIT = 10;",
+    "",
+    "async function serverSideSearch(",
+    "    client: MatrixClient,",
+    "    term: string,",
+    "    roomId?: string,",
+    "    abortSignal?: AbortSignal,",
+    "): Promise<{ response: ISearchResponse; query: ISearchRequestBody }> {"
+   ]
+  },
+  {
+   "path": "apps/web/src/components/structures/RoomSearchView.tsx",
+   "startLine": 7,
+   "endLine": 30,
+   "terms": [
+    "results",
+    "search"
+   ],
+   "blobOid": "763756017542d6fefde587590a1531d530599794",
+   "snippet": [
+    "*/",
+    "",
+    "import React, { type JSX, type Ref, useCallback, useContext, useEffect, useMemo, useRef, useState } from \"react\";",
+    "import {",
+    "    type ISearchResults,",
+    "    type IThreadBundledRelationship,",
+    "    type MatrixEvent,",
+    "    THREAD_RELATION_TYPE,",
+    "} from \"matrix-js-sdk/src/matrix\";",
+    "import { logger } from \"matrix-js-sdk/src/logger\";",
+    "import { SearchIcon } from \"@vector-im/compound-design-tokens/assets/web/icons\";",
+    "",
+    "import ScrollPanel from \"./ScrollPanel\";",
+    "import Spinner from \"../views/elements/Spinner\";",
+    "import { _t } from \"../../languageHandler\";",
+    "import { haveRendererForEvent } from \"../../events/EventTileFactory\";",
+    "import SearchResultTile from \"../views/rooms/SearchResultTile\";",
+    "import { searchPagination, SearchScope } from \"../../Searching\";",
+    "import MatrixClientContext from \"../../contexts/MatrixClientContext\";",
+    "import { RoomPermalinkCreator } from \"../../utils/permalinks/Permalinks\";",
+    "import { useScopedRoomContext } from \"../../contexts/ScopedRoomContext.tsx\";",
+    "",
+    "const DEBUG = false;",
+    "let debuglog = function (msg: string): void {};"
+   ]
+  },
+  {
+   "path": "apps/web/src/components/views/elements/SearchWarning.tsx",
+   "startLine": 43,
+   "endLine": 66,
+   "terms": [
+    "claims",
+    "results",
+    "search"
+   ],
+   "blobOid": "091a32ec234cf0e2b49570a142fb54f11844135c",
+   "snippet": [
+    " * ({@link EventIndex.isRoomIndexed}) — which is how a room looks before its checkpoint has been",
+    " * seeded, and is the case the checkpoint set alone cannot see.",
+    " *",
+    " * The second question is only asked while the crawler still has work outstanding, for two reasons.",
+    " * It is what the warning claims (\"your search index is still being built\"), and the index has no",
+    " * event for its contents changing — `changedCheckpoint` fires only on checkpoint transitions, and",
+    " * an idle crawler is silent — so a warning raised once the crawler has drained would never be",
+    " * re-evaluated and would stick.",
+    " *",
+    " * Neither signal proves completeness: `isRoomIndexed` reports only that the index holds *some*",
+    " * events for a room, not all of them, and a room has no checkpoint if it never had a",
+    " * back-pagination token to crawl from or if its checkpoint was dropped because the server rejected",
+    " * the request. So this under-warns rather than over-warns.",
+    " *",
+    " * An all-rooms search cannot ask the per-room question, so it uses the checkpoint set alone.",
+    " *",
+    " * The `changedCheckpoint` payload carries only the globally-current room and so cannot answer a",
+    " * per-room question: we re-read the index on each event rather than trust it.",
+    " *",
+    " * @param index The event index to observe, or `null` if there is no index.",
+    " * @param scope The scope of the search, if this warning is being rendered for one.",
+    " * @param roomId The room being searched, or `undefined` when searching all rooms.",
+    " * @returns `true` while the index is known to be missing history for the search, `false` otherwise.",
+    " */"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,119 @@
+{
+ "schemaVersion": 1,
+ "kind": "keyword",
+ "repo": "element-hq/element-web",
+ "issue": 13332,
+ "title": "_td should accept vars and tags",
+ "commitSha": "a54100448e47af8fac256523e7b0b3d76e5a68f5",
+ "createdAt": "2027-01-01T02:10:30.806575Z",
+ "files": [
+  {
+   "path": "apps/web/src/editor/parts.ts",
+   "startLine": 49,
+   "endLine": 72,
+   "terms": [
+    "vars",
+    "accepts"
+   ],
+   "blobOid": "b03dc727133dd0812cc7dc205c05de70ba2419c3",
+   "snippet": [
+    "interface IBasePart {",
+    "    text: string;",
+    "    type: Type.Plain | Type.Newline | Type.Emoji;",
+    "    canEdit: boolean;",
+    "    acceptsCaret: boolean;",
+    "",
+    "    createAutoComplete(updateCallback: UpdateCallback): void;",
+    "",
+    "    serialize(): SerializedPart;",
+    "    remove(offset: number, len: number): string | undefined;",
+    "    split(offset: number): IBasePart;",
+    "    validateAndInsert(offset: number, str: string, inputType: string | undefined): boolean;",
+    "    appendUntilRejected(str: string, inputType: string | undefined): string | undefined;",
+    "    updateDOMNode(node: Node): void;",
+    "    canUpdateDOMNode(node: Node): boolean;",
+    "    toDOMNode(): Node;",
+    "",
+    "    merge?(part: Part): boolean;",
+    "}",
+    "",
+    "interface IPillCandidatePart extends Omit<IBasePart, \"type\" | \"createAutoComplete\"> {",
+    "    type: Type.PillCandidate | Type.Command;",
+    "    createAutoComplete(updateCallback: UpdateCallback): AutocompleteWrapperModel | undefined;",
+    "}"
+   ]
+  },
+  {
+   "path": "apps/web/src/vector/index.ts",
+   "startLine": 171,
+   "endLine": 194,
+   "terms": [
+    "accepts",
+    "accept"
+   ],
+   "blobOid": "6e2a6706e6b6bdcdd6070fb1eacdec5f116220f1",
+   "snippet": [
+    "        await settled(loadPluginsPromise);",
+    "",
+    "        let acceptBrowser = supportedBrowser;",
+    "        if (!acceptBrowser && window.localStorage) {",
+    "            acceptBrowser = Boolean(window.localStorage.getItem(\"mx_accepts_unsupported_browser\"));",
+    "        }",
+    "",
+    "        // ##########################",
+    "        // error handling begins here",
+    "        // ##########################",
+    "        if (!acceptBrowser) {",
+    "            await new Promise<void>((resolve, reject) => {",
+    "                logger.error(\"Browser is missing required features.\");",
+    "                // take to a different landing page to AWOOOOOGA at the user",
+    "                showIncompatibleBrowser(() => {",
+    "                    if (window.localStorage) {",
+    "                        window.localStorage.setItem(\"mx_accepts_unsupported_browser\", String(true));",
+    "                    }",
+    "                    logger.log(\"User accepts the compatibility risks.\");",
+    "                    resolve();",
+    "                }).catch(reject);",
+    "            });",
+    "        }",
+    ""
+   ]
+  },
+  {
+   "path": "packages/shared-components/src/room/right-panel/MarkdownViewerView/MarkdownViewerView.stories.tsx",
+   "startLine": 30,
+   "endLine": 53,
+   "terms": [
+    "td",
+    "tags"
+   ],
+   "blobOid": "218ea9d5053673ca6b49351c1e7cf25b0b9518ae",
+   "snippet": [
+    "<h3>Scripts</h3>",
+    "<table>",
+    "<thead><tr><th>Command</th><th>Purpose</th></tr></thead>",
+    "<tbody>",
+    "<tr><td><code>pnpm lint</code></td><td>Types, formatting and lint rules</td></tr>",
+    "<tr><td><code>pnpm test:unit</code></td><td>All unit tests</td></tr>",
+    "</tbody>",
+    "</table>",
+    "<hr>",
+    "<p><em>Happy hacking!</em></p>",
+    "`;",
+    "",
+    "function MarkdownViewerStory(props: MarkdownViewerViewProps): JSX.Element {",
+    "    return (",
+    "        <div style={{ width: 420, height: 560 }}>",
+    "            <MarkdownViewerView {...props} />",
+    "        </div>",
+    "    );",
+    "}",
+    "",
+    "const meta = preview.meta({",
+    "    title: \"Room/Right Panel/MarkdownViewerView\",",
+    "    component: MarkdownViewerStory,",
+    "    tags: [\"autodocs\"],"
+   ]
+  }
+ ]
+}

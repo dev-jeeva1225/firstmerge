@@ -1,0 +1,121 @@
+{
+ "schemaVersion": 1,
+ "kind": "keyword",
+ "repo": "Kozea/WeasyPrint",
+ "issue": 600,
+ "title": "Improve assert statements",
+ "commitSha": "8be7558aa2088cb119dbf3c5130b038a84d48a50",
+ "createdAt": "2027-01-01T02:08:46.378873Z",
+ "files": [
+  {
+   "path": "weasyprint/pdf/metadata.py",
+   "startLine": 124,
+   "endLine": 147,
+   "terms": [
+    "useful",
+    "could",
+    "error",
+    "assert"
+   ],
+   "blobOid": "37aaac15be893131217b5d8fd7de4e69a56c7588",
+   "snippet": [
+    "                    subelement.text = conformance",
+    "                subelement = ET.SubElement(element, f'{{{NS[\"pdf\"]}}}Trapped')",
+    "                subelement.text = 'False'",
+    "                if version >= 4:",
+    "                    # TODO: these values could be useful instead of using random values.",
+    "                    assert self.modified",
+    "                    subelement = ET.SubElement(element, f'{{{NS[\"xmp\"]}}}MetadataDate')",
+    "                    subelement.text = self.modified",
+    "                    subelement = ET.SubElement(element, f'{{{NS[\"xmpMM\"]}}}DocumentID')",
+    "                    subelement.text = f'xmp.did:{uuid4()}'",
+    "                    subelement = ET.SubElement(",
+    "                        element, f'{{{NS[\"xmpMM\"]}}}RenditionClass')",
+    "                    subelement.text = 'proof:pdf'",
+    "                    subelement = ET.SubElement(element, f'{{{NS[\"xmpMM\"]}}}VersionID')",
+    "                    subelement.text = '1'",
+    "            else:",
+    "                element.attrib[f'{{{NS[namespace]}}}conformance'] = conformance",
+    "                if variant == 'a' and version == 4:",
+    "                    subelement = ET.SubElement(element, f'{{{NS[\"pdfaid\"]}}}rev')",
+    "                    subelement.text = '2020'",
+    "                elif variant == 'ua' and version == 2:",
+    "                    subelement = ET.SubElement(element, f'{{{NS[\"pdfuaid\"]}}}rev')",
+    "                    subelement.text = '2024'",
+    ""
+   ]
+  },
+  {
+   "path": "weasyprint/__main__.py",
+   "startLine": 158,
+   "endLine": 181,
+   "terms": [
+    "messages",
+    "error",
+    "assert"
+   ],
+   "blobOid": "8c9d9a12507c381193cd2867f9e5bf1ecd171c3e",
+   "snippet": [
+    "group.add_argument(",
+    "    '--no-http-redirects', action='store_true', help='do not follow HTTP redirects')",
+    "group.add_argument(",
+    "    '--fail-on-http-errors', action='store_true',",
+    "    help='abort document rendering on any HTTP error')",
+    "group.add_argument(",
+    "    '--http-header', action='append', dest='http_headers',",
+    "    help='include header:value in HTTP requests')",
+    "",
+    "group = PARSER.add_argument_group('command-line logging options')",
+    "group = group.add_mutually_exclusive_group()",
+    "group.add_argument(",
+    "    '-v', '--verbose', action='store_true',",
+    "    help='show warnings and information messages')",
+    "group.add_argument(",
+    "    '-d', '--debug', action='store_true', help='show debugging messages')",
+    "group.add_argument('-q', '--quiet', action='store_true', help='hide logging messages')",
+    "",
+    "PARSER.set_defaults(**DEFAULT_OPTIONS)",
+    "",
+    "",
+    "def main(argv=None, stdout=None, stdin=None, HTML=HTML):  # noqa: N803",
+    "    \"\"\"The ``weasyprint`` program takes at least two arguments:",
+    ""
+   ]
+  },
+  {
+   "path": "docs/conf.py",
+   "startLine": 18,
+   "endLine": 41,
+   "terms": [
+    "contributors"
+   ],
+   "blobOid": "0c342cd651e4f9d9267937888ff5b33eec0350b3",
+   "snippet": [
+    "master_doc = 'index'",
+    "",
+    "# General information about the project.",
+    "project = 'WeasyPrint'",
+    "copyright = 'Simon Sapin and contributors'",
+    "",
+    "# The version info for the project you're documenting, acts as replacement for",
+    "# |version| and |release|, also used in various other places throughout the",
+    "# built documents.",
+    "#",
+    "# The full version, including alpha/beta/rc tags.",
+    "release = weasyprint.__version__",
+    "",
+    "# The short X.Y version.",
+    "version = release",
+    "",
+    "# List of patterns, relative to source directory, that match files and",
+    "# directories to ignore when looking for source files.",
+    "exclude_patterns = ['_build']",
+    "",
+    "# The name of the Pygments (syntax highlighting) style to use.",
+    "pygments_style = 'monokai'",
+    "",
+    "# The theme to use for HTML and HTML Help pages.  See the documentation for"
+   ]
+  }
+ ]
+}

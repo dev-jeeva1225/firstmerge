@@ -4,13 +4,13 @@
  "repo": "LearningCircuit/local-deep-research",
  "issue": 1504,
  "title": "📣 Looking for Code Reviewers",
- "commitSha": "5dd219ff2c576d0c64990548d90475ecbdff2b2a",
- "createdAt": "2026-12-28T19:48:11.076662Z",
+ "commitSha": "ad8a2c4c16b4ba286823230dec5cffd4d7cd8764",
+ "createdAt": "2027-01-01T02:07:06.477898Z",
  "files": [
   {
    "path": "src/local_deep_research/error_handling/report_generator.py",
-   "startLine": 113,
-   "endLine": 136,
+   "startLine": 115,
+   "endLine": 138,
    "terms": [
     "gg",
     "qe",
@@ -19,7 +19,7 @@
     "fc",
     "discord"
    ],
-   "blobOid": "62f7b8a92ac1f2dad15f47a26b98cbfbacf36e3b",
+   "blobOid": "deddc0a7cad0946535c65b9025be4cd3d587889d",
    "snippet": [
     "            report_parts.append(",
     "                \"- 📖 **Documentation & guides:** [Wiki](https://github.com/LearningCircuit/local-deep-research/wiki)\"",

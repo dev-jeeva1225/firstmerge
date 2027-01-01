@@ -4,22 +4,22 @@
  "repo": "Dpro-at/Girru",
  "issue": 450,
  "title": "Arabic translation: Agents, skills and personalities",
- "commitSha": "b3cb13ea1991e3a842ee847e6de7ea7547a1097b",
- "createdAt": "2026-12-30T22:51:40.814213Z",
+ "commitSha": "e2df7ffbf41efa44fa636db8ba61187a322c10d2",
+ "createdAt": "2027-01-01T02:06:25.072677Z",
  "files": [
   {
    "path": "packages/mcp-server/src/tools.ts",
    "startLine": 96,
    "endLine": 119,
    "terms": [
-    "mind",
     "pull",
+    "mind",
     "personalities",
     "everywhere",
     "including",
     "letters"
    ],
-   "blobOid": "1732f7c8f2daf503697d49f12159a3e460af4976",
+   "blobOid": "56d15b615eb2e3733e4c2ac7638a04df8b176321",
    "snippet": [
     "  },",
     "  CONTENT_PLANNER_TOOL,",
@@ -89,8 +89,8 @@
   },
   {
    "path": "packages/core-ui/src/AppSettings.tsx",
-   "startLine": 85,
-   "endLine": 108,
+   "startLine": 86,
+   "endLine": 109,
    "terms": [
     "mind",
     "personalities",
@@ -99,7 +99,7 @@
     "english",
     "sidebar"
    ],
-   "blobOid": "6c01a158abad67a011559e19e4ea6e38064c819c",
+   "blobOid": "6791405d3820fcdd5015eb8cc13a6c5ca7628b87",
    "snippet": [
     " * In the signed-in window the places are the sidebar (the shell gives a slot;",
     " * Memory has its own sub-places); without a slot (signed out, tests) the same",

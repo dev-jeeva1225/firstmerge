@@ -4,8 +4,8 @@
  "repo": "visjs/vis-network",
  "issue": 135,
  "title": "TypeScript examples",
- "commitSha": "a6f4db43f08b9f6c8193b0d10c60824969fa6264",
- "createdAt": "2026-12-28T19:48:41.644767Z",
+ "commitSha": "16e0f38b5d7ae90d45730522bc3fb143450bf2ba",
+ "createdAt": "2027-01-01T02:07:44.402043Z",
  "files": [
   {
    "path": "oxlint.config.ts",
@@ -18,7 +18,7 @@
     "type",
     "vis"
    ],
-   "blobOid": "dea1cf0abdc7bf63f79b55e6c7603e308ce71629",
+   "blobOid": "455a68363ec1f7babd0f1307673ab8ef822d23a7",
    "snippet": [
     "import { defineConfig } from \"oxlint\";",
     "import type { OxlintConfig } from \"oxlint\";",

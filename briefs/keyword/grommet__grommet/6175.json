@@ -1,0 +1,116 @@
+{
+ "schemaVersion": 1,
+ "kind": "keyword",
+ "repo": "grommet/grommet",
+ "issue": 6175,
+ "title": "Enhancement - Responsive sizing of Paragraph and Text",
+ "commitSha": "0def7674636f6a0038adddf82ac028401442a78f",
+ "createdAt": "2027-01-01T02:09:01.127944Z",
+ "files": [
+  {
+   "path": "tools/draft-release-version-pr.js",
+   "startLine": 94,
+   "endLine": 117,
+   "terms": [
+    "bug",
+    "expected",
+    "functionality",
+    "relevant",
+    "template",
+    "actual"
+   ],
+   "blobOid": "69f55160368f0dc3f4d433594a7de88d7439edc7",
+   "snippet": [
+    "    `Checklist suggestion: **${suggested}**; selected bump: **${bump}**.\\n\\n` +",
+    "    '- Patch: backwards-compatible bug fixes.\\n' +",
+    "    '- Minor: new components, props, or compatible functionality.\\n' +",
+    "    '- Major: incompatible public API or behavior changes.\\n\\n' +",
+    "    'Confirm the version, PR title/branch, and changelog heading agree.',",
+    "  'What testing has been done on this PR?':",
+    "    'The release checklist completed for the reviewed commit. Its findings ' +",
+    "    'were acknowledged before creating this PR. ' +",
+    "    'This is not a test coverage guarantee.\\n\\n' +",
+    "    'Review PR CI results separately; no build or browser QA is claimed here.',",
+    "  'How should this be manually tested?':",
+    "    '- [ ] Confirm version scope and release-note wording.\\n' +",
+    "    '- [ ] Resolve or explicitly accept missing-test findings.\\n' +",
+    "    '- [ ] Complete the listed component QA in Chrome, Firefox, and Safari.\\n' +",
+    "    '- [ ] Wait for required CI checks before merging.',",
+    "  'Do Jest tests follow these best practices?':",
+    "    'Not applicable to this version/changelog PR; template checklist follows.',",
+    "  'Any background context you want to provide?':",
+    "    'Merging triggers tag creation after merge-commit CI, then package build ' +",
+    "    'and npm staging. Public npm publication requires manual approval.\\n\\n' +",
+    "    '<details><summary>Reviewed release checklist</summary>\\n\\n' +",
+    "    `\\`\\`\\`text\\n${checklist.trim()}\\n\\`\\`\\`\\n\\n</details>`,",
+    "  'What are the relevant issues?': 'See the linked PRs in the release notes.',",
+    "  'Screenshots (if appropriate)': 'Not applicable.',"
+   ]
+  },
+  {
+   "path": "tools/generate-release-notes.js",
+   "startLine": 9,
+   "endLine": 32,
+   "terms": [
+    "enhancement",
+    "bug",
+    "well",
+    "starting",
+    "many",
+    "version"
+   ],
+   "blobOid": "1956032981307774dc153fbf29feab8d5f567afa",
+   "snippet": [
+    " * Usage:",
+    " *   yarn generate-release-notes",
+    " *     # latest tag → master, inserts a `# X.X.X` entry in CHANGELOG.md",
+    " *   yarn generate-release-notes -- --from v2.55.0 --to v2.56.0",
+    " *   yarn generate-release-notes -- --version v2.57.0",
+    " *   yarn generate-release-notes -- --output RELEASE_NOTES.md",
+    " *     # writes the file instead of touching the changelog",
+    " *   yarn generate-release-announcement -- --from v2.55.0 --to v2.56.0",
+    " *",
+    " * Options:",
+    " *   --from <tag>      Starting tag (exclusive). Auto-detected from latest",
+    " *                     tag if omitted.",
+    " *   --to   <tag|ref>  Ending tag or branch (inclusive). Defaults to HEAD /",
+    " *                     master.",
+    " *   --format <type>   Output type: release-notes | announcement. Defaults",
+    " *                     by script name.",
+    " *   --output <file>   Write markdown to file instead of stdout. Disables the",
+    " *                     default changelog update.",
+    " *   --changelog [file] Insert the generated notes at the top of the",
+    " *                     changelog (defaults to CHANGELOG.md).",
+    " *   --no-changelog    Leave the changelog untouched.",
+    " *   --version <ver>   Heading used for the changelog entry. Defaults to the",
+    " *                     --to tag when it looks like a version, otherwise a",
+    " *                     `X.X.X` placeholder."
+   ]
+  },
+  {
+   "path": "src/js/utils/mixins.js",
+   "startLine": 76,
+   "endLine": 84,
+   "terms": [
+    "codesandbox",
+    "io",
+    "url",
+    "breakpoint",
+    "screen",
+    "font"
+   ],
+   "blobOid": "bda5e73f3209c94669c4fa0a83fe05c53d6e983a",
+   "snippet": [
+    "      'https://cdn-images-1.medium.com/fit/c/120/120/1*TD1P0HtIH9zF0UEH28zYtw.png',",
+    "    label: 'Storybook',",
+    "  },",
+    "  {",
+    "    url: `https://codesandbox.io/s/github/grommet/grommet-sandbox?initialpath=/${availableAt.toLowerCase()}&module=%2Fsrc%2F${availableAt}.js`,",
+    "    badge: 'https://codesandbox.io/static/img/play-codesandbox.svg',",
+    "    label: 'CodeSandbox',",
+    "  },",
+    "];"
+   ]
+  }
+ ]
+}

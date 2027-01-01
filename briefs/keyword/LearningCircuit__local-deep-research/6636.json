@@ -4,8 +4,8 @@
  "repo": "LearningCircuit/local-deep-research",
  "issue": 6636,
  "title": "test: deflake sibling wall-clock perf-budget tests (pubmed / sqlcipher / alembic)",
- "commitSha": "61a3a9a6727f8dbacef7e6a4743a0032cf8f04b6",
- "createdAt": "2026-12-29T03:46:09.778571Z",
+ "commitSha": "ad8a2c4c16b4ba286823230dec5cffd4d7cd8764",
+ "createdAt": "2027-01-01T02:07:10.022286Z",
  "files": [
   {
    "path": "src/local_deep_research/database/sqlcipher_utils.py",
@@ -48,6 +48,46 @@
    ]
   },
   {
+   "path": "src/local_deep_research/web/routers/auth.py",
+   "startLine": 68,
+   "endLine": 91,
+   "terms": [
+    "contention",
+    "perf",
+    "sweep",
+    "invariant",
+    "took",
+    "elapsed"
+   ],
+   "blobOid": "e3bca2c591b8f4be95f6632b03aefa126842e965",
+   "snippet": [
+    "    MAX_USERNAME_LENGTH,",
+    "    get_account_lockout_manager,",
+    ")",
+    "from ...security.password_validator import PasswordValidator",
+    "from ...security.log_sanitizer import redact_and_bound_for_log",
+    "from .notes import _log_value_preview",
+    "from typing import Annotated",
+    "",
+    "router = APIRouter(prefix=\"/auth\", tags=[\"auth\"])",
+    "",
+    "",
+    "@router.get(\"/csrf-token\")",
+    "def get_csrf_token(request: Request):",
+    "    \"\"\"Get CSRF token for API requests.\"\"\"",
+    "    from ..dependencies.csrf import (",
+    "        AUTH_CHANGED_HEADER,",
+    "        generate_csrf_token,",
+    "        get_auth_context,",
+    "    )",
+    "",
+    "    context = get_auth_context(request.session)",
+    "    expected_context = request.headers.get(\"X-LDR-Auth-Context\")",
+    "    if expected_context is not None and expected_context != context:",
+    "        # A recovery fetch is tied to the page's original login. Ordinary"
+   ]
+  },
+  {
    "path": "src/local_deep_research/web/routers/notes.py",
    "startLine": 642,
    "endLine": 665,
@@ -85,46 +125,6 @@
     "#: that for contention on the same threadpool the DB work uses.",
     "_JSON_OFFLOAD_THRESHOLD_BYTES = 64 * 1024",
     ""
-   ]
-  },
-  {
-   "path": "src/local_deep_research/web/routers/auth.py",
-   "startLine": 68,
-   "endLine": 91,
-   "terms": [
-    "contention",
-    "perf",
-    "sweep",
-    "invariant",
-    "took",
-    "elapsed"
-   ],
-   "blobOid": "116c3319593c79b1bd4cfaf59592dbb0bdd80d28",
-   "snippet": [
-    "    MAX_USERNAME_LENGTH,",
-    "    get_account_lockout_manager,",
-    ")",
-    "from ...security.password_validator import PasswordValidator",
-    "from ...security.log_sanitizer import redact_and_bound_for_log",
-    "from .notes import _log_value_preview",
-    "from typing import Annotated",
-    "",
-    "router = APIRouter(prefix=\"/auth\", tags=[\"auth\"])",
-    "",
-    "",
-    "@router.get(\"/csrf-token\")",
-    "def get_csrf_token(request: Request):",
-    "    \"\"\"Get CSRF token for API requests.\"\"\"",
-    "    from ..dependencies.csrf import (",
-    "        AUTH_CHANGED_HEADER,",
-    "        generate_csrf_token,",
-    "        get_auth_context,",
-    "    )",
-    "",
-    "    context = get_auth_context(request.session)",
-    "    expected_context = request.headers.get(\"X-LDR-Auth-Context\")",
-    "    if expected_context is not None and expected_context != context:",
-    "        # A recovery fetch is tied to the page's original login. Ordinary"
    ]
   }
  ]

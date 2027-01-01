@@ -1,0 +1,81 @@
+{
+ "schemaVersion": 1,
+ "kind": "full",
+ "repo": "commons-app/apps-android-commons",
+ "issue": 4895,
+ "title": "[Bug]: Only one category shows for a depicted item if it has several values on P373",
+ "commitSha": "50bc3c3c6bd8f4ea31d92b3eede603ea898c2a46",
+ "promptVersion": "brief-1.1.0",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "createdAt": "2027-01-01T02:01:58.816294Z",
+ "issueUpdatedAt": "2025-10-08T14:11:09Z",
+ "summary": "The app only shows one suggested category for a depicted Wikidata item that has multiple P373 values. The category list is built from the depicted item's data and then displayed in the UI.",
+ "files": [
+  {
+   "path": "app/src/main/java/fr/free/nrw/commons/media/MediaDetailCategories.kt",
+   "role": "read",
+   "startLine": 34,
+   "endLine": 56,
+   "why": "These lines construct and refresh the category list shown to the user, pulling categories from the depicted item's data.",
+   "blobOid": "133dc707cf80cb220eaa6dbfcd5ac9d5dc574e82",
+   "snippet": [
+    "internal fun MediaDetailFragment.updateCategoryList(s: String) {",
+    "    val categories = parseCategories(s)",
+    "    media!!.categories = categories",
+    "    if (sessionManager.isUserLoggedIn) {",
+    "        binding.categoryEditButton.visibility = View.VISIBLE",
+    "    }",
+    "    rebuildCatList(categoriesToShow(categories))",
+    "}",
+    "",
+    "/**",
+    " * Updates the categories",
+    " */",
+    "internal fun MediaDetailFragment.refreshCategoryList(categories: List<String>) {",
+    "    media!!.categories = ArrayList(categories)",
+    "    rebuildCatList(categoriesToShow(categories))",
+    "}",
+    "",
+    "/**",
+    " * The categories to list, or the \"None selected\" placeholder when there are none. The",
+    " * placeholder is only shown: it must not end up in media.categories, which the category",
+    " * editor writes back to the page.",
+    " */",
+    "private fun MediaDetailFragment.categoriesToShow(categories: List<String>): List<String> ="
+   ]
+  },
+  {
+   "path": "app/src/main/java/fr/free/nrw/commons/upload/depicts/DepictsPresenter.kt",
+   "role": "read",
+   "startLine": 115,
+   "endLine": 122,
+   "why": "This part handles the selection of a depicted item and triggers the UI to show its location of creation, which is where category extraction later occurs.",
+   "blobOid": "15d4667eefb92d1291582983006cfea5d191a53f",
+   "snippet": [
+    "        override fun onSetAsLocationOfCreation(depictedItem: DepictedItem) {",
+    "            // Depictions and location are independent: a picture can show the place where it",
+    "            // was taken, so an item that is already selected as a depiction stays selected",
+    "            repository.setLocationOfCreation(depictedItem)",
+    "            view.showLocationOfCreation(depictedItem)",
+    "        }",
+    "",
+    "        override fun onClearLocationOfCreation() {"
+   ]
+  }
+ ],
+ "flow": [
+  "User selects a depicted item in the Depicts screen.",
+  "DepictsPresenter receives the selection and updates the view.",
+  "The view (DepictsFragment) passes the depicted item to the category UI.",
+  "MediaDetailCategories builds a list of categories from the depicted item's data.",
+  "The UI displays the resulting category list, currently only one entry."
+ ],
+ "steps": [
+  "Open DepictsPresenter.kt and locate the method handling item selection (around onSetAsLocationOfCreation).",
+  "Trace how the selected DepictedItem is passed to the UI layer (DepictsFragment).",
+  "In MediaDetailCategories.kt, examine the functions that parse categories (parseCategories, updateCategoryList).",
+  "Identify where the code extracts P373 values from the DepictedItem and builds the list.",
+  "Add logic to iterate over all P373 values and include each as a separate category suggestion."
+ ]
+}

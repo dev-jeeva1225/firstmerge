@@ -4,8 +4,8 @@
  "repo": "Automattic/harper",
  "issue": 2956,
  "title": "Leaky abstraction of `CharString` in two places.",
- "commitSha": "d56b7e527fbcf68a7ac172cd10e89cd504c9d0e5",
- "createdAt": "2026-12-31T17:12:16.594468Z",
+ "commitSha": "aef32b75a046bd7a08a8b65997ce88241e6d90c0",
+ "createdAt": "2027-01-01T02:07:52.198247Z",
  "files": [
   {
    "path": "harper-core/src/spell/rune/attribute_list.rs",
@@ -19,7 +19,7 @@
     "rune",
     "normal"
    ],
-   "blobOid": "52879ba67b9a01b306fbf3d30521454168ed2f29",
+   "blobOid": "d65a71e07d2614b72ccf880cf6fb3de419903a48",
    "snippet": [
     "        let target_segment = target_span.get_content(letters);",
     "",

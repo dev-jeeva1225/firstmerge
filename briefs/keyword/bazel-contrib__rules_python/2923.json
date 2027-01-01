@@ -4,8 +4,8 @@
  "repo": "bazel-contrib/rules_python",
  "issue": 2923,
  "title": "`py_binary` targets added to `py_wheel.deps` end up including the binary in the wheel. Sounds like WAI but it was surprising to me",
- "commitSha": "397ed52befa783b5a7fe534f3071f611d078592b",
- "createdAt": "2026-12-28T19:59:59.560396Z",
+ "commitSha": "6f272c931a0acd1d3a63233ad235b1e7eafc39d6",
+ "createdAt": "2027-01-01T02:07:17.678963Z",
  "files": [
   {
    "path": "crates/wheelmaker/src/lib.rs",
@@ -14,8 +14,8 @@
    "terms": [
     "py3",
     "minimal",
-    "length",
     "distribution",
+    "length",
     "timestamp",
     "itself"
    ],
@@ -55,11 +55,11 @@
     "py3",
     "minimal",
     "included",
-    "length",
     "distribution",
+    "length",
     "timestamp"
    ],
-   "blobOid": "130592d8508a9b81aa8624aca99c3e55f6b9c5a2",
+   "blobOid": "8fd898b034f9cd831f5400fbf664d292b5cbfb9c",
    "snippet": [
     "# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.",
     "# See the License for the specific language governing permissions and",
@@ -95,8 +95,8 @@
     "included",
     "distribution",
     "anything",
-    "being",
     "results",
+    "being",
     "adding"
    ],
    "blobOid": "2a1859bbf7b961db7cbf708681906b0bfae308fd",

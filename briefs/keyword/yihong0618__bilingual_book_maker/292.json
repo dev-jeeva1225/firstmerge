@@ -4,13 +4,13 @@
  "repo": "yihong0618/bilingual_book_maker",
  "issue": 292,
  "title": "[Proposal] Option to disable bilingual output",
- "commitSha": "d5bc8e8fe1df5e6ae4135891ff4c11ca611d7e72",
- "createdAt": "2026-12-30T07:19:37.319210Z",
+ "commitSha": "2dd1d59e46bb4b01d9c1a313ff3d0095f384b128",
+ "createdAt": "2027-01-01T02:07:46.062060Z",
  "files": [
   {
    "path": "book_maker/translator/codex_translator.py",
-   "startLine": 373,
-   "endLine": 396,
+   "startLine": 376,
+   "endLine": 399,
    "terms": [
     "useful",
     "adding",
@@ -19,7 +19,7 @@
     "just",
     "translating"
    ],
-   "blobOid": "4a50dca5dc30d8e74c47d8abb1e43f587fb488f6",
+   "blobOid": "e033471bc33c82a60e11816a3d737ae230820149",
    "snippet": [
     "        A spent quota window is bounded by `MAX_WAITS_PER_TURN`: the snapshot",
     "        says when it resets, so a third wait that still does not clear it",
@@ -49,17 +49,17 @@
   },
   {
    "path": "book_maker/cli.py",
-   "startLine": 612,
-   "endLine": 635,
+   "startLine": 619,
+   "endLine": 642,
    "terms": [
     "think",
     "useful",
     "very",
-    "script",
     "option",
+    "script",
     "well"
    ],
-   "blobOid": "9378d9b0d1692a6a6670cdf700a123475745f9b9",
+   "blobOid": "631747c527c2224db4bc45c45ed6547153f92d9b",
    "snippet": [
     "    \"nothing on a paragraph and costs tokens and time). On \"",
     "    \"OpenAI-format endpoints the request field is negotiated from the \"",
@@ -70,21 +70,21 @@
     ")",
     "",
     "",
-    "def build_parser():",
-    "    translate_format_list = list(FORMAT_DICT.keys())",
-    "    # No prefix abbreviation: `--model` must not resolve to `--model_list`.",
-    "    parser = argparse.ArgumentParser(allow_abbrev=False)",
-    "    parser.add_argument(",
-    "        \"--book_name\",",
-    "        dest=\"book_name\",",
-    "        type=str,",
-    "        help=\"path of the book/source file to be translated\",",
-    "    )",
-    "    ########## ENDPOINT ##########",
-    "    parser.add_argument(",
-    "        \"--key\",",
-    "        \"--api_key\",",
-    "        dest=\"key\","
+    "def _test_count(value):",
+    "    count = int(value)",
+    "    if count < 1:",
+    "        raise argparse.ArgumentTypeError(\"--test_num must be positive\")",
+    "    return count",
+    "",
+    "",
+    "def _interval(value):",
+    "    seconds = float(value)",
+    "    if not math.isfinite(seconds) or seconds < 0:",
+    "        raise argparse.ArgumentTypeError(\"--interval must be finite and nonnegative\")",
+    "    return seconds",
+    "",
+    "",
+    "class NonblankEndpointValue(argparse.Action):"
    ]
   },
   {
@@ -99,7 +99,7 @@
     "well",
     "translating"
    ],
-   "blobOid": "f3b1bd2286ad12fd574d6deb60af93bedbe109ad",
+   "blobOid": "139338590d37c552928a062aa65a221b2bb8d88e",
    "snippet": [
     "text — `<title>`, metadata — is outside the partition and outside the",
     "invariant below. It is never rendered to the reader.)",

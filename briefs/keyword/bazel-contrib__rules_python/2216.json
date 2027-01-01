@@ -4,8 +4,8 @@
  "repo": "bazel-contrib/rules_python",
  "issue": 2216,
  "title": "Add in-build toolchain registration to python.toolchain",
- "commitSha": "397ed52befa783b5a7fe534f3071f611d078592b",
- "createdAt": "2026-12-28T20:00:03.237596Z",
+ "commitSha": "6f272c931a0acd1d3a63233ad235b1e7eafc39d6",
+ "createdAt": "2027-01-01T02:07:19.655874Z",
  "files": [
   {
    "path": "docs/conf.py",
@@ -19,7 +19,7 @@
     "documented",
     "aren"
    ],
-   "blobOid": "96e25f2d7897e3745a48492fabb8444618cd7b0f",
+   "blobOid": "ea6c7b1950ef79dcefc144eb0e587519bc4b4037",
    "snippet": [
     "    \"api/python/private/common/py_runtime_rule\": \"/api/rules_python/python/private/py_runtime_rule.html\",",
     "    \"api/python/extensions/pip\": \"/api/rules_python/python/extensions/pip.html\",",
@@ -54,9 +54,9 @@
    "terms": [
     "ve",
     "likely",
+    "things",
     "better",
     "much",
-    "things",
     "loading"
    ],
    "blobOid": "f253319d5ff57daefa5188f928b590a4bdb83797",

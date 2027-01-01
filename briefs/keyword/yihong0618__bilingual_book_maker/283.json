@@ -4,13 +4,13 @@
  "repo": "yihong0618/bilingual_book_maker",
  "issue": 283,
  "title": "text-davinci-003/text-davinci-002模型支持",
- "commitSha": "d5bc8e8fe1df5e6ae4135891ff4c11ca611d7e72",
- "createdAt": "2026-12-30T07:19:37.464240Z",
+ "commitSha": "2dd1d59e46bb4b01d9c1a313ff3d0095f384b128",
+ "createdAt": "2027-01-01T02:07:46.296370Z",
  "files": [
   {
    "path": "book_maker/utils.py",
-   "startLine": 495,
-   "endLine": 518,
+   "startLine": 497,
+   "endLine": 520,
    "terms": [
     "platform",
     "turbo",
@@ -19,7 +19,7 @@
     "docs",
     "openai"
    ],
-   "blobOid": "22d907163723f63f2a6b5d9f4bce46191a8922e7",
+   "blobOid": "65ccbc70b68f7e333cb1d74424f03665ef02dc96",
    "snippet": [
     "        style_note=prompt_config.get(\"style\", None),",
     "    )",
@@ -49,8 +49,8 @@
   },
   {
    "path": "book_maker/translator/qwen_translator.py",
-   "startLine": 4,
-   "endLine": 27,
+   "startLine": 5,
+   "endLine": 28,
    "terms": [
     "turbo",
     "com",
@@ -59,10 +59,10 @@
     "models",
     "text"
    ],
-   "blobOid": "f21d3c369a3701a7e7602e942e9e7e6c3d4ddd5d",
+   "blobOid": "df915a2fb4c1e481672ae8a157f769d5ce298ba9",
    "snippet": [
-    "",
     "from ..request_retry import patient_retry, raise_if_refused",
+    "from .destination import guard_client",
     "from .base_translator import Base, NO_PROMPT_SECTIONS",
     "",
     "QWEN_MODELS = (\"qwen-mt-turbo\", \"qwen-mt-plus\")",
@@ -88,42 +88,43 @@
    ]
   },
   {
-   "path": "book_maker/legacy_cli.py",
-   "startLine": 304,
-   "endLine": 327,
+   "path": "book_maker/endpoints.py",
+   "startLine": 402,
+   "endLine": 425,
    "terms": [
     "turbo",
     "gpt",
     "com",
+    "docs",
     "openai",
-    "models"
+    "https"
    ],
-   "blobOid": "cb066a41510fad5cf85c7a9444ef097ba3a7fdfc",
+   "blobOid": "4f40c9b0d3275f3814bf9edf5769e39c6ed7bbda",
    "snippet": [
-    "        # A bare Azure resource root serves nothing at /chat/completions;",
-    "        # the OpenAI shape lives under /openai/v1. Rewrite the base the user",
-    "        # gave rather than leaving a command that 404s.",
-    "        given = _value_of(rest, \"--api_base\")",
-    "        if given and \"azure.com\" in given and \"/openai/v1\" not in given:",
-    "            api_base = given.rstrip(\"/\") + \"/openai/v1\"",
-    "            rest = _drop_flag(rest, \"--api_base\")",
-    "            has_base = False",
-    "            notices.append(",
-    "                \"Azure now goes through its OpenAI-compatible endpoint; \"",
-    "                f\"--api_base became {public_address(api_base)}\"",
-    "            )",
+    "# SDK defaults aren't necessarily written on the command line. Keep the",
+    "# stored identity of an omitted base unchanged, but compare actual destinations.",
+    "_VENDOR_BASES = {",
+    "    **FORMAT_DEFAULT_BASES,",
+    "    \"openai\": \"https://api.openai.com/v1\",",
+    "    \"anthropic\": \"https://api.anthropic.com\",",
+    "    \"gemini\": \"https://generativelanguage.googleapis.com\",",
+    "    \"qwen\": \"https://dashscope.aliyuncs.com/compatible-mode/v1\",",
+    "}",
     "",
-    "    if old_keys and not modern_key:",
-    "        route = given_format or api_format",
-    "        if not route and not _value_of(rest, \"--provider\"):",
-    "            # These aliases supply a model, not a wire format. An explicit",
-    "            # base or model list may change which format will actually run.",
-    "            name = (",
-    "                _value_of(rest, \"--model_list\") or model or passthrough_model or \"\"",
-    "            ).split(\",\")[0]",
-    "            if passthrough_model and name.lower().startswith((\"claude-\", \"gpt-\")):",
-    "                # The old key flags named the model family, not the gateway's wire.",
-    "                route = infer_api_format(None, name)"
+    "",
+    "_SDK_PAIRS = {",
+    "    \"openai\": (\"OPENAI_BASE_URL\", \"OPENAI_API_KEY\"),",
+    "    \"anthropic\": (\"ANTHROPIC_BASE_URL\", \"ANTHROPIC_API_KEY\"),",
+    "    \"gemini\": (\"GOOGLE_GEMINI_BASE_URL\", \"GEMINI_API_KEY\"),",
+    "}",
+    "",
+    "",
+    "def _sdk_address(api_format, *, announce=False):",
+    "    if api_format not in _SDK_PAIRS:",
+    "        return \"\"",
+    "    name = _SDK_PAIRS[api_format][0]",
+    "    raw = env.get(name)",
+    "    if not raw:"
    ]
   }
  ]

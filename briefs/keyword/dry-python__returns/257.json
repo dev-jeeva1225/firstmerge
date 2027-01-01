@@ -4,8 +4,8 @@
  "repo": "dry-python/returns",
  "issue": 257,
  "title": "Consider adding `NonEmptyList` ",
- "commitSha": "5f99b5c6e2ddb26ec5198edf6328fa274e9851bb",
- "createdAt": "2026-12-28T18:29:13.388530Z",
+ "commitSha": "02804bc7197019016e783ebc0dd77a0c2cb26612",
+ "createdAt": "2027-01-01T02:06:19.068338Z",
  "files": [
   {
    "path": "returns/contrib/mypy/_features/partial.py",
@@ -48,46 +48,6 @@
    ]
   },
   {
-   "path": "returns/curry.py",
-   "startLine": 106,
-   "endLine": 129,
-   "terms": [
-    "currently",
-    "enough",
-    "while",
-    "github",
-    "work",
-    "does"
-   ],
-   "blobOid": "19bc877541fde3595f1eac39a5c98335b47ce5d5",
-   "snippet": [
-    "      because you will end up with lots of overload functions,",
-    "      that you won't be able to understand.",
-    "      It might also be slow during the typecheck",
-    "    - Currying of ``__init__`` does not work because of the bug in ``mypy``:",
-    "      https://github.com/python/mypy/issues/8801",
-    "",
-    "    We expect people to use this tool responsibly",
-    "    when they know that they are doing.",
-    "",
-    "    See also:",
-    "    - https://en.wikipedia.org/wiki/Currying",
-    "    - https://stackoverflow.com/questions/218025/",
-    "",
-    "    \"\"\"",
-    "    argspec = Signature.from_callable(function).bind_partial()",
-    "",
-    "    def decorator(*args, **kwargs):",
-    "        return _eager_curry(function, argspec, args, kwargs)",
-    "",
-    "    return wraps(function)(decorator)",
-    "",
-    "",
-    "def _eager_curry(",
-    "    function: Callable[..., _ReturnType],"
-   ]
-  },
-  {
    "path": "returns/primitives/hkt.py",
    "startLine": 97,
    "endLine": 120,
@@ -124,6 +84,46 @@
     "    but we use ``SupportsKindN`` / ``SupportsKind1`` to inherit from.",
     "",
     "    .. rubric:: Implementation details",
+    ""
+   ]
+  },
+  {
+   "path": "returns/curry.py",
+   "startLine": 108,
+   "endLine": 131,
+   "terms": [
+    "currently",
+    "enough",
+    "while",
+    "github",
+    "work",
+    "does"
+   ],
+   "blobOid": "3c30bb3834457d368a5998be325a2f5281e9f776",
+   "snippet": [
+    "      because you will end up with lots of overload functions,",
+    "      that you won't be able to understand.",
+    "      It might also be slow during the typecheck",
+    "    - Currying of ``__init__`` does not work because of the bug in ``mypy``:",
+    "      https://github.com/python/mypy/issues/8801",
+    "",
+    "    We expect people to use this tool responsibly",
+    "    when they know that they are doing.",
+    "",
+    "    See also:",
+    "    - https://en.wikipedia.org/wiki/Currying",
+    "    - https://stackoverflow.com/questions/218025/",
+    "",
+    "    \"\"\"",
+    "    if isinstance(function, (classmethod, property, staticmethod)):",
+    "        return wrap_descriptor(function, curry)  # type: ignore[no-any-return]",
+    "",
+    "    argspec = Signature.from_callable(function).bind_partial()",
+    "",
+    "    def decorator(*args, **kwargs):",
+    "        return _eager_curry(function, argspec, args, kwargs)",
+    "",
+    "    return wraps(function)(decorator)",
     ""
    ]
   }

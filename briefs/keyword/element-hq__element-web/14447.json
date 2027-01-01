@@ -1,0 +1,120 @@
+{
+ "schemaVersion": 1,
+ "kind": "keyword",
+ "repo": "element-hq/element-web",
+ "issue": 14447,
+ "title": "Message previews spoil spoilers",
+ "commitSha": "a54100448e47af8fac256523e7b0b3d76e5a68f5",
+ "createdAt": "2027-01-01T02:10:07.944934Z",
+ "files": [
+  {
+   "path": "apps/web/src/components/views/messages/TextualBodyFactory.tsx",
+   "startLine": 22,
+   "endLine": 45,
+   "terms": [
+    "spoilers",
+    "previews",
+    "message"
+   ],
+   "blobOid": "931f832130451ea5a0563ad973632b7d3db41d1c",
+   "snippet": [
+    "import RoomContext from \"../../../contexts/RoomContext\";",
+    "import { useMatrixClientContext } from \"../../../contexts/MatrixClientContext\";",
+    "import { useMediaVisible } from \"../../../hooks/useMediaVisible\";",
+    "import { TextualBodyViewModel } from \"../../../viewmodels/room/timeline/event-tile/body/TextualBodyViewModel\";",
+    "import { EventContentBodyViewModel } from \"../../../viewmodels/message-body/EventContentBodyViewModel\";",
+    "import { getParentEventId } from \"../../../utils/Reply\";",
+    "import Modal from \"../../../Modal\";",
+    "import PosthogTrackers from \"../../../PosthogTrackers\";",
+    "import ImageView from \"../elements/ImageView\";",
+    "import {",
+    "    UrlPreviewGroupViewModel,",
+    "    type UrlPreviewKind,",
+    "} from \"../../../viewmodels/message-body/UrlPreviewGroupViewModel\";",
+    "import PlatformPeg from \"../../../PlatformPeg\";",
+    "import { useSettingValue } from \"../../../hooks/useSettings\";",
+    "import { UrlPreviewMediaGroupViewModel } from \"../../../viewmodels/message-body/UrlPreviewMediaGroupViewModel\";",
+    "import { EditMessageComposerWrapper } from \"../rooms/EditMessageComposerWrapper\";",
+    "import { ModuleApi } from \"../../../modules/Api\";",
+    "",
+    "const logger = rootLogger.getChild(\"TextualBodyFactory\");",
+    "",
+    "function getTextualBodyClassName(msgtype: MsgType | undefined): string {",
+    "    if (msgtype === MsgType.Notice) {",
+    "        return \"mx_MNoticeBody mx_EventTile_content\";"
+   ]
+  },
+  {
+   "path": "apps/web/src/Notifier.ts",
+   "startLine": 84,
+   "endLine": 107,
+   "terms": [
+    "spoilers",
+    "message"
+   ],
+   "blobOid": "c4d64a16df7dff5e79e49870c89fa03552faca6f",
+   "snippet": [
+    " */",
+    "export const NOTIFICATION_SOUND_THROTTLE_MS = 1000;",
+    "",
+    "/**",
+    " * Extracts plain text from a message body, replacing any spoilered content",
+    " * with '[Spoiler]' to prevent spoilers in desktop notifications.",
+    " */",
+    "function getNotificationBodyWithoutSpoilers(ev: MatrixEvent): string {",
+    "    const content = ev.getContent();",
+    "    const plainBody = content.body ?? \"\";",
+    "    const formattedBody = content.formatted_body;",
+    "",
+    "    if (typeof formattedBody !== \"string\" || !formattedBody.length) {",
+    "        return plainBody;",
+    "    }",
+    "",
+    "    /** Recursively walks HTML tree to hide spoilers. */",
+    "    function replaceSpoilers(node: Node): Node {",
+    "        if (node.nodeType !== Node.ELEMENT_NODE || !(node instanceof Element)) {",
+    "            return node;",
+    "        }",
+    "",
+    "        if (node.hasAttribute(\"data-mx-spoiler\")) {",
+    "            const e = document.createElement(\"span\");"
+   ]
+  },
+  {
+   "path": "apps/web/src/viewmodels/message-body/EventContentBodyViewModel.ts",
+   "startLine": 53,
+   "endLine": 76,
+   "terms": [
+    "spoilers",
+    "message"
+   ],
+   "blobOid": "38103d9d3e0650b9affa771689bf5771fe708809",
+   "snippet": [
+    "     * @default false",
+    "     */",
+    "    renderKeywordPills?: boolean;",
+    "    /**",
+    "     * Whether to render spoilers as hidden content revealed on click.",
+    "     * @default false",
+    "     */",
+    "    renderSpoilers?: boolean;",
+    "    /**",
+    "     * Whether to render code blocks as syntax highlighted code with a copy to clipboard button.",
+    "     * @default false",
+    "     */",
+    "    renderCodeBlocks?: boolean;",
+    "    /**",
+    "     * Whether to render tooltips for ambiguous links, only effective on platforms which specify `needsUrlTooltips` true.",
+    "     * @default false",
+    "     */",
+    "    renderTooltipsForAmbiguousLinks?: boolean;",
+    "}",
+    "",
+    "/**",
+    " * Props for the EventContentBody ViewModel.",
+    " */",
+    "export interface EventContentBodyViewModelProps extends ReplacerOptions {"
+   ]
+  }
+ ]
+}

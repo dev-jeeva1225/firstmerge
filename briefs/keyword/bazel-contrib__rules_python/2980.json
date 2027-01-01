@@ -4,8 +4,8 @@
  "repo": "bazel-contrib/rules_python",
  "issue": 2980,
  "title": "doc how to access entry points / bin / scripts from wheels",
- "commitSha": "397ed52befa783b5a7fe534f3071f611d078592b",
- "createdAt": "2026-12-28T19:59:59.935163Z",
+ "commitSha": "6f272c931a0acd1d3a63233ad235b1e7eafc39d6",
+ "createdAt": "2027-01-01T02:07:18.094775Z",
  "files": [
   {
    "path": "docs/conf.py",
@@ -16,10 +16,10 @@
     "en",
     "docs",
     "html",
-    "part",
-    "these"
+    "these",
+    "part"
    ],
-   "blobOid": "96e25f2d7897e3745a48492fabb8444618cd7b0f",
+   "blobOid": "ea6c7b1950ef79dcefc144eb0e587519bc4b4037",
    "snippet": [
     "    \"api/python/private/common/py_binary_rule_bazel\": \"/api/rules_python/python/private/py_binary_rule.html\",",
     "    \"api/python/private/common/py_runtime_rule\": \"/api/rules_python/python/private/py_runtime_rule.html\",",
@@ -54,8 +54,8 @@
    "terms": [
     "correct",
     "maybe",
-    "normal",
     "readthedocs",
+    "normal",
     "access",
     "program"
    ],

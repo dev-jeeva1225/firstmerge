@@ -4,8 +4,8 @@
  "repo": "awslabs/cli-agent-orchestrator",
  "issue": 1261,
  "title": "[Bug] Ephemeral launch-error relay: hardening follow-ups after #1240",
- "commitSha": "bfd0cd6385e354726496d9da06f05fad6a0b9993",
- "createdAt": "2026-12-31T07:10:41.090855Z",
+ "commitSha": "c7371287195ed5d15a34cc9b6cc5a59cd23193ca",
+ "createdAt": "2027-01-01T02:06:49.322201Z",
  "files": [
   {
    "path": "src/cli_agent_orchestrator/utils/orchestration.py",
@@ -59,7 +59,7 @@
     "currently",
     "generic"
    ],
-   "blobOid": "22c19bf208b6b1f18e5a51595d2cbff9fc2ca6d0",
+   "blobOid": "89936a98501bcf51b2191d208f8bbc139b73157a",
    "snippet": [
     "    resolve_mcp_server_config,",
     ")",

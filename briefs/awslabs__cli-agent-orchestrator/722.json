@@ -1,0 +1,91 @@
+{
+ "schemaVersion": 1,
+ "kind": "full",
+ "repo": "awslabs/cli-agent-orchestrator",
+ "issue": 722,
+ "title": "[Feat] Vault configuration has no authoring surface (memory.vault is read-only through every CLI path)",
+ "commitSha": "c7371287195ed5d15a34cc9b6cc5a59cd23193ca",
+ "promptVersion": "brief-1.1.0",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "createdAt": "2027-01-01T02:06:18.478481Z",
+ "issueUpdatedAt": "2026-12-22T03:49:40Z",
+ "summary": "The issue is about the lack of a CLI authoring path for the `memory.vault` configuration. The relevant code lives in the settings service where config keys are whitelisted and in the vault config where the schema is defined.",
+ "files": [
+  {
+   "path": "src/cli_agent_orchestrator/services/settings_service.py",
+   "role": "read",
+   "startLine": 27,
+   "endLine": 45,
+   "why": "This file contains `set_memory_setting` and the whitelist of allowed memory keys; understanding it shows why `memory.vault` is rejected.",
+   "blobOid": "b82f46cea7f91b06e39a74e99a64c15754e74fcd",
+   "snippet": [
+    "def is_tasks_enabled() -> bool:",
+    "    \"\"\"Only the exact boolean true enables tasks; failures are off.\"\"\"",
+    "    try:",
+    "        stat = SETTINGS_FILE.stat()",
+    "        signature = (stat.st_dev, stat.st_ino, stat.st_size, stat.st_mtime_ns, stat.st_ctime_ns)",
+    "    except FileNotFoundError:",
+    "        signature = None",
+    "    except OSError:",
+    "        return False",
+    "    if signature is not None and abs(time.time_ns() - stat.st_mtime_ns) <= 2_000_000_000:",
+    "        return _tasks_enabled_at.__wrapped__(SETTINGS_FILE, signature, _load)",
+    "    return _tasks_enabled_at(SETTINGS_FILE, signature, _load)",
+    "",
+    "",
+    "@lru_cache(maxsize=16)",
+    "def _tasks_enabled_at(path: Path, signature: Optional[Tuple[int, ...]], loader: Callable) -> bool:",
+    "    section, key = TASKS_SETTING.split(\".\", 1)",
+    "    block = loader().get(section, {})",
+    "    return isinstance(block, dict) and block.get(key, TASKS_ENABLED_DEFAULT) is True"
+   ]
+  },
+  {
+   "path": "src/cli_agent_orchestrator/services/vault/config.py",
+   "role": "read",
+   "startLine": 64,
+   "endLine": 89,
+   "why": "Here the `VaultConfig` pydantic model and its validation rules are defined, which the CLI would need to invoke for a whole‑object set.",
+   "blobOid": "0dfeed38cd7eed320aacb332effae45592e645f4",
+   "snippet": [
+    "def _validate_relative_posix_path(value: str, *, key: str, charset: bool) -> str:",
+    "    \"\"\"Reject malformed configured paths without changing user input.\"\"\"",
+    "    if not isinstance(value, str) or not value:",
+    "        raise ValueError(f\"{key} must be a non-empty relative POSIX path\")",
+    "    if \"\\x00\" in value:",
+    "        raise ValueError(f\"{key} must not contain a NUL byte\")",
+    "    if \"\\\\\" in value or value.startswith(\"/\") or value.endswith(\"/\"):",
+    "        raise ValueError(f\"{key} must be a relative POSIX path without a trailing separator\")",
+    "",
+    "    segments = value.split(\"/\")",
+    "    if any(not segment for segment in segments):",
+    "        raise ValueError(f\"{key} must not contain empty path segments\")",
+    "    if any(segment in (\".\", \"..\") for segment in segments):",
+    "        raise ValueError(f\"{key} must not contain '.' or '..' path segments\")",
+    "    if charset:",
+    "        for segment in segments:",
+    "            validate_path_component(segment, description=key)",
+    "    return value",
+    "",
+    "",
+    "def _comparison_key(path: str) -> str:",
+    "    \"\"\"Return a conservative textual fallback for paths without usable stats.\"\"\"",
+    "    return unicodedata.normalize(\"NFC\", os.path.normcase(os.path.normpath(path))).casefold()",
+    "",
+    "",
+    "def _same_path(left: str, right: str) -> bool:"
+   ]
+  }
+ ],
+ "flow": [
+  "User runs `cao config set …` → SettingsService parses the key → checks whitelist in `set_memory_setting` → rejects unknown keys",
+  "If a whole‑object set were added, the command would construct a `VaultConfig` instance → validation rules in `config.py` would be applied"
+ ],
+ "steps": [
+  "Open `settings_service.py` and locate the function that validates memory keys.",
+  "Confirm that `memory.vault` is not in the allowed list.",
+  "Open `vault/config.py` to see the `VaultConfig` model and its 20 validation rules.",
+  "Plan to add a new CLI path that builds a `VaultConfig` from JSON and writes it back to `settings.json` after validation."
+ ]
+}

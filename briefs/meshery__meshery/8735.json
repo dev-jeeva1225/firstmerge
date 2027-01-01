@@ -4,22 +4,23 @@
  "repo": "meshery/meshery",
  "issue": 8735,
  "title": "[MeshModel] [UX]: Icon for Kubernetes Component - Authorization Policy",
- "commitSha": "79f802ef1270e7fee8997be64a5cfacae1925401",
+ "commitSha": "b4fca0e7e09e74e4306e370e2bbbcee3453ff2b4",
  "promptVersion": "brief-1.1.0",
  "provider": "groq",
  "model": "openai/gpt-oss-120b",
- "createdAt": "2026-12-30T22:44:31.402457Z",
+ "createdAt": "2027-01-01T01:59:53.015924Z",
  "issueUpdatedAt": "2026-12-27T09:34:01Z",
- "summary": "The issue is about adding a new SVG icon for the Authorization Policy component in MeshMap. The code that loads component icons lives in the UI navigator extension, so you need to understand how icons are referenced there before adding the new file.",
+ "summary": "The task is to add a new SVG icon for the Authorization Policy component, which involves placing the file in the UI assets and ensuring the UI can locate it. The relevant code that loads component icons lives in the Navigator extension UI.",
  "files": [
   {
    "path": "ui/components/layout/Navigator/NavigatorExtension.tsx",
    "role": "read",
    "startLine": 90,
    "endLine": 120,
-   "why": "These lines contain the logic that resolves icon URLs for MeshMap components; understanding this helps you know where the new SVG should be placed and how it will be consumed.",
-   "blobOid": "39bb55e703ca00f111211f08ccddf10057b5c444",
+   "why": "This file contains the logic that resolves and renders extension icons, showing where new SVG assets need to be referenced for MeshMap components",
+   "blobOid": "ad928ac7544ef17f0a733b732f8b2b7fb9c54406",
    "snippet": [
+    " *",
     " * Every key here is part of the host <-> extension contract declared in sistent's",
     " * `mesheryExtensionContract`: extensions read these off the injected bag, so",
     " * renaming or dropping one resolves to `undefined` at the extension's use site",
@@ -49,22 +50,21 @@
     "  // and later `.dispose()` on the result. Handing them `undefined` would throw",
     "  // at mount, so we hand them an inert subscription that never emits. New",
     "  // extensions should read designs/filters from the REST API instead.",
-    "  resolver: {",
-    "    query: {},"
+    "  resolver: {"
    ]
   }
  ],
  "flow": [
   "User opens MeshMap UI",
-  "NavigatorExtension component is rendered",
-  "It fetches component metadata including the icon path",
-  "The icon URL is built and passed to the UI for display"
+  "NavigatorExtension component loads and calls buildExtensionInjectProps",
+  "Icon paths are resolved and passed to the rendered component",
+  "The component renders the SVG icon for each MeshModel component"
  ],
  "steps": [
-  "Open the file ui/components/layout/Navigator/NavigatorExtension.tsx and locate the function that builds the icon URL.",
-  "Check how the icon filename is derived from the component name or type.",
-  "Add your new SVG file (white and colored versions) to the ui/assets/new-icons directory in the repository.",
-  "Ensure the filename matches the naming convention used in the NavigatorExtension code.",
-  "Run the UI locally to verify the new icon appears for the Authorization Policy component."
+  "Locate the ui/assets/new-icons folder in the repository.",
+  "Add two SVG files (white and colored) for the Authorization Policy icon.",
+  "Ensure the file names follow the naming convention used for other component icons.",
+  "Verify that the NavigatorExtension code can resolve the new icon path (no code change needed).",
+  "Run the UI locally to confirm the new icon appears for the Authorization Policy component."
  ]
 }

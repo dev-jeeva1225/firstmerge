@@ -4,8 +4,8 @@
  "repo": "optiland/optiland",
  "issue": 1127,
  "title": "Tracking: thermal analysis and athermalization",
- "commitSha": "abe961b050f15e53c437f5cced618d380ee91b08",
- "createdAt": "2026-12-30T22:52:13.079148Z",
+ "commitSha": "09eafd76078a27953c4496887d319c5e0f8ae9f6",
+ "createdAt": "2027-01-01T02:06:56.880272Z",
  "files": [
   {
    "path": "optiland/environment/thermal.py",
@@ -19,7 +19,7 @@
     "expansion",
     "effects"
    ],
-   "blobOid": "a0b24802a0aa058dfdd6353d404450888f344193",
+   "blobOid": "91cd571db551d4f31ffc3b2839f972f7c0fe20db",
    "snippet": [
     "      ``mount_cte``.",
     "    - A solid thickness after surface ``i`` scales by ``1 + alpha dT`` with",

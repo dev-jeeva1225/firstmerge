@@ -4,8 +4,8 @@
  "repo": "hub4j/github-api",
  "issue": 789,
  "title": "Github is dropping support for HTTP basic auth",
- "commitSha": "3239c9371fcc55c3d670a6e19cdbe44fe8dc8faf",
- "createdAt": "2026-12-29T22:58:37.952704Z",
+ "commitSha": "d2aa9d7d14e2ccba8442a73be332e2b6eca591b3",
+ "createdAt": "2027-01-01T02:07:48.059197Z",
  "files": [
   {
    "path": "src/main/java/org/kohsuke/github/GitHub.java",
@@ -59,7 +59,7 @@
     "want",
     "support"
    ],
-   "blobOid": "02264215fcdc6c467dbd4bd05dadc465858f4c9a",
+   "blobOid": "03976adeb1a226b33ff0455bc6c2ec30e0c0fe92",
    "snippet": [
     "            // For redirects, GitHub expects the Authorization header to be removed.",
     "            // GitHubConnector implementations can follow any redirects automatically as long as they remove the header",

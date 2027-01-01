@@ -4,13 +4,13 @@
  "repo": "LearningCircuit/local-deep-research",
  "issue": 540,
  "title": "Community Benchmark Results Collection",
- "commitSha": "61a3a9a6727f8dbacef7e6a4743a0032cf8f04b6",
- "createdAt": "2026-12-29T03:46:15.001558Z",
+ "commitSha": "ad8a2c4c16b4ba286823230dec5cffd4d7cd8764",
+ "createdAt": "2027-01-01T02:07:15.374644Z",
  "files": [
   {
    "path": "src/local_deep_research/error_handling/report_generator.py",
-   "startLine": 116,
-   "endLine": 139,
+   "startLine": 118,
+   "endLine": 141,
    "terms": [
     "learningcircuit",
     "community",
@@ -19,7 +19,7 @@
     "github",
     "help"
    ],
-   "blobOid": "62f7b8a92ac1f2dad15f47a26b98cbfbacf36e3b",
+   "blobOid": "deddc0a7cad0946535c65b9025be4cd3d587889d",
    "snippet": [
     "            report_parts.append(",
     "                \"- 💬 **Chat with the community:** [Discord #help-and-support](https://discord.gg/ttcqQeFcJ3)\"",
@@ -59,7 +59,7 @@
     "com",
     "benchmarks"
    ],
-   "blobOid": "512201cdb0c10530894ee64d881282d946442a43",
+   "blobOid": "d3d988c29169676642701a1640f753bbc156a901",
    "snippet": [
     "from enum import StrEnum",
     "from typing import Dict, List",

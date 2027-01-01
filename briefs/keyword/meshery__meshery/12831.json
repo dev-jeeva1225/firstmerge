@@ -4,8 +4,8 @@
  "repo": "meshery/meshery",
  "issue": 12831,
  "title": "[Server] Multi-threading: Enhance use of Open Policy Agent library beyond single thread",
- "commitSha": "8f37d522f12a295644bbb99ddef899a22aaa187d",
- "createdAt": "2026-12-31T17:08:03.502055Z",
+ "commitSha": "b4fca0e7e09e74e4306e370e2bbbcee3453ff2b4",
+ "createdAt": "2027-01-01T02:06:21.886547Z",
  "files": [
   {
    "path": "ui/components/layout/Navigator/Navigator.tsx",
@@ -89,8 +89,8 @@
   },
   {
    "path": "ui/components/layout/Navigator/NavigatorExtension.tsx",
-   "startLine": 80,
-   "endLine": 103,
+   "startLine": 81,
+   "endLine": 104,
    "terms": [
     "evaluates",
     "library",
@@ -99,7 +99,7 @@
     "tree",
     "different"
    ],
-   "blobOid": "39bb55e703ca00f111211f08ccddf10057b5c444",
+   "blobOid": "ad928ac7544ef17f0a733b732f8b2b7fb9c54406",
    "snippet": [
     "  selectedK8sContexts: unknown;",
     "  currentOrganization: unknown;",

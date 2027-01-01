@@ -4,8 +4,8 @@
  "repo": "Automattic/harper",
  "issue": 362,
  "title": "Intellij Plugin",
- "commitSha": "d56b7e527fbcf68a7ac172cd10e89cd504c9d0e5",
- "createdAt": "2026-12-31T17:12:12.163011Z",
+ "commitSha": "aef32b75a046bd7a08a8b65997ce88241e6d90c0",
+ "createdAt": "2027-01-01T02:07:51.593665Z",
  "files": [
   {
    "path": "packages/chrome-plugin/src/manifest.ts",
@@ -59,7 +59,7 @@
     "html",
     "plugin"
    ],
-   "blobOid": "e16bd626fe93eda6a8ddf5312f593bc1f90a4f9e",
+   "blobOid": "e5fc89f58953954b8108d7cdf8819455046d92b1",
    "snippet": [
     "\ttype UnpackedLint,",
     "} from 'lint-framework';",

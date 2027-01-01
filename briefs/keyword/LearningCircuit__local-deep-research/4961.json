@@ -4,8 +4,8 @@
  "repo": "LearningCircuit/local-deep-research",
  "issue": 4961,
  "title": "Zotero page UX: smoother collection selection and friendlier sync feedback",
- "commitSha": "5dd219ff2c576d0c64990548d90475ecbdff2b2a",
- "createdAt": "2026-12-28T19:48:36.612820Z",
+ "commitSha": "ad8a2c4c16b4ba286823230dec5cffd4d7cd8764",
+ "createdAt": "2027-01-01T02:07:11.840414Z",
  "files": [
   {
    "path": "src/local_deep_research/web/static/js/services/ui.js",
@@ -13,13 +13,13 @@
    "endLine": 122,
    "terms": [
     "checkboxes",
-    "choosing",
     "visual",
+    "choosing",
     "inserted",
     "banner",
     "buttons"
    ],
-   "blobOid": "641a30aa463c3a24cbd7de3151ffe54b1ac86b15",
+   "blobOid": "33b15b2136e0507f1341f36a5c89a1dec8578faf",
    "snippet": [
     "}",
     "",
@@ -56,8 +56,8 @@
     "fold",
     "esc",
     "buttons",
-    "places",
-    "bottom"
+    "bottom",
+    "places"
    ],
    "blobOid": "fa7609a80f5dd85cc7f10dcfbaea4c883d1e52b6",
    "snippet": [
@@ -96,10 +96,10 @@
     "inserted",
     "area",
     "suggested",
-    "appends",
-    "thin"
+    "thin",
+    "appends"
    ],
-   "blobOid": "1d7858cd0e38e89d5957ff36482a477981035a60",
+   "blobOid": "cdd30224af5e0daf0662424bc34dc81d1b5c9c04",
    "snippet": [
     "            collections = data.collections || [];",
     "            renderCollectionFilter();",

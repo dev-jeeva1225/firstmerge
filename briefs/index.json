@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "generatedAt": "2026-12-31T17:12:29.116278Z",
+ "generatedAt": "2027-01-01T02:10:34.453797Z",
  "briefs": {
   "thu-ml/tianshou#1057": {
    "status": "ok",
@@ -1059,27 +1059,28 @@
   "meshery/meshery#8735": {
    "status": "ok",
    "promptVersion": "brief-1.1.0",
-   "commitSha": "79f802ef1270e7fee8997be64a5cfacae1925401",
+   "commitSha": "b4fca0e7e09e74e4306e370e2bbbcee3453ff2b4",
    "issueUpdatedAt": "2026-12-27T09:34:01Z",
-   "createdAt": "2026-12-30T22:44:31.402290Z",
+   "createdAt": "2027-01-01T01:59:53.015753Z",
    "path": "meshery__meshery/8735.json",
    "reason": null,
    "attempts": 0,
    "blobs": {
-    "ui/components/layout/Navigator/NavigatorExtension.tsx": "39bb55e703ca00f111211f08ccddf10057b5c444"
+    "ui/components/layout/Navigator/NavigatorExtension.tsx": "ad928ac7544ef17f0a733b732f8b2b7fb9c54406"
    }
   },
   "meshery/meshery#8738": {
    "status": "ok",
    "promptVersion": "brief-1.1.0",
-   "commitSha": "79f802ef1270e7fee8997be64a5cfacae1925401",
+   "commitSha": "b4fca0e7e09e74e4306e370e2bbbcee3453ff2b4",
    "issueUpdatedAt": "2026-12-27T09:33:51Z",
-   "createdAt": "2026-12-30T22:45:16.978408Z",
+   "createdAt": "2027-01-01T02:00:28.649444Z",
    "path": "meshery__meshery/8738.json",
    "reason": null,
    "attempts": 0,
    "blobs": {
-    "ui/components/layout/Navigator/NavigatorExtension.tsx": "39bb55e703ca00f111211f08ccddf10057b5c444"
+    "ui/components/registry/Stepper/UrlStepper.tsx": "5698ae2c6c483030d3b01bc4d63dc18b356d55f9",
+    "ui/eslint.config.js": "50195e8054bdf3dd31d52d584fe144c8648baf33"
    }
   },
   "msoedov/agentic_security#762": {
@@ -1540,6 +1541,175 @@
     "pkg/core/handler/cluster/cluster.go": "ff4f376ea3ee4753ede5c10878c8a45ecd1e3628",
     "pkg/core/manager/cluster/util.go": "f81708935697871e0bd3b793f2f6a4583ee90cfe"
    }
+  },
+  "Dpro-at/Girru#322": {
+   "status": "ok",
+   "promptVersion": "brief-1.1.0",
+   "commitSha": "e2df7ffbf41efa44fa636db8ba61187a322c10d2",
+   "issueUpdatedAt": "2026-12-31T20:06:22Z",
+   "createdAt": "2027-01-01T02:00:43.267996Z",
+   "path": "Dpro-at__Girru/322.json",
+   "reason": null,
+   "attempts": 0,
+   "blobs": {
+    "packages/core-ui/src/i18n.tsx": "1af61229bcbcfd0d236c638f674f64c051a00024",
+    "packages/mobile/ios/App/Screens/SettingsScreens.swift": "732e49040b41f0412ed4b9fa71846d1acf6eeda9"
+   }
+  },
+  "Dpro-at/Girru#452": {
+   "status": "ok",
+   "promptVersion": "brief-1.1.0",
+   "commitSha": "e2df7ffbf41efa44fa636db8ba61187a322c10d2",
+   "issueUpdatedAt": "2026-12-27T06:18:58Z",
+   "createdAt": "2027-01-01T02:00:47.577682Z",
+   "path": "Dpro-at__Girru/452.json",
+   "reason": null,
+   "attempts": 0,
+   "blobs": {
+    "scripts/i18n/agent-tasks.cjs": "e0ff1010f55e23fe0eb0cb41859e32489e0d9f13",
+    "scripts/i18n/check.cjs": "52fe2cfbb971e0752040881cb14f140b3da6b8ea"
+   }
+  },
+  "Dpro-at/Girru#451": {
+   "status": "ok",
+   "promptVersion": "brief-1.1.0",
+   "commitSha": "e2df7ffbf41efa44fa636db8ba61187a322c10d2",
+   "issueUpdatedAt": "2026-12-27T06:18:56Z",
+   "createdAt": "2027-01-01T02:00:52.458990Z",
+   "path": "Dpro-at__Girru/451.json",
+   "reason": null,
+   "attempts": 0,
+   "blobs": {
+    "packages/core-ui/scripts/i18n-check.cjs": "e4eb4f9df43f471cc05b10ccc8a0694075533ef6",
+    "scripts/i18n/check.cjs": "52fe2cfbb971e0752040881cb14f140b3da6b8ea",
+    "packages/core-ui/src/i18n.tsx": "1af61229bcbcfd0d236c638f674f64c051a00024"
+   }
+  },
+  "commons-app/apps-android-commons#7727": {
+   "status": "ok",
+   "promptVersion": "brief-1.1.0",
+   "commitSha": "50bc3c3c6bd8f4ea31d92b3eede603ea898c2a46",
+   "issueUpdatedAt": "2026-12-31T15:16:10Z",
+   "createdAt": "2027-01-01T02:00:55.929790Z",
+   "path": "commons-app__apps-android-commons/7727.json",
+   "reason": null,
+   "attempts": 0,
+   "blobs": {
+    "app/src/main/java/fr/free/nrw/commons/edit/EditActivity.kt": "baafb3b78ca3835f8b7899156c1f9fd12d3f1ac0",
+    "app/src/main/java/fr/free/nrw/commons/edit/BlurOverlayView.kt": "ab57c8424913a317874fb899e13d55834f481c7b",
+    "app/src/main/java/fr/free/nrw/commons/edit/CropOverlayView.kt": "d807120435b0722440835e6dda50f39d7f8fb2d2",
+    "app/src/main/java/fr/free/nrw/commons/edit/EditViewModel.kt": "43ee204cdd3cce7228341884dfb37aa2e301c2a0"
+   }
+  },
+  "commons-app/apps-android-commons#778": {
+   "status": "ok",
+   "promptVersion": "brief-1.1.0",
+   "commitSha": "50bc3c3c6bd8f4ea31d92b3eede603ea898c2a46",
+   "issueUpdatedAt": "2025-10-08T14:11:36Z",
+   "createdAt": "2027-01-01T02:01:23.924018Z",
+   "path": "commons-app__apps-android-commons/778.json",
+   "reason": null,
+   "attempts": 0,
+   "blobs": {
+    "app/src/main/java/fr/free/nrw/commons/CommonsApplication.kt": "c4a10243fb36a07b8b064b3bea3bf2777f0c3ac3"
+   }
+  },
+  "commons-app/apps-android-commons#4895": {
+   "status": "ok",
+   "promptVersion": "brief-1.1.0",
+   "commitSha": "50bc3c3c6bd8f4ea31d92b3eede603ea898c2a46",
+   "issueUpdatedAt": "2025-10-08T14:11:09Z",
+   "createdAt": "2027-01-01T02:01:58.816080Z",
+   "path": "commons-app__apps-android-commons/4895.json",
+   "reason": null,
+   "attempts": 0,
+   "blobs": {
+    "app/src/main/java/fr/free/nrw/commons/media/MediaDetailCategories.kt": "133dc707cf80cb220eaa6dbfcd5ac9d5dc574e82",
+    "app/src/main/java/fr/free/nrw/commons/upload/depicts/DepictsPresenter.kt": "15d4667eefb92d1291582983006cfea5d191a53f"
+   }
+  },
+  "msoedov/agentic_security#749": {
+   "status": "ok",
+   "promptVersion": "brief-1.1.0",
+   "commitSha": "692a581a8620f63eaaac4d6b70f829cbfde84478",
+   "issueUpdatedAt": "2026-12-26T12:44:17Z",
+   "createdAt": "2027-01-01T02:02:46.336920Z",
+   "path": "msoedov__agentic_security/749.json",
+   "reason": null,
+   "attempts": 0,
+   "blobs": {
+    "agentic_security/toolkit/catalog.py": "20a56a30cb9db5550302cbf6fe49a0fdce6ff918",
+    "agentic_security/toolkit/scans.py": "c50fa92bdf6e45cceb7a57e8dc76737ee6935c65"
+   }
+  },
+  "msoedov/agentic_security#748": {
+   "status": "ok",
+   "promptVersion": "brief-1.1.0",
+   "commitSha": "692a581a8620f63eaaac4d6b70f829cbfde84478",
+   "issueUpdatedAt": "2026-12-26T12:44:15Z",
+   "createdAt": "2027-01-01T02:03:29.653781Z",
+   "path": "msoedov__agentic_security/748.json",
+   "reason": null,
+   "attempts": 0,
+   "blobs": {
+    "agentic_security_harness/evals/targets.py": "fba70db49641951054bff534f64c64bdff1647c0",
+    "agentic_security_harness/evals/record_baselines.py": "bc454c4f7907dc0ac207dc374f3092ac6145d13a"
+   }
+  },
+  "msoedov/agentic_security#442": {
+   "status": "ok",
+   "promptVersion": "brief-1.1.0",
+   "commitSha": "692a581a8620f63eaaac4d6b70f829cbfde84478",
+   "issueUpdatedAt": "2026-12-26T07:57:59Z",
+   "createdAt": "2027-01-01T02:03:30.897146Z",
+   "path": "msoedov__agentic_security/442.json",
+   "reason": null,
+   "attempts": 0,
+   "blobs": {
+    "agentic_security/safe_mode.py": "a52365a9f21b80b41d48fbbfdbe22b9a3df3bce9",
+    "agentic_security/__main__.py": "ff9c32f6db878cdc95fc9d6878129025ea6151d8"
+   }
+  },
+  "awslabs/cli-agent-orchestrator#1494": {
+   "status": "ok",
+   "promptVersion": "brief-1.1.0",
+   "commitSha": "c7371287195ed5d15a34cc9b6cc5a59cd23193ca",
+   "issueUpdatedAt": "2026-12-29T12:43:02Z",
+   "createdAt": "2027-01-01T02:04:27.466864Z",
+   "path": "awslabs__cli-agent-orchestrator/1494.json",
+   "reason": null,
+   "attempts": 0,
+   "blobs": {
+    "src/cli_agent_orchestrator/services/inbox_service.py": "7482b7bfe2b961dac8518062c875559264b6d4f6",
+    "src/cli_agent_orchestrator/providers/claude_code.py": "89936a98501bcf51b2191d208f8bbc139b73157a",
+    "src/cli_agent_orchestrator/providers/kiro_cli.py": "c1109b35d03cb0db58773a939dbd8cdd588387b0",
+    "src/cli_agent_orchestrator/providers/codex.py": "5afd5309c6dfdeb39f7a7977a79d45bc63971826"
+   }
+  },
+  "awslabs/cli-agent-orchestrator#643": {
+   "status": "failed",
+   "promptVersion": "brief-1.1.0",
+   "commitSha": "c7371287195ed5d15a34cc9b6cc5a59cd23193ca",
+   "issueUpdatedAt": "2026-12-27T19:08:05Z",
+   "createdAt": "2027-01-01T02:05:26.610362Z",
+   "path": null,
+   "reason": "invalid: line 170 is past the end of docusaurus/docusaurus.config.ts",
+   "attempts": 1,
+   "blobs": {}
+  },
+  "awslabs/cli-agent-orchestrator#722": {
+   "status": "ok",
+   "promptVersion": "brief-1.1.0",
+   "commitSha": "c7371287195ed5d15a34cc9b6cc5a59cd23193ca",
+   "issueUpdatedAt": "2026-12-22T03:49:40Z",
+   "createdAt": "2027-01-01T02:06:18.477919Z",
+   "path": "awslabs__cli-agent-orchestrator/722.json",
+   "reason": null,
+   "attempts": 0,
+   "blobs": {
+    "src/cli_agent_orchestrator/services/settings_service.py": "b82f46cea7f91b06e39a74e99a64c15754e74fcd",
+    "src/cli_agent_orchestrator/services/vault/config.py": "0dfeed38cd7eed320aacb332effae45592e645f4"
+   }
   }
  },
  "keyword": {
@@ -1575,22 +1745,22 @@
   },
   "dry-python/returns#257": {
    "path": "keyword/dry-python__returns/257.json",
-   "commitSha": "5f99b5c6e2ddb26ec5198edf6328fa274e9851bb",
-   "createdAt": "2026-12-28T18:29:13.388530Z",
+   "commitSha": "02804bc7197019016e783ebc0dd77a0c2cb26612",
+   "createdAt": "2027-01-01T02:06:19.068338Z",
    "blobs": {
     "returns/contrib/mypy/_features/partial.py": "958be2ac5c616de1c656627c0bd41e6f1a356663",
-    "returns/curry.py": "19bc877541fde3595f1eac39a5c98335b47ce5d5",
-    "returns/primitives/hkt.py": "8a502f0e0de6a7813737a975d63f4f9933f0b35b"
+    "returns/primitives/hkt.py": "8a502f0e0de6a7813737a975d63f4f9933f0b35b",
+    "returns/curry.py": "3c30bb3834457d368a5998be325a2f5281e9f776"
    }
   },
   "dry-python/returns#1049": {
    "path": "keyword/dry-python__returns/1049.json",
-   "commitSha": "5f99b5c6e2ddb26ec5198edf6328fa274e9851bb",
-   "createdAt": "2026-12-28T18:29:13.477494Z",
+   "commitSha": "02804bc7197019016e783ebc0dd77a0c2cb26612",
+   "createdAt": "2027-01-01T02:06:19.135460Z",
    "blobs": {
     "docs/conf.py": "017034ccd41c8320af7286ade596d2139c1afb10",
     "returns/contrib/hypothesis/laws.py": "382e3402169f7cb3732b6be0cd623bdedab21674",
-    "returns/curry.py": "19bc877541fde3595f1eac39a5c98335b47ce5d5"
+    "returns/curry.py": "3c30bb3834457d368a5998be325a2f5281e9f776"
    }
   },
   "meshery/meshery#6330": {
@@ -1685,12 +1855,12 @@
   },
   "meshery/meshery#11869": {
    "path": "keyword/meshery__meshery/11869.json",
-   "commitSha": "597222f555c6e69a83babf2ad43790f84c736084",
-   "createdAt": "2026-12-30T17:49:17.332702Z",
+   "commitSha": "b4fca0e7e09e74e4306e370e2bbbcee3453ff2b4",
+   "createdAt": "2027-01-01T02:06:20.674160Z",
    "blobs": {
     "ui/pages/extensions.tsx": "d00691ad6c72348d2caf3ca12d80141465c70f62",
     "server/handlers/error.go": "daf995b331962e65c8f04bf16da879a5c65fb960",
-    "server/models/k8s_context.go": "3c3b9ea8c9f9c4d5c2c994b56f00310449193ba3"
+    "server/models/providers.go": "7340c2a86ce48748f19b88fd95fed9ed091b2f9b"
    }
   },
   "meshery/meshery#12111": {
@@ -1755,12 +1925,12 @@
   },
   "meshery/meshery#12831": {
    "path": "keyword/meshery__meshery/12831.json",
-   "commitSha": "8f37d522f12a295644bbb99ddef899a22aaa187d",
-   "createdAt": "2026-12-31T17:08:03.502055Z",
+   "commitSha": "b4fca0e7e09e74e4306e370e2bbbcee3453ff2b4",
+   "createdAt": "2027-01-01T02:06:21.886547Z",
    "blobs": {
     "ui/components/layout/Navigator/Navigator.tsx": "5d2dda0fefaf60ae62de8b023baa15550c888084",
     "server/handlers/policy_relationship_handler.go": "5188b7f47eace93371625468f6ac81df5862bfdc",
-    "ui/components/layout/Navigator/NavigatorExtension.tsx": "39bb55e703ca00f111211f08ccddf10057b5c444"
+    "ui/components/layout/Navigator/NavigatorExtension.tsx": "ad928ac7544ef17f0a733b732f8b2b7fb9c54406"
    }
   },
   "meshery/meshery#13378": {
@@ -2003,26 +2173,6 @@
     "app/src/main/java/fr/free/nrw/commons/contributions/MainActivity.kt": "b4765c49684458e43f463944b3df612d025ebb82"
    }
   },
-  "commons-app/apps-android-commons#778": {
-   "path": "keyword/commons-app__apps-android-commons/778.json",
-   "commitSha": "25535afa79944c017450b7abadb8258cad0745d4",
-   "createdAt": "2026-12-31T07:10:33.799849Z",
-   "blobs": {
-    "app/src/main/java/fr/free/nrw/commons/media/zoomControllers/zoomable/DefaultZoomableController.kt": "296d93d1cced62df22fc97abaf0f865c8bc91f7f",
-    "app/src/main/java/fr/free/nrw/commons/nearby/presenter/NearbyPlaceDetailsLoader.kt": "ecfb137eb5f976381459ff45f9f3f5e5f540cf8f",
-    "app/src/main/java/fr/free/nrw/commons/utils/ImageUtils.kt": "891bde0f1f1e1e1ffab6027f96324343f60d779f"
-   }
-  },
-  "commons-app/apps-android-commons#4895": {
-   "path": "keyword/commons-app__apps-android-commons/4895.json",
-   "commitSha": "6fd6c61479ab2245f0b1be74d5e2a82ab43c9252",
-   "createdAt": "2026-12-30T17:49:26.331096Z",
-   "blobs": {
-    "app/src/main/java/fr/free/nrw/commons/upload/depicts/DepictsPresenter.kt": "15d4667eefb92d1291582983006cfea5d191a53f",
-    "app/src/main/java/fr/free/nrw/commons/upload/depicts/DepictsFragment.kt": "6f790ccb82056043952b5b7a2e69714638332b46",
-    "app/src/main/java/fr/free/nrw/commons/utils/MotionPhotoUtils.kt": "822c18b178b98acf33aba50f3b764fc9f463df82"
-   }
-  },
   "commons-app/apps-android-commons#2671": {
    "path": "keyword/commons-app__apps-android-commons/2671.json",
    "commitSha": "f3ed4c11e9ca6c783922df5018cd7b24d1bb11b2",
@@ -2033,42 +2183,22 @@
     "app/src/main/java/fr/free/nrw/commons/actions/PageEditInterface.kt": "4d12b43e19f364edbffe1bbc3e2b59041cb09894"
    }
   },
-  "Dpro-at/Girru#452": {
-   "path": "keyword/Dpro-at__Girru/452.json",
-   "commitSha": "b3cb13ea1991e3a842ee847e6de7ea7547a1097b",
-   "createdAt": "2026-12-30T22:51:36.312608Z",
-   "blobs": {
-    "packages/mcp-server/src/tools.ts": "1732f7c8f2daf503697d49f12159a3e460af4976",
-    "scripts/i18n/agent-tasks.cjs": "e0ff1010f55e23fe0eb0cb41859e32489e0d9f13",
-    "scripts/i18n/check.cjs": "52fe2cfbb971e0752040881cb14f140b3da6b8ea"
-   }
-  },
-  "Dpro-at/Girru#451": {
-   "path": "keyword/Dpro-at__Girru/451.json",
-   "commitSha": "b3cb13ea1991e3a842ee847e6de7ea7547a1097b",
-   "createdAt": "2026-12-30T22:51:38.559696Z",
-   "blobs": {
-    "packages/mcp-server/src/tools.ts": "1732f7c8f2daf503697d49f12159a3e460af4976",
-    "scripts/i18n/agent-tasks.cjs": "e0ff1010f55e23fe0eb0cb41859e32489e0d9f13",
-    "scripts/i18n/check.cjs": "52fe2cfbb971e0752040881cb14f140b3da6b8ea"
-   }
-  },
   "Dpro-at/Girru#450": {
    "path": "keyword/Dpro-at__Girru/450.json",
-   "commitSha": "b3cb13ea1991e3a842ee847e6de7ea7547a1097b",
-   "createdAt": "2026-12-30T22:51:40.814213Z",
+   "commitSha": "e2df7ffbf41efa44fa636db8ba61187a322c10d2",
+   "createdAt": "2027-01-01T02:06:25.072677Z",
    "blobs": {
-    "packages/mcp-server/src/tools.ts": "1732f7c8f2daf503697d49f12159a3e460af4976",
+    "packages/mcp-server/src/tools.ts": "56d15b615eb2e3733e4c2ac7638a04df8b176321",
     "scripts/i18n/agent-tasks.cjs": "e0ff1010f55e23fe0eb0cb41859e32489e0d9f13",
-    "packages/core-ui/src/AppSettings.tsx": "6c01a158abad67a011559e19e4ea6e38064c819c"
+    "packages/core-ui/src/AppSettings.tsx": "6791405d3820fcdd5015eb8cc13a6c5ca7628b87"
    }
   },
   "Dpro-at/Girru#457": {
    "path": "keyword/Dpro-at__Girru/457.json",
-   "commitSha": "b3cb13ea1991e3a842ee847e6de7ea7547a1097b",
-   "createdAt": "2026-12-30T22:51:43.052874Z",
+   "commitSha": "e2df7ffbf41efa44fa636db8ba61187a322c10d2",
+   "createdAt": "2027-01-01T02:06:27.801516Z",
    "blobs": {
-    "packages/mcp-server/src/tools.ts": "1732f7c8f2daf503697d49f12159a3e460af4976",
+    "packages/mcp-server/src/tools.ts": "56d15b615eb2e3733e4c2ac7638a04df8b176321",
     "scripts/i18n/agent-tasks.cjs": "e0ff1010f55e23fe0eb0cb41859e32489e0d9f13",
     "scripts/i18n/check.cjs": "52fe2cfbb971e0752040881cb14f140b3da6b8ea"
    }
@@ -2085,10 +2215,10 @@
   },
   "Dpro-at/Girru#456": {
    "path": "keyword/Dpro-at__Girru/456.json",
-   "commitSha": "b3cb13ea1991e3a842ee847e6de7ea7547a1097b",
-   "createdAt": "2026-12-30T22:51:47.534749Z",
+   "commitSha": "e2df7ffbf41efa44fa636db8ba61187a322c10d2",
+   "createdAt": "2027-01-01T02:06:30.540281Z",
    "blobs": {
-    "packages/mcp-server/src/tools.ts": "1732f7c8f2daf503697d49f12159a3e460af4976",
+    "packages/mcp-server/src/tools.ts": "56d15b615eb2e3733e4c2ac7638a04df8b176321",
     "scripts/i18n/agent-tasks.cjs": "e0ff1010f55e23fe0eb0cb41859e32489e0d9f13",
     "scripts/i18n/check.cjs": "52fe2cfbb971e0752040881cb14f140b3da6b8ea"
    }
@@ -2103,16 +2233,6 @@
     "scripts/i18n/check.cjs": "52fe2cfbb971e0752040881cb14f140b3da6b8ea"
    }
   },
-  "Dpro-at/Girru#322": {
-   "path": "keyword/Dpro-at__Girru/322.json",
-   "commitSha": "b3cb13ea1991e3a842ee847e6de7ea7547a1097b",
-   "createdAt": "2026-12-30T22:51:51.992157Z",
-   "blobs": {
-    "packages/core-ui/scripts/i18n-check.cjs": "e4eb4f9df43f471cc05b10ccc8a0694075533ef6",
-    "packages/core-ui/src/i18n.tsx": "1af61229bcbcfd0d236c638f674f64c051a00024",
-    "packages/mcp-server/src/tools.ts": "1732f7c8f2daf503697d49f12159a3e460af4976"
-   }
-  },
   "Dpro-at/Girru#331": {
    "path": "keyword/Dpro-at__Girru/331.json",
    "commitSha": "9b162c09d253a2737ad054449c02a6b1460505d9",
@@ -2125,12 +2245,12 @@
   },
   "Dpro-at/Girru#315": {
    "path": "keyword/Dpro-at__Girru/315.json",
-   "commitSha": "b3cb13ea1991e3a842ee847e6de7ea7547a1097b",
-   "createdAt": "2026-12-30T22:51:54.216895Z",
+   "commitSha": "e2df7ffbf41efa44fa636db8ba61187a322c10d2",
+   "createdAt": "2027-01-01T02:06:33.430594Z",
    "blobs": {
     "packages/core-ui/scripts/i18n-check.cjs": "e4eb4f9df43f471cc05b10ccc8a0694075533ef6",
     "packages/core-ui/src/i18n.tsx": "1af61229bcbcfd0d236c638f674f64c051a00024",
-    "packages/mcp-server/src/tools.ts": "1732f7c8f2daf503697d49f12159a3e460af4976"
+    "packages/mcp-server/src/tools.ts": "56d15b615eb2e3733e4c2ac7638a04df8b176321"
    }
   },
   "Dpro-at/Girru#310": {
@@ -2145,12 +2265,12 @@
   },
   "Dpro-at/Girru#317": {
    "path": "keyword/Dpro-at__Girru/317.json",
-   "commitSha": "b3cb13ea1991e3a842ee847e6de7ea7547a1097b",
-   "createdAt": "2026-12-30T22:51:56.466244Z",
+   "commitSha": "e2df7ffbf41efa44fa636db8ba61187a322c10d2",
+   "createdAt": "2027-01-01T02:06:36.286358Z",
    "blobs": {
     "packages/core-ui/scripts/i18n-check.cjs": "e4eb4f9df43f471cc05b10ccc8a0694075533ef6",
     "packages/core-ui/src/i18n.tsx": "1af61229bcbcfd0d236c638f674f64c051a00024",
-    "packages/mcp-server/src/tools.ts": "1732f7c8f2daf503697d49f12159a3e460af4976"
+    "packages/mcp-server/src/tools.ts": "56d15b615eb2e3733e4c2ac7638a04df8b176321"
    }
   },
   "Dpro-at/Girru#307": {
@@ -2185,12 +2305,12 @@
   },
   "Dpro-at/Girru#323": {
    "path": "keyword/Dpro-at__Girru/323.json",
-   "commitSha": "b3cb13ea1991e3a842ee847e6de7ea7547a1097b",
-   "createdAt": "2026-12-30T22:51:58.676354Z",
+   "commitSha": "e2df7ffbf41efa44fa636db8ba61187a322c10d2",
+   "createdAt": "2027-01-01T02:06:39.116943Z",
    "blobs": {
     "packages/core-ui/scripts/i18n-check.cjs": "e4eb4f9df43f471cc05b10ccc8a0694075533ef6",
     "packages/core-ui/src/i18n.tsx": "1af61229bcbcfd0d236c638f674f64c051a00024",
-    "packages/mcp-server/src/tools.ts": "1732f7c8f2daf503697d49f12159a3e460af4976"
+    "packages/mcp-server/src/tools.ts": "56d15b615eb2e3733e4c2ac7638a04df8b176321"
    }
   },
   "Dpro-at/Girru#330": {
@@ -2225,22 +2345,22 @@
   },
   "Dpro-at/Girru#316": {
    "path": "keyword/Dpro-at__Girru/316.json",
-   "commitSha": "b3cb13ea1991e3a842ee847e6de7ea7547a1097b",
-   "createdAt": "2026-12-30T22:52:00.899074Z",
+   "commitSha": "e2df7ffbf41efa44fa636db8ba61187a322c10d2",
+   "createdAt": "2027-01-01T02:06:41.955580Z",
    "blobs": {
     "packages/core-ui/scripts/i18n-check.cjs": "e4eb4f9df43f471cc05b10ccc8a0694075533ef6",
     "packages/core-ui/src/i18n.tsx": "1af61229bcbcfd0d236c638f674f64c051a00024",
-    "packages/mcp-server/src/tools.ts": "1732f7c8f2daf503697d49f12159a3e460af4976"
+    "packages/mcp-server/src/tools.ts": "56d15b615eb2e3733e4c2ac7638a04df8b176321"
    }
   },
   "Dpro-at/Girru#314": {
    "path": "keyword/Dpro-at__Girru/314.json",
-   "commitSha": "b3cb13ea1991e3a842ee847e6de7ea7547a1097b",
-   "createdAt": "2026-12-30T22:52:03.098760Z",
+   "commitSha": "e2df7ffbf41efa44fa636db8ba61187a322c10d2",
+   "createdAt": "2027-01-01T02:06:44.828785Z",
    "blobs": {
     "packages/core-ui/scripts/i18n-check.cjs": "e4eb4f9df43f471cc05b10ccc8a0694075533ef6",
     "packages/core-ui/src/i18n.tsx": "1af61229bcbcfd0d236c638f674f64c051a00024",
-    "packages/mcp-server/src/tools.ts": "1732f7c8f2daf503697d49f12159a3e460af4976"
+    "packages/mcp-server/src/tools.ts": "56d15b615eb2e3733e4c2ac7638a04df8b176321"
    }
   },
   "Dpro-at/Girru#312": {
@@ -2265,11 +2385,11 @@
   },
   "Dpro-at/Girru#299": {
    "path": "keyword/Dpro-at__Girru/299.json",
-   "commitSha": "edfcfd40cc4547e6cb665831db2c77641459b461",
-   "createdAt": "2026-12-31T07:10:33.298664Z",
+   "commitSha": "e2df7ffbf41efa44fa636db8ba61187a322c10d2",
+   "createdAt": "2027-01-01T02:06:47.692585Z",
    "blobs": {
-    "packages/mcp-server/src/tools.ts": "1732f7c8f2daf503697d49f12159a3e460af4976",
-    "packages/backend/src/api/routes/chat-conversations.ts": "7babf4387f667a07778b95c198109753d5df7d31",
+    "packages/mcp-server/src/tools.ts": "56d15b615eb2e3733e4c2ac7638a04df8b176321",
+    "packages/backend/src/api/routes/chat-conversations.ts": "74adb0072f75bca3ebb2e9558bf9472f842e1a07",
     "scripts/i18n/find-hardcoded.cjs": "8ca9dd236f797305b141017041242f80d8340e24"
    }
   },
@@ -2313,26 +2433,6 @@
     "agentic_security/routes/agent.py": "40a9ebd8962403128fac920bcb3d20654d4b539a"
    }
   },
-  "msoedov/agentic_security#749": {
-   "path": "keyword/msoedov__agentic_security/749.json",
-   "commitSha": "1720ce50fd1d2a6eaacaa77c4b3b0c4c6ec30eb0",
-   "createdAt": "2026-12-29T13:21:52.589083Z",
-   "blobs": {
-    "agentic_security/routes/agent.py": "40a9ebd8962403128fac920bcb3d20654d4b539a",
-    "agentic_security_harness/evals/record_baselines.py": "bc454c4f7907dc0ac207dc374f3092ac6145d13a",
-    "agentic_security/toolkit/catalog.py": "20a56a30cb9db5550302cbf6fe49a0fdce6ff918"
-   }
-  },
-  "msoedov/agentic_security#748": {
-   "path": "keyword/msoedov__agentic_security/748.json",
-   "commitSha": "1720ce50fd1d2a6eaacaa77c4b3b0c4c6ec30eb0",
-   "createdAt": "2026-12-29T13:21:52.636650Z",
-   "blobs": {
-    "agentic_security/routes/agent.py": "40a9ebd8962403128fac920bcb3d20654d4b539a",
-    "agentic_security_harness/evals/record_baselines.py": "bc454c4f7907dc0ac207dc374f3092ac6145d13a",
-    "agentic_security/toolkit/catalog.py": "20a56a30cb9db5550302cbf6fe49a0fdce6ff918"
-   }
-  },
   "msoedov/agentic_security#745": {
    "path": "keyword/msoedov__agentic_security/745.json",
    "commitSha": "9906894e333e14ef221971237df0f899aa1fb741",
@@ -2361,16 +2461,6 @@
     "agentic_security/poisoned_resource/datasets.py": "0bf228dc727677704ba17064a167bff0556ed3be",
     "agentic_security/poisoned_resource/routes.py": "439c6e4b63875bc78bf6380c02b22e7cf5ea9277",
     "agentic_security/poisoned_resource/pages.py": "71ffcc4ec4ee1c018d6f624ecaed28934a3513c8"
-   }
-  },
-  "msoedov/agentic_security#442": {
-   "path": "keyword/msoedov__agentic_security/442.json",
-   "commitSha": "692a581a8620f63eaaac4d6b70f829cbfde84478",
-   "createdAt": "2026-12-31T17:08:09.718033Z",
-   "blobs": {
-    "agentic_security/__main__.py": "ff9c32f6db878cdc95fc9d6878129025ea6151d8",
-    "agentic_security/safe_mode.py": "a52365a9f21b80b41d48fbbfdbe22b9a3df3bce9",
-    "agentic_security/toolkit/catalog.py": "20a56a30cb9db5550302cbf6fe49a0fdce6ff918"
    }
   },
   "msoedov/agentic_security#692": {
@@ -2623,33 +2713,13 @@
     "src/cli_agent_orchestrator/providers/antigravity_cli.py": "a8b69969788747164fe1b50d8ee2e466be657b21"
    }
   },
-  "awslabs/cli-agent-orchestrator#722": {
-   "path": "keyword/awslabs__cli-agent-orchestrator/722.json",
-   "commitSha": "bfd0cd6385e354726496d9da06f05fad6a0b9993",
-   "createdAt": "2026-12-31T07:10:40.245389Z",
-   "blobs": {
-    "tui/src/server.rs": "15ad6cecdf5cd76d19d903b13859c2dada0bc90b",
-    "src/cli_agent_orchestrator/constants.py": "ac705cd0412f094b1dc8c782116dab00836a0cb5",
-    "src/cli_agent_orchestrator/cli/commands/memory.py": "512a3aa8dc4c5a3a6d44dacf458f20e249735c91"
-   }
-  },
-  "awslabs/cli-agent-orchestrator#1494": {
-   "path": "keyword/awslabs__cli-agent-orchestrator/1494.json",
-   "commitSha": "bfd0cd6385e354726496d9da06f05fad6a0b9993",
-   "createdAt": "2026-12-31T07:10:38.594610Z",
-   "blobs": {
-    "src/cli_agent_orchestrator/constants.py": "ac705cd0412f094b1dc8c782116dab00836a0cb5",
-    "src/cli_agent_orchestrator/providers/base.py": "d41cc606ff5936460c5e9d51b2a72ab03875d340",
-    "src/cli_agent_orchestrator/services/inbox_service.py": "f71e458a52eeaa2048fd60fa10db980a5a1809eb"
-   }
-  },
   "awslabs/cli-agent-orchestrator#1261": {
    "path": "keyword/awslabs__cli-agent-orchestrator/1261.json",
-   "commitSha": "bfd0cd6385e354726496d9da06f05fad6a0b9993",
-   "createdAt": "2026-12-31T07:10:41.090855Z",
+   "commitSha": "c7371287195ed5d15a34cc9b6cc5a59cd23193ca",
+   "createdAt": "2027-01-01T02:06:49.322201Z",
    "blobs": {
     "src/cli_agent_orchestrator/utils/orchestration.py": "ad4abec0b1e84363ab381a44d668a70b718a6ebc",
-    "src/cli_agent_orchestrator/providers/claude_code.py": "22c19bf208b6b1f18e5a51595d2cbff9fc2ca6d0",
+    "src/cli_agent_orchestrator/providers/claude_code.py": "89936a98501bcf51b2191d208f8bbc139b73157a",
     "src/cli_agent_orchestrator/services/agent_step.py": "f4683ae804a9ce76bdd502f4302517f98a8dcfa9"
    }
   },
@@ -2805,12 +2875,12 @@
   },
   "study8677/repobrain#278": {
    "path": "keyword/study8677__repobrain/278.json",
-   "commitSha": "a504f8164f699c5dff0ff8347d5922be324165e0",
-   "createdAt": "2026-12-31T17:08:11.301159Z",
+   "commitSha": "590fc7d9334b0d023e7a3ff282ee4153ef6eba11",
+   "createdAt": "2027-01-01T02:06:50.295065Z",
    "blobs": {
-    "cli/src/rb_cli/cli.py": "7ff9c83162d8ca454a8135e58b316de15d3f4205",
-    "engine/repobrain_engine/hub/agents.py": "f5c3cdca6daf6860e792988ec1e73ade8ec774c4",
-    "benchmarks/living-rules/run_benchmark.py": "30909412ab1fc1b8e33baa156897bf0ffe6b2135"
+    "cli/src/rb_cli/cli.py": "7336eb39234d6acedf9e9e0f6f134b515d5ef52f",
+    "engine/repobrain_engine/config.py": "ef0dbcc610f998fe78a707e437dbed1b6191fcf4",
+    "engine/repobrain_engine/hub/agents.py": "0ae18f7a246455be3308b4d903ae80afbfd6bf28"
    }
   },
   "study8677/repobrain#460": {
@@ -2825,12 +2895,12 @@
   },
   "study8677/repobrain#467": {
    "path": "keyword/study8677__repobrain/467.json",
-   "commitSha": "a504f8164f699c5dff0ff8347d5922be324165e0",
-   "createdAt": "2026-12-31T17:08:11.475447Z",
+   "commitSha": "590fc7d9334b0d023e7a3ff282ee4153ef6eba11",
+   "createdAt": "2027-01-01T02:06:50.492142Z",
    "blobs": {
-    "engine/repobrain_engine/hub/mcp_server.py": "f07cb0b305632bbfe429b6b546a5c367e79dfd2a",
-    "engine/repobrain_engine/hub/failure_signals.py": "4ef53d2e15fa68b7355fb79b714faf2de5fea311",
-    "engine/repobrain_engine/hub/context_index.py": "1c0de394c17247588a0b803289889eb8306b01c3"
+    "engine/repobrain_engine/hub/mcp_server.py": "aa43e59d0f1ae6d9666bee7c0fbb14fd0c646e3c",
+    "engine/repobrain_engine/hub/context_index.py": "639d8c6bdf4ac83f509fd5107a4f687dbe653c31",
+    "engine/repobrain_engine/hub/failure_signals.py": "a5825f625b787cdf3f14143971957428cb547ae3"
    }
   },
   "study8677/repobrain#456": {
@@ -2885,12 +2955,12 @@
   },
   "study8677/repobrain#129": {
    "path": "keyword/study8677__repobrain/129.json",
-   "commitSha": "a504f8164f699c5dff0ff8347d5922be324165e0",
-   "createdAt": "2026-12-31T17:08:11.658053Z",
+   "commitSha": "590fc7d9334b0d023e7a3ff282ee4153ef6eba11",
+   "createdAt": "2027-01-01T02:06:50.696642Z",
    "blobs": {
-    "engine/repobrain_engine/hub/module_grouping.py": "5ed44de68e6b602abcae8eb294e25d3c2305b69d",
-    "cli/src/rb_cli/cli.py": "7ff9c83162d8ca454a8135e58b316de15d3f4205",
-    "engine/repobrain_engine/hub/agents.py": "f5c3cdca6daf6860e792988ec1e73ade8ec774c4"
+    "engine/repobrain_engine/hub/module_grouping.py": "4602f3a09794a5d037bbb05cc1fefce0b31f2f64",
+    "cli/src/rb_cli/cli.py": "7336eb39234d6acedf9e9e0f6f134b515d5ef52f",
+    "engine/repobrain_engine/hub/agents.py": "0ae18f7a246455be3308b4d903ae80afbfd6bf28"
    }
   },
   "wxt-dev/wxt#2888": {
@@ -4053,16 +4123,6 @@
     "packages/beacon-node/src/api/impl/config/index.ts": "42226e75def2afa4893e3caf2858c67708f1092a"
    }
   },
-  "lingdojo/kana-dojo#36529": {
-   "path": "keyword/lingdojo__kana-dojo/36529.json",
-   "commitSha": "8accf07a8171b1c6a79384d36d8f2b8114a6b87a",
-   "createdAt": "2026-12-28T19:44:12.073355Z",
-   "blobs": {
-    "features/Academy/data/hiraganaBlogPost.ts": "e99859112854444f35395a0ad64ac91ae81d9a63",
-    "shared/utils/about.ts": "e2994b3bf6743fecb3918cb3cd8b7ee3dc758408",
-    "app/[locale]/anki-converter/page.tsx": "1afb6c45dc6951442d14b1772071f361bb7aecac"
-   }
-  },
   "lingdojo/kana-dojo#36427": {
    "path": "keyword/lingdojo__kana-dojo/36427.json",
    "commitSha": "8accf07a8171b1c6a79384d36d8f2b8114a6b87a",
@@ -4445,10 +4505,10 @@
   },
   "optiland/optiland#1127": {
    "path": "keyword/optiland__optiland/1127.json",
-   "commitSha": "abe961b050f15e53c437f5cced618d380ee91b08",
-   "createdAt": "2026-12-30T22:52:13.079148Z",
+   "commitSha": "09eafd76078a27953c4496887d319c5e0f8ae9f6",
+   "createdAt": "2027-01-01T02:06:56.880272Z",
    "blobs": {
-    "optiland/environment/thermal.py": "a0b24802a0aa058dfdd6353d404450888f344193",
+    "optiland/environment/thermal.py": "91cd571db551d4f31ffc3b2839f972f7c0fe20db",
     "optiland/materials/material_file.py": "4fa1face6db77e222d684f7a1ba2d152ca6ac16c",
     "optiland_gui/help/registry.py": "5817cbe4ca5e5ece88c1c7e6b35f15c74c4add49"
    }
@@ -4505,11 +4565,11 @@
   },
   "lance-format/lance#2682": {
    "path": "keyword/lance-format__lance/2682.json",
-   "commitSha": "7a96f0f7591783ac60957ca93cc1cf768a86d59f",
-   "createdAt": "2026-12-31T17:10:19.046312Z",
+   "commitSha": "fc0af29a0f14af297cc4fd37e3e21b7067137a4c",
+   "createdAt": "2027-01-01T02:07:38.517151Z",
    "blobs": {
-    "rust/lance/src/io/exec/filtered_read/stream.rs": "ec15067368c5a71bf3a4b75580116393df1b5d6f",
-    "rust/lance-index/src/scalar.rs": "1074453f6da69d9f1d8f6645f40a36801c68d043",
+    "rust/lance/src/io/exec/filtered_read/stream.rs": "567c49ab2acb04da6f2da82aa0c0cda232272b14",
+    "rust/lance-index/src/scalar.rs": "0c5829673db1c0a0f5c6ddf53d3fd731a33fafd6",
     "rust/lance-index-core/src/scalar.rs": "a392816e3bc55893788de4735145af0edd048c22"
    }
   },
@@ -4525,12 +4585,12 @@
   },
   "lance-format/lance#1980": {
    "path": "keyword/lance-format__lance/1980.json",
-   "commitSha": "7a96f0f7591783ac60957ca93cc1cf768a86d59f",
-   "createdAt": "2026-12-31T17:10:23.809994Z",
+   "commitSha": "fc0af29a0f14af297cc4fd37e3e21b7067137a4c",
+   "createdAt": "2027-01-01T02:07:43.505000Z",
    "blobs": {
     "python/python/lance/_dataset/optimize.py": "91cbff199e11bb7b45f1ee0d8eae671976f0f028",
     "python/python/lance/fragment.py": "4452dbb74284a751192821f17a3946abc2ba5e54",
-    "rust/lance/src/io/exec/filtered_read/options.rs": "9d5c66f30cb208bc71efcac52f9e90121c9e591d"
+    "rust/lance/src/dataset/write/merge_insert.rs": "dfaa39cf681d88c6474aed608309acfb68dcfba8"
    }
   },
   "lance-format/lance#984": {
@@ -5045,10 +5105,10 @@
   },
   "LearningCircuit/local-deep-research#1504": {
    "path": "keyword/LearningCircuit__local-deep-research/1504.json",
-   "commitSha": "5dd219ff2c576d0c64990548d90475ecbdff2b2a",
-   "createdAt": "2026-12-28T19:48:11.076662Z",
+   "commitSha": "ad8a2c4c16b4ba286823230dec5cffd4d7cd8764",
+   "createdAt": "2027-01-01T02:07:06.477898Z",
    "blobs": {
-    "src/local_deep_research/error_handling/report_generator.py": "62f7b8a92ac1f2dad15f47a26b98cbfbacf36e3b",
+    "src/local_deep_research/error_handling/report_generator.py": "deddc0a7cad0946535c65b9025be4cd3d587889d",
     "src/local_deep_research/web/services/pdf_service.py": "e9f973c749f9cfe35341346990ead609ef47ca96",
     "src/local_deep_research/web/services/socketio_asgi.py": "d9f49fd037abf6aabc15bcf6ac9fa39e0c740b35"
    }
@@ -5135,22 +5195,22 @@
   },
   "LearningCircuit/local-deep-research#10908": {
    "path": "keyword/LearningCircuit__local-deep-research/10908.json",
-   "commitSha": "61a3a9a6727f8dbacef7e6a4743a0032cf8f04b6",
-   "createdAt": "2026-12-29T03:46:08.440568Z",
+   "commitSha": "ad8a2c4c16b4ba286823230dec5cffd4d7cd8764",
+   "createdAt": "2027-01-01T02:07:08.260781Z",
    "blobs": {
     "src/local_deep_research/web_search_engines/engines/search_engine_openfda.py": "9291d509fb7a76feecda0ad05812b1ebd4ba3073",
     ".pre-commit-hooks/check-email-domains.py": "06aca4999881184547072e456bba58c81868dca5",
-    "src/local_deep_research/utilities/search_utilities.py": "49380fc697b30381657172a0154f2bf31f0f4d97"
+    "src/local_deep_research/web_search_engines/engines/search_engine_pubmed.py": "87e2bfaeb4a3e57602833811cf3c54a7f812348d"
    }
   },
   "LearningCircuit/local-deep-research#6636": {
    "path": "keyword/LearningCircuit__local-deep-research/6636.json",
-   "commitSha": "61a3a9a6727f8dbacef7e6a4743a0032cf8f04b6",
-   "createdAt": "2026-12-29T03:46:09.778571Z",
+   "commitSha": "ad8a2c4c16b4ba286823230dec5cffd4d7cd8764",
+   "createdAt": "2027-01-01T02:07:10.022286Z",
    "blobs": {
     "src/local_deep_research/database/sqlcipher_utils.py": "bdd135701be88b3e18ba1543464b6b1f5096bd43",
-    "src/local_deep_research/web/routers/notes.py": "8819483474c82ed2658d52508476b7d4399f3ba2",
-    "src/local_deep_research/web/routers/auth.py": "116c3319593c79b1bd4cfaf59592dbb0bdd80d28"
+    "src/local_deep_research/web/routers/auth.py": "e3bca2c591b8f4be95f6632b03aefa126842e965",
+    "src/local_deep_research/web/routers/notes.py": "8819483474c82ed2658d52508476b7d4399f3ba2"
    }
   },
   "LearningCircuit/local-deep-research#5705": {
@@ -5205,31 +5265,31 @@
   },
   "LearningCircuit/local-deep-research#4961": {
    "path": "keyword/LearningCircuit__local-deep-research/4961.json",
-   "commitSha": "5dd219ff2c576d0c64990548d90475ecbdff2b2a",
-   "createdAt": "2026-12-28T19:48:36.612820Z",
+   "commitSha": "ad8a2c4c16b4ba286823230dec5cffd4d7cd8764",
+   "createdAt": "2027-01-01T02:07:11.840414Z",
    "blobs": {
-    "src/local_deep_research/web/static/js/services/ui.js": "641a30aa463c3a24cbd7de3151ffe54b1ac86b15",
+    "src/local_deep_research/web/static/js/services/ui.js": "33b15b2136e0507f1341f36a5c89a1dec8578faf",
     "src/local_deep_research/web/static/js/components/citation_excerpts.js": "fa7609a80f5dd85cc7f10dcfbaea4c883d1e52b6",
-    "src/local_deep_research/web/static/js/pages/notes.js": "1d7858cd0e38e89d5957ff36482a477981035a60"
+    "src/local_deep_research/web/static/js/pages/notes.js": "cdd30224af5e0daf0662424bc34dc81d1b5c9c04"
    }
   },
   "LearningCircuit/local-deep-research#1495": {
    "path": "keyword/LearningCircuit__local-deep-research/1495.json",
-   "commitSha": "8107b5d7d9dee110f2da67146810c1d5b5610875",
-   "createdAt": "2026-12-30T17:50:03.372631Z",
+   "commitSha": "ad8a2c4c16b4ba286823230dec5cffd4d7cd8764",
+   "createdAt": "2027-01-01T02:07:13.621986Z",
    "blobs": {
-    "src/local_deep_research/error_handling/report_generator.py": "62f7b8a92ac1f2dad15f47a26b98cbfbacf36e3b",
-    "src/local_deep_research/research_library/notes/services/note_ai_service.py": "c6e1954db46ba95a97d3e67e712437c38955c9b8",
+    "src/local_deep_research/error_handling/report_generator.py": "deddc0a7cad0946535c65b9025be4cd3d587889d",
+    "src/local_deep_research/research_library/notes/services/note_ai_service.py": "b8a82f7c2cde8b11f35300152fe22299f00ab5e7",
     "src/local_deep_research/steering/service.py": "1d4bce6bf5076cebca258e0dc82f5fb52ca466fa"
    }
   },
   "LearningCircuit/local-deep-research#540": {
    "path": "keyword/LearningCircuit__local-deep-research/540.json",
-   "commitSha": "61a3a9a6727f8dbacef7e6a4743a0032cf8f04b6",
-   "createdAt": "2026-12-29T03:46:15.001558Z",
+   "commitSha": "ad8a2c4c16b4ba286823230dec5cffd4d7cd8764",
+   "createdAt": "2027-01-01T02:07:15.374644Z",
    "blobs": {
-    "src/local_deep_research/error_handling/report_generator.py": "62f7b8a92ac1f2dad15f47a26b98cbfbacf36e3b",
-    "src/local_deep_research/constants.py": "512201cdb0c10530894ee64d881282d946442a43",
+    "src/local_deep_research/error_handling/report_generator.py": "deddc0a7cad0946535c65b9025be4cd3d587889d",
+    "src/local_deep_research/constants.py": "d3d988c29169676642701a1640f753bbc156a901",
     "scripts/ci/check_fork_ci.py": "fdf1864eb5535cbdd14465b182014bda961e8c76"
    }
   },
@@ -5255,10 +5315,10 @@
   },
   "visjs/vis-network#505": {
    "path": "keyword/visjs__vis-network/505.json",
-   "commitSha": "e64d5ef758fe64216592b30e61d19c00654e19a4",
-   "createdAt": "2026-12-31T17:10:24.863861Z",
+   "commitSha": "16e0f38b5d7ae90d45730522bc3fb143450bf2ba",
+   "createdAt": "2027-01-01T02:07:44.307631Z",
    "blobs": {
-    "lib/network/dotparser.js": "1ddf74a6859345d5c05e04d290d5bf260cdd6b94",
+    "lib/network/dotparser.js": "3aa8d9a96f157bbb520a0217fedf0ced31c00971",
     "lib/network/modules/components/Node.js": "9d946dc3f856dd485a794bd4fa8c4ec2a2afc29f",
     "lib/network/options.ts": "1b6c63a98910fc7ebafdf647f7153dc4b7b49afa"
    }
@@ -5305,10 +5365,10 @@
   },
   "visjs/vis-network#135": {
    "path": "keyword/visjs__vis-network/135.json",
-   "commitSha": "a6f4db43f08b9f6c8193b0d10c60824969fa6264",
-   "createdAt": "2026-12-28T19:48:41.644767Z",
+   "commitSha": "16e0f38b5d7ae90d45730522bc3fb143450bf2ba",
+   "createdAt": "2027-01-01T02:07:44.402043Z",
    "blobs": {
-    "oxlint.config.ts": "dea1cf0abdc7bf63f79b55e6c7603e308ce71629",
+    "oxlint.config.ts": "455a68363ec1f7babd0f1307673ab8ef822d23a7",
     "rollup.config.js": "17cd47c3f0c23f92068d896d82cfe5461a8d0db3",
     "scripts/examples-index/screenshot-script.js": "bcdfb8ea85293a48b0d9023c98250760365ece09"
    }
@@ -5335,12 +5395,12 @@
   },
   "visjs/vis-network#56": {
    "path": "keyword/visjs__vis-network/56.json",
-   "commitSha": "e64d5ef758fe64216592b30e61d19c00654e19a4",
-   "createdAt": "2026-12-31T17:10:24.973385Z",
+   "commitSha": "16e0f38b5d7ae90d45730522bc3fb143450bf2ba",
+   "createdAt": "2027-01-01T02:07:44.511216Z",
    "blobs": {
     "common-docs-files/js/tipuesearch.config.js": "16074be06e66887cff050546cb4e6684d9f356f7",
     "lib/network/modules/CanvasRenderer.js": "bc5979d68b932fdf64215004f53fe514e466ef60",
-    "lib/network/dotparser.js": "1ddf74a6859345d5c05e04d290d5bf260cdd6b94"
+    "lib/network/dotparser.js": "3aa8d9a96f157bbb520a0217fedf0ced31c00971"
    }
   },
   "visjs/vis-network#713": {
@@ -5355,20 +5415,20 @@
   },
   "visjs/vis-network#640": {
    "path": "keyword/visjs__vis-network/640.json",
-   "commitSha": "e64d5ef758fe64216592b30e61d19c00654e19a4",
-   "createdAt": "2026-12-31T17:10:25.077984Z",
+   "commitSha": "16e0f38b5d7ae90d45730522bc3fb143450bf2ba",
+   "createdAt": "2027-01-01T02:07:44.622198Z",
    "blobs": {
     "lib/network/modules/components/shared/LabelSplitter.js": "ee2fef115569e2252e1f05d368283e24c783a8e1",
-    "lib/network/dotparser.js": "1ddf74a6859345d5c05e04d290d5bf260cdd6b94",
+    "lib/network/dotparser.js": "3aa8d9a96f157bbb520a0217fedf0ced31c00971",
     "lib/network/typedefs.js": "409306ee18ed082528fabbe0e94adaaceb7c531d"
    }
   },
   "visjs/vis-network#630": {
    "path": "keyword/visjs__vis-network/630.json",
-   "commitSha": "e64d5ef758fe64216592b30e61d19c00654e19a4",
-   "createdAt": "2026-12-31T17:10:25.184148Z",
+   "commitSha": "16e0f38b5d7ae90d45730522bc3fb143450bf2ba",
+   "createdAt": "2027-01-01T02:07:44.730883Z",
    "blobs": {
-    "lib/network/dotparser.js": "1ddf74a6859345d5c05e04d290d5bf260cdd6b94",
+    "lib/network/dotparser.js": "3aa8d9a96f157bbb520a0217fedf0ced31c00971",
     "lib/network/modules/Groups.js": "96de375467bb7502002c2603376346eb0ab1de18",
     "lib/network/shapes.ts": "191b65accff5b6dda48fdae1c02e41720adb841d"
    }
@@ -5445,12 +5505,12 @@
   },
   "visjs/vis-network#107": {
    "path": "keyword/visjs__vis-network/107.json",
-   "commitSha": "e64d5ef758fe64216592b30e61d19c00654e19a4",
-   "createdAt": "2026-12-31T17:10:25.285476Z",
+   "commitSha": "16e0f38b5d7ae90d45730522bc3fb143450bf2ba",
+   "createdAt": "2027-01-01T02:07:44.837296Z",
    "blobs": {
     "lib/network/CachedImage.js": "7f7d52f35a0021ad1142ba73dbb833e2c4d0ead0",
     "common-docs-files/js/ie10-viewport-bug-workaround.js": "7f53b614584cadb28aa9fc31f4aa89d5ddc9f622",
-    "lib/network/dotparser.js": "1ddf74a6859345d5c05e04d290d5bf260cdd6b94"
+    "lib/network/dotparser.js": "3aa8d9a96f157bbb520a0217fedf0ced31c00971"
    }
   },
   "visjs/vis-network#46": {
@@ -5481,16 +5541,6 @@
     "packages/site/astro.config.mjs": "dde1727461f86392a365a433a8299177bf38e08b",
     "packages/site/src/constants/link.ts": "7a1b12c5fcb4631d5981fe8f9e170c745679c1b8",
     "playwright.config.ts": "c1ee7dd59e3f9e5aa649258cc0b3176638212ec6"
-   }
-  },
-  "antvis/G6#6828": {
-   "path": "keyword/antvis__G6/6828.json",
-   "commitSha": "6325e500a9dc321d5fb99bafcfe1454381d4d737",
-   "createdAt": "2026-12-28T19:48:44.909762Z",
-   "blobs": {
-    "playwright.config.ts": "c1ee7dd59e3f9e5aa649258cc0b3176638212ec6",
-    "packages/site/src/utils/IndentedWriter.ts": "e3afa01bbeb85341d92bdb755ff6b7826ad32f57",
-    "packages/cli/src/index.ts": "304fa7a6a90872949062afd813596e2ada9339e5"
    }
   },
   "antvis/G6#5016": {
@@ -6175,20 +6225,20 @@
   },
   "bazel-contrib/rules_python#2178": {
    "path": "keyword/bazel-contrib__rules_python/2178.json",
-   "commitSha": "397ed52befa783b5a7fe534f3071f611d078592b",
-   "createdAt": "2026-12-28T19:59:58.022799Z",
+   "commitSha": "6f272c931a0acd1d3a63233ad235b1e7eafc39d6",
+   "createdAt": "2027-01-01T02:07:16.431318Z",
    "blobs": {
     "gazelle/python/resolve.go": "2a1859bbf7b961db7cbf708681906b0bfae308fd",
     "gazelle/pythonconfig/pythonconfig.go": "9e92d8cc773b9d2642e99542aa877e717a29ff31",
-    "docs/conf.py": "96e25f2d7897e3745a48492fabb8444618cd7b0f"
+    "docs/conf.py": "ea6c7b1950ef79dcefc144eb0e587519bc4b4037"
    }
   },
   "bazel-contrib/rules_python#841": {
    "path": "keyword/bazel-contrib__rules_python/841.json",
-   "commitSha": "397ed52befa783b5a7fe534f3071f611d078592b",
-   "createdAt": "2026-12-28T19:59:58.223069Z",
+   "commitSha": "6f272c931a0acd1d3a63233ad235b1e7eafc39d6",
+   "createdAt": "2027-01-01T02:07:16.643215Z",
    "blobs": {
-    "tools/wheelmaker.py": "130592d8508a9b81aa8624aca99c3e55f6b9c5a2",
+    "tools/wheelmaker.py": "8fd898b034f9cd831f5400fbf664d292b5cbfb9c",
     "sphinxdocs/sphinxdocs/src/sphinx_bzl/bzl.py": "58759a9f59a2fcdf79fdf61f0be07f9426b304e3",
     "python/private/pypi/whl_installer/wheel_installer.py": "aed2a8c8a6cb3d3d20ae19b30cf4b51834f3f67d"
    }
@@ -6215,80 +6265,80 @@
   },
   "bazel-contrib/rules_python#3916": {
    "path": "keyword/bazel-contrib__rules_python/3916.json",
-   "commitSha": "397ed52befa783b5a7fe534f3071f611d078592b",
-   "createdAt": "2026-12-28T19:59:58.805480Z",
+   "commitSha": "6f272c931a0acd1d3a63233ad235b1e7eafc39d6",
+   "createdAt": "2027-01-01T02:07:16.839861Z",
    "blobs": {
-    "docs/conf.py": "96e25f2d7897e3745a48492fabb8444618cd7b0f",
+    "docs/conf.py": "ea6c7b1950ef79dcefc144eb0e587519bc4b4037",
     "python/private/pypi/whl_installer/wheel_installer.py": "aed2a8c8a6cb3d3d20ae19b30cf4b51834f3f67d",
     "python/private/pypi/dependency_resolver/dependency_resolver.py": "2278ff9f56a5cdf9f1b5390165b4123dc7310ad2"
    }
   },
   "bazel-contrib/rules_python#3633": {
    "path": "keyword/bazel-contrib__rules_python/3633.json",
-   "commitSha": "c63860a08e5cdbe94e24c23ac70b8976ba1abc61",
-   "createdAt": "2026-12-29T03:46:47.736753Z",
+   "commitSha": "6f272c931a0acd1d3a63233ad235b1e7eafc39d6",
+   "createdAt": "2027-01-01T02:07:17.057400Z",
    "blobs": {
     "python/private/stage2_bootstrap_template.py": "f253319d5ff57daefa5188f928b590a4bdb83797",
-    "dev/buildkite/verify_release_artifacts.py": "b702105e4add64c176059e7717184ccc7beca7d7",
-    ".bazelci/run_sequential.py": "b0f3d4ef1b1298c2b661c83878f4b522d595afdc"
+    ".bazelci/run_sequential.py": "b0f3d4ef1b1298c2b661c83878f4b522d595afdc",
+    "dev/buildkite/setup_python.py": "64fbee98ac57ddb1697d3fb1307dd45ef9674c53"
    }
   },
   "bazel-contrib/rules_python#2978": {
    "path": "keyword/bazel-contrib__rules_python/2978.json",
-   "commitSha": "397ed52befa783b5a7fe534f3071f611d078592b",
-   "createdAt": "2026-12-28T19:59:59.180975Z",
+   "commitSha": "6f272c931a0acd1d3a63233ad235b1e7eafc39d6",
+   "createdAt": "2027-01-01T02:07:17.253811Z",
    "blobs": {
+    "dev/update_deps/update_pip_deps.py": "37c25b350d34e671a703df88983aaefffac61c13",
     "python/private/pypi/dependency_resolver/dependency_resolver.py": "2278ff9f56a5cdf9f1b5390165b4123dc7310ad2",
-    "dev/update_deps/update_pip_deps.py": "5be363160f25d9519b6910df2e76ed3bee607295",
     "python/private/pypi/whl_installer/wheel_installer.py": "aed2a8c8a6cb3d3d20ae19b30cf4b51834f3f67d"
    }
   },
   "bazel-contrib/rules_python#3123": {
    "path": "keyword/bazel-contrib__rules_python/3123.json",
-   "commitSha": "c63860a08e5cdbe94e24c23ac70b8976ba1abc61",
-   "createdAt": "2026-12-29T03:46:47.884894Z",
+   "commitSha": "6f272c931a0acd1d3a63233ad235b1e7eafc39d6",
+   "createdAt": "2027-01-01T02:07:17.463467Z",
    "blobs": {
     "python/private/get_local_runtime_info.py": "678e687b96eaef49472a8fbf1708551a2f95b663",
     "dev/buildkite/setup_python.py": "64fbee98ac57ddb1697d3fb1307dd45ef9674c53",
-    "docs/conf.py": "96e25f2d7897e3745a48492fabb8444618cd7b0f"
+    "python/private/zipapp/zip_main_template.py": "b0bca55c3f7d95dd9279ccb48afdf418812e93e9"
    }
   },
   "bazel-contrib/rules_python#2923": {
    "path": "keyword/bazel-contrib__rules_python/2923.json",
-   "commitSha": "397ed52befa783b5a7fe534f3071f611d078592b",
-   "createdAt": "2026-12-28T19:59:59.560396Z",
+   "commitSha": "6f272c931a0acd1d3a63233ad235b1e7eafc39d6",
+   "createdAt": "2027-01-01T02:07:17.678963Z",
    "blobs": {
     "crates/wheelmaker/src/lib.rs": "a3a397c3c1ba1f0625dbb300adb664c98d348617",
-    "tools/wheelmaker.py": "130592d8508a9b81aa8624aca99c3e55f6b9c5a2",
+    "tools/wheelmaker.py": "8fd898b034f9cd831f5400fbf664d292b5cbfb9c",
     "gazelle/python/resolve.go": "2a1859bbf7b961db7cbf708681906b0bfae308fd"
    }
   },
   "bazel-contrib/rules_python#3012": {
    "path": "keyword/bazel-contrib__rules_python/3012.json",
-   "commitSha": "397ed52befa783b5a7fe534f3071f611d078592b",
-   "createdAt": "2026-12-28T19:59:59.750502Z",
+   "commitSha": "6f272c931a0acd1d3a63233ad235b1e7eafc39d6",
+   "createdAt": "2027-01-01T02:07:17.886941Z",
    "blobs": {
     "python/private/stage2_bootstrap_template.py": "f253319d5ff57daefa5188f928b590a4bdb83797",
     "python/private/zipapp/zip_main_template.py": "b0bca55c3f7d95dd9279ccb48afdf418812e93e9",
-    "docs/conf.py": "96e25f2d7897e3745a48492fabb8444618cd7b0f"
+    "python/private/get_local_runtime_info.py": "678e687b96eaef49472a8fbf1708551a2f95b663"
    }
   },
   "bazel-contrib/rules_python#2980": {
    "path": "keyword/bazel-contrib__rules_python/2980.json",
-   "commitSha": "397ed52befa783b5a7fe534f3071f611d078592b",
-   "createdAt": "2026-12-28T19:59:59.935163Z",
+   "commitSha": "6f272c931a0acd1d3a63233ad235b1e7eafc39d6",
+   "createdAt": "2027-01-01T02:07:18.094775Z",
    "blobs": {
-    "docs/conf.py": "96e25f2d7897e3745a48492fabb8444618cd7b0f",
+    "docs/conf.py": "ea6c7b1950ef79dcefc144eb0e587519bc4b4037",
     "python/private/site_init_template.py": "368ebc14e5d03f36a553d1249422e1130a1a3fb6",
     "python/private/zipapp/zip_main_template.py": "b0bca55c3f7d95dd9279ccb48afdf418812e93e9"
    }
   },
   "bazel-contrib/rules_python#1971": {
    "path": "keyword/bazel-contrib__rules_python/1971.json",
-   "commitSha": "397ed52befa783b5a7fe534f3071f611d078592b",
-   "createdAt": "2026-12-28T20:00:00.113932Z",
+   "commitSha": "6f272c931a0acd1d3a63233ad235b1e7eafc39d6",
+   "createdAt": "2027-01-01T02:07:18.303742Z",
    "blobs": {
-    "docs/conf.py": "96e25f2d7897e3745a48492fabb8444618cd7b0f",
+    "docs/conf.py": "ea6c7b1950ef79dcefc144eb0e587519bc4b4037",
     "gazelle/manifest/manifest.go": "c5cd8a7d6962e35d2303c88a0f204fedaabccf80",
     "python/private/pypi/whl_installer/wheel_installer.py": "aed2a8c8a6cb3d3d20ae19b30cf4b51834f3f67d"
    }
@@ -6355,20 +6405,20 @@
   },
   "bazel-contrib/rules_python#2543": {
    "path": "keyword/bazel-contrib__rules_python/2543.json",
-   "commitSha": "397ed52befa783b5a7fe534f3071f611d078592b",
-   "createdAt": "2026-12-28T20:00:01.462231Z",
+   "commitSha": "6f272c931a0acd1d3a63233ad235b1e7eafc39d6",
+   "createdAt": "2027-01-01T02:07:18.539017Z",
    "blobs": {
     "gazelle/python/resolve.go": "2a1859bbf7b961db7cbf708681906b0bfae308fd",
-    "docs/conf.py": "96e25f2d7897e3745a48492fabb8444618cd7b0f",
+    "docs/conf.py": "ea6c7b1950ef79dcefc144eb0e587519bc4b4037",
     ".agents/plugins/pr-queue/sidecars/pr_queue/server.py": "a1eacf83c6bd1bd38631087b17e968ef9b1b0ed5"
    }
   },
   "bazel-contrib/rules_python#2255": {
    "path": "keyword/bazel-contrib__rules_python/2255.json",
-   "commitSha": "397ed52befa783b5a7fe534f3071f611d078592b",
-   "createdAt": "2026-12-28T20:00:01.653165Z",
+   "commitSha": "6f272c931a0acd1d3a63233ad235b1e7eafc39d6",
+   "createdAt": "2027-01-01T02:07:18.758499Z",
    "blobs": {
-    "docs/conf.py": "96e25f2d7897e3745a48492fabb8444618cd7b0f",
+    "docs/conf.py": "ea6c7b1950ef79dcefc144eb0e587519bc4b4037",
     "python/private/pypi/whl_installer/wheel_installer.py": "aed2a8c8a6cb3d3d20ae19b30cf4b51834f3f67d",
     "sphinxdocs/sphinxdocs/src/sphinx_bzl/bzl.py": "58759a9f59a2fcdf79fdf61f0be07f9426b304e3"
    }
@@ -6395,22 +6445,22 @@
   },
   "bazel-contrib/rules_python#1938": {
    "path": "keyword/bazel-contrib__rules_python/1938.json",
-   "commitSha": "397ed52befa783b5a7fe534f3071f611d078592b",
-   "createdAt": "2026-12-28T20:00:02.227746Z",
+   "commitSha": "6f272c931a0acd1d3a63233ad235b1e7eafc39d6",
+   "createdAt": "2027-01-01T02:07:18.974558Z",
    "blobs": {
-    "docs/conf.py": "96e25f2d7897e3745a48492fabb8444618cd7b0f",
+    "docs/conf.py": "ea6c7b1950ef79dcefc144eb0e587519bc4b4037",
     "python/private/stage2_bootstrap_template.py": "f253319d5ff57daefa5188f928b590a4bdb83797",
     "python/private/py_console_script_gen.py": "7dff36af32f90f1fc68a9f9df1efb8624d49acd5"
    }
   },
   "bazel-contrib/rules_python#1901": {
    "path": "keyword/bazel-contrib__rules_python/1901.json",
-   "commitSha": "04139d7cafb4cd35a912aa6e450a81cd5b0bd569",
-   "createdAt": "2026-12-29T13:23:41.391540Z",
+   "commitSha": "6f272c931a0acd1d3a63233ad235b1e7eafc39d6",
+   "createdAt": "2027-01-01T02:07:19.202902Z",
    "blobs": {
     "dev/release/gh.py": "6f5a1d7416d5523131805db0d0b0b49f51b1aec8",
     "python/private/stage2_bootstrap_template.py": "f253319d5ff57daefa5188f928b590a4bdb83797",
-    "sphinxdocs/sphinxdocs/private/proto_to_markdown.py": "0e26012592132dd006bc54e8ced6b6e7854460c4"
+    "sphinxdocs/sphinxdocs/private/proto_to_markdown.py": "6ecef9b842b2849692045684381e89bf2d7c83c0"
    }
   },
   "bazel-contrib/rules_python#2147": {
@@ -6425,11 +6475,11 @@
   },
   "bazel-contrib/rules_python#2144": {
    "path": "keyword/bazel-contrib__rules_python/2144.json",
-   "commitSha": "397ed52befa783b5a7fe534f3071f611d078592b",
-   "createdAt": "2026-12-28T20:00:02.838589Z",
+   "commitSha": "6f272c931a0acd1d3a63233ad235b1e7eafc39d6",
+   "createdAt": "2027-01-01T02:07:19.436439Z",
    "blobs": {
-    "sphinxdocs/sphinxdocs/private/proto_to_markdown.py": "0e26012592132dd006bc54e8ced6b6e7854460c4",
     "python/private/stage2_bootstrap_template.py": "f253319d5ff57daefa5188f928b590a4bdb83797",
+    "sphinxdocs/sphinxdocs/private/proto_to_markdown.py": "6ecef9b842b2849692045684381e89bf2d7c83c0",
     "sphinxdocs/sphinxdocs/src/sphinx_bzl/bzl.py": "58759a9f59a2fcdf79fdf61f0be07f9426b304e3"
    }
   },
@@ -6445,10 +6495,10 @@
   },
   "bazel-contrib/rules_python#2216": {
    "path": "keyword/bazel-contrib__rules_python/2216.json",
-   "commitSha": "397ed52befa783b5a7fe534f3071f611d078592b",
-   "createdAt": "2026-12-28T20:00:03.237596Z",
+   "commitSha": "6f272c931a0acd1d3a63233ad235b1e7eafc39d6",
+   "createdAt": "2027-01-01T02:07:19.655874Z",
    "blobs": {
-    "docs/conf.py": "96e25f2d7897e3745a48492fabb8444618cd7b0f",
+    "docs/conf.py": "ea6c7b1950ef79dcefc144eb0e587519bc4b4037",
     "python/private/stage2_bootstrap_template.py": "f253319d5ff57daefa5188f928b590a4bdb83797",
     "python/private/site_init_template.py": "368ebc14e5d03f36a553d1249422e1130a1a3fb6"
    }
@@ -6485,12 +6535,12 @@
   },
   "bazel-contrib/rules_python#1601": {
    "path": "keyword/bazel-contrib__rules_python/1601.json",
-   "commitSha": "397ed52befa783b5a7fe534f3071f611d078592b",
-   "createdAt": "2026-12-28T20:00:03.992600Z",
+   "commitSha": "6f272c931a0acd1d3a63233ad235b1e7eafc39d6",
+   "createdAt": "2027-01-01T02:07:19.852269Z",
    "blobs": {
     "python/private/py_test_main_validator.py": "a74bded3f69da1a7eb35500cc8833991ca975900",
     "python/private/get_local_runtime_info.py": "678e687b96eaef49472a8fbf1708551a2f95b663",
-    "docs/conf.py": "96e25f2d7897e3745a48492fabb8444618cd7b0f"
+    "docs/conf.py": "ea6c7b1950ef79dcefc144eb0e587519bc4b4037"
    }
   },
   "NervJS/taro#12205": {
@@ -6651,46 +6701,6 @@
     "app/[locale]/anki-converter/page.tsx": "1afb6c45dc6951442d14b1772071f361bb7aecac",
     "public/sw.js": "50debfca639b6ea25266c2ec81eb99d48dda7853",
     "next.config.ts": "a09b8f675d76d64464928e65757c061fc6f09992"
-   }
-  },
-  "lingdojo/kana-dojo#36555": {
-   "path": "keyword/lingdojo__kana-dojo/36555.json",
-   "commitSha": "96e4c4a0c124632db94113aa5cabca3ea782721e",
-   "createdAt": "2026-12-29T03:45:47.352370Z",
-   "blobs": {
-    "app/[locale]/anki-converter/page.tsx": "1afb6c45dc6951442d14b1772071f361bb7aecac",
-    "public/sw.js": "50debfca639b6ea25266c2ec81eb99d48dda7853",
-    "features/Academy/data/hiraganaBlogPost.ts": "e99859112854444f35395a0ad64ac91ae81d9a63"
-   }
-  },
-  "lingdojo/kana-dojo#36550": {
-   "path": "keyword/lingdojo__kana-dojo/36550.json",
-   "commitSha": "96e4c4a0c124632db94113aa5cabca3ea782721e",
-   "createdAt": "2026-12-29T03:45:47.647316Z",
-   "blobs": {
-    "app/[locale]/anki-converter/page.tsx": "1afb6c45dc6951442d14b1772071f361bb7aecac",
-    "public/sw.js": "50debfca639b6ea25266c2ec81eb99d48dda7853",
-    "features/Translator/components/SEOContent.tsx": "5b9d0afc4a82e09520fb33598722b6db69094e40"
-   }
-  },
-  "lingdojo/kana-dojo#36547": {
-   "path": "keyword/lingdojo__kana-dojo/36547.json",
-   "commitSha": "96e4c4a0c124632db94113aa5cabca3ea782721e",
-   "createdAt": "2026-12-29T03:45:47.941261Z",
-   "blobs": {
-    "features/Academy/data/hiraganaBlogPost.ts": "e99859112854444f35395a0ad64ac91ae81d9a63",
-    "app/[locale]/anki-converter/page.tsx": "1afb6c45dc6951442d14b1772071f361bb7aecac",
-    "public/sw.js": "50debfca639b6ea25266c2ec81eb99d48dda7853"
-   }
-  },
-  "lingdojo/kana-dojo#36542": {
-   "path": "keyword/lingdojo__kana-dojo/36542.json",
-   "commitSha": "96e4c4a0c124632db94113aa5cabca3ea782721e",
-   "createdAt": "2026-12-29T03:45:48.233824Z",
-   "blobs": {
-    "app/[locale]/anki-converter/page.tsx": "1afb6c45dc6951442d14b1772071f361bb7aecac",
-    "public/sw.js": "50debfca639b6ea25266c2ec81eb99d48dda7853",
-    "app/api/trivia/route.ts": "e958d17a1e89f81bf6d45b8cd79029268a808eb6"
    }
   },
   "elastic/kibana#179513": {
@@ -7845,12 +7855,12 @@
   },
   "invoke-ai/InvokeAI#4208": {
    "path": "keyword/invoke-ai__InvokeAI/4208.json",
-   "commitSha": "c7e2a9b804c7a93989c35bb5d55450a55b26a8d8",
-   "createdAt": "2026-12-31T07:11:11.767404Z",
+   "commitSha": "b584e54ff0a02481a4deb062524791c28c01b67b",
+   "createdAt": "2027-01-01T02:07:28.441142Z",
    "blobs": {
     "invokeai/backend/stable_diffusion/diffusers_pipeline.py": "681e873b963138565eac0adf6bdfa91bd735557a",
     "invokeai/app/services/shared/sqlite_migrator/migrations/migration_2026_07_10_create_system_prompts.py": "e16a8efe1f46367733d6f4548e5dd932605989e5",
-    "invokeai/app/services/config/config_default.py": "d242523d9a60572bc3aaa34ccef62f18884a5267"
+    "invokeai/app/services/config/config_default.py": "672cb3e64cbf234f0b0fa34a415511b7f10dce9b"
    }
   },
   "invoke-ai/InvokeAI#5606": {
@@ -9865,11 +9875,11 @@
   },
   "hub4j/github-api#789": {
    "path": "keyword/hub4j__github-api/789.json",
-   "commitSha": "3239c9371fcc55c3d670a6e19cdbe44fe8dc8faf",
-   "createdAt": "2026-12-29T22:58:37.952704Z",
+   "commitSha": "d2aa9d7d14e2ccba8442a73be332e2b6eca591b3",
+   "createdAt": "2027-01-01T02:07:48.059197Z",
    "blobs": {
     "src/main/java/org/kohsuke/github/GitHub.java": "c27368a407e755b61f855471a7196ec2e2ec1187",
-    "src/main/java/org/kohsuke/github/GitHubClient.java": "02264215fcdc6c467dbd4bd05dadc465858f4c9a",
+    "src/main/java/org/kohsuke/github/GitHubClient.java": "03976adeb1a226b33ff0455bc6c2ec30e0c0fe92",
     "src/main/java/org/kohsuke/github/extras/HttpClientGitHubConnector.java": "d7969f98136bbef467f71cccbc09234bd0cfb2a3"
    }
   },
@@ -9885,12 +9895,12 @@
   },
   "hub4j/github-api#807": {
    "path": "keyword/hub4j__github-api/807.json",
-   "commitSha": "3239c9371fcc55c3d670a6e19cdbe44fe8dc8faf",
-   "createdAt": "2026-12-29T22:58:38.194345Z",
+   "commitSha": "d2aa9d7d14e2ccba8442a73be332e2b6eca591b3",
+   "createdAt": "2027-01-01T02:07:48.215190Z",
    "blobs": {
     "src/main/java/org/kohsuke/github/GitHubBuilder.java": "6d4c279c3198bf0024784c20bb83e555f18295e5",
     "src/main/java/org/kohsuke/github/GitHub.java": "c27368a407e755b61f855471a7196ec2e2ec1187",
-    "src/main/java/org/kohsuke/github/GitHubClient.java": "02264215fcdc6c467dbd4bd05dadc465858f4c9a"
+    "src/main/java/org/kohsuke/github/GitHubClient.java": "03976adeb1a226b33ff0455bc6c2ec30e0c0fe92"
    }
   },
   "hub4j/github-api#748": {
@@ -11995,32 +12005,32 @@
   },
   "yihong0618/bilingual_book_maker#369": {
    "path": "keyword/yihong0618__bilingual_book_maker/369.json",
-   "commitSha": "d5bc8e8fe1df5e6ae4135891ff4c11ca611d7e72",
-   "createdAt": "2026-12-30T07:19:37.146838Z",
+   "commitSha": "2dd1d59e46bb4b01d9c1a313ff3d0095f384b128",
+   "createdAt": "2027-01-01T02:07:45.796507Z",
    "blobs": {
     "tools/docs_to_wiki.py": "5b694469ba166aaadf487b7c925538940cf0f0df",
-    "docs/img/src/convert_legacy.py": "95f0c81f6d62654ca930d1a67c978a40464d9331",
-    "book_maker/pipeline/epub_export.py": "ace2fb93327ec2b11d36a7d2d2816f6ba95a343a"
+    "book_maker/pipeline/messages.py": "f99f406fa111e0cb1846f62b385e2e4a2788ac3d",
+    "docs/img/src/convert_legacy.py": "95f0c81f6d62654ca930d1a67c978a40464d9331"
    }
   },
   "yihong0618/bilingual_book_maker#292": {
    "path": "keyword/yihong0618__bilingual_book_maker/292.json",
-   "commitSha": "d5bc8e8fe1df5e6ae4135891ff4c11ca611d7e72",
-   "createdAt": "2026-12-30T07:19:37.319210Z",
+   "commitSha": "2dd1d59e46bb4b01d9c1a313ff3d0095f384b128",
+   "createdAt": "2027-01-01T02:07:46.062060Z",
    "blobs": {
-    "book_maker/translator/codex_translator.py": "4a50dca5dc30d8e74c47d8abb1e43f587fb488f6",
-    "book_maker/cli.py": "9378d9b0d1692a6a6670cdf700a123475745f9b9",
-    "book_maker/loader/plan.py": "f3b1bd2286ad12fd574d6deb60af93bedbe109ad"
+    "book_maker/translator/codex_translator.py": "e033471bc33c82a60e11816a3d737ae230820149",
+    "book_maker/cli.py": "631747c527c2224db4bc45c45ed6547153f92d9b",
+    "book_maker/loader/plan.py": "139338590d37c552928a062aa65a221b2bb8d88e"
    }
   },
   "yihong0618/bilingual_book_maker#283": {
    "path": "keyword/yihong0618__bilingual_book_maker/283.json",
-   "commitSha": "d5bc8e8fe1df5e6ae4135891ff4c11ca611d7e72",
-   "createdAt": "2026-12-30T07:19:37.464240Z",
+   "commitSha": "2dd1d59e46bb4b01d9c1a313ff3d0095f384b128",
+   "createdAt": "2027-01-01T02:07:46.296370Z",
    "blobs": {
-    "book_maker/utils.py": "22d907163723f63f2a6b5d9f4bce46191a8922e7",
-    "book_maker/translator/qwen_translator.py": "f21d3c369a3701a7e7602e942e9e7e6c3d4ddd5d",
-    "book_maker/legacy_cli.py": "cb066a41510fad5cf85c7a9444ef097ba3a7fdfc"
+    "book_maker/utils.py": "65ccbc70b68f7e333cb1d74424f03665ef02dc96",
+    "book_maker/translator/qwen_translator.py": "df915a2fb4c1e481672ae8a157f769d5ce298ba9",
+    "book_maker/endpoints.py": "4f40c9b0d3275f3814bf9edf5769e39c6ed7bbda"
    }
   },
   "antvis/X6#2246": {
@@ -12601,16 +12611,6 @@
     "src/local_deep_research/benchmarks/runners.py": "3c354c5ba412d3c1b5181635b0f42afcf9e0a8bf",
     "src/local_deep_research/api/benchmark_functions.py": "0caeda01b7dac2346559e0bbe6c902dc50674ec7",
     "src/local_deep_research/benchmarks/benchmark_functions.py": "1c7bc81c304541a8e104ceab2b9816be2136d079"
-   }
-  },
-  "LearningCircuit/local-deep-research#12455": {
-   "path": "keyword/LearningCircuit__local-deep-research/12455.json",
-   "commitSha": "8107b5d7d9dee110f2da67146810c1d5b5610875",
-   "createdAt": "2026-12-30T17:49:47.806350Z",
-   "blobs": {
-    "src/local_deep_research/utilities/pdf_stream_release.py": "161e0e55a38e0cce932decf0feef140c0763a1ae",
-    "src/local_deep_research/utilities/pdf_extraction_limits.py": "633d38df24d144c866f9504a027bdd886c4fcf7e",
-    "src/local_deep_research/research_library/downloaders/base.py": "68d9a5caa4a6bdf67aadd83d3c531ba018e1772c"
    }
   },
   "LearningCircuit/local-deep-research#12454": {
@@ -15493,26 +15493,6 @@
     "app/src/main/java/fr/free/nrw/commons/di/NetworkingModule.kt": "10143e4e9931ab3793dbc9ee3cc09a61794a08be"
    }
   },
-  "commons-app/apps-android-commons#7727": {
-   "path": "keyword/commons-app__apps-android-commons/7727.json",
-   "commitSha": "ddcfd112e30dd5db012a87d8fc8be613d8571ebb",
-   "createdAt": "2026-12-31T17:08:09.391234Z",
-   "blobs": {
-    "app/src/main/java/fr/free/nrw/commons/edit/EditActivity.kt": "baafb3b78ca3835f8b7899156c1f9fd12d3f1ac0",
-    "app/src/main/java/fr/free/nrw/commons/CommonsApplication.kt": "c4a10243fb36a07b8b064b3bea3bf2777f0c3ac3",
-    "app/build.gradle.kts": "5d5f4d4bc4e1a817a97b632f18308f64503d10e5"
-   }
-  },
-  "lingdojo/kana-dojo#36744": {
-   "path": "keyword/lingdojo__kana-dojo/36744.json",
-   "commitSha": "7cae6393971d9bb76b2f9fec181a19f1488508ac",
-   "createdAt": "2026-12-31T17:08:15.236478Z",
-   "blobs": {
-    "app/[locale]/anki-converter/page.tsx": "1afb6c45dc6951442d14b1772071f361bb7aecac",
-    "public/sw.js": "50debfca639b6ea25266c2ec81eb99d48dda7853",
-    "next.config.ts": "a09b8f675d76d64464928e65757c061fc6f09992"
-   }
-  },
   "lingdojo/kana-dojo#36742": {
    "path": "keyword/lingdojo__kana-dojo/36742.json",
    "commitSha": "7cae6393971d9bb76b2f9fec181a19f1488508ac",
@@ -16325,11 +16305,11 @@
   },
   "Automattic/harper#362": {
    "path": "keyword/Automattic__harper/362.json",
-   "commitSha": "d56b7e527fbcf68a7ac172cd10e89cd504c9d0e5",
-   "createdAt": "2026-12-31T17:12:12.163011Z",
+   "commitSha": "aef32b75a046bd7a08a8b65997ce88241e6d90c0",
+   "createdAt": "2027-01-01T02:07:51.593665Z",
    "blobs": {
     "packages/chrome-plugin/src/manifest.ts": "6b473e1a68da4b74ec24689d7b178ba7d4df3095",
-    "packages/chrome-plugin/src/contentScript/index.ts": "e16bd626fe93eda6a8ddf5312f593bc1f90a4f9e",
+    "packages/chrome-plugin/src/contentScript/index.ts": "e5fc89f58953954b8108d7cdf8819455046d92b1",
     "packages/chrome-plugin/playwright.config.ts": "65e90e639c8ec25a0b221825c479b4c9cf7dfcd6"
    }
   },
@@ -16395,10 +16375,10 @@
   },
   "Automattic/harper#2956": {
    "path": "keyword/Automattic__harper/2956.json",
-   "commitSha": "d56b7e527fbcf68a7ac172cd10e89cd504c9d0e5",
-   "createdAt": "2026-12-31T17:12:16.594468Z",
+   "commitSha": "aef32b75a046bd7a08a8b65997ce88241e6d90c0",
+   "createdAt": "2027-01-01T02:07:52.198247Z",
    "blobs": {
-    "harper-core/src/spell/rune/attribute_list.rs": "52879ba67b9a01b306fbf3d30521454168ed2f29",
+    "harper-core/src/spell/rune/attribute_list.rs": "d65a71e07d2614b72ccf880cf6fb3de419903a48",
     "harper-core/src/spell/mod.rs": "a9e64129627f9a5f1c93c9a6321ff8409df5032a",
     "harper-core/src/linting/spell_check.rs": "015d9a06187c0f8ca58976b6f679d9169c647275"
    }
@@ -16651,6 +16631,1336 @@
     "fastmath.py": "b46fd5e3700dac6b9480410886e746a1aa551d69",
     "stumpy/aamp_ostinato.py": "8030273bdc339459b24aec44270e33278ef7365f",
     "stumpy/ostinato.py": "901fdfc79ce06b43ec6c8b2cf3a0434680fd4083"
+   }
+  },
+  "lingdojo/kana-dojo#36776": {
+   "path": "keyword/lingdojo__kana-dojo/36776.json",
+   "commitSha": "b42ab9a93eab8d28fdbd5b8650c9891256518bcd",
+   "createdAt": "2027-01-01T02:06:59.369767Z",
+   "blobs": {
+    "app/[locale]/anki-converter/page.tsx": "1afb6c45dc6951442d14b1772071f361bb7aecac",
+    "public/sw.js": "50debfca639b6ea25266c2ec81eb99d48dda7853",
+    "features/Translator/components/SEOContent.tsx": "5b9d0afc4a82e09520fb33598722b6db69094e40"
+   }
+  },
+  "lingdojo/kana-dojo#36774": {
+   "path": "keyword/lingdojo__kana-dojo/36774.json",
+   "commitSha": "b42ab9a93eab8d28fdbd5b8650c9891256518bcd",
+   "createdAt": "2027-01-01T02:06:59.755303Z",
+   "blobs": {
+    "app/[locale]/anki-converter/page.tsx": "1afb6c45dc6951442d14b1772071f361bb7aecac",
+    "features/Academy/data/hiraganaBlogPost.ts": "e99859112854444f35395a0ad64ac91ae81d9a63",
+    "public/sw.js": "50debfca639b6ea25266c2ec81eb99d48dda7853"
+   }
+  },
+  "lingdojo/kana-dojo#36772": {
+   "path": "keyword/lingdojo__kana-dojo/36772.json",
+   "commitSha": "b42ab9a93eab8d28fdbd5b8650c9891256518bcd",
+   "createdAt": "2027-01-01T02:07:00.137498Z",
+   "blobs": {
+    "app/[locale]/anki-converter/page.tsx": "1afb6c45dc6951442d14b1772071f361bb7aecac",
+    "public/sw.js": "50debfca639b6ea25266c2ec81eb99d48dda7853",
+    "app/[locale]/credits/page.tsx": "f1d128655c8ca8ce8cdea433bfd05d1b24ce3da8"
+   }
+  },
+  "lingdojo/kana-dojo#36770": {
+   "path": "keyword/lingdojo__kana-dojo/36770.json",
+   "commitSha": "b42ab9a93eab8d28fdbd5b8650c9891256518bcd",
+   "createdAt": "2027-01-01T02:07:00.521182Z",
+   "blobs": {
+    "app/[locale]/anki-converter/page.tsx": "1afb6c45dc6951442d14b1772071f361bb7aecac",
+    "public/sw.js": "50debfca639b6ea25266c2ec81eb99d48dda7853",
+    "app/api/trivia/route.ts": "e958d17a1e89f81bf6d45b8cd79029268a808eb6"
+   }
+  },
+  "lingdojo/kana-dojo#36768": {
+   "path": "keyword/lingdojo__kana-dojo/36768.json",
+   "commitSha": "b42ab9a93eab8d28fdbd5b8650c9891256518bcd",
+   "createdAt": "2027-01-01T02:07:00.900084Z",
+   "blobs": {
+    "app/[locale]/anki-converter/page.tsx": "1afb6c45dc6951442d14b1772071f361bb7aecac",
+    "app/[locale]/translate/japanese-to-english/page.tsx": "09accaa4a0e5209dead82a969cc2903173f7963a",
+    "public/sw.js": "50debfca639b6ea25266c2ec81eb99d48dda7853"
+   }
+  },
+  "lingdojo/kana-dojo#36750": {
+   "path": "keyword/lingdojo__kana-dojo/36750.json",
+   "commitSha": "b42ab9a93eab8d28fdbd5b8650c9891256518bcd",
+   "createdAt": "2027-01-01T02:07:01.280377Z",
+   "blobs": {
+    "features/Academy/data/hiraganaBlogPost.ts": "e99859112854444f35395a0ad64ac91ae81d9a63",
+    "features/Translator/components/SEOContent.tsx": "5b9d0afc4a82e09520fb33598722b6db69094e40",
+    "app/[locale]/anki-converter/page.tsx": "1afb6c45dc6951442d14b1772071f361bb7aecac"
+   }
+  },
+  "microsoft/react-native-windows#11313": {
+   "path": "keyword/microsoft__react-native-windows/11313.json",
+   "commitSha": "2684f8d65b2e0c77102434d5313777f864181207",
+   "createdAt": "2027-01-01T02:07:56.443107Z",
+   "blobs": {
+    "vnext/src-win/Libraries/NativeComponent/BaseViewConfig.windows.js": "af7a812fa5c3401384aabbacc1ab3c9b7eb62fa7",
+    "packages/@office-iss/react-native-win32/src-win/Libraries/NativeComponent/BaseViewConfig.win32.js": "f8844bc0e83048fa49118d086c44079b47fdfc5f",
+    "packages/@react-native/tester/js/examples/Border/BorderExample.js": "e90d7a97574fca2d0eca3e302983d8cbf596286f"
+   }
+  },
+  "microsoft/react-native-windows#14634": {
+   "path": "keyword/microsoft__react-native-windows/14634.json",
+   "commitSha": "2684f8d65b2e0c77102434d5313777f864181207",
+   "createdAt": "2027-01-01T02:07:58.358518Z",
+   "blobs": {
+    "packages/@react-native-windows/cli/src/utils/msbuildtools.ts": "ffd65092f0336cf670182f093ea1b47599791ec2",
+    "packages/@react-native-windows/cli/src/commands/runWindows/runWindows.ts": "f7d8642cb63a8e15d8091b156f53538f3bed18e5",
+    "packages/react-native-windows-init/src/Cli.ts": "abf112f1182b10beecf7c2cf1518d49ceb8f45bf"
+   }
+  },
+  "microsoft/react-native-windows#13436": {
+   "path": "keyword/microsoft__react-native-windows/13436.json",
+   "commitSha": "2684f8d65b2e0c77102434d5313777f864181207",
+   "createdAt": "2027-01-01T02:08:00.244447Z",
+   "blobs": {
+    "packages/@rnw-scripts/warm-feed/src/specialModules/createReactNativeLibrary.ts": "c47f01b6af8c86c6f1f1dbe55b6a677a2ae18f83",
+    "packages/@react-native-windows/cli/src/commands/runWindows/runWindows.ts": "f7d8642cb63a8e15d8091b156f53538f3bed18e5",
+    "packages/@react-native-windows/tester/src/js/examples-win/NativePerfBenchmark/NativePerfBenchmarkExample.js": "359ba3b0fb93e386644e3d70d13084af5e2c55e3"
+   }
+  },
+  "microsoft/react-native-windows#11312": {
+   "path": "keyword/microsoft__react-native-windows/11312.json",
+   "commitSha": "2684f8d65b2e0c77102434d5313777f864181207",
+   "createdAt": "2027-01-01T02:08:02.162364Z",
+   "blobs": {
+    "vnext/src-win/Libraries/NativeComponent/BaseViewConfig.windows.js": "af7a812fa5c3401384aabbacc1ab3c9b7eb62fa7",
+    "packages/@react-native/tester/js/examples/Border/BorderExample.js": "e90d7a97574fca2d0eca3e302983d8cbf596286f",
+    "packages/@office-iss/react-native-win32/src-win/Libraries/NativeComponent/BaseViewConfig.win32.js": "f8844bc0e83048fa49118d086c44079b47fdfc5f"
+   }
+  },
+  "microsoft/react-native-windows#11311": {
+   "path": "keyword/microsoft__react-native-windows/11311.json",
+   "commitSha": "2684f8d65b2e0c77102434d5313777f864181207",
+   "createdAt": "2027-01-01T02:08:04.040271Z",
+   "blobs": {
+    "vnext/src-win/Libraries/NativeComponent/BaseViewConfig.windows.js": "af7a812fa5c3401384aabbacc1ab3c9b7eb62fa7",
+    "packages/@react-native/tester/js/examples/Border/BorderExample.js": "e90d7a97574fca2d0eca3e302983d8cbf596286f",
+    "packages/@office-iss/react-native-win32/src-win/Libraries/NativeComponent/BaseViewConfig.win32.js": "f8844bc0e83048fa49118d086c44079b47fdfc5f"
+   }
+  },
+  "microsoft/react-native-windows#12465": {
+   "path": "keyword/microsoft__react-native-windows/12465.json",
+   "commitSha": "2684f8d65b2e0c77102434d5313777f864181207",
+   "createdAt": "2027-01-01T02:08:05.951038Z",
+   "blobs": {
+    "vnext/src-win/Libraries/Components/Touchable/TouchableHighlight.windows.js": "8c633593d57d7d6706677b520e0142e64f4bfffc",
+    "packages/@react-native/tester/js/examples/Touchable/TouchableExample.js": "78306bd1d656e37fc7298306565693e279cf3f5a",
+    "packages/@react-native-windows/tester/src/js/examples/Touchable/TouchableExample.windows.js": "c9430937b6eace1f8b5c140fd032bf4f7d2ea676"
+   }
+  },
+  "microsoft/react-native-windows#11309": {
+   "path": "keyword/microsoft__react-native-windows/11309.json",
+   "commitSha": "2684f8d65b2e0c77102434d5313777f864181207",
+   "createdAt": "2027-01-01T02:08:07.859069Z",
+   "blobs": {
+    "vnext/src-win/Libraries/Components/TextInput/WindowsTextInputNativeComponent.js": "7fa44a96af6617126faa7d8455ea972688f95b20",
+    "packages/@react-native-windows/tester/src/js/examples/TextInput/TextInputExample.windows.js": "83bb611026adde0e9389b4af6e6e96a805ea05d2",
+    "vnext/src-win/Libraries/Components/TextInput/TextInput.js": "2b4e3b343250578d4e5c3cb0ede406a17561cc86"
+   }
+  },
+  "microsoft/react-native-windows#11296": {
+   "path": "keyword/microsoft__react-native-windows/11296.json",
+   "commitSha": "2684f8d65b2e0c77102434d5313777f864181207",
+   "createdAt": "2027-01-01T02:08:09.743625Z",
+   "blobs": {
+    "packages/@react-native/tester/js/examples/AnimationBackend/AllAnimatedPropsExample.js": "f792df590115b04e670a2d42230ae77a51537391",
+    "packages/@react-native/tester/js/examples/Border/BorderExample.js": "e90d7a97574fca2d0eca3e302983d8cbf596286f",
+    "vnext/src-win/Libraries/NativeComponent/BaseViewConfig.windows.js": "af7a812fa5c3401384aabbacc1ab3c9b7eb62fa7"
+   }
+  },
+  "microsoft/react-native-windows#11299": {
+   "path": "keyword/microsoft__react-native-windows/11299.json",
+   "commitSha": "2684f8d65b2e0c77102434d5313777f864181207",
+   "createdAt": "2027-01-01T02:08:11.658793Z",
+   "blobs": {
+    "packages/@react-native-windows/tester/src/js/examples/Text/TextExample.windows.js": "f334a29e50ebcac30590bd8e84d064913501a4fb",
+    "packages/@react-native/tester/js/examples/Text/TextExample.android.js": "d73ac1c3c89d912e17233b45550a34b0d3ee041f",
+    "packages/@react-native/tester/js/examples/Text/TextExample.ios.js": "9bd165f0fb98dbc634c20423f3857f24d1379d9e"
+   }
+  },
+  "microsoft/react-native-windows#11198": {
+   "path": "keyword/microsoft__react-native-windows/11198.json",
+   "commitSha": "2684f8d65b2e0c77102434d5313777f864181207",
+   "createdAt": "2027-01-01T02:08:13.579739Z",
+   "blobs": {
+    "vnext/src-win/Libraries/Components/Touchable/TouchableOpacity.windows.js": "d95466e7f47f01ac42f8d243bfb6c25ee8273f48",
+    "vnext/src-win/Libraries/Components/Touchable/TouchableHighlight.windows.js": "8c633593d57d7d6706677b520e0142e64f4bfffc",
+    "vnext/src-win/Libraries/Components/Touchable/TouchableWithoutFeedback.windows.js": "6bc01d794adbb90f9e3d62f41a0a8724103139db"
+   }
+  },
+  "microsoft/react-native-windows#14629": {
+   "path": "keyword/microsoft__react-native-windows/14629.json",
+   "commitSha": "2684f8d65b2e0c77102434d5313777f864181207",
+   "createdAt": "2027-01-01T02:08:15.464650Z",
+   "blobs": {
+    "vnext/src-win/Libraries/Components/TextInput/TextInputState.windows.js": "685bc3a94a2f3833886d91e64472c00ffdaee7d5",
+    "packages/@office-iss/react-native-win32/src-win/Libraries/Components/TextInput/TextInputState.win32.js": "8785c938225b1fe49edb7038b393d3660eaceb5e",
+    "vnext/src-win/Libraries/Components/TextInput/TextInput.js": "2b4e3b343250578d4e5c3cb0ede406a17561cc86"
+   }
+  },
+  "microsoft/react-native-windows#12463": {
+   "path": "keyword/microsoft__react-native-windows/12463.json",
+   "commitSha": "2684f8d65b2e0c77102434d5313777f864181207",
+   "createdAt": "2027-01-01T02:08:17.320813Z",
+   "blobs": {
+    "vnext/src-win/Libraries/Components/Switch/Switch.windows.js": "5fa78dd885c957950f7b49abbb8597bef7701e65",
+    "packages/@react-native/tester/js/examples/Switch/SwitchExample.js": "65f494d5fb5510751bc33f96839e81ae93fc7d0e",
+    "packages/@react-native-windows/tester/src/js/examples-win/Switch/SwitchExample.windows.js": "be01ce2040ff89ea20c9036ef97cdff77d18142a"
+   }
+  },
+  "microsoft/react-native-windows#11298": {
+   "path": "keyword/microsoft__react-native-windows/11298.json",
+   "commitSha": "2684f8d65b2e0c77102434d5313777f864181207",
+   "createdAt": "2027-01-01T02:08:19.254505Z",
+   "blobs": {
+    "vnext/src-win/Libraries/Components/Touchable/TouchableOpacity.windows.js": "d95466e7f47f01ac42f8d243bfb6c25ee8273f48",
+    "vnext/src-win/Libraries/Components/Touchable/TouchableWithoutFeedback.windows.js": "6bc01d794adbb90f9e3d62f41a0a8724103139db",
+    "vnext/src-win/Libraries/NativeComponent/BaseViewConfig.windows.js": "af7a812fa5c3401384aabbacc1ab3c9b7eb62fa7"
+   }
+  },
+  "microsoft/react-native-windows#11295": {
+   "path": "keyword/microsoft__react-native-windows/11295.json",
+   "commitSha": "2684f8d65b2e0c77102434d5313777f864181207",
+   "createdAt": "2027-01-01T02:08:21.172444Z",
+   "blobs": {
+    "packages/@react-native/tester/js/examples/Border/BorderExample.js": "e90d7a97574fca2d0eca3e302983d8cbf596286f",
+    "vnext/src-win/Libraries/NativeComponent/BaseViewConfig.windows.js": "af7a812fa5c3401384aabbacc1ab3c9b7eb62fa7",
+    "packages/@react-native-windows/tester/src/js/examples/View/ViewExample.windows.js": "3cb0e8747559c633c975907dab683aac0426a185"
+   }
+  },
+  "microsoft/react-native-windows#11277": {
+   "path": "keyword/microsoft__react-native-windows/11277.json",
+   "commitSha": "2684f8d65b2e0c77102434d5313777f864181207",
+   "createdAt": "2027-01-01T02:08:23.178586Z",
+   "blobs": {
+    "packages/@react-native-windows/tester/src/js/examples/View/ViewExample.windows.js": "3cb0e8747559c633c975907dab683aac0426a185",
+    "packages/@office-iss/react-native-win32/src-win/Libraries/NativeComponent/BaseViewConfig.win32.js": "f8844bc0e83048fa49118d086c44079b47fdfc5f",
+    "vnext/src-win/Libraries/NativeComponent/BaseViewConfig.windows.js": "af7a812fa5c3401384aabbacc1ab3c9b7eb62fa7"
+   }
+  },
+  "microsoft/react-native-windows#12464": {
+   "path": "keyword/microsoft__react-native-windows/12464.json",
+   "commitSha": "2684f8d65b2e0c77102434d5313777f864181207",
+   "createdAt": "2027-01-01T02:08:25.195029Z",
+   "blobs": {
+    "packages/@react-native-windows/tester/src/js/examples/Text/TextExample.windows.js": "f334a29e50ebcac30590bd8e84d064913501a4fb",
+    "packages/@react-native/tester/js/examples/Text/TextExample.ios.js": "9bd165f0fb98dbc634c20423f3857f24d1379d9e",
+    "vnext/src-win/Libraries/Components/TextInput/WindowsTextInputNativeComponent.js": "7fa44a96af6617126faa7d8455ea972688f95b20"
+   }
+  },
+  "microsoft/react-native-windows#12462": {
+   "path": "keyword/microsoft__react-native-windows/12462.json",
+   "commitSha": "2684f8d65b2e0c77102434d5313777f864181207",
+   "createdAt": "2027-01-01T02:08:27.186677Z",
+   "blobs": {
+    "vnext/src-win/Libraries/Components/ScrollView/ScrollView.windows.js": "9797488cbef3f02681dedb207dec650248e7e712",
+    "packages/@react-native/tester/js/examples/ScrollView/ScrollViewExample.js": "b3acf2a152f662d2ede572baab26efefe43e9671",
+    "packages/@react-native/tester/js/examples/SectionList/SectionList-scrollable.js": "e39904ba334df0f7b48388644e50d9f83c584caa"
+   }
+  },
+  "microsoft/react-native-windows#14432": {
+   "path": "keyword/microsoft__react-native-windows/14432.json",
+   "commitSha": "2684f8d65b2e0c77102434d5313777f864181207",
+   "createdAt": "2027-01-01T02:08:29.151194Z",
+   "blobs": {
+    "packages/@react-native-windows/cli/src/commands/runWindows/runWindows.ts": "f7d8642cb63a8e15d8091b156f53538f3bed18e5",
+    "packages/react-native-windows-init/src/Cli.ts": "abf112f1182b10beecf7c2cf1518d49ceb8f45bf",
+    "packages/@react-native-windows/cli/src/commands/runWindows/runWindowsOptions.ts": "d9d0ba0f618931b43319569fec6d0da553f7f76a"
+   }
+  },
+  "microsoft/react-native-windows#14379": {
+   "path": "keyword/microsoft__react-native-windows/14379.json",
+   "commitSha": "2684f8d65b2e0c77102434d5313777f864181207",
+   "createdAt": "2027-01-01T02:08:31.125522Z",
+   "blobs": {
+    "packages/@office-iss/react-native-win32/src-win/Libraries/Components/TextInput/TextInput.flow.win32.js": "589b776fa5f50d1b284c33b15c134a707f6b26dd",
+    "vnext/src-win/Libraries/Components/TextInput/TextInput.flow.js": "c0c3df83b0b1d522b60fe74a93e9bbaac50202fc",
+    "vnext/src-win/Libraries/Components/TextInput/WindowsTextInputNativeComponent.js": "7fa44a96af6617126faa7d8455ea972688f95b20"
+   }
+  },
+  "microsoft/react-native-windows#14368": {
+   "path": "keyword/microsoft__react-native-windows/14368.json",
+   "commitSha": "2684f8d65b2e0c77102434d5313777f864181207",
+   "createdAt": "2027-01-01T02:08:33.098678Z",
+   "blobs": {
+    "packages/react-native-windows-init/src/Cli.ts": "abf112f1182b10beecf7c2cf1518d49ceb8f45bf",
+    "vnext/react-native.config.js": "8f7d77f3e71bc430395c8fa5b211758568ab0671",
+    "vnext/external/folly/folly/SharedMutex.h": "d2fc6c9c771e1ac4686fb288bb98e050322aecf0"
+   }
+  },
+  "microsoft/react-native-windows#3580": {
+   "path": "keyword/microsoft__react-native-windows/3580.json",
+   "commitSha": "2684f8d65b2e0c77102434d5313777f864181207",
+   "createdAt": "2027-01-01T02:08:35.065686Z",
+   "blobs": {
+    "packages/@react-native-windows/tester/src/js/examples/Image/ImageExample.windows.js": "e6fc506492c674acc0269da1e29a8d5e4ee6bfb2",
+    "vnext/Microsoft.ReactNative/Fabric/Composition/Modal/WindowsModalHostViewComponentView.cpp": "1a9853faff23d4744513064be445e8b3ffed37e1",
+    "packages/@react-native/tester/js/examples/AnimatedGratuitousApp/AnExBobble.js": "e8163fb65e21ca13e7855805ef2374d26d5dd9e6"
+   }
+  },
+  "microsoft/react-native-windows#5821": {
+   "path": "keyword/microsoft__react-native-windows/5821.json",
+   "commitSha": "2684f8d65b2e0c77102434d5313777f864181207",
+   "createdAt": "2027-01-01T02:08:36.949890Z",
+   "blobs": {
+    "packages/@office-iss/react-native-win32/src-win/Libraries/Components/View/ViewPropTypes.win32.js": "c44f23e273c0eab6a8289e504c7bd90783ad1f64",
+    "vnext/src-win/Libraries/Components/View/ViewPropTypes.js": "88e957655f33925f3bf0572d904aed74619f84ff",
+    "vnext/src-win/Libraries/Components/TextInput/TextInput.flow.js": "c0c3df83b0b1d522b60fe74a93e9bbaac50202fc"
+   }
+  },
+  "microsoft/react-native-windows#6005": {
+   "path": "keyword/microsoft__react-native-windows/6005.json",
+   "commitSha": "2684f8d65b2e0c77102434d5313777f864181207",
+   "createdAt": "2027-01-01T02:08:38.906976Z",
+   "blobs": {
+    "vnext/Microsoft.ReactNative.Managed.CodeGen.UnitTests/AnalysisTestBase.cs": "0b2bd56cf3e42a68dbde845e7efd47c21cd28ae6",
+    "packages/@react-native-windows/cli/src/commands/runWindows/runWindowsOptions.ts": "d9d0ba0f618931b43319569fec6d0da553f7f76a",
+    "packages/@react-native-windows/cli/src/utils/msbuildtools.ts": "ffd65092f0336cf670182f093ea1b47599791ec2"
+   }
+  },
+  "microsoft/react-native-windows#6314": {
+   "path": "keyword/microsoft__react-native-windows/6314.json",
+   "commitSha": "2684f8d65b2e0c77102434d5313777f864181207",
+   "createdAt": "2027-01-01T02:08:40.880165Z",
+   "blobs": {
+    "vnext/src-win/Libraries/Components/ScrollView/ScrollView.windows.js": "9797488cbef3f02681dedb207dec650248e7e712",
+    "packages/@react-native-windows/tester/src/js/components/TextInlineView.windows.js": "b65d7d5c57d14161491deb1df5eccecefad99452",
+    "vnext/src-win/Libraries/Components/View/ViewAccessibility.js": "d5fe70f0dba48baff9cc78719f1a67050d6667be"
+   }
+  },
+  "microsoft/react-native-windows#3822": {
+   "path": "keyword/microsoft__react-native-windows/3822.json",
+   "commitSha": "2684f8d65b2e0c77102434d5313777f864181207",
+   "createdAt": "2027-01-01T02:08:42.810321Z",
+   "blobs": {
+    "vnext/Microsoft.ReactNative/ReactHost/React.h": "bf4d23033fcb6f886a9aea20f80769bf447156e9",
+    "vnext/external/fast-float/include/fast_float/fast_table.h": "fa9aa67458e7486897ea900320ed7e468bb9bd67",
+    "vnext/templates/cpp-app/windows/MyApp/MyApp.cpp": "804fac871cea863d881aa2462e9f9ed2b9d3c107"
+   }
+  },
+  "microsoft/react-native-windows#3595": {
+   "path": "keyword/microsoft__react-native-windows/3595.json",
+   "commitSha": "2684f8d65b2e0c77102434d5313777f864181207",
+   "createdAt": "2027-01-01T02:08:44.764256Z",
+   "blobs": {
+    "packages/@react-native/tester/js/examples/OrientationChange/OrientationChangeExample.js": "83fc8eb257b3fd2aeb27c53a600c86f8b2670d50",
+    "vnext/src-win/Libraries/Modal/Modal.windows.js": "615d605165af7e158063bdcaff6a2522280c9458",
+    "packages/@react-native/tester/js/examples/Modal/ModalPresentation.js": "956a003a2f94645f8318cf64439d0291c74cf8b0"
+   }
+  },
+  "Kozea/WeasyPrint#453": {
+   "path": "keyword/Kozea__WeasyPrint/453.json",
+   "commitSha": "8be7558aa2088cb119dbf3c5130b038a84d48a50",
+   "createdAt": "2027-01-01T02:08:45.738045Z",
+   "blobs": {
+    "weasyprint/urls.py": "0ce924106a237c771e3b761ceaf4a97c4dc662a8",
+    "docs/conf.py": "0c342cd651e4f9d9267937888ff5b33eec0350b3",
+    "weasyprint/css/properties.py": "b8ed5114301d494c13a98e1c882f49ad3df9c61e"
+   }
+  },
+  "Kozea/WeasyPrint#1694": {
+   "path": "keyword/Kozea__WeasyPrint/1694.json",
+   "commitSha": "8be7558aa2088cb119dbf3c5130b038a84d48a50",
+   "createdAt": "2027-01-01T02:08:45.894231Z",
+   "blobs": {
+    "weasyprint/__init__.py": "417f2c22f01cbb649aa96f93794ef7e5afddb559",
+    "weasyprint/draw/border.py": "bbe846ff73965d189f2e9f5d762a00865c9cf8d5",
+    "weasyprint/__main__.py": "8c9d9a12507c381193cd2867f9e5bf1ecd171c3e"
+   }
+  },
+  "Kozea/WeasyPrint#1545": {
+   "path": "keyword/Kozea__WeasyPrint/1545.json",
+   "commitSha": "8be7558aa2088cb119dbf3c5130b038a84d48a50",
+   "createdAt": "2027-01-01T02:08:46.071361Z",
+   "blobs": {
+    "weasyprint/formatting_structure/build.py": "604635095e0ba9673711b7492dac2b1e177ef500",
+    "weasyprint/formatting_structure/boxes.py": "34a581918a6e6833bb39c8f3df675064593cd94a",
+    "weasyprint/css/__init__.py": "ed9cf9264e95d5cb1402b0dd7c2f0c4de36e6c13"
+   }
+  },
+  "Kozea/WeasyPrint#1376": {
+   "path": "keyword/Kozea__WeasyPrint/1376.json",
+   "commitSha": "8be7558aa2088cb119dbf3c5130b038a84d48a50",
+   "createdAt": "2027-01-01T02:08:46.228391Z",
+   "blobs": {
+    "weasyprint/images.py": "29e8d3c1a59317ff4e27bef520c40a4f01987c8f",
+    "weasyprint/svg/defs.py": "d2496f6c24bf2dbaf2138665cbc457adf3667401",
+    "weasyprint/__init__.py": "417f2c22f01cbb649aa96f93794ef7e5afddb559"
+   }
+  },
+  "Kozea/WeasyPrint#600": {
+   "path": "keyword/Kozea__WeasyPrint/600.json",
+   "commitSha": "8be7558aa2088cb119dbf3c5130b038a84d48a50",
+   "createdAt": "2027-01-01T02:08:46.378873Z",
+   "blobs": {
+    "weasyprint/pdf/metadata.py": "37aaac15be893131217b5d8fd7de4e69a56c7588",
+    "weasyprint/__main__.py": "8c9d9a12507c381193cd2867f9e5bf1ecd171c3e",
+    "docs/conf.py": "0c342cd651e4f9d9267937888ff5b33eec0350b3"
+   }
+  },
+  "linkml/linkml#2169": {
+   "path": "keyword/linkml__linkml/2169.json",
+   "commitSha": "d717c2b1d3ae402357683478b3fa538a3dbb5621",
+   "createdAt": "2027-01-01T02:08:53.459240Z",
+   "blobs": {
+    "packages/linkml/src/linkml/generators/shaclgen.py": "bc49e61d3c0215e0fc2dc9740e66db7d55958fc9",
+    "packages/linkml/src/linkml/generators/owlgen.py": "8db541b8507b4febcba4568f29eace1e5f82ae5f",
+    "packages/linkml/src/linkml/generators/erdiagramgen.py": "8e0524f259febd951796616c65508e0da125b381"
+   }
+  },
+  "linkml/linkml#1910": {
+   "path": "keyword/linkml__linkml/1910.json",
+   "commitSha": "d717c2b1d3ae402357683478b3fa538a3dbb5621",
+   "createdAt": "2027-01-01T02:08:53.767039Z",
+   "blobs": {
+    "packages/linkml/src/linkml/generators/sqltablegen.py": "2385cccc63e69cfd12a7924d62c5ab849a1add7e",
+    "packages/linkml/src/linkml/generators/markdowndatadictgen.py": "9b74699559b2571d53f0dcae0440b54973d30b3a",
+    "packages/linkml/src/linkml/generators/pydanticgen/template.py": "51f0431b4b0d79b22bacceecc39558d2bba0b4b8"
+   }
+  },
+  "linkml/linkml#1684": {
+   "path": "keyword/linkml__linkml/1684.json",
+   "commitSha": "d717c2b1d3ae402357683478b3fa538a3dbb5621",
+   "createdAt": "2027-01-01T02:08:54.080084Z",
+   "blobs": {
+    "packages/linkml/src/linkml/generators/docgen.py": "287e7eb6761aafe835f01635609612def7ded77f",
+    "packages/linkml_runtime/src/linkml_runtime/loaders/rdflib_loader.py": "cfb1cd959694e94718eb067b299c6a5ba6985f9a",
+    "packages/linkml/src/linkml/utils/generator.py": "4949d93c3d7966ee879cf6c85f22e80df0934d85"
+   }
+  },
+  "linkml/linkml#124": {
+   "path": "keyword/linkml__linkml/124.json",
+   "commitSha": "d717c2b1d3ae402357683478b3fa538a3dbb5621",
+   "createdAt": "2027-01-01T02:08:54.375062Z",
+   "blobs": {
+    "docs/conf.py": "942e1e7cd684891c10903b3cec4a3e7bff27265b",
+    "packages/linkml/src/linkml/generators/docgen.py": "287e7eb6761aafe835f01635609612def7ded77f",
+    "packages/linkml/src/linkml/generators/mermaidclassdiagramgen.py": "cadeed0582d14aba192ca1057463deaa495d8cae"
+   }
+  },
+  "linkml/linkml#974": {
+   "path": "keyword/linkml__linkml/974.json",
+   "commitSha": "d717c2b1d3ae402357683478b3fa538a3dbb5621",
+   "createdAt": "2027-01-01T02:08:54.675593Z",
+   "blobs": {
+    "packages/linkml/src/linkml/generators/markdowndatadictgen.py": "9b74699559b2571d53f0dcae0440b54973d30b3a",
+    "packages/linkml_runtime/src/linkml_runtime/utils/formatutils.py": "a1fb318aa7314bc293545abee1677a3110762f0e",
+    "packages/linkml/src/linkml/generators/golanggen/template.py": "479d53d667e4e4ea1da23a10adb568270ef38c97"
+   }
+  },
+  "linkml/linkml#923": {
+   "path": "keyword/linkml__linkml/923.json",
+   "commitSha": "d717c2b1d3ae402357683478b3fa538a3dbb5621",
+   "createdAt": "2027-01-01T02:08:55.000490Z",
+   "blobs": {
+    "packages/linkml/src/linkml/utils/generator.py": "4949d93c3d7966ee879cf6c85f22e80df0934d85",
+    "packages/linkml/src/linkml/generators/pydanticgen/pydanticgen.py": "23573816692db1321f536a394472a149842db343",
+    "packages/linkml/src/linkml/generators/javagen.py": "3b8bb12ec9039f988a650eb54c7931aa8bfc5455"
+   }
+  },
+  "linkml/linkml#2700": {
+   "path": "keyword/linkml__linkml/2700.json",
+   "commitSha": "d717c2b1d3ae402357683478b3fa538a3dbb5621",
+   "createdAt": "2027-01-01T02:08:55.306363Z",
+   "blobs": {
+    "scripts/generate_dashboard.py": "dae206c2408026816d64645d3320e4c7c7db42f9",
+    "packages/linkml/src/linkml/generators/docgen.py": "287e7eb6761aafe835f01635609612def7ded77f",
+    "docs/conf.py": "942e1e7cd684891c10903b3cec4a3e7bff27265b"
+   }
+  },
+  "linkml/linkml#484": {
+   "path": "keyword/linkml__linkml/484.json",
+   "commitSha": "d717c2b1d3ae402357683478b3fa538a3dbb5621",
+   "createdAt": "2027-01-01T02:08:55.628013Z",
+   "blobs": {
+    "packages/linkml/src/linkml/utils/deprecation.py": "fc34c87093aa7510e00b61b0a7038981caa1c654",
+    "packages/linkml/src/linkml/utils/generator.py": "4949d93c3d7966ee879cf6c85f22e80df0934d85",
+    "packages/linkml/src/linkml/generators/pythongen.py": "99b171c13c2de1195afcc05b9e78c85d78c38c11"
+   }
+  },
+  "grommet/grommet#6836": {
+   "path": "keyword/grommet__grommet/6836.json",
+   "commitSha": "0def7674636f6a0038adddf82ac028401442a78f",
+   "createdAt": "2027-01-01T02:08:58.397531Z",
+   "blobs": {
+    "src/js/utils/mixins.js": "bda5e73f3209c94669c4fa0a83fe05c53d6e983a",
+    "src/js/components/Button/stories/CustomThemed/Typescript.stories.tsx": "86274c8df69c73f27dfe36ea67a8a85b83fa8080",
+    "tools/release-notes-utils.js": "c7a18b2a2c419534d88cae0a56fb6897c24fb1c3"
+   }
+  },
+  "grommet/grommet#5599": {
+   "path": "keyword/grommet__grommet/5599.json",
+   "commitSha": "0def7674636f6a0038adddf82ac028401442a78f",
+   "createdAt": "2027-01-01T02:08:58.709394Z",
+   "blobs": {
+    "src/js/components/index.js": "a7e6c865dd485bb3f7f75507f87fcc3e163d7930",
+    "tools/generate-release-notes.js": "1956032981307774dc153fbf29feab8d5f567afa",
+    "src/js/all/stories/AllComponents.stories.js": "91b2c40b2c4ae18ec44cedd5b2e5ed2145e3dddf"
+   }
+  },
+  "grommet/grommet#3165": {
+   "path": "keyword/grommet__grommet/3165.json",
+   "commitSha": "0def7674636f6a0038adddf82ac028401442a78f",
+   "createdAt": "2027-01-01T02:08:59.007915Z",
+   "blobs": {
+    "tools/release-notes-utils.js": "c7a18b2a2c419534d88cae0a56fb6897c24fb1c3",
+    "tools/license-header.js": "0113907989fdb0b72b280ad133cb337552de1876",
+    "tools/release-checklist.js": "2e496321bd1331d94fdec5028d56b7a7e227a00e"
+   }
+  },
+  "grommet/grommet#2975": {
+   "path": "keyword/grommet__grommet/2975.json",
+   "commitSha": "0def7674636f6a0038adddf82ac028401442a78f",
+   "createdAt": "2027-01-01T02:08:59.309778Z",
+   "blobs": {
+    "src/js/components/Form/Form.js": "414acf7612a00ce4d469b776d782f821185b8133",
+    "src/js/components/Form/FormContext.js": "ccb459b954cde7698106ac5b7f9332a3e4943bee",
+    "src/js/components/FormField/FormField.js": "6548356ef0b6838c58bdd00039eb82ec58a259fb"
+   }
+  },
+  "grommet/grommet#7231": {
+   "path": "keyword/grommet__grommet/7231.json",
+   "commitSha": "0def7674636f6a0038adddf82ac028401442a78f",
+   "createdAt": "2027-01-01T02:08:59.599917Z",
+   "blobs": {
+    "src/js/themes/hacktoberfest2022.js": "d738a896590e7faa9dbb1bb2b447e2c716e0c437",
+    "src/js/components/Anchor/Anchor.js": "beb61818c4792bb07041c3cc07a60175f5730cd7",
+    "src/js/components/Box/stories/CustomThemed/ThemedBackground.stories.tsx": "6fbdad9abbb50489fcc9531c38f6caba257495c4"
+   }
+  },
+  "grommet/grommet#6699": {
+   "path": "keyword/grommet__grommet/6699.json",
+   "commitSha": "0def7674636f6a0038adddf82ac028401442a78f",
+   "createdAt": "2027-01-01T02:08:59.902440Z",
+   "blobs": {
+    "src/js/utils/mixins.js": "bda5e73f3209c94669c4fa0a83fe05c53d6e983a",
+    "tools/draft-release-version-pr.js": "69f55160368f0dc3f4d433594a7de88d7439edc7",
+    "tools/generate-release-notes.js": "1956032981307774dc153fbf29feab8d5f567afa"
+   }
+  },
+  "grommet/grommet#6736": {
+   "path": "keyword/grommet__grommet/6736.json",
+   "commitSha": "0def7674636f6a0038adddf82ac028401442a78f",
+   "createdAt": "2027-01-01T02:09:00.206941Z",
+   "blobs": {
+    "src/js/components/Wizard/stories/LongContent.stories.js": "56143c2748dda185fe4979b98d33128c32dfa2d7",
+    "src/js/components/Drop/DropContainer.js": "708d3aa6013fef9261cb07b4f4904de038706278",
+    "src/js/components/Pagination/Pagination.js": "819e21bcafe9c89fc81ccde771e451556d81f5dd"
+   }
+  },
+  "grommet/grommet#6697": {
+   "path": "keyword/grommet__grommet/6697.json",
+   "commitSha": "0def7674636f6a0038adddf82ac028401442a78f",
+   "createdAt": "2027-01-01T02:09:00.516013Z",
+   "blobs": {
+    "tools/draft-release-version-pr.js": "69f55160368f0dc3f4d433594a7de88d7439edc7",
+    "tools/generate-release-notes.js": "1956032981307774dc153fbf29feab8d5f567afa",
+    "src/js/utils/mixins.js": "bda5e73f3209c94669c4fa0a83fe05c53d6e983a"
+   }
+  },
+  "grommet/grommet#5853": {
+   "path": "keyword/grommet__grommet/5853.json",
+   "commitSha": "0def7674636f6a0038adddf82ac028401442a78f",
+   "createdAt": "2027-01-01T02:09:00.810687Z",
+   "blobs": {
+    "tools/draft-release-version-pr.js": "69f55160368f0dc3f4d433594a7de88d7439edc7",
+    "src/js/utils/mixins.js": "bda5e73f3209c94669c4fa0a83fe05c53d6e983a",
+    "src/js/components/Markdown/stories/Override.stories.js": "df9a67f3fc9a382bdf90c762a410e78f263dc1ef"
+   }
+  },
+  "grommet/grommet#6175": {
+   "path": "keyword/grommet__grommet/6175.json",
+   "commitSha": "0def7674636f6a0038adddf82ac028401442a78f",
+   "createdAt": "2027-01-01T02:09:01.127944Z",
+   "blobs": {
+    "tools/draft-release-version-pr.js": "69f55160368f0dc3f4d433594a7de88d7439edc7",
+    "tools/generate-release-notes.js": "1956032981307774dc153fbf29feab8d5f567afa",
+    "src/js/utils/mixins.js": "bda5e73f3209c94669c4fa0a83fe05c53d6e983a"
+   }
+  },
+  "grommet/grommet#6060": {
+   "path": "keyword/grommet__grommet/6060.json",
+   "commitSha": "0def7674636f6a0038adddf82ac028401442a78f",
+   "createdAt": "2027-01-01T02:09:01.437457Z",
+   "blobs": {
+    "src/js/components/SkipLinks/stories/CustomThemed/Themed.stories.js": "668ebf9bf798271eed5a9e735c5dbae423f0970d",
+    "src/js/components/SkipLinks/stories/Simple.stories.js": "b01b5819441a2f27617881e9b5d75b91c6172608",
+    "src/js/components/Header/stories/Sticky.stories.js": "4ac460288487d6ab51c1ba48e7ddc8c34ef28a03"
+   }
+  },
+  "grommet/grommet#5739": {
+   "path": "keyword/grommet__grommet/5739.json",
+   "commitSha": "0def7674636f6a0038adddf82ac028401442a78f",
+   "createdAt": "2027-01-01T02:09:01.754263Z",
+   "blobs": {
+    "tools/draft-release-version-pr.js": "69f55160368f0dc3f4d433594a7de88d7439edc7",
+    "tools/generate-release-notes.js": "1956032981307774dc153fbf29feab8d5f567afa",
+    "src/js/utils/mixins.js": "bda5e73f3209c94669c4fa0a83fe05c53d6e983a"
+   }
+  },
+  "grommet/grommet#5594": {
+   "path": "keyword/grommet__grommet/5594.json",
+   "commitSha": "0def7674636f6a0038adddf82ac028401442a78f",
+   "createdAt": "2027-01-01T02:09:02.061887Z",
+   "blobs": {
+    "src/js/components/DataTable/stories/rowDetails.stories.js": "33a23432dc7da358a1d75032a3ab0878b8186229",
+    "src/js/components/DataTable/stories/typescript/Paginated.stories.tsx": "5854673b932b7e1243daa4650f86ef54d6aee948",
+    "src/js/components/DataTable/stories/typescript/OnSelect.stories.tsx": "aa96004c7685ef16ee85bfda3bea7bf70b389a50"
+   }
+  },
+  "grommet/grommet#4768": {
+   "path": "keyword/grommet__grommet/4768.json",
+   "commitSha": "0def7674636f6a0038adddf82ac028401442a78f",
+   "createdAt": "2027-01-01T02:09:02.371517Z",
+   "blobs": {
+    "tools/draft-release-version-pr.js": "69f55160368f0dc3f4d433594a7de88d7439edc7",
+    "src/js/components/InfiniteScroll/InfiniteScroll.js": "4f460aec265de06580036de6a1b2b19a7d808419",
+    "src/js/utils/mixins.js": "bda5e73f3209c94669c4fa0a83fe05c53d6e983a"
+   }
+  },
+  "grommet/grommet#5627": {
+   "path": "keyword/grommet__grommet/5627.json",
+   "commitSha": "0def7674636f6a0038adddf82ac028401442a78f",
+   "createdAt": "2027-01-01T02:09:02.673167Z",
+   "blobs": {
+    "src/js/components/Button/stories/CustomThemed/Typescript.stories.tsx": "86274c8df69c73f27dfe36ea67a8a85b83fa8080",
+    "src/js/utils/mixins.js": "bda5e73f3209c94669c4fa0a83fe05c53d6e983a",
+    "src/js/themes/grommet.js": "6319e36faf7f92a6b8a8f665680989cdda5b08b6"
+   }
+  },
+  "element-hq/element-web#16875": {
+   "path": "keyword/element-hq__element-web/16875.json",
+   "commitSha": "a54100448e47af8fac256523e7b0b3d76e5a68f5",
+   "createdAt": "2027-01-01T02:09:07.904935Z",
+   "blobs": {
+    "apps/web/@types/url-preview.ts": "2c14a90cd6f18481106325ec878d8f12c745624f",
+    "apps/web/src/vector/modernizr.cjs": "dc34ec3e85ae23388442220aaa6ceff7b1df7de9",
+    "apps/web/src/utils/createVoiceMessageContent.ts": "4db49c586c737b83217bf41946339bd3c623ef38"
+   }
+  },
+  "element-hq/element-web#24500": {
+   "path": "keyword/element-hq__element-web/24500.json",
+   "commitSha": "a54100448e47af8fac256523e7b0b3d76e5a68f5",
+   "createdAt": "2027-01-01T02:09:09.113554Z",
+   "blobs": {
+    "apps/web/src/viewmodels/room/timeline/RoomTimelineViewModel.ts": "5eb3e2a2585a64fdda87030523c983710d27d703",
+    "packages/shared-components/src/room/timeline/TimelineView/TimelineView.tsx": "82290ba5f9a3c9d3c46b9838008e441d2585643b",
+    "apps/web/src/components/structures/TimelinePanel.tsx": "e8c16716323f61b882e8d58a1251fa918ede1cc2"
+   }
+  },
+  "element-hq/element-web#21256": {
+   "path": "keyword/element-hq__element-web/21256.json",
+   "commitSha": "a54100448e47af8fac256523e7b0b3d76e5a68f5",
+   "createdAt": "2027-01-01T02:09:10.331149Z",
+   "blobs": {
+    "packages/shared-components/src/room/timeline/TimelineView/TimelineView.tsx": "82290ba5f9a3c9d3c46b9838008e441d2585643b",
+    "apps/web/src/components/views/dialogs/spotlight/SpotlightDialog.tsx": "097b8d5e455af91c7355ad109b9ef82e38ec1054",
+    "packages/shared-components/src/core/VirtualizedList/virtualized-list.ts": "cb4656e1f660544ac214de0d9a3d98e79ff10fdf"
+   }
+  },
+  "element-hq/element-web#32393": {
+   "path": "keyword/element-hq__element-web/32393.json",
+   "commitSha": "a54100448e47af8fac256523e7b0b3d76e5a68f5",
+   "createdAt": "2027-01-01T02:09:11.535494Z",
+   "blobs": {
+    "apps/desktop/src/updater.ts": "d7e6da788d01319eee6059d02fe5e0dbcfa9b7ef",
+    "apps/desktop/electron-builder.ts": "e9dcadad3d69b87bd1a66013897b57a5d65b4e1f",
+    "apps/desktop/src/electron-main.ts": "16c954c4dd06ea9aa5b1ec51977696a1f884491b"
+   }
+  },
+  "element-hq/element-web#5663": {
+   "path": "keyword/element-hq__element-web/5663.json",
+   "commitSha": "a54100448e47af8fac256523e7b0b3d76e5a68f5",
+   "createdAt": "2027-01-01T02:09:12.760273Z",
+   "blobs": {
+    "apps/web/webpack.config.ts": "cbe415c488ef91285056e400ceb9ef3894f096ac",
+    "modules/playwright.config.ts": "03cd28b27d3e7bfce04175d86b437f265307ac75",
+    "apps/web/src/components/structures/ScrollPanel.tsx": "7a21583a3745c9e6d6a56e0c120efea79707bb94"
+   }
+  },
+  "element-hq/element-web#22500": {
+   "path": "keyword/element-hq__element-web/22500.json",
+   "commitSha": "a54100448e47af8fac256523e7b0b3d76e5a68f5",
+   "createdAt": "2027-01-01T02:09:13.983883Z",
+   "blobs": {
+    "apps/web/src/vector/modernizr.cjs": "dc34ec3e85ae23388442220aaa6ceff7b1df7de9",
+    "apps/web/webpack.config.ts": "cbe415c488ef91285056e400ceb9ef3894f096ac",
+    "apps/web/src/serviceworker/index.ts": "ae045ee04bf515c0be2959c7df8dbd36f0fa5107"
+   }
+  },
+  "element-hq/element-web#8964": {
+   "path": "keyword/element-hq__element-web/8964.json",
+   "commitSha": "a54100448e47af8fac256523e7b0b3d76e5a68f5",
+   "createdAt": "2027-01-01T02:09:15.187866Z",
+   "blobs": {
+    "apps/web/src/Searching.ts": "47b5456354324274fb8904264aa5fe3f386d34af",
+    "apps/web/src/components/structures/RoomSearchView.tsx": "763756017542d6fefde587590a1531d530599794",
+    "apps/web/src/components/views/elements/SearchWarning.tsx": "091a32ec234cf0e2b49570a142fb54f11844135c"
+   }
+  },
+  "element-hq/element-web#17978": {
+   "path": "keyword/element-hq__element-web/17978.json",
+   "commitSha": "a54100448e47af8fac256523e7b0b3d76e5a68f5",
+   "createdAt": "2027-01-01T02:09:16.396149Z",
+   "blobs": {
+    "apps/desktop/electron-builder.ts": "e9dcadad3d69b87bd1a66013897b57a5d65b4e1f",
+    "apps/web/src/rageshake/submit-rageshake.ts": "a1df3dbeb78e84718cb1d64ee74ad411fceda9c7",
+    "apps/web/src/async-components/structures/ErrorView.tsx": "4d2a8f7a222193cc9e9687b0c0bace5c35d32ac5"
+   }
+  },
+  "element-hq/element-web#14712": {
+   "path": "keyword/element-hq__element-web/14712.json",
+   "commitSha": "a54100448e47af8fac256523e7b0b3d76e5a68f5",
+   "createdAt": "2027-01-01T02:09:17.602229Z",
+   "blobs": {
+    "apps/desktop/src/tray.ts": "3d8015aba85cfd9a95ca3c4b2fe1d9b1c01eba73",
+    "packages/shared-components/src/room/composer/MessageComposerUrlPreview/MessageComposerUrlPreview.stories.tsx": "3a1158ccd3b5d005fc5c859c3b58bcfc61e1c95f",
+    "apps/web/src/SdkConfig.ts": "d5334e3ab1a22dc343496a6c6907ebd3d8e6d06f"
+   }
+  },
+  "element-hq/element-web#32313": {
+   "path": "keyword/element-hq__element-web/32313.json",
+   "commitSha": "a54100448e47af8fac256523e7b0b3d76e5a68f5",
+   "createdAt": "2027-01-01T02:09:18.834872Z",
+   "blobs": {
+    "apps/desktop/electron-builder.ts": "e9dcadad3d69b87bd1a66013897b57a5d65b4e1f",
+    "apps/desktop/src/electron-main.ts": "16c954c4dd06ea9aa5b1ec51977696a1f884491b",
+    "apps/web/src/device-listener/DeviceListener.ts": "4c4fe17c5ff2ba62cb1ebaba6163dcc1ca7804f6"
+   }
+  },
+  "element-hq/element-web#32019": {
+   "path": "keyword/element-hq__element-web/32019.json",
+   "commitSha": "a54100448e47af8fac256523e7b0b3d76e5a68f5",
+   "createdAt": "2027-01-01T02:09:20.084847Z",
+   "blobs": {
+    "apps/web/src/Lifecycle.ts": "3326361c5c9f1e0cff1cbdb879c15ab38bd7b99e",
+    "apps/desktop/src/electron-main.ts": "16c954c4dd06ea9aa5b1ec51977696a1f884491b",
+    "apps/desktop/electron-builder.ts": "e9dcadad3d69b87bd1a66013897b57a5d65b4e1f"
+   }
+  },
+  "element-hq/element-web#29807": {
+   "path": "keyword/element-hq__element-web/29807.json",
+   "commitSha": "a54100448e47af8fac256523e7b0b3d76e5a68f5",
+   "createdAt": "2027-01-01T02:09:21.299663Z",
+   "blobs": {
+    "packages/playwright-common/src/flaky-reporter.ts": "d76b887c500f15df75f4d8547741546342f7efbd",
+    "apps/web/src/vector/platform/ElectronPlatform.tsx": "b7d359997c508c1200b1b4ace27ab82909b6da6e",
+    "apps/desktop/src/updater.ts": "d7e6da788d01319eee6059d02fe5e0dbcfa9b7ef"
+   }
+  },
+  "element-hq/element-web#551": {
+   "path": "keyword/element-hq__element-web/551.json",
+   "commitSha": "a54100448e47af8fac256523e7b0b3d76e5a68f5",
+   "createdAt": "2027-01-01T02:09:22.525939Z",
+   "blobs": {
+    "apps/web/src/widgets/CapabilityText.tsx": "9327c162d1c55decfdf4cb728e084a46a5699b54",
+    "apps/web/src/components/views/rooms/MessageComposer.tsx": "4ed769ccb5d4c16c021109ba9cd53f4853a7ec22",
+    "apps/web/src/components/structures/RoomView.tsx": "fa12d8e77a548e3bb46ada4887e94ca83db570cb"
+   }
+  },
+  "element-hq/element-web#10748": {
+   "path": "keyword/element-hq__element-web/10748.json",
+   "commitSha": "a54100448e47af8fac256523e7b0b3d76e5a68f5",
+   "createdAt": "2027-01-01T02:09:23.718532Z",
+   "blobs": {
+    "apps/web/src/components/views/settings/encryption/AdvancedPanel.tsx": "be1963a8fcb14185539814be2b62334f1bd8660d",
+    "apps/web/src/components/viewmodels/memberlist/tiles/MemberTileViewModel.ts": "fa534ef3bc8222363998318ee506523ae87608ec",
+    "apps/web/src/components/views/settings/devices/DeviceVerificationStatusCard.tsx": "87cb9113cac35c4d2062ed35fae0dd368620dde8"
+   }
+  },
+  "element-hq/element-web#23067": {
+   "path": "keyword/element-hq__element-web/23067.json",
+   "commitSha": "a54100448e47af8fac256523e7b0b3d76e5a68f5",
+   "createdAt": "2027-01-01T02:09:24.918971Z",
+   "blobs": {
+    "apps/web/src/vector/modernizr.cjs": "dc34ec3e85ae23388442220aaa6ceff7b1df7de9",
+    "apps/web/src/audio/RecorderWorklet.ts": "8f47be28a74dd06717636ffe5766b34cd50cc6f7",
+    "apps/web/src/utils/blobs.ts": "b9ee316a1f482accfc32ae44e95abdcedb310e91"
+   }
+  },
+  "element-hq/element-web#8875": {
+   "path": "keyword/element-hq__element-web/8875.json",
+   "commitSha": "a54100448e47af8fac256523e7b0b3d76e5a68f5",
+   "createdAt": "2027-01-01T02:09:26.079334Z",
+   "blobs": {
+    "apps/desktop/electron-builder.ts": "e9dcadad3d69b87bd1a66013897b57a5d65b4e1f",
+    "apps/desktop/src/updater.ts": "d7e6da788d01319eee6059d02fe5e0dbcfa9b7ef",
+    "apps/web/webpack.config.ts": "cbe415c488ef91285056e400ceb9ef3894f096ac"
+   }
+  },
+  "element-hq/element-web#21002": {
+   "path": "keyword/element-hq__element-web/21002.json",
+   "commitSha": "a54100448e47af8fac256523e7b0b3d76e5a68f5",
+   "createdAt": "2027-01-01T02:09:27.235911Z",
+   "blobs": {
+    "apps/web/webpack.config.ts": "cbe415c488ef91285056e400ceb9ef3894f096ac",
+    "apps/web/src/rageshake/rageshake.ts": "f26a02b3ad7ec0d488f111d30f6d5053f4b85d0b",
+    "apps/web/src/rageshake/submit-rageshake.ts": "a1df3dbeb78e84718cb1d64ee74ad411fceda9c7"
+   }
+  },
+  "element-hq/element-web#27624": {
+   "path": "keyword/element-hq__element-web/27624.json",
+   "commitSha": "a54100448e47af8fac256523e7b0b3d76e5a68f5",
+   "createdAt": "2027-01-01T02:09:28.393928Z",
+   "blobs": {
+    "apps/desktop/src/electron-main.ts": "16c954c4dd06ea9aa5b1ec51977696a1f884491b",
+    "apps/desktop/src/updater.ts": "d7e6da788d01319eee6059d02fe5e0dbcfa9b7ef",
+    "apps/desktop/src/renderer-recovery.ts": "cd4fafa5042b562664182db9bc1972b22c8afc63"
+   }
+  },
+  "element-hq/element-web#7479": {
+   "path": "keyword/element-hq__element-web/7479.json",
+   "commitSha": "a54100448e47af8fac256523e7b0b3d76e5a68f5",
+   "createdAt": "2027-01-01T02:09:29.559857Z",
+   "blobs": {
+    "apps/web/src/vector/index.ts": "6e2a6706e6b6bdcdd6070fb1eacdec5f116220f1",
+    "apps/web/webpack.config.ts": "cbe415c488ef91285056e400ceb9ef3894f096ac",
+    "apps/desktop/src/electron-main.ts": "16c954c4dd06ea9aa5b1ec51977696a1f884491b"
+   }
+  },
+  "element-hq/element-web#24790": {
+   "path": "keyword/element-hq__element-web/24790.json",
+   "commitSha": "a54100448e47af8fac256523e7b0b3d76e5a68f5",
+   "createdAt": "2027-01-01T02:09:30.726899Z",
+   "blobs": {
+    "packages/playwright-common/src/flaky-reporter.ts": "d76b887c500f15df75f4d8547741546342f7efbd",
+    "apps/web/src/components/views/right_panel/TimelineCard.tsx": "34e0c2eab5edefdf39c324ef7382c52c322ec04c",
+    "apps/web/src/components/structures/RoomView.tsx": "fa12d8e77a548e3bb46ada4887e94ca83db570cb"
+   }
+  },
+  "element-hq/element-web#25308": {
+   "path": "keyword/element-hq__element-web/25308.json",
+   "commitSha": "a54100448e47af8fac256523e7b0b3d76e5a68f5",
+   "createdAt": "2027-01-01T02:09:31.890471Z",
+   "blobs": {
+    "apps/web/src/vector/modernizr.cjs": "dc34ec3e85ae23388442220aaa6ceff7b1df7de9",
+    "packages/playwright-common/src/flaky-reporter.ts": "d76b887c500f15df75f4d8547741546342f7efbd",
+    "apps/web/webpack.config.ts": "cbe415c488ef91285056e400ceb9ef3894f096ac"
+   }
+  },
+  "element-hq/element-web#25364": {
+   "path": "keyword/element-hq__element-web/25364.json",
+   "commitSha": "a54100448e47af8fac256523e7b0b3d76e5a68f5",
+   "createdAt": "2027-01-01T02:09:33.045505Z",
+   "blobs": {
+    "apps/web/src/components/views/rooms/AppsDrawer.tsx": "475d9cd81696dc1a7375a16ba4ff2b1483825fd8",
+    "packages/playwright-common/src/flaky-reporter.ts": "d76b887c500f15df75f4d8547741546342f7efbd",
+    "apps/web/src/vector/modernizr.cjs": "dc34ec3e85ae23388442220aaa6ceff7b1df7de9"
+   }
+  },
+  "element-hq/element-web#22027": {
+   "path": "keyword/element-hq__element-web/22027.json",
+   "commitSha": "a54100448e47af8fac256523e7b0b3d76e5a68f5",
+   "createdAt": "2027-01-01T02:09:34.187107Z",
+   "blobs": {
+    "apps/web/src/vector/index.ts": "6e2a6706e6b6bdcdd6070fb1eacdec5f116220f1",
+    "apps/web/webpack.config.ts": "cbe415c488ef91285056e400ceb9ef3894f096ac",
+    "apps/web/.stylelintrc.cjs": "502b1c1df82fca3dac50665f10b906e49c44b65c"
+   }
+  },
+  "element-hq/element-web#11337": {
+   "path": "keyword/element-hq__element-web/11337.json",
+   "commitSha": "a54100448e47af8fac256523e7b0b3d76e5a68f5",
+   "createdAt": "2027-01-01T02:09:35.391533Z",
+   "blobs": {
+    "apps/desktop/src/renderer-recovery.ts": "cd4fafa5042b562664182db9bc1972b22c8afc63",
+    "apps/web/src/components/structures/LoggedInView.tsx": "89611bc3ed16c6038a5eda586e6dd0fbc6272c48",
+    "apps/web/src/viewmodels/room/ElementCallAppTileViewModel.tsx": "ae848b0ce006113908ac42911ed92739335c01d0"
+   }
+  },
+  "element-hq/element-web#19730": {
+   "path": "keyword/element-hq__element-web/19730.json",
+   "commitSha": "a54100448e47af8fac256523e7b0b3d76e5a68f5",
+   "createdAt": "2027-01-01T02:09:36.613419Z",
+   "blobs": {
+    "apps/web/src/utils/MultiInviter.ts": "ea62dcebd3e1839be2aa3e9f8e51f860734862ee",
+    "apps/desktop/src/electron-main.ts": "16c954c4dd06ea9aa5b1ec51977696a1f884491b",
+    "apps/web/webpack.config.ts": "cbe415c488ef91285056e400ceb9ef3894f096ac"
+   }
+  },
+  "element-hq/element-web#17784": {
+   "path": "keyword/element-hq__element-web/17784.json",
+   "commitSha": "a54100448e47af8fac256523e7b0b3d76e5a68f5",
+   "createdAt": "2027-01-01T02:09:37.800068Z",
+   "blobs": {
+    "apps/web/src/SlidingSyncManager.ts": "3ba22b8298c66de3c919bea90757245caa606c99",
+    "apps/web/src/viewmodels/message-body/UrlPreviewGroupViewModel.ts": "d06b68945ee11196a13019395bc2db92775222c4",
+    "apps/web/src/components/views/messages/CodeBlock.tsx": "3a1d4339867221271f8a3d14dbbf64bee31291ea"
+   }
+  },
+  "element-hq/element-web#16804": {
+   "path": "keyword/element-hq__element-web/16804.json",
+   "commitSha": "a54100448e47af8fac256523e7b0b3d76e5a68f5",
+   "createdAt": "2027-01-01T02:09:38.945713Z",
+   "blobs": {
+    "apps/web/webpack.config.ts": "cbe415c488ef91285056e400ceb9ef3894f096ac",
+    "apps/web/src/theme.ts": "15f0915163577f06e0508181dfaa3662221280a9",
+    "apps/web/src/Avatar.ts": "f2995b3325da39bdfffb08f600233aa28a4f1b4d"
+   }
+  },
+  "element-hq/element-web#13192": {
+   "path": "keyword/element-hq__element-web/13192.json",
+   "commitSha": "a54100448e47af8fac256523e7b0b3d76e5a68f5",
+   "createdAt": "2027-01-01T02:09:40.167968Z",
+   "blobs": {
+    "apps/desktop/src/updater.ts": "d7e6da788d01319eee6059d02fe5e0dbcfa9b7ef",
+    "apps/web/src/vector/index.ts": "6e2a6706e6b6bdcdd6070fb1eacdec5f116220f1",
+    "packages/shared-components/src/room/timeline/TimelineView/TimelineView.tsx": "82290ba5f9a3c9d3c46b9838008e441d2585643b"
+   }
+  },
+  "element-hq/element-web#11930": {
+   "path": "keyword/element-hq__element-web/11930.json",
+   "commitSha": "a54100448e47af8fac256523e7b0b3d76e5a68f5",
+   "createdAt": "2027-01-01T02:09:41.384667Z",
+   "blobs": {
+    "apps/web/src/components/views/right_panel/TimelineCard.tsx": "34e0c2eab5edefdf39c324ef7382c52c322ec04c",
+    "apps/web/src/components/structures/RoomView.tsx": "fa12d8e77a548e3bb46ada4887e94ca83db570cb",
+    "apps/web/src/components/structures/UploadBar.tsx": "b118e197a5d1389aff2042da10859198ce5affa1"
+   }
+  },
+  "element-hq/element-web#9304": {
+   "path": "keyword/element-hq__element-web/9304.json",
+   "commitSha": "a54100448e47af8fac256523e7b0b3d76e5a68f5",
+   "createdAt": "2027-01-01T02:09:42.603354Z",
+   "blobs": {
+    "apps/web/src/components/views/context_menus/DeveloperToolsOption.tsx": "b1b8a5b13666593c5f16b1d10a0bdc700f628251",
+    "apps/web/src/components/views/context_menus/RoomGeneralContextMenu.tsx": "f7cec13c31b43752ada7a9285215a6a37cf5167e",
+    "apps/web/src/components/structures/FileDropTarget.tsx": "8dd748cecf24e915a13c09f2796cc53c905311f6"
+   }
+  },
+  "element-hq/element-web#6250": {
+   "path": "keyword/element-hq__element-web/6250.json",
+   "commitSha": "a54100448e47af8fac256523e7b0b3d76e5a68f5",
+   "createdAt": "2027-01-01T02:09:43.780811Z",
+   "blobs": {
+    "apps/web/webpack.config.ts": "cbe415c488ef91285056e400ceb9ef3894f096ac",
+    "apps/desktop/electron-builder.ts": "e9dcadad3d69b87bd1a66013897b57a5d65b4e1f",
+    "apps/desktop/src/electron-main.ts": "16c954c4dd06ea9aa5b1ec51977696a1f884491b"
+   }
+  },
+  "element-hq/element-web#3838": {
+   "path": "keyword/element-hq__element-web/3838.json",
+   "commitSha": "a54100448e47af8fac256523e7b0b3d76e5a68f5",
+   "createdAt": "2027-01-01T02:09:45.004633Z",
+   "blobs": {
+    "apps/desktop/src/electron-main.ts": "16c954c4dd06ea9aa5b1ec51977696a1f884491b",
+    "apps/web/webpack.config.ts": "cbe415c488ef91285056e400ceb9ef3894f096ac",
+    "apps/web/src/serviceworker/index.ts": "ae045ee04bf515c0be2959c7df8dbd36f0fa5107"
+   }
+  },
+  "element-hq/element-web#22435": {
+   "path": "keyword/element-hq__element-web/22435.json",
+   "commitSha": "a54100448e47af8fac256523e7b0b3d76e5a68f5",
+   "createdAt": "2027-01-01T02:09:46.174356Z",
+   "blobs": {
+    "apps/web/webpack.config.ts": "cbe415c488ef91285056e400ceb9ef3894f096ac",
+    "apps/web/src/vector/modernizr.cjs": "dc34ec3e85ae23388442220aaa6ceff7b1df7de9",
+    "apps/web/src/serviceworker/index.ts": "ae045ee04bf515c0be2959c7df8dbd36f0fa5107"
+   }
+  },
+  "element-hq/element-web#22356": {
+   "path": "keyword/element-hq__element-web/22356.json",
+   "commitSha": "a54100448e47af8fac256523e7b0b3d76e5a68f5",
+   "createdAt": "2027-01-01T02:09:47.379682Z",
+   "blobs": {
+    "apps/web/webpack.config.ts": "cbe415c488ef91285056e400ceb9ef3894f096ac",
+    "apps/desktop/src/electron-main.ts": "16c954c4dd06ea9aa5b1ec51977696a1f884491b",
+    "apps/web/src/components/views/dialogs/BaseDialog.tsx": "80339908f3b18898441659c26f20f9499028f973"
+   }
+  },
+  "element-hq/element-web#20786": {
+   "path": "keyword/element-hq__element-web/20786.json",
+   "commitSha": "a54100448e47af8fac256523e7b0b3d76e5a68f5",
+   "createdAt": "2027-01-01T02:09:48.596761Z",
+   "blobs": {
+    "apps/web/src/serviceworker/index.ts": "ae045ee04bf515c0be2959c7df8dbd36f0fa5107",
+    "apps/desktop/src/updater.ts": "d7e6da788d01319eee6059d02fe5e0dbcfa9b7ef",
+    "packages/shared-components/src/room/timeline/TimelineView/TimelineView.tsx": "82290ba5f9a3c9d3c46b9838008e441d2585643b"
+   }
+  },
+  "element-hq/element-web#19909": {
+   "path": "keyword/element-hq__element-web/19909.json",
+   "commitSha": "a54100448e47af8fac256523e7b0b3d76e5a68f5",
+   "createdAt": "2027-01-01T02:09:49.801050Z",
+   "blobs": {
+    "apps/web/webpack.config.ts": "cbe415c488ef91285056e400ceb9ef3894f096ac",
+    "apps/web/src/settings/watchers/ThemeWatcher.ts": "7266279166377cce4749c445821d91b73b2bd971",
+    "apps/web/src/theme.ts": "15f0915163577f06e0508181dfaa3662221280a9"
+   }
+  },
+  "element-hq/element-web#19310": {
+   "path": "keyword/element-hq__element-web/19310.json",
+   "commitSha": "a54100448e47af8fac256523e7b0b3d76e5a68f5",
+   "createdAt": "2027-01-01T02:09:51.014344Z",
+   "blobs": {
+    "apps/web/src/Markdown.ts": "a9d9f43fdca93e22ae4edfb3ceba2d600ca9b41f",
+    "packages/playwright-common/src/flaky-reporter.ts": "d76b887c500f15df75f4d8547741546342f7efbd",
+    "apps/desktop/src/electron-main.ts": "16c954c4dd06ea9aa5b1ec51977696a1f884491b"
+   }
+  },
+  "element-hq/element-web#13414": {
+   "path": "keyword/element-hq__element-web/13414.json",
+   "commitSha": "a54100448e47af8fac256523e7b0b3d76e5a68f5",
+   "createdAt": "2027-01-01T02:09:52.224266Z",
+   "blobs": {
+    "apps/web/src/Lifecycle.ts": "3326361c5c9f1e0cff1cbdb879c15ab38bd7b99e",
+    "apps/web/src/MatrixClientPeg.ts": "da912294a0e71224a3fb3ecc45ebc4214137ece1",
+    "apps/web/src/utils/SessionLock.ts": "096f5d1fb575fa5f7d5cb40cab581060719c4f46"
+   }
+  },
+  "element-hq/element-web#13849": {
+   "path": "keyword/element-hq__element-web/13849.json",
+   "commitSha": "a54100448e47af8fac256523e7b0b3d76e5a68f5",
+   "createdAt": "2027-01-01T02:09:53.433953Z",
+   "blobs": {
+    "packages/shared-components/src/room/timeline/TimelineView/TimelineView.tsx": "82290ba5f9a3c9d3c46b9838008e441d2585643b",
+    "packages/shared-components/src/room/timeline/event-tile/body/DecryptionFailureBodyView/DecryptionFailureBodyView.tsx": "0c48401d5aed6854f8439d49242e03e3d946cfd8",
+    "apps/web/src/components/structures/NewTimelinePanel.tsx": "89c97c31d842c4bdb8453559cde8d1d46ee2bf29"
+   }
+  },
+  "element-hq/element-web#11596": {
+   "path": "keyword/element-hq__element-web/11596.json",
+   "commitSha": "a54100448e47af8fac256523e7b0b3d76e5a68f5",
+   "createdAt": "2027-01-01T02:09:54.619971Z",
+   "blobs": {
+    "apps/web/src/components/views/elements/TruncatedList.tsx": "b3102bcc3cf4ea8ebd6a870a3a319e68c9da5884",
+    "knip.ts": "249277e0c9f4f94ead204cfec7cc47959cad681c",
+    "apps/web/src/Markdown.ts": "a9d9f43fdca93e22ae4edfb3ceba2d600ca9b41f"
+   }
+  },
+  "element-hq/element-web#5898": {
+   "path": "keyword/element-hq__element-web/5898.json",
+   "commitSha": "a54100448e47af8fac256523e7b0b3d76e5a68f5",
+   "createdAt": "2027-01-01T02:09:55.810792Z",
+   "blobs": {
+    "apps/web/src/utils/leave-behaviour.ts": "d10a19c6bc27853b61b49dd1429f4f8124853695",
+    "apps/web/src/utils/ErrorUtils.tsx": "79027625be2d60e7b4d4fd860fc87ce8c026c5de",
+    "apps/web/src/utils/MultiInviter.ts": "ea62dcebd3e1839be2aa3e9f8e51f860734862ee"
+   }
+  },
+  "element-hq/element-web#5440": {
+   "path": "keyword/element-hq__element-web/5440.json",
+   "commitSha": "a54100448e47af8fac256523e7b0b3d76e5a68f5",
+   "createdAt": "2027-01-01T02:09:57.017431Z",
+   "blobs": {
+    "apps/web/src/accessibility/KeyboardShortcuts.ts": "5af0a205790019829baf66a099968820c584e314",
+    "apps/web/src/components/structures/MultiSelectKeyboardNavigation.tsx": "fcf61d6168d4e6674ddfe40080a25b6bbc436fd3",
+    "packages/shared-components/src/room/LightboxNavigationView/LightboxNavigationView.tsx": "d75610e967736545c68d3688ebd58c36f3597388"
+   }
+  },
+  "element-hq/element-web#22990": {
+   "path": "keyword/element-hq__element-web/22990.json",
+   "commitSha": "a54100448e47af8fac256523e7b0b3d76e5a68f5",
+   "createdAt": "2027-01-01T02:09:58.248334Z",
+   "blobs": {
+    "apps/web/src/rageshake/submit-rageshake.ts": "a1df3dbeb78e84718cb1d64ee74ad411fceda9c7",
+    "packages/playwright-common/src/flaky-reporter.ts": "d76b887c500f15df75f4d8547741546342f7efbd",
+    "apps/web/webpack.config.ts": "cbe415c488ef91285056e400ceb9ef3894f096ac"
+   }
+  },
+  "element-hq/element-web#22915": {
+   "path": "keyword/element-hq__element-web/22915.json",
+   "commitSha": "a54100448e47af8fac256523e7b0b3d76e5a68f5",
+   "createdAt": "2027-01-01T02:09:59.468992Z",
+   "blobs": {
+    "apps/web/src/rageshake/submit-rageshake.ts": "a1df3dbeb78e84718cb1d64ee74ad411fceda9c7",
+    "apps/web/webpack.config.ts": "cbe415c488ef91285056e400ceb9ef3894f096ac",
+    "apps/web/src/vector/platform/ElectronPlatform.tsx": "b7d359997c508c1200b1b4ace27ab82909b6da6e"
+   }
+  },
+  "element-hq/element-web#22702": {
+   "path": "keyword/element-hq__element-web/22702.json",
+   "commitSha": "a54100448e47af8fac256523e7b0b3d76e5a68f5",
+   "createdAt": "2027-01-01T02:10:00.679983Z",
+   "blobs": {
+    "apps/web/src/vector/index.ts": "6e2a6706e6b6bdcdd6070fb1eacdec5f116220f1",
+    "packages/shared-components/src/room/timeline/event-tile/body/DecryptionFailureBodyView/DecryptionFailureBodyView.tsx": "0c48401d5aed6854f8439d49242e03e3d946cfd8",
+    "apps/web/src/Avatar.ts": "f2995b3325da39bdfffb08f600233aa28a4f1b4d"
+   }
+  },
+  "element-hq/element-web#22588": {
+   "path": "keyword/element-hq__element-web/22588.json",
+   "commitSha": "a54100448e47af8fac256523e7b0b3d76e5a68f5",
+   "createdAt": "2027-01-01T02:10:01.919350Z",
+   "blobs": {
+    "apps/web/src/serviceworker/index.ts": "ae045ee04bf515c0be2959c7df8dbd36f0fa5107",
+    "apps/web/webpack.config.ts": "cbe415c488ef91285056e400ceb9ef3894f096ac",
+    "apps/web/src/components/views/dialogs/InviteDialog.tsx": "3ec5298de94ad5e2b2f640c5a441556cd132c917"
+   }
+  },
+  "element-hq/element-web#22009": {
+   "path": "keyword/element-hq__element-web/22009.json",
+   "commitSha": "a54100448e47af8fac256523e7b0b3d76e5a68f5",
+   "createdAt": "2027-01-01T02:10:03.103624Z",
+   "blobs": {
+    "apps/web/playwright/element-web-test.ts": "60e1080f91567f632d24c2b5396e01f2cfa82bc4",
+    "apps/web/src/rageshake/submit-rageshake.ts": "a1df3dbeb78e84718cb1d64ee74ad411fceda9c7",
+    "apps/web/src/serviceworker/index.ts": "ae045ee04bf515c0be2959c7df8dbd36f0fa5107"
+   }
+  },
+  "element-hq/element-web#21612": {
+   "path": "keyword/element-hq__element-web/21612.json",
+   "commitSha": "a54100448e47af8fac256523e7b0b3d76e5a68f5",
+   "createdAt": "2027-01-01T02:10:04.331546Z",
+   "blobs": {
+    "apps/web/src/serviceworker/index.ts": "ae045ee04bf515c0be2959c7df8dbd36f0fa5107",
+    "apps/web/src/rageshake/submit-rageshake.ts": "a1df3dbeb78e84718cb1d64ee74ad411fceda9c7",
+    "apps/desktop/src/electron-main.ts": "16c954c4dd06ea9aa5b1ec51977696a1f884491b"
+   }
+  },
+  "element-hq/element-web#18589": {
+   "path": "keyword/element-hq__element-web/18589.json",
+   "commitSha": "a54100448e47af8fac256523e7b0b3d76e5a68f5",
+   "createdAt": "2027-01-01T02:10:05.532375Z",
+   "blobs": {
+    "apps/web/src/stores/DocumentPipStore.ts": "d25c7ee2c916ea0aca3cd17f36eea1892c1dcafa",
+    "apps/desktop/src/pip-window.ts": "c6050b67fdf39c638bdb117891384d69a75d36fb",
+    "apps/web/src/components/structures/PictureInPictureDragger.tsx": "4a2c76eb49af57dfae3d87564db54b5e19559848"
+   }
+  },
+  "element-hq/element-web#14555": {
+   "path": "keyword/element-hq__element-web/14555.json",
+   "commitSha": "a54100448e47af8fac256523e7b0b3d76e5a68f5",
+   "createdAt": "2027-01-01T02:10:06.734692Z",
+   "blobs": {
+    "apps/web/src/Avatar.ts": "f2995b3325da39bdfffb08f600233aa28a4f1b4d",
+    "apps/web/src/settings/watchers/ThemeWatcher.ts": "7266279166377cce4749c445821d91b73b2bd971",
+    "packages/shared-components/.storybook/preview.tsx": "e22f8cfe7c2fbee3129657c0f60fd92e7a5f7c36"
+   }
+  },
+  "element-hq/element-web#14447": {
+   "path": "keyword/element-hq__element-web/14447.json",
+   "commitSha": "a54100448e47af8fac256523e7b0b3d76e5a68f5",
+   "createdAt": "2027-01-01T02:10:07.944934Z",
+   "blobs": {
+    "apps/web/src/components/views/messages/TextualBodyFactory.tsx": "931f832130451ea5a0563ad973632b7d3db41d1c",
+    "apps/web/src/Notifier.ts": "c4d64a16df7dff5e79e49870c89fa03552faca6f",
+    "apps/web/src/viewmodels/message-body/EventContentBodyViewModel.ts": "38103d9d3e0650b9affa771689bf5771fe708809"
+   }
+  },
+  "element-hq/element-web#9234": {
+   "path": "keyword/element-hq__element-web/9234.json",
+   "commitSha": "a54100448e47af8fac256523e7b0b3d76e5a68f5",
+   "createdAt": "2027-01-01T02:10:09.141373Z",
+   "blobs": {
+    "apps/web/src/viewmodels/room/timeline/RoomTimelineViewModel.ts": "5eb3e2a2585a64fdda87030523c983710d27d703",
+    "apps/web/src/ContentMessages.ts": "975cf02bd56dda686a882efd46c77be9b437c79a",
+    "packages/shared-components/src/room/timeline/TimelineView/TimelineView.tsx": "82290ba5f9a3c9d3c46b9838008e441d2585643b"
+   }
+  },
+  "element-hq/element-web#5424": {
+   "path": "keyword/element-hq__element-web/5424.json",
+   "commitSha": "a54100448e47af8fac256523e7b0b3d76e5a68f5",
+   "createdAt": "2027-01-01T02:10:10.357380Z",
+   "blobs": {
+    "apps/web/src/Markdown.ts": "a9d9f43fdca93e22ae4edfb3ceba2d600ca9b41f",
+    "packages/playwright-common/src/flaky-reporter.ts": "d76b887c500f15df75f4d8547741546342f7efbd",
+    "apps/web/webpack.config.ts": "cbe415c488ef91285056e400ceb9ef3894f096ac"
+   }
+  },
+  "element-hq/element-web#25564": {
+   "path": "keyword/element-hq__element-web/25564.json",
+   "commitSha": "a54100448e47af8fac256523e7b0b3d76e5a68f5",
+   "createdAt": "2027-01-01T02:10:11.533385Z",
+   "blobs": {
+    "apps/web/src/vector/modernizr.cjs": "dc34ec3e85ae23388442220aaa6ceff7b1df7de9",
+    "apps/web/src/vector/index.ts": "6e2a6706e6b6bdcdd6070fb1eacdec5f116220f1",
+    "apps/web/src/SlidingSyncManager.ts": "3ba22b8298c66de3c919bea90757245caa606c99"
+   }
+  },
+  "element-hq/element-web#25483": {
+   "path": "keyword/element-hq__element-web/25483.json",
+   "commitSha": "a54100448e47af8fac256523e7b0b3d76e5a68f5",
+   "createdAt": "2027-01-01T02:10:12.766937Z",
+   "blobs": {
+    "apps/desktop/src/updater.ts": "d7e6da788d01319eee6059d02fe5e0dbcfa9b7ef",
+    "apps/web/src/vector/modernizr.cjs": "dc34ec3e85ae23388442220aaa6ceff7b1df7de9",
+    "packages/playwright-common/src/flaky-reporter.ts": "d76b887c500f15df75f4d8547741546342f7efbd"
+   }
+  },
+  "element-hq/element-web#23284": {
+   "path": "keyword/element-hq__element-web/23284.json",
+   "commitSha": "a54100448e47af8fac256523e7b0b3d76e5a68f5",
+   "createdAt": "2027-01-01T02:10:13.898632Z",
+   "blobs": {
+    "apps/web/src/utils/Singleflight.ts": "f34c268bbd72c00cec75ba6b9d0a677a17a997d1",
+    "apps/web/src/DecryptionFailureTracker.ts": "7cb8031d24329b11fb8a48eade6803ad77f6fa75",
+    "packages/playwright-common/src/flaky-reporter.ts": "d76b887c500f15df75f4d8547741546342f7efbd"
+   }
+  },
+  "element-hq/element-web#21784": {
+   "path": "keyword/element-hq__element-web/21784.json",
+   "commitSha": "a54100448e47af8fac256523e7b0b3d76e5a68f5",
+   "createdAt": "2027-01-01T02:10:15.129745Z",
+   "blobs": {
+    "apps/web/src/vector/platform/ElectronPlatform.tsx": "b7d359997c508c1200b1b4ace27ab82909b6da6e",
+    "apps/web/webpack.config.ts": "cbe415c488ef91285056e400ceb9ef3894f096ac",
+    "apps/desktop/src/electron-main.ts": "16c954c4dd06ea9aa5b1ec51977696a1f884491b"
+   }
+  },
+  "element-hq/element-web#18621": {
+   "path": "keyword/element-hq__element-web/18621.json",
+   "commitSha": "a54100448e47af8fac256523e7b0b3d76e5a68f5",
+   "createdAt": "2027-01-01T02:10:16.300109Z",
+   "blobs": {
+    "apps/web/webpack.config.ts": "cbe415c488ef91285056e400ceb9ef3894f096ac",
+    "packages/shared-components/src/core/i18n/i18n.tsx": "676df542c2c26007f512d1ace6e20c99051c44af",
+    "apps/web/src/vector/index.ts": "6e2a6706e6b6bdcdd6070fb1eacdec5f116220f1"
+   }
+  },
+  "element-hq/element-web#22580": {
+   "path": "keyword/element-hq__element-web/22580.json",
+   "commitSha": "a54100448e47af8fac256523e7b0b3d76e5a68f5",
+   "createdAt": "2027-01-01T02:10:17.449354Z",
+   "blobs": {
+    "apps/web/src/DecryptionFailureTracker.ts": "7cb8031d24329b11fb8a48eade6803ad77f6fa75",
+    "apps/web/vitest.config.ts": "020700a879d4accb087d81bdd86103db361fe89b",
+    "apps/web/src/components/views/messages/LegacyCallEvent.tsx": "2941705b0b410d1e7de8ca9569d19e1f64c30e00"
+   }
+  },
+  "element-hq/element-web#22215": {
+   "path": "keyword/element-hq__element-web/22215.json",
+   "commitSha": "a54100448e47af8fac256523e7b0b3d76e5a68f5",
+   "createdAt": "2027-01-01T02:10:18.664108Z",
+   "blobs": {
+    "apps/web/src/components/views/rooms/EditMessageComposer.tsx": "40a4eb5f969d10b88d7bf04891cdf70bbcebd0f3",
+    "apps/web/src/components/views/rooms/EditMessageComposerWrapper.tsx": "0ca67c94e6826d7308f1d544fa3934afea09f431",
+    "apps/web/src/components/structures/NewTimelinePanel.tsx": "89c97c31d842c4bdb8453559cde8d1d46ee2bf29"
+   }
+  },
+  "element-hq/element-web#22155": {
+   "path": "keyword/element-hq__element-web/22155.json",
+   "commitSha": "a54100448e47af8fac256523e7b0b3d76e5a68f5",
+   "createdAt": "2027-01-01T02:10:19.898340Z",
+   "blobs": {
+    "apps/web/src/serviceworker/index.ts": "ae045ee04bf515c0be2959c7df8dbd36f0fa5107",
+    "apps/web/src/DecryptionFailureTracker.ts": "7cb8031d24329b11fb8a48eade6803ad77f6fa75",
+    "apps/web/src/vector/modernizr.cjs": "dc34ec3e85ae23388442220aaa6ceff7b1df7de9"
+   }
+  },
+  "element-hq/element-web#20478": {
+   "path": "keyword/element-hq__element-web/20478.json",
+   "commitSha": "a54100448e47af8fac256523e7b0b3d76e5a68f5",
+   "createdAt": "2027-01-01T02:10:21.114901Z",
+   "blobs": {
+    "scripts/gen-workflow-mermaid.ts": "d1cadc4e46fd4a77749bf0128606f3a120628499",
+    "packages/playwright-common/src/flaky-reporter.ts": "d76b887c500f15df75f4d8547741546342f7efbd",
+    "apps/desktop/src/updater.ts": "d7e6da788d01319eee6059d02fe5e0dbcfa9b7ef"
+   }
+  },
+  "element-hq/element-web#20138": {
+   "path": "keyword/element-hq__element-web/20138.json",
+   "commitSha": "a54100448e47af8fac256523e7b0b3d76e5a68f5",
+   "createdAt": "2027-01-01T02:10:22.345219Z",
+   "blobs": {
+    "apps/web/src/components/views/elements/AppTile.tsx": "1fb2336e3b5eba5302164780fb3de6cb98fc8005",
+    "apps/web/src/components/views/elements/ImageView.tsx": "31353f8efd8b23a6fb3895918ef2dc64548be3fa",
+    "apps/web/src/components/structures/MultiSelectKeyboardNavigation.tsx": "fcf61d6168d4e6674ddfe40080a25b6bbc436fd3"
+   }
+  },
+  "element-hq/element-web#19457": {
+   "path": "keyword/element-hq__element-web/19457.json",
+   "commitSha": "a54100448e47af8fac256523e7b0b3d76e5a68f5",
+   "createdAt": "2027-01-01T02:10:23.574858Z",
+   "blobs": {
+    "packages/shared-components/src/room/timeline/event-tile/EventTileView/EventTileView.stories.tsx": "d2d74d69e88471b6a262daee02963dbac1e1df19",
+    "apps/web/src/vector/modernizr.cjs": "dc34ec3e85ae23388442220aaa6ceff7b1df7de9",
+    "apps/web/src/utils/Singleflight.ts": "f34c268bbd72c00cec75ba6b9d0a677a17a997d1"
+   }
+  },
+  "element-hq/element-web#18435": {
+   "path": "keyword/element-hq__element-web/18435.json",
+   "commitSha": "a54100448e47af8fac256523e7b0b3d76e5a68f5",
+   "createdAt": "2027-01-01T02:10:24.782123Z",
+   "blobs": {
+    "apps/web/webpack.config.ts": "cbe415c488ef91285056e400ceb9ef3894f096ac",
+    "apps/web/src/vector/index.ts": "6e2a6706e6b6bdcdd6070fb1eacdec5f116220f1",
+    "packages/shared-components/vite.config.ts": "75b3353fbb93c99456f0f24fc3c17b2e63260664"
+   }
+  },
+  "element-hq/element-web#17970": {
+   "path": "keyword/element-hq__element-web/17970.json",
+   "commitSha": "a54100448e47af8fac256523e7b0b3d76e5a68f5",
+   "createdAt": "2027-01-01T02:10:25.972358Z",
+   "blobs": {
+    "apps/web/src/components/views/elements/StyledRadioButton.tsx": "e56787044fb097134f8e0ad2d96973b8ae8c3a09",
+    "packages/shared-components/src/core/utils/Flex/Flex.ts": "7404bf18749b90c5a120d573656c57b4a03de325",
+    "apps/web/src/components/views/elements/StyledRadioGroup.tsx": "37da341bb4c8a3c00502a785b7bbb3a2c054349a"
+   }
+  },
+  "element-hq/element-web#17897": {
+   "path": "keyword/element-hq__element-web/17897.json",
+   "commitSha": "a54100448e47af8fac256523e7b0b3d76e5a68f5",
+   "createdAt": "2027-01-01T02:10:27.201197Z",
+   "blobs": {
+    "apps/web/src/viewmodels/room/timeline/RoomTimelineViewModel.ts": "5eb3e2a2585a64fdda87030523c983710d27d703",
+    "apps/web/src/components/structures/NewTimelinePanel.tsx": "89c97c31d842c4bdb8453559cde8d1d46ee2bf29",
+    "packages/shared-components/src/room/timeline/TimelineView/TimelineView.tsx": "82290ba5f9a3c9d3c46b9838008e441d2585643b"
+   }
+  },
+  "element-hq/element-web#17509": {
+   "path": "keyword/element-hq__element-web/17509.json",
+   "commitSha": "a54100448e47af8fac256523e7b0b3d76e5a68f5",
+   "createdAt": "2027-01-01T02:10:28.414753Z",
+   "blobs": {
+    "apps/web/playwright/pages/client.ts": "15b87c78db6d327585cde1e92e2cdb2e76c2b11f",
+    "apps/web/src/AddThreepid.ts": "c2bf87a6c8eeffc643d55526b0e982f93943391f",
+    "packages/module-api/src/api/client.ts": "546cfe8372a2d7c6a2f9b4f05c9abc350b94b6fa"
+   }
+  },
+  "element-hq/element-web#15537": {
+   "path": "keyword/element-hq__element-web/15537.json",
+   "commitSha": "a54100448e47af8fac256523e7b0b3d76e5a68f5",
+   "createdAt": "2027-01-01T02:10:29.621783Z",
+   "blobs": {
+    "apps/web/webpack.config.ts": "cbe415c488ef91285056e400ceb9ef3894f096ac",
+    "apps/desktop/src/electron-main.ts": "16c954c4dd06ea9aa5b1ec51977696a1f884491b",
+    "packages/shared-components/src/core/i18n/i18n.tsx": "676df542c2c26007f512d1ace6e20c99051c44af"
+   }
+  },
+  "element-hq/element-web#13332": {
+   "path": "keyword/element-hq__element-web/13332.json",
+   "commitSha": "a54100448e47af8fac256523e7b0b3d76e5a68f5",
+   "createdAt": "2027-01-01T02:10:30.806575Z",
+   "blobs": {
+    "apps/web/src/editor/parts.ts": "b03dc727133dd0812cc7dc205c05de70ba2419c3",
+    "apps/web/src/vector/index.ts": "6e2a6706e6b6bdcdd6070fb1eacdec5f116220f1",
+    "packages/shared-components/src/room/right-panel/MarkdownViewerView/MarkdownViewerView.stories.tsx": "218ea9d5053673ca6b49351c1e7cf25b0b9518ae"
+   }
+  },
+  "element-hq/element-web#11084": {
+   "path": "keyword/element-hq__element-web/11084.json",
+   "commitSha": "a54100448e47af8fac256523e7b0b3d76e5a68f5",
+   "createdAt": "2027-01-01T02:10:32.041943Z",
+   "blobs": {
+    "apps/web/src/components/structures/LoggedInView.tsx": "89611bc3ed16c6038a5eda586e6dd0fbc6272c48",
+    "apps/web/src/components/structures/MatrixChat.tsx": "659ca813d879848bfd1f7d1b17d5117709a53f74",
+    "apps/web/webpack.config.ts": "cbe415c488ef91285056e400ceb9ef3894f096ac"
+   }
+  },
+  "element-hq/element-web#7786": {
+   "path": "keyword/element-hq__element-web/7786.json",
+   "commitSha": "a54100448e47af8fac256523e7b0b3d76e5a68f5",
+   "createdAt": "2027-01-01T02:10:33.248484Z",
+   "blobs": {
+    "apps/desktop/src/electron-main.ts": "16c954c4dd06ea9aa5b1ec51977696a1f884491b",
+    "packages/playwright-common/src/flaky-assignee-finder.ts": "fa92617095c5912d0d81622bcf43697940148ff2",
+    "apps/web/webpack.config.ts": "cbe415c488ef91285056e400ceb9ef3894f096ac"
+   }
+  },
+  "element-hq/element-web#9530": {
+   "path": "keyword/element-hq__element-web/9530.json",
+   "commitSha": "a54100448e47af8fac256523e7b0b3d76e5a68f5",
+   "createdAt": "2027-01-01T02:10:34.431286Z",
+   "blobs": {
+    "apps/web/src/components/views/dialogs/UploadConfirmDialog.tsx": "6951b18f5f0524af41e274e46c71c494a5f2627e",
+    "apps/web/src/utils/messages.ts": "775328198adb3d47dd29e81aeeb523aa0b3e04ac",
+    "apps/web/playwright/sample-files/document-preview-module.js": "bade38771f746af56c2b636951a9b2d9bf791836"
    }
   }
  },

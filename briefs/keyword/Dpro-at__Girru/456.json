@@ -4,22 +4,22 @@
  "repo": "Dpro-at/Girru",
  "issue": 456,
  "title": "Arabic translation: Meetings and GenVR",
- "commitSha": "b3cb13ea1991e3a842ee847e6de7ea7547a1097b",
- "createdAt": "2026-12-30T22:51:47.534749Z",
+ "commitSha": "e2df7ffbf41efa44fa636db8ba61187a322c10d2",
+ "createdAt": "2027-01-01T02:06:30.540281Z",
  "files": [
   {
    "path": "packages/mcp-server/src/tools.ts",
    "startLine": 96,
    "endLine": 119,
    "terms": [
-    "mind",
     "pull",
+    "mind",
     "meetings",
     "personalities",
     "everywhere",
     "including"
    ],
-   "blobOid": "1732f7c8f2daf503697d49f12159a3e460af4976",
+   "blobOid": "56d15b615eb2e3733e4c2ac7638a04df8b176321",
    "snippet": [
     "  },",
     "  CONTENT_PLANNER_TOOL,",

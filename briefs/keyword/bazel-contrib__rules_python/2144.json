@@ -4,49 +4,9 @@
  "repo": "bazel-contrib/rules_python",
  "issue": 2144,
  "title": "[gazelle] Adjust how `imports` is auto-generated",
- "commitSha": "397ed52befa783b5a7fe534f3071f611d078592b",
- "createdAt": "2026-12-28T20:00:02.838589Z",
+ "commitSha": "6f272c931a0acd1d3a63233ad235b1e7eafc39d6",
+ "createdAt": "2027-01-01T02:07:19.436439Z",
  "files": [
-  {
-   "path": "sphinxdocs/sphinxdocs/private/proto_to_markdown.py",
-   "startLine": 198,
-   "endLine": 221,
-   "terms": [
-    "better",
-    "however",
-    "come",
-    "logic",
-    "means",
-    "might"
-   ],
-   "blobOid": "0e26012592132dd006bc54e8ced6b6e7854460c4",
-   "snippet": [
-    "            )",
-    "",
-    "            if doc_string := tag.doc_string.strip():",
-    "                self._write(doc_string, \"\\n\\n\")",
-    "            # Ensure a newline between the directive and the doc fields,",
-    "            # otherwise they get parsed as directive options instead.",
-    "            if not doc_string and tag.attribute:",
-    "                self._write(\"\\n\")",
-    "            self._render_attributes(tag.attribute)",
-    "            self._write(\":::::\\n\")",
-    "        self._write(\"::::::\\n\")",
-    "",
-    "    def _render_repository_rule(self, repo_rule: stardoc_output_pb2.RepositoryRuleInfo):",
-    "        self._write(\"::::::{bzl:repo-rule} \")",
-    "        _sort_attributes_inplace(repo_rule.attribute)",
-    "        self._render_signature(",
-    "            repo_rule.rule_name,",
-    "            repo_rule.attribute,",
-    "            get_name=lambda a: a.name,",
-    "            get_default=lambda a: a.default_value,",
-    "        )",
-    "        self._write(repo_rule.doc_string.strip(), \"\\n\\n\")",
-    "        if repo_rule.attribute:",
-    "            self._render_attributes(repo_rule.attribute)"
-   ]
-  },
   {
    "path": "python/private/stage2_bootstrap_template.py",
    "startLine": 32,
@@ -85,6 +45,46 @@
     "# string, 1 or 0",
     "COVERAGE_INSTRUMENTED = \"%coverage_instrumented%\" == \"1\"",
     ""
+   ]
+  },
+  {
+   "path": "sphinxdocs/sphinxdocs/private/proto_to_markdown.py",
+   "startLine": 150,
+   "endLine": 173,
+   "terms": [
+    "better",
+    "however",
+    "come",
+    "means",
+    "might",
+    "attribute"
+   ],
+   "blobOid": "6ecef9b842b2849692045684381e89bf2d7c83c0",
+   "snippet": [
+    "            )",
+    "",
+    "            if doc_string := tag.doc_string.strip():",
+    "                self._write(doc_string, \"\\n\\n\")",
+    "            # Ensure a newline between the directive and the doc fields,",
+    "            # otherwise they get parsed as directive options instead.",
+    "            if not doc_string and tag.attribute:",
+    "                self._write(\"\\n\")",
+    "            self._render_attributes(tag.attribute)",
+    "            self._write(\":::::\\n\")",
+    "        self._write(\"::::::\\n\")",
+    "",
+    "    def _render_repository_rule(self, repo_rule: stardoc_output_pb2.RepositoryRuleInfo):",
+    "        self._write(\"::::::{bzl:repo-rule} \")",
+    "        _sort_attributes_inplace(repo_rule.attribute)",
+    "        self._render_signature(",
+    "            repo_rule.rule_name,",
+    "            repo_rule.attribute,",
+    "            get_name=lambda a: a.name,",
+    "            get_default=lambda a: a.default_value,",
+    "        )",
+    "        self._write(repo_rule.doc_string.strip(), \"\\n\\n\")",
+    "        if repo_rule.attribute:",
+    "            self._render_attributes(repo_rule.attribute)"
    ]
   },
   {

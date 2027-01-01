@@ -1,0 +1,122 @@
+{
+ "schemaVersion": 1,
+ "kind": "keyword",
+ "repo": "grommet/grommet",
+ "issue": 5853,
+ "title": "Missing type for `List` `children` prop",
+ "commitSha": "0def7674636f6a0038adddf82ac028401442a78f",
+ "createdAt": "2027-01-01T02:09:00.810687Z",
+ "files": [
+  {
+   "path": "tools/draft-release-version-pr.js",
+   "startLine": 65,
+   "endLine": 88,
+   "terms": [
+    "screenshots",
+    "documentation",
+    "expected",
+    "package",
+    "missing",
+    "actual"
+   ],
+   "blobOid": "69f55160368f0dc3f4d433594a7de88d7439edc7",
+   "snippet": [
+    "}",
+    "",
+    "const pkg = JSON.parse(readFileSync(PACKAGE_PATH, 'utf8'));",
+    "if (!/^\\d+\\.\\d+\\.\\d+$/.test(pkg.version)) {",
+    "  throw new Error('Expected a stable package version in package.json.');",
+    "}",
+    "const nextVersion = bumpVersion(pkg.version, bump);",
+    "pkg.version = nextVersion;",
+    "writeFileSync(PACKAGE_PATH, `${JSON.stringify(pkg, null, 2)}\\n`, 'utf8');",
+    "",
+    "const changelog = readFileSync(CHANGELOG_PATH, 'utf8');",
+    "const entry = `# ${nextVersion}\\n\\n${notes}\\n\\n`;",
+    "writeFileSync(CHANGELOG_PATH, entry + changelog, 'utf8');",
+    "",
+    "console.log(",
+    "  `Checklist suggestion: ${suggested}; selected: ${bump} -> v${nextVersion}`,",
+    ");",
+    "setGithubOutput('version', nextVersion);",
+    "setGithubOutput('bump', bump);",
+    "",
+    "// Fill the repository's actual PR template so new sections stay visible.",
+    "const template = readFileSync('.github/PULL_REQUEST_TEMPLATE.md', 'utf8');",
+    "const answers = {",
+    "  'What does this PR do?':"
+   ]
+  },
+  {
+   "path": "src/js/utils/mixins.js",
+   "startLine": 70,
+   "endLine": 84,
+   "terms": [
+    "png",
+    "images",
+    "io",
+    "url",
+    "screen",
+    "find"
+   ],
+   "blobOid": "bda5e73f3209c94669c4fa0a83fe05c53d6e983a",
+   "snippet": [
+    "};",
+    "",
+    "export const getAvailableAtBadge = (availableAt, componentType) => [",
+    "  {",
+    "    url: `https://storybook.grommet.io/?selectedKind=${componentType}-${availableAt}&full=0&stories=1&panelRight=0`,",
+    "    badge:",
+    "      'https://cdn-images-1.medium.com/fit/c/120/120/1*TD1P0HtIH9zF0UEH28zYtw.png',",
+    "    label: 'Storybook',",
+    "  },",
+    "  {",
+    "    url: `https://codesandbox.io/s/github/grommet/grommet-sandbox?initialpath=/${availableAt.toLowerCase()}&module=%2Fsrc%2F${availableAt}.js`,",
+    "    badge: 'https://codesandbox.io/static/img/play-codesandbox.svg',",
+    "    label: 'CodeSandbox',",
+    "  },",
+    "];"
+   ]
+  },
+  {
+   "path": "src/js/components/Markdown/stories/Override.stories.js",
+   "startLine": 20,
+   "endLine": 43,
+   "terms": [
+    "58",
+    "io",
+    "v2",
+    "your",
+    "image",
+    "like"
+   ],
+   "blobOid": "df9a67f3fc9a382bdf90c762a410e78f263dc1ef",
+   "snippet": [
+    "\\`\\`\\`",
+    "",
+    "  > i carry your heart with me",
+    "",
+    "  ![alt text](//v2.grommet.io/assets/IMG_4245.jpg \"Markdown Image\")",
+    "",
+    "  Markdown | Less | Pretty",
+    "  --- | --- | ---",
+    "  *Still* | \\`renders\\` | **nicely**",
+    "  1 | 2 | 3",
+    "`;",
+    "",
+    "const StyledPre = styled.pre.withConfig(styledComponentsConfig)`",
+    "  background-color: #ffca58;",
+    "`;",
+    "",
+    "export const ComponentOverrideMarkdown = () => (",
+    "  // Uncomment <Grommet> lines when using outside of storybook",
+    "  // <Grommet theme={...}>",
+    "  <Box align=\"center\" pad=\"large\">",
+    "    <Markdown components={{ pre: StyledPre }}>{CONTENT}</Markdown>",
+    "  </Box>",
+    "  // </Grommet>",
+    ");"
+   ]
+  }
+ ]
+}

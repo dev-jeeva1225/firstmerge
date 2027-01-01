@@ -4,8 +4,8 @@
  "repo": "bazel-contrib/rules_python",
  "issue": 1901,
  "title": "[FR] (gazelle) Use specified python version to determine whether a module is a stdlib",
- "commitSha": "04139d7cafb4cd35a912aa6e450a81cd5b0bd569",
- "createdAt": "2026-12-29T13:23:41.391540Z",
+ "commitSha": "6f272c931a0acd1d3a63233ad235b1e7eafc39d6",
+ "createdAt": "2027-01-01T02:07:19.202902Z",
  "files": [
   {
    "path": "dev/release/gh.py",
@@ -15,8 +15,8 @@
     "looking",
     "progress",
     "closed",
-    "want",
     "about",
+    "want",
     "specified"
    ],
    "blobOid": "6f5a1d7416d5523131805db0d0b0b49f51b1aec8",
@@ -53,11 +53,11 @@
    "endLine": 629,
    "terms": [
     "ve",
+    "analysis",
     "maybe",
     "tell",
-    "analysis",
-    "stdlib",
-    "clear"
+    "interpreter",
+    "stdlib"
    ],
    "blobOid": "f253319d5ff57daefa5188f928b590a4bdb83797",
    "snippet": [
@@ -89,17 +89,17 @@
   },
   {
    "path": "sphinxdocs/sphinxdocs/private/proto_to_markdown.py",
-   "startLine": 347,
-   "endLine": 370,
+   "startLine": 299,
+   "endLine": 322,
    "terms": [
     "tell",
     "looking",
     "us",
-    "processing",
     "rule",
-    "present"
+    "present",
+    "there"
    ],
-   "blobOid": "0e26012592132dd006bc54e8ced6b6e7854460c4",
+   "blobOid": "6ecef9b842b2849692045684381e89bf2d7c83c0",
    "snippet": [
     "        #   be last (or second to last, if kwargs is present).",
     "        # * Stardoc doesn't explicitly tell us if an arg is `*args` or",

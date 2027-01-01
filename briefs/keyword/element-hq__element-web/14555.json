@@ -1,0 +1,123 @@
+{
+ "schemaVersion": 1,
+ "kind": "keyword",
+ "repo": "element-hq/element-web",
+ "issue": 14555,
+ "title": "Theming docs: Describe what the defaults are for light/dark",
+ "commitSha": "a54100448e47af8fac256523e7b0b3d76e5a68f5",
+ "createdAt": "2027-01-01T02:10:06.734692Z",
+ "files": [
+  {
+   "path": "apps/web/src/Avatar.ts",
+   "startLine": 62,
+   "endLine": 85,
+   "terms": [
+    "theming",
+    "dark",
+    "light",
+    "what"
+   ],
+   "blobOid": "f2995b3325da39bdfffb08f600233aa28a4f1b4d",
+   "snippet": [
+    "    // eslint-disable-next-line react-hooks/rules-of-hooks",
+    "    const index = useIdColorHash(id);",
+    "",
+    "    // Use light colors by default",
+    "    return isDarkTheme() ? AVATAR_TEXT_DARK_COLORS[index - 1] : AVATAR_TEXT_LIGHT_COLORS[index - 1];",
+    "}",
+    "",
+    "export function avatarUrlForUser(",
+    "    user: Pick<User, \"avatarUrl\">,",
+    "    width: number,",
+    "    height: number,",
+    "    resizeMethod?: ResizeMethod,",
+    "): string | null {",
+    "    if (!user.avatarUrl) return null;",
+    "    return mediaFromMxc(user.avatarUrl).getThumbnailOfSourceHttp(width, height, resizeMethod);",
+    "}",
+    "",
+    "function isValidHexColor(color: string): boolean {",
+    "    return (",
+    "        typeof color === \"string\" &&",
+    "        (color.length === 7 || color.length === 9) &&",
+    "        color.startsWith(\"#\") &&",
+    "        !color",
+    "            .slice(1)"
+   ]
+  },
+  {
+   "path": "apps/web/src/settings/watchers/ThemeWatcher.ts",
+   "startLine": 38,
+   "endLine": 61,
+   "terms": [
+    "dark",
+    "light",
+    "defaults"
+   ],
+   "blobOid": "7266279166377cce4749c445821d91b73b2bd971",
+   "snippet": [
+    "",
+    "    public constructor() {",
+    "        super();",
+    "        // we have both here as each may either match or not match, so by having both",
+    "        // we can get the tristate of dark/light/unsupported",
+    "        this.preferDark = window.matchMedia(\"(prefers-color-scheme: dark)\");",
+    "        this.preferLight = window.matchMedia(\"(prefers-color-scheme: light)\");",
+    "        this.preferHighContrast = window.matchMedia(\"(prefers-contrast: more)\");",
+    "",
+    "        this.currentTheme = this.getEffectiveTheme();",
+    "    }",
+    "",
+    "    public start(): void {",
+    "        this.themeWatchRef = SettingsStore.watchSetting(\"theme\", null, this.onChange);",
+    "        this.systemThemeWatchRef = SettingsStore.watchSetting(\"use_system_theme\", null, this.onChange);",
+    "        this.preferDark.addEventListener(\"change\", this.onChange);",
+    "        this.preferLight.addEventListener(\"change\", this.onChange);",
+    "        this.preferHighContrast.addEventListener(\"change\", this.onChange);",
+    "        this.dispatcherRef = dis.register(this.onAction);",
+    "    }",
+    "",
+    "    public stop(): void {",
+    "        this.preferDark.removeEventListener(\"change\", this.onChange);",
+    "        this.preferLight.removeEventListener(\"change\", this.onChange);"
+   ]
+  },
+  {
+   "path": "packages/shared-components/.storybook/preview.tsx",
+   "startLine": 7,
+   "endLine": 30,
+   "terms": [
+    "dark",
+    "light",
+    "docs"
+   ],
+   "blobOid": "e22f8cfe7c2fbee3129657c0f60fd92e7a5f7c36",
+   "snippet": [
+    "",
+    "import { definePreview, type Decorator, type ReactRenderer, type StrictArgs } from \"@storybook/react-vite\";",
+    "import addonA11y from \"@storybook/addon-a11y\";",
+    "import addonDesigns from \"@storybook/addon-designs\";",
+    "import addonDocs from \"@storybook/addon-docs\";",
+    "import addonVis from \"storybook-addon-vis\";",
+    "import \"@fontsource/inter/400.css\";",
+    "import \"@fontsource/inter/500.css\";",
+    "import \"@fontsource/inter/600.css\";",
+    "import \"@fontsource/inter/700.css\";",
+    "",
+    "import \"./compound.css\";",
+    "import \"./app-web-root.css\";",
+    "import \"./preview.css\";",
+    "import React, { useLayoutEffect } from \"react\";",
+    "import { TooltipProvider } from \"@vector-im/compound-web\";",
+    "",
+    "import {",
+    "    EventPresentationProvider,",
+    "    type EventDensity,",
+    "    type EventLayout,",
+    "    I18nApi,",
+    "    I18nContext,",
+    "    LinkedTextContext,"
+   ]
+  }
+ ]
+}

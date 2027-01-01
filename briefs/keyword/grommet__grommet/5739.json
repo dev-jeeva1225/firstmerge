@@ -1,0 +1,116 @@
+{
+ "schemaVersion": 1,
+ "kind": "keyword",
+ "repo": "grommet/grommet",
+ "issue": 5739,
+ "title": "InfiniteScroll w/ replace={true} breaks inside a Grid",
+ "commitSha": "0def7674636f6a0038adddf82ac028401442a78f",
+ "createdAt": "2027-01-01T02:09:01.754263Z",
+ "files": [
+  {
+   "path": "tools/draft-release-version-pr.js",
+   "startLine": 65,
+   "endLine": 88,
+   "terms": [
+    "bug",
+    "expected",
+    "relevant",
+    "chrome",
+    "template",
+    "actual"
+   ],
+   "blobOid": "69f55160368f0dc3f4d433594a7de88d7439edc7",
+   "snippet": [
+    "}",
+    "",
+    "const pkg = JSON.parse(readFileSync(PACKAGE_PATH, 'utf8'));",
+    "if (!/^\\d+\\.\\d+\\.\\d+$/.test(pkg.version)) {",
+    "  throw new Error('Expected a stable package version in package.json.');",
+    "}",
+    "const nextVersion = bumpVersion(pkg.version, bump);",
+    "pkg.version = nextVersion;",
+    "writeFileSync(PACKAGE_PATH, `${JSON.stringify(pkg, null, 2)}\\n`, 'utf8');",
+    "",
+    "const changelog = readFileSync(CHANGELOG_PATH, 'utf8');",
+    "const entry = `# ${nextVersion}\\n\\n${notes}\\n\\n`;",
+    "writeFileSync(CHANGELOG_PATH, entry + changelog, 'utf8');",
+    "",
+    "console.log(",
+    "  `Checklist suggestion: ${suggested}; selected: ${bump} -> v${nextVersion}`,",
+    ");",
+    "setGithubOutput('version', nextVersion);",
+    "setGithubOutput('bump', bump);",
+    "",
+    "// Fill the repository's actual PR template so new sections stay visible.",
+    "const template = readFileSync('.github/PULL_REQUEST_TEMPLATE.md', 'utf8');",
+    "const answers = {",
+    "  'What does this PR do?':"
+   ]
+  },
+  {
+   "path": "tools/generate-release-notes.js",
+   "startLine": 783,
+   "endLine": 806,
+   "terms": [
+    "bug",
+    "app",
+    "latest",
+    "many",
+    "version",
+    "include"
+   ],
+   "blobOid": "1956032981307774dc153fbf29feab8d5f567afa",
+   "snippet": [
+    "    }",
+    "",
+    "    const forceIncludeAsBeta = shouldForceIncludeAsBeta(pr);",
+    "    const section = forceIncludeAsBeta ? 'Beta' : getSection(pr);",
+    "    console.error(`  include [${section}] #${pr.number}: ${pr.title}`);",
+    "",
+    "    includedPrs.push({ ...pr, section });",
+    "    included++;",
+    "  }",
+    "",
+    "  const sections = buildReleaseSections(includedPrs);",
+    "",
+    "  console.error(`\\nSummary: ${included} included, ${skipped} skipped.\\n`);",
+    "",
+    "  // ── 5. Format and output ───────────────────────────────────────────────────",
+    "  const inferredReleaseTag = inferNextReleaseTag(fromTag, toValue);",
+    "  const releaseLabel =",
+    "    toValue !== 'HEAD' && /^v\\d/.test(toValue)",
+    "      ? toValue",
+    "      : inferredReleaseTag || `changes through ${toValue}`;",
+    "  const releaseUrl =",
+    "    toValue !== 'HEAD' && /^v\\d/.test(toValue)",
+    "      ? `${GH_RELEASE_URL}/${toValue}`",
+    "      : `${GH_COMPARE_URL}/${fromTag}...${toRef.sha}`;"
+   ]
+  },
+  {
+   "path": "src/js/utils/mixins.js",
+   "startLine": 76,
+   "endLine": 84,
+   "terms": [
+    "codesandbox",
+    "png",
+    "images",
+    "img",
+    "io",
+    "url"
+   ],
+   "blobOid": "bda5e73f3209c94669c4fa0a83fe05c53d6e983a",
+   "snippet": [
+    "      'https://cdn-images-1.medium.com/fit/c/120/120/1*TD1P0HtIH9zF0UEH28zYtw.png',",
+    "    label: 'Storybook',",
+    "  },",
+    "  {",
+    "    url: `https://codesandbox.io/s/github/grommet/grommet-sandbox?initialpath=/${availableAt.toLowerCase()}&module=%2Fsrc%2F${availableAt}.js`,",
+    "    badge: 'https://codesandbox.io/static/img/play-codesandbox.svg',",
+    "    label: 'CodeSandbox',",
+    "  },",
+    "];"
+   ]
+  }
+ ]
+}

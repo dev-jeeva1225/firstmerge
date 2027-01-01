@@ -1,0 +1,116 @@
+{
+ "schemaVersion": 1,
+ "kind": "keyword",
+ "repo": "grommet/grommet",
+ "issue": 6699,
+ "title": "grommet menu does not close on click in canvas",
+ "commitSha": "0def7674636f6a0038adddf82ac028401442a78f",
+ "createdAt": "2027-01-01T02:08:59.902440Z",
+ "files": [
+  {
+   "path": "src/js/utils/mixins.js",
+   "startLine": 76,
+   "endLine": 84,
+   "terms": [
+    "codesandbox",
+    "sandbox",
+    "io",
+    "url",
+    "code",
+    "case"
+   ],
+   "blobOid": "bda5e73f3209c94669c4fa0a83fe05c53d6e983a",
+   "snippet": [
+    "      'https://cdn-images-1.medium.com/fit/c/120/120/1*TD1P0HtIH9zF0UEH28zYtw.png',",
+    "    label: 'Storybook',",
+    "  },",
+    "  {",
+    "    url: `https://codesandbox.io/s/github/grommet/grommet-sandbox?initialpath=/${availableAt.toLowerCase()}&module=%2Fsrc%2F${availableAt}.js`,",
+    "    badge: 'https://codesandbox.io/static/img/play-codesandbox.svg',",
+    "    label: 'CodeSandbox',",
+    "  },",
+    "];"
+   ]
+  },
+  {
+   "path": "tools/draft-release-version-pr.js",
+   "startLine": 65,
+   "endLine": 88,
+   "terms": [
+    "expected",
+    "chrome",
+    "actual",
+    "stay",
+    "version",
+    "browser"
+   ],
+   "blobOid": "69f55160368f0dc3f4d433594a7de88d7439edc7",
+   "snippet": [
+    "}",
+    "",
+    "const pkg = JSON.parse(readFileSync(PACKAGE_PATH, 'utf8'));",
+    "if (!/^\\d+\\.\\d+\\.\\d+$/.test(pkg.version)) {",
+    "  throw new Error('Expected a stable package version in package.json.');",
+    "}",
+    "const nextVersion = bumpVersion(pkg.version, bump);",
+    "pkg.version = nextVersion;",
+    "writeFileSync(PACKAGE_PATH, `${JSON.stringify(pkg, null, 2)}\\n`, 'utf8');",
+    "",
+    "const changelog = readFileSync(CHANGELOG_PATH, 'utf8');",
+    "const entry = `# ${nextVersion}\\n\\n${notes}\\n\\n`;",
+    "writeFileSync(CHANGELOG_PATH, entry + changelog, 'utf8');",
+    "",
+    "console.log(",
+    "  `Checklist suggestion: ${suggested}; selected: ${bump} -> v${nextVersion}`,",
+    ");",
+    "setGithubOutput('version', nextVersion);",
+    "setGithubOutput('bump', bump);",
+    "",
+    "// Fill the repository's actual PR template so new sections stay visible.",
+    "const template = readFileSync('.github/PULL_REQUEST_TEMPLATE.md', 'utf8');",
+    "const answers = {",
+    "  'What does this PR do?':"
+   ]
+  },
+  {
+   "path": "tools/generate-release-notes.js",
+   "startLine": 615,
+   "endLine": 638,
+   "terms": [
+    "version",
+    "try",
+    "url",
+    "both",
+    "same",
+    "build"
+   ],
+   "blobOid": "1956032981307774dc153fbf29feab8d5f567afa",
+   "snippet": [
+    "}",
+    "",
+    "/**",
+    " * Insert the generated notes at the top of the changelog, replacing an",
+    " * existing entry for the same version when one is already present.",
+    " */",
+    "function updateChangelog(file, version, markdown) {",
+    "  const heading = `# ${normalizeVersionHeading(version)}`;",
+    "  const entry = `${heading}\\n\\n${markdown}\\n`;",
+    "  const existing = existsSync(file) ? readFileSync(file, 'utf8') : '';",
+    "  const lines = existing.split('\\n');",
+    "",
+    "  const start = lines.findIndex((line) => line.trim() === heading);",
+    "  let updated;",
+    "  if (start === -1) {",
+    "    updated = `${entry}\\n${existing}`;",
+    "  } else {",
+    "    let end = start + 1;",
+    "    while (end < lines.length && !/^# /.test(lines[end])) end += 1;",
+    "    const before = lines.slice(0, start).join('\\n');",
+    "    const prefix = before && !before.endsWith('\\n') ? `${before}\\n` : before;",
+    "    const rest = lines.slice(end).join('\\n');",
+    "    updated = `${prefix}${entry}\\n${rest}`;",
+    "  }"
+   ]
+  }
+ ]
+}

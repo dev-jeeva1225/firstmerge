@@ -1,0 +1,113 @@
+{
+ "schemaVersion": 1,
+ "kind": "keyword",
+ "repo": "grommet/grommet",
+ "issue": 6836,
+ "title": "List component children not working with React 18 and typescript",
+ "commitSha": "0def7674636f6a0038adddf82ac028401442a78f",
+ "createdAt": "2027-01-01T02:08:58.397531Z",
+ "files": [
+  {
+   "path": "src/js/utils/mixins.js",
+   "startLine": 70,
+   "endLine": 84,
+   "terms": [
+    "codesandbox",
+    "io",
+    "code",
+    "component",
+    "https",
+    "children"
+   ],
+   "blobOid": "bda5e73f3209c94669c4fa0a83fe05c53d6e983a",
+   "snippet": [
+    "};",
+    "",
+    "export const getAvailableAtBadge = (availableAt, componentType) => [",
+    "  {",
+    "    url: `https://storybook.grommet.io/?selectedKind=${componentType}-${availableAt}&full=0&stories=1&panelRight=0`,",
+    "    badge:",
+    "      'https://cdn-images-1.medium.com/fit/c/120/120/1*TD1P0HtIH9zF0UEH28zYtw.png',",
+    "    label: 'Storybook',",
+    "  },",
+    "  {",
+    "    url: `https://codesandbox.io/s/github/grommet/grommet-sandbox?initialpath=/${availableAt.toLowerCase()}&module=%2Fsrc%2F${availableAt}.js`,",
+    "    badge: 'https://codesandbox.io/static/img/play-codesandbox.svg',",
+    "    label: 'CodeSandbox',",
+    "  },",
+    "];"
+   ]
+  },
+  {
+   "path": "src/js/components/Button/stories/CustomThemed/Typescript.stories.tsx",
+   "startLine": 69,
+   "endLine": 83,
+   "terms": [
+    "ts",
+    "io",
+    "v2",
+    "typescript",
+    "https",
+    "grommet"
+   ],
+   "blobOid": "86274c8df69c73f27dfe36ea67a8a85b83fa8080",
+   "snippet": [
+    "    <Box align=\"center\" pad=\"large\">",
+    "      <Button",
+    "        rel=\"noopener\"",
+    "        target=\"_blank\"",
+    "        href=\"https://v2.grommet.io/button\"",
+    "        label=\"Link to Button docs\"",
+    "      />",
+    "    </Box>",
+    "  </>",
+    ");",
+    "TSCustom.storyName = 'TS-Custom';",
+    "",
+    "export default {",
+    "  title: 'Controls/Button/Custom Themed/TS-Custom',",
+    "};"
+   ]
+  },
+  {
+   "path": "tools/release-notes-utils.js",
+   "startLine": 42,
+   "endLine": 65,
+   "terms": [
+    "correct",
+    "template",
+    "ts",
+    "work",
+    "typescript",
+    "component"
+   ],
+   "blobOid": "c7a18b2a2c419534d88cae0a56fb6897c24fb1c3",
+   "snippet": [
+    "    .join(' ')",
+    "    .trim();",
+    "}",
+    "",
+    "/** Identify type-only work without reclassifying mixed component changes. */",
+    "export function isTypeScriptChange(pr) {",
+    "  if ((pr.labels || []).some((label) => /^typescript$/i.test(label.name))) {",
+    "    return true;",
+    "  }",
+    "",
+    "  const title = pr.title || '';",
+    "  return (",
+    "    /\\b(?:typescript|type declarations?|type definitions?|type errors?|typings)\\b|\\b[\\w-]+\\.d\\.ts\\b/i.test(",
+    "      title,",
+    "    ) || /\\b(?:add(?:ed)?|fix(?:ed)?|update(?:d)?)\\b.*\\btypes\\b/i.test(title)",
+    "  );",
+    "}",
+    "",
+    "/** Normalize the opening verb while retaining the description's detail. */",
+    "export function formatReleaseSentence(pr) {",
+    "  let text = (getDescription(pr.body) || pr.title || '')",
+    "    .trim()",
+    "    .replace(/[.!?]+$/, '');",
+    ""
+   ]
+  }
+ ]
+}

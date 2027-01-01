@@ -4,8 +4,8 @@
  "repo": "Dpro-at/Girru",
  "issue": 299,
  "title": "How to take part in Girru",
- "commitSha": "edfcfd40cc4547e6cb665831db2c77641459b461",
- "createdAt": "2026-12-31T07:10:33.298664Z",
+ "commitSha": "e2df7ffbf41efa44fa636db8ba61187a322c10d2",
+ "createdAt": "2027-01-01T02:06:47.692585Z",
  "files": [
   {
    "path": "packages/mcp-server/src/tools.ts",
@@ -19,7 +19,7 @@
     "marked",
     "fix"
    ],
-   "blobOid": "1732f7c8f2daf503697d49f12159a3e460af4976",
+   "blobOid": "56d15b615eb2e3733e4c2ac7638a04df8b176321",
    "snippet": [
     "    inputSchema:{type:'object',properties:{operation:{type:'string',enum:RULE_OPS},id:{type:'string',maxLength:36},text:{type:'string',maxLength:2000},when:{type:['string','null'],maxLength:300},reason:{type:'string',maxLength:500},projectId:{type:['string','null'],maxLength:64},who:{type:'string',e",
     "  },",
@@ -40,17 +40,17 @@
     "    inputSchema:{type:'object',properties:{operation:{type:'string',enum:['status','settings','start','stop']},ram:{type:'object',properties:{mode:{type:'string',enum:['auto','light','custom']},customGb:{type:'integer',minimum:1,maximum:4096}},required:['mode'],additionalProperties:false},worker:{ty",
     "  },",
     "  {",
-    "    name:'workspace_footer',title:'Footer sections',",
-    "    description:'Owner-session only. Read or change which sections the Girru window footer shows, their order, icons only, and whether Approvals comes back when something waits. Sections: chat, agents, library (Personalities, Specialties and Skills), board, runs (everything that runs, and the schedu",
-    "    inputSchema:{type:'object',properties:{operation:{type:'string',enum:['read','set']},order:{type:'array',maxItems:FOOTER_IDS.length,items:{type:'string',enum:FOOTER_IDS}},hidden:{type:'array',maxItems:FOOTER_IDS.length,items:{type:'string',enum:FOOTER_IDS}},iconsOnly:{type:'boolean'},approvalsWh",
-    "  },",
-    "  {"
+    "    name:'live_wallpaper',title:'Live wallpapers',",
+    "    description:'Owner-session only. PREVIEW, only on a Mac; the owner can switch it off in Girru \\u203a Settings \\u203a General. You may switch it off (preview with enabled false) when the owner asks, never on again (read shows state.enabled). Run a wallpaper only when the owner asks for it. While ",
+    "    annotations:{readOnlyHint:false,destructiveHint:false,idempotentHint:false,openWorldHint:false},",
+    "    inputSchema:{type:'object',properties:{operation:{type:'string',enum:['read','preview','use','stop','set','create','make','step','use_world']},enabled:{type:'boolean',enum:[false]},world:{type:'string',minLength:36,maxLength:36},step:{type:'string',enum:['plan','build','movement','agents','ready",
+    "  },"
    ]
   },
   {
    "path": "packages/backend/src/api/routes/chat-conversations.ts",
-   "startLine": 444,
-   "endLine": 467,
+   "startLine": 447,
+   "endLine": 470,
    "terms": [
     "assigns",
     "pull",
@@ -59,7 +59,7 @@
     "marked",
     "github"
    ],
-   "blobOid": "7babf4387f667a07778b95c198109753d5df7d31",
+   "blobOid": "74adb0072f75bca3ebb2e9558bf9472f842e1a07",
    "snippet": [
     "      ...(images.length ? { images: images.map((i) => ({ type: i.type, data: i.bytes.toString('base64'), name: i.name, file: i.file })) } : {}),",
     "      ...(writeFolders.length ? { writeFolders } : {}),",

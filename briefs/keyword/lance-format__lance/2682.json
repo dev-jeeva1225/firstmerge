@@ -4,13 +4,13 @@
  "repo": "lance-format/lance",
  "issue": 2682,
  "title": "Don't materialize any data on `count_rows` if the filter can be satisfied by a scalar index",
- "commitSha": "7a96f0f7591783ac60957ca93cc1cf768a86d59f",
- "createdAt": "2026-12-31T17:10:19.046312Z",
+ "commitSha": "fc0af29a0f14af297cc4fd37e3e21b7067137a4c",
+ "createdAt": "2027-01-01T02:07:38.517151Z",
  "files": [
   {
    "path": "rust/lance/src/io/exec/filtered_read/stream.rs",
-   "startLine": 679,
-   "endLine": 702,
+   "startLine": 676,
+   "endLine": 699,
    "terms": [
     "subtract",
     "satisfy",
@@ -19,7 +19,7 @@
     "don",
     "fast"
    ],
-   "blobOid": "ec15067368c5a71bf3a4b75580116393df1b5d6f",
+   "blobOid": "567c49ab2acb04da6f2da82aa0c0cda232272b14",
    "snippet": [
     "        let mut fragments_to_read: BTreeMap<u32, Vec<Range<u64>>> = BTreeMap::new();",
     "        // Fragment ranges to read after applying scan_range_after_filter",
@@ -59,7 +59,7 @@
     "materialize",
     "queries"
    ],
-   "blobOid": "1074453f6da69d9f1d8f6645f40a36801c68d043",
+   "blobOid": "0c5829673db1c0a0f5c6ddf53d3fd731a33fafd6",
    "snippet": [
     "    materialize_remap,",
     "};",

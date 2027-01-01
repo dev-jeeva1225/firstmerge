@@ -4,13 +4,13 @@
  "repo": "bazel-contrib/rules_python",
  "issue": 841,
  "title": "`py_wheel`: Summary, Description, Description-Content-Type",
- "commitSha": "397ed52befa783b5a7fe534f3071f611d078592b",
- "createdAt": "2026-12-28T19:59:58.223069Z",
+ "commitSha": "6f272c931a0acd1d3a63233ad235b1e7eafc39d6",
+ "createdAt": "2027-01-01T02:07:16.643215Z",
  "files": [
   {
    "path": "tools/wheelmaker.py",
-   "startLine": 71,
-   "endLine": 94,
+   "startLine": 52,
+   "endLine": 75,
    "terms": [
     "core",
     "pypa",
@@ -19,7 +19,7 @@
     "distribution",
     "packaging"
    ],
-   "blobOid": "130592d8508a9b81aa8624aca99c3e55f6b9c5a2",
+   "blobOid": "8fd898b034f9cd831f5400fbf664d292b5cbfb9c",
    "snippet": [
     "",
     "def escape_filename_distribution_name(name):",
@@ -54,10 +54,10 @@
    "terms": [
     "describing",
     "describes",
-    "states",
     "documentation",
-    "sure",
-    "well"
+    "states",
+    "well",
+    "sure"
    ],
    "blobOid": "58759a9f59a2fcdf79fdf61f0be07f9426b304e3",
    "snippet": [
@@ -92,8 +92,8 @@
    "startLine": 95,
    "endLine": 118,
    "terms": [
-    "however",
     "pypa",
+    "however",
     "entirely",
     "those",
     "attribute",

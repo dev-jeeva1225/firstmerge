@@ -1,0 +1,113 @@
+{
+ "schemaVersion": 1,
+ "kind": "keyword",
+ "repo": "grommet/grommet",
+ "issue": 5594,
+ "title": "Background and border are not applied properly when rowDetails is set in DataTable",
+ "commitSha": "0def7674636f6a0038adddf82ac028401442a78f",
+ "createdAt": "2027-01-01T02:09:02.061887Z",
+ "files": [
+  {
+   "path": "src/js/components/DataTable/stories/rowDetails.stories.js",
+   "startLine": 135,
+   "endLine": 140,
+   "terms": [
+    "rowdetails",
+    "provide",
+    "url",
+    "expand",
+    "details",
+    "datum"
+   ],
+   "blobOid": "33a23432dc7da358a1d75032a3ab0878b8186229",
+   "snippet": [
+    "  full: true,",
+    "};",
+    "",
+    "export default {",
+    "  title: 'Visualizations/DataTable/rowDetails',",
+    "};"
+   ]
+  },
+  {
+   "path": "src/js/components/DataTable/stories/typescript/Paginated.stories.tsx",
+   "startLine": 1,
+   "endLine": 24,
+   "terms": [
+    "bryan",
+    "chris",
+    "eric",
+    "complete",
+    "meter",
+    "percent"
+   ],
+   "blobOid": "5854673b932b7e1243daa4650f86ef54d6aee948",
+   "snippet": [
+    "// SPDX-FileCopyrightText: © Hewlett Packard Enterprise Development LP",
+    "// SPDX-License-Identifier: Apache-2.0",
+    "import React from 'react';",
+    "",
+    "import { Box, DataTable, Meter, Text } from 'grommet';",
+    "",
+    "import { ColumnConfig } from '../..';",
+    "",
+    "// This story uses TypeScript",
+    "const amountFormatter = new Intl.NumberFormat('en-US', {",
+    "  style: 'currency',",
+    "  currency: 'USD',",
+    "  minimumFractionDigits: 2,",
+    "});",
+    "",
+    "// Type annotations can only be used in TypeScript files",
+    "// Remove ': ColumnConfig<RowType>[]' if you are not using TypeScript.",
+    "const columns: ColumnConfig<RowType>[] = [",
+    "  {",
+    "    property: 'name',",
+    "    header: <Text>Name with extra</Text>,",
+    "    primary: true,",
+    "    footer: 'Total',",
+    "  },"
+   ]
+  },
+  {
+   "path": "src/js/components/DataTable/stories/typescript/OnSelect.stories.tsx",
+   "startLine": 1,
+   "endLine": 24,
+   "terms": [
+    "bryan",
+    "chris",
+    "eric",
+    "complete",
+    "meter",
+    "percent"
+   ],
+   "blobOid": "aa96004c7685ef16ee85bfda3bea7bf70b389a50",
+   "snippet": [
+    "// SPDX-FileCopyrightText: © Hewlett Packard Enterprise Development LP",
+    "// SPDX-License-Identifier: Apache-2.0",
+    "import React, { useState } from 'react';",
+    "",
+    "import { Box, DataTable, Meter, Text } from 'grommet';",
+    "",
+    "import { ColumnConfig } from '../..';",
+    "",
+    "// This story uses TypeScript",
+    "const amountFormatter = new Intl.NumberFormat('en-US', {",
+    "  style: 'currency',",
+    "  currency: 'USD',",
+    "  minimumFractionDigits: 2,",
+    "});",
+    "",
+    "// Type annotations can only be used in TypeScript files",
+    "// Remove ': ColumnConfig<RowType>[]' if you are not using TypeScript.",
+    "const columns: ColumnConfig<RowType>[] = [",
+    "  {",
+    "    property: 'name',",
+    "    header: <Text>Name with extra</Text>,",
+    "    primary: true,",
+    "    footer: 'Total',",
+    "  },"
+   ]
+  }
+ ]
+}

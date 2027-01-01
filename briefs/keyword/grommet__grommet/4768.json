@@ -1,0 +1,116 @@
+{
+ "schemaVersion": 1,
+ "kind": "keyword",
+ "repo": "grommet/grommet",
+ "issue": 4768,
+ "title": "All Accordion panel are opening when wrapped in InfiniteScroll Utility",
+ "commitSha": "0def7674636f6a0038adddf82ac028401442a78f",
+ "createdAt": "2027-01-01T02:09:02.371517Z",
+ "files": [
+  {
+   "path": "tools/draft-release-version-pr.js",
+   "startLine": 46,
+   "endLine": 69,
+   "terms": [
+    "bug",
+    "expected",
+    "relevant",
+    "chrome",
+    "template",
+    "actual"
+   ],
+   "blobOid": "69f55160368f0dc3f4d433594a7de88d7439edc7",
+   "snippet": [
+    "}",
+    "",
+    "function setGithubOutput(name, value) {",
+    "  const outputFile = process.env.GITHUB_OUTPUT;",
+    "  if (outputFile) appendFileSync(outputFile, `${name}=${value}\\n`);",
+    "}",
+    "",
+    "const notes = readFileSync(NOTES_PATH, 'utf8').trim();",
+    "const checklist = readFileSync(CHECKLIST_PATH, 'utf8');",
+    "const bump = process.env.BUMP_OVERRIDE;",
+    "if (process.env.CHECKLIST_REVIEWED !== 'true') {",
+    "  throw new Error('Review the release checklist before creating a release PR.');",
+    "}",
+    "if (!['patch', 'minor', 'major'].includes(bump)) {",
+    "  throw new Error('Explicitly select patch, minor, or major after review.');",
+    "}",
+    "const suggested = suggestBump(checklist);",
+    "if (!notes || !/^[-*] /m.test(notes)) {",
+    "  throw new Error('Release notes must contain reviewed change entries.');",
+    "}",
+    "",
+    "const pkg = JSON.parse(readFileSync(PACKAGE_PATH, 'utf8'));",
+    "if (!/^\\d+\\.\\d+\\.\\d+$/.test(pkg.version)) {",
+    "  throw new Error('Expected a stable package version in package.json.');"
+   ]
+  },
+  {
+   "path": "src/js/components/InfiniteScroll/InfiniteScroll.js",
+   "startLine": 13,
+   "endLine": 36,
+   "terms": [
+    "load",
+    "rendering",
+    "rendered",
+    "above",
+    "make",
+    "what"
+   ],
+   "blobOid": "4f460aec265de06580036de6a1b2b19a7d808419",
+   "snippet": [
+    "",
+    "const calculateLastPageBound = (show, step) =>",
+    "  show ? Math.floor((show + step) / step) - 1 : 0;",
+    "",
+    "const InfiniteScroll = ({",
+    "  children,",
+    "  items = [],",
+    "  onMore,",
+    "  renderMarker,",
+    "  replace,",
+    "  show,",
+    "  step = 50,",
+    "}) => {",
+    "  // item index to be made visible initially",
+    "  const [scrollShow, setScrollShow] = useState();",
+    "",
+    "  // the last page we have items for",
+    "  const lastPage = useMemo(",
+    "    () => Math.max(0, Math.ceil(items.length / step) - 1),",
+    "    [items.length, step],",
+    "  );",
+    "",
+    "  // the pages we are rendering",
+    "  const [renderPageBounds, setRenderPageBounds] = useState(["
+   ]
+  },
+  {
+   "path": "src/js/utils/mixins.js",
+   "startLine": 76,
+   "endLine": 84,
+   "terms": [
+    "codesandbox",
+    "io",
+    "url",
+    "panel",
+    "screen",
+    "https"
+   ],
+   "blobOid": "bda5e73f3209c94669c4fa0a83fe05c53d6e983a",
+   "snippet": [
+    "      'https://cdn-images-1.medium.com/fit/c/120/120/1*TD1P0HtIH9zF0UEH28zYtw.png',",
+    "    label: 'Storybook',",
+    "  },",
+    "  {",
+    "    url: `https://codesandbox.io/s/github/grommet/grommet-sandbox?initialpath=/${availableAt.toLowerCase()}&module=%2Fsrc%2F${availableAt}.js`,",
+    "    badge: 'https://codesandbox.io/static/img/play-codesandbox.svg',",
+    "    label: 'CodeSandbox',",
+    "  },",
+    "];"
+   ]
+  }
+ ]
+}

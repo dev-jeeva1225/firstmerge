@@ -4,8 +4,8 @@
  "repo": "invoke-ai/InvokeAI",
  "issue": 4208,
  "title": "[enhancement]: Unified Canvas/Mask mode - change \"Erase bounding box\" to \"Erase masked content\"",
- "commitSha": "c7e2a9b804c7a93989c35bb5d55450a55b26a8d8",
- "createdAt": "2026-12-31T07:11:11.767404Z",
+ "commitSha": "b584e54ff0a02481a4deb062524791c28c01b67b",
+ "createdAt": "2027-01-01T02:07:28.441142Z",
  "files": [
   {
    "path": "invokeai/backend/stable_diffusion/diffusers_pipeline.py",
@@ -99,7 +99,7 @@
     "feature",
     "draw"
    ],
-   "blobOid": "d242523d9a60572bc3aaa34ccef62f18884a5267",
+   "blobOid": "672cb3e64cbf234f0b0fa34a415511b7f10dce9b",
    "snippet": [
     "        clear_vram_after_session: After every queue item (each image of a batch), move models held in separate VRAM to RAM and return the freed memory to the GPU driver. Integrated CUDA can also unload the duplicate CUDA copy when keep_ram_copy_of_weights is enabled; the physical-memory effect is ha",
     "        fp8_compute: Whether to request FP8 tensor-core matmuls for eligible published or scaled FP8 weights. Defaults to false. On loaders with the Weight Storage selector (Krea-2 and Z-Image single-file transformers, LTX-2 transformers), the storage choice decides what stays FP8 and this switch on",

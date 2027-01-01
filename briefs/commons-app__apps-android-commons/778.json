@@ -1,0 +1,55 @@
+{
+ "schemaVersion": 1,
+ "kind": "full",
+ "repo": "commons-app/apps-android-commons",
+ "issue": 778,
+ "title": "Reducing Codacy issues",
+ "commitSha": "50bc3c3c6bd8f4ea31d92b3eede603ea898c2a46",
+ "promptVersion": "brief-1.1.0",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "createdAt": "2027-01-01T02:01:23.924177Z",
+ "issueUpdatedAt": "2025-10-08T14:11:36Z",
+ "summary": "The question is about Codacy metric usage, not a code bug. No functional change is required; you just need to understand where static analysis is configured.",
+ "files": [
+  {
+   "path": "app/src/main/java/fr/free/nrw/commons/CommonsApplication.kt",
+   "role": "read",
+   "startLine": 117,
+   "endLine": 135,
+   "why": "This file shows application initialization, including Timber logging setup, which is where Codacy‑related logging or analysis tools would be hooked.",
+   "blobOid": "c4a10243fb36a07b8b064b3bea3bf2777f0c3ac3",
+   "snippet": [
+    "    override fun onCreate() {",
+    "        super.onCreate()",
+    "",
+    "        instance = this",
+    "        init(this)",
+    "",
+    "        ApplicationlessInjection",
+    "            .getInstance(this)",
+    "            .commonsApplicationComponent",
+    "            .inject(this)",
+    "",
+    "        registerActivityLifecycleCallbacks(captchaSolver)",
+    "",
+    "        initTimber()",
+    "",
+    "        if (!defaultPrefs.hasUserManuallyRemovedLocation) {",
+    "            var defaultExifTagsSet = defaultPrefs.getStringSet(Prefs.MANAGED_EXIF_TAGS)",
+    "            if (null == defaultExifTagsSet) {",
+    "                defaultExifTagsSet = HashSet()"
+   ]
+  }
+ ],
+ "flow": [
+  "App launch → CommonsApplication.onCreate() → initTimber()",
+  "initTimber() configures logging that Codacy may analyze"
+ ],
+ "steps": [
+  "Open CommonsApplication.kt and locate the onCreate() method.",
+  "Read the initTimber() call to see how logging is set up.",
+  "Understand that Codacy issues stem from static analysis, not runtime code.",
+  "Decide whether to create a PR that only refactors code to satisfy Codacy or combine it with functional changes."
+ ]
+}

@@ -4,8 +4,8 @@
  "repo": "dry-python/returns",
  "issue": 1049,
  "title": "Further explanation needed",
- "commitSha": "5f99b5c6e2ddb26ec5198edf6328fa274e9851bb",
- "createdAt": "2026-12-28T18:29:13.477494Z",
+ "commitSha": "02804bc7197019016e783ebc0dd77a0c2cb26612",
+ "createdAt": "2027-01-01T02:06:19.135460Z",
  "files": [
   {
    "path": "docs/conf.py",
@@ -99,13 +99,15 @@
     "would",
     "docs"
    ],
-   "blobOid": "19bc877541fde3595f1eac39a5c98335b47ce5d5",
+   "blobOid": "3c30bb3834457d368a5998be325a2f5281e9f776",
    "snippet": [
     "from collections.abc import Callable",
     "from functools import partial as _partial",
     "from functools import wraps",
     "from inspect import BoundArguments, Signature",
     "from typing import Any, TypeAlias, TypeVar",
+    "",
+    "from returns._internal.descriptors import wrap_descriptor",
     "",
     "_ReturnType = TypeVar('_ReturnType')",
     "",
@@ -122,9 +124,7 @@
     "    It is just a ``functools.partial`` wrapper with better typing support.",
     "",
     "    We use a custom ``mypy`` plugin to make sure types are correct.",
-    "    Otherwise, it is currently impossible to properly type this function.",
-    "",
-    "    .. code:: python"
+    "    Otherwise, it is currently impossible to properly type this function."
    ]
   }
  ]

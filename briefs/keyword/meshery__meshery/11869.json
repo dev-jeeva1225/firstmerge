@@ -4,8 +4,8 @@
  "repo": "meshery/meshery",
  "issue": 11869,
  "title": "Create kubectl (krew) Plugin for MeshSync Integration",
- "commitSha": "597222f555c6e69a83babf2ad43790f84c736084",
- "createdAt": "2026-12-30T17:49:17.332702Z",
+ "commitSha": "b4fca0e7e09e74e4306e370e2bbbcee3453ff2b4",
+ "createdAt": "2027-01-01T02:06:20.674160Z",
  "files": [
   {
    "path": "ui/pages/extensions.tsx",
@@ -17,7 +17,7 @@
     "explore",
     "requiring",
     "extensibility",
-    "visual"
+    "snapshots"
    ],
    "blobOid": "d00691ad6c72348d2caf3ca12d80141465c70f62",
    "snippet": [
@@ -88,43 +88,43 @@
    ]
   },
   {
-   "path": "server/models/k8s_context.go",
-   "startLine": 879,
-   "endLine": 902,
+   "path": "server/models/providers.go",
+   "startLine": 445,
+   "endLine": 468,
    "terms": [
-    "strategy",
-    "plugins",
-    "connecting",
+    "offline",
+    "entire",
+    "team",
+    "smp",
     "plugin",
-    "issue",
-    "namespaces"
+    "allows"
    ],
-   "blobOid": "3c3b9ea8c9f9c4d5c2c994b56f00310449193ba3",
+   "blobOid": "7340c2a86ce48748f19b88fd95fed9ed091b2f9b",
    "snippet": [
     "",
-    "\t// Flush only when no other active context references this Kubernetes server.",
-    "\tif otherRefCount == 0 {",
-    "\t\tif provider == nil || provider.GetGenericPersister() == nil {",
-    "\t\t\tevent := events.NewEvent().ActedUpon(ctxUUID).FromSystem(mesheryInstanceUUID).WithSeverity(events.Error).WithCategory(\"meshsync\").WithAction(\"flush\").WithDescription(fmt.Sprintf(\"Error flushing MeshSync data for %s\", ctxName)).WithMetadata(map[string]interface{}{",
-    "\t\t\t\t\"error\": ErrEmptyMeshSyncHandler(),",
-    "\t\t\t})",
-    "\t\t\tif userUUID != uuid.Nil {",
-    "\t\t\t\tevent = event.FromOwner(userUUID)",
-    "\t\t\t}",
-    "\t\t\tbuiltEvent := event.Build()",
-    "\t\t\tpersistAndPublish(builtEvent)",
-    "\t\t\treturn",
+    "func matchesProviderAddress(candidate string, addresses ...string) bool {",
+    "\t// Normalize away surrounding whitespace, trailing slashes, default ports,",
+    "\t// and query/fragment suffixes so a configured \"https://cloud.meshery.io/\"",
+    "\t// or \"https://cloud.meshery.io:443\" still matches a stored ProviderURL of",
+    "\t// \"https://cloud.meshery.io\" (and vice versa).",
+    "\tcandidate = strings.TrimRight(strings.TrimSpace(candidate), \"/\")",
+    "\tif candidate == \"\" {",
+    "\t\treturn false",
+    "\t}",
+    "\tnormCandidate := NormalizeRemoteProviderURL(candidate)",
+    "\tfor _, address := range addresses {",
+    "\t\taddress = strings.TrimRight(strings.TrimSpace(address), \"/\")",
+    "\t\tif address == \"\" {",
+    "\t\t\tcontinue",
     "\t\t}",
-    "",
-    "\t\tdbHandler := provider.GetGenericPersister()",
-    "\t\tunlock := lockDatabaseHandler(dbHandler)",
-    "\t\terr := FlushMeshSyncResourcesForCluster(dbHandler, sid)",
-    "\t\tunlock()",
-    "\t\tif err != nil {",
-    "\t\t\tevent := events.NewEvent().ActedUpon(ctxUUID).FromSystem(mesheryInstanceUUID).WithSeverity(events.Error).WithCategory(\"meshsync\").WithAction(\"flush\").WithDescription(fmt.Sprintf(\"Error flushing MeshSync data for %s\", ctxName)).WithMetadata(map[string]interface{}{",
-    "\t\t\t\t\"error\": ErrFlushMeshSyncData(err, ctxName, serverURL),",
-    "\t\t\t})",
-    "\t\t\tif userUUID != uuid.Nil {"
+    "\t\tif strings.EqualFold(candidate, address) {",
+    "\t\t\treturn true",
+    "\t\t}",
+    "\t\tnormAddress := NormalizeRemoteProviderURL(address)",
+    "\t\tif normCandidate != \"\" && strings.EqualFold(normCandidate, normAddress) {",
+    "\t\t\treturn true",
+    "\t\t}",
+    "\t\tif parsed, err := url.Parse(normAddress); err == nil && parsed.Host != \"\" && strings.EqualFold(candidate, parsed.Host) {"
    ]
   }
  ]

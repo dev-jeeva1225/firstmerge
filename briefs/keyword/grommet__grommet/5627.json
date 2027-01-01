@@ -1,0 +1,122 @@
+{
+ "schemaVersion": 1,
+ "kind": "keyword",
+ "repo": "grommet/grommet",
+ "issue": 5627,
+ "title": "`ExtendFn` type prohibits `Record` return type, requires `theme: ThemeType` as a prop",
+ "commitSha": "0def7674636f6a0038adddf82ac028401442a78f",
+ "createdAt": "2027-01-01T02:09:02.673167Z",
+ "files": [
+  {
+   "path": "src/js/components/Button/stories/CustomThemed/Typescript.stories.tsx",
+   "startLine": 1,
+   "endLine": 24,
+   "terms": [
+    "ts",
+    "io",
+    "v2",
+    "themetype",
+    "themes",
+    "extend"
+   ],
+   "blobOid": "86274c8df69c73f27dfe36ea67a8a85b83fa8080",
+   "snippet": [
+    "// SPDX-FileCopyrightText: © Hewlett Packard Enterprise Development LP",
+    "// SPDX-License-Identifier: Apache-2.0",
+    "import React from 'react';",
+    "",
+    "import { ThemeType } from 'grommet/themes';",
+    "import { Box, Button, Grommet } from 'grommet';",
+    "",
+    "// Type annotations can only be used in TypeScript files.",
+    "// Remove ': ThemeType' if you are not using Typescript.",
+    "const customTheme: ThemeType = {",
+    "  global: {",
+    "    font: {",
+    "      family: 'Arial',",
+    "    },",
+    "  },",
+    "  button: {",
+    "    border: {",
+    "      radius: undefined,",
+    "      color: '#2196f3',",
+    "    },",
+    "    disabled: {",
+    "      color: '#fe2693',",
+    "      opacity: '.2',",
+    "      border: {"
+   ]
+  },
+  {
+   "path": "src/js/utils/mixins.js",
+   "startLine": 70,
+   "endLine": 84,
+   "terms": [
+    "codesandbox",
+    "io",
+    "url",
+    "screen",
+    "https",
+    "props"
+   ],
+   "blobOid": "bda5e73f3209c94669c4fa0a83fe05c53d6e983a",
+   "snippet": [
+    "};",
+    "",
+    "export const getAvailableAtBadge = (availableAt, componentType) => [",
+    "  {",
+    "    url: `https://storybook.grommet.io/?selectedKind=${componentType}-${availableAt}&full=0&stories=1&panelRight=0`,",
+    "    badge:",
+    "      'https://cdn-images-1.medium.com/fit/c/120/120/1*TD1P0HtIH9zF0UEH28zYtw.png',",
+    "    label: 'Storybook',",
+    "  },",
+    "  {",
+    "    url: `https://codesandbox.io/s/github/grommet/grommet-sandbox?initialpath=/${availableAt.toLowerCase()}&module=%2Fsrc%2F${availableAt}.js`,",
+    "    badge: 'https://codesandbox.io/static/img/play-codesandbox.svg',",
+    "    label: 'CodeSandbox',",
+    "  },",
+    "];"
+   ]
+  },
+  {
+   "path": "src/js/themes/grommet.js",
+   "startLine": 14,
+   "endLine": 37,
+   "terms": [
+    "io",
+    "url",
+    "v2",
+    "themes",
+    "extend",
+    "https"
+   ],
+   "blobOid": "6319e36faf7f92a6b8a8f665680989cdda5b08b6",
+   "snippet": [
+    "    },",
+    "    backgrounds: {",
+    "      stack: {",
+    "        color: 'light-1',",
+    "        image: `url(https://v2.grommet.io/img/stak-hurrah.svg)`,",
+    "      },",
+    "      'gradient-purple-blue': {",
+    "        color: 'neutral-3',",
+    "        image: `linear-gradient(",
+    "          #3D138D 0%, /* neutral-2 */",
+    "          #00739D 100% /* neutral-3 */",
+    "        );`,",
+    "        rotate: 145,",
+    "      },",
+    "      'gradient-purple-gold': {",
+    "        color: 'neutral-2',",
+    "        image: `linear-gradient(",
+    "          #3D138D 0%, /* neutral-2 */",
+    "          #EB0F79 75%,",
+    "          #FFCA58 100% /* accent-4 */",
+    "        );`,",
+    "      },",
+    "    },",
+    "    font: {"
+   ]
+  }
+ ]
+}

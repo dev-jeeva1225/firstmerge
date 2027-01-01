@@ -1,0 +1,119 @@
+{
+ "schemaVersion": 1,
+ "kind": "keyword",
+ "repo": "microsoft/react-native-windows",
+ "issue": 3580,
+ "title": "Enable access to TitleBar from inside RNW somehow. ",
+ "commitSha": "2684f8d65b2e0c77102434d5313777f864181207",
+ "createdAt": "2027-01-01T02:08:35.065686Z",
+ "files": [
+  {
+   "path": "packages/@react-native-windows/tester/src/js/examples/Image/ImageExample.windows.js",
+   "startLine": 35,
+   "endLine": 58,
+   "terms": [
+    "githubusercontent",
+    "70",
+    "71",
+    "52",
+    "images",
+    "png"
+   ],
+   "blobOid": "e6fc506492c674acc0269da1e29a8d5e4ee6bfb2",
+   "snippet": [
+    "// test app overrides it (see packages/e2e-test-app-fabric/imageFixtureConfig.js)",
+    "// with a loopback fixture server serving the same files, so the tests that only",
+    "// render once a download has completed do not depend on public network access.",
+    "const REMOTE_IMAGE_BASE_URL =",
+    "  'https://raw.githubusercontent.com/microsoft/react-native-windows/main/packages/@react-native/tester/js/assets/';",
+    "const IMAGE_BASE_URL: string =",
+    "  (global: $FlowFixMe).__RNW_E2E_IMAGE_BASE_URL__ ?? REMOTE_IMAGE_BASE_URL;",
+    "",
+    "const IMAGE1 = `${IMAGE_BASE_URL}flux@3x.png`;",
+    "const IMAGE2 = `${IMAGE_BASE_URL}flowers.png`;",
+    "",
+    "const base64Icon =",
+    "  'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEsAAABLCAQAAACSR7JhAAADtUlEQVR4Ac3YA2Bj6QLH0XPT1Fzbtm29tW3btm3bfLZtv7e2ObZnms7d8Uw098tuetPzrxv8wiISrtVudrG2JXQZ4VOv+qUfmqCGGl1mqLhoA52oZlb0mrjsnhKpgeUNEs91Z0pd1kvihA3ULGVHiQO2narKSHKkEMulm9VgUyE60s1aWoMQUbpZOWE+kaqs4eLEjdIlZTcFZB0ndc1+lhB1lZrIuk5P2ai",
+    "const dataImageSvg =",
+    "  'data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4gPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyOCAyOCIgZmlsbD0ibm9uZSI+PHBhdGggZD0iTTEzLjEyNSAwSDBWMTMuMTI1SDEzLjEyNVYwWiIgZmlsbD0iI0YyNTAyMiI+PC9wYXRoPjxwYXRoIGQ9Ik0yOCAwSDE0Ljg3NVYxMy4xMjVIMjh",
+    "",
+    "const IMAGE_PREFETCH_URL = `${IMAGE1}?r=1&t=${Date.now()}`;",
+    "const prefetchTask = Image.prefetch(IMAGE_PREFETCH_URL);",
+    "// The Image Loading Events example reports this failure when it consumes the",
+    "// task. Handle rejection immediately as the prefetch can finish before that",
+    "// example mounts, which would otherwise produce an unhandled rejection.",
+    "// Image.prefetch is undefined when Jest imports this module outside the RN runtime.",
+    "if (typeof prefetchTask?.catch === 'function') {",
+    "  void prefetchTask.catch(() => {});"
+   ]
+  },
+  {
+   "path": "vnext/Microsoft.ReactNative/Fabric/Composition/Modal/WindowsModalHostViewComponentView.cpp",
+   "startLine": 343,
+   "endLine": 366,
+   "terms": [
+    "titlebar",
+    "bar",
+    "user",
+    "rnw",
+    "title",
+    "com"
+   ],
+   "blobOid": "1a9853faff23d4744513064be445e8b3ffed37e1",
+   "snippet": [
+    "",
+    "    // We only hide the borders if the titlebar is also hidden.",
+    "    const bool hideBorders = m_localProps->hideTitleBar.value_or(false) && m_localProps->hideBorder.value_or(false);",
+    "",
+    "    auto titleBar = m_rnWindow.AppWindow().TitleBar();",
+    "    titleBar.ResetToDefault();",
+    "    overlappedPresenter.IsResizable(false);",
+    "",
+    "    overlappedPresenter.SetBorderAndTitleBar(!hideBorders, !m_localProps->hideTitleBar.value_or(false));",
+    "",
+    "    auto hwnd = GetWindowFromWindowId(m_rnWindow.AppWindow().Id());",
+    "",
+    "    if (hideBorders) {",
+    "      const DWMNCRENDERINGPOLICY ncPolicy = DWMNCRP_DISABLED;",
+    "      ::DwmSetWindowAttribute(hwnd, DWMWA_NCRENDERING_POLICY, &ncPolicy, sizeof(ncPolicy));",
+    "",
+    "      const DWM_WINDOW_CORNER_PREFERENCE cornerPref = DWMWCP_DEFAULT;",
+    "      ::DwmSetWindowAttribute(hwnd, DWMWA_WINDOW_CORNER_PREFERENCE, &cornerPref, sizeof(cornerPref));",
+    "",
+    "      const COLORREF zeroColor = 0;",
+    "      ::DwmSetWindowAttribute(hwnd, DWMWA_BORDER_COLOR, &zeroColor, sizeof(zeroColor));",
+    "      ::DwmSetWindowAttribute(hwnd, DWMWA_CAPTION_COLOR, &zeroColor, sizeof(zeroColor));",
+    "      ::DwmSetWindowAttribute(hwnd, DWMWA_TEXT_COLOR, &zeroColor, sizeof(zeroColor));",
+    "    } else {"
+   ]
+  },
+  {
+   "path": "packages/@react-native/tester/js/examples/AnimatedGratuitousApp/AnExBobble.js",
+   "startLine": 161,
+   "endLine": 172,
+   "terms": [
+    "githubusercontent",
+    "png",
+    "image",
+    "com",
+    "examples",
+    "https"
+   ],
+   "blobOid": "e8163fb65e21ca13e7855805ef2374d26d5dd9e6",
+   "snippet": [
+    "  return 'rgb(' + colors.join(',') + ')';",
+    "}",
+    "",
+    "const BOBBLE_IMGS = [",
+    "  'https://raw.githubusercontent.com/microsoft/react-native-windows/main/packages/@react-native/tester/js/assets/like.png',",
+    "  'https://raw.githubusercontent.com/microsoft/react-native-windows/main/packages/@react-native/tester/js/assets/heart.png',",
+    "  'https://raw.githubusercontent.com/microsoft/react-native-windows/main/packages/@react-native/tester/js/assets/party.png',",
+    "  'https://raw.githubusercontent.com/microsoft/react-native-windows/main/packages/@react-native/tester/js/assets/poke.png',",
+    "  'https://raw.githubusercontent.com/microsoft/react-native-windows/main/packages/@react-native/tester/js/assets/superlike.png',",
+    "];",
+    "",
+    "export default AnExBobble;"
+   ]
+  }
+ ]
+}

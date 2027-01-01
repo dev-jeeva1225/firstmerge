@@ -4,8 +4,8 @@
  "repo": "study8677/repobrain",
  "issue": 467,
  "title": "Preserve test-location suggestions for BOM-prefixed Python test files",
- "commitSha": "a504f8164f699c5dff0ff8347d5922be324165e0",
- "createdAt": "2026-12-31T17:08:11.475447Z",
+ "commitSha": "590fc7d9334b0d023e7a3ff282ee4153ef6eba11",
+ "createdAt": "2027-01-01T02:06:50.492142Z",
  "files": [
   {
    "path": "engine/repobrain_engine/hub/mcp_server.py",
@@ -14,12 +14,12 @@
    "terms": [
     "fd",
     "containing",
-    "discover",
     "parsed",
     "relevant",
-    "separate"
+    "separate",
+    "discover"
    ],
-   "blobOid": "f07cb0b305632bbfe429b6b546a5c367e79dfd2a",
+   "blobOid": "aa43e59d0f1ae6d9666bee7c0fbb14fd0c646e3c",
    "snippet": [
     "refresh through `ask_project` and `refresh_project`. In --project mode",
     "only the read-only evidence tool is exposed.",
@@ -48,49 +48,9 @@
    ]
   },
   {
-   "path": "engine/repobrain_engine/hub/failure_signals.py",
-   "startLine": 80,
-   "endLine": 103,
-   "terms": [
-    "suggestion",
-    "standalone",
-    "fix",
-    "blob",
-    "github",
-    "pair"
-   ],
-   "blobOid": "4ef53d2e15fa68b7355fb79b714faf2de5fea311",
-   "snippet": [
-    "    identity = (runner, context, test_id) if context else test_id",
-    "    if context:",
-    "        base_fingerprint = _digest(identity, error, file, _summary(reason))[:24]",
-    "    fingerprint = _digest(identity, error, file, _summary(reason), status)[:24] if status else base_fingerprint",
-    "    row = {\"source_kind\": \"test_failure\", \"runner\": runner, \"test_id\": test_id, \"file\": file, \"line\": line,",
-    "           \"error_type\": error, \"failure_fingerprint\": fingerprint}",
-    "    if status and include_legacy:",
-    "        row[\"_legacy_fingerprint\"] = base_fingerprint",
-    "    return row",
-    "",
-    "",
-    "def _junit_failures(report: str) -> Iterable[tuple[ET.Element, ET.Element]]:",
-    "    # Snapshot the totals at each suite boundary so nested cases count once per ancestor.",
-    "    totals = {\"failures\": 0, \"errors\": 0}",
-    "    suites = []",
-    "    for event, node in ET.iterparse(StringIO(report), events=(\"start\", \"end\")):",
-    "        tag = node.tag.split(\"}\")[-1]",
-    "        if tag in {\"testsuite\", \"testsuites\"}:",
-    "            if event == \"start\":",
-    "                suites.append(totals.copy())",
-    "                continue",
-    "            for field, before in suites.pop().items():",
-    "                declared = node.get(field)",
-    "                found = totals[field] - before"
-   ]
-  },
-  {
    "path": "engine/repobrain_engine/hub/context_index.py",
-   "startLine": 112,
-   "endLine": 135,
+   "startLine": 114,
+   "endLine": 137,
    "terms": [
     "background",
     "bom",
@@ -99,7 +59,7 @@
     "locations",
     "location"
    ],
-   "blobOid": "1c0de394c17247588a0b803289889eb8306b01c3",
+   "blobOid": "639d8c6bdf4ac83f509fd5107a4f687dbe653c31",
    "snippet": [
     "",
     "def build_context_index(",
@@ -125,6 +85,46 @@
     "",
     "def _git(root: Path, *args: str, allow_empty: bool = False) -> str:",
     "    proc = run_git(args, cwd=root, timeout=30)"
+   ]
+  },
+  {
+   "path": "engine/repobrain_engine/hub/failure_signals.py",
+   "startLine": 82,
+   "endLine": 105,
+   "terms": [
+    "suggestion",
+    "fix",
+    "standalone",
+    "github",
+    "blob",
+    "plain"
+   ],
+   "blobOid": "a5825f625b787cdf3f14143971957428cb547ae3",
+   "snippet": [
+    "    identity = (runner, context, test_id) if context else test_id",
+    "    if context:",
+    "        base_fingerprint = _digest(identity, error, file, _summary(reason))[:24]",
+    "    fingerprint = _digest(identity, error, file, _summary(reason), status)[:24] if status else base_fingerprint",
+    "    row = {\"source_kind\": \"test_failure\", \"runner\": runner, \"test_id\": test_id, \"file\": file, \"line\": line,",
+    "           \"error_type\": error, \"failure_fingerprint\": fingerprint}",
+    "    if status and include_legacy:",
+    "        row[\"_legacy_fingerprint\"] = base_fingerprint",
+    "    return row",
+    "",
+    "",
+    "def _junit_failures(report: str) -> Iterable[tuple[ET.Element, ET.Element]]:",
+    "    # Snapshot the totals at each suite boundary so nested cases count once per ancestor.",
+    "    totals = {\"failures\": 0, \"errors\": 0}",
+    "    suites = []",
+    "    for event, node in ET.iterparse(StringIO(report), events=(\"start\", \"end\")):",
+    "        tag = node.tag.split(\"}\")[-1]",
+    "        if tag in {\"testsuite\", \"testsuites\"}:",
+    "            if event == \"start\":",
+    "                suites.append(totals.copy())",
+    "                continue",
+    "            for field, before in suites.pop().items():",
+    "                declared = node.get(field)",
+    "                found = totals[field] - before"
    ]
   }
  ]

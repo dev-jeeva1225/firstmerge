@@ -1,0 +1,119 @@
+{
+ "schemaVersion": 1,
+ "kind": "keyword",
+ "repo": "element-hq/element-web",
+ "issue": 9304,
+ "title": "Add a media upload dialogue to the developer tools",
+ "commitSha": "a54100448e47af8fac256523e7b0b3d76e5a68f5",
+ "createdAt": "2027-01-01T02:09:42.603354Z",
+ "files": [
+  {
+   "path": "apps/web/src/components/views/context_menus/DeveloperToolsOption.tsx",
+   "startLine": 18,
+   "endLine": 39,
+   "terms": [
+    "tools",
+    "developer"
+   ],
+   "blobOid": "b1b8a5b13666593c5f16b1d10a0bdc700f628251",
+   "snippet": [
+    "    onFinished: () => void;",
+    "    roomId: string;",
+    "}",
+    "",
+    "export const DeveloperToolsOption: React.FC<Props> = ({ onFinished, roomId }) => {",
+    "    return (",
+    "        <IconizedContextMenuOption",
+    "            onClick={() => {",
+    "                Modal.createDialog(",
+    "                    DevtoolsDialog,",
+    "                    {",
+    "                        roomId: roomId,",
+    "                    },",
+    "                    \"mx_DevtoolsDialog_wrapper\",",
+    "                );",
+    "                onFinished();",
+    "            }}",
+    "            label={_t(\"devtools|title\")}",
+    "            icon={<LabsIcon />}",
+    "        />",
+    "    );",
+    "};"
+   ]
+  },
+  {
+   "path": "apps/web/src/components/views/context_menus/RoomGeneralContextMenu.tsx",
+   "startLine": 40,
+   "endLine": 63,
+   "terms": [
+    "tools",
+    "developer",
+    "add"
+   ],
+   "blobOid": "f7cec13c31b43752ada7a9285215a6a37cf5167e",
+   "snippet": [
+    "} from \"../context_menus/IconizedContextMenu\";",
+    "import { type ButtonEvent } from \"../elements/AccessibleButton\";",
+    "import { shouldShowComponent } from \"../../../customisations/helpers/UIComponents\";",
+    "import { UIComponent } from \"../../../settings/UIFeature\";",
+    "import { DeveloperToolsOption } from \"./DeveloperToolsOption\";",
+    "import { useSettingValue } from \"../../../hooks/useSettings\";",
+    "import { getTagsForRoom } from \"../../../utils/room/getTagsForRoom\";",
+    "",
+    "export interface RoomGeneralContextMenuProps extends IContextMenuProps {",
+    "    room: Room;",
+    "    /**",
+    "     * Called when the 'favourite' option is selected, after the menu has processed",
+    "     * the mouse or keyboard event.",
+    "     * @param event The event that caused the option to be selected.",
+    "     */",
+    "    onPostFavoriteClick?: (event: ButtonEvent) => void;",
+    "    /**",
+    "     * Called when the 'low priority' option is selected, after the menu has processed",
+    "     * the mouse or keyboard event.",
+    "     * @param event The event that caused the option to be selected.",
+    "     */",
+    "    onPostLowPriorityClick?: (event: ButtonEvent) => void;",
+    "    /**",
+    "     * Called when the 'invite' option is selected, after the menu has processed"
+   ]
+  },
+  {
+   "path": "apps/web/src/components/structures/FileDropTarget.tsx",
+   "startLine": 10,
+   "endLine": 33,
+   "terms": [
+    "developer",
+    "upload",
+    "add"
+   ],
+   "blobOid": "8dd748cecf24e915a13c09f2796cc53c905311f6",
+   "snippet": [
+    "import React, { useEffect, useState } from \"react\";",
+    "import { useViewModel } from \"@element-hq/web-shared-components\";",
+    "",
+    "import { _t } from \"../../languageHandler\";",
+    "import UploadBigSvg from \"../../../res/img/upload-big.svg\";",
+    "import { useRoomUploadViewModel } from \"../../viewmodels/room/RoomUploadViewModel\";",
+    "",
+    "interface IProps {",
+    "    parent: HTMLElement | null;",
+    "}",
+    "",
+    "interface IState {",
+    "    dragging: boolean;",
+    "    counter: number;",
+    "}",
+    "",
+    "const FileDropTarget: React.FC<IProps> = ({ parent }) => {",
+    "    const [state, setState] = useState<IState>({",
+    "        dragging: false,",
+    "        counter: 0,",
+    "    });",
+    "    const vm = useRoomUploadViewModel();",
+    "    const { mayDragAndDropFile } = useViewModel(vm);",
+    ""
+   ]
+  }
+ ]
+}

@@ -4,13 +4,13 @@
  "repo": "LearningCircuit/local-deep-research",
  "issue": 1495,
  "title": "💡 Share Your Ideas - What Would Make This Tool Better For You?",
- "commitSha": "8107b5d7d9dee110f2da67146810c1d5b5610875",
- "createdAt": "2026-12-30T17:50:03.372631Z",
+ "commitSha": "ad8a2c4c16b4ba286823230dec5cffd4d7cd8764",
+ "createdAt": "2027-01-01T02:07:13.621986Z",
  "files": [
   {
    "path": "src/local_deep_research/error_handling/report_generator.py",
-   "startLine": 116,
-   "endLine": 139,
+   "startLine": 118,
+   "endLine": 141,
    "terms": [
     "discussions",
     "learningcircuit",
@@ -19,7 +19,7 @@
     "moment",
     "might"
    ],
-   "blobOid": "62f7b8a92ac1f2dad15f47a26b98cbfbacf36e3b",
+   "blobOid": "deddc0a7cad0946535c65b9025be4cd3d587889d",
    "snippet": [
     "            report_parts.append(",
     "                \"- 💬 **Chat with the community:** [Discord #help-and-support](https://discord.gg/ttcqQeFcJ3)\"",
@@ -49,8 +49,8 @@
   },
   {
    "path": "src/local_deep_research/research_library/notes/services/note_ai_service.py",
-   "startLine": 1035,
-   "endLine": 1058,
+   "startLine": 1042,
+   "endLine": 1065,
    "terms": [
     "ideas",
     "people",
@@ -59,7 +59,7 @@
     "features",
     "help"
    ],
-   "blobOid": "c6e1954db46ba95a97d3e67e712437c38955c9b8",
+   "blobOid": "b8a82f7c2cde8b11f35300152fe22299f00ab5e7",
    "snippet": [
     "                return []",
     "",
@@ -96,8 +96,8 @@
     "keyboard",
     "moment",
     "directions",
-    "com",
-    "project"
+    "project",
+    "com"
    ],
    "blobOid": "1d4bce6bf5076cebca258e0dc82f5fb52ca466fa",
    "snippet": [
