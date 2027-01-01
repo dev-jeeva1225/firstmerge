@@ -4,13 +4,13 @@
  "repo": "meshery/meshery",
  "issue": 12704,
  "title": "[mesheryctl] mesheryctl system config minikube command workflow",
- "commitSha": "c59faa905a4e0f0c41bae1174df0a8e40d7be03f",
- "createdAt": "2026-12-29T13:21:41.871527Z",
+ "commitSha": "87a212e93c4be3fa501f1f36dd259b826f32a2e2",
+ "createdAt": "2027-01-01T22:56:59.875981Z",
  "files": [
   {
    "path": "mesheryctl/internal/cli/root/system/error.go",
-   "startLine": 277,
-   "endLine": 300,
+   "startLine": 281,
+   "endLine": 304,
    "terms": [
     "minikube",
     "documentation",
@@ -19,7 +19,7 @@
     "google",
     "master"
    ],
-   "blobOid": "f99f684d292869d01e7913a8731bff3a56c779f4",
+   "blobOid": "727912ca80fdb673025dabba38eaeb9aa11e1a8f",
    "snippet": [
     "\treturn errors.New(ErrRestartMesheryCode, errors.Alert, []string{\"Error restarting Meshery\"}, []string{err.Error()}, []string{\"Meshery is not running\"}, []string{\"Restart Meshery instance\"})",
     "}",
@@ -56,8 +56,8 @@
     "rl",
     "due",
     "determine",
-    "logging",
-    "contributing"
+    "contributing",
+    "logging"
    ],
    "blobOid": "4550fe1e6877322cf88314947bcc89fc7c6bdeb2",
    "snippet": [

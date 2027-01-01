@@ -4,8 +4,8 @@
  "repo": "meshery/meshery",
  "issue": 12831,
  "title": "[Server] Multi-threading: Enhance use of Open Policy Agent library beyond single thread",
- "commitSha": "da212bb0e843452abfc93b1bb42517dab7bd21e4",
- "createdAt": "2027-01-01T13:35:34.270918Z",
+ "commitSha": "87a212e93c4be3fa501f1f36dd259b826f32a2e2",
+ "createdAt": "2027-01-01T22:57:01.046902Z",
  "files": [
   {
    "path": "ui/components/layout/Navigator/Navigator.tsx",
@@ -56,10 +56,10 @@
     "evaluates",
     "separate",
     "evaluation",
-    "policies",
-    "project"
+    "project",
+    "policies"
    ],
-   "blobOid": "5188b7f47eace93371625468f6ac81df5862bfdc",
+   "blobOid": "bdf4aa01f42d9d0c6937013e61ec326720934c03",
    "snippet": [
     "\t\"github.com/Masterminds/semver/v3\"",
     "\t\"github.com/gorilla/mux\"",

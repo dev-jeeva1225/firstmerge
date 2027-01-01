@@ -4,8 +4,8 @@
  "repo": "conda/conda",
  "issue": 6697,
  "title": "warn on incorrect use of `conda env create --file`",
- "commitSha": "cc127c67034175449c3587e2a5abfb04de7b5a43",
- "createdAt": "2026-12-30T07:19:47.271633Z",
+ "commitSha": "d13eb5543f291ca51b1a2d44f1c8db9dea3839bf",
+ "createdAt": "2027-01-01T22:57:33.030341Z",
  "files": [
   {
    "path": "conda/base/context.py",
@@ -89,8 +89,8 @@
   },
   {
    "path": "conda/plugins/manager.py",
-   "startLine": 1250,
-   "endLine": 1273,
+   "startLine": 1257,
+   "endLine": 1280,
    "terms": [
     "home",
     "cpython",
@@ -99,7 +99,7 @@
     "traceback",
     "unicode"
    ],
-   "blobOid": "6fd39b319d9d92592e7a86d591c7d3b55ffd49cd",
+   "blobOid": "cbe266694938d50ee13dd865ca1d5cbbae49ad1e",
    "snippet": [
     "        Uses two-phase detection:",
     "        1. Filename-based filtering using fnmatch patterns",

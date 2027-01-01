@@ -1,0 +1,118 @@
+{
+ "schemaVersion": 1,
+ "kind": "keyword",
+ "repo": "actualbudget/actual",
+ "issue": 10042,
+ "title": "🤖 [Bug]: ios - bottom navigation bar slides under the home indicator and is hard to reach",
+ "commitSha": "d0db3296e6b059b20fbe4997c1bfc44a205d8b5f",
+ "createdAt": "2027-01-01T22:59:13.770843Z",
+ "files": [
+  {
+   "path": "packages/docs/src/components/homepage/HomeHero.tsx",
+   "startLine": 48,
+   "endLine": 71,
+   "terms": [
+    "scrolling",
+    "browsers",
+    "home",
+    "img",
+    "alt",
+    "screen"
+   ],
+   "blobOid": "c48ed4c5b4f6880a5a7495be0f5b04aacd72aaca",
+   "snippet": [
+    "        </ul>",
+    "        <div className={styles.shotFrame}>",
+    "          <ThemedImage",
+    "            className={styles.shot}",
+    "            alt=\"The budget screen in Actual. Each month has a column showing what was budgeted, spent and left over in every category.\"",
+    "            sources={{",
+    "              light: '/img/homepage/actual-main-budget.webp',",
+    "              dark: '/img/homepage/actual-main-budget-dark.webp',",
+    "            }}",
+    "            width={1900}",
+    "            height={1069}",
+    "            // Both themes' images are in the page, and an eager one downloads",
+    "            // even while hidden. Lazy fetches only the one that is shown.",
+    "            loading=\"lazy\"",
+    "          />",
+    "        </div>",
+    "      </div>",
+    "    </header>",
+    "  );",
+    "}",
+    "",
+    "// Makes the jump that this click starts a smooth scroll, then puts instant",
+    "// scrolling back. Leaving smooth scrolling on for the page would also animate",
+    "// the jump to the top that the site makes on every change of page."
+   ]
+  },
+  {
+   "path": "packages/ci-actions/src/pr-description/check.mjs",
+   "startLine": 139,
+   "endLine": 149,
+   "terms": [
+    "attachments",
+    "img",
+    "ai",
+    "issue",
+    "pull",
+    "assets"
+   ],
+   "blobOid": "f74f1c0b18428f577298162c77c923e1f78bf081",
+   "snippet": [
+    "      VIDEO.test(proof.replace(IMAGE, '[image]')) ||",
+    "      NOTHING_TO_SHOW.test(proof);",
+    "    if (!hasProof) {",
+    "      errors.push(",
+    "        'This PR changes app code but has no proof that it works. Verify the change in a real browser and add a before AND an after screenshot, or a video, to the \"Proof\" section. Only tick the \"no user-visible effect\" box if there is truly nothing to show.',",
+    "      );",
+    "    }",
+    "  }",
+    "",
+    "  return errors;",
+    "}"
+   ]
+  },
+  {
+   "path": "packages/desktop-client/src/hooks/useMobileAppUrlOpen.ts",
+   "startLine": 29,
+   "endLine": 52,
+   "terms": [
+    "cf",
+    "home",
+    "bug",
+    "comes",
+    "ios",
+    "closing"
+   ],
+   "blobOid": "93bebe9297f2ebff24646725d12c601283729f72",
+   "snippet": [
+    "",
+    "/**",
+    " * Handles the URLs the iOS and Android apps are opened with:",
+    " *",
+    " * - OpenID sign-in happens in the system browser and comes back through the",
+    " *   app's `actualbudget://` URL scheme. That callback is routed to the in-app",
+    " *   /openid-cb page, which writes the token and finishes the login.",
+    " * - A file picked with \"Open in Actual\" (in Files, Mail, etc.) arrives as a",
+    " *   `file://` (iOS) or `content://` (Android) URL and is imported.",
+    " * - Home screen shortcuts use a fixed set of destinations in the open budget.",
+    " *",
+    " * Use one listener because Capacitor delivers a URL received during startup",
+    " * to the first listener only.",
+    " */",
+    "export function useMobileAppUrlOpen() {",
+    "  const navigate = useNavigate();",
+    "  const store = useStore();",
+    "",
+    "  // An effect event, so that the listener is attached once and not again",
+    "  // every time `navigate` changes, which is on every page change.",
+    "  const onUrlOpen = useEffectEvent((url: string) => {",
+    "    if (url.startsWith('file:') || url.startsWith('content:')) {",
+    "      void importOpenedFile(url, store, navigate);",
+    "      return;"
+   ]
+  }
+ ]
+}

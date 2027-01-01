@@ -1,0 +1,73 @@
+{
+ "schemaVersion": 1,
+ "kind": "full",
+ "repo": "commons-app/apps-android-commons",
+ "issue": 2671,
+ "title": "Finalize some sleeping PRs",
+ "commitSha": "705642c504fb03df515812fdfa1f5699bcf62226",
+ "promptVersion": "brief-1.1.0",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "createdAt": "2027-01-01T22:52:30.632630Z",
+ "issueUpdatedAt": "2025-10-08T14:11:02Z",
+ "summary": "The task is to finish incomplete pull requests; start by understanding the surrounding code of the feature you choose. Look at the loader or controller that handles the related functionality to see what is missing.",
+ "files": [
+  {
+   "path": "app/src/main/java/fr/free/nrw/commons/nearby/presenter/NearbyPlaceDetailsLoader.kt",
+   "role": "read",
+   "startLine": 92,
+   "endLine": 124,
+   "why": "These lines contain the core functions for loading place details and updating the UI, which are often the focus of unfinished PRs in the Nearby feature.",
+   "blobOid": "ecfb137eb5f976381459ff45f9f3f5e5f540cf8f",
+   "snippet": [
+    "    fun handlePinClicked(place: Place) {",
+    "        clickedPlaces.add(place)",
+    "    }",
+    "",
+    "    /**",
+    "     * Schedules a UI update for the provided list of `MarkerPlaceGroup` objects. Since, the update",
+    "     * is performed on the main thread, it waits for a `SchedulePlacesUpdateOptions.skipDelayMs`",
+    "     * to see if a new update comes, and if one does, it discards the scheduled UI update.",
+    "     *",
+    "     * @param markerPlaceGroups The new list of `MarkerPlaceGroup` objects. If the list is empty, no",
+    "     *                          update will be performed.",
+    "     * @param force Whether to force the update immediately without skipping delay.",
+    "     *",
+    "     * @see SchedulePlacesUpdateOptions",
+    "     */",
+    "    suspend fun schedulePlacesUpdate(",
+    "        markerPlaceGroups: List<MarkerPlaceGroup>,",
+    "        force: Boolean = false,",
+    "    ) = withContext(Dispatchers.Main) {",
+    "        if (markerPlaceGroups.isEmpty()) return@withContext",
+    "        schedulePlacesUpdateJob?.cancel()",
+    "        schedulePlacesUpdateJob =",
+    "            launch {",
+    "                if (!force &&",
+    "                    SchedulePlacesUpdateOptions.skippedCount++",
+    "                    < SchedulePlacesUpdateOptions.SKIP_LIMIT",
+    "                ) {",
+    "                    delay(SchedulePlacesUpdateOptions.SKIP_DELAY_MS)",
+    "                }",
+    "                SchedulePlacesUpdateOptions.skippedCount = 0",
+    "                NearbyController.markerLabelList.clear()",
+    "                NearbyController.markerLabelList.addAll(markerPlaceGroups)",
+    "                viewProvider().setFilterState()"
+   ]
+  }
+ ],
+ "flow": [
+  "A UI action triggers handlePinClicked in NearbyPlaceDetailsLoader.",
+  "handlePinClicked may call schedulePlacesUpdate to fetch data.",
+  "schedulePlacesUpdate eventually calls loadCachedPlaces and fetchPlacesThreadMethod.",
+  "The viewProvider updates the list fragment with new place data."
+ ],
+ "steps": [
+  "Clone the repository and checkout the PR branch.",
+  "Open NearbyPlaceDetailsLoader.kt and locate the functions around lines 92‑124.",
+  "Read the comments and see which parts are marked TODO or have incomplete logic.",
+  "Run the app, trigger the nearby feature, and observe any missing behavior or crashes.",
+  "Implement the missing logic (e.g., handling empty cache, error cases) following the existing patterns.",
+  "Run tests and ensure the UI updates correctly, then commit and push your changes."
+ ]
+}

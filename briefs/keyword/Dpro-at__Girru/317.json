@@ -4,8 +4,8 @@
  "repo": "Dpro-at/Girru",
  "issue": 317,
  "title": "Translate Girru into Bengali (bn)",
- "commitSha": "e2df7ffbf41efa44fa636db8ba61187a322c10d2",
- "createdAt": "2027-01-01T02:06:36.286358Z",
+ "commitSha": "e52a66b7053c0b8a3c55cc75eaa0dc02f0bf0cb5",
+ "createdAt": "2027-01-01T22:57:08.847000Z",
  "files": [
   {
    "path": "packages/core-ui/scripts/i18n-check.cjs",
@@ -99,7 +99,7 @@
     "footer",
     "marks"
    ],
-   "blobOid": "56d15b615eb2e3733e4c2ac7638a04df8b176321",
+   "blobOid": "33adf5a6bac12e788683126f999f06be0c7ebf91",
    "snippet": [
     "  },",
     "  CONTENT_PLANNER_TOOL,",

@@ -4,8 +4,8 @@
  "repo": "meshery/meshery",
  "issue": 11869,
  "title": "Create kubectl (krew) Plugin for MeshSync Integration",
- "commitSha": "b4fca0e7e09e74e4306e370e2bbbcee3453ff2b4",
- "createdAt": "2027-01-01T02:06:20.674160Z",
+ "commitSha": "87a212e93c4be3fa501f1f36dd259b826f32a2e2",
+ "createdAt": "2027-01-01T22:56:57.449719Z",
  "files": [
   {
    "path": "ui/pages/extensions.tsx",
@@ -92,14 +92,14 @@
    "startLine": 445,
    "endLine": 468,
    "terms": [
-    "offline",
     "entire",
+    "offline",
     "team",
     "smp",
     "plugin",
     "allows"
    ],
-   "blobOid": "7340c2a86ce48748f19b88fd95fed9ed091b2f9b",
+   "blobOid": "98445061ee62c4180e7d4ff65d565ba9a5562810",
    "snippet": [
     "",
     "func matchesProviderAddress(candidate string, addresses ...string) bool {",

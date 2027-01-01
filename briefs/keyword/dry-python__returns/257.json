@@ -4,8 +4,8 @@
  "repo": "dry-python/returns",
  "issue": 257,
  "title": "Consider adding `NonEmptyList` ",
- "commitSha": "02804bc7197019016e783ebc0dd77a0c2cb26612",
- "createdAt": "2027-01-01T02:06:19.068338Z",
+ "commitSha": "29ae454d4ac02c59fde5988cb4fd5bc46ef66f57",
+ "createdAt": "2027-01-01T22:56:54.728716Z",
  "files": [
   {
    "path": "returns/contrib/mypy/_features/partial.py",
@@ -19,7 +19,7 @@
     "itself",
     "things"
    ],
-   "blobOid": "958be2ac5c616de1c656627c0bd41e6f1a356663",
+   "blobOid": "fc6a528619ced51319abff125cf508ab76b1ab3c",
    "snippet": [
     "        # We force `Instance` and similar types to coercse to callable:",
     "        function_def = func_args.get_callable_from_context()",

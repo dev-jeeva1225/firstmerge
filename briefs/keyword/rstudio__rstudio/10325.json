@@ -1,0 +1,113 @@
+{
+ "schemaVersion": 1,
+ "kind": "keyword",
+ "repo": "rstudio/rstudio",
+ "issue": 10325,
+ "title": "Sync Up New File Choices ",
+ "commitSha": "16f6f50194304a3a0fb1a38452502b9f9bfdd032",
+ "createdAt": "2027-01-01T22:58:29.635584Z",
+ "files": [
+  {
+   "path": "src/gwt/src/org/rstudio/studio/client/panmirror/command/PanmirrorCommands.java",
+   "startLine": 55,
+   "endLine": 78,
+   "terms": [
+    "67",
+    "35",
+    "87",
+    "85",
+    "ef",
+    "fb"
+   ],
+   "blobOid": "8033cf00fe7dd2a1bc5ca000ecb651bd6fab58dc",
+   "snippet": [
+    "   // lists",
+    "   public static final String BulletList = \"D897FD2B-D6A4-44A7-A404-57B5251FBF64\";",
+    "   public static final String OrderedList = \"3B8B82D5-7B6C-4480-B7DD-CF79C6817980\";",
+    "   public static final String TightList = \"A32B668F-74F3-43D7-8759-6576DDE1D603\";",
+    "   public static final String ListItemSink = \"7B503FA6-6576-4397-89EF-37887A1B2EED\";",
+    "   public static final String ListItemLift = \"53F89F57-22E2-4FCC-AF71-3E382EC10FC8\";",
+    "   public static final String ListItemSplit = \"19BBD87F-96D6-4276-B7B8-470652CF4106\";",
+    "   public static final String ListItemCheck = \"2F6DA9D8-EE57-418C-9459-50B6FD84137F\";",
+    "   public static final String ListItemCheckToggle = \"34D30F3D-8441-44AD-B75A-415DA8AC740B\";",
+    "   public static final String EditListProperties = \"E006A68C-EA39-4954-91B9-DDB07D1CBDA2\";",
+    "",
+    "   // tables",
+    "   public static final String TableInsertTable = \"FBE39613-2DAA-445D-9E92-E1EABFB33E2C\";",
+    "   public static final String TableToggleHeader = \"A5EDA226-A3CA-4C1B-8D4D-C2675EF51AFF\";",
+    "   public static final String TableToggleCaption = \"C598D85C-E15C-4E10-9850-95882AEC7E60\";",
+    "   public static final String TableNextCell = \"14299819-3E19-4A27-8D0B-8035315CF0B4\";",
+    "   public static final String TablePreviousCell = \"0F041FB5-0203-4FF1-9D13-B16606A80F3E\";",
+    "   public static final String TableAddColumnBefore = \"2447B81F-E07A-4C7D-8026-F2B148D5FF4A\";",
+    "   public static final String TableAddColumnAfter = \"ED86CFAF-D0B3-4B1F-9BB8-89987A939C8C\";",
+    "   public static final String TableDeleteColumn = \"B3D077BC-DD51-4E3A-8AD4-DE5DE686F7C4\";",
+    "   public static final String TableAddRowBefore = \"E97FB318-4052-41E5-A2F5-55B64E9826A5\";",
+    "   public static final String TableAddRowAfter = \"3F28FA24-4BDD-4C13-84FF-9C5E1D4B04D6\";",
+    "   public static final String TableDeleteRow = \"5F3B4DCD-5006-43A5-A069-405A946CAC68\";",
+    "   public static final String TableDeleteTable = \"116D1E68-9315-4FEB-B6A0-AD25B3B9C881\";"
+   ]
+  },
+  {
+   "path": "src/gwt/src/org/rstudio/core/client/UnicodeLetters.java",
+   "startLine": 81,
+   "endLine": 86,
+   "terms": [
+    "35",
+    "87",
+    "85",
+    "ef",
+    "fb",
+    "fa"
+   ],
+   "blobOid": "1d40436c180ef2bd99577b2eb4a1fe0be26fac93",
+   "snippet": [
+    "    * Hunspell source distribution. In gwt/tools there's a unicode-chars-util.rb",
+    "    * script that can be used to generate a new data string if utf_info.cxx ever",
+    "    * changes.",
+    "    */",
+    "   private static final String DATA = \"\\u0041\\u005A\\u0061\\u007A\\u00AA\\u00AA\\u00B5\\u00B5\\u00BA\\u00BA\\u00C0\\u00D6\\u00D8\\u00F6\\u00F8\\u0241\\u0250\\u02C1\\u02C6\\u02D1\\u02E0\\u02E4\\u02EE\\u02EE\\u0300\\u036F\\u037A\\u037A\\u0386\\u0386\\u0388\\u038A\\u038C\\u038C\\u038E\\u03A1\\u03A3\\u03CE\\u03D0\\u03F5\\u03F7\\u0481\\u0483\\u0",
+    "}"
+   ]
+  },
+  {
+   "path": "src/gwt/src/org/rstudio/studio/client/workbench/views/source/editors/text/visualmode/VisualMode.java",
+   "startLine": 37,
+   "endLine": 60,
+   "terms": [
+    "ordering",
+    "better",
+    "extensions",
+    "images",
+    "requires",
+    "different"
+   ],
+   "blobOid": "18153c26edb4a5d8ad84efc25ab8ca203442e63a",
+   "snippet": [
+    "import org.rstudio.core.client.widget.images.ProgressImages;",
+    "import org.rstudio.studio.client.RStudioGinjector;",
+    "import org.rstudio.studio.client.application.events.EventBus;",
+    "import org.rstudio.studio.client.common.Value;",
+    "import org.rstudio.studio.client.common.filetypes.FileTypeRegistry;",
+    "import org.rstudio.studio.client.common.presentation2.model.PresentationEditorLocation;",
+    "import org.rstudio.studio.client.palette.model.CommandPaletteEntryProvider;",
+    "import org.rstudio.studio.client.palette.model.CommandPaletteEntrySource;",
+    "import org.rstudio.studio.client.panmirror.PanmirrorChanges;",
+    "import org.rstudio.studio.client.panmirror.PanmirrorCode;",
+    "import org.rstudio.studio.client.panmirror.PanmirrorContext;",
+    "import org.rstudio.studio.client.panmirror.PanmirrorKeybindings;",
+    "import org.rstudio.studio.client.panmirror.PanmirrorOptions;",
+    "import org.rstudio.studio.client.panmirror.PanmirrorSelection;",
+    "import org.rstudio.studio.client.panmirror.PanmirrorSetMarkdownResult;",
+    "import org.rstudio.studio.client.panmirror.PanmirrorWidget;",
+    "import org.rstudio.studio.client.panmirror.command.PanmirrorCommands;",
+    "import org.rstudio.studio.client.panmirror.events.PanmirrorBlurEvent;",
+    "import org.rstudio.studio.client.panmirror.events.PanmirrorFocusEvent;",
+    "import org.rstudio.studio.client.panmirror.events.PanmirrorNavigationEvent;",
+    "import org.rstudio.studio.client.panmirror.events.PanmirrorStateChangeEvent;",
+    "import org.rstudio.studio.client.panmirror.events.PanmirrorUpdatedEvent;",
+    "import org.rstudio.studio.client.panmirror.location.PanmirrorEditingLocation;",
+    "import org.rstudio.studio.client.panmirror.location.PanmirrorEditingOutlineLocation;"
+   ]
+  }
+ ]
+}

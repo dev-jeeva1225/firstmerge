@@ -4,8 +4,8 @@
  "repo": "commons-app/apps-android-commons",
  "issue": 5386,
  "title": "Create Kotlin Multiplatform (KMP) package of jpegtran (lossless JPEG transformations)",
- "commitSha": "6fd6c61479ab2245f0b1be74d5e2a82ab43c9252",
- "createdAt": "2026-12-30T17:49:25.979502Z",
+ "commitSha": "705642c504fb03df515812fdfa1f5699bcf62226",
+ "createdAt": "2027-01-01T22:57:20.247713Z",
  "files": [
   {
    "path": "app/build.gradle.kts",
@@ -49,8 +49,8 @@
   },
   {
    "path": "app/src/main/java/fr/free/nrw/commons/edit/EditViewModel.kt",
-   "startLine": 164,
-   "endLine": 187,
+   "startLine": 168,
+   "endLine": 191,
    "terms": [
     "lossless",
     "jpegtran",
@@ -59,7 +59,7 @@
     "kotlin",
     "must"
    ],
-   "blobOid": "43ee204cdd3cce7228341884dfb37aa2e301c2a0",
+   "blobOid": "a2efdf4f349445441a2967751e691944a2655a64",
    "snippet": [
     "        return output",
     "    }",

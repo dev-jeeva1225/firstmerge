@@ -4,8 +4,8 @@
  "repo": "wxt-dev/wxt",
  "issue": 2040,
  "title": "Register a defined Content Script at runtime",
- "commitSha": "180e8b38a2958b67032d27aede651a9240f89317",
- "createdAt": "2027-01-01T13:35:56.429473Z",
+ "commitSha": "7f97b7da7d542828b92678a1a8283fc93e5f10b9",
+ "createdAt": "2027-01-01T22:57:27.381070Z",
  "files": [
   {
    "path": "packages/wxt/src/types.ts",
@@ -89,8 +89,8 @@
   },
   {
    "path": "packages/wxt/src/internal/manifest.ts",
-   "startLine": 432,
-   "endLine": 455,
+   "startLine": 437,
+   "endLine": 460,
    "terms": [
     "behind",
     "related",
@@ -99,7 +99,7 @@
     "its",
     "registration"
    ],
-   "blobOid": "5598620e9a902592eb3c271a251225d88827dfc9",
+   "blobOid": "976a1a555086965d3711c29167f518f74d939801",
    "snippet": [
     "          scripts[0].options,",
     "          scripts.map((entry) =>",

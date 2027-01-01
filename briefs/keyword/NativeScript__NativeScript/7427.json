@@ -4,8 +4,8 @@
  "repo": "NativeScript/NativeScript",
  "issue": 7427,
  "title": "[Feature] The method openFile should remember the default app (if one is chosen)",
- "commitSha": "9158ef1398d39826a5bdd2eef4ddd64dc12a4ce9",
- "createdAt": "2027-01-01T13:37:55.775209Z",
+ "commitSha": "2aaf4c4938df27069d8ebcb5f76584fc2badd8f8",
+ "createdAt": "2027-01-01T22:57:54.691732Z",
  "files": [
   {
    "path": "packages/core/config/config.interface.ts",
@@ -16,8 +16,8 @@
     "cases",
     "folder",
     "want",
-    "also",
-    "setting"
+    "setting",
+    "also"
    ],
    "blobOid": "d6acc1ae7db41871326cb513b9732957c285dbad",
    "snippet": [
@@ -49,8 +49,8 @@
   },
   {
    "path": "packages/vite/configuration/base.ts",
-   "startLine": 273,
-   "endLine": 296,
+   "startLine": 274,
+   "endLine": 297,
    "terms": [
     "option",
     "folder",
@@ -59,7 +59,7 @@
     "issues",
     "post"
    ],
-   "blobOid": "b3e54f94212a3a54bfde3541db3ae42b21011942",
+   "blobOid": "6aa2461ad9d5ee0cebd30935a13a27fe02de24a4",
    "snippet": [
     "\t\t// Suppress logs during HMR development if desired:",
     "\t\t// ...(hmrActive ? { logLevel: \"warn\" as const } : {}),",

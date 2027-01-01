@@ -4,8 +4,8 @@
  "repo": "Kozea/WeasyPrint",
  "issue": 1545,
  "title": "Linking ::footnote-calls?",
- "commitSha": "8be7558aa2088cb119dbf3c5130b038a84d48a50",
- "createdAt": "2027-01-01T02:08:46.071361Z",
+ "commitSha": "d39a295aa30d0fabd93b0becbe5b0e419ce714ce",
+ "createdAt": "2027-01-01T22:57:47.663570Z",
  "files": [
   {
    "path": "weasyprint/formatting_structure/build.py",
@@ -99,7 +99,7 @@
     "would",
     "does"
    ],
-   "blobOid": "ed9cf9264e95d5cb1402b0dd7c2f0c4de36e6c13",
+   "blobOid": "5a5937d2c732f87561512069847b496390c36b00",
    "snippet": [
     "                    base_url=html.base_url, target_collector=target_collector)",
     "                computed_cache[key] = computed_styles[etree_element, None]",

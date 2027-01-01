@@ -1,0 +1,122 @@
+{
+ "schemaVersion": 1,
+ "kind": "keyword",
+ "repo": "unit8co/darts",
+ "issue": 631,
+ "title": "Parallelise `backtest()` & `historical_forecasts()`",
+ "commitSha": "a3e90b086f162d0954eb874382ff600068599009",
+ "createdAt": "2027-01-01T22:59:05.198421Z",
+ "files": [
+  {
+   "path": "darts/utils/mlflow.py",
+   "startLine": 60,
+   "endLine": 83,
+   "terms": [
+    "backtest",
+    "historical",
+    "forecasts"
+   ],
+   "blobOid": "d1326186d231274d6c4a142e1b62efc85c55afd5",
+   "snippet": [
+    "                pred = model.predict(n=horizon)",
+    "                metrics.mae(val, pred)  # time-aggregated logged as scaler metric",
+    "                metrics.ae(val, pred)  # time-dependent logged as stepped metric",
+    "",
+    "                # log backtest metrics from historical forecasts over val set",
+    "                bt = model.backtest(",
+    "                    series=series,",
+    "                    start=val.start_time(),",
+    "                    retrain=False,",
+    "                    forecast_horizon=horizon,",
+    "                    reduction=None,  # `None` logs as stepped metric, scalar otherwise",
+    "                    metric=[metrics.mae, metrics.rmse],",
+    "                )",
+    "        autolog(disable=True)",
+    "",
+    "        # you can launch the MLflow UI with the command below from your terminal;",
+    "        # then open the returned address for example in a browser (similar to http://localhost:5000)",
+    "        print(f\"mlflow ui --backend-store-uri {mlflow.get_tracking_uri()}\")",
+    "",
+    "When ``autolog()`` is enabled, the following functionalities emit detailed logs when inside",
+    "an active MLflow run (e.g. within ``with mlflow.start_run():``):",
+    "",
+    "- Calling ``ForecastingModel.fit()``:",
+    ""
+   ]
+  },
+  {
+   "path": "darts/models/forecasting/conformal_models.py",
+   "startLine": 94,
+   "endLine": 117,
+   "terms": [
+    "backtest",
+    "historical",
+    "forecasts"
+   ],
+   "blobOid": "7fce3bb813193d0e23d6e59b86172afdff352048",
+   "snippet": [
+    "          existing intervals of) the forecasting model's predictions.",
+    "",
+    "        Some notes:",
+    "",
+    "        - When computing `historical_forecasts()`, `backtest()`, `residuals()`, ... the above is applied for each",
+    "          forecast (the forecasting model's historical forecasts are only generated once for efficiency).",
+    "        - For multi-horizon forecasts, the above is applied for each step in the horizon separately.",
+    "",
+    "        Parameters",
+    "        ----------",
+    "        model",
+    "            A pre-trained global forecasting model. See the list of models",
+    "            `here <https://unit8co.github.io/darts/#forecasting-models>`__.",
+    "        quantiles",
+    "            A list of quantiles centered around the median `q=0.5` to use. For example quantiles",
+    "            [0.1, 0.2, 0.5, 0.8 0.9] correspond to two intervals with (0.9 - 0.1) = 80%, and (0.8 - 0.2) 60% coverage",
+    "            around the median (model forecast).",
+    "        symmetric",
+    "            Whether to use symmetric non-conformity scores. If `False`, uses asymmetric scores (individual scores",
+    "            for lower- and upper quantile interval bounds).",
+    "        cal_length",
+    "            The number of past forecast errors / non-conformity scores to use as calibration for each conformal",
+    "            forecast (and each step in the horizon). If `None`, considers all scores.",
+    "        cal_stride"
+   ]
+  },
+  {
+   "path": "darts/models/forecasting/forecasting_model.py",
+   "startLine": 1478,
+   "endLine": 1501,
+   "terms": [
+    "backtest",
+    "historical",
+    "forecasts"
+   ],
+   "blobOid": "012df6b5ea07f4de3c95f5e6b6f1be6a1b82c2df",
+   "snippet": [
+    "        float",
+    "            A single backtest score for single uni/multivariate series, a single `metric` function and:",
+    "",
+    "            - `historical_forecasts` generated with `last_points_only=True`",
+    "            - `historical_forecasts` generated with `last_points_only=False` and using a backtest `reduction`",
+    "        np.ndarray",
+    "            An numpy array of backtest scores. For single series and one of:",
+    "",
+    "            - a single `metric` function, `historical_forecasts` generated with `last_points_only=False`",
+    "              and backtest `reduction=None`. The output has shape (n forecasts, \\*).",
+    "            - multiple `metric` functions and `historical_forecasts` generated with `last_points_only=False`.",
+    "              The output has shape (\\*, n metrics) when using a backtest `reduction`, and (n forecasts, \\*, n metrics)",
+    "              when `reduction=None`",
+    "            - multiple uni/multivariate series including `series_reduction` and at least one of",
+    "              `component_reduction=None` or `time_reduction=None` for \"per time step metrics\"",
+    "        List[float]",
+    "            Same as for type `float` but for a sequence of series. The returned metric list has length",
+    "            `len(series)` with the `float` metric for each input `series`.",
+    "        List[np.ndarray]",
+    "            Same as for type `np.ndarray` but for a sequence of series. The returned metric list has length",
+    "            `len(series)` with the `np.ndarray` metrics for each input `series`.",
+    "        \"\"\"",
+    "        metric_kwargs = metric_kwargs or dict()",
+    "        if not isinstance(metric_kwargs, list):"
+   ]
+  }
+ ]
+}

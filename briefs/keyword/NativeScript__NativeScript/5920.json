@@ -4,8 +4,8 @@
  "repo": "NativeScript/NativeScript",
  "issue": 5920,
  "title": "[ios] Have ability to define font by the name in addition to the family",
- "commitSha": "9158ef1398d39826a5bdd2eef4ddd64dc12a4ce9",
- "createdAt": "2027-01-01T13:37:50.826076Z",
+ "commitSha": "2aaf4c4938df27069d8ebcb5f76584fc2badd8f8",
+ "createdAt": "2027-01-01T22:57:53.143264Z",
  "files": [
   {
    "path": "packages/core/config/config.interface.ts",
@@ -89,8 +89,8 @@
   },
   {
    "path": "packages/vite/configuration/base.ts",
-   "startLine": 262,
-   "endLine": 285,
+   "startLine": 263,
+   "endLine": 286,
    "terms": [
     "comes",
     "solid",
@@ -99,7 +99,7 @@
     "fonts",
     "provide"
    ],
-   "blobOid": "b3e54f94212a3a54bfde3541db3ae42b21011942",
+   "blobOid": "6aa2461ad9d5ee0cebd30935a13a27fe02de24a4",
    "snippet": [
     "\t\t\t},",
     "\t\t\ttransform: {",
