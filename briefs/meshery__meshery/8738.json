@@ -4,52 +4,20 @@
  "repo": "meshery/meshery",
  "issue": 8738,
  "title": "[MeshModel] [UX]: Icon for Kubernetes Component - Binding",
- "commitSha": "b4fca0e7e09e74e4306e370e2bbbcee3453ff2b4",
+ "commitSha": "da212bb0e843452abfc93b1bb42517dab7bd21e4",
  "promptVersion": "brief-1.1.0",
  "provider": "gemini",
  "model": "gemini-flash-lite-latest",
- "createdAt": "2027-01-01T02:00:28.649822Z",
+ "createdAt": "2027-01-01T13:31:40.186364Z",
  "issueUpdatedAt": "2026-12-27T09:33:51Z",
- "summary": "The issue is about adding a new SVG icon for the Kubernetes Component - Binding in the UI assets. Since this is an asset addition task involving UI assets, we can look at configuration and documentation files related to components and icons.",
+ "summary": "The issue is about adding a new custom SVG icon for the Kubernetes Binding component in MeshModel/MeshMap. Since this is an asset-adding task involving UI assets, we check how icons/components are configured or where other UI components/assets are placed.",
  "files": [
-  {
-   "path": "ui/components/registry/Stepper/UrlStepper.tsx",
-   "role": "read",
-   "startLine": 347,
-   "endLine": 368,
-   "why": "This file deals with model and component configuration, shapes, and icons in the UI.",
-   "blobOid": "5698ae2c6c483030d3b01bc4d63dc18b356d55f9",
-   "snippet": [
-    "              <StyledDocsRedirectLink href=\"https://docs.meshery.io/guides/configuration-management/creating-models\">",
-    "                creating models",
-    "              </StyledDocsRedirectLink>",
-    "              .",
-    "            </Typography>",
-    "            <ul>",
-    "              <li>",
-    "                <strong>Category:</strong> {modelProperties.category.description}",
-    "              </li>",
-    "              <li>",
-    "                <strong>Subcategory:</strong> {modelProperties.subCategory.description}",
-    "              </li>",
-    "            </ul>",
-    "          </>",
-    "        ),",
-    "      },",
-    "      {",
-    "        component: (",
-    "          <div>",
-    "            <Box sx={{ display: 'flex', alignItems: 'center', mb: '2rem' }}>",
-    "              <Typography>",
-    "                Configure icons, colors, and a default shape for your model and its components."
-   ]
-  },
   {
    "path": "ui/eslint.config.js",
    "role": "read",
    "startLine": 520,
    "endLine": 568,
-   "why": "Provides guidelines on SVG components and icon usage rules in the UI directory.",
+   "why": "Explains where SVG components and icons should be added or formatted within the UI codebase.",
    "blobOid": "50195e8054bdf3dd31d52d584fe144c8648baf33",
    "snippet": [
     "              message: 'Use @sistent/sistent icons, or add an SVG component to ui/assets/icons.',",
@@ -105,13 +73,14 @@
   }
  ],
  "flow": [
-  "Identify the component needing an icon (Binding)",
-  "Create white and colored SVG versions of the icon",
-  "Place the new icons in the designated assets folder"
+  "Identify where existing icons are stored for UI components",
+  "Create white and colored versions of the Binding component icon in SVG format",
+  "Place the new icons in the designated icon folder"
  ],
  "steps": [
-  "Design a custom SVG icon for the Binding component in both white and colored versions.",
-  "Verify that the icon is distinct from existing ones and fits the component shape guidelines.",
-  "Add the new SVG files to the ui/assets/new-icons directory as instructed by the issue."
+  "Review the issue instructions regarding the Binding component shape and design requirements.",
+  "Draft two versions of the icon (white and colored) in SVG format.",
+  "Add the new icon files into the designated icons directory in the UI package.",
+  "Verify the icon is not already present in the playground or integrations page."
  ]
 }

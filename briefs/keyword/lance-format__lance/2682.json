@@ -4,8 +4,8 @@
  "repo": "lance-format/lance",
  "issue": 2682,
  "title": "Don't materialize any data on `count_rows` if the filter can be satisfied by a scalar index",
- "commitSha": "fc0af29a0f14af297cc4fd37e3e21b7067137a4c",
- "createdAt": "2027-01-01T02:07:38.517151Z",
+ "commitSha": "54741617d8b12dfb7e79e49a21bae55ef44c0bda",
+ "createdAt": "2027-01-01T13:36:47.229170Z",
  "files": [
   {
    "path": "rust/lance/src/io/exec/filtered_read/stream.rs",
@@ -48,46 +48,6 @@
    ]
   },
   {
-   "path": "rust/lance-index/src/scalar.rs",
-   "startLine": 33,
-   "endLine": 56,
-   "terms": [
-    "simply",
-    "able",
-    "foo",
-    "satisfy",
-    "materialize",
-    "queries"
-   ],
-   "blobOid": "0c5829673db1c0a0f5c6ddf53d3fd731a33fafd6",
-   "snippet": [
-    "    materialize_remap,",
-    "};",
-    "pub use lance_index_core::scalar::{",
-    "    AnyQuery, BuiltinIndexType, CreatedIndex, IndexBinaryReader, IndexFile, IndexReader,",
-    "    IndexStore, IndexWriter, LANCE_SCALAR_INDEX, LOOKUP_KEY_INDEX, OldIndexDataFilter,",
-    "    OrderedScalarIndex, RowIdRemapper, ScalarIndex, ScalarIndexParams, SearchOptions, SearchResult,",
-    "    TrainingCriteria, TrainingOrdering, UpdateCriteria, downcast_scalar_index, lookup_batch,",
-    "    lookup_schema,",
-    "};",
-    "",
-    "/// The most matches one built-in index's [`ScalarIndex::lookup`] batch holds.",
-    "pub(crate) const LOOKUP_BATCH_SIZE: usize = 8192;",
-    "",
-    "pub mod bitmap;",
-    "pub mod bloomfilter;",
-    "pub mod btree;",
-    "#[cfg(test)]",
-    "pub(crate) mod budget_test_util;",
-    "mod eval;",
-    "pub mod expression;",
-    "pub mod fmindex;",
-    "mod in_list_bytes;",
-    "pub mod inverted;",
-    "pub mod json;"
-   ]
-  },
-  {
    "path": "rust/lance-index-core/src/scalar.rs",
    "startLine": 631,
    "endLine": 654,
@@ -125,6 +85,46 @@
     "    ///",
     "    /// Reporting those rows as FALSE instead keeps the result exact under",
     "    /// `WHERE`, which drops NULL and FALSE rows alike, but `NOT` would turn them"
+   ]
+  },
+  {
+   "path": "rust/lance-index/src/scalar.rs",
+   "startLine": 33,
+   "endLine": 56,
+   "terms": [
+    "simply",
+    "able",
+    "foo",
+    "satisfy",
+    "materialize",
+    "queries"
+   ],
+   "blobOid": "71b7125230f6667f697523d1d18c4f7accdccc83",
+   "snippet": [
+    "    materialize_remap,",
+    "};",
+    "pub use lance_index_core::scalar::{",
+    "    AnyQuery, BuiltinIndexType, CreatedIndex, IndexBinaryReader, IndexFile, IndexReader,",
+    "    IndexStore, IndexWriter, LANCE_SCALAR_INDEX, LOOKUP_KEY_INDEX, OldIndexDataFilter,",
+    "    OrderedScalarIndex, RowIdRemapper, ScalarIndex, ScalarIndexParams, SearchOptions, SearchResult,",
+    "    TrainingCriteria, TrainingOrdering, UpdateCriteria, downcast_scalar_index, lookup_batch,",
+    "    lookup_schema,",
+    "};",
+    "",
+    "/// The most matches one built-in index's [`ScalarIndex::lookup`] batch holds.",
+    "pub(crate) const LOOKUP_BATCH_SIZE: usize = 8192;",
+    "",
+    "pub mod bitmap;",
+    "pub mod bloomfilter;",
+    "pub mod btree;",
+    "#[cfg(test)]",
+    "pub(crate) mod budget_test_util;",
+    "mod eval;",
+    "pub mod expression;",
+    "pub mod fmindex;",
+    "mod in_list_bytes;",
+    "pub mod inverted;",
+    "pub mod json;"
    ]
   }
  ]

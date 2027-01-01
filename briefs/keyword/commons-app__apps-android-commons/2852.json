@@ -4,8 +4,8 @@
  "repo": "commons-app/apps-android-commons",
  "issue": 2852,
  "title": "Limit peer review (and \"Nominate for deletion\") to users above level 5",
- "commitSha": "f3ed4c11e9ca6c783922df5018cd7b24d1bb11b2",
- "createdAt": "2026-12-28T18:30:28.444032Z",
+ "commitSha": "55033b50b23bc569250a0cb40c70eb9e8f48f916",
+ "createdAt": "2027-01-01T13:35:46.418247Z",
  "files": [
   {
    "path": "app/src/main/java/fr/free/nrw/commons/navtab/MoreBottomSheetFragment.kt",
@@ -89,17 +89,17 @@
   },
   {
    "path": "app/src/main/java/fr/free/nrw/commons/review/ReviewImageFragment.kt",
-   "startLine": 139,
-   "endLine": 162,
+   "startLine": 141,
+   "endLine": 164,
    "terms": [
     "violation",
     "who",
     "copyright",
-    "above",
     "review",
+    "above",
     "some"
    ],
-   "blobOid": "b056204a94e16c69b2968e2567a782732c2159f4",
+   "blobOid": "9e8c15c7581491c88ccdb885501d0a8eb8a706e5",
    "snippet": [
     "                enableButtons()",
     "                question = getString(R.string.review_copyright)",

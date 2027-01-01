@@ -4,8 +4,8 @@
  "repo": "objectionary/eo",
  "issue": 6675,
  "title": "`mvn (windows-2022, 26)` hangs for 33 minutes after `SavedTest.exposesNoPartiallyWrittenFileToConcurrentReader` errors",
- "commitSha": "512e9d95df4cdff6d0b4ca9f2d3835d035985247",
- "createdAt": "2026-12-28T18:32:07.131004Z",
+ "commitSha": "8c1458897fd9c081a7441b367a41761c3a3a7fe8",
+ "createdAt": "2027-01-01T13:35:49.783035Z",
  "files": [
   {
    "path": "eo-cache/src/main/java/org/eolang/cache/Saved.java",
@@ -59,7 +59,7 @@
     "stopped",
     "twice"
    ],
-   "blobOid": "74f2dd2fbbe5c81d2fe21204a04a4c746ec9fb31",
+   "blobOid": "1f4bcb0baf1b92b64fda834e9cdb8e6bc5bbddfb",
    "snippet": [
     " *",
     " * <p>With {@code -Deo.lower.minutes=true} the lowering also keeps the",

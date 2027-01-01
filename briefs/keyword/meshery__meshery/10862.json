@@ -4,8 +4,8 @@
  "repo": "meshery/meshery",
  "issue": 10862,
  "title": "[Models] Enhance CertManager model with Components ",
- "commitSha": "8f37d522f12a295644bbb99ddef899a22aaa187d",
- "createdAt": "2026-12-31T17:08:02.312351Z",
+ "commitSha": "da212bb0e843452abfc93b1bb42517dab7bd21e4",
+ "createdAt": "2027-01-01T13:35:29.244101Z",
  "files": [
   {
    "path": "server/policies/doc.go",
@@ -17,7 +17,7 @@
     "identify",
     "policies",
     "policy",
-    "relationships"
+    "ds"
    ],
    "blobOid": "c7682d83317159e9979faded17d2e95fce5ec91c",
    "snippet": [
@@ -49,8 +49,8 @@
   },
   {
    "path": "ui/components/registry/Stepper/UrlStepper.tsx",
-   "startLine": 519,
-   "endLine": 542,
+   "startLine": 507,
+   "endLine": 530,
    "terms": [
     "visual",
     "crds",
@@ -59,7 +59,7 @@
     "cert",
     "guides"
    ],
-   "blobOid": "5698ae2c6c483030d3b01bc4d63dc18b356d55f9",
+   "blobOid": "8964a5cce9dbdc6c6d9f1984782608dc8a593d0d",
    "snippet": [
     "                helperText={urlError}",
     "                disabled={!modelSource}",

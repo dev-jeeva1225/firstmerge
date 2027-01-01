@@ -1,0 +1,122 @@
+{
+ "schemaVersion": 1,
+ "kind": "keyword",
+ "repo": "projen/projen",
+ "issue": 1007,
+ "title": "projenrc.yaml",
+ "commitSha": "fa105261193cbbe2cf1c7027a9326350dc9ace44",
+ "createdAt": "2027-01-01T13:37:18.893544Z",
+ "files": [
+  {
+   "path": ".projenrc.ts",
+   "startLine": 15,
+   "endLine": 38,
+   "terms": [
+    "reuse",
+    "yaml",
+    "projenrc",
+    "code"
+   ],
+   "blobOid": "bee1007e0368738a6411e24debc3905f23317c79",
+   "snippet": [
+    "  JsiiFromJsonSchema,",
+    "  JsonConst,",
+    "  ActionsConst,",
+    "  IntegrationTests,",
+    "} from \"./projenrc\";",
+    "import {",
+    "  AiAgent,",
+    "  AiInstructions,",
+    "  javascript,",
+    "  JsonPatch,",
+    "  ReleasableCommits,",
+    "} from \"./src\";",
+    "import { JsiiBuild } from \"./src/cdk\";",
+    "import { GithubCredentials } from \"./src/github\";",
+    "import { tryResolveDependencyVersion } from \"./src/javascript/util\";",
+    "import { TypeScriptProject, TypeScriptRunner } from \"./src/typescript\";",
+    "",
+    "const AUTOMATION_USER = \"projen-automation\";",
+    "const BOOTSTRAP_SCRIPT = \"projen.js\";",
+    "",
+    "const project = new TypeScriptProject({",
+    "  name: \"projen\",",
+    "  description: \"CDK for software projects\",",
+    "  repository: \"https://github.com/projen/projen.git\","
+   ]
+  },
+  {
+   "path": "src/index.ts",
+   "startLine": 21,
+   "endLine": 44,
+   "terms": [
+    "yaml",
+    "projenrc",
+    "code"
+   ],
+   "blobOid": "2c918643b12e3cc30d5515df108478c090c5b7ac",
+   "snippet": [
+    "export * from \"./project\";",
+    "export * from \"./project-build\";",
+    "export * from \"./project-tree\";",
+    "export * from \"./projects\";",
+    "export * from \"./projenrc\";",
+    "export * from \"./projenrc-json\";",
+    "export * from \"./readme\";",
+    "export * from \"./renovatebot\";",
+    "export * from \"./sample-file\";",
+    "export type * from \"./script-runner\";",
+    "export * from \"./source-code\";",
+    "export * from \"./task\";",
+    "export * from \"./tasks\";",
+    "export type * from \"./task-model\";",
+    "export * from \"./task-shell\";",
+    "export * from \"./testing\";",
+    "export * from \"./textfile\";",
+    "export * from \"./toml\";",
+    "export * from \"./version\";",
+    "export * from \"./yaml\";",
+    "export * from \"./xmlfile\";",
+    "",
+    "// only export selected public types from inventory",
+    "export type { ProjectType, ProjectOption } from \"./inventory\";"
+   ]
+  },
+  {
+   "path": "src/awscdk/lambda-function.ts",
+   "startLine": 10,
+   "endLine": 33,
+   "terms": [
+    "reuse",
+    "code"
+   ],
+   "blobOid": "20bb1f417234649b9360080c80467509f0818169",
+   "snippet": [
+    "import { Component } from \"../component\";",
+    "import type { BundlingOptions } from \"../javascript\";",
+    "import { Bundler, Eslint } from \"../javascript\";",
+    "import type { Project } from \"../project\";",
+    "import { SourceCode } from \"../source-code\";",
+    "import type { TypeScriptProject } from \"../typescript\";",
+    "import { normalizePersistedPath } from \"../util\";",
+    "",
+    "/**",
+    " * Common options for `LambdaFunction`. Applies to all functions in",
+    " * auto-discovery.",
+    " */",
+    "export interface LambdaFunctionCommonOptions {",
+    "  /**",
+    "   * The node.js version to target.",
+    "   *",
+    "   * @default LambdaRuntime.NODEJS_REGIONAL_LATEST - Uses the latest Node.js runtime",
+    "   * available in the deployment region, determined at CDK synthesis time.",
+    "   */",
+    "  readonly runtime?: LambdaRuntime;",
+    "",
+    "  /**",
+    "   * Bundling options for this AWS Lambda function.",
+    "   *"
+   ]
+  }
+ ]
+}

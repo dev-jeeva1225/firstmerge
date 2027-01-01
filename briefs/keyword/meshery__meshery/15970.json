@@ -4,8 +4,8 @@
  "repo": "meshery/meshery",
  "issue": 15970,
  "title": "[Meshery Design] Create Tyk Operator Drift Detection (API config sync with Gateway diagram) design and publish it to Meshery catalog",
- "commitSha": "c59faa905a4e0f0c41bae1174df0a8e40d7be03f",
- "createdAt": "2026-12-29T13:21:48.189396Z",
+ "commitSha": "da212bb0e843452abfc93b1bb42517dab7bd21e4",
+ "createdAt": "2027-01-01T13:35:43.144100Z",
  "files": [
   {
    "path": "ui/pages/extensions.tsx",
@@ -54,8 +54,8 @@
    "terms": [
     "pull",
     "playground",
-    "review",
     "master",
+    "review",
     "repository",
     "creating"
    ],
@@ -89,17 +89,17 @@
   },
   {
    "path": "ui/components/registry/Stepper/UrlStepper.tsx",
-   "startLine": 343,
-   "endLine": 366,
+   "startLine": 331,
+   "endLine": 354,
    "terms": [
     "guides",
     "navigate",
     "branch",
+    "master",
     "review",
-    "logical",
-    "master"
+    "logical"
    ],
-   "blobOid": "5698ae2c6c483030d3b01bc4d63dc18b356d55f9",
+   "blobOid": "8964a5cce9dbdc6c6d9f1984782608dc8a593d0d",
    "snippet": [
     "              <em>Uncategorized</em>.",
     "            </Typography>",

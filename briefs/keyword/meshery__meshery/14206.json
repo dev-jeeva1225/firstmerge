@@ -4,8 +4,8 @@
  "repo": "meshery/meshery",
  "issue": 14206,
  "title": "[Server] Feature: Designs Exportable as Helm Charts",
- "commitSha": "8f37d522f12a295644bbb99ddef899a22aaa187d",
- "createdAt": "2026-12-31T17:08:04.708172Z",
+ "commitSha": "da212bb0e843452abfc93b1bb42517dab7bd21e4",
+ "createdAt": "2027-01-01T13:35:38.074057Z",
  "files": [
   {
    "path": "mesheryctl/internal/cli/root/design/import.go",
@@ -19,7 +19,7 @@
     "helm",
     "release"
    ],
-   "blobOid": "94232cddde39adc1cc2f51737854e1233e5deaf9",
+   "blobOid": "c7bc0c2eea8cddd5ad3ada3bccc7d42ac7bfc0bc",
    "snippet": [
     "",
     "\t\"github.com/meshery/meshery/mesheryctl/internal/cli/root/config\"",
@@ -59,7 +59,7 @@
     "google",
     "manifest"
    ],
-   "blobOid": "538a69c360d4f5bacd61d8759b8730f81f45b6d7",
+   "blobOid": "67b57ffce395dd4e9cc922e3e967646dee1d49f1",
    "snippet": [
     "\th.persistAndPublish(provider, token, userID, downloadEvent)",
     "",
@@ -88,26 +88,43 @@
    ]
   },
   {
-   "path": "mesheryctl/internal/cli/root/design/export.go",
-   "startLine": 438,
-   "endLine": 444,
+   "path": "mesheryctl/pkg/utils/helpers.go",
+   "startLine": 236,
+   "endLine": 259,
    "terms": [
-    "gz",
-    "optionally",
-    "tar",
-    "supports",
-    "helm",
-    "download"
+    "documentation",
+    "master",
+    "manifest",
+    "blob",
+    "charts",
+    "helm"
    ],
-   "blobOid": "1bb1144c70b5171bd36f6d018601ced56d9c8fda",
+   "blobOid": "4e34767dd1f5a0207c82f09b1e928265bad5aa2c",
    "snippet": [
-    "\texportCmd.Flags().SetNormalizeFunc(func(f *pflag.FlagSet, name string) pflag.NormalizedName {",
-    "\t\treturn pflag.NormalizedName(strings.ToLower(name))",
-    "\t})",
-    "",
-    "\texportCmd.Flags().StringVarP(&designType, \"type\", \"\", \"\", \"Type of export: current (Meshery design YAML), original (the source the design was imported from, or the Meshery design YAML for a design created in Meshery) or oci (OCI image tarball)\")",
-    "\texportCmd.Flags().StringVarP(&outputDir, \"output\", \"o\", \"\", \"Specify the output directory to save the design\")",
-    "}"
+    "\t// MesheryService is the name of a Kubernetes manifest file required to setup Meshery",
+    "\t// check https://github.com/meshery/meshery/tree/master/install/deployment_yamls/k8s",
+    "\tMesheryService = \"meshery-service.yaml\"",
+    "\t// MesheryOperator is the file for default Meshery operator",
+    "\t// check https://github.com/meshery/meshery-operator/blob/master/config/manifests/default.yaml",
+    "\tMesheryOperator = \"default.yaml\"",
+    "\t// MesheryOperatorBroker is the file for the Meshery broker",
+    "\t// check https://github.com/meshery/meshery-operator/blob/master/config/samples/meshery_v1alpha1_broker.yaml",
+    "\tMesheryOperatorBroker = \"meshery_v1alpha1_broker.yaml\"",
+    "\t// MesheryOperatorMeshsync is the file for the Meshery Meshsync Operator",
+    "\t// check https://github.com/meshery/meshery-operator/blob/master/config/samples/meshery_v1alpha1_meshsync.yaml",
+    "\tMesheryOperatorMeshsync = \"meshery_v1alpha1_meshsync.yaml\"",
+    "\t// ServiceAccount is the name of a Kubernetes manifest file required to setup Meshery",
+    "\t// check https://github.com/meshery/meshery/tree/master/install/deployment_yamls/k8s",
+    "\tServiceAccount = \"service-account.yaml\"",
+    "\t// To upload with param name",
+    "\tParamName = \"k8sfile\"",
+    "\t// kubeconfig file name",
+    "\tKubeConfigYaml = \"kubeconfig.yaml\"",
+    "\t// ViperCompose is an instance of viper for docker-compose",
+    "\tViperCompose = viper.New()",
+    "\t// ViperMeshconfig is an instance of viper for the meshconfig file",
+    "\tViperMeshconfig = viper.New()",
+    "\t// SilentFlag skips waiting for user input and proceeds with default options"
    ]
   }
  ]

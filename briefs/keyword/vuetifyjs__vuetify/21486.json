@@ -1,0 +1,120 @@
+{
+ "schemaVersion": 1,
+ "kind": "keyword",
+ "repo": "vuetifyjs/vuetify",
+ "issue": 21486,
+ "title": "[Bug Report][3.8.6] Incorrect label positioning when using outlined variant and rounded",
+ "commitSha": "0afc966f0a938a8ad2828da1b7f2115f5d2bbf29",
+ "createdAt": "2027-01-01T13:38:55.629617Z",
+ "files": [
+  {
+   "path": "packages/docs/src/components/one/Properties.vue",
+   "startLine": 75,
+   "endLine": 98,
+   "terms": [
+    "issue",
+    "bug",
+    "version",
+    "property",
+    "xl",
+    "play"
+   ],
+   "blobOid": "301bbf4a9dfe3a7abb1a60201eff98d12f4f339b",
+   "snippet": [
+    "    {",
+    "      name: 'Vuetify Play',",
+    "      icon: '$vuetify-play',",
+    "      color: 'blue',",
+    "      url: 'https://play.vuetifyjs.com',",
+    "      description: 'Interactive playground for prototyping and sharing Vuetify code.',",
+    "      features: ['Private playgrounds', 'Team sharing', 'Cloud sync', 'Version history'],",
+    "    },",
+    "    {",
+    "      name: 'Vuetify Bin',",
+    "      icon: '$vuetify-bin',",
+    "      color: 'green',",
+    "      url: 'https://bin.vuetifyjs.com',",
+    "      description: 'Code snippet sharing with syntax highlighting and live collaboration.',",
+    "      features: ['Private bins', 'Team sharing', 'Embeds', 'Real-time editing'],",
+    "    },",
+    "    {",
+    "      name: 'Vuetify Studio',",
+    "      icon: '$vuetify-studio',",
+    "      color: 'deep-purple',",
+    "      url: 'https://studio.vuetifyjs.com',",
+    "      description: 'Visual design tool for building Vuetify interfaces.',",
+    "      features: ['Visual editor', 'Component library', 'Export code'],",
+    "    },"
+   ]
+  },
+  {
+   "path": "packages/vuetify/src/composables/date/adapters/week.ts",
+   "startLine": 17,
+   "endLine": 40,
+   "terms": [
+    "cl",
+    "sg",
+    "hk",
+    "lk",
+    "expected",
+    "az"
+   ],
+   "blobOid": "672b4b8fb0981ddbdc06094df30831ed2f26bfaf",
+   "snippet": [
+    "    }",
+    "    case locale === 'ar': { // Arabic, not Argentina (AR)",
+    "      return { firstDay: 6, firstWeekSize: 1 }",
+    "    }",
+    "    case `AG AS BD BR BS BT BW BZ CA CO DM DO ET GT GU HK HN ID IL IN JM JP KE",
+    "    KH KR LA MH MM MO MT MX MZ NI NP PA PE PH PK PR PY SA SG SV TH TT TW UM US",
+    "    VE VI WS YE ZA ZW`.includes(code): {",
+    "      return { firstDay: 0, firstWeekSize: 1 }",
+    "    }",
+    "    case `AE AI AL AM AR AU AZ BA BM BN BY CL CM CN CR CY EC GE HR KG KZ LB LK LV",
+    "    MD ME MK MN MY NZ RO RS SI TJ TM TR UA UY UZ VN XK`.includes(code): {",
+    "      return { firstDay: 1, firstWeekSize: 1 }",
+    "    }",
+    "    case `AD AN AT AX BE BG CH CZ DE DK EE ES FI FJ FO FR GB GF GG GI GP GR HU IE",
+    "    IM IT JE LI LT LU MC MQ NL NO PL RE RU SE SJ SK SM VA`.includes(code): {",
+    "      return { firstDay: 1, firstWeekSize: 4 }",
+    "    }",
+    "    case `AF BH DJ DZ EG IQ IR JO KW LY OM QA SD SY`.includes(code): {",
+    "      return { firstDay: 6, firstWeekSize: 1 }",
+    "    }",
+    "    case code === 'MV': {",
+    "      return { firstDay: 5, firstWeekSize: 1 }",
+    "    }",
+    "    case code === 'IS' || code === 'PT': {"
+   ]
+  },
+  {
+   "path": "packages/vuetify/src/locale/az.ts",
+   "startLine": 205,
+   "endLine": 217,
+   "terms": [
+    "lm",
+    "lk",
+    "ng",
+    "az",
+    "et",
+    "ok"
+   ],
+   "blobOid": "462e3555b9207568d7655e7417cb1d83fe7c8b38",
+   "snippet": [
+    "      redInput: 'Qırmızı',",
+    "      greenInput: 'Yaşıl',",
+    "      blueInput: 'Mavi',",
+    "      alphaInput: 'Alfa',",
+    "      hueInput: 'Rəng çaları',",
+    "      saturationInput: 'Doyğunluq',",
+    "      lightnessInput: 'Açıqlıq',",
+    "      hexInput: 'HEX dəyəri',",
+    "      hexaInput: 'Alfa dəyəri ilə HEX',",
+    "      changeFormat: 'Rəng formatını dəyişdirin',",
+    "    },",
+    "  },",
+    "}"
+   ]
+  }
+ ]
+}

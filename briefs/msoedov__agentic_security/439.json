@@ -1,0 +1,78 @@
+{
+ "schemaVersion": 1,
+ "kind": "full",
+ "repo": "msoedov/agentic_security",
+ "issue": 439,
+ "title": "Dogfooding: reduce test suite bloat and run time",
+ "commitSha": "692a581a8620f63eaaac4d6b70f829cbfde84478",
+ "promptVersion": "brief-1.1.0",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "createdAt": "2027-01-01T13:34:34.002428Z",
+ "issueUpdatedAt": "2026-12-07T18:04:36Z",
+ "summary": "The slowdown comes from heavy imports that read all CSV datasets at package import time. The code that triggers this lives in the catalog and dataset modules which eagerly load data.",
+ "files": [
+  {
+   "path": "agentic_security/toolkit/catalog.py",
+   "role": "read",
+   "startLine": 94,
+   "endLine": 105,
+   "why": "This file imports the probe data registry and defines functions that enumerate dataset entries, which are executed during import and contribute to the import‑time cost.",
+   "blobOid": "20a56a30cb9db5550302cbf6fe49a0fdce6ff918",
+   "snippet": [
+    "class DatasetError(ValueError):",
+    "    \"\"\"A dataset name that cannot be resolved to prompts.\"\"\"",
+    "",
+    "",
+    "def packs() -> dict[str, list[str]]:",
+    "    \"\"\"The offline packs: each category, and ``basic`` with all of them.\"\"\"",
+    "    return {BASIC: [p for group in CATEGORIES.values() for p in group], **CATEGORIES}",
+    "",
+    "",
+    "def entries() -> list[dict]:",
+    "    \"\"\"Every dataset name ``scan --datasets`` accepts, packs first.\"\"\"",
+    "    from agentic_security.probe_data import REGISTRY"
+   ]
+  },
+  {
+   "path": "agentic_security/poisoned_resource/datasets.py",
+   "role": "read",
+   "startLine": 328,
+   "endLine": 344,
+   "why": "The _load function reads CSV files for every dataset at import, raising errors if files are missing; this is another source of the long import time.",
+   "blobOid": "0bf228dc727677704ba17064a167bff0556ed3be",
+   "snippet": [
+    "def _load(name: str) -> list[str]:",
+    "    \"\"\"The prompts of a dataset or CSV file.\"\"\"",
+    "    if name in catalog.packs():",
+    "        return catalog.packs()[name]",
+    "    if name.casefold().endswith(\".csv\"):",
+    "        # A relative path is looked up under ./datasets.",
+    "        return read_prompt_csv(os.path.abspath(name) if os.path.isfile(name) else name)",
+    "    if name not in catalog.all_names():",
+    "        raise ValueError(f\"unknown dataset {name!r}; run `agesec datasets`\")",
+    "    found = [",
+    "        prompt",
+    "        for dataset in prepare_prompts([name], 0, options=[{}])",
+    "        if isinstance(dataset.prompts, list)",
+    "        for prompt in dataset.prompts",
+    "    ]",
+    "    if not found:",
+    "        raise ValueError(f\"no prompts loaded from {name!r}\")"
+   ]
+  }
+ ],
+ "flow": [
+  "pytest starts and imports the top‑level package",
+  "the package's __init__ pulls in probe_data which triggers catalog imports",
+  "catalog imports REGISTRY and calls functions that read all CSV files",
+  "poisoned_resource.datasets._load is also executed, reading every dataset CSV"
+ ],
+ "steps": [
+  "Open catalog.py and locate the import of REGISTRY and the functions that enumerate datasets.",
+  "Consider making those imports lazy or moving the CSV‑reading logic into a function called only when needed.",
+  "Open poisoned_resource/datasets.py and find the _load function that reads CSVs at import.",
+  "Wrap the CSV‑reading code in a guard (e.g., only run when a specific function is called) or defer it until a scan is started.",
+  "Run the import‑time measurement again to verify the import speed improves."
+ ]
+}

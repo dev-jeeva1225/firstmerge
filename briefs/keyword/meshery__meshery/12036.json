@@ -4,8 +4,8 @@
  "repo": "meshery/meshery",
  "issue": 12036,
  "title": "Create a Kubectl Plugin for Meshery Snapshots",
- "commitSha": "c59faa905a4e0f0c41bae1174df0a8e40d7be03f",
- "createdAt": "2026-12-29T13:21:41.142666Z",
+ "commitSha": "da212bb0e843452abfc93b1bb42517dab7bd21e4",
+ "createdAt": "2027-01-01T13:35:33.003414Z",
  "files": [
   {
    "path": "ui/pages/extensions.tsx",
@@ -17,7 +17,7 @@
     "collaboration",
     "platforms",
     "embedding",
-    "visual"
+    "snapshots"
    ],
    "blobOid": "d00691ad6c72348d2caf3ca12d80141465c70f62",
    "snippet": [
@@ -89,8 +89,8 @@
   },
   {
    "path": "mesheryctl/pkg/utils/helpers.go",
-   "startLine": 235,
-   "endLine": 258,
+   "startLine": 236,
+   "endLine": 259,
    "terms": [
     "sq",
     "documentation",
@@ -99,7 +99,7 @@
     "manifests",
     "sharing"
    ],
-   "blobOid": "9f298d7b12847c47d16eaac57681d52cb6066657",
+   "blobOid": "4e34767dd1f5a0207c82f09b1e928265bad5aa2c",
    "snippet": [
     "\t// MesheryService is the name of a Kubernetes manifest file required to setup Meshery",
     "\t// check https://github.com/meshery/meshery/tree/master/install/deployment_yamls/k8s",

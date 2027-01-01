@@ -4,13 +4,13 @@
  "repo": "ChainSafe/lodestar",
  "issue": 5347,
  "title": "Print the set feeRecipient on startup of the VC",
- "commitSha": "64485a60e2c5c1496f59c1e83c8ce9ce809049da",
- "createdAt": "2026-12-31T17:10:29.548685Z",
+ "commitSha": "35de8578a380d92f966c4897b56896fd1ecff9eb",
+ "createdAt": "2027-01-01T13:36:31.969571Z",
  "files": [
   {
    "path": "packages/validator/src/services/validatorStore.ts",
-   "startLine": 289,
-   "endLine": 312,
+   "startLine": 291,
+   "endLine": 314,
    "terms": [
     "pub",
     "vc",
@@ -19,7 +19,7 @@
     "fee",
     "validatorindex"
    ],
-   "blobOid": "26096a1957753d2565a1df6dfe19bf4c6ef1f0e9",
+   "blobOid": "bf44ec79263ad80927f81cd04ab21a40f5645589",
    "snippet": [
     "    }",
     "    return validatorData.feeRecipient ?? this.getDefaultFeeRecipient();",
@@ -59,7 +59,7 @@
     "feerecipient",
     "recipient"
    ],
-   "blobOid": "7f78d737543f6222f63c89b81456ec0669e71f7b",
+   "blobOid": "b68f63942cf50366315644973823b979c73fb753",
    "snippet": [
     "  const cachedFeeRecipient = beaconProposerCache.get(proposerIndex);",
     "  if (cachedFeeRecipient !== undefined) {",

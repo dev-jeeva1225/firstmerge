@@ -4,8 +4,8 @@
  "repo": "bazel-contrib/rules_python",
  "issue": 2255,
  "title": "Allow glob expression in experimental_requirement_cycles",
- "commitSha": "6f272c931a0acd1d3a63233ad235b1e7eafc39d6",
- "createdAt": "2027-01-01T02:07:18.758499Z",
+ "commitSha": "ca70f97f8931403d579da3ee12c579872e24c114",
+ "createdAt": "2027-01-01T13:36:03.103959Z",
  "files": [
   {
    "path": "docs/conf.py",
@@ -48,6 +48,46 @@
    ]
   },
   {
+   "path": "sphinxdocs/sphinxdocs/src/sphinx_bzl/bzl.py",
+   "startLine": 1881,
+   "endLine": 1904,
+   "terms": [
+    "whatever",
+    "aspect",
+    "providers",
+    "better",
+    "expression",
+    "starlark"
+   ],
+   "blobOid": "e172bcd1357f3c2a90f9df803670edd8dab40ae6",
+   "snippet": [
+    "        return None",
+    "    if node[\"reftype\"] not in (\"type\", \"flag\", \"obj\"):",
+    "        return None",
+    "",
+    "    # There's no Bazel docs for None, so prevent missing xrefs warning",
+    "    if target == \"None\":",
+    "        return contnode",
+    "",
+    "    # Useful psuedo-types",
+    "    if target in (\"Any\", \"object\", \"collection\"):",
+    "        return contnode",
+    "",
+    "    original_target = target",
+    "    new_target = target",
+    "",
+    "    # Normalize --foo flag references",
+    "    new_target = new_target.lstrip(\"-\")",
+    "    # Allow foo() style references",
+    "    new_target, _, _ = new_target.partition(\"(\")",
+    "    # Allow --foo=bar references",
+    "    new_target, _, _ = new_target.partition(\"=\")",
+    "",
+    "    if new_target != original_target:",
+    "        # Access the intersphinx extension's internal mapping"
+   ]
+  },
+  {
    "path": "python/private/pypi/whl_installer/wheel_installer.py",
    "startLine": 40,
    "endLine": 63,
@@ -85,46 +125,6 @@
     "    virtualenv. With `--isolated` the failure comes from the pip subprocess",
     "    that installs the build dependencies of an sdist, which is not isolated.",
     ""
-   ]
-  },
-  {
-   "path": "sphinxdocs/sphinxdocs/src/sphinx_bzl/bzl.py",
-   "startLine": 1883,
-   "endLine": 1906,
-   "terms": [
-    "whatever",
-    "aspect",
-    "providers",
-    "better",
-    "expression",
-    "starlark"
-   ],
-   "blobOid": "58759a9f59a2fcdf79fdf61f0be07f9426b304e3",
-   "snippet": [
-    "        return None",
-    "    if node[\"reftype\"] not in (\"type\", \"flag\", \"obj\"):",
-    "        return None",
-    "",
-    "    # There's no Bazel docs for None, so prevent missing xrefs warning",
-    "    if target == \"None\":",
-    "        return contnode",
-    "",
-    "    # Useful psuedo-types",
-    "    if target in (\"Any\", \"object\", \"collection\"):",
-    "        return contnode",
-    "",
-    "    original_target = target",
-    "    new_target = target",
-    "",
-    "    # Normalize --foo flag references",
-    "    new_target = new_target.lstrip(\"-\")",
-    "    # Allow foo() style references",
-    "    new_target, _, _ = new_target.partition(\"(\")",
-    "    # Allow --foo=bar references",
-    "    new_target, _, _ = new_target.partition(\"=\")",
-    "",
-    "    if new_target != original_target:",
-    "        # Access the intersphinx extension's internal mapping"
    ]
   }
  ]

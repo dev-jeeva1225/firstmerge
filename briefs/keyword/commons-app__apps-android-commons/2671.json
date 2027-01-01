@@ -4,8 +4,8 @@
  "repo": "commons-app/apps-android-commons",
  "issue": 2671,
  "title": "Finalize some sleeping PRs",
- "commitSha": "f3ed4c11e9ca6c783922df5018cd7b24d1bb11b2",
- "createdAt": "2026-12-28T18:30:30.531931Z",
+ "commitSha": "55033b50b23bc569250a0cb40c70eb9e8f48f916",
+ "createdAt": "2027-01-01T13:35:46.795504Z",
  "files": [
   {
    "path": "app/src/main/java/fr/free/nrw/commons/nearby/presenter/NearbyPlaceDetailsLoader.kt",
@@ -49,8 +49,8 @@
   },
   {
    "path": "app/src/main/java/fr/free/nrw/commons/upload/UploadInputController.kt",
-   "startLine": 82,
-   "endLine": 105,
+   "startLine": 86,
+   "endLine": 109,
    "terms": [
     "together",
     "own",
@@ -59,7 +59,7 @@
     "needs",
     "previous"
    ],
-   "blobOid": "30657ca0ee17751f2abc4b096a7005a95b555399",
+   "blobOid": "48e1ac4943f7c0cbcf27b7626b3839842d687330",
    "snippet": [
     "    }",
     "",
@@ -88,43 +88,43 @@
    ]
   },
   {
-   "path": "app/src/main/java/fr/free/nrw/commons/actions/PageEditInterface.kt",
-   "startLine": 14,
-   "endLine": 37,
+   "path": "app/src/main/java/fr/free/nrw/commons/upload/conversion/ConversionWorker.kt",
+   "startLine": 8,
+   "endLine": 31,
    "terms": [
-    "together",
-    "summary",
-    "also",
-    "will",
-    "already",
-    "which"
+    "usable",
+    "written",
+    "work",
+    "complete",
+    "own",
+    "existing"
    ],
-   "blobOid": "4d12b43e19f364edbffe1bbc3e2b59041cb09894",
+   "blobOid": "96d70b4558596148944bfa5df07f0d96258a57a9",
    "snippet": [
-    "import retrofit2.http.Query",
+    "import androidx.core.app.NotificationManagerCompat",
+    "import androidx.core.net.toUri",
+    "import androidx.work.CoroutineWorker",
+    "import androidx.work.Data",
+    "import androidx.work.ExistingWorkPolicy",
+    "import androidx.work.ForegroundInfo",
+    "import androidx.work.OneTimeWorkRequestBuilder",
+    "import androidx.work.WorkManager",
+    "import androidx.work.WorkerParameters",
+    "import androidx.work.workDataOf",
+    "import timber.log.Timber",
+    "import java.io.File",
+    "import java.io.IOException",
+    "import java.util.UUID",
+    "import kotlin.coroutines.cancellation.CancellationException",
     "",
     "/**",
-    " * This interface facilitates wiki commons page editing services to the Networking module",
-    " * which provides all network related services used by the app.",
+    " * Converts a video to WebM with [WebmConverter] in the background, with its progress and a Cancel",
+    " * button in a notification, so that it goes on when the user leaves the app.",
     " *",
-    " * This interface posts a form encoded request to the wikimedia API",
-    " * with editing action as argument to edit a particular page",
-    " */",
-    "@Suppress(\"LongParameterList\")",
-    "interface PageEditInterface {",
-    "    /**",
-    "     * This method posts such that the Content which the page",
-    "     * has will be completely replaced by the value being passed to the",
-    "     * \"text\" field of the encoded form data",
-    "     * @param title    Title of the page to edit. Cannot be used together with pageid.",
-    "     * @param summary  Edit summary. Also section title when section=new and sectiontitle is not set",
-    "     * @param text     Holds the page content",
-    "     * @param token    A \"csrf\" token",
-    "     */",
-    "    @FormUrlEncoded",
-    "    @Headers(\"Cache-Control: no-cache\")",
-    "    @POST(MW_API_PREFIX + \"action=edit\")",
-    "    fun postEdit("
+    " * It takes [KEY_SOURCE] (the video's Uri) and [KEY_TARGET] (the path of the WebM to write), and",
+    " * reports [KEY_PROGRESS] from 0 to 1. When it fails, [KEY_ERROR] tells why. When it fails or is",
+    " * cancelled, no WebM is left behind.",
+    " * [KEY_TRIM_START_US] and [KEY_TRIM_END_US] are optional, WebM is written to a per-work file and"
    ]
   }
  ]

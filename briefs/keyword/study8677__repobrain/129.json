@@ -4,8 +4,8 @@
  "repo": "study8677/repobrain",
  "issue": 129,
  "title": "[Feature]: Hybrid AI-Planned + Deterministic Static Module Grouping (persisted grouping_policy.json)",
- "commitSha": "590fc7d9334b0d023e7a3ff282ee4153ef6eba11",
- "createdAt": "2027-01-01T02:06:50.696642Z",
+ "commitSha": "3653abfbd10899f76e23c2cdc69a77f295221762",
+ "createdAt": "2027-01-01T13:35:48.501054Z",
  "files": [
   {
    "path": "engine/repobrain_engine/hub/module_grouping.py",
@@ -19,7 +19,7 @@
     "budget",
     "grouping"
    ],
-   "blobOid": "4602f3a09794a5d037bbb05cc1fefce0b31f2f64",
+   "blobOid": "088efdd238762b4ebdd0aae5200c9b8153930ff4",
    "snippet": [
     "",
     "#: Soft token budget per sub-agent (design choice for analysis quality).",
@@ -45,46 +45,6 @@
     "    \"node_modules\", \"bower_components\",",
     "    # IDE / OS",
     "    \".idea\", \".vscode\", \".DS_Store\","
-   ]
-  },
-  {
-   "path": "cli/src/rb_cli/cli.py",
-   "startLine": 1,
-   "endLine": 24,
-   "terms": [
-    "problem",
-    "domain",
-    "stores",
-    "low",
-    "additional",
-    "hooks"
-   ],
-   "blobOid": "7336eb39234d6acedf9e9e0f6f134b515d5ef52f",
-   "snippet": [
-    "\"\"\"",
-    "RepoBrain CLI – rb init <target_dir>",
-    "",
-    "Copies portable RepoBrain context files into any project directory so AI IDEs",
-    "can share the same repository knowledge entrypoints.",
-    "\"\"\"",
-    "",
-    "from __future__ import annotations",
-    "",
-    "import json",
-    "import os",
-    "import re",
-    "import shlex",
-    "import shutil",
-    "import subprocess",
-    "import sys",
-    "from contextlib import nullcontext",
-    "from importlib import resources as importlib_resources",
-    "from importlib.util import find_spec",
-    "from pathlib import Path",
-    "from typing import Final",
-    "",
-    "import typer",
-    "from rich.console import Console"
    ]
   },
   {
@@ -125,6 +85,46 @@
     "    elif isinstance(model, str) and (effort := get_settings().RB_REASONING_EFFORT):",
     "        kwargs[\"model_settings\"] = ModelSettings(extra_body={\"reasoning_effort\": effort})",
     "    return Agent(model=model, **kwargs)"
+   ]
+  },
+  {
+   "path": "engine/repobrain_engine/config.py",
+   "startLine": 27,
+   "endLine": 50,
+   "terms": [
+    "domain",
+    "merges",
+    "low",
+    "ai",
+    "codex",
+    "api"
+   ],
+   "blobOid": "20e847e542e8d1d1750414484eb8a02a6732890c",
+   "snippet": [
+    "",
+    "def read_user_env_defaults(home: Path | None = None) -> dict[str, str]:",
+    "    \"\"\"Read the optional user defaults file (~/.config/repobrain/.env).",
+    "",
+    "    Only ``RB_HOST_RUNNER`` and ``RB_HOST_COMMAND`` are honored; every other",
+    "    key is ignored. Reading never creates or edits anything anywhere.",
+    "    \"\"\"",
+    "    path = (home or Path.home()).joinpath(*USER_ENV_RELATIVE_PATH)",
+    "    if not path.is_file():",
+    "        return {}",
+    "    values: dict[str, str] = {}",
+    "    for raw_line in path.read_text(encoding=\"utf-8\").splitlines():",
+    "        line = raw_line.strip()",
+    "        if not line or line.startswith(\"#\") or \"=\" not in line:",
+    "            continue",
+    "        key, value = line.split(\"=\", 1)",
+    "        key = key.strip()",
+    "        value = value.strip().strip(\"\\\"'\")",
+    "        if key in USER_ENV_KEYS and value:",
+    "            values[key] = value",
+    "    return values",
+    "",
+    "",
+    "def _apply_user_env_defaults(settings: \"Settings\") -> None:"
    ]
   }
  ]

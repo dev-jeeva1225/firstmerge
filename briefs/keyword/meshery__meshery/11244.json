@@ -4,8 +4,8 @@
  "repo": "meshery/meshery",
  "issue": 11244,
  "title": "[Models] Support Azure Service Operator",
- "commitSha": "c59faa905a4e0f0c41bae1174df0a8e40d7be03f",
- "createdAt": "2026-12-29T13:21:39.710925Z",
+ "commitSha": "da212bb0e843452abfc93b1bb42517dab7bd21e4",
+ "createdAt": "2027-01-01T13:35:31.693179Z",
  "files": [
   {
    "path": "ui/components/layout/Navigator/Navigator.tsx",
@@ -19,7 +19,7 @@
     "slack",
     "issues"
    ],
-   "blobOid": "5d2dda0fefaf60ae62de8b023baa15550c888084",
+   "blobOid": "8f59237f10cea635b6e94dcbc15e8ceba3bbe640",
    "snippet": [
     "      external_icon: ExternalLinkIcon,",
     "    },",

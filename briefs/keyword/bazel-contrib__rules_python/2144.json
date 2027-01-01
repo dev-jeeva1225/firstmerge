@@ -4,8 +4,8 @@
  "repo": "bazel-contrib/rules_python",
  "issue": 2144,
  "title": "[gazelle] Adjust how `imports` is auto-generated",
- "commitSha": "6f272c931a0acd1d3a63233ad235b1e7eafc39d6",
- "createdAt": "2027-01-01T02:07:19.436439Z",
+ "commitSha": "ca70f97f8931403d579da3ee12c579872e24c114",
+ "createdAt": "2027-01-01T13:36:03.769544Z",
  "files": [
   {
    "path": "python/private/stage2_bootstrap_template.py",
@@ -89,8 +89,8 @@
   },
   {
    "path": "sphinxdocs/sphinxdocs/src/sphinx_bzl/bzl.py",
-   "startLine": 1471,
-   "endLine": 1494,
+   "startLine": 1469,
+   "endLine": 1492,
    "terms": [
     "hood",
     "better",
@@ -99,7 +99,7 @@
     "means",
     "might"
    ],
-   "blobOid": "58759a9f59a2fcdf79fdf61f0be07f9426b304e3",
+   "blobOid": "e172bcd1357f3c2a90f9df803670edd8dab40ae6",
    "snippet": [
     "",
     "    ```",

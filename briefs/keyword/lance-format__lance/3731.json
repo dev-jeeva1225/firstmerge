@@ -4,8 +4,8 @@
  "repo": "lance-format/lance",
  "issue": 3731,
  "title": "Example converter for nuscenes dataset",
- "commitSha": "41c1a24978804cb6fb46d11d10349eda9ff03751",
- "createdAt": "2026-12-30T07:16:35.401462Z",
+ "commitSha": "54741617d8b12dfb7e79e49a21bae55ef44c0bda",
+ "createdAt": "2027-01-01T13:36:51.954430Z",
  "files": [
   {
    "path": "python/python/lance/file.py",
@@ -89,8 +89,8 @@
   },
   {
    "path": "rust/lance-index/src/scalar/list_element.rs",
-   "startLine": 2615,
-   "endLine": 2638,
+   "startLine": 2680,
+   "endLine": 2703,
    "terms": [
     "car",
     "converter",
@@ -99,7 +99,7 @@
     "example",
     "open"
    ],
-   "blobOid": "e08134c079c4515acac77aa40cf2793b68f3db3d",
+   "blobOid": "e379dae9f683d6deb691ec5fb1335f9792a757d8",
    "snippet": [
     "                    .unwrap()",
     "            };",

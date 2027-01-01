@@ -4,8 +4,8 @@
  "repo": "ChainSafe/lodestar",
  "issue": 7961,
  "title": "Lazy slasher beacon node",
- "commitSha": "f11afa9f565b31ac42039bf17119d20b1973f711",
- "createdAt": "2026-12-28T19:44:02.258164Z",
+ "commitSha": "35de8578a380d92f966c4897b56896fd1ecff9eb",
+ "createdAt": "2027-01-01T13:36:29.765308Z",
  "files": [
   {
    "path": "packages/beacon-node/src/chain/options.ts",
@@ -19,7 +19,7 @@
     "slashings",
     "ensure"
    ],
-   "blobOid": "15303ba71b9c58a348c478a5234e4f7e4933a147",
+   "blobOid": "35931dc58816ac795b424c22e55f18733cf6250d",
    "snippet": [
     "",
     "export type BlockProcessOpts = {",

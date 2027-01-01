@@ -4,13 +4,13 @@
  "repo": "wxt-dev/wxt",
  "issue": 2040,
  "title": "Register a defined Content Script at runtime",
- "commitSha": "a958cc4932b1e8ef9660bc6c89f6a8dfd7fffbba",
- "createdAt": "2026-12-31T17:08:20.114702Z",
+ "commitSha": "180e8b38a2958b67032d27aede651a9240f89317",
+ "createdAt": "2027-01-01T13:35:56.429473Z",
  "files": [
   {
    "path": "packages/wxt/src/types.ts",
-   "startLine": 767,
-   "endLine": 790,
+   "startLine": 769,
+   "endLine": 792,
    "terms": [
     "specifying",
     "well",
@@ -19,7 +19,7 @@
     "logic",
     "working"
    ],
-   "blobOid": "22e07bc960d5ac9a26457cb9f6ae54a09be9bd60",
+   "blobOid": "bb2a52c38c02a3b116f8f842ba19e8137b47d755",
    "snippet": [
     "   * - `\"manifest\"` - Include the CSS in the manifest, under the content script's",
     "   *   `css` array.",
@@ -53,8 +53,8 @@
    "endLine": 51,
    "terms": [
     "my",
-    "bundled",
     "additional",
+    "bundled",
     "variable",
     "because",
     "into"
@@ -88,43 +88,43 @@
    ]
   },
   {
-   "path": "packages/wxt/src/internal/detect-dev-changes.ts",
-   "startLine": 18,
-   "endLine": 41,
+   "path": "packages/wxt/src/internal/manifest.ts",
+   "startLine": 432,
+   "endLine": 455,
    "terms": [
+    "behind",
     "related",
-    "information",
-    "variable",
-    "what",
-    "because",
-    "do"
+    "bundled",
+    "system",
+    "its",
+    "registration"
    ],
-   "blobOid": "5f837357bc9541fe4f1bd90fe479bea79eb8f6db",
+   "blobOid": "5598620e9a902592eb3c271a251225d88827dfc9",
    "snippet": [
-    " *     automatically by the dev server",
-    " *   - Change isn't used by any of the entrypoints",
-    " * - Reload Content script",
-    " *",
-    " *   - CSS or JS file associated with a content script",
-    " *   - Background script will be told to reload the content script",
-    " * - Reload HTML file",
-    " *",
-    " *   - HTML file itself is saved - HMR doesn't handle this because the HTML pages",
-    " *     are pre-rendered",
-    " *   - Chrome is OK reloading the page when the HTML file is changed without",
-    " *     reloading the whole extension. Not sure about firefox, this might need to",
-    " *     change to an extension reload",
-    " * - Reload extension",
-    " *",
-    " *   - Background script is changed",
-    " *   - Manifest is different",
-    " * - Restart browser",
-    " *",
-    " *   - Web-ext.config.ts (runner config changes)",
-    " * - Full dev server restart",
-    " *",
-    " *   - Wxt.config.ts (main config file)",
-    " *   - Modules/* (any file related to WXT modules)"
+    "          scripts[0].options,",
+    "          scripts.map((entry) =>",
+    "            getEntrypointBundlePath(entry, wxt.config.outDir, '.js'),",
+    "          ),",
+    "          getContentScriptCssFiles(scripts, cssMap),",
+    "        ),",
+    "      );",
+    "      if (manifestContentScripts.length > 0) {",
+    "        manifest.content_scripts ??= [];",
+    "        manifest.content_scripts.push(...manifestContentScripts);",
+    "      }",
+    "",
+    "      // Runtime content scripts",
+    "      const runtimeContentScripts = contentScripts.filter(",
+    "        (cs) => cs.options.registration === 'runtime',",
+    "      );",
+    "      runtimeContentScripts.forEach((script) => {",
+    "        script.options.matches?.forEach((matchPattern) => {",
+    "          addHostPermission(manifest, matchPattern);",
+    "        });",
+    "      });",
+    "    }",
+    "",
+    "    const contentScriptCssResources = getContentScriptCssWebAccessibleResources("
    ]
   }
  ]

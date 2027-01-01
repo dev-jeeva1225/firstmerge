@@ -4,8 +4,8 @@
  "repo": "meshery/meshery",
  "issue": 15078,
  "title": "[Models] Support for F5 BIG IP",
- "commitSha": "c59faa905a4e0f0c41bae1174df0a8e40d7be03f",
- "createdAt": "2026-12-29T13:21:46.034969Z",
+ "commitSha": "da212bb0e843452abfc93b1bb42517dab7bd21e4",
+ "createdAt": "2027-01-01T13:35:40.601814Z",
  "files": [
   {
    "path": "server/models/meshmodel/core/register.go",
@@ -59,7 +59,7 @@
     "project",
     "support"
    ],
-   "blobOid": "39aca63649da4a641cd8ab76c264f21be80e4db0",
+   "blobOid": "e3a2417475c6e386598e63aeec5af5f884c1354e",
    "snippet": [
     "\t\"github.com/meshery/meshery/server/internal/graphql/model\"",
     ")",

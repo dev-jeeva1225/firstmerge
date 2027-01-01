@@ -4,8 +4,8 @@
  "repo": "bazel-contrib/rules_python",
  "issue": 841,
  "title": "`py_wheel`: Summary, Description, Description-Content-Type",
- "commitSha": "6f272c931a0acd1d3a63233ad235b1e7eafc39d6",
- "createdAt": "2027-01-01T02:07:16.643215Z",
+ "commitSha": "ca70f97f8931403d579da3ee12c579872e24c114",
+ "createdAt": "2027-01-01T13:36:02.889680Z",
  "files": [
   {
    "path": "tools/wheelmaker.py",
@@ -49,8 +49,8 @@
   },
   {
    "path": "sphinxdocs/sphinxdocs/src/sphinx_bzl/bzl.py",
-   "startLine": 59,
-   "endLine": 82,
+   "startLine": 57,
+   "endLine": 80,
    "terms": [
     "describing",
     "describes",
@@ -59,9 +59,9 @@
     "well",
     "sure"
    ],
-   "blobOid": "58759a9f59a2fcdf79fdf61f0be07f9426b304e3",
+   "blobOid": "e172bcd1357f3c2a90f9df803670edd8dab40ae6",
    "snippet": [
-    "_INDEX_SUBTYPE_SUB_ENTRY = 2",
+    "_INDEX_SUBTYPE_NORMAL = 0",
     "",
     "_T = TypeVar(\"_T\")",
     "",

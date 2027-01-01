@@ -4,8 +4,8 @@
  "repo": "lance-format/lance",
  "issue": 2039,
  "title": "`load_indices` should include index config",
- "commitSha": "9a834a5b0a711d874e0820827dc749096b6c8b3e",
- "createdAt": "2026-12-28T19:45:09.536244Z",
+ "commitSha": "54741617d8b12dfb7e79e49a21bae55ef44c0bda",
+ "createdAt": "2027-01-01T13:36:42.511600Z",
  "files": [
   {
    "path": "python/python/lance/indices/builder.py",
@@ -13,8 +13,8 @@
    "endLine": 95,
    "terms": [
     "users",
-    "possible",
     "useful",
+    "possible",
     "train",
     "pq",
     "btree"
@@ -89,17 +89,17 @@
   },
   {
    "path": "rust/lance-index/src/scalar/registry.rs",
-   "startLine": 102,
-   "endLine": 125,
+   "startLine": 123,
+   "endLine": 146,
    "terms": [
     "users",
-    "possible",
     "useful",
+    "possible",
     "train",
     "want",
     "rebuild"
    ],
-   "blobOid": "4e3073e3eaccfce3d58d253f6396bf4109bd8349",
+   "blobOid": "3373c5095a58603ae1ce8c07daa4ffeb9caef40a",
    "snippet": [
     "    /// The provided data must fulfill all the criteria returned by",
     "    /// [`new_training_request`](Self::new_training_request). It is the caller's",

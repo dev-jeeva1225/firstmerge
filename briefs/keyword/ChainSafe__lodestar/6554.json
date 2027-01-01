@@ -4,8 +4,8 @@
  "repo": "ChainSafe/lodestar",
  "issue": 6554,
  "title": "Improve logging for gossip messages",
- "commitSha": "64485a60e2c5c1496f59c1e83c8ce9ce809049da",
- "createdAt": "2026-12-31T17:10:28.832969Z",
+ "commitSha": "35de8578a380d92f966c4897b56896fd1ecff9eb",
+ "createdAt": "2027-01-01T13:36:30.506819Z",
  "files": [
   {
    "path": "packages/api/src/utils/httpStatusCode.ts",
@@ -49,8 +49,8 @@
   },
   {
    "path": "packages/beacon-node/src/api/impl/beacon/blocks/index.ts",
-   "startLine": 405,
-   "endLine": 428,
+   "startLine": 406,
+   "endLine": 429,
    "terms": [
     "logged",
     "sufficient",
@@ -59,7 +59,7 @@
     "messages",
     "publish"
    ],
-   "blobOid": "a257e3ee34e2ac112671a70e58dc3383fa426311",
+   "blobOid": "f8ef8f742bba755e1933b8ec3d8863b40c05f854",
    "snippet": [
     "        // Only count and warn when we genuinely failed to reach any peer. See https://github.com/ChainSafe/lodestar/issues/9527.",
     "        if (alreadyPublished) {",

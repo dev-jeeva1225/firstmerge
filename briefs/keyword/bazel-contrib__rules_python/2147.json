@@ -4,8 +4,8 @@
  "repo": "bazel-contrib/rules_python",
  "issue": 2147,
  "title": "[gazelle] `python_ignore_files` directive incorrectly (?) ignores files with the same name in subpackages",
- "commitSha": "397ed52befa783b5a7fe534f3071f611d078592b",
- "createdAt": "2026-12-28T20:00:02.629915Z",
+ "commitSha": "ca70f97f8931403d579da3ee12c579872e24c114",
+ "createdAt": "2027-01-01T13:36:03.545064Z",
  "files": [
   {
    "path": "python/private/stage2_bootstrap_template.py",
@@ -14,10 +14,10 @@
    "terms": [
     "debian",
     "related",
-    "put",
     "report",
+    "put",
     "anything",
-    "being"
+    "behavior"
    ],
    "blobOid": "f253319d5ff57daefa5188f928b590a4bdb83797",
    "snippet": [
@@ -49,8 +49,8 @@
   },
   {
    "path": "sphinxdocs/sphinxdocs/src/sphinx_bzl/bzl.py",
-   "startLine": 494,
-   "endLine": 517,
+   "startLine": 492,
+   "endLine": 515,
    "terms": [
     "mean",
     "pretty",
@@ -59,7 +59,7 @@
     "directives",
     "sure"
    ],
-   "blobOid": "58759a9f59a2fcdf79fdf61f0be07f9426b304e3",
+   "blobOid": "e172bcd1357f3c2a90f9df803670edd8dab40ae6",
    "snippet": [
     "        return docutils_nodes.field(\"\", field_name, field_body)",
     "",
@@ -94,10 +94,10 @@
    "terms": [
     "related",
     "actual",
-    "being",
     "structure",
+    "being",
     "ignored",
-    "want"
+    "about"
    ],
    "blobOid": "b0bca55c3f7d95dd9279ccb48afdf418812e93e9",
    "snippet": [

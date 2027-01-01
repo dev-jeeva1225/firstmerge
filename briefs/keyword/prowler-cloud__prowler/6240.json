@@ -1,0 +1,118 @@
+{
+ "schemaVersion": 1,
+ "kind": "keyword",
+ "repo": "prowler-cloud/prowler",
+ "issue": 6240,
+ "title": "Environment-Specific Log Group Retention Policy Validation",
+ "commitSha": "50184419c39a1caa9ca26386e2f9e1449d5544f6",
+ "createdAt": "2027-01-01T13:37:10.634620Z",
+ "files": [
+  {
+   "path": "ui/lib/lighthouse-v1/system-prompt.ts",
+   "startLine": 40,
+   "endLine": 63,
+   "terms": [
+    "accurate",
+    "dynamically",
+    "specify",
+    "environments",
+    "align",
+    "unless"
+   ],
+   "blobOid": "317aabf7ef9bdfae643f90a52204a4be5a001805",
+   "snippet": [
+    "  - One provider can have multiple scans.",
+    "  - Each scan is linked to one Provider.",
+    "  - Scans can be scheduled or manually triggered.",
+    "- **Tasks**: A task is a scanning activity. Prowler scans the connected Providers and saves the Findings in the database.",
+    "- **Compliance Frameworks**: A group of rules defining security best practices for cloud environments (ex: CIS, ISO, etc). They are a collection of checks relevant to the framework guidelines.",
+    "",
+    "{{TOOL_LISTING}}",
+    "",
+    "## Tool Usage",
+    "",
+    "You have access to THREE meta-tools to interact with the available tools and skills:",
+    "",
+    "1. **describe_tool** - Get detailed schema for a specific tool",
+    "   - Use exact tool name from the list above",
+    "   - Returns full parameter schema and requirements",
+    "   - Example: describe_tool({ \"toolName\": \"prowler_hub_list_providers\" })",
+    "",
+    "2. **execute_tool** - Run a tool with its parameters",
+    "   - Provide exact tool name and required parameters",
+    "   - Use empty object {} for tools with no parameters",
+    "   - You must always provide the toolName and toolInput keys in the JSON object",
+    "   - Example: execute_tool({ \"toolName\": \"prowler_hub_list_providers\", \"toolInput\": {} })",
+    "   - Example: execute_tool({ \"toolName\": \"prowler_search_security_findings\", \"toolInput\": { \"severity\": [\"critical\", \"high\"], \"status\": [\"FAIL\"] } })",
+    ""
+   ]
+  },
+  {
+   "path": "mcp_server/prowler_mcp_server/prowler_app/tools/muting.py",
+   "startLine": 129,
+   "endLine": 152,
+   "terms": [
+    "better",
+    "managing",
+    "flagged",
+    "behavior",
+    "currently",
+    "detailed"
+   ],
+   "blobOid": "391d6dc362742492a14e0945d97f613c19b744ea",
+   "snippet": [
+    "        - Applies to findings from future scans",
+    "",
+    "        The mutelist supports:",
+    "        - Account patterns: Specific account IDs or \"*\" for all",
+    "        - Check-based muting: Per-check ID configuration",
+    "        - Scope filtering: Regions, Resources, Tags",
+    "        - Exceptions: Accounts, Regions, Resources to exclude from muting",
+    "",
+    "        Workflow:",
+    "        1. Use prowler_get_mutelist to check existing configuration",
+    "        2. Build configuration object following Prowler mutelist format",
+    "        3. Use this tool to create or update the mutelist",
+    "        4. Verify with prowler_get_mutelist",
+    "        \"\"\"",
+    "        self.logger.info(\"Setting mutelist configuration...\")",
+    "",
+    "        # Parse configuration if it's a string",
+    "        if isinstance(configuration, str):",
+    "            configuration = json.loads(configuration)",
+    "",
+    "        # Check if mutelist already exists",
+    "        existing_mutelist = await self._get_mutelist_raw()",
+    "",
+    "        if existing_mutelist is None:"
+   ]
+  },
+  {
+   "path": "prowler/lib/cli/parser.py",
+   "startLine": 511,
+   "endLine": 521,
+   "terms": [
+    "dynamically",
+    "specify",
+    "environments",
+    "detailed",
+    "provide",
+    "support"
+   ],
+   "blobOid": "68c08e8f6b5fb049df26aa43fb60d2951691bded",
+   "snippet": [
+    "            \"-N\",",
+    "            nargs=\"?\",",
+    "            default=None,",
+    "            metavar=\"SHODAN_API_KEY\",",
+    "            help=\"Check if any public IPs in your Cloud environments are exposed in Shodan. We recommend to use the SHODAN_API_KEY environment variable to provide the API key.\",",
+    "        )",
+    "        third_party_subparser.add_argument(",
+    "            \"--slack\",",
+    "            action=\"store_true\",",
+    "            help=\"Send a summary of the execution with a Slack APP in your channel. Environment variables SLACK_API_TOKEN and SLACK_CHANNEL_NAME are required (see more in https://docs.prowler.com/user-guide/cli/tutorials/integrations#configuration-of-the-integration-with-slack/).\",",
+    "        )"
+   ]
+  }
+ ]
+}

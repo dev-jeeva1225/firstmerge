@@ -4,8 +4,8 @@
  "repo": "ChainSafe/lodestar",
  "issue": 6502,
  "title": "Metrics feature flag for `light-client` REST APIs",
- "commitSha": "f11afa9f565b31ac42039bf17119d20b1973f711",
- "createdAt": "2026-12-28T19:44:06.482047Z",
+ "commitSha": "35de8578a380d92f966c4897b56896fd1ecff9eb",
+ "createdAt": "2027-01-01T13:36:31.232162Z",
  "files": [
   {
    "path": "packages/api/src/utils/httpStatusCode.ts",
@@ -59,7 +59,7 @@
     "description",
     "flag"
    ],
-   "blobOid": "5f05771f971adbe12ba98e21c9e8d4536b741178",
+   "blobOid": "9aee4823bbed56faf72fba02b44c23611330db0c",
    "snippet": [
     "",
     "  emitPayloadAttributes: {",
