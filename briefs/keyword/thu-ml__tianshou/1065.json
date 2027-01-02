@@ -4,8 +4,8 @@
  "repo": "thu-ml/tianshou",
  "issue": 1065,
  "title": "Support Dict observation spaces",
- "commitSha": "f9c21f47a05c641b194cfdc6e757dbc2695741a6",
- "createdAt": "2026-12-28T18:29:11.689355Z",
+ "commitSha": "96d16759890ff258b6c5af7aec90570c4e4ee5e8",
+ "createdAt": "2027-01-02T06:59:20.508067Z",
  "files": [
   {
    "path": "tianshou/data/collector.py",
@@ -89,8 +89,8 @@
   },
   {
    "path": "tianshou/data/buffer/buffer_base.py",
-   "startLine": 447,
-   "endLine": 470,
+   "startLine": 463,
+   "endLine": 486,
    "terms": [
     "priority",
     "complexity",
@@ -99,7 +99,7 @@
     "support",
     "also"
    ],
-   "blobOid": "51d04f1954dbe840d69fd6155b847030ab2aa30e",
+   "blobOid": "eaf104422a9d5fe0479b59e47bdc266c98dc2cc0",
    "snippet": [
     "            has a single subbuffer, if this is not None, it must be a single element with value 0.",
     "            In that case, the batch is expected to have the shape (1, len(data)).",

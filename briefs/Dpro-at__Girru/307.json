@@ -1,0 +1,53 @@
+{
+ "schemaVersion": 1,
+ "kind": "full",
+ "repo": "Dpro-at/Girru",
+ "issue": 307,
+ "title": "Translate Girru into Turkish (tr)",
+ "commitSha": "044d2a745ce23c5ec9e6389e7608a1c53c2a6396",
+ "promptVersion": "brief-1.1.0",
+ "provider": "gemini",
+ "model": "gemini-flash-lite-latest",
+ "createdAt": "2027-01-02T06:57:17.756423Z",
+ "issueUpdatedAt": "2026-12-19T04:02:48Z",
+ "summary": "This issue asks to add Turkish (tr) translation files for Girru by translating the JSON string values in the locale files. The files are organized under the locales directory as defined by the localization system and scripts.",
+ "files": [
+  {
+   "path": "packages/core-ui/src/i18n.tsx",
+   "role": "read",
+   "startLine": 18,
+   "endLine": 35,
+   "why": "Defines core types and helpers like Messages and fileParts for loading and handling locales.",
+   "blobOid": "1af61229bcbcfd0d236c638f674f64c051a00024",
+   "snippet": [
+    "export type Messages = Readonly<Record<string, string>>;",
+    "export type Vars = Readonly<Record<string, string | number>>;",
+    "export type Direction = 'ltr' | 'rtl';",
+    "export type LanguageMeta = { code: string; name: string; nativeName: string; dir: Direction; status: 'draft' | 'reviewed' };",
+    "export type Translate = (key: string, vars?: Vars) => string;",
+    "/** Like Translate, but `{name}` may be a React node (a link, `<code>`…) given in `nodes`. */",
+    "export type TranslateNodes = (key: string, nodes: Readonly<Record<string, ReactNode>>, vars?: Vars) => ReactNode;",
+    "export type I18n = { lang: string; dir: Direction; t: Translate; tn: TranslateNodes };",
+    "",
+    "const CODE = /^[a-z]{2,3}(?:-[A-Za-z0-9]{2,8})*$/;",
+    "",
+    "/** `../../../locales/ar/chat.json` → `{ code: 'ar', area: 'chat' }`. */",
+    "export function fileParts(file: string): { code: string; area: string } | null {",
+    "  const m = /\\/locales\\/([^/]+)\\/([a-z][a-z0-9-]*)\\.json$/.exec(file);",
+    "  return m && CODE.test(m[1]) ? { code: m[1], area: m[2] } : null;",
+    "}",
+    "",
+    "/** One flat table `<area>.<key>` → text from a language's area files; anything that is not a string is dropped. */"
+   ]
+  }
+ ],
+ "flow": [
+  "Identify the English source files under locales/en/.",
+  "Copy and translate the JSON values into the corresponding files under locales/tr/."
+ ],
+ "steps": [
+  "Choose an area from the list in the issue.",
+  "Copy the English locale files into a new Turkish directory with code 'tr'.",
+  "Translate only the values while keeping keys and placeholders intact."
+ ]
+}

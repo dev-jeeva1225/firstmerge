@@ -1,0 +1,104 @@
+{
+ "schemaVersion": 1,
+ "kind": "full",
+ "repo": "Dpro-at/Girru",
+ "issue": 326,
+ "title": "Translate Girru into Korean (ko)",
+ "commitSha": "044d2a745ce23c5ec9e6389e7608a1c53c2a6396",
+ "promptVersion": "brief-1.1.0",
+ "provider": "gemini",
+ "model": "gemini-flash-lite-latest",
+ "createdAt": "2027-01-02T06:57:21.571354Z",
+ "issueUpdatedAt": "2026-12-19T02:12:29Z",
+ "summary": "The issue is about translating Girru into Korean (ko), which involves adding a new locale metadata file and translated JSON area files under the locales directory. We can reference existing locale check scripts and UI localization helpers to see how languages are structured and validated.",
+ "files": [
+  {
+   "path": "packages/core-ui/scripts/i18n-check.cjs",
+   "role": "read",
+   "startLine": 50,
+   "endLine": 62,
+   "why": "Shows how locale metadata and area files are checked for validity (such as status, direction, and keys).",
+   "blobOid": "e4eb4f9df43f471cc05b10ccc8a0694075533ef6",
+   "snippet": [
+    "function checkLocales(root = LOCALES) {",
+    "  const problems = [];",
+    "  const languages = {};",
+    "  for (const code of fs.readdirSync(root, { withFileTypes: true }).filter(e => e.isDirectory()).map(e => e.name)) {",
+    "    const dir = path.join(root, code);",
+    "    if (!CODE.test(code)) { problems.push(`locales/${code}: not a language code (like ar, pt-BR, zh-Hans)`); continue; }",
+    "    const meta = readJson(path.join(dir, 'meta.json'), problems);",
+    "    if (meta && (typeof meta.name !== 'string' || typeof meta.nativeName !== 'string' || !['ltr', 'rtl'].includes(meta.dir) || !['draft', 'reviewed'].includes(meta.status)))",
+    "      problems.push(`locales/${code}/meta.json: needs name, nativeName, dir (\"ltr\" or \"rtl\") and status (\"draft\" or \"reviewed\")`);",
+    "    const areas = {};",
+    "    for (const file of fs.readdirSync(dir)) {",
+    "      if (file === 'meta.json') continue;",
+    "      if (!AREA.test(file)) { problems.push(`locales/${code}/${file}: only lower-case <area>.json files belong here`); continue; }"
+   ]
+  },
+  {
+   "path": "scripts/i18n/agent-tasks.cjs",
+   "role": "read",
+   "startLine": 23,
+   "endLine": 47,
+   "why": "Explains how language translations are organized into area files and tasks for specific languages.",
+   "blobOid": "e0ff1010f55e23fe0eb0cb41859e32489e0d9f13",
+   "snippet": [
+    "function instructions(lang, file, part) {",
+    "  const name = NAMES[lang] ?? lang;",
+    "  const keys = part ? ` (keys ${part.from + 1}–${part.to} of ${part.total}, in the order of the English file)` : '';",
+    "  return [",
+    "    `Translate locales/en/${file}.json into ${name}${keys} and save it as locales/${lang}/${file}.json in the Girru repository.`,",
+    "    '',",
+    "    'Rules:',",
+    "    '- Translate the values only. Keys stay exactly as in English.',",
+    "    '- Keep every {placeholder} exactly (for example {name}, {count}, {link}); you may move it inside the sentence.',",
+    "    '- Keep product and service names as they are: Girru, Dpro, GenVR, Ollama, Google, GitHub, MCP, SSH…',",
+    "    '- Keep commands, paths, file names, keyboard shortcuts (⌘, ⌥, ⇧) and code as they are.',",
+    "    `- Plain, short, friendly app language, the way a ${name} app talks to its owner. Use the informal \"du\" form for German.`,",
+    "    '- Do not add HTML or Markdown that the English does not have.',",
+    "    '- A plural pair (…_one / …_other) needs the plural forms of the language.',",
+    "    lang === 'de' ? '- German words are long: prefer the shorter word when two mean the same (buttons and tabs are narrow).' : null,",
+    "    part ? `- If locales/${lang}/${file}.json already exists, add your keys to it and keep the keys already there.` : null,",
+    "    '',",
+    "    'Check before you say it is done (from the repository root):',",
+    "    `  npm run i18n:check -- --lang ${lang} --file ${file}${part ? '' : ' --min 100'}`,",
+    "    part ? `It must show no ✖ problems; the part is done when every key of your range is in the file.` : 'It must end with ACCEPTED. If it lists missing keys or broken placeholders, fix them and run it again; look again at any value it lists as \"same as English\".',",
+    "    'Then report: the file, how many texts, and any text you were unsure about (with its key).',",
+    "  ].filter(l => l !== null).join('\\n');",
+    "}",
+    "",
+    "function tasks(lang, max = 250) {"
+   ]
+  },
+  {
+   "path": "packages/core-ui/src/i18n.tsx",
+   "role": "read",
+   "startLine": 18,
+   "endLine": 25,
+   "why": "Defines the LanguageMeta and translation types required for supporting languages like Korean.",
+   "blobOid": "1af61229bcbcfd0d236c638f674f64c051a00024",
+   "snippet": [
+    "export type Messages = Readonly<Record<string, string>>;",
+    "export type Vars = Readonly<Record<string, string | number>>;",
+    "export type Direction = 'ltr' | 'rtl';",
+    "export type LanguageMeta = { code: string; name: string; nativeName: string; dir: Direction; status: 'draft' | 'reviewed' };",
+    "export type Translate = (key: string, vars?: Vars) => string;",
+    "/** Like Translate, but `{name}` may be a React node (a link, `<code>`…) given in `nodes`. */",
+    "export type TranslateNodes = (key: string, nodes: Readonly<Record<string, ReactNode>>, vars?: Vars) => ReactNode;",
+    "export type I18n = { lang: string; dir: Direction; t: Translate; tn: TranslateNodes };"
+   ]
+  }
+ ],
+ "flow": [
+  "Check the structure of existing locales under locales/en/ and meta.json files",
+  "Create the new Korean locale directory and meta.json with code ko and direction ltr",
+  "Translate the English area JSON files into the new Korean directory while keeping keys and placeholders intact",
+  "Run the i18n check scripts to validate the newly added translation files"
+ ],
+ "steps": [
+  "Create a new folder for the Korean locale under the locales directory",
+  "Add a meta.json file specifying Korean language metadata and ltr direction",
+  "Copy and translate the desired area JSON files from the English locale folder",
+  "Run the project's localization check script to ensure all keys and placeholders remain correct"
+ ]
+}

@@ -1,0 +1,122 @@
+{
+ "schemaVersion": 1,
+ "kind": "keyword",
+ "repo": "pygments/pygments",
+ "issue": 2095,
+ "title": "Feature request: add a public api in latex formatter style for colors",
+ "commitSha": "101d00c724483e7f7fe6b0c5ef09411e3b23c216",
+ "createdAt": "2027-01-02T07:01:31.580242Z",
+ "files": [
+  {
+   "path": "pygments/formatters/latex.py",
+   "startLine": 213,
+   "endLine": 236,
+   "terms": [
+    "csname",
+    "endcsname",
+    "expandafter",
+    "makeatletter",
+    "makeatother",
+    "textcolor"
+   ],
+   "blobOid": "e8c5a39a13b0e11afd762c9b289e4e9b04d4dd87",
+   "snippet": [
+    "        Additional options given to the Verbatim environment (see the *fancyvrb*",
+    "        docs for possible values) (default: ``''``).",
+    "",
+    "    `commandprefix`",
+    "        The LaTeX commands used to produce colored output are constructed",
+    "        using this prefix and some letters (default: ``'PY'``).",
+    "",
+    "        .. versionadded:: 0.7",
+    "        .. versionchanged:: 0.10",
+    "           The default is now ``'PY'`` instead of ``'C'``.",
+    "",
+    "    `texcomments`",
+    "        If set to ``True``, enables LaTeX comment lines.  That is, LaTex markup",
+    "        in comment tokens is not escaped so that LaTeX can render it (default:",
+    "        ``False``).",
+    "",
+    "        .. versionadded:: 1.2",
+    "",
+    "    `mathescape`",
+    "        If set to ``True``, enables LaTeX math mode escape in comments. That",
+    "        is, ``'$...$'`` inside a comment will trigger math mode (default:",
+    "        ``False``).",
+    "",
+    "        .. versionadded:: 1.2"
+   ]
+  },
+  {
+   "path": "doc/conf.py",
+   "startLine": 189,
+   "endLine": 212,
+   "terms": [
+    "latex",
+    "te",
+    "rgb",
+    "la",
+    "formatter",
+    "document"
+   ],
+   "blobOid": "2fade06334093a3632a7ce2ef00bdba0bb26dca6",
+   "snippet": [
+    "# Additional stuff for the LaTeX preamble.",
+    "#'preamble': '',",
+    "}",
+    "",
+    "# Grouping the document tree into LaTeX files. List of tuples",
+    "# (source start file, target name, title, author, documentclass [howto/manual]).",
+    "latex_documents = [",
+    "    ('docs/index', 'Pygments.tex', 'Pygments Documentation',",
+    "     'Pygments authors', 'manual'),",
+    "]",
+    "",
+    "# The name of an image file (relative to this directory) to place at the top of",
+    "# the title page.",
+    "#latex_logo = None",
+    "",
+    "# For \"manual\" documents, if this is true, then toplevel headings are parts,",
+    "# not chapters.",
+    "#latex_use_parts = False",
+    "",
+    "# If true, show page references after internal links.",
+    "#latex_show_pagerefs = False",
+    "",
+    "# If true, show URL addresses after external links.",
+    "#latex_show_urls = False"
+   ]
+  },
+  {
+   "path": "pygments/formatters/_mapping.py",
+   "startLine": 9,
+   "endLine": 23,
+   "terms": [
+    "enclosed",
+    "latex",
+    "te",
+    "la",
+    "formatter",
+    "many"
+   ],
+   "blobOid": "72ca84040b626183e3328679db600c13472021be",
+   "snippet": [
+    "    'HtmlFormatter': ('pygments.formatters.html', 'HTML', ('html',), ('*.html', '*.htm'), \"Format tokens as HTML 4 ``<span>`` tags. By default, the content is enclosed in a ``<pre>`` tag, itself wrapped in a ``<div>`` tag (but see the `nowrap` option). The ``<div>``'s CSS class can be set by the `cs",
+    "    'IRCFormatter': ('pygments.formatters.irc', 'IRC', ('irc', 'IRC'), (), 'Format tokens with IRC color sequences'),",
+    "    'ImageFormatter': ('pygments.formatters.img', 'img', ('img', 'IMG', 'png'), ('*.png',), 'Create a PNG image from source code. This uses the Python Imaging Library to generate a pixmap from the source code.'),",
+    "    'JpgImageFormatter': ('pygments.formatters.img', 'img_jpg', ('jpg', 'jpeg'), ('*.jpg',), 'Create a JPEG image from source code. This uses the Python Imaging Library to generate a pixmap from the source code.'),",
+    "    'LatexFormatter': ('pygments.formatters.latex', 'LaTeX', ('latex', 'tex'), ('*.tex',), 'Format tokens as LaTeX code. This needs the `fancyvrb` and `color` standard packages.'),",
+    "    'NullFormatter': ('pygments.formatters.other', 'Text only', ('text', 'null'), ('*.txt',), 'Output the text unchanged without any formatting.'),",
+    "    'PangoMarkupFormatter': ('pygments.formatters.pangomarkup', 'Pango Markup', ('pango', 'pangomarkup'), (), 'Format tokens as Pango Markup code. It can then be rendered to an SVG.'),",
+    "    'RawTokenFormatter': ('pygments.formatters.other', 'Raw tokens', ('raw', 'tokens'), ('*.raw',), 'Format tokens as a raw representation for storing token streams.'),",
+    "    'RtfFormatter': ('pygments.formatters.rtf', 'RTF', ('rtf',), ('*.rtf',), 'Format tokens as RTF markup. This formatter automatically outputs full RTF documents with color information and other useful stuff. Perfect for Copy and Paste into Microsoft(R) Word(R) documents.'),",
+    "    'SvgFormatter': ('pygments.formatters.svg', 'SVG', ('svg',), ('*.svg',), 'Format tokens as an SVG graphics file.  This formatter is still experimental. Each line of code is a ``<text>`` element with explicit ``x`` and ``y`` coordinates containing ``<tspan>`` elements with the individual token st",
+    "    'Terminal256Formatter': ('pygments.formatters.terminal256', 'Terminal256', ('terminal256', 'console256', '256'), (), 'Format tokens with ANSI color sequences, for output in a 256-color terminal or console.  Like in `TerminalFormatter` color sequences are terminated at newlines, so that paging th",
+    "    'TerminalFormatter': ('pygments.formatters.terminal', 'Terminal', ('terminal', 'console'), (), 'Format tokens with ANSI color sequences, for output in a text console. Color sequences are terminated at newlines, so that paging the output works correctly.'),",
+    "    'TerminalTrueColorFormatter': ('pygments.formatters.terminal256', 'TerminalTrueColor', ('terminal16m', 'console16m', '16m'), (), 'Format tokens with ANSI color sequences, for output in a true-color terminal or console.  Like in `TerminalFormatter` color sequences are terminated at newlines, so t",
+    "    'TestcaseFormatter': ('pygments.formatters.other', 'Testcase', ('testcase',), (), 'Format tokens as appropriate for a new testcase.'),",
+    "}"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,113 @@
+{
+ "schemaVersion": 1,
+ "kind": "keyword",
+ "repo": "Ebazhanov/linkedin-skill-assessments-quizzes",
+ "issue": 5491,
+ "title": "Failed my quiz!",
+ "commitSha": "d00b23e328e5140cf89bd69a78bf4673e23565df",
+ "createdAt": "2027-01-02T07:01:26.283242Z",
+ "files": [
+  {
+   "path": "translate.py",
+   "startLine": 1,
+   "endLine": 24,
+   "terms": [
+    "failed",
+    "quiz"
+   ],
+   "blobOid": "60744f0f9fb1b8de199e8677037b3277ba508cd3",
+   "snippet": [
+    "#!/usr/bin/env python3",
+    "\"\"\"",
+    "Automated Translation Tool for LinkedIn Quiz Files",
+    "Translates quiz markdown files to multiple languages",
+    "\"\"\"",
+    "",
+    "import sys",
+    "import time",
+    "from pathlib import Path",
+    "from deep_translator import GoogleTranslator",
+    "",
+    "# Language configurations with codes",
+    "LANGUAGES = {",
+    "    '1': {'name': 'Chinese (Simplified)', 'code': 'zh-CN', 'suffix': 'zh-CN'},",
+    "    '2': {'name': 'Chinese (Traditional)', 'code': 'zh-TW', 'suffix': 'zh-TW'},",
+    "    '3': {'name': 'Spanish', 'code': 'es', 'suffix': 'es'},",
+    "    '4': {'name': 'French', 'code': 'fr', 'suffix': 'fr'},",
+    "    '5': {'name': 'Portuguese', 'code': 'pt', 'suffix': 'pt'},",
+    "    '6': {'name': 'German', 'code': 'de', 'suffix': 'de'},",
+    "    '7': {'name': 'Japanese', 'code': 'ja', 'suffix': 'ja'},",
+    "    '8': {'name': 'Korean', 'code': 'ko', 'suffix': 'ko'},",
+    "    '9': {'name': 'Russian', 'code': 'ru', 'suffix': 'ru'},",
+    "    '10': {'name': 'Italian', 'code': 'it', 'suffix': 'it'},",
+    "    '11': {'name': 'Arabic', 'code': 'ar', 'suffix': 'ar'},"
+   ]
+  },
+  {
+   "path": "python/example-codes/Q35_nested_loops.py",
+   "startLine": 1,
+   "endLine": 24,
+   "terms": [
+    "quiz"
+   ],
+   "blobOid": "fa66bd45b2a0018a43216005f0ffc6d1c91f9490",
+   "snippet": [
+    "#!/usr/bin/env python3",
+    "\"\"\"",
+    "This script demonstrates nested for loops printing combinations of characters and numbers.",
+    "",
+    "Corresponding to Q35 from the Python quiz: What does this function print?",
+    "\"\"\"",
+    "",
+    "def print_alpha_nums(abc_list, num_list):",
+    "    \"\"\"",
+    "    Prints each character from abc_list paired with each number from num_list.",
+    "",
+    "    Args:",
+    "        abc_list (list): List of characters (e.g., ['a', 'b', 'c'])",
+    "        num_list (list): List of numbers (e.g., [1, 2, 3])",
+    "    \"\"\"",
+    "    for char in abc_list:  # Outer loop over characters",
+    "        for num in num_list:  # Inner loop over numbers",
+    "            print(char, num)  # Print each pair",
+    "    return  # Function returns None implicitly",
+    "",
+    "# Call the function with the quiz example",
+    "print_alpha_nums(['a', 'b', 'c'], [1, 2, 3])",
+    "",
+    "# Expected Output:"
+   ]
+  },
+  {
+   "path": "python/example-codes/Q28_zip_lists.py",
+   "startLine": 1,
+   "endLine": 20,
+   "terms": [
+    "quiz"
+   ],
+   "blobOid": "8e93c317e37acb88a539376662d0ef9dd95aaecb",
+   "snippet": [
+    "#!/usr/bin/env python3",
+    "\"\"\"",
+    "This script demonstrates zipping three lists into a list of tuples.",
+    "",
+    "Corresponding to Q28 from the Python quiz: Given three lists of fruits,",
+    "quantities, and prices, create a new list that pairs them as tuples.",
+    "\"\"\"",
+    "",
+    "# Define the lists as given in the quiz",
+    "fruits = ['Apples', 'Oranges', 'Bananas']  # List of fruit names",
+    "quantities = [5, 3, 4]  # Corresponding quantities for each fruit",
+    "prices = [1.50, 2.25, 0.89]  # Corresponding prices for each fruit",
+    "",
+    "# Using zip to combine the three lists into tuples",
+    "# zip() pairs elements from each iterable at the same index",
+    "groceries = list(zip(fruits, quantities, prices))",
+    "",
+    "# Print the resulting list of tuples",
+    "print(groceries)",
+    "# Expected Output: [('Apples', 5, 1.5), ('Oranges', 3, 2.25), ('Bananas', 4, 0.89)]"
+   ]
+  }
+ ]
+}

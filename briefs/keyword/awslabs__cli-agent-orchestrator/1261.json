@@ -4,8 +4,8 @@
  "repo": "awslabs/cli-agent-orchestrator",
  "issue": 1261,
  "title": "[Bug] Ephemeral launch-error relay: hardening follow-ups after #1240",
- "commitSha": "c7371287195ed5d15a34cc9b6cc5a59cd23193ca",
- "createdAt": "2027-01-01T02:06:49.322201Z",
+ "commitSha": "6c6e32759de3ac126bf5707ba5cd628efbfa2eb5",
+ "createdAt": "2027-01-02T06:59:31.879346Z",
  "files": [
   {
    "path": "src/cli_agent_orchestrator/utils/orchestration.py",
@@ -49,8 +49,8 @@
   },
   {
    "path": "src/cli_agent_orchestrator/providers/claude_code.py",
-   "startLine": 39,
-   "endLine": 62,
+   "startLine": 40,
+   "endLine": 63,
    "terms": [
     "straight",
     "correctly",
@@ -59,7 +59,7 @@
     "currently",
     "generic"
    ],
-   "blobOid": "89936a98501bcf51b2191d208f8bbc139b73157a",
+   "blobOid": "94d47badf889f1a86fea094c8bdf54fe1004d8d2",
    "snippet": [
     "    resolve_mcp_server_config,",
     ")",
@@ -99,7 +99,7 @@
     "sites",
     "extraction"
    ],
-   "blobOid": "f4683ae804a9ce76bdd502f4302517f98a8dcfa9",
+   "blobOid": "00b002d267a48aa11c8ec71484dd625b4145f87c",
    "snippet": [
     "    or unreadable (issue #639, ``\"produces_failed\"``). Narrow by design so the",
     "    caller (engine) can map it to its retry policy and the API boundary can map",

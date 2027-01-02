@@ -1,0 +1,123 @@
+{
+ "schemaVersion": 1,
+ "kind": "keyword",
+ "repo": "opensearch-project/OpenSearch",
+ "issue": 14327,
+ "title": "[AUTOCUT] Gradle Check Flaky Test Report for SegmentReplicationAllocationIT",
+ "commitSha": "6754f09268edd0225a3ef11f1da1d88bd1bb8e56",
+ "createdAt": "2027-01-02T07:00:28.998229Z",
+ "files": [
+  {
+   "path": "plugins/ingestion-hive/src/main/java/org/opensearch/plugin/hive/metastore/PrincipalPrivilegeSet.java",
+   "startLine": 3,
+   "endLine": 26,
+   "terms": [
+    "44",
+    "62",
+    "74",
+    "79",
+    "88",
+    "93"
+   ],
+   "blobOid": "392cf5329530c9af37b4a3b48e852507d030e5bf",
+   "snippet": [
+    " *",
+    " * DO NOT EDIT UNLESS YOU ARE SURE THAT YOU KNOW WHAT YOU ARE DOING",
+    " *  @generated",
+    " */",
+    "package org.opensearch.plugin.hive.metastore;",
+    "",
+    "@SuppressWarnings({ \"cast\", \"rawtypes\", \"serial\", \"unchecked\", \"unused\" })",
+    "public class PrincipalPrivilegeSet",
+    "    implements",
+    "        org.apache.thrift.TBase<PrincipalPrivilegeSet, PrincipalPrivilegeSet._Fields>,",
+    "        java.io.Serializable,",
+    "        Cloneable,",
+    "        Comparable<PrincipalPrivilegeSet> {",
+    "    private static final org.apache.thrift.protocol.TStruct STRUCT_DESC = new org.apache.thrift.protocol.TStruct(\"PrincipalPrivilegeSet\");",
+    "",
+    "    private static final org.apache.thrift.protocol.TField USER_PRIVILEGES_FIELD_DESC = new org.apache.thrift.protocol.TField(",
+    "        \"userPrivileges\",",
+    "        org.apache.thrift.protocol.TType.MAP,",
+    "        (short) 1",
+    "    );",
+    "    private static final org.apache.thrift.protocol.TField GROUP_PRIVILEGES_FIELD_DESC = new org.apache.thrift.protocol.TField(",
+    "        \"groupPrivileges\",",
+    "        org.apache.thrift.protocol.TType.MAP,",
+    "        (short) 2"
+   ]
+  },
+  {
+   "path": "libs/common/src/main/java/org/opensearch/common/util/FastMath.java",
+   "startLine": 34,
+   "endLine": 57,
+   "terms": [
+    "91",
+    "51",
+    "54",
+    "ad",
+    "af",
+    "ae"
+   ],
+   "blobOid": "ac95a39698787175e894ab462ba51e6cd33326e2",
+   "snippet": [
+    " */",
+    "",
+    "/*",
+    " * This code sourced from:",
+    " * https://github.com/yannrichet/jmathplot/blob/f25426e0ab0e68647ad2b75f577c7be050ecac86/src/main/java/org/math/plot/utils/FastMath.java",
+    " */",
+    "",
+    "/*",
+    " * Modifications Copyright OpenSearch Contributors. See",
+    " * GitHub history for details.",
+    " */",
+    "",
+    "package org.opensearch.common.util;",
+    "",
+    "/**",
+    " * Additions or modifications to this class should only come from the original org.math.plot.utils.FastMath source",
+    " *",
+    " * @opensearch.api",
+    " */",
+    "final class FastMath {",
+    "",
+    "    private FastMath() {}",
+    "",
+    "    // --------------------------------------------------------------------------"
+   ]
+  },
+  {
+   "path": "modules/lang-painless/src/main/java/org/opensearch/painless/antlr/PainlessLexer.java",
+   "startLine": 829,
+   "endLine": 844,
+   "terms": [
+    "ad",
+    "af",
+    "cc",
+    "ae",
+    "ba",
+    "bc"
+   ],
+   "blobOid": "6e3448e5eea77b0fe63da4775d55eb3b4b9ce35d",
+   "snippet": [
+    "        + \"\\u0000\\u0271\\u0274\\u0001\\u0000\\u0000\\u0000\\u0272\\u0270\\u0001\\u0000\\u0000\"",
+    "        + \"\\u0000\\u0272\\u0273\\u0001\\u0000\\u0000\\u0000\\u0273\\u0275\\u0001\\u0000\\u0000\"",
+    "        + \"\\u0000\\u0274\\u0272\\u0001\\u0000\\u0000\\u0000\\u0275\\u0276\\u0006T\\u0002\\u0000\"",
+    "        + \"\\u0276\\u00ab\\u0001\\u0000\\u0000\\u0000\\\"\\u0000\\u0001\\u00af\\u00b9\\u00c2\\u00c7\"",
+    "        + \"\\u01b8\\u01bb\\u01c2\\u01c5\\u01cc\\u01cf\\u01d2\\u01d9\\u01dc\\u01e2\\u01e4\\u01e8\"",
+    "        + \"\\u01ed\\u01ef\\u01f2\\u01fa\\u01fc\\u0206\\u0208\\u020c\\u0212\\u0214\\u021a\\u0255\"",
+    "        + \"\\u025f\\u0267\\u026a\\u0272\\u0003\\u0006\\u0000\\u0000\\u0002\\u0001\\u0000\\u0002\"",
+    "        + \"\\u0000\\u0000\";",
+    "    public static final ATN _ATN = new ATNDeserializer().deserialize(_serializedATN.toCharArray());",
+    "    static {",
+    "        _decisionToDFA = new DFA[_ATN.getNumberOfDecisions()];",
+    "        for (int i = 0; i < _ATN.getNumberOfDecisions(); i++) {",
+    "            _decisionToDFA[i] = new DFA(_ATN.getDecisionState(i), i);",
+    "        }",
+    "    }",
+    "}"
+   ]
+  }
+ ]
+}

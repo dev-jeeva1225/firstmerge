@@ -1,0 +1,78 @@
+{
+ "schemaVersion": 1,
+ "kind": "full",
+ "repo": "study8677/repobrain",
+ "issue": 512,
+ "title": "Default OPENAI_MODEL gpt-4o-mini shuts down on January 14",
+ "commitSha": "e82721e50c2b17f1ff11ac15e7c38b610655997b",
+ "promptVersion": "brief-1.1.0",
+ "provider": "gemini",
+ "model": "gemini-flash-lite-latest",
+ "createdAt": "2027-01-02T06:59:20.077327Z",
+ "issueUpdatedAt": "2027-01-02T00:49:44Z",
+ "summary": "The default OpenAI model needs to be updated from an old deprecated model to gpt-6-luna in config.py, and OpenAI-specific API request parameters like temperature and max_tokens need adjustment.",
+ "files": [
+  {
+   "path": "engine/repobrain_engine/config.py",
+   "role": "change",
+   "startLine": 19,
+   "endLine": 25,
+   "why": "Defines OPENAI_DEFAULT_MODEL which needs to be updated to the new required model identifier.",
+   "blobOid": "20e847e542e8d1d1750414484eb8a02a6732890c",
+   "snippet": [
+    "OPENAI_DEFAULT_MODEL = \"gpt-6-luna\"",
+    "COMPATIBLE_DEFAULT_MODEL = \"gpt-4o-mini\"",
+    "",
+    "",
+    "def is_openai_endpoint(base_url: str) -> bool:",
+    "    \"\"\"Only the implicit endpoint and OpenAI's public v1 URL have OpenAI capabilities.\"\"\"",
+    "    return not base_url or base_url.rstrip(\"/\") == OPENAI_URL"
+   ]
+  },
+  {
+   "path": "engine/repobrain_engine/hub/agents.py",
+   "role": "change",
+   "startLine": 39,
+   "endLine": 62,
+   "why": "Handles model creation and configuration, where OpenAI specific parameters like temperature and max_tokens need updating based on the migration guide.",
+   "blobOid": "0ae18f7a246455be3308b4d903ae80afbfd6bf28",
+   "snippet": [
+    "# https://developers.openai.com/api/docs/guides/latest-model/gpt-6-astra",
+    "# https://developers.openai.com/api/docs/guides/deployment-checklist",
+    "_CHAT_TOOLS_WITHOUT_REASONING = {\"gpt-6-luna\", \"gpt-6-sol\"}",
+    "_REASONING_REQUIRED = {",
+    "    \"gpt-6-astra\", \"gpt-6.1-sol\", \"gpt-6.2-astra\", \"gpt-6.2-sol\", \"gpt-6.3-astra\",",
+    "}",
+    "_GPT6_MODELS = _CHAT_TOOLS_WITHOUT_REASONING | _REASONING_REQUIRED | {\"gpt-6.1-terra\"}",
+    "",
+    "",
+    "def _use_responses(model: str, base_url: str, effort: str) -> bool:",
+    "    \"\"\"Choose a tool-capable route for the effective provider.\"\"\"",
+    "    if not is_openai_endpoint(base_url):",
+    "        return False",
+    "    if model in _GPT6_MODELS:",
+    "        if effort == \"minimal\" or (effort == \"none\" and model in _REASONING_REQUIRED):",
+    "            raise ValueError(",
+    "                f\"{model} does not support RB_REASONING_EFFORT={effort}. Use low or leave it unset.\"",
+    "            )",
+    "        # Key-only OpenAI has always used Responses, even with reasoning off.",
+    "        return not (base_url and effort == \"none\" and model in _CHAT_TOOLS_WITHOUT_REASONING)",
+    "    return not base_url",
+    "",
+    "",
+    "def create_model(settings: Settings) -> Model | HostRunnerModel:"
+   ]
+  }
+ ],
+ "flow": [
+  "Configuration is loaded from config.py defining the default model name.",
+  "The hub agents module uses the model settings to initialize connections and configure prompts.",
+  "Requests are sent to the OpenAI endpoint using these settings and parameters."
+ ],
+ "steps": [
+  "Open engine/repobrain_engine/config.py to locate the default model setting.",
+  "Update OPENAI_DEFAULT_MODEL to the recommended replacement model.",
+  "Review engine/repobrain_engine/hub/agents.py to check how model parameters are passed to OpenAI.",
+  "Ensure temperature and max_tokens adjustments apply only to OpenAI endpoints."
+ ]
+}

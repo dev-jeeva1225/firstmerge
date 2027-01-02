@@ -4,8 +4,8 @@
  "repo": "meshery/meshery",
  "issue": 9968,
  "title": "[Adapters] Evolve meshes.proto to adapters.proto",
- "commitSha": "da212bb0e843452abfc93b1bb42517dab7bd21e4",
- "createdAt": "2027-01-01T13:35:28.016480Z",
+ "commitSha": "e6a13b20365d9acc21204b563079ad9d7998822b",
+ "createdAt": "2027-01-02T06:59:24.269780Z",
  "files": [
   {
    "path": "ui/components/layout/Navigator/Navigator.tsx",
@@ -59,7 +59,7 @@
     "blob",
     "concepts"
    ],
-   "blobOid": "d20eea832b3e6680c96cf4ea3343828b8986d82b",
+   "blobOid": "238137971e9cc8d9eb2e86f2a28db80d30e2f5d7",
    "snippet": [
     "\tErrNoAdapters = errors.New(ErrNoAdaptersCode, errors.Fatal,",
     "\t\t[]string{\"Unable to validate adapter\"},",

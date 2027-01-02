@@ -1,0 +1,87 @@
+{
+ "schemaVersion": 1,
+ "kind": "full",
+ "repo": "Dpro-at/Girru",
+ "issue": 317,
+ "title": "Translate Girru into Bengali (bn)",
+ "commitSha": "044d2a745ce23c5ec9e6389e7608a1c53c2a6396",
+ "promptVersion": "brief-1.1.0",
+ "provider": "gemini",
+ "model": "gemini-flash-lite-latest",
+ "createdAt": "2027-01-02T06:57:14.600376Z",
+ "issueUpdatedAt": "2026-12-19T14:25:26Z",
+ "summary": "The issue asks to add Bengali (bn) translations by copying English locale files and translating their values. The relevant code involves locale validation scripts, localization types, and settings files that list available languages.",
+ "files": [
+  {
+   "path": "packages/core-ui/scripts/i18n-check.cjs",
+   "role": "read",
+   "startLine": 50,
+   "endLine": 65,
+   "why": "Validates locale directories, meta files, and JSON keys to ensure new language files follow the required schema.",
+   "blobOid": "e4eb4f9df43f471cc05b10ccc8a0694075533ef6",
+   "snippet": [
+    "function checkLocales(root = LOCALES) {",
+    "  const problems = [];",
+    "  const languages = {};",
+    "  for (const code of fs.readdirSync(root, { withFileTypes: true }).filter(e => e.isDirectory()).map(e => e.name)) {",
+    "    const dir = path.join(root, code);",
+    "    if (!CODE.test(code)) { problems.push(`locales/${code}: not a language code (like ar, pt-BR, zh-Hans)`); continue; }",
+    "    const meta = readJson(path.join(dir, 'meta.json'), problems);",
+    "    if (meta && (typeof meta.name !== 'string' || typeof meta.nativeName !== 'string' || !['ltr', 'rtl'].includes(meta.dir) || !['draft', 'reviewed'].includes(meta.status)))",
+    "      problems.push(`locales/${code}/meta.json: needs name, nativeName, dir (\"ltr\" or \"rtl\") and status (\"draft\" or \"reviewed\")`);",
+    "    const areas = {};",
+    "    for (const file of fs.readdirSync(dir)) {",
+    "      if (file === 'meta.json') continue;",
+    "      if (!AREA.test(file)) { problems.push(`locales/${code}/${file}: only lower-case <area>.json files belong here`); continue; }",
+    "      const data = readJson(path.join(dir, file), problems);",
+    "      if (!data) continue;",
+    "      if (typeof data !== 'object' || Array.isArray(data)) { problems.push(`locales/${code}/${file}: must be one flat object`); continue; }"
+   ]
+  },
+  {
+   "path": "packages/core-ui/src/i18n.tsx",
+   "role": "read",
+   "startLine": 18,
+   "endLine": 25,
+   "why": "Defines TypeScript types for messages, directions, and language metadata used throughout the UI.",
+   "blobOid": "1af61229bcbcfd0d236c638f674f64c051a00024",
+   "snippet": [
+    "export type Messages = Readonly<Record<string, string>>;",
+    "export type Vars = Readonly<Record<string, string | number>>;",
+    "export type Direction = 'ltr' | 'rtl';",
+    "export type LanguageMeta = { code: string; name: string; nativeName: string; dir: Direction; status: 'draft' | 'reviewed' };",
+    "export type Translate = (key: string, vars?: Vars) => string;",
+    "/** Like Translate, but `{name}` may be a React node (a link, `<code>`…) given in `nodes`. */",
+    "export type TranslateNodes = (key: string, nodes: Readonly<Record<string, ReactNode>>, vars?: Vars) => ReactNode;",
+    "export type I18n = { lang: string; dir: Direction; t: Translate; tn: TranslateNodes };"
+   ]
+  },
+  {
+   "path": "packages/mobile/ios/App/Screens/SettingsScreens.swift",
+   "role": "read",
+   "startLine": 455,
+   "endLine": 460,
+   "why": "Documents where language meta files are located and how they define code, native name, and English name.",
+   "blobOid": "732e49040b41f0412ed4b9fa71846d1acf6eeda9",
+   "snippet": [
+    "    /// The languages Girru has (locales/<code>/meta.json): code, own name, English name.",
+    "    /// `node scripts/i18n/phone.cjs --check` fails when this list and locales/ differ.",
+    "    static let languages: [(code: String, own: String, english: String)] = [",
+    "        (\"en\", \"English\", \"English\"),",
+    "        (\"ar\", \"العربية\", \"Arabic\"),",
+    "        (\"bn\", \"বাংলা\", \"Bengali\"),"
+   ]
+  }
+ ],
+ "flow": [
+  "Review existing locale files under locales/en/ to understand the structure",
+  "Create a new locale directory for bn with a meta.json and translated JSON area files",
+  "Run the i18n check script to verify that all keys and placeholders remain intact"
+ ],
+ "steps": [
+  "Choose one or more translation areas from the issue description",
+  "Create the corresponding translation files under locales/bn/",
+  "Translate only the values while keeping all keys and placeholders exactly as they are in English",
+  "Run the internationalization check scripts to ensure no errors or missing keys exist"
+ ]
+}

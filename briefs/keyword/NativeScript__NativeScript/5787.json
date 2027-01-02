@@ -4,8 +4,8 @@
  "repo": "NativeScript/NativeScript",
  "issue": 5787,
  "title": "Image tintColor fills the image completely, no alpha",
- "commitSha": "2aaf4c4938df27069d8ebcb5f76584fc2badd8f8",
- "createdAt": "2027-01-01T22:57:55.468044Z",
+ "commitSha": "7867276b1e46f810d355383cd7b037e8b069580b",
+ "createdAt": "2027-01-02T07:00:02.244005Z",
  "files": [
   {
    "path": "apps/automated/src/ui/image/image-tests.ts",
@@ -19,7 +19,7 @@
     "assets",
     "www"
    ],
-   "blobOid": "a0ddb921fe03e710110cbb85227c7ccd7075ad5e",
+   "blobOid": "809ff9dfe865b2a1d8aee43f4847833a70dde843",
    "snippet": [
     "",
     "export const test_SettingImageSrcToURL_async = function (done) {",

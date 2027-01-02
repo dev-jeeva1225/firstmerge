@@ -1,0 +1,49 @@
+{
+ "schemaVersion": 1,
+ "kind": "full",
+ "repo": "meshery/meshery",
+ "issue": 18842,
+ "title": "[UI] MyDesigns widget shows untitled designs for users with no designs",
+ "commitSha": "e6a13b20365d9acc21204b563079ad9d7998822b",
+ "promptVersion": "brief-1.1.0",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "createdAt": "2027-01-02T06:55:31.957923Z",
+ "issueUpdatedAt": "2026-12-27T13:20:45Z",
+ "summary": "The widget renders placeholder designs because the designs query runs before the logged‑in user ID is available. The fix involves adjusting the skip logic in MyDesignsWidget.tsx so it waits for the user data.",
+ "files": [
+  {
+   "path": "ui/components/dashboard/widgets/MyDesignsWidget.tsx",
+   "role": "change",
+   "startLine": 70,
+   "endLine": 80,
+   "why": "Line 73 shows the skip condition for useGetUserDesignsQuery; modifying this condition will prevent the query (and placeholder UI) from executing until the user ID is defined.",
+   "blobOid": "37e97e0b8c296b02891b9115e6e9f96617269b4e",
+   "snippet": [
+    "      userId: userData?.id,",
+    "      metrics: true,",
+    "    },",
+    "    { skip: !canViewDesigns || !userData?.id || !providerCapabilities || isLocal },",
+    "  );",
+    "  const theme = useTheme();",
+    "",
+    "  const resources = useMemo(",
+    "    () =>",
+    "      canViewDesigns",
+    "        ? (patternsData?.patterns?.map((pattern) => ({"
+   ]
+  }
+ ],
+ "flow": [
+  "Dashboard renders MyDesignsWidget",
+  "MyDesignsWidget calls useGetLoggedInUserQuery to fetch user data",
+  "It then calls useGetUserDesignsQuery with a skip flag",
+  "If skip is false, designs are fetched and rendered; otherwise an empty state is shown"
+ ],
+ "steps": [
+  "Open MyDesignsWidget.tsx and locate the useGetUserDesignsQuery call around line 73.",
+  "Observe the current skip expression and note which variables it checks.",
+  "Add a check for the logged‑in user ID (e.g., userData?.id) to the skip condition so the query only runs when the ID is present.",
+  "Verify that when the user has no designs, the component renders the empty‑state UI instead of untitled placeholders."
+ ]
+}

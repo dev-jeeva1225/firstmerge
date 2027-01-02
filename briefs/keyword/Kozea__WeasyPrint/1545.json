@@ -4,8 +4,8 @@
  "repo": "Kozea/WeasyPrint",
  "issue": 1545,
  "title": "Linking ::footnote-calls?",
- "commitSha": "d39a295aa30d0fabd93b0becbe5b0e419ce714ce",
- "createdAt": "2027-01-01T22:57:47.663570Z",
+ "commitSha": "53a81a062d832fef744822c4dc783685e7a4adbc",
+ "createdAt": "2027-01-02T06:59:42.847754Z",
  "files": [
   {
    "path": "weasyprint/formatting_structure/build.py",
@@ -99,7 +99,7 @@
     "would",
     "does"
    ],
-   "blobOid": "5a5937d2c732f87561512069847b496390c36b00",
+   "blobOid": "405d07c35cdc1a7b2a0df5b993a7562746dfa5e7",
    "snippet": [
     "                    base_url=html.base_url, target_collector=target_collector)",
     "                computed_cache[key] = computed_styles[etree_element, None]",
@@ -122,7 +122,7 @@
     "",
     "        # Clear the cascaded styles, we don't need them anymore. Keep the",
     "        # dictionary, it is used later for page margins.",
-    "        self._cascaded_styles.clear()",
+    "        self.cascaded_styles.clear()",
     "",
     "    def __call__(self, element, pseudo_type=None):"
    ]

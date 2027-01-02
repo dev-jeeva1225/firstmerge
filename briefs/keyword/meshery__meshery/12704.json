@@ -4,8 +4,8 @@
  "repo": "meshery/meshery",
  "issue": 12704,
  "title": "[mesheryctl] mesheryctl system config minikube command workflow",
- "commitSha": "87a212e93c4be3fa501f1f36dd259b826f32a2e2",
- "createdAt": "2027-01-01T22:56:59.875981Z",
+ "commitSha": "e6a13b20365d9acc21204b563079ad9d7998822b",
+ "createdAt": "2027-01-02T06:59:25.991522Z",
  "files": [
   {
    "path": "mesheryctl/internal/cli/root/system/error.go",
@@ -19,7 +19,7 @@
     "google",
     "master"
    ],
-   "blobOid": "727912ca80fdb673025dabba38eaeb9aa11e1a8f",
+   "blobOid": "54ecd6c5dcd50cd676c136bd55b326f3b6c2f641",
    "snippet": [
     "\treturn errors.New(ErrRestartMesheryCode, errors.Alert, []string{\"Error restarting Meshery\"}, []string{err.Error()}, []string{\"Meshery is not running\"}, []string{\"Restart Meshery instance\"})",
     "}",
@@ -49,8 +49,8 @@
   },
   {
    "path": "mesheryctl/pkg/utils/error.go",
-   "startLine": 1117,
-   "endLine": 1140,
+   "startLine": 1075,
+   "endLine": 1098,
    "terms": [
     "properly",
     "rl",
@@ -59,7 +59,7 @@
     "contributing",
     "logging"
    ],
-   "blobOid": "4550fe1e6877322cf88314947bcc89fc7c6bdeb2",
+   "blobOid": "4506651a079065891f064221e794da32c1a5ec7b",
    "snippet": [
     "func ErrRedirectChangesMethod(method, from string, statusCode int, to string) error {",
     "\treturn errors.New(ErrRedirectChangesMethodCode, errors.Alert,",

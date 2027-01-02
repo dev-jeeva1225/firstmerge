@@ -4,8 +4,8 @@
  "repo": "cpeditor/cpeditor",
  "issue": 541,
  "title": "Remove unnecessary manual destruction and use local variables in the constructor instead of class memebers",
- "commitSha": "8d4542b8b6c9fb1125a8828afe42512e62e16c55",
- "createdAt": "2026-12-28T18:32:04.558727Z",
+ "commitSha": "a7bf67782b9035a5ccdc9ce240263b1fa05c4e08",
+ "createdAt": "2027-01-02T06:59:32.677428Z",
  "files": [
   {
    "path": "src/appwindow.cpp",
@@ -59,7 +59,7 @@
     "required",
     "call"
    ],
-   "blobOid": "f979b83abc80910af6f632336610a71e03d75966",
+   "blobOid": "65dc1c6aeaddd3ac16c5ba3dacb25af2eb15c87e",
    "snippet": [
     "    };",
     "",

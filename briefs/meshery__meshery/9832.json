@@ -1,0 +1,46 @@
+{
+ "schemaVersion": 1,
+ "kind": "full",
+ "repo": "meshery/meshery",
+ "issue": 9832,
+ "title": "[Playground] Learning Paths: Cloud Native tutorials with Meshery Playground",
+ "commitSha": "e6a13b20365d9acc21204b563079ad9d7998822b",
+ "promptVersion": "brief-1.1.0",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "createdAt": "2027-01-02T06:56:12.588196Z",
+ "issueUpdatedAt": "2026-12-27T09:14:35Z",
+ "summary": "The issue is about missing or placeholder content for Learning Paths in the Meshery Playground UI. The relevant strings live in the Getting Started widget data file.",
+ "files": [
+  {
+   "path": "ui/components/dashboard/widgets/getting-started/data.tsx",
+   "role": "change",
+   "startLine": 208,
+   "endLine": 218,
+   "why": "These lines contain the user‑facing text for Learning Paths; updating them will change what the Playground shows.",
+   "blobOid": "9e5121e33f406bb944be5d10b2f90d5c2fb4b867",
+   "snippet": [
+    "      'Learn all about Meshery from structured learning paths combining theoretical knowledge with hands-on, practical experience.',",
+    "    isDisabled: false,",
+    "    journey: [",
+    "      {",
+    "        id: 8,",
+    "        title: 'Learning about Meshery',",
+    "        image: `/static/img/getting-started/master-meshery-learn.gif`,",
+    "        content: (",
+    "          <p>",
+    "            {",
+    "              'Learning Paths are designed to help you understand and master cloud native technologies. Learning Paths offer a structured approach to learning, combining theoretical knowledge with hands-on, practical experience.'"
+   ]
+  }
+ ],
+ "flow": [
+  "User opens Meshery Playground → Dashboard loads → Getting‑Started widget imports data.tsx → UI renders the Learning Paths strings."
+ ],
+ "steps": [
+  "Open the repository and navigate to ui/components/dashboard/widgets/getting-started/data.tsx.",
+  "Locate the string literals around lines 208‑218 that describe Learning Paths.",
+  "Edit the text to reflect the new tutorial content or add missing descriptions.",
+  "Save the file and run the UI build to verify the updated wording appears in the Playground."
+ ]
+}

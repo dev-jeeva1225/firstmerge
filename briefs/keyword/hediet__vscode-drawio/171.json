@@ -1,0 +1,119 @@
+{
+ "schemaVersion": 1,
+ "kind": "keyword",
+ "repo": "hediet/vscode-drawio",
+ "issue": 171,
+ "title": "Persist Scratchpad",
+ "commitSha": "b61b7dee4f0b7db414ce59f7b9d709bdafae1d45",
+ "createdAt": "2027-01-02T07:01:27.970322Z",
+ "files": [
+  {
+   "path": "src/inline-editor/webview/previewInit.js",
+   "startLine": 40,
+   "endLine": 63,
+   "terms": [
+    "closing",
+    "diagram"
+   ],
+   "blobOid": "f0026ee5d69400bd3f3ab9a0bf1af38fe5709b08",
+   "snippet": [
+    "  // ---------------------------------------------------------------------------",
+    "",
+    "  var TAG_CASE_MAP = {",
+    "    'mxfile': 'mxfile',",
+    "    'diagram': 'diagram',",
+    "    'mxgraphmodel': 'mxGraphModel',",
+    "    'root': 'root',",
+    "    'mxcell': 'mxCell',",
+    "    'mxgeometry': 'mxGeometry',",
+    "    'mxpoint': 'mxPoint',",
+    "    'array': 'Array',",
+    "    'object': 'object',",
+    "    'mxrectangle': 'mxRectangle',",
+    "  };",
+    "",
+    "  function correctTag(el)",
+    "  {",
+    "    var lower = el.tagName.toLowerCase();",
+    "    return TAG_CASE_MAP[lower] || lower;",
+    "  }",
+    "",
+    "  function escAttr(value)",
+    "  {",
+    "    return String(value)"
+   ]
+  },
+  {
+   "path": "src/inline-editor/diagramParser.ts",
+   "startLine": 1,
+   "endLine": 24,
+   "terms": [
+    "lost",
+    "diagram"
+   ],
+   "blobOid": "b89ee75e4c388b5536a13207f206854e6b456dd2",
+   "snippet": [
+    "/**",
+    " * Parses Markdown content to find embedded draw.io diagram blocks.",
+    " *",
+    " * Supported formats:",
+    " *",
+    " * 1. Fenced code block:",
+    " *    ```drawio",
+    " *    <mxfile>...</mxfile>",
+    " *    ```",
+    " *",
+    " * 2. HTML comment block:",
+    " *    <!-- drawio:start -->",
+    " *    <mxfile>...</mxfile>",
+    " *    <!-- drawio:end -->",
+    " *",
+    " * Both formats support optional attributes after the language tag:",
+    " *    ```drawio locked",
+    " *    ```drawio height=400",
+    " *    ```drawio locked height=400 width=600",
+    " *    <!-- drawio:start locked -->",
+    " *    <!-- drawio:start locked height=400 width=600 -->",
+    " *",
+    " * Mermaid and PlantUML fenced blocks (```mermaid, ```plantuml, ```puml) are",
+    " * found as source blocks, which can be converted into draw.io diagrams."
+   ]
+  },
+  {
+   "path": "src/codeblock-editor/guest/main.ts",
+   "startLine": 11,
+   "endLine": 34,
+   "terms": [
+    "closing",
+    "diagram"
+   ],
+   "blobOid": "4dd4aa7ebee4e652e2ac1a095976bb5c9febd92b",
+   "snippet": [
+    " * online editor in a nested iframe.",
+    " *",
+    " * Iframes are pooled and re-bound to other blocks by the Markdown editor, so",
+    " * all state derives from the current content and a forced content update",
+    " * simply reloads the diagram.",
+    " */",
+    "import { WebEditorClient } from \"@vscode/web-editors\";",
+    "import {",
+    "\tGUEST_CONFIG_ELEMENT_ID,",
+    "\tGuestConfig,",
+    "\tGuestToHostMessage,",
+    "} from \"../protocol\";",
+    "import type { PassThroughKey } from \"../../vscodeShortcuts\";",
+    "",
+    "const MIN_HEIGHT = 120;",
+    "const MAX_HEIGHT = 5000;",
+    "const INIT_TIMEOUT_MS = 30000;",
+    "const FIT_DEBOUNCE_MS = 100;",
+    "",
+    "/** A message from Draw.io's embed protocol. */",
+    "type DrawioEvent = { event: string } & Record<string, unknown>;",
+    "",
+    "/** Sends embed protocol actions to Draw.io. */",
+    "interface DrawioChannel {"
+   ]
+  }
+ ]
+}

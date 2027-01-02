@@ -4,8 +4,8 @@
  "repo": "cpeditor/cpeditor",
  "issue": 133,
  "title": "Add an option to disable the animation of the test cases",
- "commitSha": "8d4542b8b6c9fb1125a8828afe42512e62e16c55",
- "createdAt": "2026-12-28T18:32:04.660215Z",
+ "commitSha": "a7bf67782b9035a5ccdc9ce240263b1fa05c4e08",
+ "createdAt": "2027-01-02T06:59:32.778595Z",
  "files": [
   {
    "path": "src/Widgets/TestCaseEdit.cpp",
@@ -59,7 +59,7 @@
     "updateheight",
     "minimum"
    ],
-   "blobOid": "67aed7f975df704d2b08437ff2062200becb6bf1",
+   "blobOid": "c4da6ebb1181e628749166679ce50481cdb6a7f6",
    "snippet": [
     "#include \"Core/EventLogger.hpp\"",
     "#include \"Core/MessageLogger.hpp\"",

@@ -4,8 +4,8 @@
  "repo": "linkml/linkml",
  "issue": 1684,
  "title": "SchemaView documentation talks about future 1.2 version",
- "commitSha": "d717c2b1d3ae402357683478b3fa538a3dbb5621",
- "createdAt": "2027-01-01T02:08:54.080084Z",
+ "commitSha": "2bd5cf30d57025f6ec64c427b678b0f7885a6fcd",
+ "createdAt": "2027-01-02T06:59:49.745351Z",
  "files": [
   {
    "path": "packages/linkml/src/linkml/generators/docgen.py",
@@ -59,7 +59,7 @@
     "view",
     "range"
    ],
-   "blobOid": "cfb1cd959694e94718eb067b299c6a5ba6985f9a",
+   "blobOid": "7a4bdab34a9b4b88f28dd5972b845584b798ad87",
    "snippet": [
     ")",
     "from linkml_runtime.loaders.loader_root import Loader",

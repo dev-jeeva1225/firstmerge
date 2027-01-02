@@ -4,8 +4,8 @@
  "repo": "triplea-game/triplea",
  "issue": 12636,
  "title": "2.7 Do not display player in Politics Table,  List of players not to show (1of 4)",
- "commitSha": "ab74f9c23afb53215c0a583be0889648ecbb9c4f",
- "createdAt": "2026-12-28T18:29:12.918865Z",
+ "commitSha": "3baf2c0e7fcd6e3f0260d87d73bd70e90437e28b",
+ "createdAt": "2027-01-02T06:59:23.187057Z",
  "files": [
   {
    "path": "game-app/game-core/src/main/java/games/strategy/triplea/delegate/EndRoundDelegate.java",
@@ -17,7 +17,7 @@
     "conditions",
     "displayed",
     "could",
-    "them"
+    "display"
    ],
    "blobOid": "92e978bc4eacb3dff8c43b4a44a85374a53a85b7",
    "snippet": [
@@ -49,8 +49,8 @@
   },
   {
    "path": "game-app/game-core/src/main/java/games/strategy/triplea/delegate/BaseTripleADelegate.java",
-   "startLine": 20,
-   "endLine": 43,
+   "startLine": 16,
+   "endLine": 39,
    "terms": [
     "triggers",
     "politics",
@@ -59,7 +59,7 @@
     "them",
     "they"
    ],
-   "blobOid": "37b3a6ff449c74f3063e08007f4a6c50a724da80",
+   "blobOid": "80a2bf38142dca1c20595b58ece67085f683a0e9",
    "snippet": [
     "  private boolean endBaseStepsFinished = false;",
     "",
@@ -89,17 +89,17 @@
   },
   {
    "path": "game-app/game-core/src/main/java/games/strategy/triplea/delegate/PoliticsDelegate.java",
-   "startLine": 373,
-   "endLine": 396,
+   "startLine": 386,
+   "endLine": 409,
    "terms": [
     "triggers",
     "conditions",
     "politics",
     "neutral",
     "just",
-    "them"
+    "display"
    ],
-   "blobOid": "7dfb002b0c33720121ad61090eaddb9e6003ead5",
+   "blobOid": "df64a60372287516ea27922975bc01da84ef4b97",
    "snippet": [
     "      // we can send it to just paa.getOtherPlayers(), or we can send it to all players. both are",
     "      // good options.",

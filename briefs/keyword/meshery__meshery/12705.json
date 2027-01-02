@@ -4,8 +4,8 @@
  "repo": "meshery/meshery",
  "issue": 12705,
  "title": "[Operator] Ping Test Succeeds for Clusters Without Meshery Operator",
- "commitSha": "503c023ed1f6d1ccffc31e048707b02200457c2f",
- "createdAt": "2026-12-28T18:29:36.909805Z",
+ "commitSha": "e6a13b20365d9acc21204b563079ad9d7998822b",
+ "createdAt": "2027-01-02T06:59:26.830870Z",
  "files": [
   {
    "path": "docs/static/v0.8/assets/js/permission_constants.js",
@@ -16,8 +16,8 @@
     "invite",
     "discuss",
     "95",
-    "dc",
-    "team"
+    "86",
+    "dc"
    ],
    "blobOid": "2e398ec6a441887f4053539a0557f522af57becf",
    "snippet": [
@@ -56,8 +56,8 @@
     "invite",
     "discuss",
     "95",
-    "dc",
-    "team"
+    "86",
+    "dc"
    ],
    "blobOid": "2e398ec6a441887f4053539a0557f522af57becf",
    "snippet": [
@@ -95,11 +95,11 @@
     "supposed",
     "explain",
     "platform",
-    "need",
     "stable",
+    "need",
     "ping"
    ],
-   "blobOid": "333a9a5de4da88ed905830b29241a112ff7a8261",
+   "blobOid": "70fc66725d3eb686d31865aad5f82c0c4272b8cb",
    "snippet": [
     "\t\"github.com/meshery/meshery/mesheryctl/internal/cli/root/config\"",
     "\t\"github.com/meshery/meshery/mesheryctl/internal/cli/root/constants\"",

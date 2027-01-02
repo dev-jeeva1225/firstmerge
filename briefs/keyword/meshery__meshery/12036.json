@@ -4,8 +4,8 @@
  "repo": "meshery/meshery",
  "issue": 12036,
  "title": "Create a Kubectl Plugin for Meshery Snapshots",
- "commitSha": "87a212e93c4be3fa501f1f36dd259b826f32a2e2",
- "createdAt": "2027-01-01T22:56:58.663335Z",
+ "commitSha": "e6a13b20365d9acc21204b563079ad9d7998822b",
+ "createdAt": "2027-01-02T06:59:25.133246Z",
  "files": [
   {
    "path": "ui/pages/extensions.tsx",
@@ -59,7 +59,7 @@
     "configurations",
     "manifests"
    ],
-   "blobOid": "4550fe1e6877322cf88314947bcc89fc7c6bdeb2",
+   "blobOid": "4506651a079065891f064221e794da32c1a5ec7b",
    "snippet": [
     "\t\"github.com/meshery/meshkit/errors\"",
     ")",
@@ -89,8 +89,8 @@
   },
   {
    "path": "mesheryctl/pkg/utils/helpers.go",
-   "startLine": 232,
-   "endLine": 255,
+   "startLine": 212,
+   "endLine": 235,
    "terms": [
     "sq",
     "documentation",
@@ -99,7 +99,7 @@
     "manifests",
     "sharing"
    ],
-   "blobOid": "7db7ae83be3d955f1b31b42a6945bd27e13b56d7",
+   "blobOid": "9d5a294fd40b4904ce07494ef03260ee7d6a722a",
    "snippet": [
     "\t// MesheryDeployment is the name of a Kubernetes manifest file required to setup Meshery",
     "\t// check https://github.com/meshery/meshery/tree/master/install/deployment_yamls/k8s",

@@ -1,0 +1,116 @@
+{
+ "schemaVersion": 1,
+ "kind": "keyword",
+ "repo": "hediet/vscode-drawio",
+ "issue": 255,
+ "title": "Link not open",
+ "commitSha": "b61b7dee4f0b7db414ce59f7b9d709bdafae1d45",
+ "createdAt": "2027-01-02T07:01:27.691265Z",
+ "files": [
+  {
+   "path": "src/vscodeShortcuts.ts",
+   "startLine": 79,
+   "endLine": 87,
+   "terms": [
+    "want",
+    "app",
+    "links",
+    "https",
+    "local",
+    "link"
+   ],
+   "blobOid": "80a256520134f2036fdb21f45b1de8483fc1453e",
+   "snippet": [
+    "}",
+    "",
+    "/**",
+    " * Whether a link clicked in a diagram may be opened with the operating",
+    " * system: web and mail links only, never file or app protocol links.",
+    " */",
+    "export function isExternalLink(href: string): boolean {",
+    "\treturn /^(https?:|mailto:)/i.test(href.trim());",
+    "}"
+   ]
+  },
+  {
+   "path": "src/codeblock-editor/guest/main.ts",
+   "startLine": 1,
+   "endLine": 24,
+   "terms": [
+    "working",
+    "stop",
+    "app",
+    "links",
+    "object",
+    "local"
+   ],
+   "blobOid": "4dd4aa7ebee4e652e2ac1a095976bb5c9febd92b",
+   "snippet": [
+    "/**",
+    " * Browser guest of the inline Draw.io editor for ```drawio fences in VS Code's",
+    " * experimental Markdown editor (see ../markdownCodeBlockEditor.ts for the",
+    " * extension host side and the API notes).",
+    " *",
+    " * The Markdown editor mounts this document in a sandboxed iframe and drives",
+    " * it through `@vscode/web-editors`: `getContent()` is the fence body, edits",
+    " * go back with `applyEdits`, `reportSize` sizes the iframe. Draw.io is embedded",
+    " * with its JSON embed protocol, either loaded into this document (bundled",
+    " * webapp, resolved against the `<base href>` the host injects) or as the",
+    " * online editor in a nested iframe.",
+    " *",
+    " * Iframes are pooled and re-bound to other blocks by the Markdown editor, so",
+    " * all state derives from the current content and a forced content update",
+    " * simply reloads the diagram.",
+    " */",
+    "import { WebEditorClient } from \"@vscode/web-editors\";",
+    "import {",
+    "\tGUEST_CONFIG_ELEMENT_ID,",
+    "\tGuestConfig,",
+    "\tGuestToHostMessage,",
+    "} from \"../protocol\";",
+    "import type { PassThroughKey } from \"../../vscodeShortcuts\";",
+    ""
+   ]
+  },
+  {
+   "path": "src/inline-editor/extension.ts",
+   "startLine": 283,
+   "endLine": 306,
+   "terms": [
+    "com",
+    "what",
+    "links",
+    "https",
+    "like",
+    "object"
+   ],
+   "blobOid": "fa9509dd2124a2591be9bd7b618398e50c5de504",
+   "snippet": [
+    "\t\t}",
+    "\t\treturn true;",
+    "\t}",
+    "\tif (msg.type === \"openLink\" && msg.href) {",
+    "\t\t// Link click forwarded from draw.io (suppressNewWindows mode): open it in",
+    "\t\t// the host's default browser instead of a new tab/window.",
+    "\t\tif (isExternalLink(msg.href)) {",
+    "\t\t\tvscode.env.openExternal(vscode.Uri.parse(msg.href));",
+    "\t\t}",
+    "\t\treturn true;",
+    "\t}",
+    "\tif (msg.type === \"conversionFailed\" && msg.message) {",
+    "\t\t// A mermaid/plantuml block the inline editor could not convert: the",
+    "\t\t// webview has put the source block back, this says why",
+    "\t\tvscode.window.showErrorMessage(msg.message);",
+    "\t\treturn true;",
+    "\t}",
+    "\treturn false;",
+    "}",
+    "",
+    "/** Converts the line breaks of text to the document's line terminator. */",
+    "function withEol(document: vscode.TextDocument, text: string): string {",
+    "\treturn text.replace(/\\r?\\n/g, document.eol === vscode.EndOfLine.CRLF ? \"\\r\\n\" : \"\\n\");",
+    "}"
+   ]
+  }
+ ]
+}

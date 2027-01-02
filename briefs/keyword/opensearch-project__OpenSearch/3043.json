@@ -1,0 +1,117 @@
+{
+ "schemaVersion": 1,
+ "kind": "keyword",
+ "repo": "opensearch-project/OpenSearch",
+ "issue": 3043,
+ "title": "Opensearch is not working in IPv6 cluster \"handshake failed. unexpected remote cluster\"",
+ "commitSha": "6754f09268edd0225a3ef11f1da1d88bd1bb8e56",
+ "createdAt": "2027-01-02T07:00:45.757076Z",
+ "files": [
+  {
+   "path": "server/src/main/java/org/opensearch/action/admin/cluster/health/ClusterHealthResponse.java",
+   "startLine": 83,
+   "endLine": 106,
+   "terms": [
+    "green",
+    "delayed",
+    "discovered",
+    "health",
+    "relocating",
+    "initializing"
+   ],
+   "blobOid": "f0e897458746ca85eb7f366871685e8a7e19deef",
+   "snippet": [
+    "    private static final String NUMBER_OF_PENDING_TASKS = \"number_of_pending_tasks\";",
+    "    private static final String NUMBER_OF_IN_FLIGHT_FETCH = \"number_of_in_flight_fetch\";",
+    "    private static final String DELAYED_UNASSIGNED_SHARDS = \"delayed_unassigned_shards\";",
+    "    private static final String TASK_MAX_WAIT_TIME_IN_QUEUE = \"task_max_waiting_in_queue\";",
+    "    private static final String TASK_MAX_WAIT_TIME_IN_QUEUE_IN_MILLIS = \"task_max_waiting_in_queue_millis\";",
+    "    private static final String ACTIVE_SHARDS_PERCENT_AS_NUMBER = \"active_shards_percent_as_number\";",
+    "    private static final String ACTIVE_SHARDS_PERCENT = \"active_shards_percent\";",
+    "    private static final String ACTIVE_PRIMARY_SHARDS = \"active_primary_shards\";",
+    "    private static final String ACTIVE_SHARDS = \"active_shards\";",
+    "    private static final String RELOCATING_SHARDS = \"relocating_shards\";",
+    "    private static final String INITIALIZING_SHARDS = \"initializing_shards\";",
+    "    private static final String UNASSIGNED_SHARDS = \"unassigned_shards\";",
+    "    private static final String INDICES = \"indices\";",
+    "",
+    "    private static final ConstructingObjectParser<ClusterHealthResponse, Void> PARSER = new ConstructingObjectParser<>(",
+    "        \"cluster_health_response\",",
+    "        true,",
+    "        parsedObjects -> {",
+    "            int i = 0;",
+    "            // ClusterStateHealth fields",
+    "            int numberOfNodes = (int) parsedObjects[i++];",
+    "            int numberOfDataNodes = (int) parsedObjects[i++];",
+    "            boolean hasDiscoveredMaster = Boolean.TRUE.equals(parsedObjects[i++]);",
+    "            boolean hasDiscoveredClusterManager = Boolean.TRUE.equals(parsedObjects[i++]);"
+   ]
+  },
+  {
+   "path": "server/src/main/java/org/opensearch/rest/action/cat/RestHealthAction.java",
+   "startLine": 125,
+   "endLine": 134,
+   "terms": [
+    "discovered",
+    "health",
+    "relocating",
+    "initializing",
+    "percent",
+    "master"
+   ],
+   "blobOid": "c206b0f0eab202bc91ae818808df399b080d4f8f",
+   "snippet": [
+    "        t.addCell(health.getRelocatingShards());",
+    "        t.addCell(health.getInitializingShards());",
+    "        t.addCell(health.getUnassignedShards());",
+    "        t.addCell(health.getNumberOfPendingTasks());",
+    "        t.addCell(health.getTaskMaxWaitingTime().millis() == 0 ? \"-\" : health.getTaskMaxWaitingTime());",
+    "        t.addCell(String.format(Locale.ROOT, \"%1.1f%%\", health.getActiveShardsPercent()));",
+    "        t.endRow();",
+    "        return t;",
+    "    }",
+    "}"
+   ]
+  },
+  {
+   "path": "server/src/main/java/org/opensearch/action/admin/cluster/health/TransportClusterHealthAction.java",
+   "startLine": 409,
+   "endLine": 432,
+   "terms": [
+    "discovered",
+    "health",
+    "relocating",
+    "initializing",
+    "ready",
+    "able"
+   ],
+   "blobOid": "8f0202e6d1ed0c0cfae41fb858b2bb6ceccb7fce",
+   "snippet": [
+    "            assert waitForActiveShards.equals(ActiveShardCount.DEFAULT) == false",
+    "                : \"waitForActiveShards must not be DEFAULT on the request object, instead it should be NONE\";",
+    "            if (waitForActiveShards.equals(ActiveShardCount.ALL)) {",
+    "                if (response.getUnassignedShards() == 0 && response.getInitializingShards() == 0) {",
+    "                    // if we are waiting for all shards to be active, then the num of unassigned and num of initializing shards must be 0",
+    "                    waitForCounter++;",
+    "                }",
+    "            } else if (waitForActiveShards.enoughShardsActive(response.getActiveShards())) {",
+    "                // there are enough active shards to meet the requirements of the request",
+    "                waitForCounter++;",
+    "            }",
+    "        }",
+    "        if (CollectionUtils.isEmpty(request.indices()) == false) {",
+    "            try {",
+    "                indexNameExpressionResolver.concreteIndexNames(clusterState, IndicesOptions.strictExpand(), request);",
+    "                waitForCounter++;",
+    "            } catch (IndexNotFoundException e) {",
+    "                response.setStatus(ClusterHealthStatus.RED); // no indices, make sure its RED",
+    "                // missing indices, wait a bit more...",
+    "            }",
+    "        }",
+    "        if (!request.waitForNodes().isEmpty()) {",
+    "            if (request.waitForNodes().startsWith(\">=\")) {",
+    "                int expected = Integer.parseInt(request.waitForNodes().substring(2));"
+   ]
+  }
+ ]
+}

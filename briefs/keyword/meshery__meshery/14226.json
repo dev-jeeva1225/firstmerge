@@ -4,8 +4,8 @@
  "repo": "meshery/meshery",
  "issue": 14226,
  "title": "[Server] Make Meshery Adapter interface use generic terms (gRPC / Golang)",
- "commitSha": "da212bb0e843452abfc93b1bb42517dab7bd21e4",
- "createdAt": "2027-01-01T13:35:39.342309Z",
+ "commitSha": "e6a13b20365d9acc21204b563079ad9d7998822b",
+ "createdAt": "2027-01-02T06:59:27.645382Z",
  "files": [
   {
    "path": "server/internal/lint/orderby/orderby.go",
@@ -97,9 +97,9 @@
     "might",
     "master",
     "blob",
-    "project"
+    "adapters"
    ],
-   "blobOid": "d20eea832b3e6680c96cf4ea3343828b8986d82b",
+   "blobOid": "238137971e9cc8d9eb2e86f2a28db80d30e2f5d7",
    "snippet": [
     "\tErrNoAdapters = errors.New(ErrNoAdaptersCode, errors.Fatal,",
     "\t\t[]string{\"Unable to validate adapter\"},",

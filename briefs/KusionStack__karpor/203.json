@@ -1,0 +1,91 @@
+{
+ "schemaVersion": 1,
+ "kind": "full",
+ "repo": "KusionStack/karpor",
+ "issue": 203,
+ "title": "Feat: Customization of topology relationships",
+ "commitSha": "6c022c7040944494f4bcc519fda734eb1187883d",
+ "promptVersion": "brief-1.1.0",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "createdAt": "2027-01-02T06:58:36.553854Z",
+ "issueUpdatedAt": "2025-02-02T14:16:26Z",
+ "summary": "The feature requires allowing admins to supply their own relationship YAML instead of the built‑in default. The code that loads the relationship file lives in the topology package.",
+ "files": [
+  {
+   "path": "pkg/infra/topology/relationship.go",
+   "role": "change",
+   "startLine": 115,
+   "endLine": 130,
+   "why": "These lines read the default relationship YAML (config.DefaultRelationship) and fall back to a file path; editing here lets you accept a custom path or environment variable.",
+   "blobOid": "a0267fc8197b028e9490e73662390709d327820f",
+   "snippet": [
+    "\trelationshipYAML := config.DefaultRelationship",
+    "",
+    "\tfilePath := os.Getenv(\"KARPOR_RELATIONSHIP_FILE\")",
+    "\tif filePath != \"\" {",
+    "\t\tlog.Info(\"Using custom relationship file: \" + filePath)",
+    "\t\trelationshipYAML, err = os.ReadFile(filePath)",
+    "\t\tif err != nil {",
+    "\t\t\tlog.Error(err, \"ReadFile error\")",
+    "\t\t}",
+    "\t}",
+    "",
+    "\tr := RelationshipGraph{}",
+    "\terr = yaml.Unmarshal(relationshipYAML, &r)",
+    "\tif err != nil {",
+    "\t\tlog.Error(err, \"Unmarshal error\")",
+    "\t}"
+   ]
+  },
+  {
+   "path": "pkg/infra/topology/relationship.go",
+   "role": "read",
+   "startLine": 78,
+   "endLine": 90,
+   "why": "The BuildBuiltinRelationshipGraph function constructs the graph from the YAML; understanding its flow helps you know where to inject custom data.",
+   "blobOid": "a0267fc8197b028e9490e73662390709d327820f",
+   "snippet": [
+    "func (rg *RelationshipGraph) FindNodeByGVK(group, version, kind string) (*RelationshipGraphNode, error) {",
+    "\tfor _, item := range rg.RelationshipNodes {",
+    "\t\tif item.Group == group && item.Version == version && item.Kind == kind {",
+    "\t\t\treturn item, nil",
+    "\t\t}",
+    "\t}",
+    "\t// If not found, return a new one so it can be inserted properly",
+    "\tr := RelationshipGraphNode{",
+    "\t\tGroup:    group,",
+    "\t\tVersion:  version,",
+    "\t\tKind:     kind,",
+    "\t\tParent:   make([]*Relationship, 0),",
+    "\t\tChildren: make([]*Relationship, 0),"
+   ]
+  },
+  {
+   "path": "config/embed.go",
+   "role": "read",
+   "startLine": 30,
+   "endLine": 32,
+   "why": "Shows the embed of the default YAML file, indicating the current source of relationship definitions.",
+   "blobOid": "5c3ac5bbdca7dbe3cc4634cbfe468b1948d9c81c",
+   "snippet": [
+    "//go:embed default-relationship.yaml",
+    "var DefaultRelationship []byte",
+    ""
+   ]
+  }
+ ],
+ "flow": [
+  "InsightManager calls topology.BuildRelationshipGraph",
+  "BuildRelationshipGraph invokes BuildBuiltinRelationshipGraph",
+  "BuildBuiltinRelationshipGraph reads the embedded default YAML (or a file if provided)",
+  "The YAML is unmarshaled into structs and used to populate the RelationshipGraph"
+ ],
+ "steps": [
+  "Locate BuildBuiltinRelationshipGraph in pkg/infra/topology/relationship.go.",
+  "Identify the section where relationshipYAML is set to config.DefaultRelationship and where a file path may be read.",
+  "Add logic (e.g., check an env var or function parameter) to load a custom YAML file instead of the embedded default.",
+  "Ensure the unmarshalling and graph construction steps remain unchanged, just the source of the YAML changes.",
+  "Run existing tests (or add new ones) to verify custom relationships are reflected in the generated topology."
+ ]
+}

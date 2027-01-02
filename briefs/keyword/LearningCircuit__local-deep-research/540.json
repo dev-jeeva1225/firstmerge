@@ -4,8 +4,8 @@
  "repo": "LearningCircuit/local-deep-research",
  "issue": 540,
  "title": "Community Benchmark Results Collection",
- "commitSha": "ac4e484bd0300b1da657d3ef2d57ddcfc127a043",
- "createdAt": "2027-01-01T13:36:01.603880Z",
+ "commitSha": "075cd74cce09f8b4e85652bd2754ff37517af24f",
+ "createdAt": "2027-01-02T06:59:42.015539Z",
  "files": [
   {
    "path": "src/local_deep_research/error_handling/report_generator.py",
@@ -59,7 +59,7 @@
     "com",
     "benchmarks"
    ],
-   "blobOid": "50c6ca11c567cf368ac54672b9358737749e076f",
+   "blobOid": "ef7f903ee1c5a1b20a47c8cc91a6ac074026df65",
    "snippet": [
     "from enum import StrEnum",
     "from typing import Dict, List",

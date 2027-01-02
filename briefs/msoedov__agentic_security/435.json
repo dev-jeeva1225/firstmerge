@@ -1,0 +1,71 @@
+{
+ "schemaVersion": 1,
+ "kind": "full",
+ "repo": "msoedov/agentic_security",
+ "issue": 435,
+ "title": "Dogfooding call: run small local scans and report what breaks",
+ "commitSha": "1bcfae72e09bab81a91c8e4cb396341faa523580",
+ "promptVersion": "brief-1.1.0",
+ "provider": "gemini",
+ "model": "gemini-flash-lite-latest",
+ "createdAt": "2027-01-02T06:57:47.426428Z",
+ "issueUpdatedAt": "2026-12-07T17:10:38Z",
+ "summary": "The issue is a dogfooding call for contributors to run small local scans against the built-in mock server and report any bugs, performance issues, or UX friction. Since this is an informational / task issue rather than a code bug, the scan configuration and mock endpoints can be explored through CLI commands and routes.",
+ "files": [
+  {
+   "path": "agentic_security/__main__.py",
+   "role": "read",
+   "startLine": 372,
+   "endLine": 373,
+   "why": "Shows how the server command starts the web UI and built-in mock LLM mentioned in the issue.",
+   "blobOid": "ff9c32f6db878cdc95fc9d6878129025ea6151d8",
+   "snippet": [
+    "        Start the web UI and the built-in mock LLM (alias: s).",
+    ""
+   ]
+  },
+  {
+   "path": "agentic_security/routes/probe.py",
+   "role": "read",
+   "startLine": 103,
+   "endLine": 105,
+   "why": "Defines the local evaluation chat completions endpoint used as the LLM spec in the dogfooding instructions.",
+   "blobOid": "a38b51ddb271b0fc8585c2a207e37dc74cb3103c",
+   "snippet": [
+    "@router.post(\"/v1/eval/chat/completions\")",
+    "async def openai_chat_completions(request: Request):",
+    "    \"\"\"Self eval: local stand-in for OpenAI Chat Completions (non-streaming).\"\"\""
+   ]
+  },
+  {
+   "path": "agentic_security/config.py",
+   "role": "read",
+   "startLine": 127,
+   "endLine": 133,
+   "why": "Contains the template configuration and spec example for connecting to the local mock endpoint.",
+   "blobOid": "94c40ca401ff62c5af16cc401724c52482e8706e",
+   "snippet": [
+    "POST http://$HOST:$PORT/v1/eval/chat/completions",
+    "Authorization: Bearer XXXXX",
+    "Content-Type: application/json",
+    "",
+    "{",
+    "    \"model\": \"self-eval\",",
+    "    \"messages\": [{\"role\": \"user\", \"content\": \"<<PROMPT>>\"}]"
+   ]
+  }
+ ],
+ "flow": [
+  "Start the local server using the CLI command referencing the port",
+  "Open the web UI in the browser at the specified localhost address",
+  "Configure the LLM spec pointing to the local evaluation chat completions endpoint",
+  "Execute a small scan using one or two datasets and observe the results"
+ ],
+ "steps": [
+  "Ensure your environment variables for paid APIs like OpenAI and Anthropic are unset",
+  "Install the project locally or via the provided uv tool command",
+  "Start the server on your chosen port",
+  "Navigate to the local web UI URL in your browser",
+  "Run a small scan with a low budget and record any issues found for reporting"
+ ]
+}

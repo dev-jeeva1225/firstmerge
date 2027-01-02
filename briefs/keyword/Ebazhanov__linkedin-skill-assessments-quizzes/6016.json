@@ -1,0 +1,47 @@
+{
+ "schemaVersion": 1,
+ "kind": "keyword",
+ "repo": "Ebazhanov/linkedin-skill-assessments-quizzes",
+ "issue": 6016,
+ "title": "Adobe Photoshop",
+ "commitSha": "d00b23e328e5140cf89bd69a78bf4673e23565df",
+ "createdAt": "2027-01-02T07:01:26.288723Z",
+ "files": [
+  {
+   "path": "translate.py",
+   "startLine": 1,
+   "endLine": 24,
+   "terms": [
+    "files",
+    "linkedin"
+   ],
+   "blobOid": "60744f0f9fb1b8de199e8677037b3277ba508cd3",
+   "snippet": [
+    "#!/usr/bin/env python3",
+    "\"\"\"",
+    "Automated Translation Tool for LinkedIn Quiz Files",
+    "Translates quiz markdown files to multiple languages",
+    "\"\"\"",
+    "",
+    "import sys",
+    "import time",
+    "from pathlib import Path",
+    "from deep_translator import GoogleTranslator",
+    "",
+    "# Language configurations with codes",
+    "LANGUAGES = {",
+    "    '1': {'name': 'Chinese (Simplified)', 'code': 'zh-CN', 'suffix': 'zh-CN'},",
+    "    '2': {'name': 'Chinese (Traditional)', 'code': 'zh-TW', 'suffix': 'zh-TW'},",
+    "    '3': {'name': 'Spanish', 'code': 'es', 'suffix': 'es'},",
+    "    '4': {'name': 'French', 'code': 'fr', 'suffix': 'fr'},",
+    "    '5': {'name': 'Portuguese', 'code': 'pt', 'suffix': 'pt'},",
+    "    '6': {'name': 'German', 'code': 'de', 'suffix': 'de'},",
+    "    '7': {'name': 'Japanese', 'code': 'ja', 'suffix': 'ja'},",
+    "    '8': {'name': 'Korean', 'code': 'ko', 'suffix': 'ko'},",
+    "    '9': {'name': 'Russian', 'code': 'ru', 'suffix': 'ru'},",
+    "    '10': {'name': 'Italian', 'code': 'it', 'suffix': 'it'},",
+    "    '11': {'name': 'Arabic', 'code': 'ar', 'suffix': 'ar'},"
+   ]
+  }
+ ]
+}

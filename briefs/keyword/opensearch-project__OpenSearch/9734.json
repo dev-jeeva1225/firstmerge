@@ -1,0 +1,115 @@
+{
+ "schemaVersion": 1,
+ "kind": "keyword",
+ "repo": "opensearch-project/OpenSearch",
+ "issue": 9734,
+ "title": "[Remote Store] Add generic support of checksum for all vendors",
+ "commitSha": "6754f09268edd0225a3ef11f1da1d88bd1bb8e56",
+ "createdAt": "2027-01-02T07:00:41.545713Z",
+ "files": [
+  {
+   "path": "server/src/main/java/org/opensearch/indices/replication/AbstractSegmentReplicationTarget.java",
+   "startLine": 165,
+   "endLine": 188,
+   "terms": [
+    "checksum",
+    "https",
+    "project",
+    "com",
+    "remote",
+    "store"
+   ],
+   "blobOid": "a782d43766bb1540660f80211f915e8ff3b833e9",
+   "snippet": [
+    "            ReplicationCheckpoint getMetadataCheckpoint = checkpointInfo.getCheckpoint();",
+    "            // Only enforce strict checkpoint validation during normal replication, not during recovery.",
+    "            // During recovery (shard is INITIALIZING or RELOCATING), the replica may have a stale checkpoint",
+    "            // from before a restart, and should accept the primary's current state even if it appears older.",
+    "            // See: https://github.com/opensearch-project/OpenSearch/issues/19234",
+    "            boolean isRecovering = indexShard.routingEntry().initializing() || indexShard.routingEntry().relocating();",
+    "            if (indexShard.indexSettings().isSegRepLocalEnabled()",
+    "                && checkpoint.isAheadOf(getMetadataCheckpoint)",
+    "                && false == isRecovering",
+    "                && false == isRetry) {",
+    "                // Fixes https://github.com/opensearch-project/OpenSearch/issues/18490",
+    "                listener.onFailure(",
+    "                    new ReplicationFailedException(",
+    "                        \"Rejecting stale metadata checkpoint [\"",
+    "                            + getMetadataCheckpoint",
+    "                            + \"] since initial checkpoint [\"",
+    "                            + checkpoint",
+    "                            + \"] is ahead of it\"",
+    "                    )",
+    "                );",
+    "                return;",
+    "            }",
+    "            updateCheckpoint(checkpointInfo.getCheckpoint(), checkpointUpdater);",
+    "            final List<StoreFileMetadata> filesToFetch = getFiles(checkpointInfo);"
+   ]
+  },
+  {
+   "path": "server/src/main/java/org/opensearch/index/store/remote/utils/cache/package-info.java",
+   "startLine": 9,
+   "endLine": 16,
+   "terms": [
+    "https",
+    "project",
+    "com",
+    "remote",
+    "store",
+    "github"
+   ],
+   "blobOid": "95025a5c40690e517db2fe7eb6f0700752119cba",
+   "snippet": [
+    "/**",
+    " * Reference counted cache which is a cache which takes into consideration reference count per cache entry and it's eviction policy",
+    " * depends on current reference count. <br>",
+    " * For more context why in-house cache implementation exist look at",
+    " * <a href=\"https://github.com/opensearch-project/OpenSearch/issues/4964#issuecomment-1421689586\">this comment</a> and",
+    " * <a href=\"https://github.com/opensearch-project/OpenSearch/issues/6225\">this ticket for future plans</a>",
+    " */",
+    "package org.opensearch.index.store.remote.utils.cache;"
+   ]
+  },
+  {
+   "path": "server/src/main/java/org/opensearch/index/translog/transfer/TranslogTransferManager.java",
+   "startLine": 255,
+   "endLine": 278,
+   "terms": [
+    "follow",
+    "checksum",
+    "https",
+    "project",
+    "com",
+    "remote"
+   ],
+   "blobOid": "267554a56ec5ec11cfa21bdd27b7bd2e7606b526",
+   "snippet": [
+    "            );",
+    "",
+    "            uploadStartTime = System.nanoTime();",
+    "            // TODO: Ideally each file's upload start time should be when it is actually picked for upload",
+    "            // https://github.com/opensearch-project/OpenSearch/issues/9729",
+    "            fileTransferTracker.recordFileTransferStartTime(uploadStartTime);",
+    "            transferService.uploadBlobs(toUpload, blobPathMap, latchedActionListener, WritePriority.HIGH, cryptoMetadata);",
+    "",
+    "            try {",
+    "                if (latch.await(remoteStoreSettings.getClusterRemoteTranslogTransferTimeout().millis(), TimeUnit.MILLISECONDS) == false) {",
+    "                    Exception ex = new TranslogUploadFailedException(",
+    "                        \"Timed out waiting for transfer of snapshot \" + transferSnapshot + \" to complete\"",
+    "                    );",
+    "                    exceptionList.forEach(ex::addSuppressed);",
+    "                    throw ex;",
+    "                }",
+    "            } catch (InterruptedException ex) {",
+    "                Exception exception = new TranslogUploadFailedException(\"Failed to upload \" + transferSnapshot, ex);",
+    "                exceptionList.forEach(exception::addSuppressed);",
+    "                Thread.currentThread().interrupt();",
+    "                throw exception;",
+    "            }",
+    "            if (exceptionList.isEmpty()) {",
+    "                // Invariant (see RemoteStoreFence): the chain gates the ack, and the CAS is issued only AFTER the"
+   ]
+  }
+ ]
+}

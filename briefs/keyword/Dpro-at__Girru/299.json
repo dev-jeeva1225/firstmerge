@@ -4,8 +4,8 @@
  "repo": "Dpro-at/Girru",
  "issue": 299,
  "title": "How to take part in Girru",
- "commitSha": "e52a66b7053c0b8a3c55cc75eaa0dc02f0bf0cb5",
- "createdAt": "2027-01-01T22:57:19.585091Z",
+ "commitSha": "044d2a745ce23c5ec9e6389e7608a1c53c2a6396",
+ "createdAt": "2027-01-02T06:59:30.702031Z",
  "files": [
   {
    "path": "packages/mcp-server/src/tools.ts",
@@ -59,7 +59,7 @@
     "marked",
     "github"
    ],
-   "blobOid": "18fa07fcb9441e5ab39fced23802b7fb0a52c4ed",
+   "blobOid": "20859cb37d0b0005d908da99da8b1e63cf1e098d",
    "snippet": [
     "const BOT_NOTE = 'Chat › Bot is the owner\\'s one to one chat with each agent. When the owner asks to talk to an agent directly (\"let me talk to Nora\", \"open my chat with the head of Marketing\"), call chat_agents_list if you need the id, then chat_open_with_agent once; the owner\\'s window opens that ",
     "const PLAN_NOTE = 'When a request needs several steps (3 or more), first call plan_steps with the whole plan so the owner sees it, then work through it and call plan_steps again with the whole list as each step finishes. Keep steps short. Any work with 3 or more steps counts, also when the owner did",
@@ -97,7 +97,7 @@
     "translate",
     "comment",
     "area",
-    "help"
+    "docs"
    ],
    "blobOid": "8ca9dd236f797305b141017041242f80d8340e24",
    "snippet": [

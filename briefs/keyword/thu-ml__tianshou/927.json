@@ -4,13 +4,13 @@
  "repo": "thu-ml/tianshou",
  "issue": 927,
  "title": "Extend and fix reward/return normalizations",
- "commitSha": "f9c21f47a05c641b194cfdc6e757dbc2695741a6",
- "createdAt": "2026-12-28T18:29:11.951884Z",
+ "commitSha": "96d16759890ff258b6c5af7aec90570c4e4ee5e8",
+ "createdAt": "2027-01-02T06:59:20.637851Z",
  "files": [
   {
    "path": "tianshou/algorithm/modelfree/reinforce.py",
-   "startLine": 266,
-   "endLine": 289,
+   "startLine": 267,
+   "endLine": 290,
    "terms": [
     "ret",
     "generally",
@@ -19,7 +19,7 @@
     "strategies",
     "work"
    ],
-   "blobOid": "60fc91cae71d734a33c2c90d576292c34896d107",
+   "blobOid": "57108e8a54ba04e1b328dc081c94b1f66ac59e5b",
    "snippet": [
     "        \"\"\"",
     "        assert 0.0 <= gamma <= 1.0, \"discount factor gamma should be in [0, 1]\"",
@@ -89,17 +89,17 @@
   },
   {
    "path": "tianshou/algorithm/modelfree/a2c.py",
-   "startLine": 108,
-   "endLine": 131,
+   "startLine": 109,
+   "endLine": 132,
    "terms": [
     "ret",
     "runningmeanstd",
     "adjusted",
-    "rms",
     "clipping",
+    "rms",
     "normalization"
    ],
-   "blobOid": "294f05e459536c2b57809cfbaf22fe41016dd7bf",
+   "blobOid": "d534f099adb22c964200d43865f59c32afba6775",
    "snippet": [
     "        else:",
     "            self.optim = self._create_optimizer(self.critic, optim, max_grad_norm=max_grad_norm)",
@@ -107,6 +107,10 @@
     "        self.return_scaling = return_scaling",
     "        self.ret_rms = RunningMeanStd()",
     "        self._eps = 1e-8",
+    "",
+    "    @override",
+    "    def _get_return_rms(self) -> RunningMeanStd | None:",
+    "        return self.ret_rms if self.return_scaling else None",
     "",
     "    def _add_returns_and_advantages(",
     "        self,",
@@ -120,11 +124,7 @@
     "            for minibatch in batch.split(self.max_batchsize, shuffle=False, merge_last=True):",
     "                v_s.append(self.critic(minibatch.obs))",
     "                v_s_.append(self.critic(minibatch.obs_next))",
-    "        batch.v_s = torch.cat(v_s, dim=0).flatten()  # old value",
-    "        v_s = batch.v_s.cpu().numpy()",
-    "        v_s_ = torch.cat(v_s_, dim=0).flatten().cpu().numpy()",
-    "        # when normalizing values, we do not minus self.ret_rms.mean to be numerically",
-    "        # consistent with OPENAI baselines' value normalization pipeline. Empirical"
+    "        batch.v_s = torch.cat(v_s, dim=0).flatten()  # old value"
    ]
   }
  ]

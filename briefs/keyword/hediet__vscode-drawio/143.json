@@ -1,0 +1,112 @@
+{
+ "schemaVersion": 1,
+ "kind": "keyword",
+ "repo": "hediet/vscode-drawio",
+ "issue": 143,
+ "title": "Missing \"Export\" options",
+ "commitSha": "b61b7dee4f0b7db414ce59f7b9d709bdafae1d45",
+ "createdAt": "2027-01-02T07:01:28.819457Z",
+ "files": [
+  {
+   "path": "src/inline-editor/extension.ts",
+   "startLine": 636,
+   "endLine": 659,
+   "terms": [
+    "exported",
+    "regardless",
+    "make",
+    "v1",
+    "doesn",
+    "editing"
+   ],
+   "blobOid": "fa9509dd2124a2591be9bd7b618398e50c5de504",
+   "snippet": [
+    "\t);",
+    "",
+    "\t// Command: Edit Diagram",
+    "\tcontext.subscriptions.push(",
+    "\t\tvscode.commands.registerCommand(\"drawio-inline-editor.editDiagram\", (lineOrUri: unknown, blockIndex?: number) => {",
+    "\t\t\t// Find the markdown document.  Prefer the active editor; fall back to",
+    "\t\t\t// searching all open documents (needed when triggered from the markdown",
+    "\t\t\t// preview where activeTextEditor may not be set).",
+    "\t\t\tlet doc: vscode.TextDocument | null = null;",
+    "\t\t\tconst editor = vscode.window.activeTextEditor;",
+    "",
+    "\t\t\tif (editor && editor.document.languageId === \"markdown\") {",
+    "\t\t\t\tdoc = editor.document;",
+    "\t\t\t} else if (typeof lineOrUri === \"number\") {",
+    "\t\t\t\tconst mdDocs = vscode.workspace.textDocuments.filter(",
+    "\t\t\t\t\td => d.languageId === \"markdown\"",
+    "\t\t\t\t);",
+    "\t\t\t\tfor (const d of mdDocs) {",
+    "\t\t\t\t\tconst blocks = findDiagramBlocks(d.getText());",
+    "\t\t\t\t\tif (blocks.some(b => lineOrUri >= b.startLine && lineOrUri <= b.endLine)) {",
+    "\t\t\t\t\t\tdoc = d;",
+    "\t\t\t\t\t\tbreak;",
+    "\t\t\t\t\t}",
+    "\t\t\t\t}"
+   ]
+  },
+  {
+   "path": "src/codeblock-editor/markdownCodeBlockEditor.ts",
+   "startLine": 63,
+   "endLine": 86,
+   "terms": [
+    "depends",
+    "v1",
+    "shadow",
+    "transparent",
+    "grid",
+    "same"
+   ],
+   "blobOid": "25f29ee71c92f5e9d0131dc7eacf660dbd4f71b0",
+   "snippet": [
+    "\t\".mxWindow { display:none !important; }\",",
+    "\t\"::-webkit-scrollbar { display:none !important; }\",",
+    "\t\"body { background: transparent !important; overflow: hidden !important; }\",",
+    "\t\".geDiagramBackdrop { background: transparent !important; }\",",
+    "\t\".geBackgroundPage { box-shadow:none !important; background:transparent !important; border:none !important; }\",",
+    "\t\".geDiagramContainer { background: transparent !important; overflow: hidden !important; }\",",
+    "\t// Draw.io's embed resizer handles (hidden by noResizers, but still laid",
+    "\t// out at the old bottom/right edge until its deferred resize handler",
+    "\t// runs). The Markdown editor re-measures the document synchronously on",
+    "\t// every resize, so any stale overflow makes it undo a shrink.",
+    "\t'body > div[style*=\"cursor: row-resize\"], body > div[style*=\"cursor:row-resize\"], body > div[style*=\"cursor: col-resize\"], body > div[style*=\"cursor:col-resize\"] { display:none !important; }',",
+    "\t...[\"nw\", \"ne\", \"sw\", \"se\", \"n\", \"s\", \"e\", \"w\"].map(",
+    "\t\t(dir) =>",
+    "\t\t\t`.geDiagramContainer div[style*=\"cursor: ${dir}-resize\"], .geDiagramContainer div[style*=\"cursor:${dir}-resize\"] { display:none !important; }`",
+    "\t),",
+    "].join(\"\\n\");",
+    "",
+    "//#region VS Code API surface (experimental, mirrored from microsoft/vscode",
+    "// extensions/markdown-language-features/src/preview/markdownEditorProvider.ts)",
+    "",
+    "interface ResolveRequest {",
+    "\treadonly providerId: string;",
+    "\t/** Despite the name this is the complete fence info string, e.g. `drawio locked`. */",
+    "\treadonly language: string;"
+   ]
+  },
+  {
+   "path": "src/DrawioClient/DrawioTypes.ts",
+   "startLine": 274,
+   "endLine": 278,
+   "terms": [
+    "solutions",
+    "black",
+    "possible",
+    "white",
+    "grid",
+    "option"
+   ],
+   "blobOid": "ac0cc321802b1625932434277953f9dffc48e08e",
+   "snippet": [
+    "/**",
+    " * The colors of an svg export: \"auto\" adapts to the color scheme of the page",
+    " * that shows the svg (light-dark() colors).",
+    " */",
+    "export type DrawioExportTheme = \"auto\" | \"light\" | \"dark\";"
+   ]
+  }
+ ]
+}

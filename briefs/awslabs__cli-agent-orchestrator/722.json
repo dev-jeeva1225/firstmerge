@@ -4,41 +4,41 @@
  "repo": "awslabs/cli-agent-orchestrator",
  "issue": 722,
  "title": "[Feat] Vault configuration has no authoring surface (memory.vault is read-only through every CLI path)",
- "commitSha": "c7371287195ed5d15a34cc9b6cc5a59cd23193ca",
+ "commitSha": "6c6e32759de3ac126bf5707ba5cd628efbfa2eb5",
  "promptVersion": "brief-1.1.0",
  "provider": "groq",
  "model": "openai/gpt-oss-120b",
- "createdAt": "2027-01-01T02:06:18.478481Z",
+ "createdAt": "2027-01-02T06:57:00.613897Z",
  "issueUpdatedAt": "2026-12-22T03:49:40Z",
- "summary": "The issue is about the lack of a CLI authoring path for the `memory.vault` configuration. The relevant code lives in the settings service where config keys are whitelisted and in the vault config where the schema is defined.",
+ "summary": "The issue is that the CLI reports memory.vault as an unknown setting even though it appears in config listings, and there is no authoring command to set it. The logic lives in the config handling code and the vault validation model.",
  "files": [
   {
    "path": "src/cli_agent_orchestrator/services/settings_service.py",
    "role": "read",
-   "startLine": 27,
-   "endLine": 45,
-   "why": "This file contains `set_memory_setting` and the whitelist of allowed memory keys; understanding it shows why `memory.vault` is rejected.",
-   "blobOid": "b82f46cea7f91b06e39a74e99a64c15754e74fcd",
+   "startLine": 96,
+   "endLine": 114,
+   "why": "Shows how settings are loaded and where unknown keys raise SettingsUnreadableError, which is where a better error message could be added for memory.vault.",
+   "blobOid": "dd35186bfde0681005094d9e9dcee8b25be47715",
    "snippet": [
-    "def is_tasks_enabled() -> bool:",
-    "    \"\"\"Only the exact boolean true enables tasks; failures are off.\"\"\"",
+    "def _load_or_raise() -> Dict[str, Any]:",
+    "    \"\"\"Load settings, distinguishing \"absent\" from \"unreadable\".",
+    "",
+    "    Deliberately calls ``read_text()`` rather than testing ``exists()`` first:",
+    "    ``Path.exists()`` swallows ``PermissionError`` from the PARENT directory and",
+    "    returns False, so an unreadable home directory would take the \"no settings",
+    "    file, use defaults\" branch silently, without even a log line.",
+    "    \"\"\"",
     "    try:",
-    "        stat = SETTINGS_FILE.stat()",
-    "        signature = (stat.st_dev, stat.st_ino, stat.st_size, stat.st_mtime_ns, stat.st_ctime_ns)",
+    "        raw = SETTINGS_FILE.read_text()",
     "    except FileNotFoundError:",
-    "        signature = None",
-    "    except OSError:",
-    "        return False",
-    "    if signature is not None and abs(time.time_ns() - stat.st_mtime_ns) <= 2_000_000_000:",
-    "        return _tasks_enabled_at.__wrapped__(SETTINGS_FILE, signature, _load)",
-    "    return _tasks_enabled_at(SETTINGS_FILE, signature, _load)",
+    "        return {}  # genuinely absent — defaults are the right answer",
+    "    except (OSError, ValueError) as e:  # Includes UnicodeDecodeError from read_text().",
+    "        raise SettingsUnreadableError(SETTINGS_FILE, e) from e",
     "",
-    "",
-    "@lru_cache(maxsize=16)",
-    "def _tasks_enabled_at(path: Path, signature: Optional[Tuple[int, ...]], loader: Callable) -> bool:",
-    "    section, key = TASKS_SETTING.split(\".\", 1)",
-    "    block = loader().get(section, {})",
-    "    return isinstance(block, dict) and block.get(key, TASKS_ENABLED_DEFAULT) is True"
+    "    try:",
+    "        data = json.loads(raw)",
+    "    except ValueError as e:",
+    "        raise SettingsUnreadableError(SETTINGS_FILE, e) from e"
    ]
   },
   {
@@ -46,7 +46,7 @@
    "role": "read",
    "startLine": 64,
    "endLine": 89,
-   "why": "Here the `VaultConfig` pydantic model and its validation rules are defined, which the CLI would need to invoke for a whole‑object set.",
+   "why": "Contains the VaultConfig pydantic model and the 20 validation rules; understanding this is needed to know why a whole‑object setter is required.",
    "blobOid": "0dfeed38cd7eed320aacb332effae45592e645f4",
    "snippet": [
     "def _validate_relative_posix_path(value: str, *, key: str, charset: bool) -> str:",
@@ -79,13 +79,14 @@
   }
  ],
  "flow": [
-  "User runs `cao config set …` → SettingsService parses the key → checks whitelist in `set_memory_setting` → rejects unknown keys",
-  "If a whole‑object set were added, the command would construct a `VaultConfig` instance → validation rules in `config.py` would be applied"
+  "User runs `cao config set …` → CLI dispatches to settings_service → settings are read from settings.json → unknown keys trigger an error.",
+  "If the key is `memory.vault`, the error is raised before the VaultConfig model is instantiated, so no validation occurs."
  ],
  "steps": [
-  "Open `settings_service.py` and locate the function that validates memory keys.",
-  "Confirm that `memory.vault` is not in the allowed list.",
-  "Open `vault/config.py` to see the `VaultConfig` model and its 20 validation rules.",
-  "Plan to add a new CLI path that builds a `VaultConfig` from JSON and writes it back to `settings.json` after validation."
+  "Open settings_service.py and locate the block that catches unknown memory settings (lines 96‑114).",
+  "Read the error handling to see how the message is constructed.",
+  "Open vault/config.py and examine the VaultConfig model and its validation rules (lines 64‑89) to understand what a whole‑object setter would need to validate.",
+  "Plan to adjust the error message in settings_service to explain that memory.vault must be edited directly in the file.",
+  "Consider adding a new CLI command that reads a JSON string, parses it, passes it to VaultConfig for validation, and writes the result back to settings.json."
  ]
 }
